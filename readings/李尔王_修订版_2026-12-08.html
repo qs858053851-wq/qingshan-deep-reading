@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>李尔王 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   李尔王";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%9D%8E%E5%B0%94%E7%8E%8B#catalogue" title="把《李尔王》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+
+<div class="cover">
+  <div>
+    <div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div>
+    <div class="cover-title">李尔王</div>
+    <p class="cover-sub">一个八十岁的国王，用三句好听话分掉了国土，又在一个暴风雨的夜里失去了一切。</p>
+  </div>
+  <div class="cover-meta">
+    <p><strong>著者</strong>[英]威廉·莎士比亚</p>
+    <p><strong>译者与版本</strong>朱生豪译</p>
+    <p><strong>体裁</strong>五幕悲剧</p>
+    <p><strong>解读</strong>青山 · 深度阅读 · 2026-12-08 修订</p>
+  </div>
+</div>
+
+<div class="toc">
+  <h2>目 录</h2>
+  <div class="toc-list">
+    <a class="toc-item" href="#layer01"><span class="toc-name">第 1 层 · 先把这个故事讲明白</span><span class="toc-desc">人物表、三十秒版本、五幕各发生了什么</span></a>
+    <a class="toc-item" href="#layer02"><span class="toc-name">第 2 层 · 莎士比亚怎样让你自己看出来</span><span class="toc-desc">五处舞台安排，以及这套判断靠的前提</span></a>
+    <a class="toc-item" href="#layer03"><span class="toc-name">第 3 层 · 推动这个故事的三股力</span><span class="toc-desc">把话当真、交权留体面、有眼看不见</span></a>
+    <a class="toc-item" href="#layer05"><span class="toc-name">第 5 层 · 读完最常冒出来的六个问题</span><span class="toc-desc">李尔图什么，科迪利娅错在哪，结局为什么这么狠</span></a>
+    <a class="toc-item" href="#layer06"><span class="toc-name">第 6 层 · 跳出这本书再看一次</span><span class="toc-desc">没交代的地方、今天的对应、我的看法</span></a>
+    <a class="toc-item" href="#layer07"><span class="toc-name">第 7 层 · 把整本书压到一张纸上</span><span class="toc-desc">一句话，一条关系式，一张两家人的走势图</span></a>
+    <a class="toc-item" href="#layer08"><span class="toc-name">第 8 层 · 把最值钱的一点写透</span><span class="toc-desc">茅屋门口，李尔为什么要扯掉自己的衣服</span></a>
+    <a class="toc-item" href="#layer09"><span class="toc-name">第 9 层 · 留下一句话</span><span class="toc-desc">一句判断和事实边界</span></a>
+  </div>
+</div>
+
+<div class="section" id="layer01">
+    <div class="layer-tag">第 1 层</div>
+    <h1>先把这个故事讲明白</h1>
+  <p class="lead">没读过这出戏的人，从这里能知道谁是谁，五幕各发生了什么。</p>
+
+    <div class="primer">
+      <p><strong>三十秒版本</strong>古代不列颠的老国王李尔想退休，让三个女儿当众说说有多爱他，再分国土。大女儿二女儿说得天花乱坠，分到了地；小女儿只说按本分爱您，被赶走。两个女儿很快翻脸，把父亲关在门外，让他在暴风雨里发了疯。老臣葛罗斯特被私生子的假信骗了，赶走好儿子，自己被挖了双眼。小女儿带兵回来救父，兵败被缢死，李尔抱着她的尸体死去。</p>
+    </div>
+
+    <table class="cast">
+      <caption>两家人，十二个名字</caption>
+      <tr><th>人物</th><th>身份</th><th>在戏里做了什么</th></tr>
+      <tr><td class="group" colspan="3">李尔一家</td></tr>
+      <tr><td class="name">李尔</td><td>不列颠国王，导言说他八十岁</td><td>用“谁最爱我”来分国土，失去一切后发疯</td></tr>
+      <tr><td class="name">戈纳瑞</td><td>大女儿，嫁给奥本尼公爵</td><td>用甜话分到地，第一个裁掉父亲的骑士</td></tr>
+      <tr><td class="name">里甘</td><td>二女儿，嫁给康华尔公爵</td><td>同样分到地，把父亲关在城堡外，参与挖葛罗斯特的眼睛</td></tr>
+      <tr><td class="name">科迪利娅</td><td>小女儿，后来嫁给法兰西国王</td><td>不肯说漂亮话被赶走，最后带兵回来救父亲</td></tr>
+      <tr><td class="name">奥本尼</td><td>戈纳瑞的丈夫</td><td>起初沉默，后来看清妻子，最后收拾残局</td></tr>
+      <tr><td class="name">康华尔</td><td>里甘的丈夫</td><td>亲手挖出葛罗斯特的双眼，被一个仆人刺伤后死去</td></tr>
+      <tr><td class="group" colspan="3">葛罗斯特一家</td></tr>
+      <tr><td class="name">葛罗斯特</td><td>伯爵，李尔的老臣</td><td>轻信假信赶走长子，因暗中帮助李尔被挖眼</td></tr>
+      <tr><td class="name">埃德加</td><td>合法的长子</td><td>被诬陷后装成疯乞丐“可怜的汤姆”，暗中照顾瞎了的父亲</td></tr>
+      <tr><td class="name">埃德蒙</td><td>私生子</td><td>伪造书信陷害哥哥、告发父亲，同时和两个姐姐都有婚约</td></tr>
+      <tr><td class="group" colspan="3">李尔身边的人</td></tr>
+      <tr><td class="name">肯特</td><td>李尔的忠臣</td><td>替科迪利娅说话被放逐，化装成仆人回来继续服侍李尔</td></tr>
+      <tr><td class="name">弄人</td><td>宫廷小丑</td><td>用笑话说出最尖锐的真话，第三幕以后不再出场</td></tr>
+      <tr><td class="name">奥斯华德</td><td>戈纳瑞的管家</td><td>替主人跑腿送信，后来被埃德加杀死</td></tr>
+    </table>
+
+    <p>读的时候记住一件事就不会迷路。这是两个父亲的故事，他们都相信了错误的话，赶走了真心对自己的孩子，然后被留在身边的孩子害到一无所有。</p>
+
+    <h3 class="marker">第一幕 · 一场“谁最爱我”的考试</h3>
+    <p>戏一开场，李尔让人拿来地图。国土已经划成三块，他宣布自己年纪老了，要把国事交给年轻力壮的人。交地之前，他要三个女儿当众回答一个问题，你们谁最爱我。爱得最多的，得到最大的恩惠。</p>
+    <p>大女儿戈纳瑞说，她爱父亲胜过视力、世界和自由。二女儿里甘说，姐姐说的正是我心里的话，只是还说少了。李尔很满意，当场把两大块地划给她们。轮到他最疼的小女儿科迪利娅，她说“父亲，我没有话说”。李尔让她重说，她说自己爱父亲只是按照义务，<span class="anchor">一分不多，一分不少</span>，还反问两个姐姐，要是真把整颗心都给了父亲，为什么还要嫁人。</p>
+    <p>李尔勃然大怒，当场和小女儿断绝父女关系，把她那一份也分给两个姐姐。老臣肯特站出来替她说话，被限五天收拾行装，第六天必须离开国境。原本来求婚的勃艮第公爵一听没有嫁妆，就不要她了。法兰西国王却说她“因为贫穷，所以是最富有的”，把她娶回法国。李尔给自己只留下一百名骑士和国王的名号，约好轮流住在两个女儿家，由她们供养。</p>
+    <p>散场以后，两个姐姐私下商量，说父亲脾气这么坏，这次让权只会害了她们，必须想个办法，而且要“趁热打铁”。麻烦在分地当天就埋下了。</p>
+
+    <h3 class="marker">同一时间，另一个家里的一封假信</h3>
+    <p>葛罗斯特伯爵有两个儿子。长子埃德加是合法继承人，埃德蒙是私生子，按当时的规矩分不到家产。埃德蒙心里不服，他伪造了一封信，假装是哥哥写的，信里抱怨老人占着财产不放，提议等父亲一死兄弟俩平分。他故意让父亲看到这封信，又骗哥哥说父亲正在气头上，赶快躲起来。后来他用剑划伤自己的手臂，说是哥哥要杀他。</p>
+    <p>葛罗斯特全信了。他下令通缉埃德加，把私生子当成孝顺的好孩子。埃德加只好逃命，用泥巴抹脸，扯烂衣服，装成一个叫<span class="anchor">可怜的汤姆</span>的疯乞丐。</p>
+
+    <h3 class="marker">第二幕 · 一百名骑士被一点点砍光</h3>
+    <p>李尔先住进大女儿戈纳瑞家。不到半个月，戈纳瑞就嫌父亲的骑士吵闹放肆，把宫廷闹得像个客店，一下子裁掉五十名。李尔气得诅咒她，说“一个不知感谢的孩子比毒蛇的牙齿还要尖利”，转身去投奔二女儿。</p>
+    <p>化装回来的肯特替李尔去送信，路上和戈纳瑞的管家奥斯华德冲突起来。里甘的丈夫康华尔就把肯特锁进足枷，在城堡门口锁了一整夜。李尔赶到，看见自己派出的使者被当众羞辱，一开始根本不信，说“他们不敢做这样的事”。</p>
+    <p>两个女儿接着当面跟他讨价还价。里甘说下回只准带二十五个人来。戈纳瑞跟着问，二十五个、十个、五个，有什么需要。里甘再补一句，一个有什么需要。李尔回答，最下贱的乞丐也有一点多余之物，人要是只能拥有活命所需的东西，就和畜生一样了。说完，他走进了正在聚起来的暴风雨，城堡的大门在他身后关上。</p>
+
+    <h3 class="marker">第三幕 · 暴风雨之夜，两个父亲同时跌到底</h3>
+    <p>荒原上狂风暴雨，李尔对着天空喊叫，身边只剩弄人和化装的肯特。肯特找到一间茅屋让他避雨。李尔在门口先为天下头上没有屋顶的穷人祈祷，说自己从前太不关心这些事。话刚说完，茅屋里冲出一个几乎光着身子的疯子，正是装疯的埃德加。李尔看着他，说“难道人不过是这样一个东西吗”，接着动手扯掉自己的衣服。</p>
+    <p>同一夜，葛罗斯特偷偷帮助李尔，还和前来救援的法国军队通了信。埃德蒙把这件事告发给康华尔。康华尔和里甘把葛罗斯特绑在椅子上，康华尔亲手挖出他的两只眼睛。一个仆人看不下去，拔剑刺伤了康华尔，被里甘从背后刺死，康华尔后来也因伤死去。葛罗斯特从里甘嘴里得知告发他的是埃德蒙，这才明白埃德加是冤枉的。</p>
+
+    <h3 class="marker">第四幕 · 多佛，假悬崖和真重逢</h3>
+    <p>瞎了眼的葛罗斯特一心想去多佛的悬崖跳下去。给他带路的乞丐，正是他冤枉过的儿子埃德加，可埃德加始终没有说出自己是谁。到了多佛附近，埃德加让父亲站在一块平地上，用一番话描绘出一座陡峭的悬崖。父亲往前一扑，倒在平地上。埃德加换了一种口音，说你从那么高的地方掉下来居然没死，一定是神明保佑。葛罗斯特从此不再寻死。</p>
+    <p>李尔这时已经疯了，头上插满野花在田野里乱走。科迪利娅带着法国军队登陆，找到了父亲。李尔睡了一觉醒来，慢慢认出她，说“请你忘记和原谅吧，我老了，糊涂了”。这是全剧最温柔的一场。</p>
+    <p>另一边，戈纳瑞和里甘都爱上了埃德蒙，彼此嫉妒。戈纳瑞还写信给埃德蒙，叫他除掉自己的丈夫奥本尼。这封信落到了埃德加手里。</p>
+
+    <h3 class="marker">第五幕 · 救人的命令晚到了一步</h3>
+    <p>英法两军交战，科迪利娅一方战败，她和李尔成了埃德蒙的俘虏。李尔一点也不难过，他说我们两个到监牢里去，像笼中的鸟一样唱歌。埃德蒙却暗中交给一名军官一道命令，在牢里缢死科迪利娅，对外说是她自己绝望自杀。</p>
+    <p>接下来的事一件接一件。奥本尼拿着那封信揭发埃德蒙谋反，埃德加披上铠甲出来决斗，打倒了埃德蒙。戈纳瑞毒死了里甘，然后自杀。快死的埃德蒙说，他想做一件违反自己本性的好事，赶快派人去城堡，他已经下令处死李尔和科迪利娅。众人立刻派人带着他的剑去撤销命令。</p>
+    <p>还是晚了。李尔抱着科迪利娅的尸体走上台，要一面镜子看她还有没有气息，又说一根羽毛在动，她没有死。他说自己亲手杀了缢死她的那个奴才，然后在女儿身边死去。葛罗斯特在这之前已经死了，埃德加在决斗前把真相告诉了他，他承受不住喜悦和悲伤一齐涌来，含笑而死。肯特说自己不久也要随主人上路，奥本尼和埃德加留下来收拾这个国家，戏在丧礼进行曲里结束。</p>
+  </div>
+
+  <div class="section" id="layer02">
+    <div class="layer-tag">第 2 层</div>
+    <h1>莎士比亚怎样让你自己看出来</h1>
+  <p class="lead">这出戏没有旁白替人下结论。莎士比亚靠什么让观众自己看出来，这些判断又靠哪些前提？</p>
+    <div class="lead">这一层讲作者的“论证”。戏剧里没有作者出来讲道理的地方，他想说的话全藏在场面怎么安排里。下面五处安排看懂了，你就知道这部戏在判断什么。</div>
+
+    <h3 class="marker">第一处，地图摆在台上，地界早就画好</h3>
+    <p>戏开场的第一段对话常被跳过，它很要紧。李尔还没上场，葛罗斯特和肯特就在闲聊国土怎么划分，说这次分得很平均，两位公爵怎么较量都挑不出谁占了便宜。也就是说，那场“谁最爱我”的考试开始以前，结果大半已经定了。</p>
+    <p>接着李尔让人拿来地图，女儿说完一个，他就指着地图划一块，“从这条线到这条线”。地图让土地变成了可以指点、丈量、切开的东西，女儿嘴里的爱被拿到同一张图上换面积。观众在第一场就看见一件别扭的事，一个已经分好的家当，偏要配上一场当众表白的仪式。后面所有的麻烦，都从这件别扭的事里长出来。</p>
+
+    <h3 class="marker">第二处，三个女儿的话一个比一个短</h3>
+    <p>戈纳瑞的话最长，一口气从视力、世界、自由数到天恩、健康、美貌和荣誉。里甘短一些，她直接借用姐姐的话，再添一句只有父亲的爱才是她的幸福。科迪利娅最短，只有一行。说得长的拿到地，说得短的被赶走。莎士比亚一句评论也没加，观众自己就能听出这套规则荒唐在哪里，话的长短被当成了爱的多少。</p>
+
+    <h3 class="marker">第三处，最准的话交给一个小丑说</h3>
+    <p>弄人是宫廷里专门逗乐的人，说什么都不用负责。莎士比亚偏把最准的判断交给他。弄人对李尔说，给我一个蛋，我能给你两顶冠。李尔问什么冠，他说把蛋从中间切开，吃完蛋黄蛋白，两半蛋壳就是两顶冠，你把王冠从中间剖成两半，全送给人家了。李尔问，你叫我傻瓜吗，弄人回答，你把别的尊号都送了人，只剩这一个是娘胎里带来的。观众先笑，笑完才发现他说的正是刚才在大厅里发生的事。</p>
+
+    <h3 class="marker">第四处，暴风雨和女儿对着演</h3>
+    <p>暴风雨里，李尔对着天喊，雨、风、雷、电都不是我的女儿，我不曾给你们国土，不曾称你们为孩子，你们没有顺从我的义务。这段话把第一幕倒着演了一遍。那天他给了女儿国土，叫她们孩子，要她们顺从，结果女儿比风雨还无情。风雨至少讲道理，它们没拿过他的东西，所以也不欠他什么。</p>
+
+    <h3 class="marker">第五处，两个父亲在相邻两场里犯同一个错</h3>
+    <p>李尔分国是第一幕第一场，埃德蒙拿出假信是第一幕第二场，两件事紧挨着演。李尔信了甜话，葛罗斯特信了假信，两个人都把家产交给会说话的孩子，把真心的孩子赶出门。一件坏事在一个家里发生，观众会说这家人倒霉。同样的事在两个家里几乎同时发生，观众就会想到，这是人很容易犯的错。</p>
+
+    <h3 class="marker">这套判断靠什么撑着，又在哪里不够用</h3>
+    <p>这些安排要起作用，观众得先接受一个没有明说的前提。李尔分国比一次普通的退休交接多出一样东西，他把国土、父亲的身份和被爱的感觉绑在了同一个仪式上。接受了这一点，后面女儿每裁一次骑士，都像在削他作为父亲的资格。要是把分国只看成财产移交，两个女儿裁人就只是在管家务，李尔的愤怒就成了老人闹脾气，整部戏的分量就没了。</p>
+    <p>这个前提到第三幕以后就不够用了。李尔在暴风雨里开始关心穷人，到了多佛，他对瞎眼的葛罗斯特说，让法官和小偷换个位置，谁还认得出哪个是法官、哪个是小偷。他想的事已经超出了女儿爱不爱他，碰到的是有权有钱的人能把罪过遮住、穷人什么也遮不住这样的事。只拿父女之间那本账去读后半部，会漏掉这一层。</p>
+  </div>
+
+  <div class="section" id="layer03">
+    <div class="layer-tag">第 3 层</div>
+    <h1>推动这个故事的三股力</h1>
+  <p class="lead">戏里的一件件事，是被哪几股力推着走的？归成三股，每股配一个场面。</p>
+    <div class="lead">把整部戏拆开，有三样东西一直在起作用。它们彼此独立，每一样都能把几场隔得很远的戏串起来，也各有串不起来的地方。最后看三股力碰在一起会发生什么。</div>
+
+    <h3 class="marker">第一股力，把说出来的话当成真的</h3>
+    <p>李尔把女儿嘴上的话当作爱本身，说得好听就给地。葛罗斯特把一封信当作儿子本人，信里写什么他就信什么，连当面问一句都没有。两个父亲都没去看孩子平时怎么做，只听话、只看纸。</p>
+    <p>这股力一直延续到第二幕。当初李尔按话的多少来分地，现在两个女儿按数字的多少来分他的骑士，二十五、十、五、一。他发明的那套算法，被原样用回到他自己身上。站在城堡门口听女儿一路往下压数字的李尔，听到的正是第一幕那个自己。</p>
+    <p>这股力也有不起作用的时候。第四幕父女重逢，科迪利娅几乎没说什么，李尔醒来问她的第一句话是“你的眼泪是湿的吗”。这一场的相认靠眼泪，没有任何一句话在换任何东西。地已经分完了，话也就换不到东西了。这股力只在有东西可分的时候起作用。</p>
+
+    <h3 class="marker">第二股力，交出了权力，还想留着体面</h3>
+    <p>第一幕李尔说得很清楚，行政大权、国库收入、大小事务全部交给两个女婿，自己只留下一百名骑士和国王的名号。可骑士要吃要住，钱在女儿手里。他等于住进了别人管饭的房子，又要求这个房子按他的规矩转。</p>
+    <p>两个女儿裁骑士，问的其实是一个很实际的问题，这一百个带着武器的人听谁的。戈纳瑞对丈夫说得很直白，父亲只要做个梦、听句谣言、心里不痛快，就能凭这些人威胁她们的性命。里甘也说，一座屋子里的人分属两个主人，很难相处，不如用她们自己的仆人来侍候父亲，因为那些仆人她们管得住。</p>
+    <p>这股力能解释两场隔得很远的戏。第一场是肯特上足枷。肯特是国王派来的使者，锁住使者就是不把国王放在眼里，康华尔敢这么干，因为他知道名号背后已经没有力量。第二场是挖眼。康华尔没走任何审判程序就对一位伯爵动刑，因为实权全在他手上，没人能拦。</p>
+    <p>这股力还能预测一件剧本没有专门铺垫的事。既然实权在谁手里，谁就可以不理会对方的名分，那么戈纳瑞对待父亲的办法，迟早也会用到丈夫身上。奥本尼名义上是公爵，可从第一幕起，家里的事就由戈纳瑞拍板，她嫌丈夫“做人太仁善厚道”，替他做主写信、派人。到了第四幕，她果然写信给埃德蒙，要他除掉奥本尼。名分挡不住手握实权的人，这条规律在女婿身上又走了一遍。</p>
+    <p>到了第五幕，这股力停了。李尔被俘以后说去监牢里唱歌，再也不提骑士和名号，已经没有权力可交，也就没有体面要争。最后那道杀人的密令，靠的是谁手里有军官和监狱，跟名号毫无关系。</p>
+
+    <h3 class="marker">第三股力，眼睛好的人看不见，瞎了才看清</h3>
+    <p>葛罗斯特双眼完好的时候，被一封假信骗得团团转，眼睛被挖出来的那一刻，才知道埃德加是冤枉的。他自己后来也说，当我能够看见的时候，我曾失足颠仆。李尔做国王的几十年里看不见穷人，一无所有地站在暴风雨里才看见。埃德加装疯以后什么都看得见，却不能说出自己是谁。</p>
+    <p>这股力能解释多佛的假悬崖。正因为父亲看不见，埃德加才能用一番话给他造出一座悬崖，让他摔一跤后相信自己被神明救了，从此不再寻死。可儿子也一直不肯让父亲认出自己，直到决斗前大约半小时才说出真相，父亲听完当场死去。隐瞒救了他的命，也拿走了父子俩相认以后本可以一起过的日子。埃德加后来自己也后悔，说不该一直瞒着。</p>
+    <p>这股力也有够不着的地方。李尔在多佛对瞎眼的葛罗斯特说，一个人没有眼睛也能看见世道，用你的耳朵瞧吧，你看那法官怎样骂那个可怜的小偷，让他们换个位置，谁还认得出来。这里说的已经是制度让一部分人的罪过变得看不见，跟谁的眼睛好不好没有关系了。</p>
+
+    <h3 class="marker">三股力碰在一起，和它们管不到的结局</h3>
+    <p>足枷那场戏，是前两股力撞在一起。李尔还以为自己的名号值钱，所以说“他们不敢”；康华尔清楚它已经不值钱，所以敢。挖眼那场戏，是后两股力撞在一起。葛罗斯特被假信蒙住，把真正可能保护他的儿子赶走了，又失去了国王的庇护；康华尔手握实权，想怎么动刑就怎么动刑。</p>
+    <p>三股力管不到的是最后一幕的先后次序。谁先死、谁后死，靠的是消息传得快慢，密令什么时候到了军官手里，送剑的人跑得够不够快。这些都是时间上的差错，前面三股力都解释不了。莎士比亚在结尾换了一种办法收场，用迟到和偶然。这一点留到第 5 层的第五个问题细说。</p>
+  </div>
+
+  <div class="section" id="layer05">
+    <div class="layer-tag">第 5 层</div>
+    <h1>读完最常冒出来的六个问题</h1>
+  <p class="lead">读完这出戏最常冒出来的六个问题，一个一个回答。</p>
+    <div class="lead">每个问题先给判断，再给剧本里的依据，最后说这个判断在哪里打住。</div>
+
+    <h3 class="marker">问题一，地早就分好了，李尔为什么还要女儿当众说爱</h3>
+    <p>他要的是一份当众立下的凭证，证明自己交出土地以后，仍然被爱、被敬重。</p>
+    <p>依据有两条。开场葛罗斯特和肯特已经在说国土分得很平均，可见分地本身不需要这场表白。李尔还是要听，而且要当着两位女婿、两位求婚者和满朝大臣的面听。话一当众说出口，就成了在场所有人都听见的承诺。他想用这份承诺，替自己买下退休以后的地位。他给小女儿留的那一份比两个姐姐的“更富庶”，等于事先准备好了奖品，只等她说出最动听的话来领。</p>
+    <p>这是根据他的做法推出来的读法，剧本没有让李尔亲口说出动机。</p>
+
+    <h3 class="marker">问题二，科迪利娅说两句好话不就没事了，她是不是太倔</h3>
+    <p>她说的话本身没错，错在把一场当众的仪式当成了私下的谈话。</p>
+    <p>“按照我的义务，一分不多，一分不少”，放在私下是一句很诚实的话。她在旁白里也说过，自己只好默默地爱着。可李尔要的是一场表演，她给的是一句有分寸的限定，还顺口刺了姐姐一句，为什么她们要嫁人。这让父亲在满朝大臣面前下不来台。</p>
+    <p>不过就算她换个说法，也未必拦得住。肯特当场替她解释，说小女儿并不是爱你最少的一个，微弱的声音也不代表心里空虚，李尔照样不听，还把肯特也赶走了。一个已经打定主意要听好话的父亲，很难被一句圆滑的话救回来。</p>
+
+    <h3 class="marker">问题三，两个姐姐是天生的坏人吗</h3>
+    <p>她们有预谋，也确实被逼过一点，两样搅在一起，戏没打算让你分清。</p>
+    <p>预谋的证据在第一幕末尾，分地刚结束，两人就商量要“趁热打铁”。被逼的一面也写得很实在，李尔住进大女儿家半个月，带着一百名武装骑士，他打了管家，又骂女儿，换哪个主人都会难受。到了二十五、十、五、一那场讨价还价，已经说不清是谁先动的手。</p>
+    <p>辩护到第三幕就用完了。把八十岁的父亲关在暴风雨里，参与挖掉一位老人的眼睛，这些事戏里没给任何开脱的余地。到了最后，姐妹俩为了同一个男人，一个毒死了另一个。</p>
+
+    <h3 class="marker">问题四，葛罗斯特那条线删掉行不行</h3>
+    <p>删掉以后，李尔的故事就只是一家人的不幸。有了这条线，同样的错误在第二个家里重演，观众才会把它当作人人都可能犯的错。</p>
+    <p>两条线一一对得上。都是父亲，都有一个真心的孩子和一个会说话的孩子，都信错了人，都被留在身边的孩子害到一无所有。葛罗斯特这条线还替李尔受了身体上的刑，李尔失去的是理智，葛罗斯特失去的是眼睛，两人在多佛的田野里相遇，一个疯，一个瞎。</p>
+    <p>两条线的结局有一处差别。葛罗斯特死前知道了真相，也认回了儿子。李尔认回了科迪利娅，却又眼看着她死在自己怀里。</p>
+
+    <h3 class="marker">问题五，结局为什么连一点希望都不给</h3>
+    <p>莎士比亚有意让救援迟到。剧中每个人都做了对的事，只是全排在死亡后面。</p>
+    <p>看最后一场的次序。埃德蒙临死说出密令，奥本尼连喊“跑！跑！跑呀”，埃德加想到要带一件信物去，埃德蒙交出自己的剑。可紧接着，埃德蒙补了一句，命令是在牢里缢死科迪利娅，下一刻李尔就抱着她的尸体上场了。还有一处安排，奥本尼刚刚宣布“一切朋友都要得到他们德行的报酬，一切仇敌都要尝到他们罪恶的苦杯”，话音未落，李尔就倒在了女儿身边。科迪利娅自己在被押走以前也说过，“存心善良反而得到恶报，这样的先例是很多的”。</p>
+    <p>要是剑及时送到，观众会带着善有善报的安心回家。现在观众看到的是，善良的事确实发生过，父女的和解也是真的，只是它们换不回一条命。</p>
+    <p>戏也没让所有好人都死。埃德加、奥本尼、肯特都活了下来，只是肯特说自己不久也要随主人而去，埃德加接下的是“这惨痛时刻的重担”。</p>
+
+    <h3 class="marker">问题六，埃德蒙最后为什么想救人</h3>
+    <p>这几句让他没有沦为一个纯粹的恶棍。</p>
+    <p>他开场就问，为什么我叫私生子，我的身材、心灵、容貌，哪一点比不上正夫人所出。这里面有真实的委屈，他一辈子都在反抗别人贴给他的标签，用的却全是坏手段。临死前听说两个女人都为他而死，他说“埃德蒙还是有人爱的”，紧接着就想做一件违反本性的好事。被人爱过一次，他才想起要对别人做点好事。</p>
+    <p>剧本只给了他这几句。他的坏事不因为出身而被原谅，他想做的那件好事也没来得及改变任何结果。</p>
+  </div>
+
+  <div class="section" id="layer06">
+    <div class="layer-tag">第 6 层</div>
+    <h1>跳出这本书再看一次</h1>
+  <p class="lead">跳出剧本，看它没交代的地方、今天的对应，以及我对它的看法。</p>
+
+    <h3 class="marker">莎士比亚为什么写这个故事</h3>
+    <p>他没有留下自己的说法。译本导言只说二十世纪多数评论家认为这是他最伟大的悲剧，剧中写了社会矛盾、权力斗争和人生观的冲突。从剧本本身推测，他关心的是一套看起来合规矩的安排，怎样一步步把人推上荒原。第一场的仪式很完整，从摊开地图到交出宝冠，每一步都合礼法，结果全盘失控。写一个按规矩办事却办砸了的故事，比写一个坏人作恶难得多。这只是一种读法。</p>
+
+    <h3 class="marker">戏里没交代的几处</h3>
+    <p>弄人在第三幕第六场说了一句“我在中午要上床去睡觉”，此后再也没出场，剧本没交代他去了哪里。李尔临死说“我的可怜的弄人给缢死了”，多数读者认为他是在叫怀里的科迪利娅，当时“傻孩子”一类的叫法也用来称呼亲近的人；也有人认为他想起了真正的弄人。剧本没给答案。</p>
+    <p>奥本尼从一开始的沉默，到第四幕当面斥责妻子，再到第五幕揭发埃德蒙，中间怎么想通的，交代得很少。法兰西国王在第四幕被说成有急事回国，从此不再出现，科迪利娅只好独自领兵。这些空白读的时候可以猜，不能当成剧本里写了的事。</p>
+
+    <h3 class="marker">同样的结构，今天在哪里能看到</h3>
+    <p>一位创始人把公司交给接班人，日常用人、花钱、拍板都归对方，自己却保留董事长办公室、对大事的否决权，还有一批习惯向他汇报的老部下。接班人很快会发现，老部下绕过他去请示老板；他一压缩这些人的经费，创始人就觉得自己的功劳被抹掉了。这和李尔交国土的结构是同一套。戈纳瑞看见的是一支不听自己指挥的武装队伍，李尔看见的是别人在削他的身份，两边说的根本是两件事，却都落在同一个人数上。</p>
+    <p>这个对应只到这里为止。公司有合同和董事会，压缩预算也可能完全正当，不能拿李尔的遭遇推定接班人一定会背叛，也不能拿它替创始人的每一次干预开脱。荒原、挖眼、密令这些后面的情节，在公司里找不到对应物，也不必硬找。</p>
+
+    <h3 class="marker">一个具体情境，一个具体动作</h3>
+    <p>家里老人要把房子或店铺提前交给子女，自己还住在里面，照旧过日子。这时候先写一张纸，写清楚谁出钱、出多少、谁有权改、改了怎么办，然后再谈感情。这张纸用来防误会，不用来防子女。戏里最要命的就是没有这张纸。戈纳瑞一下子裁掉五十名骑士，李尔手里没有任何能拿出来对照的东西，只能诅咒、出走，最后站在暴风雨里。</p>
+
+    <h3 class="marker">我的看法</h3>
+    <p>全剧最好的是第三幕茅屋门口和第四幕多佛那两段。第一幕设计得很精巧，但它更像一个必须先接受的前提，接受了才能往下看。真正让人坐不住的是多佛的假悬崖，一个瞎眼的老人在平地上相信自己从悬崖上被救了下来，靠一个假的高度重新活下去，这比挖眼那场还难受。</p>
+    <p>导言里有一句我不同意。它说李尔在暴风雨之夜“认识到自己的错误”。那一夜他确实开始同情穷人，可同一场戏里他还在说“那样想下去是要发疯的”，还惦记着要惩罚两个女儿。他真正开口认错，要等到第四幕第七场那句“请你忘记和原谅吧”，中间隔了整整一幕。把认错提前到暴风雨之夜，会把这部戏里最长的一段弯路抹平。</p>
+  </div>
+
+  <div class="section" id="layer07">
+    <div class="layer-tag">第 7 层</div>
+    <h1>把整本书压到一张纸上</h1>
+  <p class="lead">把整出戏压成一句话、一条关系式和一张图。</p>
+  <div class="napkin">
+    <div class="napkin-core">李尔拿爱去换土地，交了权还想留住体面，直到一无所有，才认出谁在真心爱他。</div>
+    <div class="napkin-formula">悲剧 ＝ 把话当真 × 交权留体面 × 有眼看不见</div>
+    <div class="ascii-box">第一幕　李尔　　　地图 + 三句表白 ==> 科迪利娅被逐
+　　　　葛罗斯特　一封假信 ==> 埃德加被通缉，装疯出逃
+　|
+第二幕　李尔　　　骑士 100 > 50 > 25 > 10 > 5 > 1
+　　　　　　　　　==> 走进暴风雨
+　|
+第三幕　同一夜　　李尔在茅屋门口扯掉衣服
+　　　　　　　　　葛罗斯特在椅子上被挖双眼
+　|
+第四幕　多佛　　　疯王与科迪利娅重逢
+　　　　　　　　　假悬崖，盲父不再寻死
+　|
+第五幕　监牢　　　密令 > 赦免迟到 > 父女同死
+　　　　　　　　　真相说出，葛罗斯特含笑而死</div>
+    <div class="napkin-caption">图里同时走着两家人。两条线在第三幕同一个夜里一起跌到底，在第四幕的多佛会合。第二幕那行骑士人数可以当作李尔身份的计数器，人数每少一次，他作为国王和父亲被承认的部分就少一层。关系式里的三项，就是第 3 层的三股力，缺了任何一项，这场悲剧都不会走到底。</div>
+  </div>
+  </div>
+
+  <div class="section" id="layer08">
+    <div class="layer-tag">第 8 层</div>
+    <h1>把最值钱的一点写透</h1>
+  <p class="lead">全篇最值钱的一个场面是茅屋门口，李尔为什么要扯掉自己的衣服。</p>
+    <div class="lead">这一层只讲一个动作。第三幕第四场，李尔在茅屋门口扯掉了自己的衣服。把这个动作想明白，整部戏的意思就出来了。</div>
+    <p>先把那一场按顺序走一遍。荒原上的茅屋门口，雨还在下。肯特劝李尔进去避雨，李尔先让弄人进屋，自己留在门外。他为天下所有头上没有片瓦、腹中饥饿、衣服千疮百孔的穷人祈祷，说“我一向太没有关心这种事情了”，又说享福的人应该吃一剂药，把自己暴露出去，尝尝穷人的滋味。话音刚落，弄人吓得从屋里跑出来，后面跟着一个几乎光着身子的疯子，嘴里念叨着魔鬼，那是装疯的埃德加。李尔盯着他看，说“难道人不过是这样一个东西吗”，你不欠蚕一根丝，不欠野兽一张皮，不欠羊一片毛。然后他喊<span class="anchor">脱下来，脱下来，你们这些身外之物</span>，动手扯开自己的衣服。</p>
+    <p>看到这里，最顺的理解大概是这样。权力像一件衣服，穿上是国王，脱下来是人。李尔一路被剥夺，到这一夜干脆自己脱光，回到人本来的样子，和茅屋里那个疯子站到了一起。这个理解和他的台词也对得上，他自己说，没有文明装饰的人，不过是一个寒伧的、赤裸的、两条腿的动物，其余都是外加的。</p>
+    <p>可剧本马上给这个理解出了难题。李尔扯衣服之前还说了一句，“我们这三个人都已经让衣服遮蔽了本来的面目，只有你保全着原形”。三个人指他自己、肯特和弄人。这句话有两处说不通。第一，眼前这个“保全着原形”的人偏偏在演戏，他是伯爵的长子埃德加，泥巴和破布都是装出来的，肯特身上那套仆人衣服也是化装。第二，如果人的本来样子就在衣服底下，脱掉就能看见，那李尔做了几十年国王，衣服脱下穿上无数次，为什么从没看见过穷人，非要等到这一夜？把这一幕说成脱掉衣服回到本性，显然少了一块。</p>
+    <p>少的那一块，藏在这部戏里衣服的另一种用法上。李尔身上其实有两套衣服。一套穿在身上，布料、王袍、纽扣，自己伸手就能脱。另一套穿在别人眼里，就是别人承认你是谁。国王的名号、一百名骑士、在两个女儿家按月轮住的待遇，这些都算不上实物，全靠别人配合才存在。第一套自己能脱，第二套只能由别人来脱。</p>
+    <p>有了这个区分，回头看前两幕就清楚了。第一幕李尔把宝冠交给两个女婿，说“归你们分享”，那是在大厅里体面地脱下了最显眼的一件，所以观众当时不觉得疼。后来戈纳瑞一下子裁掉五十名骑士，里甘说只准带二十五个，戈纳瑞问十个、五个有什么需要，里甘问一个有什么需要，她们是在当着父亲的面，把第二套衣服一件一件收走。李尔在城堡门口喊“他们不敢做这样的事”，因为他还以为那套衣服穿在自己身上。</p>
+    <p>最能说明这一点的，是李尔自己前后说过的两段话。第二幕在城堡门口，里甘问他一个侍从有什么需要，他回答，最下贱的乞丐也有一点最不值钱的多余之物，要是只让人拥有活命所需的东西，人的生活就和畜生一样卑贱。他还指着里甘身上华丽的衣服说，你穿这些要是只为了保暖，自然本来用不着这么华丽，它们也不能让你更暖和。</p>
+    <p>那时候他在替第二套衣服辩护，人之所以为人，靠的正是那些超出需要的东西，骑士、排场、名号都算在里面。只隔一幕，在茅屋门口，他说没有文明装饰的人不过是两条腿的动物，把身上的衣服叫作“身外之物”，动手扯掉。他把自己在城堡门口的道理亲手推翻了，推翻它的，是这一夜的风雨和一个光着身子的疯子。</p>
+    <p>带着这个区分回到茅屋门口，同一个动作就换了意思。李尔扯衣服，是在补做一件早已发生的事。第二套衣服在城堡门口就被扒光了，那时他身上还穿着王袍，自己没察觉。直到这一夜，在雨里，对着一个真正一无所有的人，他第一次让身上的样子和别人眼里的样子对上了。所以他刚才为穷人祈祷的那几句，分量也变了。他已经没有高处可站，他是在同一个晚上变成了穷人。“我一向太没有关心这种事情了”也不再是一句客气的自责，它是一笔具体的账，当国王的几十年里，第二套衣服厚到挡住了他的视线。</p>
+    <p>整部戏里，只有一个人一直在把第二套衣服往李尔身上披，就是肯特。他被放逐以后化装成穷汉回来，李尔问他认不认识自己，他说不认识，可在您的神气之间有一种东西，使我愿意叫您主人，李尔问是什么，他答“权威”。那时李尔的权力已经交出去了，肯特看见的权威，只存在于肯特自己愿意承认的那一刻。他换掉了自己身上那套伯爵的衣服，为的是继续给主人穿上别人眼里的那一套。所以李尔说“我们这三个人”都被衣服遮住了本来面目，肯特也在其中，他的化装正是为了守住这份承认。</p>
+    <p>这个区分放到葛罗斯特身上同样成立。他眼睛好的时候，也穿着一套别人看不见的衣服，那封假信，还有他对自己判断的自信。康华尔把他绑在椅子上，里甘扯他的白胡子，这两样和眼睛一起被扯掉了，他在失明的同一刻得知埃德加是冤枉的。到了多佛，儿子又给他披上一件新的，一座用话搭出来的悬崖，一次被神明救下的经历。这件衣服是假的，却让他从此不再寻死。戏在这里把衣服的另一面也演了出来，别人给你披上的东西，能蒙住你，也能托住你。</p>
+    <p>再推到第五幕。李尔被俘，国土、骑士、名号、自由全没了，他反而最平静。他对科迪利娅说，我们到监牢里去，像笼中之鸟一般唱歌，你求我为你祝福，我就跪下来求你饶恕，我们一起祷告，讲古老的故事，看那些大人物随着月亮的圆缺起起落落。他终于找到了一件不需要外人配合的衣服，就是两个人彼此认得。这段话越像幸福越让人难受，因为此时埃德蒙的密令已经交到军官手里。</p>
+    <p>这个读法有一个真正的反例，弄人。他从头到尾没有国土、骑士和名号，照上面的说法，他身上的第二套衣服最薄，应该最早看见穷人的苦。可他一次也没说过李尔在茅屋门口那样的话。他的笑话都很尖，却只对准李尔一个人，你把王冠切成两半送人了，你只剩下傻瓜这一个称号。他在第三幕第六场说完“我在中午要上床去睡觉”，就从台上消失了。由此看，失去第二套衣服只是条件之一。弄人一直就没有那套衣服，也没有因此看见别人。李尔要看见穷人，还得有一次把目光从自己身上移开的转向，而这个转向，恰好发生在他自己跌下来的那一刻。</p>
+    <p>这个读法也有它停下的地方。到了监牢，李尔已经懂了两套衣服的道理，科迪利娅还是被缢死了，他还是死在她身边。最后一幕的走向，由一道密令、一名军官和一把剑送得够不够快来决定，衣服这条线在监牢门口就够不着了。莎士比亚把最痛的部分放在了道理管不到的地方。李尔临死前最后几句话，是请旁边的人替他解开一颗纽扣，再让大家看她的嘴唇。茅屋门口那一次，他扯开衣服，是想看清人到底是什么东西。这一次他只要解开一颗纽扣，好再看一眼女儿还有没有气息。</p>
+  </div>
+
+  <div class="section" id="layer09">
+    <div class="layer-tag">第 9 层</div>
+    <h1>留下一句话</h1>
+  <p class="lead">最后留下一句判断。</p>
+    <p>李尔在第一幕要女儿说出有多爱他，在最后一幕只问女儿还有没有呼吸。他用整部戏学会认出真心爱他的人，认出来的时候，已经护不住她。</p>
+    <div class="closing-quote">
+      <p>别人借给他的身份全被收回以后，李尔才认出谁在爱他，而那时他已经护不住她。</p>
+      <div class="closing-author">青山 · 读《李尔王》</div>
+    </div>
+  <div class="facts-boundary">
+    <h3>事实边界</h3>
+    <p>版本为译林出版社《李尔王》，【英】威廉·莎士比亚 著，朱生豪 译，ISBN 978-7-5447-6809-2。文中人名与引文均按此译本。2026年12月5日的上一版误标为方平译，人名也与本译本不一致（如“高纳里尔”“考狄利娅”“爱德伽”），本版已统一改为戈纳瑞、科迪利娅、埃德加、埃德蒙。</p>
+    <p>李尔的年龄采用译本导言“八十岁”的说法。</p>
+    <p>上一版对第三幕第四场的顺序有误，本版已按原文更正，次序为李尔先为穷人祈祷，再见到装疯的埃德加，最后扯去衣服。</p>
+    <p>“我的可怜的弄人给缢死了”一句所指何人，剧本未明示，本文采用多数读者的理解并注明另一种读法。</p>
+    <p>“三股力”的划分、第 8 层“两套衣服”的读法、第 6 层的公司交班对应，都是解读者的整理，原书没有这些说法。</p>
+  </div>
+  </div>
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《李尔王》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%9D%8E%E5%B0%94%E7%8E%8B#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>
