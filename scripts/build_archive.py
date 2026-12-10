@@ -79,7 +79,7 @@ class Entry:
         }
 
 
-def load_private_rules(path: Path | None = None) -> tuple[list[tuple[str, str]], list[tuple[re.Pattern[str], str]], dict[str, re.Pattern[str]]]:
+def load_private_rules(path: Path | None = None) -> tuple[list[tuple[str, str]], list[tuple[re.Pattern[str], str, str]], dict[str, re.Pattern[str]]]:
     """Load identity rules kept outside the repository.
 
     The public repository contains the safety mechanism, but not the private
@@ -109,7 +109,11 @@ def load_private_rules(path: Path | None = None) -> tuple[list[tuple[str, str]],
 
     literal = [(str(old), str(new)) for old, new in payload.get("literal_replacements", [])]
     regex = [
-        (re.compile(str(item["pattern"]), flags(str(item.get("flags", "")))), str(item["replacement"]))
+        (
+            re.compile(str(item["pattern"]), flags(str(item.get("flags", "")))),
+            str(item["replacement"]),
+            str(item.get("guard", "")),
+        )
         for item in payload.get("regex_replacements", [])
     ]
     blocking = {
@@ -121,7 +125,7 @@ def load_private_rules(path: Path | None = None) -> tuple[list[tuple[str, str]],
     return literal, regex, blocking
 
 
-def private_rules() -> tuple[list[tuple[str, str]], list[tuple[re.Pattern[str], str]], dict[str, re.Pattern[str]]]:
+def private_rules() -> tuple[list[tuple[str, str]], list[tuple[re.Pattern[str], str, str]], dict[str, re.Pattern[str]]]:
     if not hasattr(private_rules, "cache"):
         private_rules.cache = load_private_rules()  # type: ignore[attr-defined]
     return private_rules.cache  # type: ignore[attr-defined]
@@ -136,11 +140,36 @@ def normalize_text(text: str) -> tuple[str, Counter[str]]:
         if count:
             text = text.replace(old, new)
             changes["private text edit"] += count
-    for pattern, replacement in regex_replacements:
-        text, count = pattern.subn(replacement, text)
+    for pattern, replacement, guard in regex_replacements:
+        if guard == "not_quoted":
+            # 引号、引文块里的称谓（书中人物对白）一律保留，只改作者对读者的称呼。
+            def _sub(match: re.Match[str], _replacement: str = replacement) -> str:
+                if inside_quotation(match.string, match.start()):
+                    return match.group(0)
+                return match.expand(_replacement)
+
+            text, count = pattern.subn(_sub, text)
+        else:
+            text, count = pattern.subn(replacement, text)
         if count:
             changes["private contextual edit"] += count
     return text, changes
+
+
+QUOTE_BLOCK_STARTS = ("<p", "<li", "<td", "<h", "<div", "\n\n", "<br")
+
+
+def inside_quotation(text: str, pos: int) -> bool:
+    """True when pos sits inside a blockquote or an open quotation in its paragraph."""
+    if text.rfind("<blockquote", 0, pos) > text.rfind("</blockquote>", 0, pos):
+        return True
+    start = max(text.rfind(marker, 0, pos) for marker in QUOTE_BLOCK_STARTS)
+    segment = TAG_RE.sub("", text[start + 1 : pos])
+    return (
+        segment.count("“") > segment.count("”")
+        or segment.count("「") > segment.count("」")
+        or segment.count('"') % 2 == 1
+    )
 
 
 def clean_title(raw: str, fallback: str) -> str:
