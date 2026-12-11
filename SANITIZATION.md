@@ -12,7 +12,7 @@
 - 仅有 HTML 的条目：68
 - 仅有 Markdown 的条目：5
 - 安全扫描：通过
-- 内容指纹：`sha256:473d1ed9989aa875e5a67ce9b5c75c4ddcd9e3a51014315fa76d6db4ee8de470`
+- 内容指纹：`sha256:0023416eeb1c6262a7e609a0eb900da48f5d9064233094b89c8c95d678a8b1cf`
 
 ## 清理原则
 
