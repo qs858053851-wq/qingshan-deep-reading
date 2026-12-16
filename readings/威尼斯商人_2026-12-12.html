@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>威尼斯商人 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   威尼斯商人";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%A8%81%E5%B0%BC%E6%96%AF%E5%95%86%E4%BA%BA#catalogue" title="把《威尼斯商人》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+
+<div class="cover">
+  <div>
+    <div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div>
+    <div class="cover-title">威尼斯商人</div>
+    <p class="cover-sub">一张写着一磅肉的借据，一个靠三只匣子选丈夫的姑娘，一场在法律字面上翻盘的官司。</p>
+  </div>
+  <div class="cover-meta">
+    <p><strong>著者</strong>威廉·莎士比亚</p>
+    <p><strong>译者与版本</strong>译林出版社，2018年1月，ISBN 9787544768177；电子文本未署译者</p>
+    <p><strong>坐标</strong>威尼斯与贝尔蒙特，十六世纪；喜剧</p>
+    <p><strong>解读</strong>青山 · 深度阅读 · 2026-12-12</p>
+  </div>
+</div>
+
+<div class="toc">
+  <h2>目 录</h2>
+  <div class="toc-list">
+    <a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">按五幕顺序讲清借约、三匣择婿、私奔、法庭和戒指五条线怎样汇合。</span></a>
+    <a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">契约与法律字面的双刃，宽恕与复仇的互相对照，外表与内里的错位。</span></a>
+    <a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">犹太人的独白、摩洛哥亲王选金匣、法庭上的“一滴血”。</span></a>
+    <a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">被说服的地方、存疑的地方、哪几场值得读，以及适合谁读。</span></a>
+  </div>
+</div>
+
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<div class="primer"><p><strong>三十秒版本：</strong>威尼斯商人安东尼奥为帮朋友巴萨尼奥去贝尔蒙特向富家嗣女鲍西娅求婚，向犹太放债人夏洛克借三千块钱，立约逾期割一磅肉。巴萨尼奥选对铅匣娶到鲍西娅，安东尼奥的船却传出遇难，夏洛克坚持照约。鲍西娅扮成博士上法庭，抓住约上只写肉不写血，让夏洛克输了官司。最后戒指风波收场，安东尼奥的商船平安到港。</p><p><strong>读法：</strong>这是五幕剧本，适合想先弄清剧情再看门道的人。第一次读可先看第一幕第三场、第三幕第一场和第四幕第一场，这三场撑起了全剧。导言与书末十二条注释很短，可以最后翻。</p></div>
+<table class="cast"><thead><tr><th>人物</th><th>身份与关系</th><th>在书里做了什么</th></tr></thead><tbody><tr><td>安东尼奥</td><td>威尼斯商人</td><td>为巴萨尼奥作保，在借约上押上一磅肉</td></tr><tr><td>巴萨尼奥</td><td>安东尼奥的朋友</td><td>欠债，借钱去向鲍西娅求婚，选中铅匣</td></tr><tr><td>鲍西娅</td><td>贝尔蒙特的富家嗣女</td><td>婚事受亡父遗嘱限制，后来扮博士出庭</td></tr><tr><td>尼莉莎</td><td>鲍西娅的侍女</td><td>扮书记，与葛莱西安诺订婚</td></tr><tr><td>夏洛克</td><td>犹太富翁，放债人</td><td>立一磅肉之约，女儿出走后坚持照约行罚</td></tr></tbody></table>
+<table class="cast"><tbody><tr><td>杰西卡</td><td>夏洛克的女儿</td><td>携财与罗兰佐私奔，表示愿皈依基督教</td></tr><tr><td>罗兰佐</td><td>杰西卡的恋人</td><td>带她逃走，后来留守贝尔蒙特</td></tr><tr><td>葛莱西安诺</td><td>安东尼奥和巴萨尼奥的朋友</td><td>爱说笑，在法庭上痛骂夏洛克，戒指争吵的另一方</td></tr><tr><td>朗斯洛特</td><td>夏洛克的小丑仆人</td><td>转投巴萨尼奥，替杰西卡传信</td></tr><tr><td>杜伯尔</td><td>夏洛克的同族朋友</td><td>带来女儿挥霍和安东尼奥遇难的消息</td></tr></tbody></table>
+<div class="lead">全剧五幕，发生在威尼斯和贝尔蒙特两个地方。下面照原剧顺序，讲借约、择婿、私奔怎样在法庭汇合，再讲戒指怎样把事情收尾。</div>
+<h3 class="marker">开场：一个说不清为什么忧郁的商人</h3>
+<p>剧本前面有一篇很短的导言，说这出戏有两个独立又互相照应的情节，题材来源多方，可能受到马娄《马耳他的犹太人》的影响。全书末尾另有十二条注释，涉及涅斯托、伊阿宋、迈达斯王、但尼尔等典故人名，只在读到相关处顺手翻看即可。正文从威尼斯的街头开始。</p>
+<p>第一幕第一场，安东尼奥一上来就说：“我不知道我为什么这样忧郁。”朋友萨拉里诺猜他是担心海上的货船，他不认，说买卖不全寄托在一艘船上。萨拉里诺又猜他在恋爱，他也否认。全剧没有给出他忧郁的原因。</p>
+<p>巴萨尼奥随后带来正事。他承认为了排场入不敷出，欠安东尼奥的债最多，现在想去贝尔蒙特追求富家嗣女鲍西娅，可惜没有足够的财力和其他求婚者匹敌。安东尼奥的全部财产都在海上，一时拿不出现钱，只答应用自己的信用去借。</p>
+<p>第二场换到贝尔蒙特。鲍西娅对侍女尼莉莎抱怨，一个活着的女儿的意志，要被一个死了的父亲的遗嘱钳制。遗嘱规定了金、银、铅三只匣子，谁选中藏有她小像的那一只，谁就能娶她。尼莉莎逐个报上求婚者的名字，有那不勒斯的亲王、巴拉廷伯爵、法国贵族勒·滂、英国男爵、苏格兰贵族和德国少爷，鲍西娅逐个点评。随后仆人来报，几位客人要来向她告别，另有摩洛哥亲王将到。</p>
+<p>第三场是全剧最紧要的契约。巴萨尼奥和夏洛克谈借钱，一开口就是“三千块钱，嗯？”“三个月为期”，由安东尼奥签借据。安东尼奥一到，夏洛克在旁白里说，他恨这个人，因为他是基督徒，更因为他借钱不取利钱，压低了放债人的利息。当面，夏洛克翻出旧账，安东尼奥骂他异教徒、杀人的狗，把唾沫吐在他的胡子上，用脚踢他。</p>
+<p>接着夏洛克换了口气，说愿意交个朋友，不要一个子儿的利息，只是“不妨开个玩笑”，约上写明，到期不还，就“在您身上的任何部分割下一磅白肉”。巴萨尼奥劝安东尼奥别签，安东尼奥说两个月之内就有十倍的钱进门，“再过两个月，我的船就要回来了”。夏洛克把它叫作“游戏契约”，转身去备钱。<span class="anchor">一磅白肉</span>就这样写进了借据。</p>
+<h3 class="marker">三只匣子与一次私奔</h3>
+<p>第二幕前半，贝尔蒙特迎来又一位求婚者摩洛哥亲王。鲍西娅受亡父遗嘱所限，选择只能依三只匣子。亲王决定试运气。</p>
+<p>威尼斯这边，夏洛克的小丑仆人朗斯洛特转投巴萨尼奥。他与老高波相认，巴萨尼奥答应收下他，并吩咐做制服。</p>
+<p>夏洛克的女儿杰西卡在给罗兰佐的信里表示愿意皈依基督教，做罗兰佐的妻子。假面舞会之夜，她男装站在上方窗口，递下匣子，说再去收拾些银钱带在身边，随罗兰佐走了。安东尼奥赶来通知，舞会取消，巴萨尼奥将上船。</p>
+<p>回到贝尔蒙特，摩洛哥亲王读完三只匣子上的题字。金匣写“谁选择了我，将要得到众人所希求的东西”，银匣写“将要得到他所应得的东西”，铅匣写“必须准备把他所有的一切作为牺牲”。他选了金匣，里面是一个死人的骷髅，空眼眶里塞着纸卷，开头就是<span class="anchor">“闪光的不全是黄金”</span>。他读完就告辞了。</p>
+<p>威尼斯街头，两个朋友转述夏洛克发现女儿出走后的叫喊：“我的女儿！啊，我的银钱！”还有两颗宝石，一袋袋封好的银钱。公爵去搜巴萨尼奥的船，已经迟了一步。转述中还提到英法之间的海峡里有一艘船出了事。第九场阿拉贡亲王选银匣，得到一个眯着眼睛的傻瓜的画像，遵守誓言离去。正说着，巴萨尼奥的先遣仆人到了。</p>
+<h3 class="marker">犹太人的独白与第三只匣子</h3>
+<p>第三幕第一场，传闻先后落实，说安东尼奥有一艘船在古德温沙滩出事。夏洛克此时骂女儿，咒安东尼奥，两个朋友拿他取笑。他对他们说起安东尼奥怎样羞辱他，理由只是他是个犹太人。接着是那段独白，<span class="anchor">“难道犹太人没有眼睛吗？”</span>他一路问到刀剑刺人会不会出血，推到“我们难道不会复仇吗”，其中有一句：“你们已经把残虐的手段教给我。”</p>
+<p>杜伯尔从热那亚回来，消息一条好一条坏。杰西卡在热那亚一个晚上花去八十块钱，还拿夏洛克的妻子莉莎送他的绿玉指环去换了一只猴子。听说安东尼奥又有一艘大船触礁，夏洛克说“谢谢上帝！”，随即嘱咐杜伯尔先去衙门打点，借约满期只剩半个月。</p>
+<p>第二场回到贝尔蒙特，鲍西娅想拖住巴萨尼奥，不让他立刻选，却不能违背誓言提示他。音乐响起，巴萨尼奥自言自语，外表常常骗人，黄金是迈达斯王的食物，白银是下贱的奴才，他选了铅。匣里是鲍西娅的小像，纸卷开头是<span class="anchor">“你选择不凭着外表”</span>。鲍西娅当场把自己和整座大宅献给他，给了他一枚指环，说他若让指环离身，就预示爱情的毁灭。巴萨尼奥回答，指环离开手指之日，就是他生命终结之时。葛莱西安诺趁机说他也想结婚，对象是尼莉莎，两对婚约同时定下。</p>
+<p>喜事刚办，安东尼奥的信到了，说船只全部遇难，借约已过期，只盼巴萨尼奥来见他一面。巴萨尼奥这才对鲍西娅承认，自己不但一无所有，还背着债。鲍西娅主张还六千块钱，甚至二十倍，把借约毁掉，要巴萨尼奥先结婚、再去威尼斯。</p>
+<p>第三场，狱吏押着安东尼奥走在街上，夏洛克一概不听，只说：“我一定要照约实行。”安东尼奥对朋友解释，公爵不能变更法律，威尼斯靠各国人通商，改了法律会让人怀疑它的法治。第四场，鲍西娅把家交给罗兰佐照管，打发鲍尔萨泽把信送到帕度亚，交给表兄培拉里奥博士，又对尼莉莎说，要扮成少年男子。第五场，朗斯洛特和杰西卡拿她的出身与改教拌嘴，罗兰佐出来收场。</p>
+<h3 class="marker">法庭：从慈悲到一滴血</h3>
+<p>第四幕第一场是全书最长的一场，在威尼斯法庭。公爵先劝夏洛克宽恕，夏洛克回答，他只能说“我欢喜这样”，对安东尼奥是久积的仇恨和深刻的反感。巴萨尼奥愿意还六千块钱，被拒；夏洛克还拿买来的奴隶作比，说这一磅肉是他出了很大代价买来的，拒绝了就是你们的法律根本骗人。</p>
+<p>鲍西娅扮成博士，由扮书记的尼莉莎陪同入庭。她先说“按照威尼斯的法律，你的控诉是可以成立的”，随后劝他慈悲：“慈悲不是出于勉强，它是像甘霖一样从天上降下尘世。”夏洛克只要求法律允许照约行罚。夏洛克大为称赞，把她比作再世的但尼尔。</p>
+<p>她让他拿出借约，又说三倍的钱可以收下，夏洛克不肯。她确认约上订定的惩罚有效。安东尼奥对巴萨尼奥说，替你还债的人是死而无怨的。随后她指出这约上并没有允许取一滴血，只写明“一磅肉”，流下一滴基督徒的血，土地财产要全部充公。接着是那句<span class="anchor">“不准流一滴血，也不准割得超过或是不足一磅的重量”</span>，差一根汗毛就要抵命。</p>
+<p>夏洛克改口要三倍的钱，要拿回本钱，都被拒绝，他已当庭拒绝过，除了冒着生命的危险割肉，不能拿一个钱。葛莱西安诺在旁边反复学着夏洛克的话，喊“一个再世的但尼尔”。鲍西娅又援引另一条法律，异邦人企图直接或间接谋害公民，财产一半归被谋害者，一半入公库，性命听公爵处置，现在他正落入此条。</p>
+<p>公爵当庭饶了他的死罪。安东尼奥提出两个条件，夏洛克须立刻改信基督教，并写下文契，死后全部财产传给女婿罗兰佐和女儿。财产各份额的说法在原文里有叠加，这里不细分。夏洛克答：“我满意。”随即借口身体不适，退庭。剧本没有演出他签字和受洗的过程，第五幕只称文契是他亲笔签署。</p>
+<p>法庭散后，巴萨尼奥想把三千块钱酬谢博士。博士不收，只要安东尼奥的手套，和巴萨尼奥手上的指环。巴萨尼奥说，这是妻子给的，叫他发誓不能送人。安东尼奥劝他，让对方拿去吧，巴萨尼奥才让葛莱西安诺追上去送了。第二场里，鲍西娅收下戒指，托人带文契去找夏洛克，尼莉莎则在旁边悄悄说，她要试着把自己丈夫的指环也取下来。</p>
+<h3 class="marker">月夜、戒指与好消息</h3>
+<p>第五幕在贝尔蒙特的月夜。罗兰佐和杰西卡一句接一句，回忆古代情人的典故。随后鲍西娅和尼莉莎先回到家，巴萨尼奥、安东尼奥与葛莱西安诺随后到达。</p>
+<p>葛莱西安诺和尼莉莎先吵起来，为了那个刻着<span class="anchor">“爱我毋相弃”</span>的不值钱的指环。巴萨尼奥也因指环受到鲍西娅责问，说是送给了救命的法学博士。安东尼奥提出再立一张契约，把自己的灵魂作担保，保证巴萨尼奥不再背信，鲍西娅便把指环交给他转给巴萨尼奥。巴萨尼奥一看，正是自己送出去的那一枚。</p>
+<p>鲍西娅说：“凭着这个指环，那博士已经跟我睡过觉了。”尼莉莎也说书记和她同过床。鲍西娅随即拿出培拉里奥的信，说那位博士就是她，书记就是尼莉莎，她出发后才动身，回家还没有多久。她又告诉安东尼奥一个意外的好消息：“您有三艘商船，已经满载而归。”夏洛克亲笔签署的授产文契也在这时交出，使罗兰佐与杰西卡在他死后得到全部遗产。</p>
+<p>葛莱西安诺念了收尾的诗句，戏就结束在这里。剧本没有写夏洛克退庭以后的事。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">这一部分讲三个意思。前两个是剧里反复说出口的，第三个是全剧的结构本身在指向的东西，这一个属于一种读法，我会标明。</div>
+<h3 class="marker">一、契约和法律的字面，既能杀人，也能救人</h3>
+<p>作者把这个意思放在第一幕第三场和第四幕第一场，首尾呼应。夏洛克提出<span class="anchor">“在您身上的任何部分割下一磅白肉”</span>时，自己称之为“游戏契约”，白纸黑字，只写了肉。到了法庭上，鲍西娅扮的博士先说“你的控诉是可以成立的”，随后指出：<span class="anchor">“这约上并没有允许你取他的一滴血，只是写明着‘一磅肉’。”</span>同一张纸，先是夏洛克的武器，后来成了他的绊索。</p>
+<p>白话讲，就是法律和契约只认字面，谁把字面读得更死，谁就能赢，也可能输。夏洛克一开始要的正是字面的公道，他在庭上说，若是不准他，“你们的法律根本就是骗人的东西”。博士顺着他的逻辑走，把他自己要的字面还给他，连他改口只要本钱，也被一句“他已经当庭拒绝过了”挡回去。作者没有在这里评判谁对谁错，只是让读者看清，字面公道一旦被当作唯一的尺子，它不认人。</p>
+<p>这一点站得住，因为安东尼奥在第三幕第三场早就替它做了注脚，公爵不能变更法律，否则各国商人对威尼斯的法治会失去信心。法律的硬，是威尼斯赖以通商的东西，也就是后来套住夏洛克的东西。第一部分讲过，博士接着又援引异邦人谋害公民的条款，那同样是字面，只是换了一边在用。要留意的是，剧本只呈现了博士按威尼斯法律作出的解释，没有替这一判法的是否公正下结论。</p>
+<h3 class="marker">二、宽恕被一再提起，落实时却附带了条件：这是一种读法</h3>
+<p>这个意思最明白地写在博士的那段话里：<span class="anchor">“慈悲不是出于勉强，它是像甘霖一样从天上降下尘世。”</span>她还说慈悲“比皇冠更足以显出一个帝王的高贵”。导言也说，作者似乎通过鲍西娅宣扬了基督教义中的宽恕原则，这里用的是“似乎”，我也跟着留一点余地。</p>
+<p>这个意思用白话讲，是人人都需要被宽恕，所以人人都该宽恕别人。可是看剧里谁做到了，答案有些尴尬。夏洛克拒绝了，他说自己只是“我欢喜这样”，并说出<span class="anchor">“久积的仇恨和深刻的反感”</span>。可劝他慈悲的一方，在他败诉之后又如何？公爵说“自动饶恕了你的死罪”；安东尼奥随后提出，免予没收的一半由他接管，另加改信基督教和立遗产文契两项条件。夏洛克回答“我满意”，借口不舒服退庭。</p>
+<p>所以读到这一层，我的感觉是宽恕被说得很高，落到实处却显得很窄，这只是一种读法。导言说当代评论对夏洛克日益倾向给予一定同情，又强调这同情和理解是有限度的。这是导言的话，我只当它是一种评价，不当作剧本的唯一读法。能确定的是，公爵赦免死罪之后，安东尼奥另提了改教与立文契两项条件。</p>
+<h3 class="marker">三、外观靠不住：这是一种读法</h3>
+<p>第三个意思作者没有集中说破，但全剧的几个关键处都指向它，所以我把它列出来，并说明这是推断。最直接的明文在三匣上。摩洛哥亲王选金匣，得到骷髅和<span class="anchor">“闪光的不全是黄金”</span>；阿拉贡亲王选银匣，得到傻瓜的画像；巴萨尼奥选铅匣，读到的是<span class="anchor">“你选择不凭着外表”</span>。</p>
+<p>把这个意思从匣子里拿出来，还能在别处找到影子。鲍西娅和尼莉莎扮成博士与书记，外观是男人，里面是妻子；第五幕的戒指，最该守住的信物，竟被送到了她自己手里。这几处互相呼应，所以我认为，作者要读者习惯一件事，看一个人、一份文书、一只匣子，先别急着信它的表面。</p>
+<p>但这一读法有边界。正文没有说鲍西娅的父亲为什么设下三匣，只有尼莉莎说老太爷“德高望重”“必有神悟”，所以我不会替他补动机。我也不把这一条说成作者的定论。它只是我从匣子文字和几处错位里读出来的一条线。讲宽恕的那一层同样只是读法，只有契约字面那一层，是剧中人物明明白白说出来的。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">第一部分按顺序讲了全剧的走向，这里回头挑三处，慢一点看。一处是法庭上把契约字面翻转过来的那几句话，一处是三匣择婿里最让人记住的骷髅，一处是第三幕里那段犹太人的独白。</div>
+<h3 class="marker">一、法庭上的两个“只是”</h3>
+<p>这一处在第四幕第一场。鲍西娅扮成博士，先劝慈悲，被拒，又当着众人确认契约有效，连称肉要割在“胸部”，还问天平带来没有。夏洛克一路赞她“好一位优秀的青年”，刀已经磨好。就在他说“来，预备！”的时候，她才开口：“且慢，还有别的话哩。这约上并没有允许你取他的一滴血，只是写明着‘一磅肉’。”</p>
+<p>好处先在顺序。她没有一上来就说契约有毛病，先替夏洛克把路一步步铺平，她说法律许可，法庭判给，连伤口怎么处理都问过，约上没写，他自己也承认“找不到”。等到他完全站在字面一边，她再用同一把尺子量回去。他在庭上说过，拒绝他“你们的法律根本就是骗人的东西”，现在轮到这条话落在他自己身上。</p>
+<p>再看她接着说的：“不准流一滴血，也不准割得超过或是不足一磅的重量。”后面还跟着“一根汗毛之微”。这几句没有一个字谈宽恕，全是夏洛克自己最爱的那种精确。葛莱西安诺在旁边反复喊“一个再世的但尼尔”，把夏洛克早先称赞她的话原样还给他。台上的人没有提高声音，戏剧效果却全在这里。</p>
+<p>还有一个小细节值得留意。夏洛克发现不对，马上改口：“难道我不能单单拿回我的本钱吗？”她答：“他已经当庭拒绝过了。”六千块钱，他自己当众不要，此刻想要也来不及。一个人亲口说过的话，在这一场里被一句一句记着，没有一句落空。</p>
+<h3 class="marker">二、骷髅里的纸卷</h3>
+<p>第二幕第七场，摩洛哥亲王选匣。他把三只匣子上的字读了一遍，铅匣吓人，银匣说“所应得的东西”，他掂量自己配不配，最后选金匣，理由是鲍西娅被全世界渴望，她的小像怎么会放在比金子低的匣子里。这一大段推理其实很合情理，一步一步都站得住，只是前提错了。</p>
+<p>金匣一开，是“一个死人的骷髅，那空空的眼眶里藏着一张有字的纸卷”。纸卷头一句是：“闪光的不全是黄金。”接下去有“蛆虫占据着镀金的坟”，末了劝他“冷却这片心”。亲王读完只说一句“真的是枉费辛劳”，便告辞，没有争辩。</p>
+<p>这里好在把箴言放进了一件具体的东西里。一句“金玉其外”的老话，若只是挂在墙上，没人记得；放进骷髅的眼眶，亲王先看见死人，再读到劝告，顺序是倒过来的，吓一跳之后才听进去。后面阿拉贡亲王开银匣，是“一个眯着眼睛的傻瓜的画像”，同样先见其物，再读其诗。巴萨尼奥选铅匣时，说的几乎是同一个意思，外观往往和事物本身不符。纸卷对他的第一句是“你选择不凭着外表”，前两位的失败，就是为这句话铺的路。</p>
+<h3 class="marker">三、“难道犹太人没有眼睛吗”</h3>
+<p>第三幕第一场，萨莱尼奥和萨拉里诺正拿他女儿私奔的事取笑，问他听说安东尼奥海上的损失没有。萨拉里诺追问，你不会真要他的肉吧，有什么用？夏洛克答：“拿来钓鱼也好，即使他的肉不中吃，至少也可以出出我这一口气。”随后才是那段话：“难道犹太人没有眼睛吗？难道犹太人没有五官四肢，没有知觉，没有感情，没有血气吗？”</p>
+<p>这段话的结构很清楚。前半是一连串反问，从眼睛、食物、冬夏冷热，推到“你们要是用刀剑刺我们，我们不是也会出血的吗”，听起来句句在争做人的资格。可是问到“我们难道不会复仇吗”，语气就变了，后面两句是对称的，基督徒欺侮犹太人，犹太人该怎样？“报仇呀。”最后落在：“你们已经把残虐的手段教给我，我一定会照着你们的教训实行，而且还要加倍奉敬哩。”</p>
+<p>好就好在，这段话既给了他理由，又让他用这个理由走向更坏的地方。听的人同情他受过的唾沫和脚踢，同样也听见了他把同情当作报复的凭证。导言说对他的同情和理解“是有限度的”，大概就是指这样的地方。他前一刻还在为女儿和金刚钻哀号，后一刻听到杜伯尔报来安东尼奥的船触礁，连声说“谢谢上帝”，紧接着又为女儿一晚花去八十块钱叫苦。同一个人在同一场里，从受害者变成追债人，剧本没有替他解释，只让他自己说。</p>
+<p>把三处放在一起看，它们都靠先让人信、再翻过来这一手。法庭是先让夏洛克信了字面，匣子是先让亲王信了推理，独白是先让观众信了公道，再看那公道用到哪里去。读的时候不妨慢一点，停在每一处转弯的那一句上。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>我的看法</h1>
+<div class="lead">这一部分只说我自己的判断，哪里被剧本说服，哪里留着疑问，哪几场值得先读。</div>
+<p>我被说服的地方，是法庭戏的写法。鲍西娅先劝慈悲，被一句“我只要求法律允许我照约行罚”挡回，才转到法律字面。她抓住的是契约自己的措辞，约上只写“一磅肉”，没有写血，所以才有“不准流一滴血”。这个反制有依据。我也被夏洛克那段独白说服，他把眼睛、五官、血气一项项列出来，最后落在“你们已经把残虐的手段教给我”。这句话让他的复仇有了来历，不再只是贪财。</p>
+<p>我存疑的地方有三处。第一，夏洛克提约时说“开个玩笑”“一片好心”，旁白里却说恨安东尼奥。正文没有交代他一开始是否想取命，所以我不替他定论。第二，法庭上的转折来得很快。鲍西娅先承认约有效，后引异邦人谋害公民的条款，夏洛克按约要割肉，随即被判落入该条。这是剧本给的法律，我不敢说它公正，也不敢说它不公正。第三，夏洛克退庭前只答了一句“我满意”，之后他是否签字、是否受洗，剧本都没有演。</p>
+<p>作者省略的东西也在这里。鲍西娅的父亲为什么设下三匣，没有交代。安东尼奥为什么忧郁，也始终没有答案，剧本开场就是它，到结尾商船平安到港，忧郁也没有谁来解释。第五幕的喜剧收尾热闹，戒指之争的笑声里，文契只被当作好消息交代，没有再回头谈夏洛克的处境。我读到这里觉得轻快，同时觉得有点不对劲，这只是我的读后感受。</p>
+<h3 class="marker">哪几场值得读</h3>
+<p>时间紧，就读三处，第一幕第三场的立约，第三幕第一场的独白，第四幕第一场的法庭。这三场把全剧最硬的东西都放在了台面上。第二幕第七场和第九场的开匣段落短，好读，适合顺手翻。第二幕第二场、第三幕第五场两处小丑的段落偏插科打诨，赶时间可以略读。导言和注释可以最后翻，导言里说同情夏洛克也有限度，这个提醒我觉得有用。</p>
+<p>这本书适合想弄清“一磅肉”的人，也适合愿意在喜剧结尾多停一会儿的人。只想读一个轻松爱情喜剧的人，也能读，但会漏掉法庭之后的余味。</p>
+<div class="facts-boundary"><p>本篇所述剧情、台词与场次均出自原书正文，引文均可在文本中查到。</p><p>本版为译林出版社2018年1月版，ISBN 9787544768177，版权页没有署译者，译者一项查不到。</p><p>关于夏洛克的居心、鲍西娅判词的公正与否，原书没有给出定论，本篇只写了读后的疑问，没有当作事实。</p><p>导言的评价只作为一种读法引用，不代表剧本给定的唯一读法。</p></div>
+</div>
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《威尼斯商人》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%A8%81%E5%B0%BC%E6%96%AF%E5%95%86%E4%BA%BA#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>

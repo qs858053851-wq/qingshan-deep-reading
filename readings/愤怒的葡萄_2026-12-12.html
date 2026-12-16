@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>愤怒的葡萄 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   愤怒的葡萄";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%84%A4%E6%80%92%E7%9A%84%E8%91%A1%E8%90%84#catalogue" title="把《愤怒的葡萄》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+
+<div class="cover">
+  <div>
+    <div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div>
+    <div class="cover-title">愤怒的葡萄</div>
+    <p class="cover-sub">一家佃农被拖拉机赶出俄克拉何马的土地，挤上一辆旧卡车向西，路上死了两位老人、散了两个人，到加利福尼亚还是没有活路。</p>
+  </div>
+  <div class="cover-meta">
+    <p><strong>著者</strong>约翰·斯坦贝克（John Steinbeck）</p>
+    <p><strong>译者与版本</strong>胡仲持 译｜上海译文出版社｜1939年｜ISBN 查不到</p>
+    <p><strong>解读</strong>青山 · 深度阅读 · 2026-12-12 修订</p>
+  </div>
+</div>
+
+<div class="toc">
+  <h2>目 录</h2>
+  <div class="toc-list">
+    <a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">乔德一家从尘暴中的俄克拉何马出发，穿过六十六号公路和沙漠，在加州的农场、营地和洪水里一路失去亲人</span></a>
+    <a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">土地变成账目、愤怒是一笔被克扣的账、穷人之间的接济是唯一没垮的东西。</span></a>
+    <a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">陆龟过路、小店里的两块薄荷糖、妈与铁皮火炉边的孩子们三处细节，看这本书怎样用小物件把大处境写透。</span></a>
+    <a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">被说服之处、存疑之处，哪些章值得读，以及这本书适合谁。</span></a>
+  </div>
+</div>
+
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<div class="primer"><p><strong>三十秒版本：</strong>1930年代，尘暴毁了俄克拉何马的庄稼，银行和公司用拖拉机把佃农赶出土地。刚假释出狱的汤姆回到老家，随乔德一家挤上一辆旧卡车西迁。路上爷爷、奶奶先后死去，诺亚、康尼离开，到了加利福尼亚，工钱一降再降。凯西被打死，汤姆为他报仇后躲藏。结尾洪水淹没住处，萝撒夏产下死胎，随后给一个快饿死的陌生人喂奶。</p><p><strong>读法：</strong>想先读故事，就读第一、二、四、十、十三、十八、二十二、二十六、三十章。夹在中间的短章写的是公路、旧车场、胡佛村和摘果工，它们交代乔德一家为什么走投无路，要连着前后章一起看。</p></div>
+<table class="cast"><thead><tr><th>人物</th><th>身份和关系</th><th>在书里做了什么</th></tr></thead><tbody><tr><td>汤姆</td><td>乔德家次子，假释出狱</td><td>回家后随家人西迁，最后走上凯西的路</td></tr><tr><td>凯西</td><td>前牧师，不是乔德家亲戚</td><td>随乔德家同行，在加州组织罢工，被打死</td></tr><tr><td>妈</td><td>乔德家的主妇</td><td>全家真正的决策者，一路分饭，挡住拆散一家人的主意</td></tr><tr><td>爸</td><td>乔德家的家长</td><td>话越来越少，渐渐让位给妈</td></tr><tr><td>爷爷、奶奶</td><td>爸的父母</td><td>爷爷死在路上，奶奶死在沙漠之后</td></tr><tr><td>诺亚、奥尔</td><td>汤姆的哥哥和弟弟</td><td>诺亚在河边离去，奥尔管车，后来留下守车</td></tr><tr><td>约翰</td><td>爸的兄弟</td><td>独居的鳏夫，背着一桩自认的罪过</td></tr><tr><td>萝撒夏、康尼</td><td>汤姆的妹妹和她的丈夫</td><td>萝撒夏怀着孩子，康尼半路离去</td></tr><tr><td>露西、温菲尔德</td><td>汤姆的妹妹和弟弟，两个孩子</td><td>一路在车顶上看世界</td></tr></tbody></table>
+<div class="lead">按乔德一家的路线讲，先是土地被收走，再是上路，然后是沙漠和加州，最后是洪水。夹在中间的几章写别人和整个州的情形，每一处都对应着这家人走到的那一段路。</div>
+<h3 class="marker">一、尘暴与回家</h3>
+<p>故事从尘暴开始。五月下旬，<span class="anchor">俄克拉何马</span>的红土地和灰土地上，玉米被太阳烤得发黄，风把尘土卷上天，夜里连星光都透不下来。人们躲在屋里，用布塞住门缝。风停以后，男人们站在篱笆边看着枯死的玉米，女人和孩子偷偷看他们的脸。男人们的脸变得发狠，女人们才放心。这一章写的是一个地方的灾，还没有出现具体的人。</p>
+<p>第二章里，汤姆搭上一辆红色运货卡车。司机一路盘问，汤姆索性说了，他在麦卡莱斯特坐过牢，因凶杀判七年，不喝酒，坐了四年就假释了。第三章写一只陆龟横穿公路，被卡车撞翻，翻过来以后背着一根野燕麦的种子继续往西南爬。这只龟后来汤姆又捡到、又放走，它始终朝同一个方向走。</p>
+<p>第四章，汤姆在一棵柳树下遇见凯西。凯西从前是牧师，已经不再传道，他想出一个道理，说也许人们共有一个“大灵魂”。两人一起往汤姆家走，到了第六章才看见房子被撞塌了一角，屋里空无一人。缪利从棉花地里走来，他是附近唯一没走的人，只带着一条麻袋，里面装着他下套捉到的兔子。他告诉汤姆，一家人搬到了约翰叔叔那里。汤姆和凯西吃了烤兔，夜里躲开了警察的车灯。</p>
+<h3 class="marker">二、拖拉机和空房子</h3>
+<p>第五章倒回头讲土地怎么没的。业主的代理人开着紧闭车窗的汽车来，对蹲在地上的佃户说，这块地归银行，银行“必须”怎样，“非”怎样不可。佃户问银行里是谁，得到的回答是银行是个怪物，算不上人。拖拉机随后开来，一台顶十几户人家，驾驶员戴着风镜和防沙面具，一天挣三块钱，直线碾过院子，把房角撞倒。有人举着来复枪站在后面，枪打不到任何人。</p>
+<p>第十一章写这些房子空了以后的样子，门被风吹得来回摆，野猫钻进屋，蝙蝠倒挂在椽子上，木瓦被风一块块掀掉。这一章里一个人也没有，只有房子慢慢裂开。</p>
+<h3 class="marker">三、卖掉一切，装上卡车</h3>
+<p>第七章是旧车场，销售员教同伴往坏了的齿轮箱里撒锯末，把破车说成能再跑五万英里，再拿合同把买主套住。这些车和人，就是乔德家后来坐的那种车和遇到的那种人。第八章里，汤姆走了一夜到约翰叔叔家，妈正在煎肋条肉，看见他时手里的叉子掉在地上。爷爷奶奶、诺亚、奥尔、孩子们都在，萝撒夏已经嫁给康尼，怀着孩子。大家用七十五块买了一辆哈得逊旧车，把车身改成卡车。</p>
+<p>第九章写别家怎样变卖农具，把带不走的东西烧掉。一个买主买走了两匹栗色马，也买走了卖主女儿给它们编的花结。第十章，一家人把全部东西卖了十八块，宰了两口猪腌好，装车。开家庭会议时妈说，乔德家从来没拒绝过借宿的人，所以凯西可以同去。爷爷临走时不肯上车，他们给他喝了掺药酒的咖啡，趁他睡着抬上了车。</p>
+<h3 class="marker">四、六十六号公路和路上死去的人</h3>
+<p>第十二章写公路。<span class="anchor">六十六号</span>是逃荒的主路，书里说在这条公路上逃荒的有二十五万人，旧汽车有五万辆。人们一路听着发动机的响声，怕零件坏了，怕车胎磨破，买零件时被人加价。后座上的丹尼一直在要水喝。</p>
+<p>第十三章，爷爷在路上中风，被一对借给他们帐篷的夫妇安顿下来，临死前奶奶逼凯西祷告，他勉强念了几句。他们没钱请人安葬，就在路边挖了坑。汤姆在一张从《圣经》衬页上撕下的纸上写下姓名，写明这是个中风而死的老人，不是被人杀害的。放进一只水果罐头，埋在他身边，并把坟头铺平，免得被人发现。</p>
+<p>十四章是一段议论，说“我”怎样变成“我们”。十五章写路边的饮食店。一个男人想买面包，只肯付一毛钱，店员梅伊嫌他寒酸，旁边的卡车司机却多留了钱。十六章，卡车轴承烧坏，汤姆想留下和凯西修车，让大家先走。妈拿出铁扳手，说除非打她，否则一家人不能拆散。汤姆让了步，后来在废车场找到零件，自己修好。</p>
+<h3 class="marker">五、沙漠和加州</h3>
+<p>十七章写停宿场。路上的人们每到傍晚就聚成一个临时的世界，二十家变一家，有规则，有惩罚，也有人弹六弦琴。十八章，诺亚在科罗拉多河边说，他不打算再往前走，要顺河走下去，说完就走了。一家人当晚过沙漠，奶奶在车上死去。妈一直瞒着，用身体挡着尸首，熬过检查站的盘问，过了沙漠，妈才告诉大家奶奶已经死在车上，说<span class="anchor">一家人要过沙漠呀</span>。看见山下大平原时，她说可以把奶奶葬在一个绿油油的地方。</p>
+<p>十九章写加州的来历，从墨西哥人手里夺来的土地，几代人以后只剩买卖，农场越来越大。逃荒的人到了这里，被叫作<span class="anchor">俄克佬</span>，住进河边的<span class="anchor">胡佛村</span>。二十章，乔德一家在贝克斯菲尔德把奶奶埋进贫民公墓，住进胡佛村，听到一个小伙子说北边也许有工作。当地人说，叫他们去，不过是为了压低工资。警察朝帐篷开枪，凯西替汤姆顶了罪，被带走。当晚有人要放火烧营地，一家人开着车连夜离开，康尼也在这一夜走了，说是往南去。</p>
+<p>二十一章没有乔德家，只写流民被镇子武装起来防着，工资越压越低，饥饿的人开始酝酿愤怒。</p>
+<h3 class="marker">六、政府营地</h3>
+<p>二十二章，一家人找到青草镇的官办收容所。这里有热水、淋浴、抽水马桶，有自己选出来的委员会，警察没有拘票不能进来。妈洗了澡，头一回觉得像个人。汤姆在附近挖沟，干了几天，雇主悄悄告诉他，农场主们打算在星期六的舞会上制造斗殴，好叫警察进来。二十三章写流民自己找乐子，有说书，口琴，六弦琴，提琴。二十四章，舞会开始前，委员会早已派人防备。三个来捣乱的外人被轻轻带出去，没有流血，警察在大门外等了一阵，没找到借口。</p>
+<p>二十五章再退出来讲全州，果树、葡萄、橙子都长得好，价钱却低，人们把火油浇在橙子上，把土豆倒进河里，把猪杀了埋掉。书里写人们静静站着看，“饥饿的人眼里闪着一股越来越强烈的怒火”。这一章里反复出现的东西是<span class="anchor">葡萄</span>，它在这里先熟，再烂。</p>
+<h3 class="marker">七、胡珀农场，凯西之死，汤姆藏起来</h3>
+<p>二十六章，营地住满了人，乔德家找不到活，吃了一个月煎面团。妈逼着男人们商量，大家定下往北去找活。路上一个穿便服的人拦住他们，说胡珀农场摘桃，五分钱一箱。到了才发现大门里面有持枪的看守，外面有一群人在吼，他们被警察领进来，才知道里面的人是罢工者。头一天，一家人摘了二十箱挣一块钱，妈到农场的铺子里买碎牛肉、面包、土豆，价钱比镇上贵，铺子里的矮个子店员偷偷自己掏钱，给了她一毛钱的糖。</p>
+<p>当天夜里汤姆溜出去，在桥下的帐篷里遇到凯西。凯西说，罢工的人本来是来摘五分钱一箱的，后来变成两分半，才不干，现在乔德家摘的五分，就是被拿来压罢工。汤姆答应回去告诉大家。话没说完，一群人拿着铁锹把追来，凯西说“你们不知道自己干的是什么事”，被一棍打碎了头。汤姆夺过木棒，把打人的人打倒，自己头上也挨了一下，逃进田野。天亮时他回到棚屋，脸肿着，鼻梁打破。他自己说不知道那人死了没有，说“但愿我打死了那个王八蛋”。妈用两张床垫把他藏在卡车里，一家人当夜离开。</p>
+<h3 class="marker">八、棉花，洪水，仓棚</h3>
+<p>二十七章写摘棉工的账，第一遍八毛一百磅，第二遍九毛，袋子一块钱，要从头一回摘的一百五十磅里扣。过磅常有争吵。二十八章，乔德家住进河边一排卸了轮子的红色货车，每天晚上都能吃上肉。汤姆躲在河边的野黑莓丛里，妈每天送饭。露西跟别的孩子打架时说漏了嘴，说她哥哥杀了人。妈当晚去找汤姆，给了他七块钱，让他走远些。汤姆说，他想到凯西的话，凡有饥饿的人为吃饭斗争的地方，都有他在场。妈听着，没有全懂。同一章里，奥尔和一个叫阿琪的姑娘打算结婚。</p>
+<p>二十九章写雨。山里的水涌下来，帐篷和汽车泡在泥里，没有活可干，没有救济，肺炎和麻疹开始流行。三十章，乔德家的货车被水围住，一家人和邻居拼命筑堤，被一棵倒下的白杨冲垮。萝撒夏在车里早产，婴儿生下来就是死的，约翰叔叔把装着它的苹果箱放进急流。水涨到车里，一家人搭起台子，后来妈带着萝撒夏、孩子们和两个男人往高处走，奥尔留下看车。他们在雨里找到一间仓棚。</p>
+<p>仓棚里躺着一个快饿死的男人，身边守着他的儿子。孩子说，父亲六天没吃东西了，把食物都给了他。妈看看萝撒夏，萝撒夏说“行”，请大家都出去。她裹着被子，走到那个男人身边躺下，给他喂奶，说：“你得吃一点才行”书在这里结束，没有交代那个男人后来怎样，也没有交代汤姆在哪里。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">前面讲的是乔德一家走了什么路。作者借这条路想说的三个意思，其中第三条最后落在妈和罗撒香的两个动作上。</div>
+<h3 class="marker">一、土地被抽象成账目，种地的人就成了随时可以赶走的人</h3>
+<p>作者在第五章把这个意思说得最明白。业主代理人坐在汽车里，一口一个“银行”“公司”，说它们“必须”“要想”“坚持要”，像是一个有思想的怪物。佃户问该找谁算账，得到的回答是银行也是奉东部的命令。作者让这条责任链一路推上去，每个人都有理由，没有一个人要负责。</p>
+<p>白话讲就是，当土地只剩一张写着数字的文契，种地的人再有汗水也没有分量。佃户的话很朴素：“地是我们量出来的，也是我们开垦出来的。”拖拉机司机说得同样朴素，他一天挣三块钱，要养孩子。两边都没有错，错的是这个把人隔开的安排。第五章里那个司机戴着风镜和橡皮面具，作者说他看不见土地的真面目，嗅不出土地的真气息。人和土地的关系被切断了，剩下的只有数字。</p>
+<p>这个意思站得住，因为前面讲过的事一件接一件在验证它。<span class="anchor">拖拉机</span>碾过院子的是别人的家，乔德家一年之内卖光了东西，换回一辆旧卡车，第十章里农具马匹只卖了十八块钱。到了加利福尼亚，第十九章写大农场主连自己的地都不去看，只在纸上经营，罐头厂的老板反过来压低水果收购价。土地归了账本，种地的人到哪里都是外人。</p>
+<h3 class="marker">二、愤怒是一份被反复克扣的账</h3>
+<p>书名里的“愤怒”，作者没有当成脾气来写。第二十五章写橙子浇火油、土豆抛进河、猪杀了埋掉，看守站在岸上，不让饥饿的人打捞。那一章的结尾是：“饥饿的人眼里闪着一股越来越强烈的怒火。愤怒的葡萄充塞着人们的心灵，在那里成长起来，结得沉甸甸的，准备着收获期的到临。”葡萄在这里是记账的东西，一年一年往上加。</p>
+<p>这份账具体到什么程度，看第二十六章和第二十七章就知道。摘桃的工钱从五分降到两分半，摘棉第一遍八毛一百磅，第二遍九毛，袋子一块钱要从头一回摘的分量里扣，磅秤时对时不对。这些数字一笔一笔记在穷人头上，作者让它们反复出现，读者读到后面会自己在心里算。我读到汤姆那句话时觉得顺理成章，他说，凡有饥饿的人为吃饭而斗争的地方都有他在场，作者先让读者看完这些账，再让汤姆说出这句话。</p>
+<p>这样读，作者要说的是怒火有来历。第二十九章洪水后，男人们从仓棚里走出来，女人们盯着他们的脸，看他们是不是泄了气。书里的说法是恐惧只要变成了愤怒，人就不会泄气。这一条是作者明说的，译本序也把它当作全书的力量来源。</p>
+<h3 class="marker">三、穷人之间的接济是唯一没有垮掉的东西</h3>
+<p>第三个意思散在全书各处，却在结尾收成了一个动作。第十四章作者直接讲了道理，一个人失去土地是“我”，两个蹲在干水沟边分享一锅肋条肉的人，就从“我”变成了“我们”。这一章的口气近乎宣言，作者说这里有会爆炸的东西。</p>
+<p>书里的证据比宣言多得多。第十七章里二十家人在夜里变成一家，孩子成了大家的孩子。第十三章借帐篷的是赛莉，自己病重，还帮着给陌生的老人装殓。第十五章里卡车司机把半块钱放在柜台上，说都是些薄荷糖，不用找。第二十章胡佛村有人把小银币堆在死孩子的帐篷前。妈的那句话最直白：“你如果遇到困难或者受了委屈，你就找穷人去。除了穷人，谁也帮不了你的忙。”</p>
+<p>结尾的喂奶是这些动作的最后一个。罗莎夏刚生下死胎，自己也虚弱，对一个快饿死的陌生男人说“你得吃一点才行”。书在这里停笔，没有写那个男人后来怎样。我的读法是，作者把全书的重量都压在这个动作上，不给任何解释，也不给任何保证。这是一种读法，它承认接济救不了所有人，但这是账本之外唯一还在流动的东西。</p>
+<p>三个意思合起来，是一个因果。土地变成账目，人被赶上路，账越记越长，怒火越烧越旺，而在这一路上，让人没有垮掉的只有彼此。前面妈那一次拿铁扳手不让全家拆散，也是同一件事。作者想要读者记住的，是人为什么愤怒，以及愤怒的人靠什么活下来。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">下面挑三处。它们都是小场面，没有一处在讲道理，却把全书的分量压在了几件具体的东西上。</div>
+<h3 class="marker">一、第三章：一只陆龟过公路</h3>
+<p>第三章只有一页多，跟乔德一家毫无关系。一只陆龟从路边草丛爬向公路，要先爬上一道四英寸高的混凝土路肩。它的后腿把甲壳往上拱，前爪够不着，退下来再拱，最后“前半截向下一扑”，上了路。一只红蚂蚁钻进甲壳，被缩回的腿夹死。龟身上还缠着一根野生燕麦的梢头。</p>
+<p>接下来有两辆车经过。开轿车的女人看见它，急转方向盘避开，车轮腾空一瞬又落回路面。开轻便卡车的司机看见它，却故意兜过来撞，车轮擦着甲壳边缘，把它像弹圆片那样弹了出去。书里写它“脊背着地仰卧着”，四条腿在空中乱抓，终于抓住一块石头，“砰地一声翻正了”。那根燕麦的种子落了地，龟爬下路坎，甲壳拖带的泥土盖住了种子。</p>
+<p>这一章好在不下任何结论。同一条路上，有人让，有人撞，龟只管往前走，还顺手把种子种下了。读者往后会在乔德一家身上反复看到同样的事，遇到好心人，遇到恶意的人，翻倒了再爬起来，一路播下一点什么。第四章汤姆捡起这只龟，打算带给小弟弟，龟在他腋下不停地挣扎；到第六章他把它往屋底下一推，它又照原来的方向爬，“直往西南方向爬”。龟始终朝一个方向走，那也是全家的方向。</p>
+<h3 class="marker">二、第十五章：公路边小店里的一毛钱面包</h3>
+<p>第十五章写的是<span class="anchor">六十六号公路</span>边上一家小饮食店。女招待梅伊对开大汽车的人不放在眼里，对卡车司机却格外热络。一辆旧纳喜车停下来，车主是个黑头发、尖脸的男人，说话带着“不变的自卑口吻”，要买面包。梅伊说店里的面包是做三明治用的，一个一毛五，不卖。男人说，能不能帮帮忙，给他切一毛钱的。厨师奥尔在后面粗声说：“见鬼，梅伊。你把这个面包给他们吧。”梅伊终于把整个面包推过柜台。</p>
+<p>男人从长皮钱包里摸出镍币，带出了一分钱。他看见两个孩子盯着糖果柜里条纹的薄荷糖，便问：“那种糖是一分钱一块的吗，小姐？”梅伊说，不是，那是一分钱两块的。他买了两块，每个孩子拿一块，“垂在身边，看也不看”。男人一走，两个卡车司机里的大汉说，那不是一分钱两块的糖呀，又说，那是五分钱一块的糖呀。梅伊发火，说跟他有什么相干。两人在柜台上各放下一个银币，转身就走，说“去你的吧”。梅伊拿着钱喊找零，人已经开车走了。她轻声叫奥尔来看那两块半元银币，最后只说了一句，卡车司机。</p>
+<p>好处在于每个人都没把话说破。男人不抱怨，只是算账；孩子不敢伸手，只是屏住呼吸；司机不说可怜你们这种话，只说糖的价钱不对；梅伊本来凶，到末了只剩一句敬意。书里说穷人互相接济，这一场就是例子，而且连施的一方也在装作没施。</p>
+<h3 class="marker">三、第二十章：铁皮炉边的炖菜</h3>
+<p>乔德一家第一天住进贝克斯菲尔德附近的胡佛村，妈用买来的东西煮了一锅炖菜。附近十几个孩子围过来，不说话，也不走开。妈对一个站着的大女孩说：“你们这些孩子谁都没吃过早饭吗？”大家挪脚，一个小男孩抢着说他吃过了，吃得很好，转身跑进帐篷。大女孩随后小声说，他是吹牛，昨天他说有鸡吃，其实也是煎面团。</p>
+<p>开饭时，孩子们的眼睛跟着汤匙走，“从锅里转到盘子里”，又跟着盘子向上望。约翰叔叔嚼着嚼着，说自己不饿，把盘子推给汤姆。妈给自家人各盛了一点，说“我不能把他们打发走”，把锅端到外面地上，自己躲进帐篷，不去看。帐篷里的人听见外面“刮锅子的声响”，孩子们没有争吵，只有一股“呆头呆脑的凶劲儿”。妈说：“我们不能再这么办了，”又说，“我们只好悄悄地自己吃。”</p>
+<p>这一段好在它不给妈一个漂亮的结局。她既没有让孩子们吃饱，也没有狠心关门，她只是端锅出去、自己躲开。后来有个女人找上门，说你的炖菜勾得我孩子来问为什么我们没有，语气里全是火。妈只回了一句：“要是你做一锅炖菜，一群孩子怪馋地站在周围，你怎么办？”那女人转身走了。作者没有替任何一方评理，只把一锅炖菜的分量摆在读者面前，让人明白穷人之间的好意，是要自己先饿一点才能给出去的。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>我的看法</h1>
+<div class="lead">下面讲我读完之后的判断，哪里被说服，哪里存疑，书里省掉了什么，哪几章最该读。</div>
+<p>最让我信服的，是书把“愤怒”写成一笔笔具体的账。第二十七章写摘棉，袋子一块钱，要从第一次摘的一百五十磅里扣，第一遍八毛一百磅，第二遍九毛。第二十六章写桃价从五分降到两分半。数字摆出来，读者不用被劝，自己就算得清。妈在第十六章拿铁扳手，不让全家拆散，写的是一个人在具体处境里的决断，我也信。穷人互相接济这条，书里的证据最多，停宿场分食，威尔逊夫妇借出帐篷，直到结尾的喂奶，一路都有。</p>
+<p>存疑的有两处。第一，书里的好人和坏人分得偏清楚。官办收容所有热水、淋浴、抽水马桶，由住户自己选委员会管理；这一章里，也有舞会上被引来的三个捣乱者，所以它并非没有冲突，可整体读来仍像一块理想的样板。译本序也指出，作者把联邦政府的收容所理想化了。第二，汤姆在第二十八章对妈说“凡是有饥饿的人为了吃饭而斗争的地方，都有我在场”，这番话从一个刚打人躲藏的人嘴里出来，转得很快。我把它读成凯西的话起了作用，这是一种读法。</p>
+<p>书省略的东西也不少。康尼、诺亚离开之后的下落，奥尔婚事的结局，书里都不交代。银行和业主始终是“怪物”，没有一个有名有姓的人为此负责。前面几章里警察和店主的话还说得出理由，到第二十章以后，对方只剩下带枪的人和一张张脸，这对想弄清楚谁在做这件事的读者是个缺口。</p>
+<p>哪几章值得先读，第一章、第五章、第十八章、第二十二章和第三十章。穿插章里，第七章旧车场、第十二章六十六号公路、第十九章胡佛村、第二十五章烂橙子最值得读。第十一章写空屋、第十四章发议论，篇幅都不长，第一次读可以略过，不影响跟上乔德一家。</p>
+<p>适合想弄明白三十年代农民为什么上路、路上怎么活下来的读者。不适合找紧凑情节的人，穿插章和重复的赶路会让人焦躁。读完我记住的，是妈那句“一家人要过沙漠呀”。</p>
+<div class="facts-boundary"><ul><li>引文与情节均取自上海译文出版社电子版，胡仲持译，作者为约翰·斯坦贝克；原书于一九三九年发表（据译本序）。</li><li>本篇读了全书三十章及译本序。</li><li>康尼、诺亚离开后的下落，奥尔婚事的结果，正文均无交代。</li><li>收容所被理想化一说来自译本序的评述；对汤姆那番话的读法是我的推断。</li></ul></div>
+</div>
+
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《愤怒的葡萄》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%84%A4%E6%80%92%E7%9A%84%E8%91%A1%E8%90%84#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>

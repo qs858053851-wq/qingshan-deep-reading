@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>洛丽塔 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   洛丽塔";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%B4%9B%E4%B8%BD%E5%A1%94#catalogue" title="把《洛丽塔》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+
+<div class="cover">
+  <div>
+    <div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div>
+    <div class="cover-title">洛丽塔</div>
+    <p class="cover-sub">一个罪犯在狱中为自己写的辩护词，和被他的语言盖住的那个孩子；读者要在漂亮的句子里分辨哪一句是自辩，哪一句是事实。</p>
+  </div>
+  <div class="cover-meta">
+    <p><strong>著者</strong>弗拉基米尔·纳博科夫</p>
+    <p><strong>译者与版本</strong>主万 译｜上海译文出版社｜电子文本无版权页</p>
+    <p><strong>解读</strong>青山 · 深度阅读 · 2026-12-12 修订</p>
+  </div>
+</div>
+
+<div class="toc">
+  <h2>目 录</h2>
+  <div class="toc-list">
+    <a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">按原书顺序讲清序文、两部正文和作者后记，从童年创伤一路讲到狱中遗嘱。</span></a>
+    <a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">罪犯的雄辩要当作供词来读，被他写成“创造物”的孩子，以及叙述里始终留空的那个声音</span></a>
+    <a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">沙漏湖上没做成的谋杀，三百四十二本旅馆登记簿，以及山坡上听到的孩子们的声音</span></a>
+    <a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">被叙述的缝隙说服，对说教框架与后半程的拖沓存疑，并说明哪几章值得读。</span></a>
+  </div>
+</div>
+
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<div class="primer"><p><strong>三十秒版本：</strong>中年男人亨伯特在狱中写下供词。他为了接近房东的十二岁女儿洛丽塔，娶了她母亲。母亲意外身亡后，他用谎言把孩子带走，带着她在美国各地的汽车旅馆里住了一年，之后在比尔兹利定居并严密控制她。她最终被另一个成年男人带走。他搜寻三年，在她十七岁、已婚怀孕时见到她，随后找到并杀死那个男人，被捕，在开庭前病死。</p><p><strong>读法：</strong>先读序文，记住讲述者是被告，字字都是辩词。再读第一部第十章到第十一章和第二部第二十九章，看他怎样描述孩子，又怎样被孩子的回答击中，然后回头顺读全书。</p></div>
+<table class="cast"><tr><th>人物</th><th>身份与关系</th><th>在书里做了什么</th></tr><tr><td>亨伯特</td><td>叙述者，中年学者</td><td>施害者，也是唯一的讲述人</td></tr><tr><td>洛丽塔</td><td>本名多洛雷斯·黑兹，十二岁</td><td>被控制、监视，最后离开</td></tr><tr><td>夏洛特</td><td>洛丽塔的母亲，他的房东</td><td>发现日记后奔邮筒，被车撞死</td></tr><tr><td>奎尔蒂</td><td>剧作家，另一个成年男人</td><td>带走洛丽塔，被他杀死</td></tr><tr><td>安娜贝尔</td><td>他少年时的恋人</td><td>早逝，被他当作源头</td></tr><tr><td>加斯东·戈丹</td><td>比尔兹利的法语教师</td><td>提供社会掩护</td></tr><tr><td>里塔</td><td>洛丽塔离开后的同居伴侣</td><td>陪他两年，被留在纽约</td></tr></table>
+<div class="lead">按原书的次序，从编者序文讲到作者后记，只讲书里写了什么、讲述者怎样讲，评价留到后面。</div>
+<h3 class="marker">一、序文与自白的开场</h3>
+<p>全书从一篇序文开始。署名小约翰·雷博士的编者说，手稿的作者化名“亨伯特·亨伯特”，于一九五二年十一月十六日在法定监禁中死于冠状动脉血栓症，距开庭只有几天。编者受他的律师委托整理稿件，又交代了几个人物的下落，洛丽塔在一九五二年圣诞节那天分娩时死去，生下一个女性死婴。编者一面说这是一份精神病学的病例，一面承认叙述者令人发指，却让人对这本书着迷。</p>
+<p>正文第一章，亨伯特开口就自称杀人犯，并称读者为陪审团：“你永远可以指望一个杀人犯写出一手绝妙的文章。”他于一九一〇年生在巴黎，父亲在里维埃拉开着一家大饭店，母亲在他三岁时因野餐中的电击意外去世。少年时他在海滨爱上同龄的安娜贝尔，两人没有机会亲近，最后一次幽会被两个游泳的人打断，四个月后她在科孚死于斑疹伤寒。他说洛丽塔是从她开始的。</p>
+<p>接着他提出一套自创的说法，九岁到十四岁之间的少数女孩，在年长二十岁、三十岁以上的男人眼中显出“仙性”，他称这样的孩子为“性感少女”，并说两人年龄差“决不能少于十岁”。这套说法把一个个具体的孩子换成了他需要的形象。此后他在巴黎找过妓女，也在一九三五年结了婚。妻子瓦莱丽亚一九三九年对他说“我生活中另外有一个男人”，那人是开出租车的白俄前上校，两人随即离去。他移居美国，住过疗养院，随一支北极探险队待了二十个月，还拿编造的梦境去愚弄精神科医生。</p>
+<h3 class="marker">二、拉姆斯代尔：房客、日记和母亲的信</h3>
+<p>一九四七年夏，他为写书去<span class="anchor">拉姆斯代尔</span>找房子。原定的麦库家房子失火，他被转到草坪街，租住夏洛特家的房间。他本想当天离开，却在后门廊看见晒太阳的十二岁女孩，认出她身上有安娜贝尔的影子。夏洛特说：“这是我的洛，”她说，“这些是我的百合花。”</p>
+<p>此后他留了下来，并把每天的偷看、盘算和自我辩护记在日记里，<span class="anchor">第二号证据</span>是一本黑色仿皮封面的袖珍日记簿，他写了两遍，先用铅笔，再抄成缩写。几个星期里，他一直设法与孩子单独相处，夏洛特却不断打断，还提出让他辅导女儿功课。他在日记里写下对孩子的欲望，书中写这些时语言华丽，措辞全是他的包装。六月的一个星期天上午，他在客厅里对她做了不当的接触，事后宣称对孩子毫无影响，说占有的只是“我自己的创造物”。</p>
+<p>夏洛特随后宣布把女儿送去夏令营，一直待到开学。女儿动身那天，临上车又跑回楼上，他用亲吻向她告别。夏洛特在同一天送来一封信，写着“你就是我生命中的恋人”，要他立刻离开，若他留下，就意味着愿意与她永远连在一起，“做我小女儿的父亲”。他撕了信，却在此刻想到一个主意，娶这位寡妇，才能名正言顺地接近她的孩子。</p>
+<h3 class="marker">三、五十天的婚姻与夏洛特之死</h3>
+<p>他与夏洛特结了婚，婚后只共同生活了五十天。他一面设想给母女服药好整夜接近孩子，一面忍受妻子对他的占有和对女儿的冷淡。夏洛特在日常生活里一本正经，爱写信、爱装饰房子，计划把女儿先送进寄宿学校，再送进学院，自己则要带他去英国。在沙漏湖，他与妻子同游，清楚想到只要抓住她的脚踝就能把她淹死，最后却说：“我就是不能下手这么做”</p>
+<p>有一天，夏洛特翻出他锁起来的日记。他听见她写了三封信，之后接到邻居电话，她奔向邮筒时被一辆帕卡德汽车撞死，信被他在口袋里撕成碎片。他在朋友面前装作悲痛的鳏夫，对法洛夫妇说洛丽塔是他亲生的孩子。书里写得清楚，亨伯特不是她的父亲，只是继父；他让邻居和朋友相信的这层关系，后来成为他控制她的第一张掩护。</p>
+<h3 class="marker">四、接走洛丽塔与“着魔的猎人”</h3>
+<p>他赶到营地，告诉洛丽塔她母亲住院要做大手术，把她带上车。当晚，他们住进布赖斯兰的<span class="anchor">着魔的猎人</span>旅馆，房间是342。他给她吃了一颗自称“紫药丸”的胶囊，指望她昏睡，药丸却没有那样的效力。次日清晨，他对孩子实施了性侵害，事后他写下一句话：“我来告诉你们一件十分奇怪的事：是她勾引了我。”这是他自己的说法，原书没有任何旁证，书中同一章也写到她第二天的疼痛、愤怒和呜咽。</p>
+<p>两天后，他在车里告诉她：“你妈妈死了。”之后在勒平维尔的旅馆里，她半夜哭着跑进他的房间，用他的话说，“她实在没有别的地方可去”。从这一天起，她再没有别的去处。</p>
+<h3 class="marker">五、一年的公路与<span class="anchor">汽车旅馆</span></h3>
+<p>第二部写从一九四七年八月到一九四八年八月的旅行，行车约两万七千英里，约一百五十天在路上，花费八千到一万美元。他喜欢住<span class="anchor">汽车旅馆</span>，认为那是干净、僻静、不会盘问的地方。他每天定下一个目的地，用来让孩子有个盼头，一座洞穴、一间博物馆、一处瀑布，都是诱饵。路上，她没完没了要吃甜食、听歌、看电影杂志，在一间奶品店前，他注意到店名“冷漠女王”，并把她称作“我的冷漠公主”。</p>
+<p>他靠几种手段控制她。一是零用钱，起初每周二角一分，后来提到一元五角，用来换取她的顺从。二是用感化院、教养院威胁她，说一旦被人发现，坐牢的是他，进收容所的是她。三是一再提醒她必须保密。他从未办理监护手续，只是查阅法律书，对自己的法律身份说不清楚。书里写她每天夜里在他假装睡着后哭泣，也写她对他的触碰毫无兴致。他把这些都写成孩子的坏脾气。</p>
+<h3 class="marker">六、比尔兹利：学校、金钱与戏</h3>
+<p>一行人最后在<span class="anchor">比尔兹利</span>租下塞耶街十四号的房子，洛丽塔进了一所私立女校。校长强调学校的教育重点是“交际”，课程里有演戏、舞蹈、辩论和约会。他的朋友加斯东·戈丹是学院的法语教师，每周来与他下几盘国际象棋，他说自己需要这个人为他“辩护”。他则严禁她与男孩约会，又搜查她的房间，在《金银岛》里找出八张一元钞票，在惠斯勒的《母亲》画后找出二十多元，当作她攒钱逃走的证据。</p>
+<p>十二月，校长约他面谈，列举老师们的报告，她上课走神，不听话，对男孩与性话题表现出敌意，写过不堪入目的字，建议让她参加戏剧小组，问：“这个孩子到底哪儿出了问题？”他勉强同意，她被分到本校排练的剧本《着魔的猎人》，作者是剧作家奎尔蒂。五月底，钢琴老师打电话说她两次没去上课，他与她大吵，她摔门跑出去，他追到杂货店，见她在电话亭里打了一通电话。她回来后提出要离开学校，再作一次旅行，路线由她定，他同意。</p>
+<h3 class="marker">七、第二次旅行、失踪与三年搜寻</h3>
+<p>他向学校谎称要去好莱坞做电影顾问，两人再次上路。朋友加斯东·戈丹送他的一只铜盒，他称作<span class="anchor">金匣子</span>，里面装着一支点三二口径的手枪，弹匣可装八发，原属已故的黑兹先生。他开始怀疑有一辆红色折篷汽车尾随，开车的人换了一辆又一辆，他觉得是侦探，又怀疑自己得了被迫害妄想。书里没有说清哪些是真的，只是后来证实，跟踪者就是奎尔蒂。</p>
+<p>在韦斯的邮局，她趁他看信不见了二十八分钟，回来后编了一个女朋友的名字应付，他动手打了她。到埃尔菲恩斯通，她发烧住进医院，他每天去探望，在医院里发了一场酒疯，第二天清晨才知道，她前一天下午已被一个自称“舅舅”的人接走，账付清了。他用整整三年追查线索，翻看三百四十二家旅馆的住宿登记簿，发现一串用文学典故编成的假名，却始终没有查清带走她的人是谁。</p>
+<p>他雇过私家侦探，对方忙了两年，毫无结果。他在疗养院里写诗，与里塔同居两年，一九五二年九月二十二日，他收到一封信，署名“多莉（理查德·弗·希勒太太）”，说自己已结婚、就要生孩子，缺钱，求他寄支票。他留下字条，离开里塔，赶往科尔蒙特。</p>
+<p>她住在一间小木屋里，腹部隆起，个子高了，戴着眼镜。多莉·希勒告诉他，带走她的人是奎尔蒂，对方带她去一个牧场，要她参加他那一套事，她拒绝，被赶了出来。亨伯特把四百元现款和一张三千六百元的支票交给她，求她跟他走，她回答：“没有，好人儿，没有。”他哭了，把钱留下，离开前对她的丈夫、残了一只手的退伍军人狄克说自己是她的父亲。</p>
+<h3 class="marker">九、帕沃尔府、被捕与遗嘱</h3>
+<p>他开车赶往拉姆斯代尔，向律师交代财产事务，又从奎尔蒂的牙医叔叔那里问到他住在格林路的帕沃尔府。第二天他走进那栋房子，对着浴衣里的奎尔蒂开枪，对方翻滚、求饶、弹钢琴，中了好几枪还在走，最后倒在楼梯平台。楼下客厅里的客人以为他在开玩笑，没人阻拦。他离开后故意在公路左侧逆向行驶，一直开到被拦下。</p>
+<p>最后一章写他在监狱里的决定，他写这部回忆录用了五十六天，要求它在洛丽塔不再活在世上之后才能出版。他回想起在一座山坡上听见山谷里孩子们的喊叫，意识到令他心酸的是“她的声音不在那片和声里面”。书的末尾，他对远在阿拉斯加的她说话，要她忠于丈夫，提防陌生人。</p>
+<p>书后另附作者纳博科夫的后记《关于一本题名〈洛丽塔〉的书》。他写道，序文里的小约翰·雷是自己扮出来的角色，他早在一九四〇年前后用俄语写过同一主题的短篇，后来销毁，一九四九年起改用英文重写。后记还交代，四家美国出版社先后拒稿，书最后由巴黎奥林匹亚出版社印行；他否认书里有“道德说教”，对“淫秽”与“反美”的指责也一一作答。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">下面讲三层意思。前两层在书里有明确的文字依据，第三层是一种读法，我会在那里标明。</div>
+<h3 class="marker">一份供词，文笔越漂亮越要追问</h3>
+<p>全书第一章就亮出了姿态：“你永远可以指望一个杀人犯写出一手绝妙的文章。”接着叙述者对“陪审团的女士们和先生们”说话，把读者拉进法庭。序文里的虚构编者小约翰·雷说他“令人发指，卑鄙无耻”，又承认他的文笔让人“着迷”。后记里，纳博科夫自己说这本书“并不带有道德说教”。</p>
+<p>白话讲，这本书是被告自己写的辩护词，而被告最擅长的是语言。读者每被打动一次，就该问一句，这段话在替他遮掩什么？序文的编者出面总结教训，也只是书里的一种框架，并不等于作者的立场。</p>
+<p>这个读法有书内的依据。第一部里，他在<span class="anchor">着魔的猎人</span>旅馆那一夜之后声称“是她勾引了我”，那是他自己的辩词，不能当作事实。到了第二部三章，他亲手记下她“每天夜晚，每天夜晚”的抽泣。两处放在一起，辩词被他自己的记录拆穿。</p>
+<h3 class="marker">把一个具体的孩子换成他需要的形象</h3>
+<p>作者在第一部五章里，让叙述者先立起一套说法，九岁到十四岁之间，有些女孩在年长男人眼里显出“仙性”的本质，他把她们叫作<span class="anchor">性感少女</span>，还规定男人与她们至少要差十岁。到第一部十四章，他承认自己“疯狂占有”的是“我自己的创造物”，也就是他想象出来的那个形象。</p>
+<p>用白话说，他先造一个类别，再让类别顶替眼前的人。这个孩子有好几个名字，早晨是洛，在学校是多莉，签字时是多洛蕾丝，他只认自己起的那一个。需要提醒的是，他最常用的词是“性感少女”，书里并没有一个稳定的专属昵称，不能随手替他补一个。</p>
+<p>这层意思站得住，因为第一部讲过的那些做法都出自同一个逻辑，零用钱、感化院威胁、保密的要求，再加上在<span class="anchor">汽车旅馆</span>之间不停转移，没有一样把她的意愿当回事。形象可以随他的需要摆弄，真人却一直在被摆弄。</p>
+<p>第二部把这种控制写成了日程。他记下每天走了多少英里、住过哪些汽车旅馆、她的零用钱怎么发、能上什么课、能和谁说话。一九四七年八月到一九四八年八月，他们横穿美国，行车约两万七千英里。这些数字在他的叙述里是风景，在她那里是不断换地方、不断被切断关系。作者不评论，只让这份行程表自己说话。</p>
+<p>还有一层，是他把她的反抗也写成了自己的证据。她哭、她逃课、她撒谎、她最后跟别人走，在他笔下都成了她“变了”的证明，而不是一个人想脱身的动作。读者若跟着他的句法走，就会替他把责任分给她。</p>
+<h3 class="marker">被讲述的人没有说话的位置（这是一种读法）</h3>
+<p>叙述者自己在两处露出了裂缝。第二部三一章，他写到一个“被一个狂人剥夺了她的童年”的北美小姑娘。第二部三六章，他站在山顶听孩子们的声音，最后说令他心酸的是“她的声音不在那片和声里面”。三二章里，他也承认她那句“死最可怕的地方就是你完全得靠你自己”，让他意识到自己对她的心思一无所知。</p>
+<p>我的读法是，全书只有他一个人在讲，她的话都经过他的转述，这个留空本身就是书的结构。读者听到的每一句关于她的“看法”，都出自剥夺她的人之口。她的顺从或玩笑不能当成同意，书里她哭泣、逃走、威胁要报警，最后拒绝与他同走。</p>
+<p>这一层不是作者的明说。后记只否认了道德说教，没有说要把判断交给读者，所以判断的责任在读者，这只是我从全书结构里推出来的。它的依据，一是序文交代她在一九五二年圣诞节死于难产，二是叙述者让书在她去世之后才出版，这两处都把她的结局放在了他的话语之外，读者只能从别人的句子里拼出她。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">下面挑三处，都是篇幅不长、读完很难忘的地方，一次在水里没有做成的谋杀，一场在旅馆登记簿里进行的字谜追逐，还有全书结尾前站在山坡上听到的声音。</div>
+<h3 class="marker">沙漏湖上没有做成的谋杀</h3>
+<p>这一处在第一部第二十章。七月底天气酷热，亨伯特和夏洛特天天开车去拉姆斯代尔几英里外的<span class="anchor">沙漏湖</span>。路上她说，要把洛丽塔从营地直接送进寄宿学校。他借口太阳眼镜忘在车里，独自站在停车场的松树下，认定只有除掉她这一条路。回到湖边，两人游到湖心，他在水里把整件事从头想了一遍。</p>
+<p>他先清点现场。对岸一千步以外有两个修码头的人，一个是退休警察，一个是退休管子工。他的结论是：“既近得可以亲眼目睹一场意外事故，同时又正好远得无法看到一场犯罪活动。”接着他排好步骤，抓住她的脚踝，带着她潜下去，自己换气再潜，二十分钟后划艇赶到时，一切已成定局。他还补了一句：“这种环境对一场轻快的、兴奋激动的谋杀真是万分理想。”</p>
+<p>然后是转折。他问读者：“怪简单的，不是吗？”紧接着说，“我就是不能下手这么做”。这一段好在前面写得太具体了。读者被他一步步领进计划里，连时间、距离、替他作证的两个人都安排好了，他却在最后一刻停手。他用“轻快”形容谋杀，这个词比任何自白都更暴露他的口气，他把杀人当成一件做得好不好的手艺活。</p>
+<p>他给自己找的理由，是怕她的鬼魂“在我的一生中始终缠住我不放”。随后又替同类向陪审团呼吁：“我们不是性的恶魔！”“诗人从来就不杀人。”他在为一桩没有发生的事求得宽恕，而他这一页之前的全部盘算都是认真的。几页之后，夏洛特在去邮筒的路上被汽车撞死。他早就写过“谁也不能造成一场天衣无缝的谋杀，然而机缘却能做到”，这时他承认自己“隐隐约约地看出自己所起的卑劣的作用”，随后写下“我哭了”。他没有动手，却是这场死亡的受益人，书让读者自己把两处对上。</p>
+<h3 class="marker">三百四十二本旅馆登记簿</h3>
+<p>这一处在第二部第二十三章。洛丽塔被人接走之后，亨伯特开始搜寻。他统计过，从七月五日到十一月十八日，他“在三百四十二家旅馆、汽车旅馆和旅游客店登记住宿，即使实际并没有住宿”，为的是找个理由翻看登记簿。他发现，那个人一路留下一连串用文学典故编成的假名，像是特意给他看的。</p>
+<p>头一个是庞德罗萨旅社里的<span class="anchor">格拉蒂安诺·福布逊博士</span>，纽约州米兰多拉，名字里带着意大利喜剧的味道。最让他难受的一条出现在切斯纳特旅馆：“新罕布什尔州凯恩市的特德·亨特”。照译本注释，这是把“着魔的猎人”的字母换了位置，他说这是“最锋利的匕首”。他承认自己“是在一团充满词语的幽灵的迷雾中摸索”，也承认对手的路数和他很像：“他模仿我，嘲弄我。”</p>
+<p>好看之处在于，这场追逐几乎全是在读文字游戏。亨伯特一边痛苦，一边以解谜高手的口吻点评哪个笑话质量不高、哪个太晦涩，被追的人倒成了他最认真的读者和对手。这时孩子本人几乎不在场，书里只剩下两个文人互相逗弄。到了重逢那一章，他回头说自己对这件事“同样早就知道了这桩事，却始终没意识到”。三年的搜寻原来一直绕着一个他本可以想到的名字打转，这个反讽比任何议论都更能说明他的自我中心。</p>
+<h3 class="marker">山坡上的和声</h3>
+<p>这一处在第二部第三十六章，全书正文快结束的地方。他回忆，她失踪后不久，在一条旧山道上，一阵恶心逼得他停了车。他走到路边的石头护墙前，往下看，脚下山谷里是一座小矿镇，红色和灰色的屋顶、一条小溪、一个垃圾堆场。有一种声音像水汽一样从镇上升起来，他听了一阵才明白，那全是孩子们玩耍的声音。</p>
+<p>这段写得很平实，不像他平时那样堆砌词藻。他只是一样样列出听到的东西，笑声，“棒球球棒敲击的噼啪声”，“一辆玩具货车的眶啷眶啷声”。然后他对读者说话：“读者！我所听到的不过是正在嬉戏玩耍的孩子们的悦耳动听的声音”他前面说过，那个小姑娘“被一个狂人剥夺了她的童年”，这里他不再重复这个判断，只让孩子们的声音一层层涌上来，最后落在一句话上：“她的声音不在那片和声里面。”</p>
+<p>这一句好，是因为它没有结论，也没有替他辩护。全书里洛丽塔的话都由他转述，他讲得最漂亮的时候，恰恰最不可信。到了这里，他终于听见了一个自己无法填上的空位。读者回头想，这本书从头到尾也没有给过她一个自己的声部。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>我的看法</h1>
+<div class="lead">下面只谈我自己的判断，包括被书的哪些地方说服、对哪些地方存疑，以及哪几章值得读。</div>
+<p>说服我的是这本书给叙述者设的套。开场就是“你永远可以指望一个杀人犯写出一手绝妙的文章。”读者从第一页起就知道自己在听供词。更让我信服的是供词里漏出来的东西。<span class="anchor">“每天夜晚，每天夜晚”</span>的抽泣是他自己写下的，她那句“死最可怕的地方就是你完全得靠你自己”也是他自己记下的。他一边替自己辩护，一边把对自己不利的证据留在纸上，这两层同时存在，是全书最硬的地方。结尾他承认缺的是“她的声音不在那片和声里面”，我认为这一句站得住。</p>
+<p>我存疑的有两处。第一，序文里小约翰·雷大谈“普遍的教训”，后记里纳博科夫又说《洛丽塔》“并不带有道德说教”。两个框架互相抵消，判断全落在读者身上，而后记自己承认，有人没读到想要的场面就不再读了。第二是后半程。红色折篷汽车的追踪、三百四十二家旅馆登记簿里一连串文字游戏式的假名，篇幅很长，我读到的主要是疲劳，紧张感很少。</p>
+<p>书省略的也很明确。洛丽塔没有自己的声部，她所有的话都经亨伯特转述，没有第三方可以核对。审判没有写，序文只用一句话交代她在一九五二年圣诞节死于分娩。他从未办理监护手续，法律上的位置始终含糊，书里只写他的恐惧，没有写后果。</p>
+<p>哪几章值得读，序文，第一部第一章，第一部第二十二、二十三章（夏洛特之死），第二部第二十九章（重逢与拒绝），第三十六章，以及后记。第二部第二章的旅行清单和第二十三章的住宿登记簿可以略读。想读爱情故事的人不适合这本书，想要一个明确道德结论的人也会失望。读的时候只需守住一条，凡是他转述她的话，就多问一句这是谁在说。</p>
+<div class="facts-boundary"><p>正文内容均依据上海译文出版社主万译本的序文、第一部、第二部与后记，译名以该版为准。</p><p>序文作者小约翰·雷是书中的虚构编者，并非纳博科夫本人，后记中作者自己承认扮演了这个角色。</p><p>亨伯特对洛丽塔想法与感受的复述均为他本人转述，书中没有第三方证实。</p><p>把判断交给读者是我的读法，后记只否认了道德说教；小说的出版年份正文未直接写明，本文不采用。</p></div>
+</div>
+
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《洛丽塔》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%B4%9B%E4%B8%BD%E5%A1%94#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>

@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>喧哗与骚动 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   喧哗与骚动";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%96%A7%E5%93%97%E4%B8%8E%E9%AA%9A%E5%8A%A8#catalogue" title="把《喧哗与骚动》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+
+<div class="cover">
+  <div>
+    <div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div>
+    <div class="cover-title">喧哗与骚动</div>
+    <p class="cover-sub">凯蒂失身、出嫁、被逐，留下私生女；班吉在三十三岁生日听见一声“球童”就回到旧日，昆廷在哈佛投河，杰森守着钱盒，迪尔西在复活节带班吉去教堂。</p>
+  </div>
+  <div class="cover-meta">
+    <p><strong>著者</strong>威廉·福克纳</p>
+    <p><strong>译者与版本</strong>方柏林 译｜译林出版社｜2015年3月｜ISBN 9787544752558</p>
+    <p><strong>解读</strong>青山 · 深度阅读 · 2026-12-12 修订</p>
+  </div>
+</div>
+
+<div class="toc">
+  <h2>目 录</h2>
+  <div class="toc-list">
+    <a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">按四个日期和一份附录，讲清班吉、昆廷、杰森、迪尔西各自那一天，以及康普生家的来历与去向</span></a>
+    <a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">荣誉被当成可保管的财物，时间被当成外部的秩序，以及一屋子人靠别人的劳动撑着体面。</span></a>
+    <a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">拆表与买熨斗的早晨、向左还是向右的雕像、一个只抬眼看一次的人，三处细节里读出这本书的做法</span></a>
+    <a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">被说服的地方，存疑的地方，哪几部分值得读，适合谁</span></a>
+  </div>
+</div>
+
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<div class="primer"><p><strong>三十秒版本：</strong>康普生家有三个儿子和一个女儿凯蒂。凯蒂失身、出嫁、被逐，留下私生女小昆廷。书用四个日期讲这件事的后果：弱智的班吉在三十三岁生日这天，靠气味和声音回到凯蒂还在家的年代；昆廷在1910年哈佛的最后一天，听着表声走向河；杰森在1928年4月6日算计钱和怨气，复活节早晨才发现钱被偷；复活节那天，迪尔西带班吉去教堂，杰森追人落空。附录最后一句是“他们忍受。”</p><p><strong>读法：</strong>适合愿意慢读、不怕被扔进一团乱意识里的人。想先弄清谁是谁，可以先读附录，再读杰森和复活节两章，最后读班吉和昆廷两章；也可以按顺序读，读到杰森那一章时事情才会大面积清楚。</p></div>
+<table class="cast"><tr><th>人物</th><th>身份与关系</th><th>在书里做了什么</th></tr><tr><td>班吉</td><td>康普生家幼子，原名毛莱</td><td>班吉那一章的叙述者，1928年4月7日满三十三岁</td></tr><tr><td>凯蒂</td><td>家中唯一的女儿</td><td>班吉最依恋的人，1910年4月出嫁，后被丈夫抛弃</td></tr><tr><td>昆廷</td><td>长子，哈佛学生</td><td>昆廷那一章的叙述者，1910年6月2日投河</td></tr><tr><td>杰森</td><td>次子，农具店店员</td><td>杰森那一章的叙述者，扣下凯蒂寄给女儿的钱</td></tr><tr><td>小昆廷</td><td>凯蒂的女儿，1911年1月生</td><td>1928年十七岁，拿走杰森的钱，跟剧团的人走了</td></tr><tr><td>迪尔西</td><td>黑人厨娘，干了几十年</td><td>带大几个孩子，复活节那一章的中心人物</td></tr><tr><td>母亲</td><td>康普生太太，巴斯康家出身</td><td>卧病，偏爱杰森，烧掉凯蒂寄来的支票</td></tr><tr><td>毛莱</td><td>母亲的弟弟</td><td>送信、借钱、在家里帮腔</td></tr><tr><td>T.P.</td><td>黑人少年</td><td>婚礼那天弄来沙士汽水，陪班吉玩</td></tr></table>
+<div class="lead">按书的结构走，先是班吉的1928年4月7日，再是昆廷的1910年6月2日，然后是杰森的1928年4月6日和复活节那天，最后补上附录。只讲书里写了什么，不评价。</div>
+<h3 class="marker">一、班吉的一天：沿着围栏，跳进旧事</h3>
+<p>班吉这一章的日期是1928年4月7日，这天班吉三十三岁。他不会说话，也没有时间感，拉斯特带他沿着高尔夫球场的围栏走。球场上的人喊了一声<span class="anchor">“球童”</span>，英文caddie和“凯蒂”同音，班吉一听就哭了起来，叙述从这里滑进了很多年前凯蒂还在家的日子。拉斯特说他<span class="anchor">“三十三岁的人了，还这样”</span>，还说要把三十三支蜡烛全吃了。</p>
+<p>班吉这一章没有时间顺序，只有一个线头，一件东西碰到班吉，他就掉进那件东西最早出现的场景里。围栏上的钉子钩住他，他想起凯蒂帮他解开；他闻到寒冷，想起凯蒂放学回来，说她<span class="anchor">身上有树的气味</span>。读者要靠名字和细节自己分辨，这一句话讲的是1928年，下一句已经是1900年。</p>
+<p>比较完整的几段旧事是这些。圣诞前夜，凯蒂带他去送信，毛莱舅舅让他把信交给邻居帕特森太太太太；姥娘去世那晚，几个孩子在小沟里玩水，凯蒂弄湿了裙子，昆廷打她，她爬上梨树，从窗口往客厅里看，班吉在树下看见她，哭了；后来凯蒂十四岁，擦了香水，班吉不喜欢，凯蒂就把香水送给迪尔西；再后来凯蒂在秋千上和男孩亲热，班吉拉着她的衣服哭，她事后在厨房的洗碗池前使劲洗嘴。</p>
+<h3 class="marker">二、凯蒂离家：婚礼、拖鞋和改名</h3>
+<p>凯蒂的婚礼那天，T.P.从地窖里弄来沙士汽水，让班吉也喝了，班吉喝得停不住笑。他看见凯蒂戴着长长的面纱，哭了出来。凯蒂走后，班吉只剩下一只拖鞋，后来这只拖鞋成了他的安慰物，发黄裂了缝，一递到手里他就能安静一会儿。</p>
+<p>班吉这一章里还有一次改名。他原来叫毛莱，随母亲的弟弟，母亲觉得不体面，改成班吉，《圣经》里的便雅悯。迪尔西对这件事的看法是，改名字也改不了运。黑人孩子T.P.还讲过蓝牙龈的传说，说蓝牙龈的孩子会吃人，吓唬班吉。</p>
+<p>1928年这一天的家里也不平静，母亲卧病，迪尔西给他做了蛋糕，他被炉火烫了手，拉斯特和迪尔西哄他，给他拖鞋。这些事和旧事交替出现，班吉自己分不清。他只知道有些东西不见了，一次次哭着去找。</p>
+<h3 class="marker">三、昆廷：表、河和一个哥哥的账</h3>
+<p>昆廷那一章是1910年6月2日，昆廷在哈佛，叙述者换成了哥哥。窗框的阴影一出现，他就听见爷爷传下来的表在响。父亲给他这只表时说，要把它当成<span class="anchor">“所有希望和欲望的坟墓”</span>，还说钟表杀死时间。昆廷把表玻璃在梳妆台角上磕碎，指针扭掉，表却还在走。</p>
+<p>这一天他做的事不多，寄出给父亲和室友什里夫的两封信，给黑人执事留了话，说东西明天再给；在五金店买了两个六磅重的小熨斗，<span class="anchor">因为它们包起来就像两只鞋子</span>，还想到只有铁熨斗能浮起来；坐电车，在桥上看三个男孩钓一条没人钓得上来的鳟鱼。书里没有直接写他把熨斗绑上身投河，投河只在附录里一笔带过。</p>
+<p>中间有一件独立的事，他在新英格兰乡下遇到一个意大利小女孩，买了面包给她，她一路跟着，他找不到她家，最后被她哥哥指控拐骗，警长把他拖到法官面前，罚了六块钱。</p>
+<p>这条线之外是他脑子里不停回头的另一条线。凯蒂1910年4月25日结婚，在这之前她失过身，对象是道尔顿·埃姆斯，书里昆廷与他在桥上对峙，被他抓住手腕，他看都没看就打碎了树皮，昆廷晕了过去。昆廷还对父亲说过自己犯了乱伦，父亲回答说那是小小的蠢行，也没有人强迫谁。书里昆廷的话不能当作事实，附录说他“不会去乱伦”。</p>
+<h3 class="marker">四、昆廷的最后一程：金银花、影子和忘了的帽子</h3>
+<p>昆廷从头到尾躲不开几样东西。<span class="anchor">金银花</span>的气味，是他和凯蒂在河边那个夜晚的气味，他一闻到就喘不上气；影子，他总想把它踩进地里，让它淹死；钟声，一刻钟一刻钟地敲，他数着时间，希望到了某个时刻就不用再数。</p>
+<p>他还和同学杰拉德发生了一次小冲突。杰拉德是肯塔基人，被母亲宠着。昆廷在郊游的车上突然站起来，问杰拉德有没有妹妹，杰拉德说没有，昆廷打了他，反被打得很惨。回到宿舍，什里夫帮他处理伤口，他把衣服上的血迹用汽油擦掉，刷了牙，收拾好行李，把表放进什里夫的抽屉。最后他发现自己忘了帽子。</p>
+<p>昆廷这一章到此为止，没有写到水。读完才知道，这一天是他活着的最后一天。附录补了一句，1910年6月，妹妹婚礼两个月之后，他在剑桥投河，是为了等读完本学年，免得浪费预付的学费。</p>
+<h3 class="marker">五、杰森的一天：账本、怨气和一把钝刀</h3>
+<p>杰森那一章是1928年4月6日，杰森在叙述。开头第一句是“要我说，一朝犯贱终身贱”。早上他在厨房抓住小昆廷，拉皮带吓她，被迪尔西拦住；然后开车送她去学校，路上她说“我现在就后悔了”，又说“我不明白为什么把我生下来”。</p>
+<p>杰森是个用账算人的人。他在农具店上班，同时偷偷赌棉花，在电报局看行情。每月凯蒂寄来两百美元，母亲当面烧掉，杰森另存别的钱，他说母亲烧了十五年。他还截下凯蒂寄给女儿的汇票，只给她十块，并伪造支票，拿空白支票给母亲看。他回忆父亲的葬礼，凯蒂回来，他向她收了一百块，让她从马车窗里看孩子一眼，又威胁她，17次车开走了她还在镇上，他就告诉家里人。</p>
+<p>这一天他的损失一件件堆起来。棉花电报来得晚，已经跌了十三个点，收盘20.21块，又跌了四十个点；毛莱舅舅写信借钱，说是<span class="anchor">“百年一遇的良机”</span>；下午他看见小昆廷和一个打红领带的剧团男人在小巷里走，追到林子里，车胎被放了气。晚上他在晚饭桌上与她争吵，睡前清点自己的钱盒，一共2840.50元，又把盒子藏回去。</p>
+<h3 class="marker">六、复活节：迪尔西的教堂和杰森的落空</h3>
+<p>复活节那一章是1928年4月8日，复活节星期日，叙述换成全知。这一章最短，约占全书六分之一，却第一次把房间、厨房、教堂和街道放在同一个能走动的世界里。</p><p>黎明，迪尔西穿着紫色丝裙和旧披风，在冷雨里起来生火做早饭。杰森发现自己房间的窗玻璃被打碎，小昆廷房间空了，上锁的抽屉被撬开，钱不见了。他打电话叫警长，到警长家去，警长问他<span class="anchor">“你把三千块钱藏在家里干吗”</span>，并说是他逼她离家出走的，拒绝出警。杰森自己开车去莫特生，在剧团的车厢里被一个老头拿斧头追，脑后撞在铁轨上，没找到人，最后花四块钱雇了个黑人司机把车开回杰斐逊。</p><p>同一天，迪尔西带着班吉和拉斯特去黑人教堂。来讲道的是圣路易来的希古克牧师，个子矮小，开头声音像白人，后来变成了黑人腔，反复念“我有羔羊的纪念和宝血”。迪尔西一路流泪，说<span class="anchor">“我见过初，也见过终”</span>。女儿弗洛尼问她哭什么，她只说别管。</p><p>下午，拉斯特赶着“女王”拉班吉去墓地。他绕着广场上的士兵雕像向左走，班吉大哭。杰森赶到，打了拉斯特，把马改成向右绕，班吉才安静下来。全书最后写的是建筑物的檐口和正面再次由左向右平滑掠过，一切<span class="anchor">各当其位，井井有条</span>。</p>
+<h3 class="marker">七、附录：从1699年到1945年</h3><p>附录写于1945年，不在1929年的初版里。它从印第安酋长“人”写起，这个词被法国骑士译成“Doom”，酋长把密西西比河北边一平方英里土地给了一个苏格兰难民的孙子，这块地后来成了杰斐逊镇的中心，康普生家的祖先从这里起家，昆廷·麦克拉昌逃出卡洛登，查尔斯·斯图亚特参与了阴谋，杰森一世赢了赛马，将军在塞罗和里萨卡打了败仗，后来这块地一块块卖光，最后一块卖给高尔夫俱乐部，换来凯蒂的婚礼和昆廷在哈佛的一年。</p>
+<p>附录给了很多正文没说清的结局。凯蒂1911年被丈夫提出离婚，把女儿送回家后离开；1920年在加州好莱坞再嫁，1925年在墨西哥协议离婚，1940年起杳无音信。班吉1913年被阉割，1933年被送进杰克逊的州立精神病院。母亲1933年去世，杰森把宅子卖掉，搬到农具店楼上，每周末有一个孟菲斯来的女人陪他。</p>
+<p>小昆廷逃走的方式，附录写成顺着<span class="anchor">落水管</span>爬下来，正文复活节那一章则是顺着梨树。译后记提醒读者，这是书里作者和人物说法不一的地方。附录说她拿走将近七千元，其中约四千元是凯蒂寄给她的赡养费，杰森私吞了，所以不能报警。</p>
+<p>附录还写了一个图书馆员，拿着杂志上的照片，说那个坐在德国将军旁边的女人是凯蒂，杰森先说“是凯，没错”，随后又否认；迪尔西说自己眼睛不好，看不见照片。最后黑人名单里，T.P.、弗洛尼、拉斯特各有几句，迪尔西名字下面只有一句：<span class="anchor">“他们忍受。”</span></p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">下面只讲三个意思。前两个是作者在书里反复做的事，第三个是全书不动声色摆出来的底账。凡属我的读法，都会写明。</div>
+<h3 class="marker">一、亲人被当成物件保管，保管不住就只剩吼叫和算账</h3>
+<p>这个意思不靠任何一句议论，靠的是每个叙述者手里都攥着一件东西。班吉攥着<span class="anchor">拖鞋</span>，哭到手里有了鞋才停。昆廷买了两个<span class="anchor">熨斗</span>，又把表指针扭掉，还要把妹妹的名声当成一件要守住的东西。杰森攥着钱盒，里面是他自己攒的2840.50元。书里反复出现的动作是同一个，把一个活人换成一件可以放进抽屉、口袋或盒子里的东西。</p>
+<p>作者在附录里把这个意思直接写了出来，说昆廷爱的是<span class="anchor">“荣誉”</span>，这荣誉“架在她那渺小、脆弱的处女膜上”。这是作者明说的，出自1945年所写的附录，不在1929年初版里。我要补的一步是推断，正文里昆廷对父亲说“我犯了乱伦”，父亲只答那是“小小蠢行”，附录又说他“也不会去乱伦”。把这几处放在一起，可以读出昆廷要的是一个关于凯蒂的故事，而不是凯蒂本人。这是一种读法，书里没有哪句话替他证实。</p>
+<p>用白话说，这个家把荣誉当成一件可以继承、可以丢失的财产，因此女儿成了保险箱。保险箱一旦被撬开，家里的男人只能去做各自会做的事，昆廷走进河里，杰森拿钱去还一笔永远还不清的账，班吉连账是什么都不知道，只会喊。</p>
+<p>这个意思站得住，是因为班吉那一章里每个人的下场都和它对得上。杰森在父亲葬礼那天，用一百块换凯蒂隔着马车窗看孩子一眼，价钱和孩子的年龄无关，只和他手里握着的东西有关。凯蒂在书里始终没有自己的叙述，别人讲她，全是在说他们守住了什么、丢了什么。</p>
+<h3 class="marker">二、时间是别人定的，人只能照着它认账</h3>
+<p>昆廷醒来第一件事是听表。父亲给他表的时候说，要把它当成“所有希望和欲望的坟墓”，目的是让他“不时地忘掉”时间。昆廷偏偏相反，把玻璃磕碎，把指针扭掉，表还在走。这个细节是全书最清楚的一处，他拆掉了表的脸，没有拆掉表的声音。父亲另有一句话，“钟表杀死时间”，意思是只要齿轮还在数，真正的时间就是死的。</p>
+<p>用白话说，每个人都被一套外面的计时系统管着，却没人能靠它把已经发生的事改回来。班吉的时间是气味和声音，每次被触碰就掉回凯蒂还在的年代。昆廷的时间是钟声，一敲就把他拉回妹妹的婚礼。杰森的时间是收盘价和汇票到期日，他的一天是被电报局的行情切碎的。复活节那一章还有<span class="anchor">复活节</span>，那是一套管死亡的时间表，迪尔西听完讲道说“我见到了初，也见到了终”。</p>
+<p>我认为有书内的依据，因为四个部分用四个日期做标题，日期本身就是作者摆出来的时钟。重要的是它给全书一个共同的结论，谁也追不回已经过去的事，各人只是在各自的时钟里重复同一次损失。最后一幕里，班吉在雕像右侧才安静下来，书用“各当其位，井井有条”收尾。这句话写的是路线改回了他熟悉的方向，同时也是对一个家庭破碎之后唯一能恢复的秩序的描写，这是我的读法。</p>
+<h3 class="marker">三、体面的账本，记在别人的劳动名下</h3>
+<p>作者没有写成议论，只是把它放在每个场景的背景里。<span class="anchor">迪尔西</span>一家住在后院小屋，煮饭、生火、抱班吉、带孩子、陪葬礼。复活节那一章里是她摸黑起来生炉子，叫一遍又一遍，才勉强把全家早饭端上桌。同一个早晨，杰森在楼下说“您这些用人可都是活宝”，母亲说“我凡事都得靠他们呢”。这两句话是作者让人物自己说出来的，不需要加评语。</p>
+<p>附录里的安排更直接。康普森家的土地一块块卖给高尔夫俱乐部，换来一场婚礼和一年哈佛，最后只剩一栋宅子，里面的人靠着一个黑人家庭的日常劳动才没有立刻塌下去。附录最后一栏的标题是“他们是黑人”，名单上每个人都有一两句交代，迪尔西名下只有一句：<span class="anchor">“他们忍受。”</span>这句话是作者亲手写的，不是我的归纳。</p>
+<p>为什么重要，因为它说明前两个意思的代价由谁来付。康普森家的人可以投河、可以算账、可以吼叫，是因为楼下有人把饭做好、把炉子生起来。作者没有替他们辩护，也没有替另一边喊冤，他只是把两本账放在同一栋房子里，让读者自己对。这是我的读法，依据是班吉那一章讲过的黎明场景、教堂和最后那句话。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">这里挑三处，都是书里很短的地方，前面讲故事时没有细说。每一处都先讲它在哪里，再看原文，最后说它为什么让人记得住。</div>
+<h3 class="marker">一、昆廷那一章开头：拆掉指针的表</h3>
+<p>昆廷在哈佛醒来，第一件事是听表。这是爷爷传下来的表，父亲给他时说：“你要把它当成所有希望和欲望的坟墓。”他随后把表翻过来扣在梳妆台上，可是窗框的阴影还在窗帘上，他说自己几乎能据此判断时间，“能精确到分钟”。他于是背过身去，不让影子落在脸上。</p>
+<p>接着他起身，走到梳妆台前，把表面在台角磕碎，用手接住碎玻璃放进烟灰缸，再把指针扭掉。书里这一句连标点都没有断开：“我将表的玻璃罩子在梳妆台一角磕碎手接住那玻璃渣放到烟灰缸里将指针扭掉放入烟灰缸。”动作做完，他把表正过来，看见“空白的表盘，后面的小轮子不知已经发生的变故仍在滴答作响”。他的拇指被玻璃划破，他去同屋<span class="anchor">什里夫</span>房里拿碘酒涂上，用毛巾把剩下的玻璃渣扫掉。</p>
+<p>好在哪里，这一段先写他怎么对付时间，才让读者知道他对付不了。表盘没有了，齿轮照走，后来他进了钟表店，橱窗里十二三只表指着十二三个不同的时刻，他只问哪一只准，又拦住店主不让他报时间。书里再没有比这更小的一件东西，却把时间压在身上的感觉演出来了。父亲那句“钟表杀死时间”，到这里才有了手感。</p>
+<p>还有一个细节值得留意。他买<span class="anchor">熨斗</span>的理由写得极实际：“我买了两个六磅重的小熨斗，因为它们包起来就像两只鞋子。”书里没有一处把熨斗和投河直接连起来，只写他想到“只有铁熨斗能浮起来”。作者让读者自己把两件事放到一起，比任何交代都重。</p>
+<h3 class="marker">二、复活节那一章结尾：向左还是向右</h3>
+<p>全书最后一个场景很短。拉斯特第一次赶车，赶着“女王”进了广场，在南方联盟士兵的雕像前，他想在别的黑人面前显一回派头，让马从雕像左边绕过去。班吉先是不动，接着吼叫，一声比一声高，书里写那里面“不止是惊讶，那是恐惧”。杰森赶来跳上踏板，把拉斯特推到一边，自己接过缰绳，把马拉回去，改走右边，又转身打班吉，把他手里的水仙花茎也打断了。杰森骂的是：“你长没长脑子，干吗带他走左边啊？”</p>
+<p>班吉立刻安静。最后一句是：“因那建筑的檐口和正脸再次由左向右平滑掠过，电线杆和树，窗户、门口和招牌都各当其位，井井有条。”</p>
+<p>好在哪里，班吉每天走同一条路，雕像从哪一边过，他心里有一个不能动的位置。班吉那一章里他被一声“球童”带回旧事，哭的是东西不在原处。这里换成了广场上的物件，顺序一对，他就不哭了。杰森是全书最爱算计的人，这一刻却做了最准的一件事，而且是用拳头做的。作者没有替他叫好，也没有替班吉心疼，只让“各当其位，井井有条”作为全书最后四个字。这个收尾既冷又准，读完会停在那里。</p>
+<h3 class="marker">三、附录里一个女人的抬眼</h3>
+<p>附录写到1943年，图书馆员拿着从杂志上剪下的照片，先去农具店找杰森。照片上的女人围着昂贵的围巾，穿海豹皮外套，旁边的男人军服上挂着德国的绶带。图书馆员说“是凯蒂”，杰森却答“是凯，没错”，然后笑起来，又说：“这照片上的婊子三十岁都不到。我们家那位都五十了。”</p>
+<p>她又坐车去孟菲斯，把照片拿给迪尔西。迪尔西先问的是“他怎么说？”，书里说图书馆员知道这个“他”是谁。馆员叫弗洛尼来认，老妇人却把照片顺着折痕叠好还给她：“我的眼睛不中用了，”她说，“我看不见。”</p>
+<p>好在哪里，照片上到底是不是凯蒂，书里始终没有答案，附录只写到图书馆员的怀疑。真正打动人的是两个人对同一张纸的反应。杰森先认后赖，是因为认了就要面对自己做过的事。迪尔西不看，是因为她已经不需要看。前者从头到尾在算账，后者从头到尾在照看，到了最后一页，两种人的分别落在一张折过的照片上。这个场景读起来像一页闲笔，其实把昆廷那一章说的那两本账又摆了一遍，只是更轻，也更疼。</p>
+<p>三处放在一起看，都是小东西，一块表，一座雕像，一张折过的照片。作者很少写大事，他让物件替人说话，说得又准又不多。第一次读时未必留意，读完再回头，会发现全书的分量都压在这些地方。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>我的看法</h1>
+<div class="lead">下面只说我的看法，被哪里说服，对哪里存疑，哪些章节值得先读。</div>
+<p>最让我服气的是班吉那一章。他没有时间感，书里偏偏让他守着最具体的东西，围栏钉子、梨树、拖鞋、<span class="anchor">“身上有树的气味”</span>。读完杰森的一天再回头看，他记下的旧事前后能对上。凯蒂在洗碗池前洗嘴那一场，班吉只说“在洗碗池前洗自己的嘴，使劲地洗”，后来昆廷和杰森各自提起她的失贞，线就接上了。</p>
+<p>我存疑的地方有两处。第一，昆廷那一章后半段标点几乎取消，人物和时间混在一起，我读到河边那几页，常要靠钟声和熨斗才能辨认他走到哪里。第二，附录是1945年补写的，译后记说它不在1929年初版里；附录说凯蒂顺着<span class="anchor">落水管</span>爬下来，复活节那一章写的是梨树，两处对不上，译后记也承认书里说法不一。</p>
+<p>作者省略的东西也值得一提。凯蒂是全书中心，却没有自己的一章。我们看到的凯蒂，是班吉闻到的、昆廷怕失去的、杰森拿来算账的。她为什么答应那桩婚事，书里只有三个男人的转述。黑人一家也一样，复活节那一章和附录里他们有分量，前三章里主要是做事的人。</p>
+<p>读法上，译后记给了一条近路，先读附录，再读杰森和复活节两章，最后回头读班吉和昆廷。我试过，确实比硬从头读省力。班吉那一章值得读两遍，第二遍才会发现每一次气味和声音的触发都有对应的事。</p>
+<p>这本书适合愿意重读的人，不适合想一口气读完一个家族故事的人。读到最后那句<span class="anchor">“各当其位，井井有条”</span>，前面四个人的世界才算合上。</p>
+<div class="facts-boundary"><p>正文引文和情节依据译林出版社2015年3月版，译者方柏林，ISBN 9787544752558，已读正文四个部分、附录、译后记和注释。</p><p>附录1945年写成，不属于1929年初版，出自注释57；落水管与梨树的出入，出自附录、复活节那一章和译后记。</p><p>凯蒂和昆廷之间的关系、小昆廷偷钱的具体夜晚，书中没有一处直接说明，这里不下结论。</p><p>章节取舍的建议属于个人阅读体会，不是原书或译者的结论。</p></div>
+</div>
+
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《喧哗与骚动》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%96%A7%E5%93%97%E4%B8%8E%E9%AA%9A%E5%8A%A8#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>
