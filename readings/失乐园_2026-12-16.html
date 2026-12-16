@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>失乐园 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   失乐园";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%A4%B1%E4%B9%90%E5%9B%AD#catalogue" title="把《失乐园》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+
+<div class="cover">
+  <div>
+    <div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div>
+    <div class="cover-title">失乐园</div>
+    <p class="cover-sub">从地狱议会到伊甸园门外，十二卷史诗讲完反叛、堕落与救赎的应许</p>
+  </div>
+  <div class="cover-meta">
+    <p><strong>著者</strong>约翰·弥尔顿</p>
+    <p><strong>译者与版本</strong>刘捷｜上海译文出版社｜2012年｜ISBN 978-7-5327-5667-4</p>
+    <p><strong>解读</strong>青山 · 深度阅读 · 2026-12-12 修订</p>
+  </div>
+</div>
+
+<div class="toc">
+  <h2>目 录</h2>
+  <div class="toc-list">
+    <a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">按十二卷顺序，讲清撒旦出征、拉斐尔回望天上、亚当夏娃堕落，以及二人带着救赎应许离开乐园的全过程。</span></a>
+    <a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">从上帝的辩护、撒旦的雄辩和两人的悔罪，读出自由、责任与内心乐园。</span></a>
+    <a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">从撒旦的内心地狱到亚当夏娃的争执与和解，重读四处最见诗力的场景。</span></a>
+    <a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">从自由意志的说服力、神义论的疑问与末两卷的取舍，给出具体阅读路径。</span></a>
+  </div>
+</div>
+
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<div class="primer"><p><strong>三十秒版本</strong>：撒旦反叛上帝失败，坠入地狱。他听说上帝另造世界，便独自潜入伊甸园，诱使夏娃和亚当吃禁果。二人受审、悔罪，听完米迦勒展示的人类未来与圣子救赎的应许，最后手牵手离开乐园，走向人间。</p><p><strong>读法</strong>：第一次读可先读第一、二卷，看撒旦如何出发，再读第九、十卷，看堕落与悔罪，最后读第十二卷收尾。第五至八卷是拉斐尔的长篇讲述，宜回头补读。</p></div>
+<table class="cast"><thead><tr><th>人物</th><th>身份与在诗中的经历</th></tr></thead><tbody><tr><td>撒旦</td><td>反叛天使的首领，战败后从地狱前往伊甸园，附身于蛇引诱人类</td></tr><tr><td>亚当、夏娃</td><td>最初的人类夫妇，违背禁令吃果，受审、悔罪并被逐出乐园</td></tr><tr><td>上帝、圣子</td><td>上帝预见人的堕落并宣告审判与恩典；圣子自愿为人赎罪</td></tr><tr><td>别西卜、摩洛、彼列、玛门</td><td>地狱中的主要魔王，在第二卷议会中分别提出不同主张</td></tr><tr><td>拉斐尔</td><td>奉差访问伊甸园，警告亚当，并讲述天上战争与创世经过</td></tr><tr><td>米迦勒</td><td>参加天上战争的天使长，后来向亚当展示未来并护送二人出园</td></tr><tr><td>罪孽、死亡</td><td>把守地狱门的怪物，后来在地狱与新世界之间架桥</td></tr></tbody></table>
+<div class="lead">全诗从战败后的地狱写起，再回到天上的反叛与六日创世，随后进入伊甸园里的诱惑、审判和逐出。下面依照原书次序，把这条往返于过去与未来的叙事线讲顺。</div>
+<h3 class="marker">卷前说明与全诗的开端</h3>
+<p>《诗体说明》称本诗采用英语英雄诗体，没有韵脚，与荷马、维吉尔的史诗传统相接。说明强调节奏、音节数量以及诗行之间延续的感觉，并把这种无韵写法称作对古典自由的恢复。</p>
+<p>译本序记载，弥尔顿1652年完全失明，1656年开始口述诗行，由女儿们轮流笔录。1667年第一版分为十卷，1674年第二版分为十二卷。这些材料交代诗体、成书和版本，随后才是十二卷正文。</p>
+<p>第一卷开篇先点出人的第一次违令、禁果、死亡与伊甸园的丧失，并预告一位更伟大的人将使人重获幸福。诗人祈求圣灵帮助自己完成诗篇，以申明上帝之道对人是正当的。叙事随即跳到撒旦已经战败的时刻，创世与天上战争留待后文补叙。</p>
+<h3 class="marker">第一、二卷：火湖醒来与地狱议会</h3>
+<p>撒旦和追随他的天使被逐出天国，坠入燃烧的火湖。他苏醒后看见别西卜，后者的权力与罪恶仅次于他。撒旦拒绝懊悔，声称自己的心能“<span class="anchor">把地狱变成天堂，把天堂变成地狱</span>”，又说“宁愿在地狱里当政，也不愿在天堂供职”。</p>
+<p>他离开火湖，唤醒倒卧的部众。众魔列阵，许多名字对应后来人间受到崇拜的异教神祇。玛门指导他们采矿、熔铸和建造，地狱之都与议会大厅很快落成，众魔缩小体形涌入会场，首领们则保持原形举行密会。</p>
+<p>第二卷的辩论依次提出几条出路。摩洛主张公开再战，彼列主张停止挑衅、忍受现状，玛门主张在地狱经营自己的帝国，并说“<span class="anchor">宁愿选择艰难中的自由</span>”。别西卜最后提出探查上帝新造的世界和人类，用诡计报复，获得一致赞成。</p>
+<p>撒旦自请独自出征，并抢在其他魔王回应前结束会议。他来到地狱门，遇见把守门户的罪孽与死亡。罪孽开门后，他穿过元素混战的混沌，得到混沌与黑夜的指点，终于望见悬挂在金链上的新世界。其余众魔则竞技、辩论或探查地狱，等待他的消息。</p>
+<h3 class="marker">第三、四卷：天上的预告与园中的窥探</h3>
+<p>第三卷转到天上。上帝看见撒旦接近新世界，预言人会受诱堕落，同时说明人具有足以抵抗的自由，预知并未强迫人犯罪。反叛天使出于自我引诱而坠落，人则因受骗而堕落，所以人可以得到怜悯。</p>
+<p>神圣正义又要求人的罪得到偿付。圣子自愿成为人的替身，承受死亡，上帝接受他的请求，宣告他将来道成肉身、复活并施行审判，命众天使敬拜他。天上随即响起对圣父与圣子的颂歌。</p>
+<p>撒旦则来到新造世界的外层，看见通向天堂的阶梯。他伪装成普通天使，向管理太阳的乌列打听人的住处。乌列没有识破伪装，指出地球和伊甸园的方向。撒旦随即降落在尼法提斯山上。</p>
+<p>第四卷写他进入园中。伊甸园里有生命树和知识树，亚当、夏娃赤身相处，与动物平安同在。撒旦偷听二人谈话，得知他们可以吃园中各样果子，唯独吃知识树的果子会死，于是决定从这条禁令入手。</p>
+<p>乌列察觉异样后通知加百利。夜间，天使发现撒旦像癞蛤蟆一样蹲在夏娃耳边，向她的梦中灌输妄念。撒旦被带到加百利面前，双方几乎交战。天上出现金天秤，显示交战的结果，撒旦见秤盘升起，便退出伊甸园。</p>
+<h3 class="marker">第五至七卷：拉斐尔讲述反叛、战争与创世</h3>
+<p>第五卷清晨，夏娃把梦见有人劝她吃禁果的经过告诉亚当，亚当安慰她，二人随后唱起晨祷。上帝派拉斐尔下凡，提醒亚当敌人已近，并说明人的顺从必须出于自由。拉斐尔告诉亚当：“<span class="anchor">上帝使你完美无瑕，不是不可改变</span>”，坚持善仍要由他自行选择。</p>
+<p>应亚当请求，拉斐尔回望天上旧事。上帝宣布圣子为天使的首领，撒旦因嫉妒和自尊不服，率部退往北方，用自由的言辞煽动跟随者反叛。撒拉弗亚比得独自反驳他，随后离开叛军，回到上帝一边。</p>
+<p>第六卷接写战争。亚比得先击伤撒旦，米迦勒、加百利率军交战，米迦勒又砍伤撒旦。次日，撒旦一方造出火炮，忠诚天使拔起山峰反击，双方以山互掷。第三日，弥赛亚奉父命独自出战，把叛军赶出天堂，他们坠入深渊，弥赛亚凯旋。</p>
+<p>第七卷转入创世。上帝宣布另造世界，由圣子执行。创造按六日展开，先有光，再有苍穹、陆地与植物、日月星辰、水中和空中的生物，第六日造陆地动物与人，第七日安息。拉斐尔同时提醒亚当，知识也像食物，求知应有节制。</p>
+<h3 class="marker">第八卷：亚当的回忆与临别告诫</h3>
+<p>亚当接着询问天体为何如此运行。拉斐尔保留太阳居中与地球运行等设想，没有断定宇宙的最终模型，只劝他不要追索上帝隐去的秘密，应珍惜已经获得的乐园和夏娃。</p>
+<p>亚当于是讲述自己记得的经过。他在花草间醒来，为动物命名，却找不到相配的伴侣，便向上帝诉说孤独。上帝先以动物试探他的判断，随后让他沉睡，从他的肋骨造成夏娃。亚当醒来见到她，称她为自己的骨中骨、肉中肉。</p>
+<p>亚当也坦白，夏娃的美丽有时令他难以自持。拉斐尔告诫他，爱情应受理性引导，不可变成情欲，顺从也不能交给强迫。他再次提醒亚当，人的祸福系于自由选择，随后告辞返回天上。</p>
+<h3 class="marker">第九、十卷：禁果、审判与共同悔罪</h3>
+<p>第九卷里，撒旦在夜间化作雾气返回，钻进熟睡的蛇体内。早晨，夏娃提议与亚当分头劳作，亚当担心她独自遇敌，夏娃则认为总在陪伴中无法证明自己的坚定。亚当最终让步，她独自走向花丛。</p>
+<p>蛇先赞美夏娃，再声称自己吃了某棵树的果子，才获得语言和理性。夏娃随它来到知识树前，说明上帝的禁令。蛇反驳说吃果不一定会死，还能使人像神一样知善恶。夏娃摘果吃下，又想与亚当共享祸福，便把果子带给他。</p>
+<p>亚当大惊，却决定不抛弃夏娃，宁愿与她同死。诗中特别说明，他“<span class="anchor">不是因为受到欺骗</span>”，他明知禁令，仍因夏娃而吃。此后二人被肉欲支配，醒来又知羞耻，用无花果树叶遮体，并开始为是谁的过错互相指责。</p>
+<p>第十卷由圣子下凡审判。亚当把责任推给夏娃，夏娃承认受蛇欺骗。上帝判蛇终身腹行食土，并宣告“<span class="anchor">她的后代将伤你的头，你伤他的脚后跟</span>”。夏娃将承受生产的痛苦，亚当将劳作谋生、归于尘土。圣子又用兽皮为二人遮体。</p>
+<p>与此同时，罪孽与死亡从地狱向新世界架桥。撒旦返回地狱自夸成功，期待的欢呼却变成嘶嘶声，他和众魔都变成蛇，爬上幻现的果树，摘到的果实入口即成苦灰。罪孽与死亡则进入世界，季节、天体和动物的关系也随人的堕落发生变化。</p>
+<p>亚当在地上长时间悲叹，起初拒绝夏娃的安慰。夏娃后来提议自毁，或不再生育，以免后代受苦。亚当拒绝，指出这样反而使仇敌逃脱惩罚。他想起女人后裔伤蛇的诺言，劝夏娃停止争责，二人回到受审之处，一同流泪、叹息、认罪并祈求宽恕。</p>
+<h3 class="marker">第十一、十二卷：未来异象与走出伊甸</h3>
+<p>第十一卷开始，圣子为二人的忏悔代求。上帝准许他们暂活，却不准继续住在伊甸，以免他们再吃生命树的果子而永远存活于罪中。米迦勒奉命率基路伯下凡，既要逐出二人，也要先向亚当展示未来，使他带着安慰离开。</p>
+<p>夏娃痛惜自己亲手照料的花木，亚当难过将失去上帝显圣的熟悉场所。米迦勒告诉他们，上帝并不限于伊甸，山谷和平原同样能有他的同在。随后他带亚当登上园中最高的山，展开人类历史的异象。</p>
+<p>亚当先看见该隐因嫉妒杀死亚伯，又看见疾病缠身的医院。接着出现帐篷、乐器、金属工艺，以及该隐与赛特后裔之间的婚姻，随后是战争、强权和以诺被接走。最后，诺亚造方舟，洪水淹没世界，方舟停下后，彩虹成为上帝不再以洪水毁灭大地的立约记号。</p>
+<p>第十二卷从洪水之后继续。米迦勒讲宁录与巴别塔、亚伯拉罕蒙召、以色列人出埃及、西奈立法、约书亚进入迦南、大卫王朝、被掳与归回。随后讲弥赛亚由童贞女所生，忍受死亡并复活，把救赎传给万民，也讲到使徒之后将有恶狼混入教会。</p>
+<p>历史最后走到圣子再临、审判与新天新地。亚当表示将学习顺从、敬畏和忍耐。米迦勒告诉他，加上与知识一致的行为、信仰、美德和爱，他便会因“<span class="anchor">在你内心拥有一座乐园</span>”而感到幸福。</p>
+<p>米迦勒与亚当下山时，夏娃已从安慰她的梦中醒来，愿意随丈夫离开。基路伯各就各位，火剑在乐园上空挥舞。二人回望故居，落下眼泪又擦去，眼前是可供安顿的广大世界。他们手牵手，缓缓“<span class="anchor">踏上他们的寂寞旅途</span>”。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">弥尔顿在第一卷就申报了写作目标，可全诗并未把目标变成一篇平顺的神学说明。上帝的正义、撒旦的雄辩和亚当夏娃的悔罪彼此牵制，读完后留下的意思主要有三层。</div>
+<h3 class="marker">自由使顺从有意义，也使罪责无可推卸</h3>
+<p>第一卷开篇，叙述者祈求圣灵帮助，明白说要“证明上帝之道对人之正当”。第三卷，上帝预见人会堕落，同时强调人足以抵抗诱惑，预见并未替人犯罪；圣子随后自愿赎人。第五卷拉斐尔又对亚当说：“<span class="anchor">上帝使你完美无瑕，不是不可改变</span>”。这几处放在一起，才是全诗为上帝辩护的完整出发点。</p>
+<p>白话来说，人被造为善，仍要自己决定是否继续顺从。禁令使选择有了清楚的界线，自由也使赞美、爱和忠诚具有意义；若只能服从，顺从便无从证明。这里的自由针对人与上帝的关系，不能直接换成现代政治自由。第九卷写亚当吃果时特别点明他未受欺骗，就是把他的责任留在他的选择里。</p>
+<p>这项辩护若只有惩罚，会显得冷硬，所以诗里同时安排圣子代求、缓期执行和允许悔罪。第十卷以后，亚当夏娃没有恢复无罪，却获得承担后果和重新祈祷的可能。上帝之道的正当因此包含两面，罪责不能推给造物主，慈悲也不取消选择的代价。</p>
+<h3 class="marker">撒旦的雄辩为何最动人</h3>
+<p>第二，上帝得到辩护，撒旦却获得了全诗最强的语言声势。他在第一卷宣称“<span class="anchor">宁愿在地狱里当政，也不愿在天堂供职</span>”，又说心能“<span class="anchor">把地狱变成天堂，把天堂变成地狱</span>”；第二卷议会里，自由、荣誉和反抗也主要由堕落一方说出。第一部分的地狱场面之所以难忘，与这些声音的自信大有关系。</p>
+<p>但诗没有让这些豪言不受检验。第四卷撒旦独自承认，地狱随他而行，忏悔又被骄傲堵回；他看见伊甸的美好，仍把伤害无辜说成迫不得已。叙述者随即称之为暴君的托辞。到第十卷，他归来夸功，迎接他的却是群魔变蛇。第一部分讲过的这些转折，逐步拆掉了他的自我说明。</p>
+<p>因此，把撒旦当成弥尔顿的代言人，会漏掉诗的叙述安排。更准确的一种读法是，弥尔顿让反抗暴政的语言获得充分魅力，再让读者看见它怎样与嫉妒、报复和权力欲纠缠。这个张力很重要，因为上帝的正义若只能靠压制一个乏味的对手来成立，辩护也就没有经过真正的考验。</p>
+<h3 class="marker">英雄气概最后落在两个人的悔罪上</h3>
+<p>第三，全诗真正推重的高贵，最后落在普通人的承受与修复上。第九卷开头，弥尔顿明说要离开战争、比武和宴席的旧式英雄题材，转而推重坚韧刚毅与英雄的殉难。这个转向把第六卷的壮烈战争和后面夫妻两人的低声对话放在了一架秤上，后者承担了更重的道德分量。</p>
+<p>夏娃与亚当的争执尤其如此。夏娃被诱后想独占知识，又因害怕失去亚当而把果子给他；亚当明知违禁仍选择同吃。堕落之后，两人先推责，夏娃继而建议自毁或绝育，亚当拒绝，并劝她共同忏悔。这里没有把他们写成忽然悟道的圣人，只写两个受伤的人停止互相伤害，开始学习负责。</p>
+<p>第十二卷，米迦勒把未来的暴政、疾病和救赎一一展开，最后告诉亚当，比通晓天体和拥有帝国更要紧的是与知识一致的行为、信仰、节制和爱；能够“<span class="anchor">在你内心拥有一座乐园</span>”，离开伊甸便仍有盼望。乐园于是从一处被守住的地方，转为堕落之后仍需实践的伦理。结尾的希望很克制，它不抹掉眼泪和劳苦，只确认两人还能一起走。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">以下几处把全诗最精细的压力留在人物的言语和动作里。撒旦的自我盘问、夫妇临难前的分歧、亚当接过禁果的一瞬，以及两人停止争执的转折，值得放慢来读。</div>
+<h3 class="marker">第四卷，撒旦随身带着的地狱</h3>
+<p>撒旦尚未进入伊甸园，先在园外仰望太阳。他回忆自己受造时的地位，承认上帝要求的赞美并不难，也承认其他天使在同样自由中站稳了。随后他想到忏悔，又因骄傲和担心在部下面前失颜面，立刻把退路封死。这段独白发生在行动之前，读者得以看见他怎样一步步驳回自己的清醒。</p>
+<p>最锋利的是他的自我判决，无论飞到哪里，他都逃不开地狱，因为地狱已在他自身之中。火湖和镣铐此时退到后面，惩罚进入他的判断方式。他看得见感激、自由和悔改的可能，却仍选择仇恨。诗并没有因此替他洗脱，反而让他的恶有了可理解的来路；第一卷那句王者豪言，也在这里露出代价。</p>
+<h3 class="marker">第九卷，一场双方都有道理的争执</h3>
+<p>第九卷清晨，夏娃的分头劳作提议很快变成一场关于保护与自立的争执。亚当着眼眼前的仇敌，她则着眼美德能否得到证明，两人都在谈责任，也都低估了危险。</p>
+<p>夏娃追问，若始终依靠外部帮助，从未独自经受历练，信仰、爱与美德如何得到证明。亚当则劝她不要主动寻找诱惑，避开诱惑更为稳妥。这段争执精彩在双方都有道理。她的自立要求并非凭空而来，他的谨慎也并非束缚；诗让两种合理的考虑撞在一起，最后由她抽回手，把可避免的试验变成灾难的入口。</p>
+<h3 class="marker">第九卷，花环从亚当手上落下</h3>
+<p>夏娃吃果后回到亚当身边，手里还拿着刚摘的树枝。亚当听完，立刻明白她已经犯罪，也明白自己的命运将被拖入其中。他为迎接她编好的花环原本要替她戴在发间，此刻却派不上用场。叙述先写他的身体反应，再让他开口。</p>
+<p>花环从亚当松开的手上落下，准备用来迎接夏娃的花朵也随之散落。随后他在心里决定与夏娃同死，又当面寻找她或许不会死的理由。全诗没有把他的选择写成受骗。花环落地这一下，把迎接变成丧失，也把婚礼的信物与违禁的果子放在同一画面里；他的爱真实，他对自己理智的说服也同样真实。</p>
+<h3 class="marker">第十卷，从互相归罪到共同忏悔</h3>
+<p>第十卷末，审判已经宣布，亚当在绝望中把怒气转向夏娃。夏娃伏在他脚边，请求把惩罚归到自己身上。她随后的自毁与绝育提议仍想独自切断后果，亚当拒绝这两条路，谈话才转向两人可以共同做的事。</p>
+<p>他劝夏娃停止斗嘴和互相怪罪，随后带她回到受审之处忏悔祈祷。这个转折好在一同受苦终于有了具体内容。它不撤销分娩、劳作和逐出乐园，也不要求读者忘记亚当先前的恶语与夏娃过度的自责；两人只是停止争夺谁更有罪，开始学习分担后果。后来米迦勒展示的未来，才不至于悬空。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>我的看法</h1>
+<div class="lead">我最受震动的是选择怎样落进夫妻关系；保留意见则集中在神义论的论证和末两卷的叙述安排。</div>
+<p>第九卷最说服我。亚当接过果子时，叙述明言他“不是因为受到欺骗”，堕落的责任因而落在他的爱恋、判断和选择上。第十卷又让两人从遮羞、推诿走到共同忏悔，自由意志不再只是第三卷的神学术语，而要由具体生活偿付。</p>
+<p>我存疑的是第三卷的辩护是否充分。上帝说预见不等于强迫，人也确有抵抗的能力，这能回应命运强迫犯罪的责难；但上帝既预知撒旦得逞，又准许他接近人，正义如何与这份许可相容，诗中主要靠圣子赎罪接续，逻辑上的硬结仍在。第九卷复杂的人性描写，比这段宣告更有说服力。</p>
+<p>被省略得最明显的，是夏娃在结尾的认识过程。第十一、十二卷让亚当直接观看并听闻未来，夏娃则睡在山下，只得到安慰的梦，事后由亚当转述。第九卷那个能长篇申辩的人，到救赎历史中失去了自己的视野。末两卷还压缩了大量圣经人物与事件，气势有余，亲近感不足。</p>
+<p>初读可先读第一、二卷，认清撒旦的语言和地狱议会；再读第四卷、第九卷与第十卷末，乐园、诱惑、争吵和悔罪由此连成一线，最后读第十二卷结尾。第六卷战争可暂缓，第七卷创世与第八卷亚当自述适合放慢。第十一、十二卷典故密集，宜配注释，不宜只追情节。</p>
+<p>这本书适合愿意忍受长句、典故和缓慢铺陈，并愿意同时怀疑人物与自己的读者；若只想看善恶分明的结局，或期待一套轻易解答苦难的神学，它会很吃力。我最看重的，仍是两人肯共同承担后果的那一步。</p>
+<div class="facts-boundary"><p>版本以上海译文出版社2012年刘捷译本为准，人名、卷次和引文均据该本。</p><p>堕落、忏悔、异象与逐出伊甸等情节来自原诗正文；对章节强弱和性别叙述的评价属于解读者判断。</p><p>失明、口述成诗等生平信息仅据译本序，未用来推断诗中人物即作者立场。</p><p>天体模型、禁果种类等原书未定论之处不引申；本篇未以注释替代正文论证。</p></div>
+</div>
+
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《失乐园》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%A4%B1%E4%B9%90%E5%9B%AD#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>

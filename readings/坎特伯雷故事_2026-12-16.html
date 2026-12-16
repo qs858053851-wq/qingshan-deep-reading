@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>坎特伯雷故事 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   坎特伯雷故事";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%9D%8E%E7%89%B9%E4%BC%AF%E9%9B%B7%E6%95%85%E4%BA%8B#catalogue" title="把《坎特伯雷故事》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+
+<div class="cover">
+  <div>
+    <div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div>
+    <div class="cover-title">坎特伯雷故事</div>
+    <p class="cover-sub">一群朝圣者轮流讲故事，在接话、插队和争吵中走完一段未竟的旅程</p>
+  </div>
+  <div class="cover-meta">
+    <p><strong>著者</strong>乔叟</p>
+    <p><strong>译者与版本</strong>黄杲炘｜上海译文出版社｜出版年份查不到｜ISBN 9787532753567</p>
+    <p><strong>解读</strong>青山 · 深度阅读 · 2026-12-12 修订</p>
+  </div>
+</div>
+
+<div class="toc">
+  <h2>目 录</h2>
+  <div class="toc-list">
+    <a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从泰巴旅店的约定讲起，按本版九组次序看清故事怎样接续、争执和中断。</span></a>
+    <a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">在同一条朝圣路上，发言权如何分配，人物如何自我暴露，虔诚与俗世如何并存。</span></a>
+    <a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">公鸡与狐狸、巴思妇人的婚姻题，以及差役故事末尾的一只车轮，最能看见乔叟写场面的本事。</span></a>
+    <a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我信它让人物自己露底，对忍耐与说教留有保留，并给初次读者一份取舍。</span></a>
+  </div>
+</div>
+
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<div class="primer"><p><strong>三十秒版本</strong>：四月，一群香客在萨瑟克的泰巴旅店结伴去坎特伯雷。旅店主人提议往返途中讲故事评优。骑士抽签首讲后，插队、回敬、打断接连发生；作品在堂区长的忏悔论述和作者告辞处停下，未写抵达与回程。</p><p><strong>读法</strong>：适合想读中世纪社会群像和框架故事的读者。初读可先读总引、磨坊主至管家的一组、巴思妇人的引子与故事，再看堂区长的引子，随后按原书顺序补齐。</p></div>
+<table class="cast"><thead><tr><th>人物</th><th>身份与在框架中的作用</th></tr></thead><tbody><tr><td>旅店主人</td><td>泰巴旅店主人，随队担任向导、总管和评判，不断催促或制止讲故事者。</td></tr><tr><td>骑士</td><td>抽签抽到最短签，讲全书第一个故事，后来打断修道士，并调解店主与卖赎罪券教士。</td></tr><tr><td>磨坊主与管家</td><td>磨坊主醉酒插队，管家自认受到挖苦，用下一个故事回敬。</td></tr><tr><td>乔叟</td><td>书中的叙述者和同行者，也奉命讲故事，第一次开讲被店主打断。</td></tr><tr><td>巴思妇人</td><td>以多次婚姻的经验作长引子，再讲一个关于妇女愿望的故事。</td></tr><tr><td>卖赎罪券教士</td><td>先公开说明自己的讲道和敛财办法，再讲道德故事，讲完又向同行者兜售。</td></tr><tr><td>堂区长</td><td>最后接讲，不用虚构故事，改以散文谈忏悔、重罪和赎罪。</td></tr></tbody></table>
+<div class="lead">这一部分按黄杲炘译本保留的九组编排往下讲。重点是总订立下的规则怎样运转，各位讲故事者怎样在引子、插曲和正文中彼此承接。</div>
+<h3 class="marker">译本、总引与旅途规矩</h3>
+<p>黄杲炘在译本序中介绍乔叟的生平与创作，说明自己依据 Skeat 编定的一九三三年牛津大学版《乔叟全集》，并以诗行顿数、字数和韵式对应原作。他估算原计划约有一百二十个故事，现存文本则有二十三人开讲。附记又交代二〇〇七年的修订，本版仍保持 Skeat 的次序。</p>
+<p>总引从四月的雨水、草木和朝圣愿望写起。叙述者住在萨瑟克的泰巴旅店，准备前往坎特伯雷，<span class="anchor">在那天傍晚，有二十九位旅客</span>来到客店。他同众人交谈后加入队伍，旅店主人随后也陪同上路。二十九位是最初来到旅店的人数，书中人物合计还牵涉其他计入办法。</p>
+<p>出发前的长幅人物介绍从骑士开始。骑士刚远征归来，衣着不华美；他的儿子扈从能歌善舞，正在恋爱。修女院院长讲究餐桌礼仪，为被捕鼠机夹住的老鼠流泪；修道士爱骏马和行猎，不愿死守院中啃书；托钵修士熟悉客店、富户和捐款，牛津学士则把接济用于书籍与学问。</p>
+<p>后段还有律师、平民地主、五位行会工匠、厨师、船长、医生、巴思妇人、堂区长和庄稼汉，再写磨坊主、伙房采购、管家、差役和卖赎罪券的人。堂区长亲自走访教民并周济穷人，磨坊主鼻尖长瘊子又善于偷麦，卖赎罪券的人带着枕套、猪骨头等所谓圣物。各人的职业、身体和口腹之欲都写在朝圣装束旁边。</p>
+<p>晚餐后，店主提议以讲故事消遣。他说：“你们每人要讲出两个故事来”，去程两个，回程也两个。谁<span class="anchor">讲出的故事最有意义最有趣</span>，回程后由其余人出资请他吃晚饭。店主兼任向导与评判，违抗其判断者负担路上花费，众人宣誓服从。到了圣托马斯泉，众人抽签，骑士抽到最短签，主动首先履约。</p>
+<h3 class="marker">骑士首讲与第一次插队</h3>
+<p>骑士讲雅典君主忒修斯、两位底比斯武士帕拉蒙和阿赛特，以及艾米莉。两名囚徒同时爱上艾米莉，从结义兄弟变成情敌。忒修斯安排比武，阿赛特获胜后却因坐骑受惊而受致命伤，临终把帕拉蒙的忠诚告诉艾米莉。若干年后，忒修斯促成帕拉蒙与艾米莉成婚。骑士讲完，众人都称这个故事值得记住。</p>
+<p>店主接着请修道士接讲，磨坊主却已经醉得在马上坐不稳，坚持先说。他预告木匠会吃读书人的亏，随后讲尼古拉借洪水预言骗开木匠，与木匠妻子艾丽森私会；求爱者阿伯沙朗受辱后用烧烫的犁刀报复。木匠听见喊水，砍断绳子，连人带盆摔下，反被众人当成疯子。</p>
+<p>管家奥斯瓦做过木匠，认为磨坊主有意挖苦自己，便讲两个学生报复磨坊主西姆金的故事。西姆金偷麦又放走学生的马，学生夜间分别与他的女儿和妻子亲热，最后还痛打他并取回面粉做成的馒头。管家明说：“<span class="anchor">咱这故事把磨坊主的抵消啦！</span>”厨师随后在店主的催逼和讥讽中讲学徒帕金，正文到帕金投奔同伙便中断，标注<span class="anchor">乔叟中断了厨师的故事</span>。</p>
+<h3 class="marker">律师、船长与修女院院长</h3>
+<p>进入第二组，店主先看日影和时刻，催促众人别浪费旅途时光。律师的引子谈到乔叟已经写过的许多恋人故事，正文讲罗马公主康斯坦丝。她远嫁叙利亚，婚宴遭屠戮后被送上无舵的船；漂到诺森伯兰后又遭诬陷，凭奇迹洗清罪名并嫁给阿拉王。太后伪造书信，使母子再次被逐。多年后，康斯坦丝与丈夫、父亲相认，阿拉去世后她回到罗马。</p>
+<p>律师讲完，店主先催堂区长，双方因起誓和说教发生口角。船长阻止堂区长讲福音，主动接讲一个不用哲理、医学和法律名词的故事。圣但尼城的修道士约翰分别向商人及其妻子周旋，用同一百法郎促成私情，又使丈夫误以为钱已归还。妻子最后答应把欠丈夫的债记在床上的账目里。</p>
+<p>店主评论完船长的故事，转而有礼貌地请修女院院长开讲。院长先向圣母祈求，再讲亚洲一城中的七岁学童。孩子学会赞美圣母的歌，每天穿过犹太区时歌唱，遭杀害后被抛入粪坑，却仍继续唱。众人因此发现尸体，参与谋杀者受刑；长老取走孩子舌上的麦粒后，孩子才死去，被葬入大理石墓。</p>
+<h3 class="marker">乔叟改讲与修道士被打断</h3>
+<p>圣迹故事使众人神情严肃，店主便打趣一直看地的乔叟，命他讲趣事。乔叟以尾韵诗节讲《托帕斯爵士》，写骑士为仙女王出门冒险，准备与巨人交战。店主听得腻烦，强行叫停。乔叟便改用白话，从头到尾以散文讲《梅利别斯的故事》，写普鲁登丝夫人如何劝阻丈夫仓促复仇，逐步谈到选择谋士、检验意见、财富、耐心和和解，最后使丈夫宽恕仇敌。</p>
+<p>店主接着借自己的婚姻牢骚请修道士开讲。修道士把悲剧解释为人物由兴旺跌入悲惨结局，接连讲路济弗尔、亚当、参孙、赫拉克勒斯、尼布甲尼撒、芝诺比亚、尼禄、恺撒、克罗伊斯等人，并预先说明年代次序可能错乱。骑士不愿再听贵人骤然败亡，希望改听由困顿转向兴盛的故事，正文因此标明<span class="anchor">骑士在这里打断了修道士的故事</span>。</p>
+<p>修女院教士应邀改变调子，讲公鸡羌梯克利与母鸡佩特洛特。公鸡梦见危险，夫妻围绕梦和体液争论；狐狸随后用奉承诱它闭眼高歌，把它叼走。公鸡劝狐狸开口嘲笑追赶者，乘机飞上树梢。故事结束后，店主拿教士的体格和故事中的公鸡、母鸡开玩笑，再招呼下一位。</p>
+<h3 class="marker">医生之后卖赎罪券教士自白</h3>
+<p>第三组先由医生讲维吉尼娅。法官阿庇乌斯觊觎她的美貌，指使克劳迪乌斯谎称她是自己的家奴，并仓促判归原告。父亲维吉尼乌斯把受辱与受死两种选择告诉女儿，砍下她的头带到公堂。民众随即救下武士，把法官投入监狱；法官自杀，帮凶因维吉尼乌斯求情而改判流放，其余涉案者被处死。</p>
+<p>店主为这个故事激愤，请卖赎罪券教士讲趣事，几位正经听众则要求有教育意义的内容。教士先展示自己的诏书、骨头、布片和手套，反复使用的讲题是“<span class="anchor">贪恋钱财是万恶之本</span>”。他自称每年靠卖赦罪符挣一百马克，又说：“我讲道不为别的，只为了捞钱。”</p>
+<p>他的正文讲三个放荡青年结伴寻找死神。一名老翁把他们指向橡树，他们在树下发现金币，便设计互相杀害。最年轻的在酒中下毒，另外两人先杀他，再饮毒酒，三人一同死去。讲完后，教士又当场兜售赦罪并要店主首先奉献，店主以粗俗反讽拒绝。两人僵持时，骑士要求他们接吻言和，队伍才继续赶路。</p>
+<h3 class="marker">巴思妇人与两场行业攻讦</h3>
+<p>第四组开头是巴思妇人的长引子。她以经验谈婚姻，说自己“<span class="anchor">在教堂门口我嫁了五个丈夫</span>”。前三个年老有钱，她用责骂、伪誓和控制财物的办法管束他们；第四个另有情人，她便让他妒忌。第五个丈夫詹金常读汇编的恶女故事，她撕下书页并被打聋一只耳朵，最后詹金交出房产、地产和言行的支配权，两人重归于好。</p>
+<p>她的故事转到亚瑟王时代。一名武士因强暴姑娘被判死，王后准他用一年寻找女人最想要的是什么。期限是十二个月零一天。武士屡访无果，归途得到丑陋老妇指点，在宫廷回答妇女希望控制情人或丈夫，让“<span class="anchor">情人或丈夫的事由她们做主</span>”。老妇随即要求他履约娶自己，并在新婚夜谈高贵、贫困、年老与忠贞，让他自主选择。武士把选择权交给妻子，老妇于是变得年轻美丽，又对他顺从。</p>
+<p>引子末尾，托钵修士与差役已经公开顶嘴，约定各用故事回敬。托钵修士先讲差役与魔鬼结伴。差役向寡妇勒索十二便士，寡妇把他和锅一起交给魔鬼；他仍声称绝不后悔，魔鬼便带走他的灵魂和肉体。差役听完后，先讲魔鬼肛门里涌出两万托钵修士的幻梦，再进入正文。</p>
+<p>差役笔下的托钵修士四处讲道乞讨，记下施主姓名，离开后又把名字擦掉。他到病人托马斯家长谈斋戒、祈祷和捐建教堂，托马斯答应送一件必须均分给全院的礼物，却朝他手里放了一个屁。托钵修士到庄园主家告状，跟班詹金提议用十二根轮辐和轮毂安排十三名修士，声称这样能把声音和气味均分。店主在争吵中多次维持接力的次序。</p>
+<h3 class="marker">学士、商人及其后的接力</h3>
+<p>第五组开始，店主请一直沉默的牛津学士讲快活故事。学士说明故事从帕多瓦的彼特拉克处听来。侯爵沃尔特娶贫女格里泽尔达，接连命人带走一双儿女，又假造教皇诏书，宣称另娶，命她只穿内衣回父亲家。后来她还应召回来布置婚宴。侯爵最后说明儿女被悄悄养在波伦亚，一切只为考验她，夫妻与子女团聚。</p>
+<p>学士故事后的“乔叟的跋”转用六节特殊六行诗，戏谑地劝告妻子们不要一味忍耐。商人随即回应，说自己结婚仅两个月，妻子最霸道，不能拿她比温顺的格里泽尔达。他讲六十岁的佟月娶年轻的伍月，扈从达米安以情书求爱。佟月失明后仍猜忌，伍月配出花园钥匙，与达米安约到梨树上。冥王使佟月复明，冥后则给伍月答辞；伍月声称树上之举是治眼疗法，又以视力初复容易误看化解争执。</p>
+<p>第六组由扈从讲爱情故事。鞑靼君主坎宾思汗的寿筵上，陌生武士送来铜马、魔镜、戒指和剑。公主卡纳丝凭戒指听懂鸟语，遇见一只自伤的鹰，听它讲述被雄鹰背弃，并为它疗伤。正文随后预告其他历险，第三部仅两行便标注未完成，预告中的经历没有继续写出。</p>
+<p>平民地主先称赞扈从，又自责儿子不肯走正路，被店主催促履约。他讲道丽甘戏言，只有海岸礁石全部消失才接受奥雷留斯。奥雷留斯请魔法师以幻术使礁石似已消失，丈夫阿维拉古斯得知后仍要妻子守信。奥雷留斯受两人的克制触动，放弃道丽甘的诺言；魔法师又免除他欠下的一千镑，故事以骑士、乡绅和读书人相继宽宏收尾。</p>
+<p>第七组先由第二位修女以反对懒散开端，讲圣塞西莉亚。她在婚内保持贞洁，引导丈夫瓦莱里安和兄弟提布尔斯受洗，两人后来殉教。塞西莉亚在长官阿尔马奇面前拒绝献祭，被投入烧热的浴盆而未受伤，继而被刽子手砍伤，三日后死去，住宅改作教堂。</p>
+<p>随后一名教士和跟班急驰追来。跟班先吹嘘东家的炼金本领，在店主追问下承认炼金失败、借债和自己因吹火而变色。教士又羞又恨地逃走，跟班便决裂，先细述七年来追随教士、耗尽家当的经历，再讲另一教士用藏银的炭、铁棒和铸模欺骗助理教士，以所谓秘方换得四十镑。</p>
+<h3 class="marker">白鸦、堂区长与未完成的终点</h3>
+<p>第八组开头，厨师醉酒打瞌睡并跌下马。伙食采购人先讥讽他，后来以葫芦里的酒平息敌意，并愿意替他先讲。故事中的福玻斯养有一只白鸦，白鸦告发妻子私情，福玻斯怒杀妻子后又后悔。他拔去白羽，使乌鸦失去歌喉，从此乌鸦皆黑。采购人最后借母亲的话反复告诫孩子管住舌头。</p>
+<p>到第九组，店主宣布故事只缺一人。堂区长拒绝虚构，也说自己<span class="anchor">不会写朗—朗—龙的头韵诗</span>，征得众人同意后改用散文。他先论忏悔的意义，再讲告罪，随后分述骄傲、妒忌、愤怒、懒惰、贪婪、贪吃和淫荡七项重罪及其救治。真正的完全忏悔须具备<span class="anchor">心中痛悔、口头坦白和苦行赎罪</span>，末段再细讲施舍、祈祷、守夜、斋戒与肉体磨难。</p>
+<p>堂区长讲完后接作者告辞。作者请读者把可取之处归于基督，把不足归于自己，并撤回若干作品及《坎特伯雷故事》中带有犯罪倾向的部分。附录另收《无情的美人》《向他的钱袋诉苦》等短诗和后人的乔叟写照。现存正文在这里结束，没有写抵达坎特伯雷、回程讲故事和晚餐评优。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">这部书的意思，藏在谁获准开口、怎样接话，以及人物怎样暴露自己之中。以下三点分别对应全书的框架、讽刺方法和宗教底色。</div>
+<h3 class="marker">同一条路上，谁都有故事，也都可能被顶回去</h3>
+<p>乔叟先把规则写在总引里。旅店主人提出，去程“<span class="anchor">你们每人要讲出两个故事来</span>”，回程再讲两个，并以“讲出的故事最有意义最有趣”决定胜负。更重要的是，总引从骑士写到巴思妇人、磨坊主、管家和卖赎罪券的人，让身分、职业和说话习惯各异的人先后进入同一名单。发言资格由共同的旅途和约定给出，不全由地位分配。</p>
+<p>但乔叟没有让这套规则平稳运行。骑士抽签首讲后，磨坊主醉酒抢在修道士之前，管家随后以故事回敬，托钵修士与差役也先争吵再互相攻击。故事因此有两个方向，一是讲给同行者听，一是针对某个同行者。所谓彼此听见，既包括听宫廷传奇和圣徒生平，也包括听粗话、辩解与报复。</p>
+<p>这一点使全书超出故事汇编。第一部分讲过的磨坊主与管家、学士与商人两组接力表明，后一个故事会改写前一个故事的口气和立场。格里泽尔达的忍耐刚被举到高处，商人便拿自己两个月的婚姻发牢骚。读者听到的道理总带着说话者的位置，不能把任何一篇直接当成乔叟给全书的结论。谁能把话说完，谁被迫停下，也会影响人们的判断。</p>
+<h3 class="marker">讽刺让人物自己说完，再由读者判断</h3>
+<p>总引中，叙述者先为照录粗俗故事辩护，称“故事得照录，不管是坏还是好”。卖赎罪券教士的引子把这句话落到了人物身上。他先展示诏书、骨头、布片和手套，承认常用题目是“贪恋钱财是万恶之本”，又直说“<span class="anchor">我讲道不为别的，只为了捞钱</span>”。乔叟不用另加判词，人物已经把讲道、道具和收入连成一套。</p>
+<p>白话讲，这种讽刺让读者同时看见一个人怎样说自己和他实际在做什么。卖赎罪券教士刚讲完三个无赖因金币丧命的故事，便请旅店主人第一个出钱买赦罪，前后的动作比作者的责骂更有力。巴思妇人也以“<span class="anchor">在教堂门口我嫁了五个丈夫</span>”开场，用经验替自己辩护，她的雄辩与自我暴露同样不能略去。</p>
+<p>因此，人物不能按职业被压成善恶样板。堂区长以行动证明贫寒教士可以忠于职守，卖赎罪券教士则把宗教语言变成生意，两者同在路上，判断只能落在具体言行上。读者若只取故事的道德题目，就会漏掉讲者亲手拆掉的信用。本书要求读者辨认话中的利益、夸张和自相矛盾，而不是等叙述者宣布谁可笑。</p>
+<h3 class="marker">虔诚的目的与俗世的人始终同行</h3>
+<p>书中的宗教目的十分明确。总引开头说人们要去坎特伯雷，拜谢殉难圣徒，因为人们有病时他给予救助。结尾又由堂区长拒绝虚构，把完全忏悔归为“<span class="anchor">心中痛悔、口头坦白和苦行赎罪</span>”。乔叟没有取消朝圣的严肃性，最后的散文训诫与作者告辞，都要求读者正视罪、悔改和灵魂归宿。</p>
+<p>但抵达之前，占据路途的是食欲、钱财、婚姻、职业争执和讲故事的兴致。磨坊主的风笛、巴思妇人的婚姻经验、厨师的醉酒跌马，都与圣托马斯墓同属这次旅行。虔诚的终点和俗世的过程没有互相取消，反而使彼此更清楚。教士未必圣洁，俗人也未必只能谈俗事，关键仍在各人的选择。</p>
+<p>这里需要说明，这是一种读法，乔叟没有用一段议论概括它。把堂区长写成对全书的简单否定，或把前面的热闹写成对信仰的嘲弄，都嫌单薄。这样读，没有晚餐评优的现存文本便让热闹与训诫同时留到篇末。未完的故事和未走完的路留了下来，堂区长的训诫却没有被取消。故事可以取乐、攻击和自我辩护，人最后仍要回答自己怎样生活。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">前面讲的是故事怎样接上、全书想说什么，这里挑三处停下来细看。它们都不靠作者出面评判，精彩在场面、口气和人物自己说出的话。</div>
+<h3 class="marker">公鸡闭眼唱歌的时候</h3>
+<p>第二组里，骑士叫停修道士的悲剧连讲，修女院教士接着讲公鸡羌梯克利和母鸡佩特洛特。公鸡梦见猎狗似的动物，吓得呻吟，母鸡笑他没种，劝他吃通便药。他不服气，搬出古书里好友遇害、船难先兆等一串梦例，证明自己有理。争论还没完，狐狸已经伏在草丛里。</p>
+<p>狐狸不急着咬，先夸他的歌声赛过天使，又夸他父亲唱时闭眼、踮脚、伸长脖子。公鸡听得狂喜，照样一做，立刻被叼住。寡妇母女、男人、猎犬、牛猪和鸭鹅一起追，声势写得像城破。公鸡却在狐狸背上献计，教它回头羞辱追兵。狐狸一张嘴，他便飞上树，还说：“无论谁，应该睁着眼睛的时候，却闭着，那就得不到上天保佑。”</p>
+<p>这一处好就好在，小院里的鸡鸭事始终用大军、天命和古书的口气来讲，议论越庄重，鸡棚越热闹。母鸡与公鸡的梦之争，最后由一只狐狸用最实际的办法裁决，胜负又都取决于谁肯闭嘴。故事可以把教训留给听众，笑话本身并没有被教训压扁。</p>
+<h3 class="marker">巴思妇人怎样让男人自己作答</h3>
+<p>第四组的巴思妇人，引子比正故事还长。她一开口就宣布<span class="anchor">在教堂门口我嫁了五个丈夫</span>，随后逐个讲怎样管束他们。最精彩的是第五个丈夫詹金。他夜里读《瓦莱与泰奥佛》，把书中坏女人的事一件件念给她听。她撕下三页，被他打聋一只耳朵，最后却拿到房产和地产的支配权，还叫他烧了那本书。</p>
+<p>她接着讲的故事，像在替这段经历另找一种说法。武士靠丑老妇人的指点，在宫廷答出<span class="anchor">情人或丈夫的事由她们做主</span>；老妇人随即要他履约娶自己，难题便从朝廷进了婚房。宫里只需说对女人要什么，婚房却迫使他面对自己怎样选。</p>
+<p>新婚夜里，老妇人先谈高贵、贫困和老年，再给他两条路，或者娶又丑又老却忠实的妻子，或者娶年轻美貌却要冒风险的妻子。武士叹息之后答：“由你来判断哪条路最为适宜。”选择权一交出，妻子便保证既美丽又忠实。这个转折省事，却不草率，因为武士答对了宫里的题，直到这时才学会照那句话生活。</p>
+<p>引子里的胜利靠撕书、装死和还价，故事里的圆满靠一句礼让。巴思妇人把自己的主张讲得既痛快又可疑，听的人会记住她的得逞，也会记得她耳朵聋了一只。乔叟让她一路说下去，不替她盖章，这正使这两篇连在一起时格外有劲。</p>
+<h3 class="marker">一只车轮怎样解决均分</h3>
+<p>同在这一组，差役回敬托钵修士的故事，把病人的作弄留在结尾。托钵修士先责备病人施舍太散：“一文钱分了十份，还能值多少？”病人便佯称送礼，条件是全体修士平分，随后朝他手里放了一个屁。均分原是病人设下的条件，接下来的车轮方案却认真照办。</p>
+<p>修士怒气冲冲去庄园主家告状，难题便被当成正经学问来研究。老爷的跟班献策，要选无风的晴天，搬来有十二根轮辐的车轮，让十二个托钵修士跪好，鼻尖各贴一根轮辐顶端，听忏悔的师父守在轮毂下，病人就在轮毂上放屁。他担保：“那屁的声音、臭味都将四下传，均匀地传到每根轮辐的顶端。”</p>
+<p>这办法连无风、人数、位置和先后都想到了，跟班还说“开头三个屁应当让他优先闻”，理由正是修士平素爱讲的有道者应受优待。报复不靠再骂一句，而靠把对方的均分和尊贵认真执行到底。粗俗的场面因此有了极细的手艺，也把托钵修士与差役的行业恩怨推到了最绝的一步。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>我的看法</h1>
+<div class="lead">读完这部未写完的书，我谈自己信服和保留的地方，也给第一次读的人一份取舍，哪些段落值得慢读，哪些可以放过。</div>
+<p>我最信服的，是乔叟把判断交给场面。卖赎罪券教士先交代道具和收入，直说“我讲道不为别的，只为了捞钱”，故事讲完又请旅店老板第一个奉献，讽刺不靠作者旁白，全靠他自己在同一条路上前后露底。磨坊主醉酒插队，管家因木匠出身决意回敬，也让我相信引子和尾声本身就是正文，它们决定每个故事该怎样听。</p>
+<p>我有保留的是学士的故事。侯爵两次抱走儿女，又借假诏书逼格里泽尔达让位，正文把她的顺从一寸寸拉长，读者很难不同情她而厌烦他。学士随后说，讲这故事并非要女性照学，乔叟又添一段跋，教妻子们争夺主动权。这个转身说明作者知道故事会让人不适，但跋的笑声盖不住正文的残忍，我难以把它当成婚姻教训，只认它是一则连同作者自己也在质疑的忍耐范本。</p>
+<p>作者省略的不只是结尾。现存文本没有抵达、回程和评优，厨师与扈从的故事中途断掉；总引里细细写过的行会手艺人和庄稼汉、跟班，始终没轮到开口，巴思妇人却有极铺张的自述。这个参差提醒我，总引的人物表不能当作故事目录。偏弱的是梅利别斯的故事和堂区长的故事，两篇散文说理直压过路上的人事；修道士的悲剧连讲，妙处在引出骑士叫停，不必逐位读完。</p>
+<p>第一次读，我会把力气放在总引、磨坊主与管家两组引子、巴思妇人的引子、卖赎罪券教士的故事引子和修女院教士的故事，先看人怎样争到发言，再看故事。梅利别斯的故事可读开头祸事和结尾宽恕，堂区长的故事选读忏悔三项条件与骄傲、愤怒两节，其余跳过不算损失。</p>
+<p>它适合愿意听人插话、容忍断章的读者；只想连续看独立故事、等晚饭揭晓名次的人，会觉得受怠慢。我的读法是接受它的未完成，把引子当正文读。路没有走完，谁接着讲、谁被叫停，已经比那顿没吃成的晚饭更有意思。</p>
+<div class="facts-boundary"><p>一、情节、人物话语与引文均据上海译文出版社《坎特伯雷故事》，乔叟著，黄杲炘译，ISBN 9787532753567，译名以此版为准。</p><p>二、乔叟生平、原计划篇数与现存二十三人讲故事等说明出自该版译本序和附记，属于译者介绍；本篇通读所供全文，含正文与附录。</p><p>三、阅读取舍和人物评价为解读者看法。作品未写抵达、回程与晚餐评优，厨师和扈从的故事未完成，均未补写。</p><p>四、本版保持 Skeat 编定次序，其他版本编排差异未逐一核对。</p></div>
+</div>
+
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《坎特伯雷故事》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%9D%8E%E7%89%B9%E4%BC%AF%E9%9B%B7%E6%95%85%E4%BA%8B#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>
