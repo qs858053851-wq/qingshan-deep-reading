@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>魔山 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   魔山";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E9%AD%94%E5%B1%B1#catalogue" title="把《魔山》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+
+<div class="cover">
+  <div>
+    <div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div>
+    <div class="cover-title">魔山</div>
+    <p class="cover-sub">一个汉堡青年上山探亲，一住七年，直到炮声把他送下山去</p>
+  </div>
+  <div class="cover-meta">
+    <p><strong>著者</strong>托马斯·曼</p>
+    <p><strong>译者与版本</strong>钱鸿嘉｜上海译文出版社｜查不到｜ISBN 9787532741786</p>
+    <p><strong>解读</strong>青山 · 深度阅读 · 2026-12-12 修订</p>
+  </div>
+</div>
+
+<div class="toc">
+  <h2>目 录</h2>
+  <div class="toc-list">
+    <a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">按七章顺序讲清汉斯上山、生病、留下、送走表哥、结识皮佩尔科尔恩，直到战争爆发的全过程。</span></a>
+    <a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">疗养院里的时间悬置、疾病带来的认识、两位导师的争论没有胜负，以及雪中梦里得出的那句话</span></a>
+    <a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">瀑布前听不见的演说，夜里的留声机，雪地里的决斗</span></a>
+    <a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我谈本书最说服我的时间写法与开放结局，也保留对长段论说和人物视角的意见。</span></a>
+  </div>
+</div>
+
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<div class="primer"><p><strong>三十秒版本：</strong>汉堡青年汉斯·卡斯托尔普，二十三岁，去瑞士高山上的疗养院探望患肺病的表哥，打算只住三周。他自己也被诊出肺部有病灶，留下来过冬，一年又一年。山上的时间被一日五餐、体温表和卧疗切碎，他爱上俄国女人肖夏太太，听两个思想对头的人争论，送走表哥的遗体，又结识一位气度非凡的荷兰富商。七年之后，战争爆发，他下山，最后消失在战场的泥泞里。</p><p><strong>读法：</strong>适合愿意慢慢读长篇小说的人。第一次读可先看第一章和第三章，感受山上的规矩，再读第五章“天哪，我看到了”和第七章的“清音妙曲”。</p></div>
+<table class="cast"><tr><th>人物</th><th>身份与关系</th><th>在书里做了什么</th></tr><tr><td>汉斯·卡斯托尔普</td><td>汉堡见习工程师</td><td>上山探亲，自己被诊出病灶，留下七年</td></tr><tr><td>约阿希姆·齐姆森</td><td>汉斯的表哥，想当军官</td><td>擅自下山入伍，病情恶化后回山并去世</td></tr><tr><td>塞塔姆布里尼</td><td>意大利人文主义者</td><td>教导汉斯，主张理性、进步与自由</td></tr><tr><td>纳夫塔</td><td>出身犹太家庭的耶稣会士</td><td>与塞塔姆布里尼争论，最后自杀</td></tr><tr><td>克拉芙吉亚·肖夏</td><td>俄国女病人</td><td>汉斯对她一见倾心，离开后又伴着荷兰人回来</td></tr><tr><td>皮佩尔科尔恩</td><td>荷兰咖啡种植主</td><td>与肖夏同来，与汉斯以“你”相称，后来去世</td></tr><tr><td>贝伦斯</td><td>疗养院主治医生</td><td>诊病、开刀，也画油画</td></tr><tr><td>克罗科夫斯基</td><td>助理医师</td><td>做精神分析演讲，后来主持降神会</td></tr></table>
+<div class="lead">这一部分跟着书里的七章，从汉斯上山的第一晚讲到他在战场上消失。先讲清发生了什么，评价留到后面。</div>
+<h3 class="marker">一、上山：三周的访问（第一、二章）</h3>
+<p>书开头，一位纯朴青年盛夏时节从汉堡出发，去格劳宾登的<span class="anchor">达沃斯</span>高地，“准备乘车作为期三周的访问”。他叫汉斯·卡斯托尔普，刚通过工程考试，下一步要去通德尔·维尔姆斯公司做义务见习工程师。他坐了两天火车，在兰德克瓦尔特换上窄轨小火车，一路往山上爬。</p>
+<p>表哥约阿希姆·齐姆森在站台上等他。这位表哥准备做军官，已经在山上住了五个月。汉斯说三星期后一起回去，约阿希姆回答：“三星期对我们这儿山里人来说当然算不了什么。”马车里他又说，“他们在这儿把人类的时间当儿戏”。疗养院海拔一千六百米，冬天死了人，尸体用雪橇送下山，汉斯听了大笑，约阿希姆也笑。</p>
+<p>汉斯被安排住进三十四号房间。表哥告诉他，前天有个美国女人死在这张床上，房间已用福尔马林熏过。隔壁住着一对俄国夫妻，走廊里有人发出一种他从没听过的咳嗽声，约阿希姆说那是一位奥地利贵族骑手。晚餐后，助理医师克罗科夫斯基问汉斯是否有病，汉斯说自己非常健康，对方笑着说，他还没见过一个一点毛病都没有的人。那一夜汉斯脸发烫，做了一夜怪梦。</p>
+<p>第二章回头讲汉斯的出身。他五岁到六岁之间，母亲死于血栓，父亲随后得肺炎去世。祖父汉斯·洛伦茨·卡斯托尔普把他带了一年半，祖父也死于肺炎。孩子最爱请祖父拿出家传的洗礼盆，盆下的盘子刻着“一千六百五十年”，祖父一一指出七代持有人的名字，嘴里发出低沉的“乌尔……乌尔”。孩子还在灵堂里看见祖父的遗体，一只苍蝇落在额头上。</p>
+<p>此后他住在舅公蒂恩纳佩尔参议家，四十万马克遗产由舅公托管。他选了造船这一行，对工作心怀敬意，却吃不消紧张。家庭医生海德金特见他考试后脸色不好，劝他上高山换几周空气。这一章最后一句是，他动身作三星期之游。</p>
+<h3 class="marker">二、头几天：规矩、<span class="anchor">温度表</span>与塞塔姆布里尼（第三章）</h3>
+<p>第二天清晨，汉斯在阳台上听见隔壁俄国夫妻的响动，脸红到洗了冷水也不退。早餐在有七张桌子的餐厅里吃，同桌有斯特尔夫人，一个没有教养的病人，还有恩格尔哈尔特小姐，那位柯尼斯堡的女教师。顾问大夫贝伦斯过来，翻了翻汉斯的眼皮，说他贫血，劝他像病人一样生活，也量量体温，管体温表叫“水银式香烟”。</p>
+<p>上午散步，一队人迎面下山，其中一个叫克莱费尔特的女人从身体里发出嘘嘘的口哨声，约阿希姆解释，她做了人工气胸，这些人组成了“<span class="anchor">半肺协会</span>”。约阿希姆又讲了一个旧事，女孩小胡尤斯临终领圣餐，躲在被子里挣扎尖叫。汉斯听后又笑得流泪。</p>
+<p>他在山路上遇见塞塔姆布里尼。这位意大利人自称人文主义者，写过卡尔杜齐的追悼文，言辞锋利。汉斯把他的名字叫成“塞普塔姆……”，被当场纠正。当汉斯说起自己只住三星期，塞塔姆布里尼说山上的日子不按星期算，最小的单位是月。</p>
+<p>汉斯第一次陪表哥量体温，看约阿希姆竖起七个手指：“<span class="anchor">时间应当到了——七分钟！</span>”约阿希姆量出三十七点五度。汉斯忽然议论起来，说时间是“不实际”的，看起来长就长，看起来短就短。午餐时，他看见一个女人砰地关上玻璃门走进来，高颧骨，细眼睛，他心里想：“当然，是一个女人！”恩格尔哈尔特小姐告诉他，这是俄国人肖夏太太，丈夫不在山上。</p>
+<p>下午，休息室里一个叫阿尔宾的青年掏出手枪，说烦了就一枪了结，女人们尖叫。晚上塞塔姆布里尼劝汉斯当夜收拾行李，明天就走，还讲了一个<span class="anchor">哑护士</span>的故事，有个女病人不想离开，用开水冲洗、在湖里泡澡，最后被一支没有刻度的体温表拆穿。汉斯说才来一天，不能下结论，没有走。当夜他梦见肖夏太太借给他一支铅笔。</p>
+<h3 class="marker">三、一个星期之后：希佩、克罗科夫斯基与被诊出的病（第四章）</h3>
+<p>八月初突然下雪，汉斯和约阿希姆买了毯子。塞塔姆布里尼一路议论，说把疾病看作高雅是病态的观点，还提到莱奥帕尔迪。叙述者在这一章插进一大段关于时间感的话，说单调使日子缩短，每天都一个样，就分不出彼此。汉斯对“两口儿”夫人试着讲法语，对方只会说“两口儿”这句话。</p>
+<p>他独自在山里散步，淌了鼻血，躺在长椅上回忆少年时代，他迷上同校的普里比斯拉夫·希佩，一次借了他一支铅笔，课后还了。眼下他发现，肖夏太太与希佩的眼睛相似。</p>
+<p>每隔十四天，克罗科夫斯基在餐厅演讲，主题是爱情。汉斯散步误了时间，浑身是血迹地溜进去，坐在肖夏太太身后。克罗科夫斯基说被压抑的情欲以疾病的形态重新出现，“所有的疾病都是变相的情欲”。第一个星期的账单是一百八十法郎，汉斯觉得便宜。</p>
+<p>他开始偷偷看肖夏太太，餐巾掉在地上时，他差点跳过去替她捡。第二个星期，他买了一支体温表，量出三十七点六度。次日在表哥陪同下去检查，贝伦斯用叩诊和听诊，说他左肺上部有浊音和粗糙音，下山只会让整叶肺完蛋，要他卧床。检查前后，他得知表哥约阿希姆的体温曲线也迟迟不降。</p>
+<h3 class="marker">四、留下过冬：爱克司光与死神的舞蹈（第五章）</h3>
+<p>汉斯卧床三周。随后他被护士长叫去拍爱克司光，在昏暗的检查室里，他在荧光屏上<span class="anchor">看到了约阿希姆的心脏</span>，轻声说“我看到你的心了”。轮到他时，他看见自己手上的骨头，祖父传下的纹章戒指松松地套在骨节上，他第一次明白自己会死。</p>
+<p>他给舅父吉姆斯写信，说要在山上过冬，并让家里寄钱、寄冬装。随后他买了几本生物学书，在冬夜的阳台上裹着毯子研究细胞、生命、疾病，直到困极睡着。他又读到生命是“物质的一种传染性疾病”的想法，梦见一个活生生的女人的肉体。</p>
+<p>十月里，他迷恋肖夏太太，尽量在走廊、楼梯上与她相遇，却没有开口。塞塔姆布里尼把他叫做“<span class="anchor">生活中令人担忧的孩子</span>”，向他介绍自己参加的“进步组织”和即将撰写的《苦难问题社会学》。汉斯跟着表哥去看贝伦斯画的油画，墙上有肖夏的肖像，他注意到画中皮肤画得很真。</p>
+<p>圣诞节后，那个骑手去世，汉斯去看遗体。他开始给垂危的病人送花，探访莱拉·格恩格罗斯、做玩偶生意的洛特拜因、笑个不停的齐梅尔曼夫人、“两口儿”的儿子等人。他还带卡伦·卡斯特德外出，看滑冰、双联雪橇和电影，并去了墓园。</p>
+<p>狂欢节之夜，也就是<span class="anchor">瓦尔普吉斯之夜</span>，他在客厅里向肖夏太太借铅笔，用法语说出“Je t'aime”，跪在地上。肖夏说她明天就动身，叫他别忘了还铅笔。她第二天走了，汉斯手里留下一张她的爱克司光底片。</p>
+<h3 class="marker">五、两个争论的人，与约阿希姆之死（第六章）</h3>
+<p>夏天，汉斯研究植物，在山路上遇见塞塔姆布里尼和他的室友纳夫塔。纳夫塔是加利西亚犹太屠夫的儿子，父亲被人用十字架钉死，他进了耶稣会，因肺病没做成神父。汉斯去他铺着丝绸的房间做客，听两个人争论，塞塔姆布里尼要进步、自由、理性，纳夫塔要“神的国家”、恐怖和自我牺牲。汉斯自己不表态，只在一旁听着，有时插话。</p>
+<p>九月初，约阿希姆宣布下山。贝伦斯说：“您要自己承担这事的责任。”十月一日他入了联队，汉斯没有走。约阿希姆走时，在站台上头一回叫他“汉斯”，说“快些下山吧”。吉姆斯舅舅上山来探望，只住了一周，听贝伦斯讲尸体怎样腐烂后，一早乘火车逃走了。</p>
+<p>冬天，汉斯偷偷买了滑雪板，滑进山里，遇上暴风雪，在一座草料屋边迷了路，又回到原地。他靠着木墙睡着，做了一个梦，阳光下的海滨，美丽平和的人们，神殿里两个老妇人正在撕扯一个婴儿。他醒后得出结论，<span class="anchor">一个人为了善良与爱情，决不能让死亡主宰自己的思想</span>。他回到疗养院，吃了晚饭，梦里想的东西很快淡忘。</p>
+<p>约阿希姆升了少尉，七月却来电报，说请假上山，母亲路易丝陪同。喉病加重后他卧床，说话含糊，不久去世，汉斯合上了他的眼皮。遗体运回汉堡，坟前响了三声礼炮。</p>
+<h3 class="marker">六、皮佩尔科尔恩与“你”（第七章上半）</h3>
+<p>第七章开头，叙述者议论故事与时间的关系。随后肖夏太太回山，同车来的是荷兰咖啡种植主皮佩尔科尔恩，两人住在二楼相邻的房间。他六十岁左右，额头皱纹深，嘴唇开裂，话常说一半，却靠手势和气度使人信服。他患间歇性热带热，每隔三四天发一次。</p>
+<p>第一晚，他召集大家打“二十一点”，喝香槟，要吃的，说话时手舞足蹈，整个圈子被他迷住。汉斯在客厅里和肖夏重新交谈，她问起约阿希姆，说他当兵会送命。有一晚，汉斯又在客厅里吻了她。</p>
+<p>一次汉斯去看卧床的皮佩尔科尔恩，对方当面问出了狂欢节之夜的事。汉斯照实承认，皮佩尔科尔恩没有动怒，提议两人以“你”相称，碰杯，称兄道弟。</p>
+<p>五月，一伙人坐马车去弗吕埃尔谷地看瀑布，水声大得谁也听不见谁说话。皮佩尔科尔恩站在岩石上举杯，说了一通无人听见的话。当夜两点多，汉斯被叫到二楼，皮佩尔科尔恩已经死了。贝伦斯拿出一件眼镜蛇毒舌的机械仿制器，说是从死者手里取下的。肖夏太太随后离开了山庄。</p>
+<h3 class="marker">七、<span class="anchor">留声机</span>、降神会与决斗（第七章下半）</h3>
+<p>肖夏走后，山上的人迷摄影、集邮、画几何图形和单人纸牌，争吵也越来越多。贝伦斯说汉斯体内有链球菌，用他自己的血做疫苗给他打针，几周后“结果等于零”。</p>
+<p>疗养院添了一台“波利希姆尼亚”牌留声机，汉斯接管了它。夜里他一个人放《阿依达》的终场，放《卡门》第二幕、瓦伦廷的祈祷，还有舒伯特的《菩提树》。他觉察到自己越来越爱这首歌，又觉得歌后面蕴藏着死亡。</p>
+<p>克罗科夫斯基的演讲转向降神。丹麦姑娘爱伦·布兰特能听到“霍尔格”的声音。汉斯一向躲着，这回请求召唤约阿希姆，唱片放的是瓦伦廷的祈祷。斯特尔夫人叫了一声“齐姆——森——！”，汉斯看见一个戴钢盔的约阿希姆坐在安乐椅上，目光温和地看着他。他起身开灯，向克罗科夫斯基要走了钥匙。</p>
+<p>山上人人暴躁易怒，维德曼和素嫩沙伊恩厮打在一起。塞塔姆布里尼与纳夫塔在蒙斯泰因争吵，次日黎明在森林里决斗。塞塔姆布里尼朝天开枪，纳夫塔骂他是胆小鬼，朝自己的太阳穴开了一枪。</p>
+<h3 class="marker">八、战争与下山（“晴天霹雳”）</h3>
+<p>汉斯在山上住了七年。他不再带怀表，不撕日历，也不写信。战争爆发了，山上的人乱纷纷地往山下拥，汉斯也收拾了行李。车站上，塞塔姆布里尼叫他“乔凡尼”，用“你”称呼他，拥抱他，吻了他的两颊。</p>
+<p>最后一节写他在战场上。志愿军顶着炮火冲过泥泞的田野，汉斯在雨中扛着刺刀，一边跑一边低声唱《菩提树》。一颗榴弹落在他前面，一块泥土砸在他的胫骨上，他继续往前走，叙述者说他“从我们的视线中消失”。叙述者向他告别：“但愿你还活着，存在着”，又说他的前景“是不妙的”。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">这一部分只谈作者的用意。我从书里挑出三个意思，每个都指回前面讲过的场景。前两个是作者借叙述者明说的，第三个有一部分是我的读法，我会标出来。</div>
+<h3 class="marker">一、时间在山上被悬置，人因此看不清自己在哪里</h3>
+<p>作者最明白的一句话，出在第四章专门谈时间感受的那一节。叙述者说，单调会让时间缩短，每天过得一个样，日子就不分彼此。第一部分讲过，汉斯上山时只打算住三个星期，却一住七年，山上的人又把月份当作最小的时间单位。作者想让读者看到的是，一个人被一套整齐的日程包住，时间感就会失灵。</p>
+<p>白话说，山庄把每一天切成很多小段，量体温的七分钟、一天五顿饭、几次卧疗，每段都有事做，整体却没有变化。书里反复让汉斯回到同一把卧椅、同一张餐桌，他自己也说不清日期，最后不再给怀表上发条。叙述者在第七章直说，汉斯答不出自己多少岁，还举了被埋在矿井里的人把十天估成三天的例子，说人在没有外界提示时，往往把时间估短。</p>
+<p>这个意思重要，是因为它同时解释了两件事。一件是汉斯为什么一直走不了，他看到约阿希姆擅自下山，也看到舅舅吉姆斯只住几天就逃走，却始终没有一个可以对照的外部刻度。另一件是战争为什么来得像<span class="anchor">晴天霹雳</span>。书里写汉斯从不读报，他最后是被外面的雷声赶下山的。作者没有说疗养院的人全都不知世事，但他让汉斯这个主人公在这一点上确实如此。</p>
+<h3 class="marker">二、疾病逼出了认识，也带来了放纵</h3>
+<p>第二个意思，作者借几个人物各说一半。克罗科夫斯基在讲演里说，所有的疾病都是变相的情欲。纳夫塔说，疾病的天才比健康的天才更有人性，精神是人区别于自然的地方。塞塔姆布里尼反驳说，疾病只是屈辱，把它当成高贵是崇拜死亡。汉斯自己的经历夹在中间，他在爱克司光屏上看到表哥的心脏和自己的手骨，意识到自己会死；他躺在卧椅上读生物学，把生命看作物质的一种放肆形态；他爱上肖夏太太，也是在发烧和咳嗽里发生的。</p>
+<p>白话讲，作者承认病中的人更肯想问题，汉斯在山下的日子里从没认真想过死亡、肉体和爱，上山以后全想了一遍。可书里同样写出代价，他的体温总降不下来，他对山下的亲人和工作越来越淡，山上的人把病当成理由，打架、赌博、偷情，也把病当成理由。作者两面都写，并没有替哪一方下结论。</p>
+<p>这个意思站得住，是因为第一部分里的人物都在为它作证。约阿希姆想做军人，身体却先垮了，他回山后死去，汉斯合上他的眼皮。皮佩尔科尔恩那种帝王般的气度，在疾病里也只是慢慢熄灭。作者的意思大致是，病让人看见一些平时看不见的东西，但不能因此说病是好事。</p>
+<h3 class="marker">三、两位导师的争论没有胜负，汉斯得出的话要靠自己负责</h3>
+<p>第三个意思，一半是作者写明的，一半是读出来的。写明的部分在雪那一节，汉斯在暴风雪里迷路，做了海滨与神殿的梦，醒来想着两位教育者都是饶舌之徒，并得出一句话，为了善与爱，人不应让死亡主宰自己的思想。译本序也引了这句话，说它是作者自己的结论。</p>
+<p>读出来的部分是这样的。塞塔姆布里尼讲理性、进步和自由，纳夫塔讲牺牲、恐怖和教会的神之国家，两人在书里争了几百页，谁也没驳倒谁。书里甚至安排他们互相借用对方的论点，纳夫塔忽然替自由辩护，塞塔姆布里尼忽然赞美艺术。汉斯对他们的评价，只有梦里的“两个教师爷”，说不上推翻谁、选择谁。这是一种读法，原书没有明说，但争论的格局是这样摆的。</p>
+<p>白话说，作者不想把一套完整的主张交给读者。他让汉斯在梦里承认死亡是一种强大的力量，同时拒绝让它支配思想，这句话来自梦，又很快在晚餐的热气里被淡忘。书里随后写到决斗，纳夫塔朝自己头上开枪，战争爆发，汉斯唱着《菩提树》走进炮火。作者把这句话留在书里，却不保证它会生效。</p>
+<p>这个意思重要，在于它解释了书为什么这样收尾。结尾处叙述者问，在死神乱舞的岁月里，爱会不会从欲火中生出来。原书没有回答，也没有交代汉斯是死是活。读者得到的是一个要求，自己去想，别指望两位导师替你想完。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">全书很长，真正让人记住的往往是一些很小的场面。这里挑三处，瀑布边的一场无声演说，汉斯夜里守着留声机的几张唱片，还有那场只响了两枪的决斗。</div>
+<h3 class="marker">一、瀑布前没有声音的演说</h3>
+<p>第七章，一行人乘马车去山谷里看瀑布。水流从七八米高处直落下来，轰鸣声大到人对人说话也听不见，大家只能点头、摆手、笑。到了吃点心的时候，皮佩尔科尔恩偏要在瀑布边坐下。他带来的马来亚仆人从篮子里摆出咖啡、糕饼和葡萄酒，他自己用一只<span class="anchor">刻有花押字的银酒杯</span>喝波尔图葡萄酒。喝了几口，他忽然站起来，开始说话。</p>
+<p>原书这样写：“人们看到，他那帝王般的脸在颤动，正在说话；他的嘴巴说出词儿来，但仍旧听不到声音，仿佛他在没有大气的空间里说话。”他一面说，一面举杯，做着平时那套文雅的手势。同伴们起初以为他马上会停，可他一直说下去，眼睛还一个一个地看过去，逼得每个人扬起眉毛、点头回应。最后他把杯子喝干，递给仆人，示意回去。</p>
+<p>这一段好在，它把全书一个老问题演成了一幕戏。这位老人平时就是句子说不完整，却叫人觉得他说了很重要的话。在这里，连他说的字句都被水声拿走了，剩下的只有嘴型、手势和那张脸，大家照样听得入神。作者没有替这个人下判断，只让读者看到，他的分量究竟靠什么立住，竟是一个说不清的事。后来塞塔姆布里尼和纳夫塔争得再响，也拿不出这样的效果。</p>
+<h3 class="marker">二、夜里的留声机和《菩提树》</h3>
+<p>同样在第七章，疗养院买来一台“波利希姆尼亚”牌留声机。别人玩几天就丢开，汉斯却把唱片按册编好，钥匙揣进自己口袋，每晚等人散尽，独自坐在那只黑盒子前听。书里一连写了他偏爱的几组唱片，《阿依达》的终场，《牧神的午后》，《卡门》里何塞听见军号的那一段，瓦伦廷的祈祷。每一组都配着汉斯自己的一句想法。比如听《阿依达》，他想到两个人在地牢里活活饿死，而歌声却把这件事盖了过去。</p>
+<p>最重的是第五张，舒伯特的《菩提树》。男高音在钢琴伴奏下唱，汉斯被唱到“你在这里找到你的安宁”时的头音打动。接着作者写他心里起的疑问，这首歌背后是什么？答案只有四个字：“这是死亡。”书里随后说，这是“一种生命的果实，它由死亡产生，而且招致死亡”，对它的爱因此带着禁忌。</p>
+<p>好处在于节制。一首人人会唱的老歌，被写成汉斯心里最干净也最危险的东西，作者既不贬它，也不替汉斯戒掉它。书末战场上，汉斯一边冲锋一边低声唱“刻下些甜蜜的诗句”，读者才明白这一节早就埋好了线。留声机还有个细节，他不许别人乱放，因为别人会把转速开到发出尖叫。这个小气的举动，比任何形容都更能说明他对这些唱片的感情。</p>
+<h3 class="marker">三、雪地里的决斗</h3>
+<p>第七章末尾，塞塔姆布里尼和纳夫塔在蒙斯泰因的小旅馆里吵到翻脸，约定用手枪决斗。汉斯做判定人，向阿尔宾借来两支<span class="anchor">自动白朗宁手枪</span>，地点选在夏天开满蓝花的小溪边，瀑布这时已经冻住。出发前，塞塔姆布里尼在路上握着汉斯的手说：“我的朋友，我不会杀死他。我不会这么干。我让他的子弹射来。”</p>
+<p>两人相距十五步，各自可以再上前。纳夫塔举枪瞄准，塞塔姆布里尼只走了三步，就把枪举向天空开了火。汉斯劝他再放一枪，他答：“我高兴往哪儿放，就往哪儿放。”纳夫塔听了尖声叫出“胆小鬼！”，随即把枪口转向自己，朝太阳穴开了一枪，脸朝下倒进雪里。人们翻过他的身子，只见一个暗红色的小洞，胸袋里露着一角丝手帕。</p>
+<p>这场决斗的好处，在于它把前面几百页的口舌之争一下子变成一件无可挽回的事。争论双方的立场到最后谁也没有说服谁，却有一个人为此丢了命。书里还写了一个叫人难受的细节，判定人本该发出开枪的口令，汉斯没有喊，别人也没有代他喊，事情就这样没有人下令地发生了。读到这里，才明白此前弥漫整座疗养院的暴躁，已经到了不再需要人下令的地步。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>我的看法</h1>
+<div class="lead">读完七章，我最在意的是汉斯怎样在习惯、诱惑和争论中保住判断。以下只谈我的取舍，不再复述情节。</div>
+<p>我最被说服的是时间描写。量体温的七分钟、每日五餐和重复端来的汤汁，把抽象问题写进病人的作息；汉斯后来不给怀表上发条，也不撕日历，七年因此有了可感的重量。结尾的战争能成立，正因为它打断了这套运转太久的日常。</p>
+<p>我也信服小说不给导师判胜负。塞塔姆布里尼讲理性和劳动，纳夫塔讲牺牲与服从，两人都能击中对方的弱点，却都不能替汉斯生活。《雪》的关键，在于结论暂时离开他们的争论，回到汉斯自己的处境。</p>
+<p>我的保留在长段论说。第六章的交锋一再重组个人主义、自由、疾病等概念，思想有层次，叙事却明显放慢；有些地方更像作者借人物清理问题，人物自己的声音反而变薄。第七章降神会的反复铺陈也有同样毛病。</p>
+<p>作者的省略也有代价。山下社会、汉斯的工程训练和亲属生活多被推到远处，克拉芙吉亚·肖夏离院后的经历与独立视角更少。她常经汉斯的欲望出现，她的自由便容易只成为男主人公成长的材料，欧洲缩影这一层也需读者自行补足。</p>
+<p>初读可细读第一章、第五章和第六章的《雪》，再连读《清音妙曲》与结尾。前几处把规矩、爱情和身体经验立住，后几处让《菩提树》从夜间唱片走到战场。第六章论战宜慢读，不耐神秘现象者可略读降神会。适合愿意慢读的人，不适合只追情节者。我喜欢它没有替汉斯给出最终答案，下山以后，判断才刚开始。</p>
+<div class="facts-boundary"><p>本篇依上海译文出版社钱鸿嘉译本，ISBN 9787532741786；七章及译本序、前言均已阅读。</p><p>小说内容、人物译名与引文以原书为准；出版年份和作者陪妻疗养经历来自译本序。</p><p>汉斯战后生死、皮佩尔科尔恩自杀动机等原书未明处，正文不补写。</p><p>本文评价为解读者判断，与原书叙述分开；未另引外部史实。</p></div>
+</div>
+
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《魔山》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E9%AD%94%E5%B1%B1#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>

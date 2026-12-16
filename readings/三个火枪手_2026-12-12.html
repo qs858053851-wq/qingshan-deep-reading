@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三个火枪手 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   三个火枪手";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E4%B8%89%E4%B8%AA%E7%81%AB%E6%9E%AA%E6%89%8B#catalogue" title="把《三个火枪手》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+
+<div class="cover">
+  <div>
+    <div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div>
+    <div class="cover-title">三个火枪手</div>
+    <p class="cover-sub">一个加斯科尼青年进巴黎，四个人的友谊撑过宫廷阴谋、围城战，也撑过一个女人的复仇</p>
+  </div>
+  <div class="cover-meta">
+    <p><strong>著者</strong>大仲马</p>
+    <p><strong>译者与版本</strong>译者查不到｜出版社查不到｜年份查不到｜ISBN查不到</p>
+    <p><strong>解读</strong>青山 · 深度阅读 · 2026-12-12 修订</p>
+  </div>
+</div>
+
+<div class="toc">
+  <h2>目 录</h2>
+  <div class="toc-list">
+    <a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从加斯科尼青年进巴黎讲到米莱迪被处决，按原书顺序讲顺全部情节</span></a>
+    <a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">三个核心意思：友谊是这本书里真正管用的规矩；红衣主教和王后都靠密探与女人做事；达德尼昂的上升靠的是判断时机。</span></a>
+    <a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">棱堡上的早餐、亚眠地窖里的酒话、贝蒂纳修道院的一杯酒</span></a>
+    <a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">被哪里说服，对哪里存疑，哪几章值得读，哪几章可以跳</span></a>
+  </div>
+</div>
+
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<div class="primer"><p><strong>三十秒版本：</strong>一六二五年，加斯科尼青年达德尼昂带着父亲的三件礼物去巴黎，想进火枪营。他先得罪了阿托斯、波尔多斯、阿拉密斯，随后和三人结成死党，卷入王后、英国公爵和红衣主教之间的钻石坠饰风波，又为救心上人和一个叫米莱迪的女人结下死仇。四人一路闯过伦敦之行和围城战，最后在河边处决了她，达德尼昂拿到副统领委任状，三个朋友各奔前程。</p><p><strong>读法：</strong>想先看热闹，读决斗、伦敦取坠饰和圣热尔韦棱堡早餐几章；想看全书的阴影，读阿托斯在亚眠讲故事、达德尼昂发现烙印，以及最后的审判和行刑。</p></div>
+<table class="cast">
+<thead><tr><th>人物</th><th>身份与关系</th><th>在书里做了什么</th></tr></thead>
+<tbody>
+<tr><td>达德尼昂</td><td>加斯科尼青年，后任火枪营副统领</td><td>全书主线人物，取回坠饰，爱上博纳修太太，追查米莱迪</td></tr>
+<tr><td>阿托斯</td><td>火枪手，化名</td><td>沉默寡言，是米莱迪从前的丈夫</td></tr>
+<tr><td>波尔多斯</td><td>火枪手，化名</td><td>爱炫耀，肩带只有半条是金的</td></tr>
+<tr><td>阿拉密斯</td><td>火枪手，化名</td><td>一心想当教士，与德·谢芙勒兹夫人有联络</td></tr>
+<tr><td>德·特雷维尔</td><td>御前火枪营统领</td><td>庇护四人，把达德尼昂安插进禁军</td></tr>
+<tr><td>黎舍留</td><td>红衣主教</td><td>与王后和白金汉角力，指挥围攻拉罗谢尔</td></tr>
+</tbody>
+</table>
+<table class="cast">
+<thead><tr><th>人物</th><th>身份与关系</th><th>在书里做了什么</th></tr></thead>
+<tbody>
+<tr><td>米莱迪</td><td>红衣主教的密探</td><td>割坠饰，毒死博纳修太太，指使刺杀白金汉</td></tr>
+<tr><td>博纳修太太</td><td>王后的侍女，博纳修之妻</td><td>达德尼昂的恋人，两次被劫走</td></tr>
+<tr><td>博纳修</td><td>针线铺老板，达德尼昂的房东</td><td>先求助，后被红衣主教收买</td></tr>
+<tr><td>白金汉</td><td>英国公爵</td><td>与王后私下会面，收下坠饰</td></tr>
+<tr><td>德·温特勋爵</td><td>米莱迪的小叔子</td><td>先与达德尼昂决斗，后成盟友</td></tr>
+</tbody>
+</table>
+<div class="lead">这一部分按书里的时间顺序，把六十七章加尾声压成七个阶段，讲清每个人要什么、谁挡了谁的路。</div>
+<h3 class="marker">一、到巴黎：三件礼物和一次丢信</h3>
+<p>书前有一段框架，作者说自己在皇家图书馆发现一部回忆录手稿，里面提到阿托斯、波尔多斯、阿拉密斯三个古怪的名字，猜想是假名。故事从一六二五年四月的头一个星期一开始，地点是牟恩镇的诚实磨坊主客店。</p><p>达德尼昂离家时，父亲给了他三件礼物，十五个埃居、一匹十二到十四岁的黄色矮种马，还有一封给德·特雷维尔的引荐信。老人叮嘱他除了国王和红衣主教，别买任何人的账，要有架就打。</p><p>在客店里，一个紫衣陌生人嘲笑他的马。达德尼昂拔剑冲上去，被店里三个人用棍子和铁锹打昏。他醒来时偷听到陌生人和一个名叫米莱迪的美貌女子说话，陌生人要她立刻回英国。引荐信随后不见了，店主怀疑是陌生人拿走的。他把黄马在圣安托万城门卖了三个埃居，住进掘墓人街的顶楼。</p><p>次日他去德·特雷维尔的前厅，看见火枪手们拿开了刃的剑在楼梯上互刺取乐，也看见波尔多斯的绣金肩带和阿拉密斯被调侃的神情。德·特雷维尔训斥完手下，对他只肯推荐进皇家学校，不肯马上收他。达德尼昂把牟恩的遭遇说了一遍，统领追问陌生人的相貌，嘴里说出“是他”，随后劝他别去招惹。正说着，达德尼昂从窗口认出那个偷信的人，推门冲了出去。</p><h3 class="marker">二、三场决斗和一场混战</h3><p>他在楼梯口撞痛了带伤的阿托斯，约定中午十二点在赤脚加尔默罗会修道院旁决斗。接着他被风吹起的披风裹住，发现波尔多斯那条肩带<span class="anchor">正面是金的，背面不过是水牛皮的</span>，又约定一点钟在卢森堡宫后面见。再后来他踩着阿拉密斯的手帕惹出风波，约在两点。</p><p>十二点，阿托斯带着波尔多斯和阿拉密斯到场，三个对手聚在一处，才发现他们要找的是同一个人。就在两剑相交时，红衣主教的卫士赶到，要拘捕违令决斗的人。达德尼昂站到火枪手一边，说了那句话：“我没有制服，可是我有一颗心。”他刺倒了卫士头领，四人并肩走回统领府，成了朋友。</p><p>德·特雷维尔向国王陈述经过，国王赏了达德尼昂四十个皮斯托尔，又把他安插进连襟统领的禁军联队。同一天，达德尼昂还在网球场和一个卫士交手，把对方刺成重伤。红衣主教气得一星期没来和国王打牌。</p><h3 class="marker">三、四个人的日子，房东的求助</h3><p>达德尼昂雇了庇卡底仆人布朗谢，三个朋友各有仆从。四人总是一起出现，被人叫作三个拆不开的火枪手，书里又交代阿托斯、波尔多斯、阿拉密斯的名字都是假名。钱很快花光，只能四处蹭饭。</p><p>房东博纳修先生这时来找达德尼昂，说在宫里替王后管衣装的妻子被人绑走，他怀疑是牟恩那个陌生人干的。博纳修的住处随后成了红衣主教设下的捕鼠笼，来的人一律被扣押盘问。达德尼昂掀开地板方砖偷听审问，冲下楼救出了被捕的博纳修太太，和她一见倾心。</p><p>在这之前，达德尼昂已让朋友们起誓。博纳修被卫士带走时，他故意装作和房东无关，把人交了出去，事后四人伸出手，齐声念出<span class="anchor">大家为一人，一人为大家</span>。他按博纳修太太教的暗号“都尔和布鲁塞尔”找到王后的内侍，又在街上撞见英国公爵白金汉，看着他和王后在卢浮宫会面，王后把一只粉红色小木盒交给他。</p><h3 class="marker">四、钻石坠饰：伦敦之行</h3><p>博纳修被送进巴士底，后被红衣主教收买。红衣主教得知坠饰已到白金汉手里，写信命米莱迪：“想法靠近他，割下其中两颗。”国王同时下令，十月三日市政厅舞会上，王后必须戴上<span class="anchor">钻石坠饰</span>。阿托斯因在达德尼昂的房间被误当成他抓走，德·特雷维尔到国王面前才救出他。</p><p>博纳修太太求达德尼昂去伦敦取回坠饰。四人带着仆从凌晨两点出圣德尼城门，沿途不断遭伏击，同伴先后被留下，最后只有达德尼昂和布朗谢到加莱，他刺伤了持有通行证的德·瓦尔德伯爵，用他的证件渡海。</p><p>白金汉一看盒子，发现少了两颗，下令封港，让首饰匠奥赖利在府里补做。达德尼昂十二个小时跑了将近六十里路赶回巴黎。舞会上王后戴着十二颗坠饰，跳了国王爱跳的<span class="anchor">梅尔莱松舞</span>，红衣主教备下的两颗没派上用场。博纳修太太在紧靠王后化妆间的小房间里，替王后给了他一枚戒指。</p><h3 class="marker">五、圣克洛、亚眠和百合花</h3><p>博纳修太太约他在圣克洛的小楼见面。达德尼昂到时只见桌子翻倒、窗玻璃碎裂，邻居老人说她被几个骑士和一个矮胖子用梯子劫走。他怀疑博纳修，动身去找失散的朋友，在尚蒂伊见到负伤躺着的波尔多斯，在克雷夫格尔看见阿拉密斯被两位教士劝着写论文，在亚眠的客店地窖里找到阿托斯。</p><p>阿托斯喝醉后讲了一个“朋友”的故事，伯爵娶了十六岁姑娘，发现她肩上有<span class="anchor">一朵百合花，她是烫过烙印的女犯</span>，便把她吊在树上。回巴黎后，四人要治装备战，钱不够，达德尼昂靠一个英国人的赌局和王后给的戒指，凑出了大家的行头。</p><h3 class="marker">六、米莱迪：冒名、烙印和死仇</h3><p>在教堂里，达德尼昂认出米莱迪就是牟恩和多佛尔见过的那个女人，随后和她的小叔子德·温特勋爵决斗，把他打倒又饶了他，由此被请去她的府邸。</p><p>米莱迪的侍女凯蒂爱上他，让他截下米莱迪写给德·瓦尔德的信。他冒名德·瓦尔德进了她的卧室，她给他一枚蓝宝石戒指。后来他说出真相，她扑来要杀他，撕破的睡衣下露出肩上的百合花。达德尼昂穿着侍女的裙子逃到阿托斯家，阿托斯看了戒指，才确认她就是自己从前的妻子。</p><p>红衣主教召见达德尼昂，许他卫士营掌旗官，他婉拒，主教警告说一旦收手就不再保护他。部队随后开拔，米莱迪已雇人在路上等他。</p><h3 class="marker">七、围城、棱堡和钱袋里的计策</h3><p>拉罗谢尔围城是一六二七年到一六二八年的事。达德尼昂遇伏击，又发现安茹红葡萄酒里有毒，一个替他喝酒的人死了。红鸽棚酒店里，阿托斯从烟囱管偷听红衣主教给米莱迪布置任务，随后逼她交出主教签的特许令，上面写着：“持条者系受本人密令，其所从事活动关乎国家利益，特此准其便宜行事。”</p><p>四人借打赌为由，上<span class="anchor">圣热尔韦棱堡</span>吃早饭，借机密谈对策，并击退敌军一队人。他们决定写两封信，一封给德·温特勋爵，一封经都尔的“表妹”转给王后，由布朗谢和巴赞送出，回信到了，上面写着“Thank you，be easy”。</p><h3 class="marker">八、英国、贝蒂纳和河边的审判</h3><p>米莱迪在朴次茅斯被德·温特勋爵扣押，囚进城堡。她装虔诚的清教徒，哄得看守费尔顿相信她被白金汉糟蹋过，放她逃走，又让他在一六二八年八月二十三日刺死公爵。她坐船逃回法国，躲进贝蒂纳的加尔默罗会修道院。在那里她遇到被王后送进来的博纳修太太，哄她同行，趁追兵逼近时，把戒指里的红色小丸倒进她的酒杯。达德尼昂赶到，博纳修太太已死在他怀里。</p><p>四个火枪手、德·温特勋爵和一个裹红披风的人在阿芒蒂埃尔附近的小屋找到她，各人依次控诉。红披风的人摘下面罩，自称<span class="anchor">里尔的刽子手</span>，说米莱迪毁了他做神甫的弟弟。全体判她死刑，刽子手在百合河对岸砍下她的头，把尸首抛进河里，说：“让天主来伸张正义吧。”</p><p>回到军营，红衣主教当面撕了特许令，另给达德尼昂一张空着名字的火枪营副统领委任状。波尔多斯、阿拉密斯都不要，阿托斯替他填上名字。尾声里，拉罗谢尔一六二八年十月二十八日递交降书，波尔多斯退役结婚，阿拉密斯进了南锡的修道院，阿托斯一六三三年退役。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">前面讲的是故事怎么走。这一部分谈作者借这个故事想说的话，先写书里明说的，再写我读出来的，后者会标明。</div>
+<h3 class="marker">一、四个人靠什么拴在一起</h3>
+<p>这层意思书里有明说的地方。第九章，房东博纳修先生被卫士带走以后，达德尼昂对三位朋友说：“大家为一人，一人为大家，这就是我们的格言，对不对啊？”阿托斯和阿拉密斯叫波尔多斯伸手起誓，四个人一起重复了这句话。作者没有把这句话写成口号，而是让它一次次落到具体的钱、酒和性命上。</p>
+<p>白话讲，就是四个人之间的规矩比外面的规矩更管用。国王的敕令禁止决斗，他们照打；红衣主教的卫士来抓，他们就迎上去。到了凑钱治装的时候，达德尼昂把王后那枚钻戒卖了七千利弗尔，阿托斯看着朋友的戒指，说出的是“它当然应该归您”。这些人并不是不爱钱，波尔多斯为了钱箱去哄讼师夫人，阿拉密斯为了诗稿酬金乐得发昏。可到了要紧关头，他们愿意替彼此挨枪子儿。</p>
+<p>这层意思站得住，是因为书里给出了对照。博纳修先生为了怕进巴士底，转头就被红衣主教买走；费尔顿那样虔诚的人，也被米莱迪一个故事就说动。书中的权力和信仰都不牢靠，只有第一部分讲过的圣热尔韦棱堡那顿早饭，四个人明知会死也坐下来吃完。作者要说的，我理解是，人在乱世里能靠的，是一小撮说话算数的人。</p>
+<h3 class="marker">二、红衣主教和王后用的是同一类手段</h3>
+<p>作者在第十四章给红衣主教写了一段很细的戏，先把博纳修吓得半死，再叫他“朋友”，递过一袋钱，听他喊“大人万岁”，然后说了一句：“这个人从今以后就对我死心塌地了。”在第四十章，他又当面许达德尼昂掌旗官的位子，被拒绝后只说，一旦收回手，就不会再为他的生命花半个子儿。</p>
+<p>这里要分清书里写明的和我推断的。书里明写的是，红衣主教有政治远见，围攻拉罗谢尔有摧毁胡格诺据点的用意，也夹着对白金汉的私人较量；他靠密探、收买和恩威并施办事。至于他代表“国家理由”，这是评论，不是书里的直接陈述，我这里只当一种读法。按这种读法，书没有把他写成脸谱化的恶人，也没有写成好人。</p>
+<p>王后一边也靠私下的人手办事。她把坠饰送给白金汉，叫博纳修太太去找人送信，用的是女侍、内侍和一枚戒指，传信全靠这些贴身的人。米莱迪则是红衣主教手下最狠的一个人。她替红衣主教割坠饰，又在红鸽棚酒店跟他谈成交易，答应去办白金汉的事。她对达德尼昂、对博纳修太太、对费尔顿，用的并不是同一种办法。对费尔顿，她用宗教语言和一段受苦的自述争取同情，最后让他动手刺杀白金汉。对博纳修太太，她在贝蒂纳装成朋友，再下毒手。达德尼昂与她的纠葛，则从冒名进卧室、揭穿烙印开始，结成死仇。</p>
+<h3 class="marker">三、达德尼昂往上走，靠的是看准时机</h3>
+<p>这一层是读出来的，不是作者点明的。账本里有一条要避开，不能说达德尼昂靠剑术单枪匹马打下前程。书里他的每一步，都能指到一个别人给的机会。国王因为德·特雷维尔一番话赏他四十个皮斯托尔，把他安插进禁军联队；红衣主教因为他拒绝了掌旗官，反倒更想收服他；最后那张空白委任状，也是红衣主教自己递过来的。</p>
+<p>他自己做对的，是几个关键时刻的判断。决斗那天，卫士赶到，他说“我没有制服，可是我有一颗心”，站到了火枪手这一边，书里写他在那一刻“就连一秒钟也没犹豫”，选了国王而不是红衣主教。博纳修被抓那回，他把房东推给卫士，嘴上撇清，事后才对朋友说他的用意，阿托斯因此说他是四个人里最有头脑的。回到全书最后，他把委任状递给三位朋友，三个人都不要，阿托斯替他填上名字。</p>
+<p>这样看，作者写的上升，是一个年轻人在三方之间看清楚什么时候该站哪边，什么时候该让路，什么时候该收下别人的好意。他没有变成红衣主教的人，也没有疏远朋友。这一点在尾声里更明显，波尔多斯结婚，阿拉密斯进修道院，阿托斯退役，只有他留在火枪营当副统领，而朋友们的路都是各自选的。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">这里挑三处，一场当着两军打的赌，一场醉后讲出又收回的往事，一杯端到病人唇边的酒。都是第一部分只一笔带过的地方。</div>
+<h3 class="marker">一、在敌人眼皮底下吃早饭</h3>
+<p>第四十六、四十七章。四个人有要紧话要商量，帕尔巴约酒家人太多，在海边又怕被密探看见。阿托斯想了个办法，当着近卫骑兵、龙骑兵和瑞士兵的面打赌：“我们上<span class="anchor">圣热尔韦棱堡</span>去吃早饭，而且要在那儿待足一个钟头”。这座棱堡刚被攻下，敌人随时会来夺。</p>
+<p>到了棱堡，他先让仆从把死人搜身，再把十二支枪全装上弹药，才坐下说正事：“这些先生是不会听见我们说什么的。”谈到一半，二十来个拉罗谢尔士兵摸上来，四人一边吃一边开枪，最后合力推倒那堵石墙，砸在壕沟里。临走前，阿托斯让格里莫把尸体扶起来靠墙站好，手里都握上枪。</p>
+<p>敌人追不上，对着这些死人放了一阵枪。波尔多斯问他们在朝谁开枪，阿托斯答：“他们在朝那几个死人开枪。”这一段好在整件事有三层用处，一场赌打给营地看，一顿饭是为了密谈，一排死人拖住追兵，全由一个人冷静算出来。读者笑着读下去，却看得出他们要谈的是一桩人命。</p>
+<h3 class="marker">二、地窖里的酒话</h3>
+<p>第二十七、二十八章。达德尼昂在亚眠找到阿托斯，他把自己锁在客店地窖里，已经喝掉一百多瓶酒。两人对坐，阿托斯开口讲故事，先声明“是我的一位朋友，不是我自己”。讲到那位伯爵割开昏过去的年轻妻子的衣服，他自己笑了起来，问：“您猜，她的肩头有什么东西？”答案是：“<span class="anchor">一朵百合花</span>，她是烫过烙印的女犯!”</p>
+<p>这段好在讲述者越讲越露自己。他先说“朋友”，后来不想再借口，说了一句“从此我就改掉了喜欢漂亮、多情、有诗意的女人的毛病”，已经是在说他本人。他讲完又接着喝酒，说地窖里火腿不够，少喝了五十瓶。</p>
+<p>第二天他完全变了个人。他对达德尼昂说：“昨天我喝醉了。”又说那是奶娘讲的傻故事，“我发梦魇老梦见吊死的人”。达德尼昂顺着话头一句句试探，他一句句挡回去，然后突然问起马的事。作者没有替他解释，只让读者看见一个人先把心事倒出来，再用一整个早晨把它扣上。</p>
+<h3 class="marker">三、贝蒂纳的一杯酒</h3>
+<p>第六十一至六十三章。米莱迪躲进<span class="anchor">加尔默罗</span>会女修道院，在那里遇上博纳修太太，装成朋友，一口一个亲爱的。两人谈了半天，博纳修太太还把达德尼昂要来的消息说给她听。马蹄声逼近，博纳修太太腿软走不动。米莱迪看出来的人是达德尼昂，自己非逃不可，眼睛一转，打开戒指底座，把一粒红色小丸倒进博纳修太太的酒杯，丸子在酒里立刻化开。</p>
+<p>她端起酒杯，凑到对方唇边：“喝吧，喝了这酒您就有力气了，喝吧。”博纳修太太愣愣地喝了。米莱迪放下杯子，只说了一句：“我这么报仇未免太便宜了她。”随后就冲出门去。</p>
+<p>好在哪里，这一手毫无预兆，一个正要逃命的人还顾得上顺手杀人。博纳修太太扑进达德尼昂怀里，说她很高兴没有逃走，说一个女伴待她很好，而这个女伴的名字她一时想不起来。阿托斯一眼看见桌上那只杯子，才明白过来。书到这里没有一句多余的议论，只留下一声叹息，轻轻拂过达德尼昂的嘴。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>我的看法</h1>
+<div class="lead">这一部分只谈我自己的读后判断，每一条都指回书里的具体地方。</div>
+<p>先说被说服的地方。书里那条“大家为一人，一人为大家”的誓言，在第九章立下以后，后面一直有人兑现。阿托斯被警探当成达德尼昂抓走，他故意不说破，对仆人说这会儿需要自由的是达德尼昂。第十九章四个人出发去伦敦，也是一人到达，三人被留在路上。我信这个友谊有分量，因为作者每次都让它花钱、流血。</p>
+<p>对达德尼昂的上升，我也信账本里的说法，不能写成单靠剑术。他靠的是国王的偏爱、红衣主教的赏识和朋友的帮忙。第四十章他拒绝掌旗官，红衣主教警告他以后不再保护他，可结局仍是那张空着名字的委任状。</p>
+<p>再说存疑的地方。第一，书里的审判。第六十五章四人加德·温特勋爵和刽子手，各自控告，然后全体判死。米莱迪毒死博纳修太太、指使费尔顿刺杀白金汉都写得明白，可处决没有任何官方授权，红衣主教在第六十七章自己点出这是擅自行刑，随后又撕了特许令放过他们。书没有追问这一点，我读到这里觉得作者是借红衣主教的收服把问题带过去了。</p>
+<p>第二，原书自己有前后不一。时间线乱，达德尼昂何时正式成为火枪手不清楚，米莱迪的身世说法也没理顺，阿托斯提到她的“哥哥”，刽子手又说她毁了自己做神甫的弟弟，这几个人之间的关系没有说清。阿托斯的戒指来历，第三十五章和第三十八章说法不同。这些不影响读故事，但追细节的人会被绊住。</p>
+<p>第三，作者省略了不少人。博纳修太太第二次被劫是谁下的手，书里没说；米莱迪之子的下落、王后和国王之后的关系，尾声也没交代。</p>
+<p>最后是读哪几章。头几章写牟恩镇、前厅和三场决斗，节奏最好。第二十七章阿托斯醉后讲“一朵百合花”，第四十六章<span class="anchor">圣热尔韦棱堡</span>的早餐，最值得细读。第二十六章阿拉密斯的论文和第三十二章讼师家的晚餐是插科打诨，想赶情节的人可以跳。第四十九到五十七章米莱迪被囚、争取费尔顿，篇幅长，节奏慢，但没有它们就看不懂第五十九章那一刀。</p>
+<p>这本书适合喜欢冒险、友情和反派的读者，不适合想看历史细节的人，因为书中的历史人物只可当作小说里的人物来读。</p>
+<div class="facts-boundary"><p>本部分依据所给全书文本与证据账本；没有版权页，译者与出版社未能确认，不予填写。</p><p>第六十五至六十七章的处决与委任状情节，来自原书；其中“擅自行刑”一语为红衣主教在书中所说。</p><p>时间线、戒指来历、米莱迪的兄妹关系等不一致处，账本已列为存疑，本篇只作指出，不作定论。</p><p>对各章节奏与取舍的判断属读后看法，不是原书明说的内容。</p></div>
+</div>
+
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《三个火枪手》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E4%B8%89%E4%B8%AA%E7%81%AB%E6%9E%AA%E6%89%8B#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>
