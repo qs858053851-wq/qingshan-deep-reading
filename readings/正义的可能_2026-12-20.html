@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>正义的可能 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   正义的可能";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+  #layer02, #layer03, #layer04 { break-before: page; page-break-before: always; }
+  .layer-tag { break-after: avoid; page-break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%AD%A3%E4%B9%89%E7%9A%84%E5%8F%AF%E8%83%BD#catalogue" title="把《正义的可能》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+
+<div class="cover">
+  <div>
+    <div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div>
+    <div class="cover-title">正义的可能</div>
+    <p class="cover-sub">在道德乌托邦主义与自鸣得意的现实主义之间，追问正义如何可能</p>
+  </div>
+  <div class="cover-meta">
+    <p><strong>著者</strong>周濂</p>
+    <p><strong>译者与版本</strong>无译者｜中国文史出版社｜2015年8月｜ISBN查不到</p>
+    <p><strong>解读</strong>青山 · 深度阅读 · 2026-12-20 修订</p>
+  </div>
+</div>
+
+<div class="toc">
+  <h2>目 录</h2>
+  <div class="toc-list">
+    <a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从观念与情感出发，经过道德心理、运气和正当性，寻找现实可行的正义</span></a>
+    <a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">从“正义如何可能”这个问题出发，看作者怎样一步步拒绝两种省力的答案，把可能放在说理、制度与个人的节制之间。</span></a>
+    <a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">细读代序末段的朋友留言、《把正义还给人民》里森与罗尔斯的问题感，以及《正义的两面》中的飞去来器。</span></a>
+    <a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 追问这本书</span><span class="toc-desc">追问周濂为什么替罗尔斯辩护，说理有没有用，以及这本随笔集今天还回答什么</span></a>
+  </div>
+</div>
+
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<div class="primer"><p><strong>三十秒版本</strong>：周濂要回答在价值多元的转型中国，正义如何可能。他先谈观念、语言和情感怎样塑造政治判断，再借罗尔斯、森、魏玛公法之争和慈继伟的道德心理学，解释正义为何既需要制度也依赖说理与个体自觉，最后把答案放在现实可行的乌托邦上。</p><p><strong>读法</strong>：适合关心政治哲学和公共说理的人，不适合只想看时评合集的人。第一次读可先读代序、辑叁《把正义还给人民》《当正当性萎缩成合法性》《道德说理的限度》和辑肆《在道德乌托邦主义与自鸣得意的现实主义之间》，再回读辑贰《正义与运气》。辑壹和辑肆的部分随笔可以快读。本书是中文原创，没有译本问题；不要把“你永远都无法叫醒一个装睡的人”当作全书核心，它出自作者前作书名，本书只在访谈和答问里再次提到。</p></div>
+<table class="cast"><thead><tr><th>概念</th><th>白话</th></tr></thead><tbody><tr><td>无知之幕与差别原则</td><td>罗尔斯设想立约者不知道自己的身份和天赋；差别原则只允许有利于最不利者的不平等。</td></tr><tr><td>先验制度主义与比较进路</td><td>前者先追问完美制度，后者从现实不义和可行能力出发比较现有安排。</td></tr><tr><td>正当性与合法性</td><td>合法只看是否符合程序，正当还要问权力能否得到公共证成。</td></tr><tr><td>正义的两面</td><td>正义既有相互性带来的有条件性，也有社会化造成的无条件要求。</td></tr></tbody></table>
+<div class="lead">周濂追问的是，在一个价值多元、转型尚未完成的社会里，正义凭什么可能。全书从观念和情感怎样塑造政治生活写起，经过道德心理、运气与制度正当性的层层追问，最后停在介于道德乌托邦主义和自鸣得意的现实主义之间的一条路上。</div>
+<h3 class="marker">观念有力量，情感更难改</h3>
+<p>周濂从学哲学有什么用这个尴尬问题讲起。他用法国国王路易十六听到巴士底狱陷落时问“什么？造反了吗？”的典故，说明词的变化会改变人对世界的理解，所以“改变观念就是改变世界”。紧接着他讲语言腐败，词汇被任意改义，交流、道德判断和社会预期一起受损。这里的力量有方向，可以解放人，也可以支配人。</p>
+<p>更难改的是情感。他回忆七岁那年，母亲因为“我们慈祥的宋庆龄奶奶去世了”禁止他在公共场合说笑；多年后他明白，这种反应来自从小训练出的直觉，不来自讲道理。道德心理学家海特的研究让他把这一点说成“理性是情感的一个慢动作，理性是情感的马后炮，理性是情感的奴隶”。观念要起作用，得先经过语言和情感这一层。代序最后落在一句判断上，“正直的生活有代价”，而“不正直的生活同样是有代价的，同样很沉重，而且甚至更沉重”。</p>
+<h3 class="marker">在恐惧与秩序之间</h3>
+<p>辑壹从一部老电影的桥段进入政治。母亲吼孩子“你现在是在布鲁克林，<span class="anchor">布鲁克林没有膨胀</span>！”，周濂借这句话提醒人，远方宇宙的膨胀不构成不写作业的理由，责任总在眼前。可个体的行动空间会被恐惧压缩。霍布斯（英国政治哲学家）把国家起源解释为“相互的恐惧”，阿伦特（德国政治理论家）指出极权统治要把人原子化，让人彼此隔绝。问题于是从个人勇气推进到国家为何需要制造恐惧。</p>
+<p>《美丽的1984》把两种恐惧叠在一起，一边有人被禁止阅读，一边有人自发不读。《一切都在秩序中》从德国人的问候语“Alles In Ordnung”讲到更危险的例外状态。1933年国会纵火案后，希特勒发布《人民与国家保护令》，悬置魏玛宪法中的个人自由条文。施米特（德国公法学家）把主权者的决断置于法律之上，例外状态成为常态并制造自己的法律。周濂由此提出，现代政治无法回避例外状态，关键在于谁来决定、以什么名义决定。</p>
+<h3 class="marker">从嫉妒、怨恨到愤恨</h3>
+<p>辑贰先处理道德心理。嫉妒并不总是坏事，它可以是“好胜的嫉妒”，推动人努力；当比较无法心平气和地结束，嫉妒才转为希望别人也失去的破坏欲。舍勒（德国哲学家）把社会结构长期压出来的敌意叫怨恨，特征是无能感、时间上的延迟和暗中报复。周濂再借《正义的两面》作者慈继伟区分怨恨与愤恨。愤恨要满足三个条件，对方违反了非个人性规范，侵犯了某人的利益，而且此人自己长期守法。这个区分让义愤有了道德内容，也让社会批评可以同单纯怨气分开。</p>
+<p>后几篇把道德心理推到行动。不能自制者知道规范却管不住欲望，放纵者理性地选择作恶，冷漠者则“非不能也是不为也”。孟子这句话被周濂用来说明，冷漠者并非没有能力，只是没有行动的意思。冷漠说的是个人，正派社会问的是制度。一个社会若在制度上羞辱一部分人，就很难要求他们保持自尊和正义感。写到“公知”污名化时，周濂一面反省公共知识分子的责任，一面反对把一切争论都还原成利益计算。他借此交代自己的写作位置，不做先知式的立法者，只想帮人把习以为常的事看陌生。</p>
+<h3 class="marker">罗炼的故事与运气</h3>
+<p>辑贰中段有一篇《正义与运气》，周濂反复想起2008年9月14日留下字条后失踪的罗炼。罗炼24岁，从湖南农村到广东打工，做过保安、油漆工，最后在一家家具厂做学徒。字条化自《庄子》，最刺人的一句是“<span class="anchor">终生役役而不见成功</span>”。周濂要问的是个人的失败里有多少属于选择，又有多少属于他从未选择过的家庭、地域和教育条件。这个例子让正义落到一个人能否获得发展天赋的社会条件上。</p>
+<p>罗炼的例子把问题带到分配正义。罗尔斯（美国政治哲学家，《正义论》作者）的差别原则要求，社会和经济的不平等只有在有利于最不利者时才能得到辩护。诺齐克（美国政治哲学家）则认为，只要初始获取和转让正当，持有就是正当。周濂指出，若要回头纠正历史上的不公，在今天的中国很难操作，因为不公层层累积。他看重的立场要“敏于志向”，也要“钝于禀赋”，让人为自己的选择负责，也不为无法选择的境况付代价。</p>
+<p>这条思路在《给平等最后一次机会》里有一个课堂实例。他让60个学生选八种政治价值，只有一人选择平等。这说明平等常被误解成平均主义，而极端不平等会让社会失去稳定，所以平等值得重新辩护。</p>
+<h3 class="marker">把正义还给人民</h3>
+<p>在《<span class="anchor">把正义还给人民</span>》里，周濂借阿马蒂亚·森（印度经济学家、哲学家）的《正义的理念》完成一次理论转向。森把罗尔斯一系的思路概括为“先验制度主义”，即先设计完美正义社会的制度；他自己主张“比较进路”，从现实中可以指认的不义出发，比较不同制度能否减少不义。森用三个孩子争一支笛子的例子说明，有人支持会吹笛子的那个，有人支持家境最穷的那个，有人支持花几个月做笛子的那个，完美正义社会很难达成一致。</p>
+<p>周濂替罗尔斯辩护。罗尔斯在《正义论》里区分“正义的概念”和“正义的观念”，正义二原则又是从一份既有清单中选择出来的，没有声称自己用先验演绎找到了完美制度。周濂因此认为罗尔斯也属于比较制度主义，森的分类把他简化了。更重要的保留是，消除明显不义虽然紧迫，正义制度的确立仍是长期任务。森还说“正义不能对人们能够真实过上的生活无动于衷”，并把正义与民主通过公共理由连起来。讨论的重心由此从制度设计移到公共说理的条件。</p>
+<h3 class="marker">当合法性代替正当性</h3>
+<p>《<span class="anchor">当正当性萎缩成合法性</span>》处理一个历史难题。希特勒没有发动政变，他在1933年1月30日被任命为总理，上台不到一个月就借国会纵火案发布《人民与国家保护令》，悬置魏玛宪法中的个人自由条文。一个自由民主制度竟然能被合法手段从内部推翻。魏玛公法争论因此集中到正当性与合法性。施米特（德国公法学家）批判自由主义中立性，认为敌人会利用合法程序掌权；凯尔森（奥地利法学家）坚持法律实证主义；海勒（社会民主派法学家）则试图在合法性中重新找回正当性，捍卫议会辩论和宪法。</p>
+<p>周濂的判断是，施米特看到决断和主权问题，却最终倒向纳粹；凯尔森把正当性交给程序，等于放弃抵抗恶法的道德维度；海勒的路更可取，但魏玛的根本问题在于“缺少足够多拥护民主的人”。由此他提出，现代政治的正当性基础要落在对所有公民的公共证成上，不能只靠程序合法，也不能只靠主权决断。</p>
+<p>魏玛之后，书里接着谈国家。朱特（美国历史学家）在《沉疴遍地》里指出，不安全的时代会让人重新投向国家的怀抱。他因此主张重新思考国家，既反对国家万能，也反对小政府教条。</p>
+<h3 class="marker">说理的限度与正义的脆弱</h3>
+<p>正当性靠公共证成，紧接着的问题就是公共说理能走多远。《<span class="anchor">道德说理的限度</span>》借陈嘉映（哲学家，《说理》作者）区分证实、证明和说理。陈嘉映认为，科学中的论证是积极论证，力求唯一真理；离科学论证越远，越接近人生问题，申辩式说理越突出。道德政治中的说理更多是为自己的理解和生活方式辩护。周濂接受这个限度，却没有放弃说理。他更看重的是，承认分歧无法消除，仍要在公共生活中说明理由、寻求相互理解，不把说理只当成说服对方。</p>
+<p>慈继伟的《<span class="anchor">正义的两面</span>》给这种脆弱补充了心理机制。正义的相互性像“飞去来器”，发出去的利益或善意要求有去有回；正义又因为社会化而表现为无条件命令，要求人即使别人不守规则也遵守规范。这两面使正义既依赖别人也要求自己。</p>
+<p>同一辑还评了两本讲方法与理由的书。周濂肯定赵汀阳（中国哲学家）《天下体系》用“以天下观天下”批评西方国际理论的视野，又指出家庭模式能否扩展到现代多元社会仍是难题。蒂利（美国社会学家）的《为什么》则把理由分为惯例、故事、准则和专业表述四类。可以读作，理由在生活里不只用来求真，这是解读者的读法，不是蒂利的原话。</p>
+<h3 class="marker">在乌托邦与现实主义之间</h3>
+<p>辑肆回到立场。周濂借伯林（英国政治哲学家）的“<span class="anchor">我总是生活在表层上</span>”解释一种节制。价值多元，基本问题可能永远没有最终答案，人不必假装占据真理。伯林并不简单拥抱消极自由，也指出消极自由会被犬儒主义利用。周濂接着说，现代性让一切失去不言自明的根据，人只能在不断自我确证中生活；既要拒绝道德乌托邦主义，也要拒绝自鸣得意的现实主义。用罗尔斯的话说，需要重建一种“现实可行的乌托邦”，想象社会可以是另一副样子，同时知道它受哪些条件约束。</p>
+<p>《自由主义及其不满》回应四类批评，自由主义不适合国情、导致道德滑坡、造成不公、只讲自由不讲公平正义。周濂的回应可以读作让自由主义“加厚”，即吸收儒家伦理、国家能力和民族主义带来的挑战，同时坚守个人权利和公共说理。这是解读者的读法，书中并未用这个词概括。</p>
+<p>辑肆谈哲学教育、青春、幸福和做父亲，落点都在个体怎样生活。苏格拉底那句“未经考察的人生是不值得过的人生”反复出现；书末访谈重提“你永远都无法叫醒一个装睡的人”，作者把改变放回每个人自己的觉醒与日常改善，不把希望寄托在一个外在答案上。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">全书追问的问题是，在一个价值多元、转型尚未完成的社会里，正义凭什么可能。作者的回答有一个次序，先看清人为什么常常不正义，再看正义靠什么撑住，最后才说该走哪条路。</div>
+<p>这个问题先要说得白一些。每个人对好生活的理解不同，又有各自的利益，还有从小养成的情感反应。在这样的社会里，大家既不能靠一个人说了算，也不能指望人人自觉向善。正义要靠什么站得住，是这本书的根本问题。作者把答案的两头都堵上了。一头是只谈理想、不管现实的“道德乌托邦主义”，另一头是认定一切只能这样的“自鸣得意的现实主义”。书里的每一辑，都在为这两头之间的路找落脚的地方。</p>
+<h3 class="marker">先看人心：观念要穿过情感才起作用</h3>
+<p>作者开篇先不谈正义，先谈观念的力量。他从“改变观念就是改变世界”说起，紧接着又补一层，观念要经过语言和情感才能落地。母亲因宋庆龄去世而禁止他在公共场合说笑，在他看来，这里起作用的是“直觉上的锻造和情感的规训”，靠的不是“道德上的理由”。他由此得出的判断是，理性常常是情感的仆人。顺着这个判断，可以读出讲道理有边界，不过这是解读者的连接。作者对说理限度的正面论述，要到辑叁评陈嘉映时才另有一套。</p>
+<p>这条线后来一直没有断。辑贰区分嫉妒、怨恨与愤恨，辑肆谈父亲要对女儿做情感教育，都是在同一个问题上往下挖，问的是人在什么心理条件下才愿意守正义。到了辑叁评《正义的两面》，这个问题有了系统的答案。正义的底子是“相互性”，别人守规矩我才守，所以它脆弱；又因为社会不能容忍破坏者，它必须表现为无条件的命令。作者用“飞去来器”来比喻前者，发出去什么就要回来什么。这样看，正义是一份要在每一代人身上重新做起的事，无法一次交付。</p>
+<h3 class="marker">再看制度：合法不等于正当</h3>
+<p>人心靠不住，自然会想到制度。但作者很快指出，制度本身也要经得起追问。魏玛共和国是他最醒目的例子，希特勒是循合法程序上台的。这让追问从信赖人心转向追问制度本身的合法性是否等于正当性。当时德国公法学界为此争论，凯尔森只认程序，施米特主张敌友之分与决断，海勒则想在合法性里把正当性找回来。</p>
+<p>作者的结论是，现代政治的正当性只能立在对所有公民的公共证成上，程序不够，强人的决断更不行。他还引用了一个解释，认为魏玛的根本问题在于“缺少足够多拥护民主的人”。制度需要人心，人心又需要制度去养，两头互相拉扯，正义才有可能。</p>
+<h3 class="marker">然后问怎么说理：分歧消不掉，也不必放弃</h3>
+<p>既然要靠公共证成，说理就成了关键，可是道德分歧偏偏最难消除。作者借哲学家陈嘉映区分“证明”“证实”与“说理”，承认道德说理是申辩式的，不追求唯一真理，因为“人生没有唯一真理这回事”。这一步很容易被读成说理无用，其实作者的意思相反。说理的目的是让人理解，不是让人臣服。</p>
+<p>到辑叁评阿马蒂亚·森，这个思路换了一副面孔。森举三个孩子争一支笛子的例子，说明人们对完美正义难以一致，却常常能对明显的不义达成共识。作者因此同意把正义的起点放到消除现实的不义上，同时坚持制度正义不能让位，因为个人怎样行动，要看社会的逻辑鼓励什么。</p>
+<h3 class="marker">最后落到节制：第三条路是什么</h3>
+<p>到辑肆，这条线收成了一句明说的话：“能否在道德乌托邦主义和自鸣得意的现实主义之间走出一条道路，这是我们的时代任务。”借罗尔斯的说法，是重建一种“现实可行的乌托邦”。这里的背景是，现代世界再也找不到不言自明的根基，人只能在不断的自我确证里生活。作者拒绝退回形而上学的确定，也拒绝滑向相对主义。</p>
+<p>这条路的性格，作者用伯林的“我总是生活在表层上”来说明，一种知道价值会冲突、所以不拿真理的名义去强推的节制。节制也不等于无事可做。他在书末说得很具体，与其幻想有人一下子改变体制，不如各人在本职上做好自己的事。这是一种读法，把全书的落点读作个人与制度之间的一点一滴，而不是一个宏大方案。</p>
+<p>有一种常见的误读，是把“装睡”当成这本书的核心。这句话是作者前作的书名，本书只在书末访谈中提到，并且紧接着说“除非那个装睡的人自己决定醒来”。它只是访谈里的一句话。若硬要同全书联系，可以读作一种提醒，制度与说理能做的，是让人更容易醒来，而醒不醒仍由各人自己决定。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">三处文字各有一个小场面，分别是一句朋友的留言、一组并排的对比，和一个会飞回来的玩具。都不长，却把全书追问的事讲得最具体。</div>
+<h3 class="marker">一句朋友的留言</h3>
+<p>代序是一场演讲。讲了半天理念、语言和情感，临近结尾，周濂忽然不讲道理，讲起一件私事。有个朋友给他留言，说正直的生活有代价，而且太沉重了。后面他还引了中国思想家殷海光几十年前的一句话。</p>
+<blockquote>不久前，有一个朋友给我留言说，正直的生活是有代价的，而且很沉重，太沉重了。这句话让我沉默了很久，我当然同意他的说法。但另一方面我想说，其实不正直的生活同样是有代价的，同样很沉重，而且甚至更沉重。</blockquote>
+<p>字面上，他先认下朋友的话，再把账翻过来算。底下发生的是一次换算。朋友只算了坚持的代价，周濂把不坚持的代价也摆上桌。接着他引了殷海光，说专制之恶在于“人民多恐惧之心，伪诈卑贱之习”。个人的选择由此接上了一个社会的心理状况。</p>
+<p>动人之处在“沉默了很久”这几个字。一个靠论证吃饭的人，先承认自己被问住了，然后才回答。回答里没有口号，只有一个“同样”和一个“甚至更”。这正是全书的问题缩到最小尺度后的样子，也就是在一个不正义的社会里，凭什么做正义的人。他给的理由是代价，并且两边都有。</p>
+<h3 class="marker">一个坐而论道，一个起而行事</h3>
+<p>《把正义还给人民》里，周濂要让读者看清森与罗尔斯到底差在哪里。他没有先摆概念，而是比较两人各自盯着什么。</p>
+<blockquote>比较森和罗尔斯的问题感，不难发现二者存在着极大的差别。罗尔斯的《正义论》旨在为一个良序社会，也就是有着两百多年历史的美国宪政民主国家，建构正义原则，而森的《正义的理念》却把视野更多地投射到第三世界满目疮痍的各种不正义。一个坐而论道，一个起而行事，一个孜孜以求于在反思中建立现实主义的乌托邦，另一个则希望通过具体的行动改变这个坏世界。</blockquote>
+<p>字面是在比较两部书的视野。底下，两种正义理论被还原成两个人所处的地方，一边是两百多年的宪政国家，一边是满目疮痍的第三世界。理论的分歧于是变成了处境的分歧，谁对谁错就不那么急着判了。</p>
+<p>写法上有两点。一是“问题感”这个词，朴素到不像术语，却把方法之争拉回到一个人先被什么刺痛。二是那组对仗，“坐而论道”和“起而行事”节奏整齐，几乎让人以为他要站队；可后一句里，罗尔斯一方仍是“现实主义的乌托邦”，没有被贬成空谈。周濂在这里替罗尔斯留了位置，这也是他后文为罗尔斯辩护的伏笔。</p>
+<p>接回全书的问题，正义可能不可能，取决于你先看见完美的制度，还是先看见眼前的不义。周濂的立场不在两端，他同情森，却不肯让制度退场。</p>
+<h3 class="marker">会飞回来的正义</h3>
+<p>讲慈继伟的《正义的两面》时，周濂遇到的难题是，正义靠相互性撑着，别人守规矩自己才守，为什么又总被要求无条件地守。他用一个玩具来说明前一半。</p>
+<blockquote>打个形象的比方，正义秉性的固有特征好像是“飞去来器”，不管是发出去的“利益”还是“善意”，它都必然要求“有去有回”，一旦“有去无回”就违背了飞去来器的基本特征；不仅如此，这“一去一回”的东西还必须是一样的，要么都是仇恨，要么都是冷漠、好处或者善意。所以不管是“以德报德”还是“以血还血”都符合相互性的基本特征，而无论“以德报怨”还是“以怨报德”都是对相互性的一种逾越，尽管前者是肯定性和建设性的，后者是否定性和破坏性的。</blockquote>
+<p>字面讲的是相互性。底下有一个不太舒服的推论：“以血还血”和“以德报德”在结构上同类，而“以德报怨”反倒超出了正义的范围。这违背常识，周濂没有回避，只在末尾补了一句“肯定性和建设性”，承认它好，但那是另一种东西。</p>
+<p>这个比喻的好处是可以想象。一个东西扔出去会回来，扔出去什么，回来什么，不需要任何哲学背景就能明白。照这个图像，“以德报德”和“以血还血”都是一去一回，“有去无回”才违背它的特征。</p>
+<p>放回全书，它解释了正义为什么脆弱。飞去来器随时可能不回来。也解释了为什么要有制度和教化去接住它。正义的可能不靠人人是圣人，而靠回来的东西大致可靠。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>追问这本书</h1>
+<div class="lead">这本书立场清楚，论证却散在五十多篇文章里。下面几问，问它哪里让人犯嘀咕，作者为何这样落笔，以及它今天还站不站得住。</div>
+<h3 class="marker">周濂既然佩服森对现实不义的关切，为什么还要替罗尔斯辩护，说他不是“先验制度主义”？</h3>
+<p>因为他要保住制度正义的优先位置，而这一点森没有驳倒。他的证据是罗尔斯自己的区分，正义的概念与观念不同，正义二原则“是从一份既定清单中被选择出来的”，在周濂看来，这说明它是比较之后的选择，不是先验演绎的结果。更要紧的是一句判断，个体怎样行动，要看社会的现实逻辑在鼓励什么，所以不能只盯着局部的明显不义。</p>
+<p>反对的读法是，森的分类虽粗，却抓住了一个事实，即从罗尔斯的体系里很难直接读出怎样对付印度的饥荒。周濂自己也承认罗尔斯的理论“无法直接照搬”。我仍站在他这边，因为森举的三个孩子争笛子的例子，只证明完美正义难有共识，没有证明制度可以放下。</p>
+<h3 class="marker">既然道德说理不求唯一真理，也不力求改变对方，作者写这本书还指望说服谁？</h3>
+<p>用处在于换掉说理的对象，换成读者本人，而不是那个装睡的人。周濂借陈嘉映讲“申辩式说理”，它“不主动出击，更不力求改变对方的立场”，只是为自己的理解和生活方式提供辩护。书末访谈把话挑明，装睡的人要“自己决定醒来”。问题于是回到每个读者身上，我什么时候装过睡。</p>
+<p>这个回答有代价。它让全书的论证很难被检验，因为成效只能发生在读者心里。最有力的批评是，公共说理若只剩自我反省，就等于放弃了对制度的追问。周濂的回应是不放弃，他仍把说理放在公共证成里，只是不再指望一次说服。这个回应站得住，但读起来确实偏软。</p>
+<h3 class="marker">为什么要用罗炼、阿加莎的沙漠夜谈、小悦悦事件这样的小故事，去讲正义这样的大问题？</h3>
+<p>因为作者相信理论必须“从感觉开始”，这是他对陈嘉映那句开场白的认同。罗炼的字条把运气写成了可感的东西，而“罗炼的悲剧不在于社会亏欠他一个成功，而在于社会亏欠他一个获得成功的社会环境与条件”这一句，把差别原则讲到了一个具体的人身上。读者先觉得这件事不对，再去问规则该怎样安排。</p>
+<p>这个写法也有毛病。故事讲得越好，读者越容易把一个案例当成论证本身。罗炼是否真因“终生役役而不见成功”出走，书中并无定论，他的失踪只能说明运气的力量，说明不了该怎样分配。</p>
+<h3 class="marker">书里一边说“我总是生活在表层上”是节制，一边又反复拿魏玛的教训警告当下，这种节制有没有变成回避？</h3>
+<p>有一部分变成了回避，主要出在落点上。周濂写魏玛写得很具体，从1930年纳粹席位由12个增至107个，到《人民与国家保护令》，一路清楚。可一回到中国，笔锋就收成一个问句，问制度“能否继续自我产生出对自己的充分支持”。读者要的是下一步，书里给的是“现实可行的乌托邦”，这是一个方向，不是方案。</p>
+<p>就《正义的两面》这一篇说，这算不上疏忽。他明说这是一篇解释性的研究，它的任务不在规范，向它索要制度清单，是向体裁要它没有承诺的东西。全书的情形不同，辑肆明确提出要在道德乌托邦主义与自鸣得意的现实主义之间走出一条路，称之为“我们的时代任务”，这是有规范主张的。落点偏虚，是它实实在在的代价。</p>
+<h3 class="marker">十年之后，这本书里的哪个判断最经得起今天的检验？</h3>
+<p>是他对犬儒主义的判断。他在《未经考察的人生是不值得过的人生》的访谈里指出，“不就是”和“又怎样”这类说法，一句话消解理论差异，一句话取消行动价值。辑肆《在道德乌托邦主义与自鸣得意的现实主义之间》则把“自鸣得意的现实主义”列为要拒绝的一端，因为它会让人彻底沦陷在现实主义的泥沼里，对有意义的生活不再心存希望。这两处可以拿来对照公共讨论里的口气。它的局限是只能拆掉冷嘲的借口，回答不了制度该怎么改。</p>
+<p>相对薄弱的是辑壹中的一些时评式篇目，如《作为“例外状态”的奥尼尔》，类比取巧，论证不深。这本书真正撑得住的，仍是辑叁那几篇与具体文本缠斗的长评。</p>
+<div class="closing-quote"><p>正义像飞去来器，既要有回应，也要有人先守。</p><div style="text-align:right;font-size:9pt;font-weight:400;color:#6b6a64;letter-spacing:0.5pt;">青山 · 读《正义的可能》</div></div>
+<div class="facts-boundary"><ul><li>引文与论点均出自《正义的可能》电子文本，页码与版本以原书为准。</li><li>森、罗尔斯、慈继伟、陈嘉映的观点，是作者在书中的转述与评论，未另查原著。</li><li>对作者在论证中前后张力的判断，属解读者的读法，不是书中明说。</li><li>《你永远都无法叫醒一个装睡的人》为作者前作书名，本书只在访谈中提及。</li></ul></div>
+</div>
+
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《正义的可能》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%AD%A3%E4%B9%89%E7%9A%84%E5%8F%AF%E8%83%BD#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>

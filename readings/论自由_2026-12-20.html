@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>论自由 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   论自由";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+  #layer02, #layer03, #layer04 { break-before: page; page-break-before: always; }
+  .layer-tag { break-after: avoid; page-break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E8%AE%BA%E8%87%AA%E7%94%B1#catalogue" title="把《论自由》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+
+<div class="cover">
+  <div>
+    <div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div>
+    <div class="cover-title">论自由</div>
+    <p class="cover-sub">社会能把多大的权力合法地压在一个人身上，密尔划了一条线，又用五章去检验它</p>
+  </div>
+  <div class="cover-meta">
+    <p><strong>著者</strong>[英]约翰·斯图尔特·密尔</p>
+    <p><strong>译者与版本</strong>许宝骙｜商务印书馆（汉译世界学术名著丛书）｜原书 1859 年｜ISBN 查不到</p>
+    <p><strong>解读</strong>青山 · 深度阅读 · 2026-12-20 修订</p>
+  </div>
+</div>
+
+<div class="toc">
+  <h2>目 录</h2>
+  <div class="toc-list">
+    <a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从自由与权威的老斗争讲起，随伤害原则、四重论证、个性、界线与应用，一路走到官僚机器的警告</span></a>
+    <a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">社会对个人的权力界线划在哪里，密尔怎样一步步把这个问题从言论推到生活，再推到国家本身。</span></a>
+    <a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">细读三处：伤害原则的那段宣言，“只知道自己一方的人”，以及用“机器”与“树”收束的两段话。</span></a>
+    <a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 追问这本书</span><span class="toc-desc">从界线的模糊、论证的选择到今天的回声，把《论自由》再问五遍。</span></a>
+  </div>
+</div>
+
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<div class="primer"><p><strong>三十秒版本：</strong>密尔发现，自由的新敌人不再只是君主，还有多数的意见和习俗，它们不用刑罚也能管到人的灵魂。他提出一条原则：强制成年人，唯一正当的理由是防止他伤害别人，在只关自己的事上，个人是自己的主权者。他先论思想与讨论必须自由，再论个性有价值，再划界线并用例子检验。</p><p><strong>读法：</strong>适合关心言论自由、社会压力、国家与个人关系的读者，不适合想找现成政策答案的人，书里只有原则和示范。第一次读，先读第一章，再读第二章的开头和末尾的“四点”总结，第四章前半最能看清界线怎么划。第二章中间的案例和第五章的细节可以快读。译文句子很长，常在驳一个没有点名的对手，读时多问一句他在反对谁。书里作者译名不一，密尔、穆勒、弥尔都是同一人。</p></div>
+<table class="cast"><tr><th>人物或概念</th><th>身份与在书中的用处</th></tr><tr><td>苏格拉底</td><td>古希腊哲人，被雅典法庭以不敬神、败坏青年处死，用来说明迫害者可以很真诚</td></tr><tr><td>马卡斯奥吕亚斯</td><td>罗马皇帝，斯多噶学派出身，品德极好，却迫害了基督教</td></tr><tr><td>罕波尔特</td><td>德国学者，主张人的各种能力应得到最高度、最调和的发展，第三章引他立论</td></tr><tr><td>伤害原则</td><td>社会强制个人的唯一正当理由，是防止他对别人造成危害</td></tr><tr><td>习俗</td><td>一个社会习惯成自然的做法，人们常把它当成天经地义</td></tr></table>
+<div class="lead">全书要回答的问题是，社会通过法律、舆论和习俗，对个人可以正当地管到哪里。密尔先点出新的危险来自多数，再立一条伤害原则，随后分四步论证、检验和应用它。</div>
+<h3 class="marker">一、先把问题说清，问的是社会能管个人多少，不是意志自由</h3>
+<p>《论自由》开篇就排除一个误会。作者说这篇论文的主题“不是所谓意志自由”，要讨论的是“公民自由或称社会自由”，也就是社会可以合法地加在个人身上的权力，它的性质和限度在哪里。这个问题，他说很少有人用一般性的说法提出过，却暗中影响着当时许多实际争论。</p>
+<p>接着他回顾历史。在旧日，自由与权威的斗争是臣民对统治者的斗争，自由的意思是防御统治者的暴虐。他用了一个比喻，为了保护群体里较弱的成员不被无数鸷鹰撕咬，需要一只比它们都强的鹰王来压服它们，可是鹰王同样喜欢撕咬，于是群体又得时刻防着鹰王的爪牙。</p>
+<p>爱国者因此想出两条路。一条是让统治者承认某些政治权利，侵犯了就算背弃义务，百姓抗拒就算正当；另一条是在宪法上设立制约，重大措施必须得到代表群体的同意。</p>
+<p>这一节的要紧处在于，密尔把自由先定义成对权力的限制，后面一切论证都从这里出发。</p>
+<h3 class="marker">二、新的敌人：多数与习俗</h3>
+<p>斗争的下一步是让统治者出于选举、任期很短。有人于是想，既然统治者和人民合一，权力就是国族自己的权力，无须再防。密尔说，民主共和国出现以后，这个想法经不起观察。运用权力的“人民”和被权力管着的人民并不总是同一批人，所谓自治政府实际上是每人都被所有其余的人管治，人民意志其实是最多或最活跃的那一部分人的意志。于是人民会压迫自己中的一部分，这就是他说的<span class="anchor">多数的暴虐</span>。</p>
+<p>他接着往深处推一步。社会作为暴君时，手段不限于政治机构的措施，它可以不靠极端刑罚，却“透入生活细节更深”，用得势的舆论和感想把它自己的观念强加给不同的人，阻止个性形成，逼所有人照它的模型剪裁。所以只防官府的暴虐不够，还要防舆论的暴虐。</p>
+<p>这一步改变了全书的对手。往后几章反复出现的敌人，是公众意见和习俗，政府只是其中一个出口。</p>
+<h3 class="marker">三、一条简单的原则，和它的适用范围</h3>
+<p>既然对手是舆论和习俗，社会该管个人到哪里，就成了必须回答的问题。密尔说，究竟在哪里划线，几乎一切工作尚待着手。人们面对这件事时，凭的是自己的好恶，很少拿原则来答。影响好恶的有理性，也有成见和迷信，最常见的是自己的切身利益。占优势的阶级尤其会把自己的利益和优越感当成道德，斯巴达人对待赫劳特农奴、男人对待女人都是例子。习俗则有魔术般的势力，它不只是第二天性，简直被误当成了第一天性。</p>
+<p>针对这种局面，他提出自己的原则。人类有理由各别地或集体地干涉任何成员的行动自由，唯一的目的只是自我防卫；对文明群体的成员违背其意志施加权力，唯一正当的目的是防止他对他人的危害。为他自己的好处，不论物质上还是精神上，都不是充足的理由。他明说这条原则管的不只是法律惩罚，也管公众意见的道德压力。劝说、辩理、恳求都可以，强迫不可以。在只关本人的部分，个人的独立“在权利上则是绝对的”，<span class="anchor">个人乃是最高主权者</span>。</p>
+<p>密尔同时立下两个条件。其一，原则只适用于能力成熟的人，儿童和未成年者除外，种族自身尚可视为未成年的落后社会也除外，对野蛮人，只要目的是使他们改善，专制政府就是合法的形式。其二，他声明弃用抽象权利，诉诸功利，但这功利必须是最广义的，把人当作前进的存在，以其永久利益为根据。</p>
+<p>他还划出三块自由领域。第一是意识的内向境地，即良心与思想、意见；第二是趣味和志趣的自由；第三是个人之间联合的自由。发表意见虽属涉人行为，却与思想自由分不开。</p>
+<h3 class="marker">四、思想和讨论为什么必须自由：从“可能错”说起</h3>
+<p>第二章占全书约三分之一，是密尔下力最多的一章。他不满足于说政府不该压制言论，还说连“人民”也没有这个权利。设想全体人类减一人都持同一意见，人类要那一人沉默，并不比那一人有权力时要人类沉默更正当。压制意见是对整个人类的掠夺，对不同意者的伤害甚至比对持有者更大，因为意见若对，他们失去以错换真的机会，意见若错，他们也失去看清真理的更生动的印象。</p>
+<p>他先驳第一层，被压制的意见可能是真的。想压制的人以为自己确信就够了，密尔说，确信与绝对确定是两回事，凡压制讨论，都是假定了自己不可能错误。人类判断可靠，是因为错误能被纠正，而纠正靠经验和讨论两样，光有经验还不够，事实要靠讨论才能说出意义。</p>
+<p>再驳一个常见借口，即这信条对社会有用，所以不能让人质疑。他回答，一个意见是否有用本身也是意见，要判它有害，同样需要不会错的裁判。</p>
+<p>为了把话说到最难处，他挑了人们最不愿被碰的教义作战场，并用三个案例说明迫害者往往真诚而优秀。苏格拉底以不敬神和败坏青年被处死，法官有根据地以为自己对；基督被当作亵渎神明的人处死；而皇帝马卡斯奥吕亚斯人品几乎无可指摘，却在庄严的义务感下批准迫害基督教，因为他担心这个宗教会拆散社会的纽带。密尔说，这是全部历史中最富悲剧性的事实之一。</p>
+<p>他还驳了认为真理终将战胜迫害的说法。路德以前，宗教改革已被镇压至少二十次，在西班牙、意大利、佛兰德和奥地利，新教被根绝了。真理的优势在于它会被人一次次重新发现，直到某一次碰上有利的时机。他又用1857年的康沃郡案例说明，法律迫害的残余并没有过去，有人因言论触犯基督教被判二十一个月徒刑，还有人因自称没有神学信仰被拒绝充当陪审员或作证。他同时指出，更厉害的是社会的诋毁，它不杀人，却让人把意见藏起来，代价是整个知识界的道德勇气。</p>
+<h3 class="marker">五、即使通行意见全对，也不能不辩：死教条与半真理</h3>
+<p>下一个转折是密尔从意见可能为假，转到姑且假定通行意见都是真的。他问，不经争辩的真理会怎样？答案是它只作为死教条被持有，成了迷信，偶然贴在真理的字面上。他对“知道”的要求很严。只知道自己一方的人，对这件事所知甚少，不尽知反对方的理由，就没有根据在两种意见之间选择。数学是例外，因为数学的论据都在一方，而在道德、宗教、政治这类题目上，真理像放在天秤上，要靠两组冲突的理由较量。天主教授封圣徒时都容许听一个<span class="anchor">魔鬼的申辩</span>，密尔拿它说明，连最不宽容的教会也承认对方的论据对确定性的重要。</p>
+<p>他还写了信条怎样死去。一个教义当初为生存而奋斗时，信徒清楚自己为什么而战，一旦成了承袭之物，人们就只剩公式。他拿多数基督徒来举例。他们都说自己相信富人进天国比骆驼穿针孔还难，可是行为上遵循的是自己阶级的习俗。人类一见事物不复有疑就放弃思考，这是半数错误的来源，他引“现代一位作家”的话，叫它<span class="anchor">既定意见的沉睡</span>。苏格拉底式的辩论和中世纪的学院论战，原是对付这种沉睡的办法，而现代教育里没有任何东西替代它们。</p>
+<p>此外，通行意见常常只是真理的一部分，异端往往是被压住的另一部分。卢梭的似非而是之论，像炸弹一样落在十八世纪对文明的一片赞叹里，迫使旧意见重新组合。密尔也用同一思路看待基督教道德，认为它偏于消极和被动，不能独当全部道德。</p>
+<p>全章以四点收束。被压制的意见可能为真；它可能含部分真理；通行意见即使全真，不争辩也成偏见；教义的意义本身会丧失。章末他还讨论“节制”，认为界线难定，不该由法律或权威限制，只能在个案中由舆论评判，并要求对双方同样限制谩骂。</p>
+<h3 class="marker">六、从意见到生活：个性本身就是福祉</h3>
+<p>第三章把前两章的理由搬到行动上。如果意见应当多样，生活也应当有多种试验，只要风险只落在自己身上。密尔先作限定，行动不能像意见一样自由，比如对着聚在粮商门前的愤激群众宣讲粮商是饿死穷人的人，就可以惩罚。然后他引罕波尔特，说人的目的是各种能力得到最高度和最调和的发展，需要自由和境地的多样化。</p>
+<p>他的论证有两层。一是遵从习俗的人不作选择，官能就得不到运用，智力和道德的能力像肌肉一样只有用才会长。二是重要的不只是人们做了什么，还在于做事的是什么样的人。他有一句名言。人性不是一架机器，不能按模型铸造，它毋宁像一棵树，需要按内在力量的趋向生长。欲望和冲动也是人自己的组成部分，人做恶，症结往往在良心弱，欲望强倒在其次。强烈的冲动不过是精力的另一个名字。</p>
+<p>他又替少数有首创性的人说话，称他们是<span class="anchor">地上的盐</span>，没有他们人类生活就成一池死水。随后他描绘时代。个人消失在人群里，公众是一群平凡的人，连思考都由像自己的人通过报纸代做。他因此说，怪僻的多少与社会中天才和道德勇气的多少成正比。</p>
+<p>最后他拿中国作前车之鉴。那个民族早年有过一套好习俗，却因<span class="anchor">习俗的专制</span>停滞了几千年，而欧洲靠性格和教养的歧异、蹊径繁多才保持前进。他担心的是，英国人彼此越来越像，境地的多样化在逐日减少。</p>
+<h3 class="marker">七、界线怎么划：对己的缺点与对人的义务</h3>
+<p>第四章把原则落到界线上。社会受每个成员保护，成员就该不伤害彼此的权利，并公平地分担保卫社会的劳役，凡不肯做到的，社会可以强制。伤害他人的行为，社会有裁判权；纯属本人的行为，则让他自己承担后果。</p>
+<p>密尔先挡住一个误解。这不等于“各人自扫门前雪”。无私的劝导应当增加，人们可以辨别好坏、互相砥砺，只是不使用鞭子。他还允许对他人缺点有自然的反应，我们可以看低他，躲着他，警告别人，只是这些是缺点本身的自然后果，不是有意的惩罚。他把两类事情分开。自慎和自重上的缺点，只招来观感的下降；残忍、妒忌、作伪、以强凌弱这类，则是道德谴责乃至惩罚的恰当对象。</p>
+<p>对人人都与他人相连这一反驳，他先承认。一个人因挥霍而背弃了对债主或家庭的明确义务，就不再属于仅关己身，应受谴责，惩罚也算正当，只是被追究的是背弃义务，而不是挥霍。他举的对照很具体。没有人应当单为喝醉了酒受惩罚，但士兵或警察在执行任务时喝醉应当受惩罚。</p>
+<p>至于公众有权管一管明显管不好自己的人这一说法，他认为社会在人的整个儿童和未成年期就有绝对权力去训练，成年后还要强管，只会招来反抗。他最有力的一点是，公众干涉私人行为，多数时候是错了的，因为那只是一些人把自己的好恶当成了道德。</p>
+<p>他拿几个例子检验这一点。回教徒厌恶猪肉，形成了禁令；清教徒禁止娱乐，把自己的趣味当成了道德。禁酒联盟的书记走得更远，主张人人对他人都有“社会权利”，密尔批评它实际上等于规定每个人都有权要求别人做得像他认为应当的那样。至于摩门教，他对一夫多妻深恶，认为它违背自由原则，却仍然反对派遣“文明军”，只允许传教等公平手段。</p>
+<h3 class="marker">八、原则怎样用：两条格言，一串示范，一个警告</h3>
+<p>第五章开头，密尔声明这里给的是“怎样应用的标本”，不是细节结论。两条格言如下。个人的行动不涉及他人利益，就不必向社会负责，别人只能忠告、指教、劝说或远离；对他人有害的行动，个人须负责，并可受社会或法律惩罚。</p>
+<p>他又提醒，伤害他人不自动构成干涉的理由。竞争中的失败者受了损失，社会并不干涉，只在成功者用欺诈、背信、强力时才例外。贸易也是社会行动，它的自由靠的是另一套同样坚实的根据，所以限制贸易并不都是自由问题。凡是让人买不到某种货物的禁令，比如梅恩省禁酒法、禁止向中国输入鸦片、禁售毒药，侵犯的是购买者的自由。</p>
+<p>他的例子里最耐看的是毒药。不必一律要求医师证件，可用边沁所说的<span class="anchor">预设的证据</span>，比如卖主登记买卖时间、买主姓名住址和数量，并记下用途。这样对正当用途几乎不构成障碍，对犯罪却是大障碍。</p>
+<p>契约方面，卖身为奴的约定无效，理由是“<span class="anchor">自由原则不能要求一个人有不要自由的自由</span>”。婚姻他只谈到必须考虑的因素，如承诺引起的信赖、第三方，没有给出完整结论。关于靠教唆牟利的赌场和妓院，他列出双方理由，明说不愿冒然判定。</p>
+<p>教育是他一个特别的案例。他主张国家强制每个儿童受教育，用公开考试执行，贫寒子弟由国家代付学费，但反对国家自己办全部教育，因为那是用一个模子铸人。考试里有争论的题目，只考事实，比如某某学派主张了什么，不考谁对谁错。</p>
+<p>全书最后一个转折是政府该不该替人办事。他给了三个反对理由。其一是个人办得更好；其二是让人自己办事，是对他们的精神教育；其三也是最有力的，不必要地扩大政府权力是大祸害。他举出俄罗斯帝国，官僚集团连沙皇也难制约。他又提出实践原则，权力尽量分散，情报尽量集中，中央只做收集与传播。</p>
+<p>全书以这句收束。国家的价值归根结蒂在组成它的个人的价值，只图机器完善的国家，终将看到“<span class="anchor">小的人不能真正做出大的事</span>”。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">这本书只追问一件事，社会靠法律、舆论和习俗，对一个成年人可以正当地管到哪里。密尔的回答越往后越深，从一个人该不该开口，问到一个人该成为什么样的人，最后问到一个国家该不该把人当工具。</div>
+<h3 class="marker">一个没人认真答过的问题</h3>
+<p>先把问题说白。每个社会都在管人。什么话能说，什么日子怎么过，什么人配被尊重，都有人管。管多少算正当，多少算越界？密尔的头一个判断很直接。这件事天天在发生，却几乎没有人拿原则来答。人们凭的是各人的好恶，他自己的话是，在这个问题上几乎一切工作“尚待着手”。</p>
+<p>所以这是一本书的问题，而不只是一个政治话题。密尔说，每个时代、每个国度对界线的看法都不同，可身在其中的人却觉得自己的准则是自明的。习俗的魔力正在这里，它“被误待为第一天性”。一个人说这样做才对，往往只是在说他和他的同类喜欢这样。要划线，先得把好恶和理由分开。</p>
+<p>这里有一层背景要补。这本书出版于1859年。密尔看到一个新局面。旧时自由是防着统治者，后来统治者由选举产生，人们便以为统治者和人民既然合一，就用不着再防。他的回应是，运用权力的“人民”和被权力管着的人民并不总是同一批人。这样，问题的对手换了，要防的从王换成了多数和习俗。</p>
+<h3 class="marker">第一次加深：从该不该禁到我们可能错</h3>
+<p>伤害原则是界线的答案，但密尔没有停在宣布它。他要证明这条线为什么应当这样划，而且明说不靠抽象权利，靠的是“把人当作前进的存在而以其永久利益为根据”的功利。这一点是理解全书的钥匙。他的论证不从人生来有什么权利说起，只问让每个人自由，对人类整体是否更好。</p>
+<p>最先拿来检验的是言论，因为这里最难。压制意见的人通常会说，这信条有害，禁它是为了社会。密尔把话转回去。判定一个意见有害，同样需要一个不会错的裁判，而没有人是。他指出人类判断可贵之处，只在于“人的错误是能够改正的”，而改正靠的是经验加讨论，事实若无人解释，是很少能讲出自己道理的。</p>
+<p>这里最见力量的，是他对迫害者的描写。处死苏格拉底的法官、处死基督的大牧师，在他看来并非坏人，皇帝马卡斯奥吕亚斯也是如此。这些例子改变了问题的问法。最危险的压制，出自最确信自己的人，所以界线不能交给任何一方凭确信去划。</p>
+<h3 class="marker">第二次加深：对的意见也会死</h3>
+<p>如果密尔只论证到你可能错，这本书不过是一份谦逊的劝告。他往前走了一步，转而假定通行意见全都是对的，并问，不许争辩，会怎样？答案是，真理会变成死教条。他对“知道”的要求很高。只知道自己一方的人，对事情所知甚少，因为他连反对的理由是什么都不清楚，就没有根据在两种意见之间选择。</p>
+<p>这一步改变了全书的重心。它说明自由讨论的最大受益者，除了异端，还有正统自己。密尔引来一个说法，叫“既定意见的沉睡”，指信条还在嘴上，已经不在人心里。压制的代价于是从可能错杀真理，扩大到连对的信念也会失去生命。</p>
+<p>读到这里，容易有一种误读，以为第二章只是替异端辩护。文本不是这样。四点总结里，三点都是在讲即使通行意见全对或大半对，也要有对立意见来补足、来激活。密尔真正关心的，是人如何才算真正拥有一个信念。</p>
+<h3 class="marker">第三次加深：从意见到生活，从程序到人</h3>
+<p>第三章是全书最大的拐弯。前两章讲的是意见该自由，现在密尔问，同样的理由是否也适用于行动。他的回答是，生活应当有多种试验，个性应当在不伤人的限度内维护自己的权利。这里的论证除了发现真理的程序，更要问人本身值得成为什么样子。</p>
+<p>他有一个影响很大的比喻。人性不是一架机器，“它毋宁象一棵树”，要按内在的力量生长。依习俗行事的人，不作选择，官能就得不到使用，智力和道德的能力同肌肉一样，只有用才会长。所以重要的不只是人们做了什么，还有做这事的是什么样的人。密尔甚至为欲望和冲动辩护。人做恶，症结往往在良心弱，欲望强倒在其次；强烈的冲动不过是精力的另一个名字。</p>
+<p>由此，对手的面目也更清楚了。多数的暴虐在这里化作日常的同化，人们不问“什么合于我的性格”，只问和自己地位相同的人通常做什么。密尔的话很重，说这样的人“已无能力再有任何强烈的愿望和生来的快乐”。他还用中国做例子，说那里习俗早早定型，几千年原封未动，欧洲能前进，靠的是性格和教养上的歧异，也就是“蹊径繁多”。这是他对当时英国的警告，欧洲若不守住个性，也会变成另一个中国。</p>
+<h3 class="marker">界线怎样落地：义务与伤害</h3>
+<p>问题既已加深，界线就不能含糊。第四章要回答最常见的反驳，即你毁了自己，亲人和社会也受累，怎能说只关己身？密尔的回答把界线落在义务上。一个人一旦背弃对他人明确而可指定的义务，事情就不再只关己身，该被追究的是背弃义务本身。没有这样的义务，社会的反应就只能停在劝说和回避。</p>
+<p>另一半同样要紧。对只涉及本人的缺点，社会并非不可以有任何反应。我们可以看低他，躲着他，警告别人，但这是缺点的自然后果，不是为了惩罚而施加的。他还强调，无私的劝导应当更多，人们应当互相帮助辨别好坏。所以这条原则不是“各人自扫门前雪”。它只禁止一件事，就是用强制代替别人做决定。</p>
+<p>他对公众干涉还有一个冷静的观察。在涉及他人利益的事上，多数人的判断多半不差，因为他们判断的是自己的利害；而在只关他人私事上，所谓公众意见“至好也不过是某些人关于他人的善恶祸福的意见”，常常只是自己喜欢什么、不喜欢什么。猪肉禁令、清教徒禁娱乐、安息日立法，都是这个逻辑，与旧时迫害者的心理没有两样。</p>
+<h3 class="marker">最后一次加深：国家也不能把人当机器</h3>
+<p>第五章看起来是一堆零碎的例子，毒药登记、卖身契约、强制教育、官僚体系，其实在回答同一个问题的最后一个变式。如果权力的好意也要受限，那国家想替人办事时，界线又在哪里？密尔在这里并不反对国家有所作为。他赞成强制普遍教育，赞成用登记和签字等“预设的证据”预防毒药犯罪，赞成中央集中情报。他反对的是国家代替个人去做，以及让所有能干的人都进入官僚机构。</p>
+<p>这里的论证用的仍是第三章的逻辑。让国民凡事靠政府，他们就失去了处理自己事务的才能，行政机器越有效率，为患越大。他举俄罗斯帝国为例，官僚集团连沙皇也难以制约。最后一句话把全书收回到那个“树”与“机器”的对比。只图机器完善的国家，会撤去机器的基本动力，终将看到“小的人不能真正做出大的事”。</p>
+<h3 class="marker">三个值得说清的地方</h3>
+<p>其一，密尔的自由并不意味着想干什么就干什么。他把成年人以外的儿童，以及“种族自身尚可视为未届成年”的落后社会排除在外，并说对野蛮人，只要目的是使他们改善，专制政府是合法的形式。这是原书明白写下的限定，今天读来最刺眼，也是这条原则出身于十九世纪英国的痕迹。读他，既要看到他的界线，也要看到他自己没有解决的边角。伤害究竟怎么算，他只给了义务、权利和确定损害等标准，并没有精确的定义。</p>
+<p>其二，他的原则不等于国家不管事。读者常把“最高主权者”一句当作无政府的口号，可同一章里他就说，要强迫人们去作证、去分担共同防卫，这些都算正当。这条线划在“涉及他人”与“仅关本人”之间，而不是划在“政府”与“个人”之间。</p>
+<p>其三，这本书的底气不在人人生而有权，而在人会犯错、人要成长。这是一种读法。密尔把自由看作一种发现真理和成为人的方式，所以他对压制者最重的批评，落在你剥夺了所有人，侵犯了某一个人倒在其次。当他说迫使意见沉默是“对整个人类的掠夺”，对不同意者的损害甚至比对持有者更大，他是认真的。这个判断，贯穿言论、个性与国家三个层面，是这本书从头到尾回答同一个问题的方式。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">这本书句子长、论辩密，最好的地方往往藏在一句话的措辞里。下面细读三处，分别是划线的那一段宣言、对“知道”二字的苛刻定义，以及把国家和人放在同一架天平上的最后一句。</div>
+<h3 class="marker">一、一段宣言里的三个“唯一”</h3>
+<p>第一章讲完习俗、阶级利益和各种好恶之后，密尔终于亮出自己的主张。这是全书最要紧的一段话，他先交代了范围，再下断语，最后把可能的退路一条条堵住。</p>
+<p>原文是这样的：“本文的目的是要力主一条极其简单的原则，使凡属社会以强制和控制方法对付个人之事，不论所用手段是法律惩罚方式下的物质力量或者是公众意见下的道德压力，都要绝对以它为准绳。这条原则就是：人类之所以有理有权可以各别地或者集体地对其中任何分子的行动自由进行干涉，唯一的目的只是自我防卫。”</p>
+<p>接着他把防卫落成了更具体的话：“这就是说，对于文明群体中的任一成员，所以能够施用一种权力以反其意志而不失为正当，唯一的目的只是要防止对他人的危害。”随后他堵住退路：“若说为了那人自己的好处，不论是物质上的或者是精神上的好处，那不成为充足的理由。”这里两次说“唯一的目的”，先说防卫，再说防止对他人的危害。</p>
+<p>先看字面。他说的是一条“极其简单”的原则，要求“绝对”以它为准绳。管辖对象有两种手段，一种是法律的“物质力量”，一种是公众意见的“道德压力”。后一种很容易被漏掉，密尔偏偏把它写在第一句里。也就是说，邻居的白眼、舆论的围攻，同样要过这条线。</p>
+<p>再看底下发生了什么。“唯一的目的只是自我防卫”，这个“唯一”把最常见的一类理由整个排除了，就是为你好。家长、牧师、道德家出手干涉别人，几乎总是说为了他好。密尔先承认这是“好处”，还特意写明“物质上的或者是精神上的”，再宣布它“不成为充足的理由”。他没有否认这些好意，只是不许好意带着强制。</p>
+<p>紧跟着是一串否定。不能强迫，因为“这对他比较好”，因为“这会使他比较愉快”，因为“这在别人的意见认为是聪明的或者甚至是正当的”。三个“因为”并排而下，一个比一个体面，到最后一个连“正当”都搬出来了，仍然被挡回去。</p>
+<p>随后他留了出路。规劝、辩理、说服、恳求“那都是好的”，只是不能“借以对他实行强迫”。读到这里，才看得出这条线划得很窄，也划得很稳。</p>
+<p>段末的两个短句像落锤。“在仅只涉及本人的那部分，他的独立性在权利上则是绝对的。对于本人自己，对于他自己的身和心，个人乃是最高主权者。”前面的长句层层限定，到这里忽然短了，节奏一收，“最高主权者”这个本属君主的称号落在每个成年人身上。全书开头讲的是统治者与臣民的斗争，这里把王的名号还给了一个个具体的人。</p>
+<p>接回核心问题。社会能管到哪里？这一段给的是一个理由的检验标准，不是范围表。凡要管人，须能指出他会伤害别人，指不出，就只剩劝说一条路。后面几章里公众对猪肉、娱乐、安息日的种种干涉，都是拿这个标准去量的。</p>
+<h3 class="marker">二、“知道”二字有多重</h3>
+<p>第二章里有一处很容易滑过去。密尔在论证即使通行意见是真的，也不能不让人争辩。有人替他的对手抢先辩护，认为只要把意见的根据教给大家就够了，不见得非听反对的话，学几何的人也没听过谁否认定理。密尔承认数学可以这样，因为数学的论据都在一方，然后转向道德、宗教、政治这类题目，写下一段很重的话。</p>
+<p>原文：“一个人对于一件情事若仅仅知道他自己的一方，他对那个情事就所知甚少。他的理由也许很好，也许不曾有一个人能驳倒它。但是假如他也同样不能驳倒反对方面的理由，也不尽知那些理由都是什么，那么他便没有根据就两种意见之中有所择取。”</p>
+<p>字面意思不难。只会背己方理由的人，算不上真懂。可看那个让步：“他的理由也许很好，也许不曾有一个人能驳倒它。”密尔先替这个人把最好的情形都假定了，理由是好的，也没人驳得倒。结论仍然是“所知甚少”。这是一种很苛刻的论证法，他不去攻击对方的结论，只攻击对方“知道”的资格。</p>
+<p>底下的推进是，知道不等于持有，“知道”要求能在两种意见之间做选择，而选择需要看过天秤的另一端。接下去他继续加码。只听自己的教师转述对方的论据也不够，必须“从实在相信那些论据、真诚替它们辩护”的人那里听，还要在论据“最花巧又最动听的表达形式”之下去认识它们。他连数字都估计了，说百分之九十九的所谓受过教育的人处在这种情况。</p>
+<p>写法上有两点动人。一是他用的是退让式的句子，“也许……也许……但是假如……”，三步把读者逼到墙角，读者自己点头之后才发现已经同意了结论。二是他把一个认识论的问题写成了一种责任。这个人没有根据选择，合理的立场是把判断悬搁起来。想想平时有多少人宁愿站队也不肯悬搁，这句话就不轻了。</p>
+<p>接回核心问题。社会限制言论，通常以为保护的是真理，密尔却指出，被限制的恰是持有真理的人自己。他以为握着真理，其实只握着一个没有根据的结论。限制讨论，连赞同这个意见的人也一并伤害。所以社会不能以保护真理为由动用强制，能用的只有劝说和辩理。</p>
+<h3 class="marker">三、最后一句话：国家的价值是人的价值</h3>
+<p>全书最后一段，讲的是官僚体制和国家办事。前面几页密尔刚举了俄罗斯帝国的例子，说官僚集团连沙皇也难以制约。他没有再举新例，而是把整个论证收成一个对比，放在最后一个长句里。</p>
+<p>原文：“国家的价值，从长远看来，归根结蒂还在组成它的全体个人的价值。一个国家若只图在管理技巧方面或者在事务细节实践上所表现的类似的东西方面稍稍较好一些，而竟把全体个人智力的扩展和提高这一基本利益推迟下来；一个国家若只为——即使是为着有益的目的——使人们成为它手中较易制驭的工具而阻碍他们的发展，那么，它终将看到，小的人不能真正做出大的事；它还将看到，它不惜牺牲一切而求得的机器的完善，由于它为求机器较易使用而宁愿撤去了机器的基本动力，结果将使它一无所用。”</p>
+<p>字面上是一个假设加两个后果。底下的意思在于，密尔把前面一路谈的个人和国家接成了一件事。国家的好坏要拿人的好坏来量。注意中间那个插入语“即使是为着有益的目的”，它和第一处宣言里那句为他自己的好处不足以成为理由，是同一个念头。意图再好，只要使人成了工具，账最后仍算在国家头上。</p>
+<p>写法上，他把“机器”这个词留到最后才用，而且让它翻了个面。第三章里机器是人性的反面，说人“不是一架机器”，要像树那样生长。到了这里，国家自己想成为一架完善的机器，结果撤去的是“机器的基本动力”。</p>
+<p>机器的动力就是人。这个比喻在两章之间绕了一圈，说的是同一件事，把人当部件的制度，最终会失去运转所靠的东西。“小的人不能真正做出大的事”一句简短，没有修饰，像一个说完了道理之后的平淡提醒，反倒最有分量。</p>
+<p>接回核心问题。社会和国家能管多少？密尔的回答在这里落到了最远处。管得太多，伤害的不止是被管的人，也是管人的一方。这条界线既保护个人，也保护国家自己的长远。全书追问到此，已经不只是该不该干涉，更是想要一个什么样的人民。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>追问这本书</h1>
+<div class="lead">这本书的原则只有一句，麻烦都在句子外面。伤害怎么算，为什么偏用功利来立论，那条界线对谁不适用，今天还剩下什么？下面五问，从读不通的地方一路问到今天。</div>
+<h3 class="marker">酗酒本身不该罚，士兵当值喝醉却该罚，这条线是不是划得随意？</h3>
+<p>不随意。它靠两道检验。一道看是否背弃了对他人明确的义务，一道看是否造成了确定的损害。密尔把背弃义务本身也算作对他人的损害，所以这两道检验合起来，比泛泛的涉及他人窄得多。只让别人心里不舒服、不赞成的事，过不了这两道关。他还把举证责任放在干涉的一方。要管人，须拿得出对他人的确定损害，拿不出，就只剩劝说一条路。</p>
+<p>第五章又加一例。喝醉就伤人的人，法律可以单独加重对他的限制，因为他让自己喝醉，已是对他人的罪行。反对的读法很有力。“伤害”既然靠义务来界定，义务由谁规定？密尔自己承认没有给出精确定义，只给了标准和例子。我仍站在他这边，因为他把举证责任放在了干涉的一方，而且要求损害是“确定的”，不是推定的。</p>
+<h3 class="marker">密尔嫌多数的好恶不可靠，为什么又说在涉及他人的事上多数“大概更常常会是对的”？</h3>
+<p>这句话是第四章的冷静处。它说明他防的是多数在不该下判断的地方下了判断，多数本身并不是他的靶子。理由和利害有关。谈到对他人的义务，公众只需判断自己的利益，所以常常判对；谈到别人的私事，公众的意见往往只是自己喜欢什么、不喜欢什么。</p>
+<p>他拿清教徒禁娱乐、回教徒厌猪肉当证据。可这个区分有个漏洞。猪肉禁令的支持者真诚地觉得自己受了伤害，密尔的回应是，窃贼想偷钱袋与物主想保住钱袋，两种欲望毫无相似之处。这个类比能否说服一个真心厌恶的人，书里没有再论。我觉得它说得通，但只对愿意接受伤害须是可指认的损害这一前提的人才说得通。</p>
+<h3 class="marker">密尔明说弃用抽象权利，那“个人乃是最高主权者”不就成了无根之谈？</h3>
+<p>这句话有根，根是功利，而且是被他撑得很宽的功利，“把人当作前进的存在而以其永久利益为根据”。所以主权者一语是结论，不是前提。依据在第二章，人的错误能被纠正，全靠讨论和经验，压制意见是“对整个人类的掠夺”。依据还在第三章，重要的是做事的是什么样的人，人性像树不像机器。</p>
+<p>最有力的反对读法是，功利可以算出别的账。若某种强制恰好使多数人更幸福，原则就守不住。密尔的防线是把长远发展算进去，由此可以读出，个人的自动性不能拿来换取别的好处。这是一种读法，书里没有写成明文规则，也没有证明，它靠他对人类发展的信念撑着。我仍然认为这比天赋人权更诚实，因为他把“凭什么”摆在明处，让人可以驳他。</p>
+<h3 class="marker">一本替自由辩护的书，为什么把儿童和“种族自身尚可视为未届成年”的社会排除在外，还说专制对野蛮人是“合法的型式”？</h3>
+<p>这条例外与他自己对确定性的要求冲突，也是十九世纪英国的印记。他把自由的前提放在人已能“借自由的和对等的讨论而获得改善”上；没到这一步的社会，在他看来只能服从一个阿喀霸或查理曼，条件是目的须使他们改善。</p>
+<p>问题出在谁来判定“落后”。书里没有说明具体指哪些社会，也没有设一个防止判定者滥用的办法，而他在第二章恰恰教人不要把自己的世界当作不可能错误的世界。这是原则与例外之间的真裂缝。读者可以保留他的原则，同时不接受这个例外，因为例外正违背他自己对“确定性”的苛刻要求。</p>
+<h3 class="marker">今天的网络舆论围攻、封号与“社会权利”之争，《论自由》还能回答多少？</h3>
+<p>能回答的一半，是压力该不该过那条线。压力若不靠法律，只靠道德压力，同样要过，因为舆论能“奴役到灵魂本身”。他还给出分寸。厌恶、回避、警告别人，是缺点的自然后果，可以；有意为惩罚而设的围攻，不可以。禁酒联盟书记主张人人对他人都有“社会权利”，等于拿多数的好恶要求别人照办，今天凡是这样要求别人的做法，结构相同，可以用同一把尺去量。</p>
+<p>答不了的是平台。密尔设想的是国家与公众，没有一家私人公司同时握着发言的场地和封禁的权力。书里最近的例子是靠舆论把人排拒在“赚取面包的办法之外”，但他没有想到场地本身被一家占有。把他的原则搬过去，需要自己补一步，这一步书里没有。</p>
+<div class="closing-quote"><p>管人的唯一理由是防止伤害，为他好不算。</p><div style="text-align:right;font-size:9pt;font-weight:400;color:#6b6a64;letter-spacing:0.5pt;">青山 · 读《论自由》</div></div>
+<div class="facts-boundary"><p>文中引文均出自商务印书馆汉译本《论自由》第一至五章正文。</p><p>“平台”一问中关于今天网络的讨论是对原则的延伸应用，不是密尔的话；书中没有谈及此类情形。</p><p>对“落后社会”一语所指对象，书中未作具体说明；文中只据原文表述作答。</p><p>密尔的功利论证与“最高主权者”之间的关系，是解读，作者在第一章只明说弃用抽象权利、诉诸最广义的功利。</p></div>
+</div>
+
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《论自由》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E8%AE%BA%E8%87%AA%E7%94%B1#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>
