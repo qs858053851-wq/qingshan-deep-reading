@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>隐蔽的秩序 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   隐蔽的秩序";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E9%9A%90%E8%94%BD%E7%9A%84%E7%A7%A9%E5%BA%8F#catalogue" title="把《隐蔽的秩序》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+
+<div class="cover">
+  <div>
+    <div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div>
+    <div class="cover-title">隐蔽的秩序</div>
+    <p class="cover-sub">明清官场靠什么真规矩运转，这套规矩又把王朝带到哪里</p>
+  </div>
+  <div class="cover-meta">
+    <p><strong>著者</strong>吴思</p>
+    <p><strong>译者与版本</strong>合订本无统一译者｜《潜规则》修订版：复旦大学出版社2015年重印，ISBN 978-7-309-06366-0；2004年海南出版社《隐蔽的秩序》版权页未见｜合订本另收《血酬定律》《我想重新解释历史》</p>
+    <p><strong>解读</strong>青山 · 深度阅读 · 2026-12-21 修订</p>
+  </div>
+</div>
+
+<div class="toc">
+  <h2>目 录</h2>
+  <div class="toc-list">
+    <a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从开封的一张条子到元规则，顺着明清官场的分肥账，把潜规则、血酬和官家主义串成一条线。</span></a>
+    <a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">从合法伤害权到血酬、元规则，再到官家主义，追出隐蔽秩序从哪里来、由谁定、把王朝带向哪里。</span></a>
+    <a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">从三条最见功力的原文入手，看潜规则为什么是三方的事，县官的身份怎样被利害边界改写，信息通道又怎样决定谁的好话能传到上面。</span></a>
+    <a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 追问这本书</span><span class="toc-desc">七问递进：账算得平吗，作者为什么这样写，这套解释今天还剩多少效力。</span></a>
+  </div>
+</div>
+
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<div class="primer"><p><strong>三十秒版本</strong>：吴思从1983年开封的“条子肥”调查里认出一套不成文的内部章程，取名潜规则；再顺着官吏的合法伤害权追到暴力集团，提出血酬、命价和元规则；最后用“官家主义”说明，这套隐蔽秩序怎样让清官被淘汰，让王朝在一次又一次加税中走向崩溃。</p><p><strong>读法</strong>：适合想弄清明清官僚社会实际怎么运转的读者，不适合想找官场权术或厚黑指南的人。第一次读，从《身怀利器》《老百姓是个冤大头》《当贪官的理由》《崇祯死弯》读起，这是《潜规则》的主干；《血酬定律》里的《匪变》《命价考略》《刘瑾潜流》《白员的胜局》是第二层；访谈录可挑《官家主义这个词》《历史与公正计算》两篇。合订本里的《潜规则》是修订版，比2001年初版多了《有关潜规则的定义》和《正义的边界总要老》；书中银两折算人民币的数字，是作者按米价做的量级估算，不能当精确购买力。</p></div>
+<div class="lead"><p>吴思从1983年开封的条子肥调查里认出潜规则，用合法伤害权解释官吏怎样向百姓和同僚分肥，再把这条线索追到暴力集团，提出血酬、命价和元规则，最后落到官家主义和王朝的崇祯死弯。</p></div>
+<table class="cast"><tr><th>人物</th><th>身份</th><th>在书里做了什么</th></tr><tr><td>吴思</td><td>作者，曾任《中国农民报》记者、《炎黄春秋》编辑</td><td>从开封条子调查提出潜规则，后写《血酬定律》《我想重新解释历史》</td></tr><tr><td>张居正</td><td>明朝首辅</td><td>讲兵部小吏洗改报告索贿的故事，作者由此提出合法伤害权</td></tr><tr><td>海瑞</td><td>明朝清官</td><td>说“县官真做了一个驿丞”，作者由此提出隐身份</td></tr><tr><td>崇祯</td><td>明朝末代皇帝</td><td>加派练饷，明朝官员蒋德璟顶嘴丢官，作者用U形山谷解释崇祯死弯</td></tr><tr><td>李自成</td><td>明末造反者</td><td>被县官笞臂、枷于市，是崇祯死弯谷底的硬石头</td></tr><tr><td>刘瑾</td><td>明武宗时宦官</td><td>索贿、用一百五十斤枷，作者称之为抽水机规则</td></tr><tr><td>朱元璋</td><td>明朝开国皇帝</td><td>总结新官堕落定律，洪武十九年查白员</td></tr><tr><td>段光清</td><td>清朝鄞县知县</td><td>据《镜湖自撰年谱》记宿松佃户被诬，处理鄞县盐界之争</td></tr><tr><td>张集馨</td><td>清朝官员</td><td>记林县令告发钦差费、陕西粮道分肥、四川卡房</td></tr><tr><td>李昌平</td><td>监利县棋盘乡原党委书记</td><td>《我向总理说实话》里的灰牢案例来源</td></tr></table>
+<p>这十个人物分布在不同年代，有的只在一节里露面，有的跟着线索走到最后。</p>
+<p>讲法按时间和概念的推进走，先从作者亲历的一幕开始。</p>
+<h3 class="marker">从开封的一张条子说起</h3>
+<p>1983年，作者在《中国农民报》当编辑记者，读到一封群众来信，说河南开封地区农业生产资料部门的领导人大量批条子，把国家按计划供应的平价化肥批给自己的私人关系，关系再转手高价卖出。他和两位同事下去调查，发现那些像贼赃一样的条子保存完好，哪一层可以批多少条子肥，每一层谁有权力批多少，圈子外哪个领导的条子有效，都有规矩。采访快结束时他明白：“中国社会在正式规定的各种制度之外，在种种明文规定的背后，实际存在着一个不成文的又获得广泛认可的规矩，一种可以称为内部章程的东西。”</p>
+<p>报道出来后，商业部和中纪委发了通知，联合调查组下去，条子仍然在批。真正解决问题的是化肥供应增加，政府退出，市场放开。作者把这个念头带回明史，戴上潜规则的眼镜看官场，说“潜规则”是我杜撰的词。他把十一篇随笔按官吏与百姓、官吏与上级和皇上、官场内部、几种关系混讲、总结五组排开，全书的主线由此立住。</p>
+<h3 class="marker">合法伤害权：官吏的看家本领</h3>
+<p>《身怀利器》从张居正讲的一个故事开始。兵部一个小吏故意把报告上的一字洗去，再填上一字，然后说字有涂改，按规定必须严查；等到将校们的贿赂上来，他又说仔细检查贴黄，原是一字，并无作弊。张居正总结说：“人们怕那些吏，一定要贿赂那些吏，并不是指望从他们手里捞点好处，而是怕他们祸害自己。”作者把这种合法地祸害别人的选择权叫“合法伤害权”，并说“<span class="anchor">合法地祸害别人的能力，乃是官吏们的看家本领。</span>”</p>
+<p>《二刻拍案惊奇》里，武进知县办陈定案，状子可准可不准，申辩可听可不听，知县全选最具伤害性的一头；后来那四十两贿赂被追回，知县重新问案，把陈定问成死罪。这一案补的是准状这一头，状子准与不准，两头都能要价。清代四川的“贼开花”，失窃后官吏先把周围富户指为窝赃户，关押敲诈，拿钱后“洗贼名”，补的是栽赃。段光清在《镜湖自撰年谱》里记道光十七年宿松佃户被诬接赃，段家议定每年凑钱给捕役，补的是年年照付的摊派。</p>
+<p>方苞《狱中杂记》里的刑部监狱，行刑者索“斯罗”，这是行刑前索贿的名目，负责捆犯人的不贿赂就扭断筋骨，连受刑的轻重也明码标价。</p>
+<p>《老百姓是个冤大头》替百姓算告状的账。眉山县生员李燧为了五十块钱的“戥头”，也就是在称银子的戥秤上做的手脚，破产走五千里，丢了生员资格，坐了十二年牢，最后得了一首诗。书里说，老百姓告官的案子，千百中有一二得到公正处理。结论是“民不和官斗”。作者写道：“<span class="anchor">冤大头是贪官污吏的温床。</span>”</p>
+<p>《第二等公平》讲道光十九年代州号草。驿站收草用黑秤，还要使费；按《大清会典》，官府本该按一文钱一斤向民间买草，可“官虽发价而民不能领，民习安之”。百姓真正指望的，是白交草但不受刁难，这是比正式规定降了一等的公平。张集馨查办的结果，只是另造一杆官秤，重申一遍正式规定。</p>
+<h3 class="marker">俸禄账、筛子和皇上</h3>
+<p>《当贪官的理由》从崇祯元年户科给事中韩一良的上疏讲起。韩一良问：“如今何处不是用钱之地？哪位官员不是爱钱之人？”崇祯读了大喜，要他说出五百两银子是谁送的，韩一良不肯点名，被撤了职。作者替明朝县太爷算了一笔账。正七品每年实际领12石大米、27.49两银子、360贯钞，按米价折算每月约1130元人民币。海瑞当知县时自己种菜，母亲生日买二斤肉，消息传到总督胡宗宪耳朵里；他做到吏部侍郎，死后连丧葬费都凑不齐。</p>
+<p>《恶政是一面筛子》讲汉灵帝修宫室，令官员上任前到西园交钱。钜鹿太守司马直交三百万，相当于他十九年的工资，他上书劝谏后服毒自杀。万历派矿使税监陈奉到湖广，陈奉横行，冯应京上疏告状被除名。作者又用清末民初吴店村村长的变换说明，恶政像筛子一样淘汰清官、选择恶棍。</p>
+<p>《皇上也是冤大头》讲弘治十七年皇帝召见朝臣刘大夏。刘大夏说天下民穷财尽，是因为征敛无常，将领克扣军粮；皇上叹道：“朕当皇帝已经很久了，竟不知道天下军穷民困。”另一位臣子李东阳上疏说，老百姓的情况郡县不够了解，郡县的情况朝廷不够了解，朝廷的情况皇帝也不够了解。作者数出老百姓和皇上之间隔着七道信息关卡，皇上在信息上处于绝对劣势。官场于是学会了“撑死胆大的，饿死胆小的”。</p>
+<h3 class="marker">摆平违规者与抽签</h3>
+<p>道光十九年，山西介休知县林县令向省里递交正式报告，揭发二十二项陋规，包括钦差大臣接受厚礼、太原府向下摊派招待费。案子交到张集馨手里，最后林县令仍被斥革。作者从这里看出，官场潜规则像一座大楼，藏在正式规则大厦的阴影里；违背潜规则，等于抢劫钱财，所以林县令的揭发本质上是维护潜规则。张集馨后来出任陕西督粮道，进京送别敬一万七千两，给军机大臣每处四百两，给上下两班章京每位十六两；陕西粮道每年经手用于请客送礼的开销五万两左右，真正落进自己腰包的进项一两万两，上下都管它叫“财神庙”。</p>
+<p>《论资排辈也是好东西》讲万历二十二年孙丕扬任吏部尚书，创掣签法。他谁都不怕，惟独怕太监没完没了地托他安排肥缺，于是让抽签决定。《日知录》的作者顾炎武批评这是“用其所不知”。作者又上溯北魏的停年格，创制者自己说那是不得已。论资排辈和抽签是灰色规则，位于白色正式规则和黑色潜规则之间。明朝还有“飞过海”，绍兴人凑钱买三考吏名色，抢先选官。</p>
+<h3 class="marker">新官堕落、晏氏转型与崇祯死弯</h3>
+<p>《新官堕落定律》引朱元璋的总结：“没想到刚刚提拔任用的时候，这些人既忠诚又坚持原则，可是让他当官当久了，全都又奸又贪。”《红楼梦》第四回门子给贾雨村讲护官符，说“大丈夫相时而动”“趋吉避凶者为君子”。朱元璋算的账是下狱苦役，门子算的账是不但官爵难保，只怕连性命还保不成；作者说道同、徐均这些不肯受再教育的清官，果然赔上了性命或前程。</p>
+<p>《正义的边界总要老》把海瑞建议恢复朱元璋“贪赃枉法八十贯论绞”的旧法，与宋朝五贯处死、唐朝十五匹绞、唐太宗为一匹绢杀人的旧事排在一起，看出行为边界随着年头朝有利于官吏的方向移动。名义边界改起来麻烦，实际边界只要睁一只眼闭一只眼就换了位置。</p>
+<p>《晏氏转型》讲晏子治东阿的故事。他按仁义办事，百姓不挨饿，齐景公反而训斥他；改为大走后门、加重赋税，百姓一半挨饿，齐景公反而祝贺他。作者用“大鱼吃小鱼，小鱼吃虾米，虾米吃淤泥”的食物链解释，三邪在外边说坏话，二谗在里边进谗言，仁政顶不住压力，向苛政转变。</p>
+<p>《崇祯死弯》是《潜规则》的总结。崇祯十二年加派730万两练饷，蒋德璟顶嘴说“聚敛小人”，丢了官。作者想象一个U形山谷，“<span class="anchor">征税的压力越大，反叛的规模就越大，帝国新增的暴力敌不过新生的反叛暴力。</span>”李自成被县官笞臂、枷于市，是谷底的一块硬石头。崇祯和明朝就是被这个U形弯勒死的。</p>
+<h3 class="marker">血酬：把视线推到暴力</h3>
+<p>《匪变》这篇的副题是“血酬定律及其推想”。官吏的合法伤害权靠的是官府背后的暴力，把暴力本身当对象，才问得到规则由谁定，这篇于是把视线从官场推到暴力集团。</p>
+<p>王守仁的奏疏说江西山贼“昼则下山耕作，夜则各遁山寨”；河南土匪在自己的地盘里严厉执法，出了地盘就烧杀抢掠；广汉匪首分段收保险费，种稻一亩秋收后缴谷一斗。作者提出血酬，即以生命为代价从事暴力掠夺的收益，并说暴力掠夺不创造财富。土匪收费之后维持治安，这笔钱由公共产品价值和法酬两部分构成，法酬是全部税费扣除公共产品价值之后的剩余。</p>
+<p>他列出五个推想。它们分别是匪变官、官变匪、匪变民、民变匪、变法改制。满清入关后圈地、掠人为奴，逃人越来越多，逃人法罚窝主极重；蒙元也有类似法律，耶律楚材替窝阔台算账，说多留一个百姓便多一份赋税。几经周折，满清也修改了逃人法。作者说，为了血酬的长期最大化，暴力集团愿意建立保护掠夺对象的秩序。</p>
+<p>《命价考略》从咸丰九年张集馨答咸丰问福建械斗讲起。当地械斗是雇主出钱雇人上阵，打死人按惯例赔钱，雇主给尸亲三十洋元，这就是一条人命的市价，不足1800斤大米，约2000元人民币。清朝雍正十二年规定赎死罪的价格，三品以上一万二千两，平人一千二百两。西藏《十六法》《十三法》把命价分三等九级，最高无价，最低一根草绳。绑票的隐语有“请观音”“拉肥猪”“抱童子”，说的都是绑人勒赎。作者根据关东土匪名录估算，当土匪的职业死亡率超过38%。</p>
+<h3 class="marker">横规矩、隐身份、灰牢、白员</h3>
+<p>《刘瑾潜流》算刘瑾的家产。刘瑾把原来坐在家里等下面送钱的“等水政策”，改成主动向下伸手的“抽水政策”，潜规则也就变成了半公开的横规矩。作者采纳赵翼《廿二史札记》的第二组数字，黄金250万两、银5000余万两，按米价折算相当于254.88亿人民币。给事中周钥被刘瑾索贿，借不到钱，在船上自刎；安奎、张彧被戴上150斤重的枷，淋雨几乎死掉。刘瑾把“等水政策”改成“抽水政策”，直接往干渠支渠插管子，作者称之为“抽水机规则”或“横规矩”。</p>
+<p>《县官的隐身份》引海瑞《督抚条约》：“州县理民事，驿递管过客，祖宗制也。阿谀作俑，流弊至今，<span class="anchor">县官真做了一个驿丞</span>，知府之身亦当驿丞之半，殊失初制。”淳安每丁征银从三四两降到二钱五，作者说县官的真实身份随利害边界移动，成了“灰帮分子”。百姓口小，过客口大，县官为进步不能不巴结口大集团。</p>
+<p>《灰牢考略》讲班房。班房本是衙役的值班房，衙役把涉案的人关进去，它就成了不合法却半公开的关押场所，作者叫它灰牢。书里引一句话：“管押之名，律所不著。”清朝官员张集馨在四川看到大县卡房关数百人，全省每年瘐毙一二千人。监利县棋盘乡原党委书记李昌平在《我向总理说实话》里记下本县的例子，农民朱长仙的丈夫被关到村小学“办学习班”，农民李启栋被关进“小黑屋”两天两夜，冻死了。李昌平说：“学习班，这是干部的叫法；小黑屋，这是农民的叫法。”</p>
+<p>《白员的胜局》从顾炎武“一役而恒六七人共之”说起。洪武十九年朱元璋在松江府查出帮闲在官者1350名，苏州府1521名，共2871人；他严刑峻法，悬赏百姓捉拿，白员却越打越多。吴思读清初人侯方域《壮悔堂文集》，把其中的说法概括为“淘汰良民假说”，百姓一而加之者七，富者入学校，猾者充吏胥，最后良民或死于沟壑，或为盗贼。</p>
+<p>《洋旗的价值》讲聚福洋行挂法国旗，每年付挂旗费三万两白银，买的是法国政府向公民提供的公共安全。《硬伙企业》《地霸发迹的历程》讲商人买虎皮、拉权势入伙，作者称之为“硬伙企业”。这些篇章把潜规则从官场扩展到企业、航运和地盘，说明加害能力始终是分肥的根据。</p>
+<p>《出售英雄》讲鄞县乡民为盐界之争烧了衙门。官府把盐界还给他们，再悬赏捉拿领头者，乡民开会之后把领头者从河里捉住送官领赏。作者说他们始终是理性的趋利避害集团。《庶人用暗器》说庶人的武器是偷懒，公田草荒逼出了初税亩；《农民与帝国》用暴力与财政的关系解释帝国的均衡与失衡；《中国通史的一种读法》把这套血酬史观铺成通史框架。</p>
+<h3 class="marker">元规则与官家主义</h3>
+<p>《血酬定律·自序》把追索推到最深处：“所有规则的设立，说到底，都遵循一条根本规则：<span class="anchor">暴力最强者说了算。这是一条元规则，决定规则的规则。</span>”作者说，一针刺出，他感到了心脏的抽缩，以前所写的文章顿时有了不同的意义。元规则不是又一条潜规则，它决定规则如何被立出来。作者用《大明律》和《大诰》的制订、废行、恢复说明，立法权最终跟着暴力竞争的胜负走。</p>
+<p>访谈录里，作者把这条线索收成“官家主义”。官家有三层。皇帝立法定规，立的是王法；条条块块的衙门，立的是部门法规和地方政策；官员个人，凭代理权力立的是潜规则。作者认为秦汉以来的中国社会是官家主义社会，与封建主义、皇权专制都不相同。</p>
+<p>作者也交代了这套解释的边界。他说元规则与生产力哪个更根本，他没有想透，回答不好；血酬史观在资产阶级控制暴力之后显得多余，但并未失效。从潜规则到血酬、命价，再到元规则和官家主义，全书追的是同一个问题。在正式规则之下，实际分肥的规矩从哪里来，又由谁说了算。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">这本书反复追问一个问题。冠冕堂皇的正式规则之下，明清官僚社会实际靠什么规矩运转，这套规矩从哪里来，又会把王朝带向哪里。作者的回答沿着一条线往深处走，从官吏能合法地害人，走到暴力定规则，再走到官家主义这个结构。</div>
+<h3 class="marker">先问谁能害人</h3>
+<p>《身怀利器》里的兵部小吏让作者认出了合法伤害权：<span class="anchor">合法地祸害别人的能力，乃是官吏们的看家本领。</span>要接着问的是，被加害的一方为什么不告发，反倒付钱了事。告发要跑几千里、冒丢功名的风险，赎买一次付清，账算下来赎买最合算。付钱的人一多，价码就稳定成双方都能预期的常规；这套常规要维持，还得躲开更高一层的正式制度代表，于是交易双方之外多出第三方。</p>
+<p>潜规则由此不能只理解成私下默契。作者把交易双方之外的更高层次的正式制度代表也算了进来，凑成三方；“潜”的一半含意就是躲开这个代表，另一半是想把它拉进交易。清官被淘汰，在这里跟道德故事无关。按正式俸禄算，县太爷那点薪水撑不起养家、应酬和打点上级的开支；不肯额外伸手的人在规则里活不下去，敢摊派、敢收陋规的人留了下来。</p>
+<p>这一步很要紧。它让“陋规”“常例”这些明清官场的老词有了分析上的位置。陋规是官员在正式俸禄之外按惯例收取的费用，作者把它当作潜规则的历史近义词。百姓、官吏、皇上都在同一套利害计算里行动，谁也没有跳出格局之外。</p>
+<h3 class="marker">再问规则由谁定</h3>
+<p>合法伤害权的根在暴力。作者从土匪种地、绑票、命价这些材料追到血酬，说<span class="anchor">暴力掠夺不创造财富。</span>血酬是拿命换生存资源的收益，法酬是全部税费扣除公共产品价值后的剩余。土匪收了保险费，既维持治安，也把多收的部分装进自己口袋；皇家和官吏的灰色收入，也可以按这个思路去算。</p>
+<p>再往下，他提出元规则。<span class="anchor">所有规则的设立，说到底，都遵循一条根本规则：暴力最强者说了算。这是一条元规则，决定规则的规则。</span>这个提法把规则从外部给定变成博弈结果。作者在访谈里拿它和霍布斯丛林区分，说霍布斯的基础是契约论，大家商量着办，而“暴力最强者说了算”恰好是打你没商量。元规则可以解释《大明律》和《大诰》的制订、废行和恢复。立法权跟着暴力竞争的胜负走。</p>
+<p>到这里，潜规则不再只是官场毛病。它和王朝的立法、改法连在一起。作者说，以前所写的文章顿时有了不同的意义，原先想定的书的结构也改变了。这句话不是修辞，它说明元规则把前面的个案重新排列了一遍。</p>
+<h3 class="marker">潜规则长在什么结构里</h3>
+<p>官家主义是作者给这个结构起的名字。作者说，官家主义制度就是<span class="anchor">各种各样的“潜规则”在其中潜滋暗长的基本结构。</span>关键在代理。皇帝是最高代理人，官吏是各级代理人，他说“人人都是代理人，一层一层代理上去，人人都不是主人，天下无主”。最高代理人和各级代理人的利害并不重合，层级越多，越没人替全局算账；天下无主，代理人就按自己的利害扩张，潜规则的空间特别大。</p>
+<p>王朝循环也在这里。官家集团膨胀，白员、灰牢、横规矩层层加码，良民被淘汰，税基被吃空，最后走到崇祯死弯。作者说，<span class="anchor">王朝更替是帝国制度对过度失衡的自我校正机制。</span>校正的代价由百姓承担。这个说法把潜规则、淘汰清官、淘汰良民和王朝周期放进同一个结构里，不再把它们当成几件互不相干的事。</p>
+<p>官家主义也回答了作者对旧概念的疑问。他认为秦汉以后不是封建主义，因为封建贵族已经退居二线，第一线是官员；也不只是皇权专制，因为常有“政令不出紫禁城”的现象。皇帝、衙门、官员个人三层主体互相博弈，又共同立法定规，这才是他说的官家主义。</p>
+<h3 class="marker">这本书容易被读成什么</h3>
+<p>常见误读有两种。一种把《潜规则》当官场厚黑学或进阶指南。作者在访谈里回应，说贪官污吏比他懂得多，他写的是利害格局，并不教人使坏。另一种把它读成对中国三千年文化的整体批判。作者关注的是制度结构，明清是他能看清的模型；他说法国大革命前的官场、赫尔岑笔下的俄国也有类似现象，差别在制度条件。</p>
+<p>这是一种读法。作者明说的，是给现象命名、追到元规则、用官家主义概括；读出来的，是这套分析把道德解释放回它该在的位置，给利害计算让出主要篇幅。他自己说，写这些是为了“重新理解中国历史，重建对中国历史的解释”。这句话可以当作全书的自我说明。他要在正式规则之外，找到一套能解释实际运行的规矩，再追问这套规矩的来历。</p>
+<p>作者想告诉我们的是，正式规则之下那套隐蔽秩序，是利害格局里长出来的；潜规则、血酬、元规则、官家主义，这几个词连起来，就是他对这个问题的回答。照这个思路往下推一步，要改这套秩序，就得改掉长出它的利害格局。这一步是读出来的。作者在书里主要停在解释，但在访谈里也讲过变的路径，降低受害者的反抗成本，靠独立司法、开放传媒和专职人大代表。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">全书最见功力的地方，往往只有几句话。一处是作者给潜规则下定义时补上的那个“第三方”，一处是海瑞说破县官真身的一句话，一处是晏子向齐景公汇报时点出的三邪二谗。三处都不长，却把隐蔽秩序怎样形成、怎样落到人身上、怎样堵住信息通道讲透了。</div>
+<h3 class="marker">定义里的第三方</h3>
+<p>《潜规则》出版后，有朋友追问定义，作者一直推说书里有。后来他给出五条，说定义不过是一块垫脚石。前四条讲私下认可、造福或损害能力、越界招致报复、背离正式制度而不得不隐蔽，第五条把话收到一个动作上。</p>
+<p>“5、通过这种隐蔽，当事人将正式规则的代表屏蔽于局部互动之外，或者，将代表拉入私下交易之中，凭借这种私下的规则替换，获取正式规则所不能提供的利益。”</p>
+<p>紧接着，作者说想再强调一句：“在潜规则的生成过程中，当事人实际并不是两方，而是三方：交易双方再加上更高层次的正式制度代表。双方进行私下交易的时候确实是两个主体，但是，当他们隐蔽这种交易的时候，就变成以正式制度为对手的一个联盟。隐蔽本身就是一种策略，这种策略的存在，反映了更高层次的正式制度代表的存在。”</p>
+<p>字面上，这条定义讲的是屏蔽和拉入两种手法。底下那层意思更硬。潜规则之所以“潜”，是因为有第三方在场。两个人私下成交，本来只是两个人的事，可他们要把这笔交易藏起来，藏的动作就把两个人变成了一个对付第三方的联盟。<span class="anchor">隐蔽本身就是一种策略</span>，这句话把“潜”从形容词改成了动词。作者用“屏蔽”“拉入”“联盟”三个动作词，让读者看见规则背后的三方站位。</p>
+<p>这也解释了为什么潜规则总带着一股不能明说的紧张。交易双方都清楚，那个正式制度的代表随时可能看见。把这条接回全书的问题，正式规则之下那套规矩，靠的就是躲开代表，或者把代表拉进来。谁有力量定这条规矩，就成了下一层要追的事。</p>
+<h3 class="marker">一句话说破县官的真身</h3>
+<p>隆庆三年，海瑞出任应天巡抚，写下“县官真做了一个驿丞”。他把话放在《督抚条约》里，前面还有一段更完整的交代。</p>
+<p>“州县理民事，驿递管过客，祖宗制也。阿谀作俑，流弊至今，县官真做了一个驿丞，知府之身亦当驿丞之半，殊失初制。”</p>
+<p>字面说的是分工。州县官管百姓的事，驿站管过往的客人，这是祖宗定下的制度。后来有人靠阿谀开了头，流弊传下来，县官的实际工作变成了招待过客，连知府也要搭上一半。作者说海瑞这句话是对制度变迁所伴随的身份变迁的完整描述。</p>
+<p>底下那层，是正式职责和真实工作的分离。县官的官衔没有变，管的事变了；管的事一变，他在利害关系网里的位置也变了。海瑞用“祖宗制也”立起标准，用“阿谀作俑，流弊至今”讲演变，最后用“殊失初制”下判断，三句话把一段制度史说完了。作者接过来造了“隐身份”这个词，又拿淳安每丁征银从三四两降到二钱五这组数字做对照，降下来的这一截就是灰色负担的幅度，可见县官灰帮化到了什么程度。他还指出，灰帮化是领导说了算的体制和官僚集团信息垄断地位的自然结果。</p>
+<h3 class="marker">谁在往皇上耳朵里灌话</h3>
+<p>晏子治东阿，两种做法换来两种评价。真正见功力的是他回头向齐景公做的那段汇报，他把前后两种政策的反对者和支持者一个一个点了出来。</p>
+<p>“过去我治理东阿，堵住小路，关紧后门，邪民很不高兴；我奖励勤俭孝弟的人，惩罚小偷坏人，懒民很不高兴；我断案不偏袒豪强，豪强很不高兴。您左右的人求我办事，合法我就办，不合法就拒绝，您的左右很不高兴；我侍奉权贵不超过礼的规定，权贵们也不高兴。邪民、懒民、豪强这三邪在外边说我的坏话，您的左右和权贵这二谗在里边进我的谗言，三年内坏话就灌满了您的耳朵。”</p>
+<p>字面上，这是两组对称的排比，谁不高兴，谁高兴。底下讲的是信息渠道。晏子干得如何并不要紧，要紧的是传上去的是好话还是坏话。三邪在外边说，二谗在里边说，两层人把通向齐景公的通道占住了。作者接了一句很冷的话：“老百姓不如三邪二谗的政治热情高昂，这是有数学计算上的根据的。”摊到每个老百姓头上的得失太小，犯不上冒险；摊到三邪二谗头上，份额足够大，热情就高。道德判断在这里被换成了利害计算。</p>
+<p>晏子把难题摆到齐景公面前，请他做主。作者调侃说，最高领导倾听之后，“亲笔批示：特准晏子在官场上遵守仁义道德，不媚上不欺下。钦此。”这句玩笑点出，仁政能不能维持，最后落在权力顶端肯不肯点头。这一段接回全书的问题，谁掌握信息通道，谁就能把加害能力变成稳定收益。信息优势既是潜规则的条件，也是王朝失去纠错能力的根源。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>追问这本书</h1>
+<div class="lead">这本书把明清官场的账算得很细，也把暴力推到规则的最底层。合上它还有几处要追问。偷懒和忍让哪个更算数，鄞县人为什么交出替自己出头的英雄，作者自己承认的负面作用该怎么算，以及元规则那个他自己没想透的根基。</div>
+<h3 class="marker">《庶人用暗器》说偷懒是庶人的武器，可《农民与帝国》里小农又最能忍受贪官污吏。哪一样才是这套秩序里老百姓真正管用的对策？</h3>
+<p>两者是同一笔账在两个环节上的算法，可以并存。偷懒发生在生产环节，对付的是监督成本高的集体劳动，《庶人用暗器》引《吕氏春秋》说“公作则迟，有所匿其力也；分地则速，无所匿迟也”，公田草荒逼出了初税亩。忍让发生在分配环节，对付的是告状成本高的官府，《老百姓是个冤大头》算过李燧为五十块钱破产走五千里、坐了十二年牢的账，《农民与帝国》算的是同一类账，个体反抗的风险远大于收益，退缩忍让就成了农户最划算的活法。边界在于有没有退出的余地。自留地和大包干让偷懒变成有效的要价，退出空间一取消，怠工就只剩两败俱伤。</p>
+<h3 class="marker">鄞县乡民为盐界之争跟着乡民首领周祥千烧了衙门，官府还界之后悬赏捉拿，他们转头又把领头者张潮清捉了送官领赏。作者说他们始终是理性的趋利避害集团，这笔账怎么算得平？</h3>
+<p>算得平，因为官府已经把盐界还给他们，交出英雄是这笔交易的尾款。鄞县知县段光清上任后先分化，五天内收到三百八十多份呈文，接着打桩定界、开征钱粮，又出告示专拿张潮清、俞能贵，其余概不株连，赏洋八百元。乡民在村里开会，“全村同心，黎明时分一起行动”，把领头者张潮清从河里捉住。乡民叶元甲卧床不起时说过一句：“盐界既然定了，大家各自安居，谁还肯和我们一起抗拒官兵呢？”边界在于，作者承认悬赏“有诱惑，但不足以糊弄良心”，起作用的是开会表态形成的压力。把这读成背叛是最有力的反对，作者的回应是专制制度不许集会结社，良民当不成。</p>
+<h3 class="marker">作者在访谈里承认《潜规则》有负面作用，减少了潜规则行进过程中的阻力和抵抗，也减少了读者内心的抵抗。那这本书还该不该写？</h3>
+<p>该写，因为作者算的是总账。他的理由是官场里那些勾当，不说他也懂，而老百姓离得远，不说就被蒙在鼓里，所以“老百姓看书可以学精”。他把批评者的账拆成三条。只知其一，人关在屋里看书可以学坏；不知其二，老百姓看书可以学精；还不知其三，把病根找到改了，就没有那种潜规则。他自己承认这本书“对治标不利，对治本有利”。边界在读者是谁。如果主要读者是刚入官场的人，这笔账就不成立，作者的辩护也正落在这一处。他没有回避，只把权重押在多数读者是受害者一方。</p>
+<h3 class="marker">作者写明清，却在访谈里说谈现实谈到五分就到了边界，谈历史谈到九分还不至于犯规。明清在他手里是一个模型，还是一层外壳？</h3>
+<p>明清在他手里是能看清的模型。他要做的是“重新理解中国历史，重建对中国历史的解释”，因为“过去的解释不足以回答当代人的疑问”。他挑明朝有三个理由。时间近，史料多到不至于让人绝望；清朝多一层部族统治因素，现在没有，他想绕开；明初的措施和文革前后的政策很像。边界要交代。他也承认现实关注决定了他看什么、拎什么出来写，但他否认纯粹拿历史说事，举明长城的投资和收益算账是出于好奇。模型的选择带着现实眼光，模型本身仍按历史自己的逻辑搭。</p>
+<h3 class="marker">《金庸给我们编了什么梦》放在血酬定律的集子里显得跳脱。这篇为什么收进来？</h3>
+<p>这篇随笔给元规则做了一个大众文化里的印证。作者说武侠梦的核心是“拥有一种超常的能力，可以保护自己不受暴力的侵犯和伤害，自己却有能力随心所欲地伤害别人”，他把武侠梦称作“中国男人的改良皇帝梦”，还指出对武侠的幻想“其实就是对枪杆子的幻想，对拥有强大的伤害能力的幻想”。他对比西方男人的幻想集中在财富上，因为“中国的财富很缺乏自卫能力”。边界是这篇文章没有账目，属于随笔，证据强度不如《命价考略》；它的作用是把血酬史观从王朝延伸到大众心理。</p>
+<h3 class="marker">作者说生产力和暴力哪个更根本，他没有想透彻，回答不好。这处没想透的地方，会不会让元规则变成一句没法检验的口号？</h3>
+<p>不会架空，因为它能落到可算的账上。《命价考略》里耶律楚材劝窝阔台不杀汉人，算的是十路课税每年得银五十万两、帛八万匹、粟四十余万石，折下来每条命每年贡献约14元，皇上听了就改了主意。《再版前言》说“暴力掠夺不创造财富”，所以掠夺的上限由被掠夺者的生产能力决定。作者自己给元规则划了边界。资产阶级控制暴力之后，唯物史观的解释力上升，血酬史观退到次要位置，但他认为并没有失效。最有力的反对是长期看还是生产力说了算，作者的回答是“有阴有阳，阴阳对应，并无先后之分”。</p>
+<h3 class="marker">作者说潜规则在宪政民主条件下会逐步萎缩，又说二三十年内不会消失。这条判断今天还站得住吗？</h3>
+<p>站得住，因为他给的是一个条件，没有给时间表。他在访谈里讲台湾的例子，开放报禁后，警察欺负百姓，百姓给当地议员打电话，议员发动媒体打上门去，“折腾几回，警察就高度专业化了”。他把降低受害者反抗成本的东西归为三样，即独立的司法、开放的传媒、专职的人大代表。他也没把话说满，说台湾《潜规则》卖了将近三万册，台湾读者也要用这个词解释身边的事，可见这个概念还有用。边界在于什么算萎缩、什么算消失，他没有给量化标准。再往后他自己也说不知道。</p>
+<div class="closing-quote"><p>能合法伤人的人定规矩，付不起反抗成本的人守规矩。</p></div>
+<div class="facts-boundary"><p>本篇依据《潜规则》修订版（复旦大学出版社2015年重印）、《血酬定律》、《我想重新解释历史》合订本；2004年海南出版社《隐蔽的秩序》版权页未见，篇目编排无法核对。</p><p>书中银两折算人民币的数字，是作者按米价做的量级估算，作者自称“很保守的估计”，不能当作精确购买力。</p><p>引文均据合订本原文核对；台湾《潜规则》销量与台湾警察行为变化出自访谈中作者本人的说法，未另找出版与新闻报道核实。</p><p>作者在访谈中说元规则与生产力哪个更根本“没有想透彻”，官家主义“只盖到第四层半”，这是作者自述的限度。</p></div>
+</div>
+
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《隐蔽的秩序》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E9%9A%90%E8%94%BD%E7%9A%84%E7%A7%A9%E5%BA%8F#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>
