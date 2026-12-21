@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大唐西域记今译 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   大唐西域记今译";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%A4%A7%E5%94%90%E8%A5%BF%E5%9F%9F%E8%AE%B0%E4%BB%8A%E8%AF%91#catalogue" title="把《大唐西域记今译》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+
+<div class="cover">
+  <div>
+    <div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div>
+    <div class="cover-title">大唐西域记今译</div>
+    <p class="cover-sub">十二卷行程里的一百三十余国</p>
+  </div>
+  <div class="cover-meta">
+    <p><strong>著者</strong>（唐）玄奘 述</p>
+    <p><strong>译者与版本</strong>辩机 撰｜季羡林等 译｜陕西人民出版社｜2008｜ISBN 978-7-224-08234-0</p>
+    <p><strong>解读</strong>青山 · 深度阅读 · 2026-12-21 修订</p>
+  </div>
+</div>
+
+<div class="toc">
+  <h2>目 录</h2>
+  <div class="toc-list">
+    <a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">十二卷行程的走向与全书体例</span></a>
+    <a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">玄奘把走出来的见闻记成可信可用的地理知识，这条线从凌山的路走到大流沙，也走到它自己的边界。</span></a>
+    <a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">三处细读：印度的水火称毒审案法、那烂陀寺的门槛、曲女城法会上的火与刺客。</span></a>
+    <a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 追问这本书</span><span class="toc-desc">六问：出发年份、一百三十八国、涅槃异说、总述位置、玄奘自己的缺席、今天还有什么用。</span></a>
+  </div>
+</div>
+
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<div class="primer"><p><strong>三十秒版本</strong>　贞观初年，玄奘从高昌国境以西出发，越凌山、大清池、铁门，入北印度，在那烂陀寺求学，周游五印，在曲女城会见戒日王，贞观十九年归国，奉敕口述见闻，由辩机编成十二卷。全书以同一套条目记亲历一百一十国、传闻二十八国，既是佛教巡礼记，也是唐初西域与五印度的地缘知识总集。</p><p><strong>读法</strong>　适合想弄清七世纪西域与印度实况的人，也适合读佛教史的人；不适合想读玄奘个人传记的人，行记里几乎没有他的行状和内心。第一次读可从卷二《印度总述》入手，再读卷五曲女城、卷九那烂陀寺，然后回头看卷一。各国条目体例重复，卷四、卷十、卷十一的短条目可以快读。这个译本是今译，方括号里是译者补的字，引作玄奘原话时要留意这一点。</p></div>
+<table class="cast"><thead><tr><th>人物</th><th>身份</th><th>在书里做什么</th></tr></thead><tbody><tr><td>玄奘</td><td>求法者，本书口述者</td><td>西行求法，在那烂陀寺求学，周游五印，归国后口述见闻。</td></tr><tr><td>辩机</td><td>奉敕编次的沙门</td><td>编成十二卷，作全书之《赞》，说明撰述要“务必根据实录”。</td></tr><tr><td>戒日王</td><td>七世纪上半叶北印度霸主</td><td>征服五印度，召集曲女城法会，会见玄奘时问大唐国与秦王天子。</td></tr><tr><td>拘摩罗王</td><td>迦摩缕波国国王</td><td>遣使再三邀请玄奘，后与玄奘同赴戒日王处。</td></tr><tr><td>戒贤</td><td>那烂陀寺论师</td><td>劝玄奘应拘摩罗王之请，玄奘在此寺从他学法。</td></tr><tr><td>迦腻色迦王</td><td>贵霜王</td><td>建大塔，召集五百圣贤结集三藏。</td></tr><tr><td>无忧王</td><td>孔雀王朝国王</td><td>建八万四千塔，开八国所建的舍利塔。</td></tr></tbody></table>
+<div class="lead">玄奘西行，起因是汉译佛经传译乖讹错杂，他要遍读原文，弄清究竟。全书顺着这条行程走，卷一从高昌国境以西记起，此前经河西、出玉门的一段不载；越凌山、大清池、铁门，入北印度，在那烂陀寺求学，周游五印，经曲女城法会，再由葱岭回到西域。十二卷按这条路线排开，每记一国都用同一套条目。</div>
+<h3 class="marker">从高昌往西：焉耆、龟兹与凌山</h3>
+<p>卷一开头就把起点定下来，离开昔日高昌国境西行，从最近处开始叙述。第一站阿耆尼国（旧名焉耆），东西六百多里，南北四百多里，四面有山作屏障，泉水溪流交织，土质宜种糜子、黍、冬麦和葡萄、梨、沙果；境内寺庙十余座，僧徒二千多人，研习小乘说一切有部，吃食却仍夹着名为“三净”的肉类。</p>
+<p>往西南过屈支国（旧名龟兹），东西一千多里，南北六百多里，以管弦歌舞伎艺见长，境内寺庙一百多座，僧徒五千多人，同习说一切有部。当地风俗，孩子出生后用木板箍头，求日后头形稍扁。城北大龙池的龙与雌马交配生龙驹，所以这个国家多良马。城西门外立着九十多尺高的佛像，佛前是五年一度的无遮大会会场，行像往往数以千计。</p>
+<p>再往西北过跋禄迦国（旧名姑墨），走三百多里戈壁便到凌山。这一段是全书第一次把地理、气候和行路禁忌写在一起，<span class="anchor">山谷常年积雪，即便在春季夏季也是封冻的</span>。走这条路的人不得穿红褐色衣服，不得携带瓠瓜，不得大声喧哗，稍有违犯，狂风骤起，风沙弥漫，落石如雨。出山便是大清池，<span class="anchor">大清池方圆一千多里，东西宽阔，南北窄狭</span>，四面环山，水色青黑，味咸苦，鱼龙杂处，往来的行人都向灵怪祈祷，所以池中水族虽多，却没有人敢于捕捞。</p>
+<h3 class="marker">素叶到铁门：突厥治下的城邦</h3>
+<p>大清池往西北五百多里是素叶水城，城方圆六七里，杂居各国商胡。素叶城以西有几十座孤立的城池，各立君主，彼此不服，“却都听命于突厥，受突厥的支配和奴役”。从素叶到羯霜那之间叫窣利，文字只有二十多个字母，排列组合成词，竖着读，师徒依次传授。书里记窣利人嗜利贪财，父子之间也计较财帛，可富人吃的仍是粗粝饭，穿的仍是粗陋衣。</p>
+<p>千泉方圆二百多里，泉池多达千处，突厥可汗常来避暑，这里的驯鹿披挂铃铛，杀者处死。再往西的呾逻斯城南十多里，有一座小孤城，住着三百多户中国人，是被突厥掳来的，衣着交往已与突厥没有差别，“语言、谈吐、礼仪、风范仍然保留着本国的特点”。这一带最大的城是飒秣建国（康国），所有胡国都把它看作中心，它的兵马多由赭羯组成，打起仗来视死如归。</p>
+<p>再往西南进山，走三百多里到铁门。关隘左右连山，悬崖壁立，颜色似铁，门上悬着许多铁铃。出了铁门就是覩货逻国故地，原来的王族已经断绝，全境分为二十七国，各立君长，“全都臣属于突厥，受其役使”。再往西是缚喝国，城外佛寺里供着佛澡罐、佛齿、佛扫帚，突厥的肆叶护可汗来抢这些珍宝，当夜梦见佛教护法神毗沙门天用长戟刺穿胸背，使者还没回来，可汗已经死去。</p>
+<p>再往东南越过大雪山，到梵衍那国。王城东北山麓有立佛石像，高一百四五十尺；城东二三里有佛涅槃卧像，长一千多尺。出梵衍那，越黑岭，到迦毕试国。大都城以东三四里的北山下有质子伽蓝，各个房间的墙壁上都有质子的画像，“容貌和服饰，与中国的相当一致”。</p>
+<h3 class="marker">卷二：先给五印度画一张总图</h3>
+<p>行程写到北印度，玄奘停下来，用一整卷写《印度总述》。释名、疆域、数量、岁历、邑居、衣食、文教、佛教、族姓、兵术、刑法、敬仪、病死、赋税、物产，十五个题目依次排开。释名一条说，印度译成唐话就是月亮。疆域一条给出总数，<span class="anchor">五印度这块地方，方圆九万多里</span>，三面濒海，一面背靠雪山，北方宽，南方窄，形状好像半月，全国划分地区有七十多个国家。</p>
+<p>刑法一条记四种审案办法，分别是水、火、称、毒。水是把罪人与石头各装一囊，沉入深水，人沉石浮就是有罪；称是把人与石头并称，以轻重取验。族姓一条列婆罗门、刹帝利、吠舍、戍陀罗四姓，各在本姓内婚娶。赋税一条说国王的田地分四份，一份供国用，一份封赠大臣，一份赏学者，一份赠宗教团体，所以赋税很轻。文教一条说文字为梵天所制，最初四十七个字母，七岁以后渐讲五明。佛教一条记十八部派，能讲一部经的免寺内事务，能讲五部经的允许乘象舆。</p>
+<p>总述之后，卷二才接着记滥波国、那揭罗曷国和健驮逻国。那揭罗曷的小石岭佛影窟，石壁上的佛像影至诚祈祷能暂时看清；健驮逻的大塔是迦腻色迦王所建，塔旁卑钵罗树，过去四佛都曾在树下坐过。有了前面这张总图，后面每一国记的东西才知道该和什么比。</p>
+<h3 class="marker">北印度到中印度：从乌仗那到劫比他</h3>
+<p>卷三从北印度的乌仗那国写起。这个国家崇信大乘，以念咒为业，境内从前有一千四百所寺院。阿波逻罗龙泉的龙王皈依佛以后，请求每十二年收一次粮储，所以这个国家每十二年遭一次白水灾。再往南是呾叉始罗国，城北的舍头塔是如来为月光王时割头施人的地方；城南南山背阴处的塔记无忧王太子拘浪拿被继母诬陷挖眼，后来瞿沙大阿罗汉说法，众人悲泣，用泪水洗他的眼睛，眼复明。</p>
+<p>东行到迦湿弥罗国。国志说这里原来是一个龙池，阿难的弟子向龙王要地，龙王缩水让出，罗汉建五百寺院。后来迦腻色迦王在这里召集五百圣贤结集三藏，造论共三十万颂；为了不让外道把论携出，王把论文刻在赤铜鍱上，封在石函里，藏在塔中，最后把国境施舍给僧徒。</p>
+<p>卷四转到中印度北境。磔迦国记大族王的故事，他因为被推举来谈佛法的是王府老仆，下令消灭佛法，后来被幼日王擒获；幼日王的母亲劝放他一条生路。他投奔迦湿弥罗国，得了土地，又诈杀迦湿弥罗王自立，随后杀害健驮逻王，毁佛塔寺院一千六百处，把剩下的九亿人分三处处置，过了不到一年就死了。至那仆底国的国名意为汉封，是迦腻色迦王时中国质子冬天住的地方，当地因质子才种梨桃，“管桃叫至那你（大唐语言是汉持来），管梨叫至那罗阇弗呾逻（大唐语言是汉王子）”。</p>
+<p>劫比他国的大寺院里有三宝阶，是如来从三十三天降回人间的地方，宝阶早已陷没，后人用砖石仿造，高七十余尺。</p>
+<h3 class="marker">曲女城：戒日王与一次帝国间的问答</h3>
+<p>卷五到羯若鞠阇国，也就是曲女城。国名来自一个传说，大树仙人在恒河畔坐禅多年，鸟在肩上排粪，长出大树；仙人出定后到王城求婚，国王遍问女儿，只有小女儿愿意，仙人恼怒，咒九十九女腰弯背驼，这座王城从此叫曲女城。七世纪上半叶这里的主人是戒日王，他的父亲和兄长先后治国，兄长遇害后他才继位。</p>
+<p>接着写当时在位的戒日王。他家出身吠奢种姓，两代三人治理这个国家，哥哥被东印度的设赏迦王诱杀，大臣推他继位。他先到恒河畔观自在菩萨像前绝食祈祷，菩萨要他承位并兴隆佛法。他自称王子，率军从西往东，“经过六年，终于征服了五印度国”，象兵增加到六万，骑兵达到十万。此后三十年天下太平，他下令五印度百姓不准吃荤，每五年开一次无遮大会，把府库财物施舍干净，只留兵器不施。</p>
+<p>玄奘会见戒日王一段，是全书少见的对话。戒日王问大唐国在哪里，离这里多远，又问摩诃至那国有位秦王天子，少年聪明，成年勇猛，平定天下，“庶民百姓感激他的养育之恩，都在演唱《秦王破阵乐》”。玄奘答：“所谓至那，是过去王朝的称号；大唐，那是我们现在的君主的国号。”</p>
+<p>随后是曲女城法会。戒日王和拘摩罗王各领几十万人，水陆两路，走了九十天才到，二十多个国家的国王先已到达。戒日王造大寺院，寺东筑宝台，高一百多尺，供一尊与戒日王身量相同的金佛像。法会中宝台起火，戒日王纵身一跳，火随即熄灭；接着有外道行刺，五百婆罗门被驱逐出境。</p>
+<h3 class="marker">佛的圣迹：从舍卫城到拘尸那</h3>
+<p>卷六、卷七走的是佛的圣迹。室罗伐悉底国的故城荒废已久，城南五六里是逝多林给孤独园。善施长者要买逝多太子的园林建精舍，太子开玩笑说要金钱布满地上，长者真的把所藏金钱取出来铺地，还剩一小块，太子请他住手，两人合力建成。园里有如来洗病比丘的地方，也有外道杀女谤佛留下的坑，坑深无底，别处的沟池都满了，这几个坑一点水也不留。</p>
+<p>再往东南是劫比罗伐窣堵国，释迦为太子时生活的地方。城南门有掷象塔，东南角有太子乘白马越城的精舍，四门外各有老人、病人、死人、和尚的像；腊伐尼林有菩萨诞生处，二龙浴太子。拘尸那揭罗国写涅槃，娑罗林四棵树特别高，砖砌精舍里如来头向北而卧；八国国王来分舍利，直性婆罗门劝他们平分，帝释和龙王也要一份，于是分作三份。</p>
+<p>卷七从婆罗痆斯国鹿野苑写起，如来成正觉后在这里初转法轮，憍陈如等五人先听法。鹿野这个名称来自鹿王的故事，菩萨鹿王代替一头怀孕的母鹿去死，国王叹道“我是人身，但却和鹿一样；你是鹿身，但却和人一样”，把鹿群放走，把这片树林施给鹿。</p>
+<p>再往东是吠舍厘国，佛在这里预言三个月后入涅槃，七百圣贤也在这里重新结集；阿难在恒河中流分身，南北两王各得一半舍利。弗栗恃国记度渔人，那条大鱼有十八个头，说自己前生是婆罗门劫比他，因为辱骂众僧而堕为鱼身。</p>
+<h3 class="marker">摩揭陀：菩提树、那烂陀寺与结集</h3>
+<p>卷八、卷九集中写摩揭陀国，也是全书的中心。波吒厘子城的城名来自一个传说，一位读书人在波吒厘树下被精灵招为女婿，精灵一天之内替他造好住宅。无忧王把国都迁到这里，设过一座地狱，后来皈依佛法，打开八国所建的舍利塔，在赡部洲建八万四千塔。为了同时把舍利藏进各塔，他请一位阿罗汉遮住太阳，各地鬼神看到这个景象一起动手。</p>
+<p>菩提树垣的记载最细。围墙内正中有金刚座，贤劫一千位佛都在这里入金刚定，大地震动时唯独这里不动。菩提树是毕钵罗树，佛在树下成道，所以叫菩提树。无忧王起初不信佛，带兵把树砍碎烧掉，灰堆里长出两棵树；王妃夜里再砍，他用香乳灌溉，不到一天树又长出来。后来满胄王也用几千头牛的奶灌溉过被砍的树。</p>
+<p>卷九的鸡足山是大迦叶入定待弥勒的地方，三峰倒覆合拢，把大迦叶和佛的袈裟封在当中。</p>
+<p>最后是那烂陀寺。玄奘西行求法，要寻的正是这座寺，他在寺中从戒贤论师学法。寺名有两种说法，一说是池中的龙叫那烂陀，一说是如来前世乐善好施，被世人称为施无厌，寺因此得名，所以书中写作<span class="anchor">那烂陀（大唐语言是施无厌）寺</span>。寺址原是庵没罗林园，五百商人用十亿金钱买下施给佛。历代君王一座接一座地建，围墙高筑，所有寺院合用一座大门。</p>
+<p>寺里“和尚几千名，都是才能高强、学识渊博的人”，其中德行为当时人所尊敬、名声传于外国的有几百名，看门人先诘难来者，答不上来的多半回去。寺南的竹林园是摩揭陀旧都，第一结集就在城北的大石室举行，大迦叶主持，阿难诵出经藏；不参加结集的凡圣在别处另编五藏，形成大众部。</p>
+<h3 class="marker">东、南、西印度与归途</h3>
+<p>这一带条目简略，出现的人却都是当时立宗的论师。龙猛是大乘论师，提婆是他的弟子；陈那、清辩也是论师，条目里各有一两段事迹。知道这几个名字属于同一类人，读后面几个只有几句的条目就不会滑过去。</p>
+<p>卷十写东印度和南印度。迦摩缕波国的拘摩罗王再三遣使邀请玄奘，玄奘应请前往，王问他摩诃至那国是否就是他的乡国。三摩呾吒国以东记了六个国家，没有走到，但它们的风俗和疆界从传说中可以知道。南印度的憍萨罗国记龙猛与提婆，提婆来求见，龙猛用满钵水相试，提婆往水中投一根针；后来国王的幼子求龙猛的脑袋，龙猛用茅草自刎。</p>
+<p>案达罗国记陈那作《因明论》；驮那羯磔迦国记清辩在石壁前念咒三年，石壁打开，他走进阿素洛宫等慈氏出世，只有六个人跟着进去。卷十一的僧伽罗国记两个建国传说，一个是狮子掳走公主、儿子杀父后立国，一个是五百罗刹女诱骗商旅、商主之子骑天马逃出后率兵毁城。</p>
+<p>卷十二写归途。经漕矩吒、葱岭、活国，到朅盘陀国。这个国家自称汉日天种，故事说波剌斯王派使臣到汉地娶妻，中途遇到贼乱，把女子安置在孤峰上，几个月后她怀孕，说是每天正午有一个伟男子从日轮中乘马下来相会。再往东到瞿萨旦那，当地的蚕种是东国公主藏在帽絮里带出来的，为此建了麻射僧伽蓝；城西沙碛中有鼠壤坟，老鼠咬断匈奴的弓弦甲链，帮瞿萨旦那王取胜。</p>
+<p>走到尼壤城以东，进入大流沙，<span class="anchor">黄沙流漫，随风聚散</span>，行人留不下足迹，常要迷路，来往的人把死者留下的骸骨堆起来做路标；热风卷扬时人畜昏迷，时常还能听到歌唱哀号的声音，四顾又不知声音从何而来。大流沙以东记了覩货逻故国、折摩驮那故国、那缚波故国，一路空旷荒芜。全书最后由辩机作《赞》，“务必根据实录”。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">《大唐西域记》表面是一部求法行记，底下还在做一件事，把一路走出来的见闻变成可查、可比、可用的知识。这条线从凌山的路开始，到卷二的总图，再到曲女城的王廷和大流沙，一步步加深，也一步步露出它的边界。</div>
+<h3 class="marker">一个求法者为什么写地理</h3>
+<p>玄奘西行的起因，于志宁序里说得很清楚，他深恐传译乖讹错杂，不能明察究竟，想遍读佛典原文。这是一个求法者的动机。可他在外面走了十几年，回来奉敕口述，由辩机编次，交给读者的却是一部逐国记疆域、物产、气候、风俗、文字、货币、刑法、佛教、圣迹的书。玄奘序里说：“如果不来叙述，何以记载唐朝教化的普及。现在根据我的亲身见闻，在这里记述下来。”敬播序说，希望它“有补于前史的遗漏缺失”。一个求法的人为什么要花这么大力气写地理，这些见闻又凭什么算可信的知识，这是全书反复追问的问题。</p>
+<p>敬播序交代了材料的来路：“远的就参考这些国家的典籍，近的就向父老详细询问。”亲历的部分靠眼睛，传闻的部分靠询问和旧籍，两条线在书里并存。书里常见“听老年人说”“国志说”这样的字眼，用来标明哪一段不是亲见。梵衍那的立佛石像和卧佛像，是亲眼所见的尺寸；大雪山龙池的传说，则出自当地老人之口。分清这两层，是读这本书的第一道功课，也是它敢自称实录的底子。</p>
+<h3 class="marker">路、关隘与谁役属谁</h3>
+<p>路是全书最早教给读者的知识。凌山的积雪、大清池的水色，条目里只用几行交代，要紧的是它连走法一起记。走凌山的人不得穿红褐色衣服，不得携带瓠瓜，不得大声喧哗，稍有违犯，狂风骤起，落石如雨。这些规矩玄奘没有自订，是行旅之间传下来的经验，他照原样写进书里，一条路连同它的忌讳就交到读者手上。大清池方圆一千多里，鱼龙杂处，往来行人向灵怪祈祷，水族虽多没人敢捕捞，记的仍是同一件事。知识是可以照着走的。</p>
+<p>再往西，条目里开始出现另一种东西。素叶城以西有几十座孤立的城池，各立君主，彼此不服，“却都听命于突厥，受突厥的支配和奴役”。出铁门是覩货逻国故地，原来的王族已经断绝，全境分为二十七国，各立君长，“全都臣属于突厥，受其役使”。唐初西域正在突厥控制之下，一个西行的僧人沿途记下谁役属谁、兵力多少，是很自然的事。这些条目在书里和物产、气候排在一起，并不单独成篇，读者稍不留神就会滑过去。</p>
+<h3 class="marker">停下来画一张总图</h3>
+<p>走到北印度，玄奘停下来，用一整卷写《印度总述》。卷一一路记下来，阿耆尼、屈支、跋禄迦、飒秣建，每国一套条目，可彼此没法比，因为分不清哪些是通例，哪些是这一国的特例。走到北印度，见到的国家够多了，他才把释名、疆域、岁历、衣食、族姓、刑法、赋税这些题目抽出来，先立一份总纲。有了这张总图，后面每一国记的东西才知道该和什么比。全书由此从行程记录变成有总纲的区域志。</p>
+<p>卷五的曲女城把镜头从道路拉到王廷。戒日王出身吠奢种姓，哥哥被东印度的设赏迦王诱杀，大臣推他继位，他率军从西往东，“经过六年，终于征服了五印度国”，象兵增加到六万，骑兵达到十万；此后三十年天下太平，每五年开一次无遮大会，把府库财物施舍干净，只留兵器不施。玄奘会见戒日王一段，戒日王问大唐国在哪里、离这里多远，又问摩诃至那国有位秦王天子，庶民都在演唱《秦王破阵乐》。这一段把私人求法放进了两国君主的知识视野。</p>
+<p>这是一种读法。全书逐国记道路、险阻、物产、兵术、役属关系，客观上也给唐初经略西域提供了一套可用的地理与政治情报。玄奘与辩机都没有明说情报用途，原书只说奉敕撰述、记录见闻，所以不能把间谍使命安到玄奘头上。但把这些条目和同时代的西域形势放在一起看，它们的分量就不止于佛教巡礼。</p>
+<h3 class="marker">最详的地方与最略的地方</h3>
+<p>全书最详的地方是求法的目标所在。卷九那烂陀寺“<span class="anchor">和尚几千名，都是才能高强、学识渊博的人</span>”，寺门有诘难，答不上来的多半回去；谁要是不谈论三藏的深义，那就会自己感到孤立和惭愧。圣迹越重要，记载越细；相比之下，底层生计、非佛教信仰、地方政治就简略得多。曲女城法会详记金佛像、宝台失火、外道行刺，卷二刑法赋税却只给总述。这也是一种读法，全书的结构性盲区来自它首先是一部佛教行记。</p>
+<p>行程的收束在卷十二。尼壤城以东进入大流沙，<span class="anchor">黄沙流漫，随风聚散</span>，行人走过留不下足迹，常要迷路，来往的人把死者留下的骸骨堆起来做路标；热风卷扬时人畜昏迷。能走的路被详细记录，走不通的地方则以传说和警告收束，这是全书知识的地界。辩机在《赞》里说撰述要“务必根据实录”，又说“正确而不失于华丽，清晰而不失于鄙野”。这两句话是全书可信的自我说明，体例统一让各国可比，实录原则让亲见与传闻分开，对边界的自觉让走不到的地方也有交代。</p>
+<h3 class="marker">读这本书要避开的坑</h3>
+<p>读这本书要避开两个坑。一是把它当成纯佛教朝圣记，原书大量记地理、物产、货币、刑法、兵术、役属，佛教只是其中一层。二是把序里“亲自到过的有一百一十个国家，听到传闻的共二十八个国家”当成现代国家数目，这些多是城邦、地区与役属单位，各卷条目数与这个统计也并不完全对应，口径需要另考。把它读成间谍报告，同样走过了头，原书没有这样的自述。</p>
+<p>回到那个问题，这些见闻如何被记录成可信、可用的知识。答案不在某一卷，而在全书立下的几条规矩里，固定的条目让亲历一百一十国、传闻二十八国可以互相比照，实录的原则让亲见和传闻各归其位，对走不通的地方保持诚实。它算不上现代意义上的地理志，它的可信来自自己定的这几条规矩，也来自一个走过这些路的人愿意把路的尽头写出来。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">这一部分挑三处细看。一处在卷二，写印度的审案办法；一处在卷九，写那烂陀寺怎样筛人；一处在卷五，写曲女城法会上的一场火。三处都不长，却把玄奘记录知识的办法露得很清楚。</div>
+<h3 class="marker">四种审案办法</h3>
+<p>卷二《印度总述》的刑法一条，玄奘先立一句“问案答对，不用刑杖逼供”，接着写四种审案办法。印度各国没有统一法典，他把通行的做法归成水、火、称、毒四条，一条一条说给读者听。</p>
+<p>“有人拒绝承认犯罪事实，耻于认罪，巧言饰非，如果想追究事实真相，论定罪状，就用四种办法：水、火、称、毒。水，就是把罪人与石头各盛一囊中，把两囊连接在一起，沉入深水之中，来判定真伪。<span class="anchor">人沉石浮，就证明他犯了罪，人浮石沉就证明他没有隐匿。</span>火，就是烧一块铁，让罪人蹲在上面，用脚踩，用手掌摸，用舌头舔，无罪则毫无所损，有罪则受伤。”</p>
+<p>字面是在讲程序。底下有一样东西贯穿四条，那就是把看不见的罪变成看得见的结果。水和称把人和石头绑在一起，火让人和烧红的铁碰在一起，毒让人和羊腿碰在一起。审案的人不判断心里想什么，只读身体和物件给出的答案。四条都用同一个句式收尾，“无罪则……有罪则……”，像把一张判据表念了出来。</p>
+<p>写法上最见功夫的是冷。整段几乎没有形容词，动词一个接一个，读起来像工匠报工序。玄奘在末尾补一句“用这四条办法，来防止万一的误判”，这是记录者给制度下的注脚，不带褒贬。他亲历五印，见过各国审案，把最刺眼的部分压成了最平的语气。</p>
+<p>这一段接得上全书那个问题。要记成可查可比的知识，就得把地方上的做法归纳成条目，让人一眼看懂、拿去比对。代价也在这里。玄奘记下了程序，不记这套程序实际怎么用、用过多少次、哪一层人最容易被推上铁板。制度进了书，制度的代价没有进书。</p>
+<h3 class="marker">那烂陀寺的门槛</h3>
+<p>卷九写那烂陀寺，最要紧的是进门这道关，殿阁多高倒在其次。寺里和尚几千名，外面来的学者想进去辩论，先要过看门人，过了门再与寺僧较量。玄奘把这两道关写成一段极实在的文字。</p>
+<p>“各地的和外国的想要进去辩论的人，<span class="anchor">经过看门的人的诘难，多半因为答复不上来而回去</span>；只有那些在学问上博古通今的人，才能获准进去。于是外来的学生，再与他们比试较量技能，他们十个当中必有七八个失败退走。”</p>
+<p>字面说的是门禁。底下是一台筛子。看门人先问，答不上来的当场回头；答上来的进门，再比一轮，十个里剩两三个；剩下的人还要在众僧中依次受诘问。玄奘用的字全是数量在往下掉。从多半到十之七八，再到剩下两三个。他没有夸寺里学问多好，只报淘汰率，读者自己就明白了。</p>
+<p>紧接的一句把门槛和名声接起来。他说那些“盗窃它的名义的人，走到哪里都受到礼遇和敬重”，牌子响，是因为门槛高；门槛越高，出去的人越值钱。玄奘来那烂陀寺求学，这一段其实也在说他自己的处境。一个外国僧人，要在这里站住，只能靠问答。</p>
+<p>这也解释了全书怎样写机构。他写一个地方，抓的是它的运行规则，谁有资格进门，进门之后凭什么出头。可规则只从胜者一侧记下来。淘汰出去的人去了哪里，寺里几千人的吃穿从哪来，辩论赢了能得什么，他不写。知识是可用的，也是单向的。</p>
+<h3 class="marker">法会上的火与刺客</h3>
+<p>卷五曲女城法会，各国国王都在场，玄奘也在场。戒日王在寺东筑宝台，供一尊与自身身量相同的金佛像，法会进行中宝台忽然起火，寺门楼浓烟滚滚。</p>
+<p>“于是烧香敬礼并发誓说：‘我侥幸靠着前生的善业，当了印度国王，但愿以我的福德力量，熄灭火灾。假如我感动不了神灵，从此就让我结束生命！’跟着就奋力纵身一跳，<span class="anchor">脚正落在门槛上，烟、火都一起消失了</span>，就好像被扑灭的一样。”</p>
+<p>字面是火起、发誓、跳、火灭。底下是戒日王拿自己的命做抵押，当众赌一次。这一跳，是把自己的福德摆出来让人验。玄奘紧接着写各国国王“对戒日王更加敬畏”，一笔就交代了效果。</p>
+<p>再往下，玄奘写他脸色不变，问诸王一句话：“如果这场突如其来的火灾，真的把这里化为灰烬，你们有什么想法和打算？”诸王哭着说，外道一定拍手称快。这一问把场面从神迹挪到政治，火灭之后，人心归谁，他要听诸王自己说。随后是外道持刀行刺，查出五百婆罗门发射火箭、想趁救火混乱下手，只惩首恶，把五百人驱逐出境。</p>
+<p>写法上，玄奘把火灾和刺客挨着排，不加一句评语。一跳一落，火没了；一人一刀，案子断了。两件事摆在一起，读者看见的是一个王怎样在众目之下把灾难转成威信的展示。这也是全书少见的现场笔墨，他平时只报疆域、物产、僧徒数目，到了这里，写出动作和一句原话。</p>
+<p>这三处合起来看，正对着全书那个问题。玄奘要把一路见闻变成可查可比的知识，所以记审案的程序、记寺门的淘汰率、记一场火的处置。凡是他能看清规则的地方，记得极细；凡是他站在胜者一侧看不见的地方，就留着空白。可信与盲区在同一支笔下。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>追问这本书</h1>
+<div class="lead">六问，由浅入深。先问书里让人读不通的几处，再问玄奘为什么这样写，最后问这本书今天还站不站得住。</div>
+<h3 class="marker">敬播序和辩机《赞》都在“贞观三年”后面夹一句“疑是‘元年’之误”，这个出发年份为什么定不下来？</h3>
+<p>这个按语定不了年份，因为《大唐西域记》本来就不按年月记事。全书十二卷一国接一国，疆域、都城、物产、僧徒数目都记，行程的年月不记；贞观三年或元年这个数字只在两篇序赞里各出现一次，后面再没有年月可以对。玄奘在那烂陀寺住了多久、哪一年离开，书里同样不说。要排编年的行程，得去看他的传记。按全书体例，行程只是骨架，他要交的是一部地理。反对的读法会说，两篇序赞各写一次同一句按语，可见当时已有异说而无人能定；若因此断定原书不可靠就走过了头，全书的可核之处在疆域、里程与僧徒数目，不在年份。</p>
+<h3 class="marker">亲历一百一十国、传闻二十八国，这个数在十二卷的条目里对不上，该怎么用？</h3>
+<p>一百一十加二十八，数的是记录的单位，与现代国家的数目对不上，所以只能看比例，不能看绝对数。敬播序把亲历与传闻分开报，卷十又把没走到的地方单列一段“传闻六国”，说“这六个国家，因为山川道阻，没有进入它们的国境”；卷一的笯赤建国一个“国”里就<span class="anchor">有城镇一百来个，各城有各自的君王或首长</span>。计数单位从城邦、地区到役属单位都有。它也有边界。拿它去和今天的国界对照，必然处处不合；但亲历与传闻大约四比一这个结构是书里自己交代的，可靠，也解释了为什么越往东、南走，条目越简略。</p>
+<h3 class="marker">佛涅槃的年代，书里一口气给了四五个数目，玄奘为什么不裁断？</h3>
+<p>这类问题靠走一遍解决不了，他把异说并列，正是实录原则的边界。卷六记佛八十岁入涅槃，先给吠舍佉月后半十五日，再说“说一切有部则认为佛于迦剌底迦月后半八日入涅槃”，接着写“自佛涅槃后，各部派说法不一，或谓已一千二百余年，或谓已一千三百余年，或谓已一千五百余年，或谓已过九百年，未满一千年”。卷八成道之日同样是八日与十五日两说。凡是眼睛能验的尺寸、里程、僧徒数目，他都给确数；教史与历法之争只能并存。也有人会说这显得他不肯负责，但注明哪一部持哪一说，本身就是在做可查的记录，比独断一个年份更有用。</p>
+<h3 class="marker">《印度总述》为什么放在卷二，而不是全书开头？</h3>
+<p>它放在卷二，是跟着行程走的。走到印度，才停下来给五印度立框架。卷一从高昌往西，一路都是胡地风俗，玄奘序里说“自黑岭以来，都是胡人的习俗”；卷一末翻过黑岭“便进入北印度境域”，卷二才先立释名、疆域、数量、岁历、衣食、族姓、刑法、赋税十五题，再接着记滥波、那揭罗曷、健驮逻。若放在最前，这十五题就成了先入之见；放在这里，它们是从后面诸国归纳出来的框架，四姓、雨安居前后三月、六时一日，都要到各国条目里才对得上。反对读法会说总述放在前面才好查；但全书通例是走到哪里记到哪里，总述的位置正对着翻过黑岭进入北印度这一步。</p>
+<h3 class="marker">那烂陀寺最出色的一批人，玄奘一个一个点了名，为什么没有把自己算进去？</h3>
+<p>因为这本书不给自己留位置，第一人称只在两国君主面前出现。卷九列那烂陀寺诸师，护法、护月、德慧、坚慧、光友、胜友、智月、戒贤，各有一句评语，其中没有玄奘；寺门口那套“经过看门的人的诘难，多半因为答复不上来而回去”的淘汰，他记了比例，也不说自己怎么过关。他的“我”只出现在卷五对戒日王说“从大唐国来，是来求法取经的”，和卷十对拘摩罗王说“我才能寡少，智识浅陋”，都是报身份。这也可以读成谦逊，但谦逊会留一句自谦，他连自谦也没有，是体例上不给求法者立传。</p>
+<h3 class="marker">今天读这本书，还剩下什么用？</h3>
+<p>它今天能用，靠的是把地点写成可核对的东西，佛教立场反倒是它最薄的一层。那烂陀寺给了方位与规模，“从这里往北走三十多里”，寺里“和尚几千名”，围墙高筑、众寺合用一门；菩提树垣记了“方圆五百多步”，正门向东，金刚座在正中；大流沙<span class="anchor">黄沙流漫，随风聚散</span>，行人以骸骨为路标。这些条目在原地说得出对得上对不上，后世的遗址比定与路线复原多以它为准。反过来，底层生计与非佛教信仰记得很薄，曲女城法会写金佛像、宝台、刺客极细，百姓吃什么穿什么几乎没有。要拿它当七世纪印度的社会史会失望；要做地理与遗址的核对，它仍是首选，因为全书立下的条目本来就是为可查可比而设。</p>
+<div class="closing-quote"><p>能核对的写确数，不能核对的写来源。</p></div>
+<div class="facts-boundary"><p>引文、国名、里程与数目均据《大唐西域记今译》（季羡林等译，陕西人民出版社，2008）逐条核对；今译本以方括号标出增字，本篇引文照录。</p><p>玄奘出发年份的两说，敬播序与辩机《赞》都夹注“疑是‘元年’之误”，原书未作定论，本篇也不定。</p><p>佛涅槃年代的异说、各国今地比定与遗址的考古对照属公开史实与学界讨论，本篇只据原书引出问题。</p><p>提到的玄奘传记为原书之外的编年材料，用来说明行程年月另有所在。</p></div>
+</div>
+
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《大唐西域记今译》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%A4%A7%E5%94%90%E8%A5%BF%E5%9F%9F%E8%AE%B0%E4%BB%8A%E8%AF%91#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>
