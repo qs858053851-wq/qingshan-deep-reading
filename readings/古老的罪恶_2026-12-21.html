@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>古老的罪恶 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   古老的罪恶";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%8F%A4%E8%80%81%E7%9A%84%E7%BD%AA%E6%81%B6#catalogue" title="把《古老的罪恶》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+
+<div class="cover">
+  <div>
+    <div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div>
+    <div class="cover-title">古老的罪恶</div>
+    <p class="cover-sub">沿着1980年代的“人口市场”，看买卖女人怎样成为一套循环</p>
+  </div>
+  <div class="cover-meta">
+    <p><strong>著者</strong>谢致红、贾鲁生 著，浙江文艺出版社，出版年未辨认出，ISBN未辨认出</p>
+    <p><strong>译者与版本</strong></p>
+    <p><strong>解读</strong>青山 · 深度阅读 · 2026-12-21 修订</p>
+  </div>
+</div>
+
+<div class="toc">
+  <h2>目 录</h2>
+  <div class="toc-list">
+    <a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从集市标价到基层解救，讲清九章怎样拆开拐卖妇女的循环。</span></a>
+    <a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">拐卖为何在文明年代更重：价格、共谋与认命怎样把罪恶接成循环。</span></a>
+    <a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">三处原文细读：集市上的标价、一封血书、结尾的一串问号。</span></a>
+    <a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 追问这本书</span><span class="toc-desc">把书合上前的五问：古老、贫穷、共谋、法律与证言。</span></a>
+  </div>
+</div>
+
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<div class="primer"><p><strong>三十秒版本</strong>，1980年代末，两位记者沿着华北、西南的“人口市场”一路看下去。集市上女人背心写着名字和2000到3000元的标价。骗术把人从车站、劳务市场和村庄里带走，买主用比彩礼便宜的钱买媳妇，被卖的女人在囚禁、转卖和认命之间挣扎。作者发现，贫困、彩礼、传宗接代和基层权力失效把拐卖变成循环，最后把问题交还给整个社会。</p><p><strong>读法</strong>，适合想弄清拐卖妇女为何在80年代蔓延、愿意读案例与社会分析的人；不适合只找单一罪魁或政策方案的人。第一次读可从第一章、第四章、第九章读起，第五章和第八章案例最重，可放慢；第二章骗术和第七章认命可先快读。底本是扫描OCR文本，人名地名有模糊处，引文只取能辨认的句子。</p></div>
+<table class='cast'><tr><th>人物</th><th>身份</th><th>经历</th></tr><tr><td>牛满江</td><td>年近30的农民</td><td>攒下6000多元，算过彩礼和买媳妇的价，决定买</td></tr><tr><td>陈河</td><td>村里青年</td><td>因拿不出5000元彩礼失去恋人，后来买下瑞云</td></tr><tr><td>瑞云</td><td>四川资中县20岁女子</td><td>逃婚出走被拐，转卖两次，被陈河买下</td></tr><tr><td>春梅</td><td>16岁少女</td><td>被宝善花3200元买去，受三条规矩，后以剪刀自杀</td></tr><tr><td>融融</td><td>被“导演”拐骗的姑娘</td><td>受暴力后帮“导演”拐骗六个女人</td></tr><tr><td>玉仙</td><td>被拐卖的女人</td><td>被2500元卖出，后在两个男人之间往返</td></tr><tr><td>小齐</td><td>17岁中学生</td><td>被2000元两次转卖，求救后因无人接回而崩溃</td></tr><tr><td>银杏</td><td>被拐少女</td><td>被2700元卖到河北，父亲以贞操和名声拒绝接回</td></tr></table>
+<div class="lead">两位记者在1980年代末从山东、河南交界的集市一路走到华北、西南的村庄，看到被拐妇女怎样被标价、运输、买下、囚禁和转卖，也看到买方、卖方与基层权力怎样共用一套买卖逻辑。九章沿着这条链子推进，最后把问题交还给文明本身。</div>
+<h3 class="marker">集市上的标价</h3>
+<p>书从山东、河南交界一个热闹集市写起。7个年轻女人只穿裤头、背心，贴着麦秸和泥土的墙站着，背心上用毛笔写着各自的名字和2000到3000不等的阿拉伯数字。人贩子指着她们叫卖，围观的人里有人同情，却没有人制止。作者在开篇把买卖女人写成<span class='anchor'>买卖女人，人类处于蒙昧状态时产生的罪恶</span>，接着说这种罪恶“到了80年代反而越来越严重了”。集市在这里就是正在发生的市场。</p>
+<p>数字随后压过来。1986年以来，从各地被拐卖到徐州所属6个县的妇女共有48100名；徐州一个由43名犯罪分子组成的团伙，与40多名出租汽车司机串通，劫持拐卖101名妇女，获赃款136700余元；铜山县伊庄乡牛楼村近几年增加人口200多名，几乎全是从云南、贵州、四川被拐卖来的妇女，占全村已婚青年妇女的三分之二。人贩子给自己起了<span class='anchor'>长线红娘</span>这个名称，有人上法院控告他拐卖妇女，“全村人出来为他作证”。</p>
+<p>作者把买方为什么肯花钱说得很直白。北方农村青年结婚平均要花6000至8000元，从人贩子手里买一个女人只要2000至4000元。牛满江年近30，攒下6000多元，媒人介绍的姑娘彩礼要6000元，他算来算去，决定买。第一章还写到乡计划生育办公室主任、村长、派出所民警买女人或帮人贩子卖女人。作者把这种结合称为腐朽与权势的结合，为后面的结构分析埋下线头。</p>
+<h3 class="marker">骗术、抢劫和运输线</h3>
+<p>19岁的英兰想当护士，在县城遇到自称省人民医院“教授”的中年人。对方说能介绍她去省城医院学习，又编出美国总统接见、美国大学评定职称一类话。英兰跟他上了车，途中被奸污，以2500元卖给二道贩子，再以3500元卖给一个40多岁的老光棍。她后来反复念着“教授领我上美国”。这一章把骗术拆开，假介绍信、假项链、招演员、招工、谈恋爱，都是把女人从熟人社会里带走的工具。</p>
+<p>骗不到就抢。14岁女孩给住院的父亲买肉，被三个男人用匕首逼上火车，卖2700元；徐州火车站团伙在光天化日下劫持妇女，有的在派出所门前动手。作者写这个团伙“没有一个人有犯罪前科”，成员几乎清一色是农民。人贩子还形成运输线，化装成警察押送，沿途有中转站、接头暗语，有人专门跑运输，每送一个女人得100至200元。作者说“我们不需要数字”，转而去追这条通道怎样穿过警察、妇联和村庄。</p>
+<p>为了逃避法律，人贩子逼被卖妇女签“合同”“保证书”“协议书”，卖主和买主也立约。有一份协议请村民委员会盖章，作者写那枚红印本该维护正义，却盖到了卖身契上。拐卖于是不再只是诱骗，而是有运输、有文书、有地方见证的生意。</p>
+<h3 class="marker">出走的娜拉与换亲</h3>
+<p>第三章先把问题拉回性别。杨老二40岁，只有一只眼睛，半张脸长着肉球，花3000元买来一个女人，施暴后作者问，女人到底是什么。紧接着，作者写另一种更普遍的买卖，<span class='anchor'>换亲和转亲</span>。玉兰被转亲给一个患精神病多年的男人，婚礼上男人发病，四天后因镇静药过量死亡，玉兰最后也在悲愤中死去。换亲把女儿当成给儿子换媳妇的资源，法律管不着，亲情还替它遮羞。</p>
+<p>女儿湖的十一名少女，因换亲、逼婚先后投水。俊英幸存，后来被人贩子卖到山东，生了孩子，认了命，还带两个女孩去丈夫家乡嫁人。作者又写女性外流，云南1986年至1987年上半年外流妇女一万九千余人；山东兖州收容站1987年收容接转2426人次，其中被拐妇女儿童420人次，占17.3%；被拐妇女中85%以上是文盲或半文盲。出走本来是为了找活路，盲目流动却让人贩子有了货源。</p>
+<h3 class="marker">买方的算账</h3>
+<p>第四章转到买方。一个不到30户的村子有40多个光棍，石头带着六个男人外出干了一年，半个月后带回三个女人。两兄弟合买一个女人，另一个没买成的男人喝农药，差点死掉。被买来的女人跪在地上求放她回去，村里人同情，却不同意，因为钱已经花了。作者写这里的账很简单，买来的女人要跟男人睡，要给男人生娃娃。</p>
+<p>陈河因拿不出5000元彩礼，失去相恋六年的姑娘。姑娘咬破手指写血书，其中有“陈河穷小子，正配买妇来”。陈河后来买下瑞云。瑞云20岁，四川资中县人，逃婚出走后被拐，转卖两次。作者用这一对男女说明，彩礼把婚姻变成买卖，买卖又反过来毁掉爱情。第四章的小节标题叫<span class='anchor'>性比爱合算</span>，后一句是买比取贱。</p>
+<p>作者又写老崔头。他有五个儿子，四个儿媳生了九个孙女，没有留下一个孙子。看相先生说五儿媳命中无子，他退婚，带着儿子去徐州买能生儿子的女人。买媳妇的现场，女人被脱下衣服检查，几百人围观，村里党支部书记、县人大代表也在人群里。作者写儿子是生命的第一意义，这句话解释了买方为什么把女人当生育工具。</p>
+<h3 class="marker">买来之后的炼狱与共谋</h3>
+<p>第五章写买来之后。16岁的春梅被宝善花3200元买去，宝善给她定下三条规矩，每天睡觉不准穿衣服，不得反抗，犯了就加倍惩罚。春梅身上旧伤添新伤，最后摸出剪刀对准自己的喉咙。菊花被3500元卖出，三次逃跑都被抓回，后来被关进装了铁栏杆、用牛皮纸贴窗的屋子，关了两年。作者写这不是一个人的暴行，买来的女人没有退出机制，暴力被家庭日常化。</p>
+<p>第六章写女人也会成为共谋者。融融被“导演”以招演员为名拐骗，遭强奸、毒打后，答应合伙，帮“导演”拐骗了六个女人，分到600元。她开始不忍心，后来想的是这一次能分多少钱，觉得吃好穿好终于实现了。作者还写到姨妈卖外甥女、表姐卖表妹。这些女人先是被害者，后来在暴力和利益里转化，罪恶于是会再生产。</p>
+<h3 class="marker">认命、重婚与荒唐</h3>
+<p>第七章叫<span class='anchor'>苦难乐园</span>。被拐妇女中有人说“我在这儿生活得很不错了”，有人说“嫁给谁不是一辈子”。一个想当电影明星的姑娘被3500元卖到农村，幻想破灭后，把幸福解释成一种欺骗，只要顺从命运就能得到。作者说这是麻木，不是幸福。玉仙被2500元卖给一个农民，后来又回到原来的丈夫身边，在两个男人之间往返，作者称她为80年代的祥林嫂。</p>
+<p>第八章把荒唐推到极端。高学发花2500元买来的新娘，洞房夜发现是男扮女装的人贩子同伙，这就是<span class='anchor'>男新娘</span>。有人贩子把70岁的乞讨老人以300元卖给酒糟鼻子。两兄弟合买桂花，花3400元，约定先生子后让给弟弟；桂花生了儿子，兄弟为桂花争斗，桂花杀子后自刺。酒席上有人问“够本了吧”，老人答“够本，够本”。作者用够本和亏本写买方把女人当生育工具的算法。</p>
+<h3 class="marker">解救为什么失败</h3>
+<p>第九章叫<span class='anchor'>永远找不回来的贞操</span>。银杏被2700元卖到河北，写信向父母求救，父亲说“谁家还肯要她?”，拒绝接回。银杏被丈夫毒打，耳朵聋了，人也呆了。小齐17岁，被2000元两次转卖，逃到县妇联，妇联主任自己掏钱安置，县委书记出面才喝退买主，哥哥来信说家里太穷，父亲不让她回去。小齐看完信，连哭都没哭出一声就瘫倒。</p>
+<p>作者又写法律在基层怎样被钱挡住。威宁县1986年以来有256名青少年女性被拐，工作组到河南原阳解救，村支书说“要抓要杀随便，除非父母带钱来赎”。派出所的人说交2200元或2500元就走人。15岁的张影被3200元卖到江苏邳县，父母最后凑齐3200元赎金才领回。放走一个被拐姑娘时，玉娥说“<span class='anchor'>谁叫我们穷，谁叫我们是女人</span>”。作者在结尾列出一串问题，最后说“一切都有关系”。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">这本书反复追问一个问题，为什么在1980年代，一个自认文明的社会反而让买卖女人更严重。作者要读者看的，是社会怎样为这种罪恶提供土壤。</div>
+<h3 class="marker">问题落在“反而越来越严重了”上</h3>
+<p>作者把拐卖叫作“文明进程中的病症”，说明他把它放在当代社会内部看。法律、舆论、妇联、公安都在场，买卖女人仍然能穿过这些机构；干部、村长、派出所民警也出现在买方和运输线上。若只归因于穷和愚昧，这些现象就解释不通。作者用“古老”指前现代的性别关系和买卖关系在商品经济里重新长出来，与年代远近无关。书从集市写到买方村庄，再写到被卖者自己的解释，问题一路往里面走，社会肌体为什么给这种关系留了土壤。</p>
+<h3 class="marker">价格把合法婚姻和拐卖接在一起</h3>
+<p>作者把追问往账本里推。牛满江那句“从媒人那里买和从人贩子那里买不是一样的吗”，把合法与非法还原成中间人的远近。明媒正娶的彩礼和从人贩子手里买女人，在农民账本上是同一笔支出；北方农村结婚要6000至8000元，买一个女人2000至4000元，差价让贫困光棍选择买。作者没有把账本当作买主的免责书。价格能说明需求怎样被制造出来，买来之后的锁链、殴打和转卖仍然要由买主承担。商品经济的进入让旧关系有了新价格，作者还写“商品经济也可以权力化”，于是村干部、媒人、<span class="anchor">长线红娘</span>、运输者共享一套买卖语言，古老的罪恶在80年代变得更重。</p>
+<p>再往深一层，作者写女性共谋者。融融被“导演”拐骗后参与拐骗六个女人，姨妈把外甥女卖掉。这些情节容易被读成女人更狠，原书写的却是受害者怎样在暴力、利益和生存压力下变成链条的一环。融融第一次不忍下手，后来在拿到钱、住宾馆、坐出租车之后，慢慢不再为拐骗妇女感到惭愧。作者写她的转变分成几步，先是恐惧和挨打，后是金钱带来的“幸福”。买卖不只消费女人，也生产新的卖方。社会不需要每个人天生是恶人，只要把受害者放到一个可以用钱换安全感的位置上，链条就能继续。</p>
+<h3 class="marker">认命让买卖逻辑自己作证</h3>
+<p>更深的一层在“<span class="anchor">苦难乐园</span>”。被拐妇女说“女人，女人，嫁给谁不是一辈子”，作者把这句话放在被卖、挨打、生孩子之后。这句话并没有带来幸福，它是暴力封闭里长出的自我说服。被卖的女人拿家乡的彩礼、父母的包办来比较眼前的买卖，在哪里都是卖成了活下去的理由。玉娥在放走晓风前说“<span class="anchor">谁叫我们穷，谁叫我们是女人</span>”，她把贫困和性别一起接住，既同情另一个女人，也明白自己可能被换亲。作者把认命写成制度进入人的方式，当受害者开始替买卖逻辑说话，解救就更难。</p>
+<p>解救的难处也在这里显出来。家庭问“谁家还肯要她”，买主拿“我花了血汗钱”挡文件，基层用赎金换放人。法律的条文到村口，常被这些更具体的关系抵消。作者让读者看到，罪恶不只由人贩子完成，价格、贞操、亲情和地方利益都在给它让路。</p>
+<h3 class="marker">证言不提供总数，提供通道</h3>
+<p>作者还告诉读者该怎样读这本书。他写“我们不需要数字”，又写“一切都有关系”“一切又都并不清楚”。从文本形式看，这是一种读法。化名、模糊地名和场景化描写，使个案能够公开，也让读者把注意力放在结构上，少放在猎奇上。报告文学在这里承担证言功能，它不提供统计报表，却能指出买方市场、运输线、保护网和认命心理怎样互相接上。作者最后把责任摊开，人贩子、农民、党风、干部、法律、文件、人性都“有关系”，却没有一个词能“全部涵盖”。这正是他追问的核心，文明社会若要反省，就不能只找一个罪人。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">三处原文，三种写法。一处写集市上的名字和价钱，一处写血书上的旧体诗，一处写结尾的问号。看作者怎样把数字、诗和问句写成控诉。</div>
+<h3 class="marker">背心上的名字和价钱</h3>
+<p>山东、河南交界的一个集市，7个年轻女人只穿裤头、背心，紧贴着用麦秸和泥土形成的墙站着。人贩子在旁边叫卖，围观的人很多。作者写“也许这墙壁就是她们生活的背景”，一句话把墙、麦秸和泥土变成她们的处境。</p>
+<p>“她们的背心上，用毛笔写着各自的名字”，后面还有“3000不等的阿拉伯数字”。名字和价钱写在同一件背心上，人同时是身份和货物。毛笔在这个民族眼里是文化的骄傲，此刻用来“为女人标价”。作者不先写哭喊，先写墙、写背心、写数字，让标价本身成为控诉。</p>
+<p>人贩子的叫卖声接着进来：“二、三千元一个，快来买，买回家去做老婆，又便宜又好使。”这句话把买卖说成日常，把女人说成好使的物件。集市上的人“呼地拥过来”，有人同情，没有人制止。作者在开篇写下<span class="anchor">买卖女人，人类处于蒙昧状态时产生的罪恶</span>，然后问为什么到了80年代反而越来越严重。标价场景就是这个问题最直接的证据。</p>
+<h3 class="marker">血书上的两行诗</h3>
+<p>陈河拿不出5000元彩礼，相恋六年的姑娘被家里另嫁。走之前，她咬破手指，用鲜血给陈河写了一封恩断义绝的血书。血书是四行旧体诗，作者只引了其中几行。</p>
+<p>“世人只重钱，我又何须洁?”／“六年付流水，从此两相绝。”两行诗，一行写钱，一行写绝。六年感情被折成“钱”与“绝”两个字，旧体诗的决绝语气比长篇控诉更狠。姑娘没有哭闹，没有寻死，把怨恨写进诗里，转身嫁人。</p>
+<p>血书是私人文本，作者把它放进报告文学，让一个人的怨恨替结构作证。彩礼把婚姻变成买卖，买方市场又反过来毁掉爱情。陈河后来买下瑞云，这条线不是巧合。作者写牛满江的算法，写陈河的失恋，写瑞云的转卖，都在说同一件事。合法的彩礼和不合法的拐卖，在买方那里是同一笔支出。血书把这句话写成了一个人的疼。</p>
+<h3 class="marker">结尾的一串问号</h3>
+<p>全书最后，作者列完一桩桩怪事，不再讲故事，改列问题。他先问：“怪事多了也就不再为怪了，而我们责备谁呢?”接着的一排问句问的是人贩子的丧尽天良，农民的愚昧，党风的败坏，基层干部的素质低劣，法律的软弱，文件的无能，还是人性不可救药的残忍、贪婪。</p>
+<p>这一串问句没有答案。每个问句都是一个可能的归因，排比把责任摊开，最后作者又写：“一切都有关系”“一切都不能全部涵盖”“一切都清楚，一切又都并不清楚”。前一句拒绝把罪恶归给某一类人，后一句拒绝廉价的解释。</p>
+<p>这种悬置是报告文学的证言姿态。第九章有一节叫<span class="anchor">永远找不回来的贞操</span>，贞操在这里被写成武器，用来打击本来已经很惨的被拐女人。被拐妇女玉娥在放走晓风前说<span class="anchor">谁叫我们穷，谁叫我们是女人</span>，这句话把贫困和性别一起接住，也替结尾的问号加了一个来自当事人的注脚。作者没有替她回答，只把这句话和问号放在一起。</p>
+<p>全书反复追问的是，一个自认文明的社会为什么还在生产并容忍买卖女人。结尾的“一切都有关系”把责任分给价格、彩礼、贞操、家庭、基层权力和人性，没有和稀泥。作者停在这里，把答案留给社会。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>追问这本书</h1>
+<div class="lead">把书合上之前，还有五个问题要问它。古老的说法准不准，贫穷能不能替买方开脱，女人为什么会共谋，法律为什么在村口失效，这本证言今天还能怎么读。</div>
+<h3 class="marker">作者把拐卖叫“古老的罪恶”，可徐州团伙的出租车、运输线的中转站和长线红娘的“介绍费”都是80年代长出来的，这个说法是不是把责任推给了历史？</h3>
+<p>这个说法没有把责任推给历史，它指一套旧关系在80年代重新运转。开篇一句“买卖女人，人类处于蒙昧状态时产生的罪恶”，紧接着说“到了80年代反而越来越严重了”。后面写“商品经济也可以权力化”，乡计划生育办公室主任给儿子买18岁贵州姑娘，村长买来又原价卖出，派出所民警帮人贩子带人。古老的是彩礼、换亲和贞操给买卖提供的伦理语言。原书没有回答80年代为何比70年代更严重，只列价格、运输和权力条件。用“古老”解释容易让人接受传统残余的说法，忽略新市场；仍站这一边，因为书中把商品经济、价格和基层权力放在解释中心。</p>
+<h3 class="marker">牛满江攒够6000元、彩礼也要6000元，买媳妇最多4000元，贫穷能替他解释到什么程度？</h3>
+<p>贫穷只解释他为什么走进市场，不解释买进门后的暴力。牛满江的账算的是差价，宝善花3200元买春梅，过去求亲被姑娘父亲骂，买来后给春梅定三条规矩。光棍村兄弟合买一个女人，女人下跪求救，村民也掉泪，却说“难道钱能白花了吗?”。贫困制造买方，买方又用所有权把暴力说成家规。不能推出所有穷人都会买，书中村长、乡干部和派出所民警也买女人，买主不全是穷人。仍站这一边，因为书把贫穷写成条件，不写成免责。</p>
+<h3 class="marker">融融被“导演”强奸后帮他拐了六个女人，姨妈还卖掉外甥女，女性共谋是不是说明女人也会变成恶人？</h3>
+<p>女性共谋多是被暴力和利益改造出来的，不能归到天性。融融第一次不忍下手，被“导演”打耳光；她拿到600元后“吃好、穿好的愿望实现了”，后来“心越来越平静”。作者写“人贩子毁灭的不仅仅是女人的肉体”，还写人贩子“制造新的罪犯”。姨妈卖外甥女、表姐卖表妹没有先被拐的铺垫，说明利益也能让亲属下手。不能把融融当成所有共谋者的模板，书中也有自卖自身的女人。仍站这一边，因为书反复写转化过程，受害者变成帮凶要靠暴力和钱一步步推。</p>
+<h3 class="marker">小齐案里县委书记一句“买人违法”就喝退买主，张影家却被索3200元赎金，法律到底败给了什么？</h3>
+<p>法律在村口先败给基层的执行资源和地方利益。小齐案里妇联主任拿工资垫食宿，县委书记一句“买人违法”喝退买主；张影父母到邳县，派出所说“我们这里没有收到这个文件”，村支书要3200元赎金；威宁工作组在河南原阳被几十名壮小伙围住。买主说“我花了血汗钱”，基层说“要考虑当地老百姓的经济利益”。不能推出法律完全无效，同一个县委书记出面就能解决。仍站这一边，因为法律需要财政、安置和地方配合，小齐哥哥拒接、银杏父亲拒救，也在拆解救的台。</p>
+<h3 class="marker">全书用化名、模糊地名和场景化描写，还明说“我们不需要数字”，这样的报告文学今天还能当史料吗？</h3>
+<p>它能当证言和问题文本，不能当统计史料。作者写“我们不需要数字”，结尾又说“一切都有关系”“一切又都并不清楚”；书中数字多来自地方调查，个案用化名，场景有文学加工。它不提供总数，提供的是价格、路线、买方算的账和基层说法，比如“介绍费”“长线红娘”“人财两空”的文件到村口失效。若拿它估计全国被拐总数会错，若把每个场景当逐字实录也会错。仍站这一边，因为书中数字和地方文件互证，作者也承认不确定。今天读它，仍能看见证言的力量和限度。</p>
+<div class="closing-quote"><p>只要买来的媳妇还算一笔账，解救就只是另一场讨价还价。</p></div>
+<div class="facts-boundary"><p>本篇依据《古老的罪恶》扫描OCR文本写成；版权页信息不全，出版年未辨认。</p><p>引文、数字、人名以OCR文本为准，OCR有错字、人名地名多处模糊；引号内只取能核对的短句。</p><p>书中大量使用化名、模糊地名和场景化描写，个案不能独立核实；全国被拐总数作者明说“我们不需要数字”。</p><p>1985年中共中央办公厅文件等背景以原书引用为据，未另查档案。</p></div>
+</div>
+
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《古老的罪恶》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%8F%A4%E8%80%81%E7%9A%84%E7%BD%AA%E6%81%B6#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>
