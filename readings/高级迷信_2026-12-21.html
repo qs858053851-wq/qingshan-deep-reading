@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高级迷信 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   高级迷信";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E9%AB%98%E7%BA%A7%E8%BF%B7%E4%BF%A1#catalogue" title="把《高级迷信》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+
+<div class="cover">
+  <div>
+    <div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div>
+    <div class="cover-title">高级迷信</div>
+    <p class="cover-sub">两位科学家逐案检查学院里的反科学言路</p>
+  </div>
+  <div class="cover-meta">
+    <p><strong>著者</strong>保罗·R.格罗斯、诺曼·莱维特</p>
+    <p><strong>译者与版本</strong>孙雍君等（译者署名以纸本版权页为准）｜北京大学出版社｜约 2008 年｜ISBN 查不到</p>
+    <p><strong>解读</strong>青山 · 深度阅读 · 2026-12-21 修订</p>
+  </div>
+</div>
+
+<div class="toc">
+  <h2>目 录</h2>
+  <div class="toc-list">
+    <a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">两位科学家逐章检查学院里的反科学言路，从文化建构论到非洲中心主义。</span></a>
+    <a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">社会因素进入科学，不等于科学结论只剩权力；作者要求把议程和效力分开，再拿具体内容检验批评。</span></a>
+    <a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">三处原文细读：透视论与货运巫术、索卡尔诈文、卵子里的母系信使RNA</span></a>
+    <a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 追问这本书</span><span class="toc-desc">把拉图尔、哈丁、索卡尔和那个刻薄的比喻再问一遍，看作者的论证站不站得住。</span></a>
+  </div>
+</div>
+
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<div class="lead">两位作者一位是生物学家，一位是数学家。他们认定一九九〇年代的美国大学里正在流行一种新的反科学言路，于是按学科逐章检验它的案例。检验做完，还要回答这种言路为什么能流行，科学家该做什么。</div>
+<div class="primer"><p><strong>三十秒版本</strong>　一九九四年，两位科学家写了一本书，把矛头对准美国大学里一批批评科学的人文学者。他们逐章检查文化建构论、后现代理论、女性主义科学批判、激进环境主义和非洲中心主义的案例，认为这些批评几乎都没有读懂自己质疑的科学内容，最后解释这种敌意为何流行，并主张科学家出面辩护。</p><p><strong>读法</strong>　适合想知道“科学大战”到底争什么、愿意跟着案例走的读者；只关心立场归属、不打算跟进例子的人会觉得琐碎。初读按原书顺序读第一、三、五、九章最见骨架，第四章的术语纠缠和第七章的部分案例可以快读。中译本人名前后偶有不一（拉都尔与拉图尔、索克尔与索卡尔），电子文本还有 OCR 错字，核对引文时需留意。</p></div>
+<table class="cast"><thead><tr><th>概念</th><th>白话</th></tr></thead><tbody><tr><td>学术左派</td><td>作者给美国学院里一类言路的临时名字，指以政治进步立场误读科学、对科学抱有敌意的人文学者和社会科学家，不含一般左翼。</td></tr><tr><td>弱形式的文化建构论</td><td>科学问题的选择、经费和关注受社会利益影响，作者接受这一层。</td></tr><tr><td>强形式的文化建构论</td><td>把科学结论说成特定文化中的精致约定或话语，全书批评的对象。</td></tr><tr><td>透视论</td><td>把西方知识体系看作局部、情境化的“透视”，取消其普遍有效性。</td></tr><tr><td>强客观性</td><td>女性主义科学哲学家哈丁的主张，让女性、少数族裔等更多群体进入科学，科学会更客观。</td></tr><tr><td>高级迷信</td><td>书名所指，给反科学话语披上社会分析、诠释学或解放政治的外衣。</td></tr></tbody></table>
+<h3 class="marker">先立靶子，再逐案过堂</h3>
+<p>一九九四年这本书在美国出版。两年后的一桩热闹事写进了第二版前言，物理学家艾伦·索克尔投给文化研究刊物《社会文本》的论文<span class="anchor">跨越边界：通向量子引力的变换解释学</span>被接受，刊于 1996 年 5 月的“科学大战”专刊，几天后他在《共同语》上说明这是故意写坏的戏作。作者还留了一句余地，假如重写，会把“学术右派”也放进副标题，因为特创论那一头同样在反对科学。</p>
+<p>靶子的名字叫“学术左派”。作者反复说这个词不恰当，指的是政治立场偏左、论及科学时却缺乏具体了解的一类人文学者和社会科学家，并不等于左翼全体。他们写下一句：<span class="anchor">学术左派厌憎科学</span>。这种敌意的特别处在于回避科学内容，作者举例说，有人写下关于混沌理论的长篇论文，却连线性微分方程都没有解过。</p>
+<p>方法放在第一章末尾的“答辩状的设计”一节。先一章回顾历史，再用四章分头检查文化建构论、后现代主义、女权主义和激进环境主义，用一章看艾滋病、动物权利和非洲中心主义，最后两章解释成因并给出建议。</p>
+<h3 class="marker">敌意从哪来：三段历史</h3>
+<p>第二章把镜头拉远。十七世纪末那场科学革命留下的不只是一批发现，还有一套能不断扩展和修正的方法；到十八世纪，它被用来对抗宗教权威和旧秩序的合法性。作者列出浪漫派的反应，布莱克、华兹华斯、歌德都对抽象、可计算的科学心存疑虑，推崇直觉与直接体悟，这种姿态与后来的科学批评推崇“整体主义”有相承之处。</p>
+<p>第二段历史是美国左派自己的经历。从十九世纪末的劳工运动，到二十世纪初的社会党，再到十月革命后的分裂、大萧条、六十年代的民权与反战运动，作者讲得简略，只为指出两样传下来的东西。一样是被压迫者天然具有“特殊资格”的信念。另一样是对核武器和技术的恐惧，越南战争把它放大了。</p>
+<p>然后作者给出标签，说这派人共享一个认识论信条，可以叫“透视论”，做法是剥去西方知识体系自称的普遍有效性，把各种思想体系看作只在具体情境中有效的局部“结构”。他用了刻薄的比喻，说这类科学模型像战后太平洋岛屿上的<span class="anchor">货运巫术</span>，岛民照着机场用柳条和泥土搭出飞机，模仿了外观，不懂内部逻辑。</p>
+<h3 class="marker">强建构论：科学成了约定</h3>
+<p>第三章给出全书最重要的区分。弱形式的文化建构论说，科学议题的选择、资金和关注受社会利益左右，作者接受这一层，并说高温超导研究的火热，除了材料本身迷人，也因为技术和经济前景可观。强形式则说，科学是一系列高度精致的约定，属于某个文化、某个历史情境中的话语，作者说他们坚决拒斥。</p>
+<p>反驳有一条是形式上的。建构论者也靠证据和普通逻辑推结论，这套程序正是他们声称要取消的。接下来是具体案例。文化建构论批评者阿罗诺维兹的《作为权力的科学》用整章谈量子力学，作者说他明显不懂这门学科，把测不准原理写成一种认识论上的精神疾病。科学人类学家拉都尔在《行动中的科学》里说，自然只是争论解决之后的结果，并非其原因，作者用下雨的场景反问，若雨只是共识的产物，出门淋湿这件事就没法解释。</p>
+<p>第三个案例是科学史家夏滨和沙弗尔的<span class="anchor">利维坦和空气泵</span>，他们把皇家学会的实验派与《利维坦》作者霍布斯的争论写成社会立场的较量，作者指出霍布斯在“圆求方”和“倍立方”上算错，被同时代的数学家驳倒。这一章是后面的概念枢纽，各章检查的都是强形式的变种。</p>
+<h3 class="marker">瞎话王国：人文学界的科学术语</h3>
+<p>第四章的标题叫“瞎话王国”。作者先描述后现代主义的共同态度，启蒙关于普遍知识的计划是压迫的，知识都是情境化的，世界上只有各种“叙事”。然后举几处科学术语的表演。德里达宣称爱因斯坦常数属于变化与游戏的概念，并非恒定不变的中心；哥德尔的不完备性定理被文学学者反复引作“语言是不确定的”的证明，引用者多半不懂它的含义。</p>
+<p>罗斯的例子更贴题。这位《社会文本》的编辑在一篇收进《文化研究》的文章里，把区分真科学与伪科学的标准同审美趣味的等级放在一起比，说可证伪性与“审美复杂性”相比既不更充分也不更神秘。作者的回应是，这样一讲，几千年里建立可靠知识的努力就等于白费。</p>
+<p>后半段处理混沌理论。作者先替它说话，说这门学科源于十九世纪末的动力系统研究，靠计算机才铺开，通俗读物写得过于戏剧化；一位数学家在《新左派观察》上提醒，滥用“蝴蝶效应”会让它变成新型的神秘主义。然后举两个反例，贝斯特把“线性”“非线性”同牛顿力学、量子力学的关系说反了；黑黎斯在《混沌的限度》里说狭义相对论、量子力学到二十世纪中期都已“破产”，还把逻辑实证主义的鼎盛期放到十九世纪。</p>
+<h3 class="marker">社会性别：卵子、代数学与强客观性</h3>
+<p>第五章开头先把话说清，女性长期被排斥在科学之外是事实，要求公平的进入机会是正当的；他们另有看法的是随后出现的“女性主义科学批判”，说它拿不出一个由女性主义见解产生的更好的科学知识实例。</p>
+<p>最浅的一例叫“女性主义代数学”，两位作者把中学代数应用题里的男人、天数和工资读成性别预设，主张换成女同性恋配偶报税之类的场景，作者的回答是，解不出抽象题目的学生，换掉人名也解不出。另一个案例来自不少于九人的合作小组，里面有发育生物学家斯科特·吉尔伯特，他们挑出教科书里精子主动、卵子被动的描写，认为文本渗着性别偏见。作者的回答是事实，卵子在受孕早期如何动作早有研究，关键的母系信使 RNA 在一九六四年就被发现。讨论这一问题的原题是<span class="anchor">珍视卵细胞</span>。</p>
+<p>再往后是哈丁。她说牛顿的《自然哲学的数学原理》是一本“强奸手册”，并提出“强客观性”，认为让女性、黑人、原住民、拉丁族裔和同性恋者按比例进入科学，科学会更客观；作者说把族群身份当作概念改进的保证，是回到种族本质论。凯勒把男性科学与抽象、支配联系起来，作者说这是浪漫派自然哲学的老调。朗奇诺问“能够有一种女性主义科学吗”，答原则上可以、实践上不行，作者说这个回答诚实，也把赌注摆在了桌上。</p>
+<h3 class="marker">伊甸园之门：环境保护的两副面孔</h3>
+<p>第六章从一部小说讲起。厄休拉·利·甘的《回到家园》写北美未来的一支部落，他们排斥技术，对抽象科学毫无兴趣，知识都存进计算机里。作者说小说的赞美者表达的正是激进环境主义的心态，想回到<span class="anchor">伊甸园生态主义</span>里去。</p>
+<p>作者先划界，他们不反对环境意识，也承认人口、温室气体、臭氧层和物种减少是严肃问题。他们反对的是三样东西。凡是替代二氧化碳排放的能源，核电和水电先被环保左派列入黑名单，成本与收益的比较无从谈起。渐进改良被轻视，只有全面重建算数。坏消息受欢迎，好消息被忽略。生态女性主义的代表人物莫尘特把科学等同于科学的社会过程，作者说这样一用，科学结论不合心意就可以不接受。</p>
+<p>作者也把一部分责任算在科学家头上。大气科学家施耐德承认，为了抓住公众的想象力并争取支持，他们会描绘让人害怕的未来图景，还说这是“双重道德约束”。作者说这套策略会招来“狼来了”的名声。瑞弗金的例子被拆得最细，他在《超越牛肉》里说二十世纪八十年代的农业危机由水土流失、森林减少、酸雨、臭氧枯竭、温室气体等造成，作者逐条对照科学文献，指出这串清单经不起核对。</p>
+<h3 class="marker">控诉的代价：艾滋病、动物权利、非洲中心主义</h3>
+<p>第七章的重心从认识论转到公共后果。作者先讲科学在艾滋病上做了什么，单克隆抗体这类技术让研究人员认出被病毒摧毁的是一类 T 细胞，一九八四年巴黎巴斯德研究所与美国的研究者先后分离出病毒。然后讲行动主义一方的语言。艾滋病行动主义者克雷莫在《大屠杀见闻录》里说“占人口大多数的异性恋白人”该为灾难受指责；持异见的科学家杜斯堡一九八八年在《科学》发文称 HIV 不是病因，作者说他的论据被一条条推翻。两人的话都把政治立场放在了证据前面。行动压力还改变了临床实验规则，样本与经费被推高。</p>
+<p>动物权利一节从功利主义哲学讲起，作者承认对动物痛苦的关注有分量，再摆依据，一九八五年的美国国家科学研究委员会报告列出 139 位诺贝尔生理学或医学奖得主，其中 86% 用动物做实验模型。作者说多数明智的人会选第三种，必要时用动物，把痛苦降到最低。</p>
+<p>最后一节是非洲中心主义。范·塞尔提玛编的《黑人与科学》把欧几里得算成非洲人再算成黑人，多冈人关于天狼星的传说被当成证据，一只木鸟模型被说成滑翔机。作者查到其中一位作者亨特·亚当斯的履历，发现他只是设备养护技术人员，却写出了给公立学校用的“波特兰基准测验”；哈丁在《谁的科学？谁的知识？》里原样重复了这套说法。作者说，这一章把问题从认识论错误推到了课堂，代价由学生来付。</p>
+<h3 class="marker">为什么流行，以及该做什么</h3>
+<p>第八章回答成因。作者说西方知识分子有一种自我谴责的习惯，把文明的罪责算在自己头上，科学与西方是同一件东西，就成了最容易下手的靶子；六十年代的反文化留下对异端的宽容，凡与公认价值观作对的事都显得高明；再加一种作者称为专制倾向的心态，要用一套教条解释全部人类现象。科学是现存传统里最牢固的一种，也就成了最诱人的攻击对象。</p>
+<p>第九章收口。作者对各章案例的共同判断是，这些批评<span class="anchor">没有在具体内容上深入把握自己所欲质疑的科学观点</span>，科学实践并未因此改道，受影响的是教育与公共话语。他们接着讲学术认可，被批评的人多数在一流大学任教，凭的正是这些成果。建议有几条，科学课程必须有实质内容，接到涉及科学议题的会议邀请要核对，职称评审中对以科学内容为题的成果保留发言权，支持愿意守住经验方法的同行。作者强调这不算清洗。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">两位作者要回答的问题可以压成一句。社会因素参与科学，是否足以取消科学结论的效力？全书把这句话拆成可检验的案例，也把批评者的资格问题摆上桌面。</div>
+<h3 class="marker">把议程和效力分开</h3>
+<p>一九九〇年代的美国大学里，文化研究、女性主义认识论和后现代理论都在谈科学。作者说，他们的靶子并非一般左翼；许多持左翼观点的学者与他们并无分歧，也不存在什么“左翼科学”。他们给“学术左派”下的是工作定义，指以政治进步立场误读科学、对科学抱有敌意的人文学者和社会科学家。第一章写得直白：“学术左派厌憎科学。”这种敌意的特别处是跳过具体内容，直接谈权力编码。</p>
+<p>第三章给出全书的概念枢纽。作者承认，研究议题的选择、经费和关注会受社会利益影响，高温超导研究的走红就是一例；他们接受“弱形式的文化建构论”。强形式则把科学说成“一系列高度精致的约定”，作者说：“我们坚决拒斥强文化建构论。”理由有一条是形式上的。建构论者也靠证据和普通逻辑推结论，这套程序若无效，他们自己的论证也无效。可以追问谁出钱、谁被排除，不能因此说分子生物学的结论只是约定。</p>
+<h3 class="marker">进入内容才见分晓</h3>
+<p>第五章先承认女性长期被排斥在科学之外，要求公平的进入机会是正当的。作者接着问，女性主义科学批判有没有拿出一个由女性主义见解产生的更好的科学知识实例。那个由不少于九人组成的小组说教科书把卵子写成被动，作者答，卵子在受孕早期如何动作早有研究，关键在于母系的信使RNA，一九六四年就被发现；讨论这一问题的原题叫<span class="anchor">珍视卵细胞</span>。这一问的要害在举证的方向。批评者说科学里装着性别偏见，就得指出哪一条结论错了，拿不出这样的条目，批评就只能停在动机上，改不动任何一条知识。</p>
+<p>哈丁提出的<span class="anchor">强客观性</span>主张，让女性、黑人、原住民、拉丁族裔和同性恋者按比例进入科学，科学会更客观。作者说，把族群身份当作概念改进的保证，是退回种族本质论。他们并不反对这些人进入科学，反对的是用人数担保概念提升。这里作者把话说得很直。科学结论不是隐喻，它能对背景和利益极为不同的人有效；批评要成立，就得在逻辑、预测或应用上指出具体缺陷。</p>
+<h3 class="marker">高级迷信指的是什么</h3>
+<p>第六章的生态案例把矛盾摆得更清楚。作者说不反对环境意识，也承认人口、温室气体、臭氧层和物种减少是严肃问题；他们反对激进环保把核电和水电<span class="anchor">预先列入黑名单</span>，拒绝成本收益分析。更深的麻烦是，现代环保问题本身来自科学发现；激进派一面用这些发现，一面用强建构论拒绝不合心意的结论。作者给这种态度起名“伊甸园生态主义”，并指出它在西方有悠久传统。到第七章，艾滋病和非洲中心主义把代价摆到课堂和公共政策上。克雷莫说“占人口大多数的异性恋白人”该为灾难受指责；非洲中心论把木鸟模型说成滑翔机。</p>
+<p>第八章解释这种敌意为什么能在学院流行。作者列出几条互相加强的成因。六十年代的反文化把科学当成建制的一部分，浪漫主义传统早就把自然放在理性之上，一部分学者带着道德上的自我谴责，而科学是现代社会最牢固的传统，也就成了最显眼的攻击目标。这一层回答的是传播问题，不改变书里检验批评的那条标准，批评仍然要落到具体的科学内容上。</p>
+<p>第九章把这些案例收成一条判词。这些批评都没有在具体内容上深入把握<span class="anchor">自己所欲质疑的科学观点</span>。作者还提醒，若重写此书，会把“学术右派”放进副标题，因为特创论那一头同样在反对科学。书名里的“迷信”要按字面理解成一种信念，也就是给政治结论披上社会分析、诠释学或解放政治的外衣，使它不再受可检验事实的纠正。作者明说的应对办法是，科学家应在课程、职称评审和公共讨论中出面，守住科学教育的实质内容。</p>
+<p>作者没有说科学界过去没有排外，也没有说所有左翼都反科学；他们反复承认弱形式，承认社会因素会进入科学。一种读法是，这本书真正捍卫的是可被事实纠正的程序，任何人都可以批评科学，但要让批评进入内容。作者自己没有把话说成一条普遍原理，他要求的是批评者拿出具体例证，科学家承担解释责任。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">《高级迷信》有几处可以逐字核对的原书场景，很能显出这本书的做法。三处原文，分别是一个标签的来历、一份刊物的失手，和一颗卵子里已有的东西。</div>
+<h3 class="marker">先有透视论，后有货运巫术</h3>
+<p>第二章最后一节要把批评对象说清楚，却不按政治党派划线。作者承认这些人没有统一学说，于是挑出共同点，即对西方知识体系的态度，并把它写成一段词典式的定义。</p>
+<p>“这一宗旨的基本要点是：对于在过去数百年时间里一直受到西方文化推崇与支持的各种思想体系，必须剥去它们所声称的放之四海而皆准的普遍正确性，以及不随时间、情境而转移的有效性。”</p>
+<p>前半句承认这些体系一直受到推崇，后半句把这个推崇解释为它们自封的普遍性。作者要读者盯住末尾那句‘不随时间、情境而转移的有效性’。一旦这一步成立，物理实验和占卜就只剩两种地方性实践，评判高下的共同尺度也没有了。</p>
+<p>接着是那个比喻。作者先说‘有失厚道’，再把这类科学模型比作“二战”结束后太平洋岛屿上的<span class="anchor">货运巫术</span>。岛民见过战时机场上的飞机，战后用柳条和泥土照着搭，指望借仪式把载着货物的飞机召来。原书的判语是：‘这样的模型与它所欲模仿的实物相比，只有含糊的、表面上的相似，其内部逻辑却有着让人忍俊不禁的差别。’</p>
+<p>写法上，作者先自嘲一句，再给读者一个看得见的物件。读者不必先懂文化建构论，也能看出柳条飞机缺的是发动机与航线。作者随后说，这些理论家希望借理论化的仪式最终控制所模仿的实物，这就把前一段定义变成了一个可见的场景。全书逐章检查的，正是这些模型经不经得住具体内容的比对。</p>
+<h3 class="marker">一篇故意写坏的论文</h3>
+<p>第二版前言开头讲一桩闹得很大的事。1996年5月，《社会文本》按计划出了一期“科学大战”专刊，其中有一篇题为《<span class="anchor">跨越边界：通向量子引力的变换解释学</span>》的文章。数日后，索卡尔在《共同语》上说明，那是一篇故意写坏的戏作。</p>
+<p>原书照录这个题目，并写道，该文发表在时髦期刊《社会文本》（Social Text）上，如今早已是声名卓著了。</p>
+<p>作者的语气是冷的。他们写‘这一期有污点的刊物如期出版了（1996年5月）’，也写某些保守主义者‘幸灾乐祸地跳了出来’，把事件说成证明左翼支持者都是白痴，同时提醒索卡尔本人坚持极左立场。‘国际性闹剧’这个说法既是嘲讽，也让作者不被当成党派赢家。他们真正要读者看到的是一次公开检测，一家前沿文化研究刊物审稿时没能辨认一篇故意拼凑的文章；如果批评科学的人掌握了可用的判断标准，最该在这里用上。</p>
+<h3 class="marker">卵子自己带了什么</h3>
+<p>第五章有一节叫<span class="anchor">珍视卵细胞</span>。一个不少于九人的合作小组说，教科书写精子主动、卵子被动，透着性别偏见。作者回应，去查发育生物学已经发表的事实。</p>
+<p>书里说：‘这其中的方法早在1964年就被发现了。’关于那套分子安排，原文是：‘这是在母体成熟的过程中，产生并分布于卵细胞质中的一种稳定的基因信息群。在精子中则没有这种基因信息群。’</p>
+<p>字面讲的是细胞质里的一群RNA。底下争的是，女性主义批判能否给出一个由它产生、在科学内容上站得住的例子。卵子早期自带信使RNA，这是一九六四年发表的结果，不来自这场争论。作者摆出年份和细胞位置，等于把举证责任推回去，请对方说明过去对卵子的描写若出自性别偏见，究竟挡住了哪项事实或实验。</p>
+<p>这一节先承认小组里有真正的生物学家，再摆年份和细胞位置，让争论从隐喻回到实验室记录。作者不问谁有资格命名卵子，只问哪一年发现、在哪里、精子有没有。这是全书反复使用的办法，不在修辞层面纠缠，直接换到内容。</p>
+<p>三处连起来，全书追问的那句话有了形状。一种批评若声称科学被权力、性别或文化污染，就必须在具体内容上指出被污染的是哪一步；否则更好的科学只是一句口号。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>追问这本书</h1>
+<div class="lead">把这本书再问一遍。先问让人卡住的地方，再问作者为什么这样写，最后问它站不站得住。</div>
+<h3 class="marker">拉图尔说自然只是争论解决的结果，作者真能靠一场雨把它驳倒吗？</h3>
+<p>这个反驳没有打空靶，它堵的是拉图尔自己写下的规则。第三章引出他的“方法的第三规则”，意思是科学争论的解决属于关于自然的表述，并非其结果，所以不能用结果解释争论为何解决。作者随后让几个人待在无窗办公室，出门踩到水坑、被雨淋湿，再问要是雨只是共识的产物，淋湿这件事该由什么解释。这一步的狠处在于用常识，不用高深哲学。它不成立的情形是拉图尔的支持者说，这条规则讲的是实验室里事实如何被构造，他从未否认天在下雨。可是照原书规则的字面，结果不能解释解决，作者只是把它用到一场普通的雨上。若一条原则只在实验室里成立、到了街上就失效，那么它的表述本身确有问题。</p>
+<h3 class="marker">第五章说女性主义科学批判没带来一个更好的知识例子，这种“没有”怎么可能证明？</h3>
+<p>这个“没有”确实不能证明，第五章靠的是抽样加举证责任。原书挑出若干被广泛推崇的代表作，看它们经不经得住诚实标准，包括女性主义代数学、卵细胞与母系信使RNA、哈丁的几篇，结论是都没指出逻辑、预测或应用上的缺陷。底气在于举证责任，主张能产出更好科学的一方应拿出一个例子。反对读法是说他们专挑弱的下手，哈丁的强客观性等更精致的论述未获认真回应。这一批评有道理；作者能回应的只是所选作品被当做经典和教材来讲授，未被选中的是否例外，书里没有回答。要推翻抽样结论，只需举出一个由女性主义见解产生的新知识条目；作者的判断是他们尚未给出。</p>
+<h3 class="marker">作者为什么不正面辩论相对主义，反倒搬出柳条飞机的货运巫术？</h3>
+<p>作者不打算在哲学层面另立体系，选择把战场移到具体的科学内容上。第三章已经用形式上的反驳指出强建构论自相矛盾，接下来要求和具体科学论文的证据放在一起比，看谁更有说服力。货运巫术的比喻先自嘲有失厚道，再说战时岛民用柳条和泥土照机场搭出飞机，指望仪式召来货物，模型与实物只有表面相似，内部逻辑差别很大。刻薄有代价，中立读者容易反感，也方便对方把作者说成保守派的打手。可这个比喻的要点是可查的，批评有没有进入具体内容，可以逐案去看。批评者若能拿出一篇论文级别的反驳，比喻就失效。</p>
+<h3 class="marker">索卡尔那篇故意写坏的论文，究竟证明了什么、又没证明什么？</h3>
+<p>它证明的是一家文化研究刊物的审稿失灵，不能代表整个理论传统全错。第二版前言写“这一期有污点的刊物如期出版了（1996年5月）”，也写某些保守主义者幸灾乐祸地跳出来，把事件当成左翼支持者都是白痴的证据，作者随后提醒索卡尔本人坚持极左派立场，还把事件的意义说成多层面的。他们真正盯着的是知识界的反应。一篇靠拼接术语写成的文章能过评审，说明这个圈子里没有可用的辨别真伪的标准。一篇坏文章当然代表不了一个领域，保守派的欢呼也不能替作者说话。可若把事件只当笑话，它也就白发生了。作者留下的判断是，批评者若有本事指出科学哪里错，这里正是最该用上的地方。</p>
+<h3 class="marker">这本书把火力全对准学术左派，对右翼只顺手带过，这个选择今天还站得住吗？</h3>
+<p>站得住，因为靶子按认识论划，不按党派。第一章明说许多持左翼政治观点的学者与他们并无分歧，世上也不存在什么“左翼科学”；第二版前言更直接，说假如重写，“学术右派”的尊号就会与学术左派并列入副标题，因为特创论那一头同样在反对科学。第一章的一条注释还举了一篇《纽约时报》上的右翼反科学文章，说它的无知与书中任何案例相比毫不逊色。只打左派因此是取材选择，不是尺度偏袒。反对读法会说这几页远远不够，作者确实只顺手带过。可尺子只有一把，只看批评有没有进入科学内容，不看政治标签。三十年后，反对疫苗和气候科学的声音从另一边来，这把尺子照样能用。</p>
+<div class="closing-quote"><p>社会因素改得了科学议程，免不掉结论要过事实检验。</p></div>
+<div class="facts-boundary"><p>底本为北京大学出版社中译本，译者署名依书内译者后记；电子文本无版权页，个别字形与空格以原书文本为准。</p><p>原书初版于1994年，中译本从1998年动手翻译；索卡尔诈文的刊物、题目与发表月份出自第二版前言与第二版补充注释（二），中译本未收诈文全文。</p><p>拉图尔下雨例、“方法的第三规则”、女性主义代数学与母系信使RNA的论述均据第三章、第五章原文，引号内短语已回原文核对。</p><p>本稿未逐页核对纸本，若纸本与此处个别字形有出入，以纸本为准。</p></div>
+</div>
+
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《高级迷信》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E9%AB%98%E7%BA%A7%E8%BF%B7%E4%BF%A1#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>
