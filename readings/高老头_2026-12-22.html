@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>高老头 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   高老头";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E9%AB%98%E8%80%81%E5%A4%B4#catalogue" title="把《高老头》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">高老头</div><p class="cover-sub">什么都给了女儿的父亲，为什么没人来送他？</p></div>
+<div class="cover-meta"><p><strong>著者</strong>巴尔扎克</p><p><strong>译者与版本</strong>作家榜经典文库</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-22 删并改写</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从伏盖公寓到公墓</span></a>
+<a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">钱、爱和巴黎的价码</span></a>
+<a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">阿多阿街的一晚</span></a>
+<a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">账算得准，光环加得重</span></a>
+</div></div>
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<p class="lead">按情节顺序讲。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　退休面条商高里奥把钱一点点交给两个嫁进上流社会的女儿，自己从公寓二楼搬到四楼。穷学生拉斯蒂涅在旁边看着，学会了巴黎的规则。老人临终时，女儿都没有来。</p></div>
+<h3 class="marker">一张桌子上的十八个人</h3>
+<p>故事从拉丁区的圣·日内维新街开始。这里有一所包饭公寓，房东<span class="anchor">伏盖</span>太太夫家姓伏盖，娘家姓龚弗冷，开了四十年。作者一上来就对读者说，这是一桩惨剧，并且预言你读完<span class="anchor">高老头</span>的痛史，照样“胃口很好的用晚餐”。他的意思是，这件事每个人都能在自己身上找到一点。</p>
+<p>公寓有七个住客。二楼是古的太太和她抚养的少女维多莉·泰伊番，三楼是老人波阿莱和一个四十岁上下、戴假头发的<span class="anchor">伏脱冷</span>，四楼住着老姑娘米旭诺小姐、面条商高老头，以及从安古兰末乡下来读法律的<span class="anchor">拉斯蒂涅</span>。再加上外面来包晚饭的学生和熟客，晚餐桌边坐到十八个人。</p>
+<h3 class="marker">越搬越高的老人</h3>
+<p>高老头是房客里最老的。他一八一三年六十九岁那年收了面条生意，住进这里，先租二楼最好的一套，每年一千二百法郎。那时他叫高里奥先生，有十八件细布衬衫，两只大金刚钻别针，一个金鼻烟匣。伏盖太太估计他每年有八千到一万法郎进款，起了嫁给他的心，还特地请一位自称伯爵夫人的房客去替她探口风。对方碰了钉子，丢下半年的房饭钱溜了，伏盖太太从此把怒气全撒在高老头身上。</p>
+<p>第二年年底，高老头搬上三楼，膳宿费减成九百法郎。快满第三年，他又搬上四楼，每月只付四十五法郎。鼻烟戒了，理发师辞了，金刚钻、金烟匣、金链条一样样从身上消失，灰绿色的头发不再扑粉，人一年年瘦下去。房客们猜不出缘故，有人说他炒公债，有人说他是赌鬼，有人说他是警察的密探，还有人说他放高利贷。</p>
+<p>最后定下的说法是“老色鬼”，因为总有漂亮的年轻女客到他房里来。厨娘西尔维先见到一个，又见到另一个，一连数下去，直到伏盖太太和她一起嚷出“哎啊！竟有四个！”其实只有两位，每人早上穿便装来一次，晚上穿舞会的衣服再来一次。伏盖太太当面讽刺他有两三打女儿，他柔声回答：“我只有两个。”</p>
+<h3 class="marker">穷学生和锁孔</h3>
+<p>拉斯蒂涅是公寓里另一个要紧人物。他家在安古兰末乡下，父亲、母亲、两个弟弟、两个妹妹，加上一位只有养老金的姑母，全靠一小块田过日子，年收入三千法郎左右，却每年要凑出一千二百法郎供他在巴黎念书。他得了文学士和法学士学位，暑假回家，看清了家里的穷，发愿要出人头地，又想到女人对社会生活影响极大，便打算去征服几位能做靠山的太太。</p>
+<p>姑母特·玛西阿太太年轻时进过宫，翻了翻家谱，认定最好说话的亲戚是特·鲍赛昂子爵夫人，就写了一封信让他带去。回巴黎几天后，子爵夫人回了一张舞会请帖。他在舞会上看中了特·雷斯多伯爵夫人阿娜斯大齐，在她的扇子上登记了两次舞，问到了她家的地址，在海尔特街。</p>
+<p>舞会散后，他清早两点回到公寓，想补功课，却听见隔壁一声叹息。他凑到高老头房门的锁孔上看，老人把一只镀金的盘子和一个盖子上有两只小鸽的钵绑在翻过来的桌子上，用粗绳一圈圈绞紧，把它们扭成一根银条。老人望着自己的“作品”掉眼泪，吹灭蜡烛，躺下后叫了一声“可怜的孩子！”拉斯蒂涅想不出，这是贼，还是疯子。</p>
+<h3 class="marker">两扇门和一堂课</h3>
+<p>拉斯蒂涅见到了穿梳妆衣的伯爵夫人，和一个懒洋洋倒在沙发里的青年玛克辛·特·脱拉伊，是她的情夫。后来伯爵本人也进来。听说他是鲍赛昂夫人的亲戚，伯爵夫妇态度立刻变了。可是他随口说，刚才从这里出去的是同公寓的高老头，伯爵马上沉下脸，说：“先生，你可以称呼一声高里奥先生吧！”伯爵夫人转话题问他爱不爱音乐。他起身告辞，伯爵吩咐仆人：“以后这位先生来，再不许通报！”</p>
+<p>特·朗日公爵夫人接着来看她。拉斯蒂涅谈起自己在雷斯多家惹的祸，两位太太告诉他，雷斯多太太就是高里奥家的小姐，父亲做面粉生意，把每个女儿嫁出去，自己只留八千到一万法郎的进款。女儿们的丈夫后来嫌老人丢脸，把他赶出了圈子。公爵夫人评论说：“柠檬榨干了，那些女儿把剩下的皮扔在街上。”</p>
+<p>公爵夫人走后，子爵夫人教了他一套办法。她说：“你越没有心肝，越高升得快。”要想进圣·日耳曼区，就得先让高老头的另一个女儿，二女儿但斐纳·特·纽沁根夫人做他的幌子，因为那位银行家太太拼了命想踏进她的客厅。她把自己的姓氏借给他，好比一根阿里安纳的线，叮嘱他“清清白白的还给我”。</p>
+<p>回到公寓吃晚饭，拉斯蒂涅憋着一肚子气，当众说他是因为提了高老头的名字才被雷斯多太太赶出来的。接着他望着老人说：“从今以后，谁再欺负高老头，就是欺负我。”饭桌上顿时冷下来，伏脱冷挖苦他，要做老人的后台，先得学会击剑和放枪。高老头不知道出了什么事，只在晚饭后拉着他问，你真的看到我的女儿了吗。拉斯蒂涅说，咱们回头再谈你的女儿，就躲进房里写信去了。</p>
+<p>拉斯蒂涅需要钱买衣服手套，给母亲写了一封信，说需要一千二百法郎，不然就“濒于绝望，以至自杀”，又给两个妹妹写信讨她们的私蓄。不久钱到了。母亲寄来的信里说，下次即使要救他的性命，也不能瞒着父亲再凑这么大的数目；他猜姑母卖了纪念物，两个妹妹把积蓄合在一起凑了三百五十法郎。他拿着一千五百五十法郎，一阵羞愧，转眼又让裁缝上门赊账。</p>
+<h3 class="marker">伏脱冷的价码</h3>
+<p>伏脱冷把拉斯蒂涅叫到一边，替他算了一笔账。他说，一个没靠山的法科毕业生，三十岁当上年俸一千二的推事，四十岁娶磨坊主的女儿，到头来不过如此。他管这叫“人生的三岔口”，劝拉斯蒂涅要么老老实实熬，要么靠女人，要么就得大干一场。在他嘴里，巴黎的正人君子是“不声不响，不愿分赃的人”。</p>
+<p>他有现成的买卖。公寓二楼的维多莉·泰伊番被银行家父亲当作外人，父亲想把全部家产传给独养儿子弗莱特烈。伏脱冷说，他有个朋友，是王家卫队的上校，只要他开口，就会去找那个儿子寻事决斗。儿子一死，父亲不得不认回女儿，维多莉就有一百万的陪嫁。他要的酬劳是：“倘若我替你弄到一百万陪嫁，你肯不肯给我二十万？”</p>
+<p>拉斯蒂涅回他一句“怕死人了”，没有答应，也没有走开。他跑去问皮安训，倘若在巴黎，只凭一个念头就能在中国杀掉一位老满大人并因此发财，该不该干。这是他从卢梭的书里记得的一个问题。皮安训开玩笑回答，满大人他已经杀了好几打，随后劝他，想一蹴而就，除非有亚历山大那样的雄才大略，不然会坐牢。拉斯蒂涅听了舒服一些，说咱们永远是好朋友。</p>
+<p>几天后，他去圣·拉查街看但斐纳，见她心神不宁。她问他是不是很爱她，随即坐着丈夫的车把他带到王宫市场，交给他一百法郎，说这是她全部的财产，叫他去押轮盘，要么输光了回来，要么替她赢六千。拉斯蒂涅从没进过赌场，想到自己二十一岁，就把钱押在二十一号上，中了，又把赢来的连本带利押在红上，又中了。一个白发老赌客劝他赶快走，他分了两百法郎给老人，揣着七千法郎下楼。</p>
+<p>车门一关，但斐纳才把原委说出来。丈夫纽沁根一个子儿也不让她支配，她要六千法郎，被他一口回绝，可他每月照样拿这么一笔钱去养一个歌剧院的歌女。她只拿了六千，余下的塞给他，叮嘱他千万别再上赌场。回到公寓，高老头听说女儿伏在拉斯蒂涅背心上哭过，妒忌得发抖，说他还有一千三百法郎利息，怪拉斯蒂涅怎么能拿她仅有的一百法郎去冒险，“这简直撕破了我的心”。他还向拉斯蒂涅讨那件背心，因为上面有但斐纳的眼泪。拉斯蒂涅把分到的一千法郎交给老人替她留着。</p>
+<h3 class="marker">下药和抓捕</h3>
+<p>拉斯蒂涅越来越像巴黎的年轻人，天天陪着但斐纳出入各处，赌输了钱，欠了债，还向伏脱冷借过三千法郎，立了一张三千五百法郎的借据，第二天就把三千法郎还了。伏脱冷看在眼里，不时催他回答维多莉的事。有一天，伏脱冷告诉他，两位少爷已经吵过架，明早八点半在葛里娘谷堡垒交手。拉斯蒂涅脸色发白，决定当晚就去通知泰伊番父子。</p>
+<p>这时伏脱冷自己也被人下了药。米旭诺小姐和波阿莱在植物园的长凳上见了一个人，是圣·安纳街来的特务长龚杜罗，对方出三千法郎，要她证实伏脱冷就是逃出苦役监的鬼上当。她拿到一小瓶药，让伏脱冷吞了下去，伏脱冷像中风一样倒下，她叫波阿莱脱掉他的衬衫，朝他肩头一巴掌拍下去，鲜红的皮肤上泛出两个白色的字母，那是苦役犯的烙印。傍晚晚饭前，警务人员冲进饭厅，打掉他的假发，露出土红色的短发。他说：“我承认是约各·高冷，诨名鬼上当，判过二十年苦役。”随后向拉斯蒂涅笑了笑，说他们的小交易照常。</p>
+<h3 class="marker">最后的日子</h3>
+<p>第二天，高老头和拉斯蒂涅准备搬家，中午却来了一辆车，但斐纳急匆匆上楼找父亲。拉斯蒂涅在隔壁房里，隔着墙听见她说，纽沁根口口声声愿意给她自由，条件是让他用她的名义全权管理那些生意。高老头气得冒火，说要立刻去查他的账。但斐纳哭着劝他，逼得太紧，她自己也要破产。</p>
+<p>姊妹俩当着他的面吵了起来，彼此指责对方榨干父亲。老人急得扯头发，喊着：“我愿意像伏脱冷一样进苦役监！”话刚出口，他自己也愣住了。拉斯蒂涅在隔壁听得吓坏，抓起抽屉里当初给伏脱冷的借据，改了数字，写成一张一万二千法郎的票据，抬头写高里奥，拿过去递给阿娜斯大齐，说他欠着高老头这笔钱。阿娜斯大齐气恼他听去了她的秘密，高老头却一把抱住他，说他是孩子们的救星。姊妹俩仍在互相埋怨，老人说：“孩子们，你们这样下去，我要死了。”说着像中了弹一样倒在床上。</p>
+<p>大女儿跑了出去，过一会又回来跪在他脚下求他原谅，临走请他在借据上背书，他连声说自己该死，忘了签字。</p>
+<p>晚上，拉斯蒂涅陪但斐纳赴舞会。鲍赛昂夫人全身白衣，站在第一间客厅门口，迎接那些自称是她朋友的人，神情像一座石像。她送了一个放手套的匣子给拉斯蒂涅作纪念，又拉着他的手向他道别。人群里，他看见两姊妹，大女儿戴着全部的钻石，他在她们的钻石下面看见了高老头躺的那张破床。舞会散后，子爵夫人坐上旅行的轿车离开了巴黎。拉斯蒂涅五点左右走回公寓，作者说他的教育受完了。</p>
+<p>皮安训说，老头儿“活不到两天了，也许还活不到六小时”。高老头央求克利斯朵夫去请两个女儿。克利斯朵夫回来说，阿娜斯大齐正和丈夫商量要紧事，没法来，但斐纳的使女说太太刚从舞会回来，在睡觉。高老头在床上对拉斯蒂涅哭着说她们不会来的，“我已经知道了十年”，只是不敢相信。他说“钱能买到一切，买到女儿”，又喊着要警察、要军队去把她们抓来，随后又说她们没有罪，是他自己糊涂。</p>
+<p>拉斯蒂涅回到公寓，老人已经说不清话，嘴里还在叫女儿，皮安训说他像一个人吊在刑台上叫着要喝水。拉斯蒂涅下楼付钱，伏盖太太一边数钱一边算被单和尸衣的账。换衬衫时，高老头拼命护着胸口，那里挂着一个胸章，一面刻着阿娜斯大齐，一面刻着但斐纳，里面藏着她们小时候的头发。拉斯蒂涅替他挂回去，老人满意地叹了口气。他们换被单时，老人伸出手，抓住两个大学生的头发，轻轻叫了一声“啊！我的儿哪！”作者说他的灵魂随这一声飞走了。皮安训说，人还能这样拖几个钟头，只是再也没有知觉。</p>
+<p>楼梯上响起脚步声，来的是但斐纳的使女，说太太为了向丈夫要钱已经吵得晕了过去。过一会儿，阿娜斯大齐真的来了，她跪在床前，叫着父亲，说“原谅我，父亲！”，说特·脱拉伊走了，丢下一身的债，她把全部财产交给了丈夫。她坐在床边守着，拉斯蒂涅下楼吃饭。饭桌上，画家问楼上是不是要死人了，博物院管事说他活也罢死也罢，反正没有分别。这时楼上传来一声叫喊，“父亲死了！”阿娜斯大齐晕了过去，被救醒后送上车，由丹兰士陪着去了但斐纳家。皮安训下楼说，这一下他真死了。</p>
+<p>饭桌上有人学着高老头闻面包的鬼脸，说他再不能这样嗅他的面包了，助教嫌大家一个钟点光谈他，叫人让他们清静吃饭。</p>
+<p>第二天，两个大学生合力把一切办妥。皮安训从医院便宜买来穷人用的棺木，提议去拉希公墓买块五年期的地，立块碑，刻上“特·雷斯多伯爵夫人暨特·纽沁根男爵夫人之尊翁高里奥先生之墓”，再写一行“大学生二人醵资代葬”。拉斯蒂涅在两位女婿门口都被挡了回来，门房说：“先生跟太太谢绝宾客。他们的父亲死了，悲痛得了不得。”他留了一张字条给但斐纳，请她卖掉一件首饰，使父亲下葬的时候成个体统，字条被纽沁根扔进了火炉。</p>
+<p>灵车到的时候，只有两个丧礼执事、拉斯蒂涅和克利斯朵夫跟着。圣·丹蒂安·杜·蒙教堂里，七十法郎只能买来二十分钟的礼忏。克利斯朵夫说：“他是个老实人，好人，从来没大声说过一句话，从来没损害别人，也从来没干过坏事。”送葬的车队出发时，雷斯多和纽沁根两家带爵徽的空马车忽然出现，跟着灵车到了拉希公墓。</p>
+<p>六点钟，棺木下了墓穴，两家的管事站在周围，祈祷一念完就跟着神甫溜走。掘墓的工人向拉斯蒂涅讨酒钱，他掏遍口袋，一个子儿也没有，只好向克利斯朵夫借了一法郎。这件很小的小事，忽然使他大为伤心，作者说，他把青年人的最后一滴眼泪埋进了墓穴。他一个人走到公墓高处，望着塞纳河两岸慢慢亮起灯火的巴黎，眼光停在旺多姆广场和安伐里特宫的穹窿之间，那里是他向往的上流社会。他说了一句：“现在咱们俩来拼一拼吧！”然后去但斐纳家吃晚饭。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<p class="lead">三股力推着故事走。</p>
+<h3 class="marker">只给不收的父爱</h3>
+<p><span class="anchor">高老头</span>对女儿有一条自己的规矩，是他在<span class="anchor">阿多阿街</span>那一晚说出口的，“做父亲的要幸福，就得永远的给。永远的给，这才是父亲的所以成其为父亲。”落到日子里，就是只给不收。女儿们想送他各式各样的礼物，他拦住了，说“不用破费呀！我要那些礼物干什么？我一样都不缺少。”他在香榭里舍大道上等着看女儿的车经过，称这是“偷偷摸摸的快乐”，又说自己愿意做她们膝上的小狗。</p>
+<p>这股力的另一面，是一次比一次逼近他自己的底。刚搬进<span class="anchor">伏盖</span>公寓的头一年，他付一千二百法郎的膳宿费，第二年降到九百，第三年只付每月四十五法郎。后来是镀金盘子绞成银条，长期年金的本金卖掉改存终身年金，银搭扣和餐具卖了六百法郎，终身年金再押出去换四百。每给一次，手里剩下的就少一次，最后只剩一张破床。</p>
+<p>每一次给，都有一个现成的名目，先是娜齐的借票，后来是但斐纳的屋子，再后来是娜齐的一万二千法郎和那件金线衣衫。女儿开口要的是眼前一件具体的事，他能给的恰好是钱，所以从来不用商量。这股力自己不会停，它只会因为他手里没有东西了才停下来。</p>
+<h3 class="marker">巴黎的价码</h3>
+<p>书里的巴黎有一张明码标价的单子，是<span class="anchor">伏脱冷</span>当着<span class="anchor">拉斯蒂涅</span>念出来的。想在巴黎拿架子，得有三匹马，白天一辆篷车，晚上一辆轿车，置办费就是九千法郎。成衣铺三千，香粉铺六百，鞋匠和帽子匠各三百，光洗衣服一千，开销到了一万四，再加伙食六千、房租一千，一年要两万五。拉斯蒂涅的老家，每年凑给他一千二百法郎。</p>
+<p>除了钱，还有姓氏。拉斯蒂涅在雷斯多家抬出“因玛西阿家的关系，跟特·鲍赛昂太太是亲戚”，作者形容，“一个姓氏的力量竟像魔术棒一样，不但周围的人为之改容”。过了一会儿，他无意中提到高老头的名字，伯爵夫人家的门就关上了，书里管它叫作用正相反的另一根魔术棒。</p>
+<p>价码压在每个人身上。但斐纳想进圣·日耳曼区的客厅，鲍赛昂夫人说她“把圣·拉查街到葛勒南街一路上的灰土舐个干净也是愿意的”，作者说那个年头，能出入那个社会的妇女被认为高人一等。娜齐的钻石已经卖过一回，外边都在传，伯爵偏要她上舞会，让全巴黎看看那些钻石还在。鲍赛昂夫人站在最高处，也得在满厅宾客面前把痛苦藏好，没有一个人替她付这笔账。</p>
+<h3 class="marker">学费</h3>
+<p>前两股力要有人从头看到尾，故事才讲得出来，这个人就是拉斯蒂涅。他的学费可以用法郎一笔一笔数。头一笔是家里的，他信里要一千二百法郎，母亲寄来，两个妹妹又凑了三百五十，合起来一千五百五十。第二笔在赌桌上，但斐纳的一百法郎连赢两把变成七千，六千归了她。第三笔是伏脱冷的借据，写的是三千五百，他第二天就还了三千。</p>
+<p>他有三位老师。鲍赛昂夫人教他规则，要想高升就得把心收起来。伏脱冷教他算账，在这个人堆里，“不像炮弹一般轰进去，就得像瘟疫一般钻进去”。皮安训给了他一个相反的例子，说幸福的代价不论一年一百万还是两千法郎，实际的感觉总是那么回事。三位老师互相冲突，拉斯蒂涅哪一位的话都没有照单全收。他最后听进去的是第四位老师，高老头，而这位老师是用自己的下场在教。</p>
+<h3 class="marker">一条没写明的前提</h3>
+<p>三样材料能连起来，靠的是一条前提，在这个巴黎，别人对你的敬重是跟着你的钱走的。老人自己说得最直白，女儿女婿在他刚给完陪嫁的那几年对他周到体贴，“那是为我的钱啊”。这条前提在书的头几页就先用小事试过一遍，伏盖太太按各人的膳宿费定下照顾和尊敬的分寸，像天文家一般不差毫厘，高里奥先生降到九百法郎的那一年，就成了高老头。</p>
+<p>前提是否成立，书里没有拿真实的反例去试它。克利斯朵夫跟着灵车，书里交代的理由是赚过他不少酒钱；皮安训在床边忙了几天，他自己说是为了科学。老人倘若留着家私她们会不会来，是他躺在床上的一个猜测，“倘若我留着家私”这几个字后面，没有人去验证。</p>
+<p>有两种人让这个判断露出边来。一种是会哭的女儿，但斐纳听说父亲连入殓的尸衣都买不起，跳起来骂自己是禽兽；阿娜斯大齐在父亲的屋里晕了过去。照敬重跟着钱走的讲法，她们不该有这样的眼泪，书里却写了。另一种是拉斯蒂涅，他住进的屋子是高老头付的账，照钱的讲法，他该是老人给光以后最先躲开的人，他却把表送进当铺，轮着守了几夜。</p>
+<p>先看一万二千法郎那一天。老人刚用同样一笔钱替但斐纳布置完屋子，手里已经没有东西，这是第一股力的底。娜齐要这笔钱，是怕伯爵看出情人的债，也怕在舞会前丢了面子，这是第二股力。拉斯蒂涅在隔壁听着，顺手拿起给伏脱冷写过的借据改了数目，借据在他手里成了一张能暂时遮住别人难堪的纸，这是第三股力。三股力凑在一屋，才会有姊妹俩当着父亲吵起来的那一幕。</p>
+<p>再看没有人来送终。老人的底早已见了，这是第一股力。但斐纳走不开，她在信里说，要是今天缺席，“我过去所有的努力不是白费了吗？”娜齐被伯爵挡在家里，伯爵说得很直，“我也不让她出门”。拉斯蒂涅身上只剩二十法郎和一块表，只能先办最小的事。两个转折相隔几十页，推它们的是同样三股力。</p>
+<p>用这三股力还能推一个书里没写的情形。阿多阿街那套屋子的账是高老头付的，他不在了，下一个被价码索取的，按这三股力的走向，是拉斯蒂涅自己。书的最后一句让他去纽沁根太太家吃晚饭，没有写他怎样付，所以这只是我按三股力做的推断。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<p class="lead">父亲最幸福的几分钟。</p>
+<h3 class="marker">一顿晚饭</h3>
+<p>先看那天晚上。<span class="anchor">伏脱冷</span>刚被警察带走，<span class="anchor">高老头</span>红光满面地回到公寓，像年轻了许多。他叫了一辆车，嚷着十分钟赶到，酒钱给五法郎，把<span class="anchor">拉斯蒂涅</span>一路拉到<span class="anchor">阿多阿街</span>。那里三楼有一套小房子，是他和但斐纳瞒着拉斯蒂涅布置了一个月的。</p>
+<p>拉斯蒂涅不肯收。但斐纳先是撒娇，后来拉着他的手臂，说一个女人替他把大门推开了，他倒退了回去。她转向父亲，要他来劝。老人从发呆里醒过来，掏出皮夹，说那他来做犹太人，账单是他付的，就当借给拉斯蒂涅。</p>
+<p>接下来的几分钟，是整本书里高老头最幸福的几分钟。但斐纳扑在他膝上，金黄的头发在他腮帮上厮磨，说天下找不出第二个这样的父亲。他抱得太紧，她叫了一声“你把我掐痛了”。他脸色发白，轻轻去亲刚才掐重了的地方，一面小声说，没有，他没有掐痛她，是她那样叫嚷叫他难受。</p>
+<p>他又凑着她的耳朵说，花的钱还不止这些，得瞒着拉斯蒂涅，免得他生气。吃饭的时候，他躺在女儿脚下，亲她的脚，盯着她的眼睛看了老半天，把脑袋在她衣衫上厮磨，作者说他像一个极年轻极温柔的情人一样风魔。</p>
+<p>就在这样的晚上，但斐纳转过脸，对拉斯蒂涅说了一句话，“我们和父亲在一起，就得整个儿给他。有时的确麻烦得很。”作者随即评了一句，“这句话是一切忘恩负义的根源”，又补上一笔，拉斯蒂涅自己也几次三番妒忌老人，没法责备她。</p>
+<h3 class="marker">花掉的日子补不回来</h3>
+<p>这里就能看出，这本书要分开的是两样东西。一个人在别人生活里的位置，可以靠日子撑着，也可以靠钱撑着。日子是在于西安街的时候，女儿们一早下楼说“爸爸，你早”，他把她们抱在膝上，天天一块儿吃中饭、吃晚饭，他说，那时他是父亲。钱撑着的位置就是另一回事，女儿出嫁以后，他在她们家里，只剩下递过去的东西。他自己讲得很清楚，女儿想要一点装饰品，老妈子告诉了他，他就去买了送她们，“巴望得到些好款待”。</p>
+<p>日子只能一天一天过，补不回来，钱却可以在一个晚上全部交出去。高老头把二十年的日子换成了钱，又把钱一次一次递了出去。前面公爵夫人说的那桩父女同谋，同谋的内容就在这里，他愿意拿钱换位置，她们也愿意收下。</p>
+<p>他自己也在花日子，只是花法不同。他对拉斯蒂涅讲过，天气好的时候，他先问老妈子女儿出不出门，然后去香榭里舍大道上等，车子来了，心就跳起来，看一眼就够了。有一回他等到清早三点，才看见两天没有见面的娜齐，快活得几乎晕过去。这些日子是他一个人过的，女儿只是坐在车里被他看见。</p>
+<p>把阿多阿街那晚再放一遍，每个动作的意思都变了。他瞒着拉斯蒂涅付清账，是在把位置重新买一遍。前一天晚上，他才向拉斯蒂涅提出，想搬进这套屋子六层楼上的一间卧房，说自己老了，离女儿太远。他要的是日子，拿来交换的是钱。按这个读法，但斐纳一边抱着他，一边觉得和他在一起得“整个儿给他”，也就不难理解了，她收下的是钱和好意，日子没有写进这笔交易。</p>
+<p>那晚的结尾也值得看一眼。半夜，但斐纳的车等在门口，她回自己的家，高老头和拉斯蒂涅走回<span class="anchor">伏盖</span>公寓，一路谈着她。但斐纳说，明天是意大利剧院的日子，要拉斯蒂涅来陪她吃饭，高老头马上接话，那他去买楼下的座儿。包厢在楼上，楼上是女儿和她的情人，他自己坐在楼下，看得见她们，够不着她们。</p>
+<p>他自己也在央求。他对她说，只要不时来看他一下，她走一步路就到了，接着叫她答应，“你得答应我”，又叫她把“是的，好爸爸”再说一遍。女儿说了，他还说，“由我的性子，会教你说上一百遍”。一个肯付五千法郎的人，最想买到的是一句话，一个定期上楼来的理由。</p>
+<h3 class="marker">送他的人</h3>
+<p>再往后的事也能放进去。他在床上要的东西很小，要摸一摸女儿的衣衫，抓一把她们的头发，叫的是“来呀，爸爸出门啦”，译者在注里说，这是女儿小时候父亲出门前呼唤她们的亲切话。他喊的是十几年前的日子，那时没有钱，也不用付款。</p>
+<p>送他的人，倒都是和他在同一个屋顶下过过日子的。拉斯蒂涅隔着一道墙住了几个月，皮安训和他轮着守夜，西尔维缝了尸衣，克利斯朵夫替他往两个女儿家送过信，后来一路跟着灵车。这几个人在书里并没有被写成圣人，伏盖太太的账、克利斯朵夫的酒钱都明明白白，可是只有他们一直待在这个人的日子里。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>我的看法</h1>
+<p class="lead">信服的和不同意的。</p>
+<p>被说服的地方，是它的账。每一幕几乎都标着价钱，膳宿费从一千二百法郎降到每月四十五法郎，但斐纳的钱袋里只有七十法郎，<span class="anchor">高老头</span>快断气的时候，<span class="anchor">伏盖</span>太太一边算被单和尸衣的账，一边数着<span class="anchor">拉斯蒂涅</span>付的二百法郎，神气有点高兴，又有点惆怅。这些数字不抒情，读起来比哀叹更硬。</p>
+<p>不同意的地方，是他给老人加的那层光环。书里写他掐痛了但斐纳又慌忙去亲，旁白说，“这个父性基督的面目，只有大画家笔下的耶稣受难的图像可以相比”。可是书自己已经让人看到，他花钱是为了换几句好话，他想搬进拉斯蒂涅屋子的六层楼是为了靠近女儿。作者把他抬到那样高，反倒把自己写出来的东西盖住了一部分。</p>
+<p>最明显的是女儿们。两姊妹的心思几乎全靠她们对别人说的话来交代，几乎没有一场戏让她们单独待着，想一想自己为什么不去。书让读者看见她们做了什么，说了什么，没有让读者看见她们在想什么，所以到最后，她们仍是一对被丈夫和体面逼着走的人，也仍是一对没有被好好问过的人。</p>
+<p>其次是<span class="anchor">伏脱冷</span>。他对拉斯蒂涅讲自己的计划，要去美国南部买一大片地，“此刻我有五万法郎，只够买四十名黑人”，还说那些人“你爱把他们怎办就怎办”。在这段话里，被买的人只是他计划里的一个数目，书没有让任何人对这一点作出反应，拉斯蒂涅听到的只是杀人的那一部分。这是书里很清楚的一处盲点，作者写出了这个人的野心，没有写出这个野心踩在谁身上。</p>
+<p>有一件事会让这个说法站不稳，两个女儿都哭了。但斐纳听说父亲连入殓的尸衣都买不起，跳起来说自己简直是禽兽。娜齐跪在床前，叫着原谅我。如果位置只靠钱撑着，她们没有理由有这样的眼泪。她们哭完，仍旧没有来。但斐纳和丈夫吵到晕了过去，娜齐被伯爵拦在家里，伯爵对拉斯蒂涅说得很直，“我也不让她出门”。</p>
+<p>所以这个区分只回答了一半的问题。它说明高老头为什么没有一个可以回去的位置，没有说明两个哭过的女儿为什么仍旧不来，那一半要靠丈夫的权力和巴黎的价码来补。还有一处靠不住，高老头说倘若他留着家私她们会来，这是一个垂死的人的猜测，书里没有让任何人去试它。它能不能成立，我不知道。</p>
+<p>读法上，第一次读顺着往下看。想直奔高潮的人，可以从下药抓捕那一章读起。</p>
+<div class="facts-boundary"><h3>事实边界</h3><p>1. 本篇由 2026-12-05 旧稿删并改写而成，引语和数字在中文电子版里检索过。</p><p>2. 电子版为傅雷译本。“我的看法”是解读者的判断。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《高老头》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E9%AB%98%E8%80%81%E5%A4%B4#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>

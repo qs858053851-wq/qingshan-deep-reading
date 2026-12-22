@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>洞穴奇案 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   洞穴奇案";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%B4%9E%E7%A9%B4%E5%A5%87%E6%A1%88#catalogue" title="把《洞穴奇案》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">洞穴奇案</div><p class="cover-sub">同一个山洞，为什么判不出一个答案？</p></div>
+<div class="cover-meta"><p><strong>著者</strong>彼得·萨伯</p><p><strong>译者与版本</strong>据中文电子版</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-22 删并改写</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从洞穴到十四份意见</span></a>
+<a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">四根线</span></a>
+<a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">骰子掷下之前</span></a>
+<a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">问得好，答得开放</span></a>
+</div></div>
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<p class="lead">按案情和审判讲。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　五名探险者被困洞中，抽签杀死威特莫尔，吃他活了下来。法院面对这个虚构案子，前后十四份意见各说各话。萨伯借此追问法律条文、目的、同意和法官的位置。</p></div>
+<h3 class="marker">五个人进洞</h3>
+<p>故事发生在虚构的纽卡斯国。纪元4299年5月上旬，五名洞穴探险协会的会员进入中央高原的一个石灰岩洞。他们往深处走的时候，山崩了，巨大的岩石堵住了他们知道的唯一洞口。</p>
+<p>家属报了警，协会总部留着他们出发前写下的洞穴位置，救援队很快赶到。洞口在偏远山区，机器和人都很难运进去。救援持续了三十二天，期间又发生山崩，十名救援人员被埋死。协会自己的钱很快花完，公众捐助和法定拨款又投进去八十万弗里拉，这笔钱在救人成功之前也花光了。</p>
+<p>被困的人只带了勉强够吃的食物，洞里没有动物，也没有植物。第二十天，救援人员才知道他们带了一台袖珍无线电。工程师告诉他们，即使不再发生山崩，打通洞口至少还要十天。他们又和医生通了话，问不吃东西能不能再活十天。医生说，可能性微乎其微。</p>
+<p>无线电安静了八个小时。再接通时，<span class="anchor">威特莫尔</span>代表五个人问医生，如果吃掉其中一个人的血肉，能不能再活十天。医生委员会主席很不情愿，还是给了肯定的答复。威特莫尔又问，<span class="anchor">抽签</span>决定谁被吃掉行不行。在场的医生没有人回答。他问营救组里有没有法官或者政府官员，也没有人回答。他问有没有牧师或者神父，还是没有人出声。</p>
+<p>之后洞里再也没有消息。救援人员以为无线电的电池没电了。获救以后他们才知道，第二十三天，威特莫尔已经被四个同伴杀掉吃了。</p>
+<h3 class="marker">抽签与杀人</h3>
+<p>根据四名被告在法庭上的陈述，吃人的主意是威特莫尔先提的。抽签的主意也是他先提的，他刚好带了一副骰子。四个人一开始不愿意，和医生通过话以后，他们接受了。他们反复讨论怎么掷骰子才算公平，最后同意用掷骰子的方式决定谁死。</p>
+<p>掷骰子之前，威特莫尔宣布撤回约定。他说再等一个星期，也许救援就到了。另外四个人指责他出尔反尔，坚持继续掷。轮到威特莫尔的时候，一名被告替他掷了骰子，并且问他认不认这个结果公平。威特莫尔没有表示异议。骰子对他不利，他就被杀了。</p>
+<p>这一段事实很重要，后面<span class="anchor">十四份意见</span>里，至少有五份要反复回到这里。威特莫尔到底算不算同意，他的撤回算不算数，别人替他掷的骰子算不算公平，这些问题会从不同方向把案子撕开。</p>
+<h3 class="marker">第一场审判</h3>
+<p>四个幸存者获救以后，因为营养不良和晕厥住了院。出院以后，他们被控谋杀威特莫尔。庭审时，陪审团主席刚好是一名律师。他问法庭，陪审团能不能只认定事实，把事实算不算犯罪交给法官。检察官、被告律师和法庭都同意了。</p>
+<p>陪审团认定，四个被告确实故意杀死了威特莫尔。按照当时的法律，任何人故意剥夺他人的生命，都必须判处死刑。初审法官判四人绞刑，没有减刑的余地。陪审团解散以后，成员们一起向首席行政长官请愿，请求减到六个月监禁。初审法官也提出了同样的请求。首席行政长官没有回应，他在等上诉法院。</p>
+<p>案子到了纽卡斯国最高法院。Lon Fuller写了五份意见。特鲁派尼说，法律写得很清楚，有罪，但他建议法官们一起去请求行政长官赦免。福斯特说，案发时四个人不在法律管辖之内，应该无罪。唐丁说，他两边都说服不了自己，宣布回避。基恩说，法官的职责就是照着法律条文判，有罪。汉迪说，法律是为人服务的，九成公众希望宽恕，应该无罪。</p>
+<h3 class="marker">五十年后的再审</h3>
+<p>第二部分发生在4350年。一个独居在西部荒野的老人被警方抓住，他被控五十年前犯有谋杀罪。他没有否认自己和四个朋友杀了一个人，但他不承认那是谋杀。他说自己就是当年被困在山洞里的第五个探险者，当年从救援营地逃走了。</p>
+<p>五十年前那四个同伴受审时，没有一个人提到还有第五个幸存者。现在这个老人说，他就是那个被留下的人。案子又一次到了最高法院。这一次，萨伯写了九份意见。</p>
+<p>四份有罪，四份无罪，一份回避。还是没有多数。初审判决再次维持，第五个幸存者也判绞刑，执行日期定在4350年4月3日上午六点。</p>
+<p>两个案子，两次平局，十四份意见。书里没有给一个标准答案。<span class="anchor">富勒</span>和萨伯都在序言里说，他们要的是让读者自己判断。</p>
+<p>这本书的写法像法庭记录，骨子里却是一场关于法律是什么的辩论。法律条文写得很清楚，为什么还会有十四种读法。法官到底应不应该看民意。一个人的同意能不能被别人替代。多数人决定的公平程序，能不能把一个不愿意的人绑进去。这些问题没有随着故事结束而结束。</p>
+<h3 class="marker">事实怎样被安排</h3>
+<p>十名救援人员死了。这是福斯特手里最重的一块石头。为了救五个人，地面上的人明知山崩还会死人，还是把十个人送上去。如果说牺牲十个人救五个人是合适的，为什么四个人牺牲一个人救自己就一定是谋杀。这个问题在书里被反复提起，伯纳姆、塔利、海伦都回答过，答案各不相同。</p>
+<p>但十名救援人员是意外死的，不是被故意杀死的。塔利抓住这一点，说那是一场事故，并非交易。福斯特则把两件事放在一起，问我们为什么对远处的十条命那么宽容，对洞里的那条命那么严厉。同一件事实，两种读法，都能自圆其说。</p>
+<p>威特莫尔撤回同意，也是这样的双刃事实。戈德说，撤回就是撤回，后面替他掷骰子不能算同意。塔利说，抽签的公平并不取决于每个人同意。它取决于风险被平均分配。斯普林汉姆说，被害人的同意本来就不能成为谋杀罪的抗辩，所以撤不撤回都不重要。三个人都在这一个动作上做文章，方向完全相反。</p>
+<p>还有那台无线电。汉迪说，洞里的人问过法律，法律没有回答。邦德说，电池后来证明还有电，所以他们并没有被迫沉默，他们自己关掉了无线电。同一台机器，它既是求救的工具，也是脱离法律的证据。</p>
+<h3 class="marker">法官带着旧案来</h3>
+<p>福斯特带的是斯特莫尔案。一个人把车停在禁停区超过两小时，本来有罪，但街道被一场他没有参加、也无法预料的政治游行堵住了，法院撤销了判决。福斯特说，这就是法律字面和法律目的之间的缝隙。基恩带的是费勒案。一个法令里的“不”字放错了位置，法院把它放回该放的地方。基恩说，这是纠正明显的印刷错误，不能拿来改写法律。</p>
+<p>唐丁带的是沃尔金案。一个人因为饥饿偷了一块面包，法院不认饥饿是抗辩。唐丁问，如果饥饿不能成为偷面包的理由，怎么能成为杀人吃人的理由。斯普林汉姆也带沃尔金案，但他把案子拆开，说沃尔金还有别的选择，洞里的人没有。海伦更直接，她说沃尔金案本身就是错的，应该推翻。</p>
+<p>帕里案讲自我防卫，斯坎普案讲报复，梅克欧沃尔案讲改造。三个案子代表三种刑罚目的，谁都能从中抽出一根对自己有利的线。伯纳姆说，正因为目的不清楚，法官才不能自己替立法者挑一个。斯普林汉姆说，正因为目的不清楚，才要看哪一个目的能解释眼前这个案子。</p>
+<h3 class="marker">九份意见各有切法</h3>
+<p>富勒写了五份，已经把几种最基本的立场用完了。萨伯要续写九份，难度不小。他的办法是把二十世纪后半叶的法律争论一件一件搬进洞里。</p>
+<p>伯纳姆守的是一条很硬的界线。法律和道德在立法机关那里可以手拉手，到了法官这里必须分开。法官不向人民负责，也不该拿自己的道德观去改法律。这个立场有它的力量，尤其在多元社会里，谁也不能保证自己的正义观就是所有人的正义观。</p>
+<p>斯普林汉姆把希望放在目的上。法律条文的意思要靠目的来定，故意的意思要靠紧急避难来定。一个人为了活命杀了人，他当然知道自己杀了人，但他没有法律意义上的犯罪意图。这个区分很细，细到可以决定生死。</p>
+<p>塔利干脆算账。五个人活下来，好过六个人全死。海伦换了一个角度，她问一个人在刀架在脖子上时做出的选择算不算同意。特朗派特拒绝算账，生命没有价格，不能拿一个换五个。戈德回到威特莫尔的那个动作，他撤回了同意，后面的事就不一样了。弗兰克问的是自己，如果我在洞里，我会不会也这么做。雷肯关心后果，不罚他们，以后的人就会学着做。邦德最后说，这个案子太难，法律给不出唯一答案。</p>
+<p>九个人，九种切法。萨伯并没有要让读者挑一个最喜欢的。他要让读者看到，每一种切法都有代价，也都会漏掉一些东西。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<p class="lead">条文、目的、同意和法官的位置。</p>
+<h3 class="marker">条文写的是什么</h3>
+<p>纽卡斯国刑法<span class="anchor">第十二条A款</span>写得很短。“任何人故意剥夺了他人的生命都必须被判处死刑。”短句有短句的好处，谁都能读懂。短句也有短句的坏处，每一个词都可以被拉开。</p>
+<p>特鲁派尼和基恩抓住的是“故意”和“剥夺”这两个词。四个人讨论了几个小时，选了<span class="anchor">抽签</span>的办法，知道被选中的人会死，还是把骰子掷了下去。这就是故意。法律没有写例外，法官就不能自己造一个例外。基恩把话说得很明白，“从立法至上原则引申出来的是法官有义务忠实适用法律条文”。</p>
+<p>福斯特抓住的是同一个句子的目的。他说，法律不能只看表面。“一个人可以违反法律的表面规定而不违反法律本身。”自我防卫杀人也违反字面，法律却承认它。为什么。因为法律的目的不是让人在被人杀死的时候还要先查书。同样，洞里的人面对的是饿死，法律的目的也不该管到他们头上。</p>
+<h3 class="marker">法律想达到什么</h3>
+<p>如果法律的目的不止一个，字面就无法单独决定案子。书里至少摆出三个目的。帕里案说，刑罚是为了威慑。斯坎普案说，刑罚是为了给报复本能一个出口。梅克欧沃尔案说，刑罚是为了改造犯罪人。</p>
+<p>三个目的，三种结论。威慑论会问，判四个人死刑，能不能吓住以后被困山洞的人。斯普林汉姆说不能，人在快饿死的时候不会算这个账。报复论会问，社会是不是需要这四条命来平息愤怒。特朗派特说，真正的报复是确认生命的价值，并非杀人。改造论会问，这四个人需要改造吗。斯普林汉姆说，他们在最坏的环境里保持了克制，没有什么邪恶人格需要矫正。</p>
+<p>目的论还有一个更麻烦的地方。目的并没有写在法律条文里。它是法官从条文、判例、历史里推出来的。推出来的东西，别人也可以推出别的。伯纳姆正是抓住这一点，说既然目的不清楚，法官就不该假装自己知道立法者想要什么，只该按字面办。</p>
+<h3 class="marker">同意能走多远</h3>
+<p>这个案子里，同意出现了三次。第一次是<span class="anchor">威特莫尔</span>提议抽签，大家同意。第二次是威特莫尔撤回，另外四个人不同意他撤回。第三次是别人替他掷骰子，问他认不认，他没有说话。</p>
+<p>戈德把三次拆得很细。第一次同意是真的，第二次撤回也是真的，第三次沉默不是同意。她说，同意可以撤回，撤回不需要理由。一个人吃了晚饭，不等于同意上床。一个人先前答应过抽签，不等于他输了以后不能反悔。这个类比很刺人，但它把“同意”从一个一次性的动作，变成了一个可以随时收回的关系。</p>
+<p>塔利走的是另一条路。他说，抽签的公平并不取决于每个人都同意。它取决于每个人承担同样的风险。威特莫尔撤回了，另外四个人把他算进去，是维护抽签的公平。如果不算他，剩下的人风险变大，一个接一个退出，抽签就散了。</p>
+<h3 class="marker">法官坐在什么位置</h3>
+<p>汉迪把法官的位置说得很低。他说，“这是一个涉及人类智慧在现实社会中如何实践的问题，与抽象的理论无关”。法官不该躲在条文后面，应该像一个好的行政官员，看看老百姓怎么想，看看九成民意，然后做一个让人能接受的判决。</p>
+<p>伯纳姆把法官的位置说得很高，也很窄。法官不是立法者，不能替人民做道德决定。人民通过立法机关表达意志，法官的任务是把那个意志适用到案子上。法官可以不同意法律，但不能因为不同意就不适用。雷肯更硬，他说法官连同情都不该有，法律的首要功能是保护公民免受犯罪侵害，严惩才能威慑。</p>
+<p>弗兰克把法官的位置拉回到人。他说，如果我在洞里，我也会参加抽签，也会吃人。既然我不能谴责一个做了我也会做的事的人，我就不能判他有罪。这个说法不像法律，像良心。但它问了一个真问题。法官凭什么把自己放在被告之上。</p>
+<h3 class="marker">一个词为什么会分裂</h3>
+<p>如果“故意”只指知道自己在做什么，那四个人当然故意。他们讨论了几个小时，知道骰子会选出一个死人，还是掷了。如果它只指想要那个人死，那就不一定。他们想要的是自己活，不是威特莫尔死。威特莫尔死是抽签的结果，不是他们的目的。</p>
+<p>因为法律用一般的话管具体的事。立法者写条文的时候，不可能把每一种情况都写进去。他写任何人故意剥夺他人生命，是为了管住大多数情况。大多数情况里，“故意”和“想要”是重合的。一个人拿刀捅别人，他想要那个人死，也知道自己在做什么。</p>
+<p>洞里的情况是少数。它把知道自己在做什么和想要那个人死分开了。四个人知道自己在杀人，但他们不想要威特莫尔死，他们想要自己活。这时候，“故意”这个词就不够用了。</p>
+<p>有人会说，那就看法律的目的。法律禁止杀人，是为了让人不敢杀人。四个人在洞里快饿死了，死刑吓不住他们。所以法律的目的管不到他们。</p>
+<p>这个推理很顺，但它假定法律只有一个目的。书里马上摆出三个。威慑，报复，改造。三个目的都说得通，三个目的指向不同的判决。</p>
+<p>更麻烦的是，目的并没有从天上掉下来。它是法官从条文、判例、历史、常识里推出来的。法官推的时候，已经带着自己的价值观。伯纳姆说，这就是为什么不能靠目的，因为目的会变成法官自己的目的。斯普林汉姆说，不靠目的，字面就会变成法官自己的字面。两个人都在防对方，结果谁也防不住。</p>
+<p>因为立法者不是一个人。书里写得很清楚，立法机关里有一半人可能根本没想过山洞里的情况。他们投票的时候，想的是选区、党派、游说、交易。把他们的意图说成一个统一的“目的”，本身就是一种虚构。</p>
+<h3 class="marker">问到不能再问</h3>
+<p>就算立法者只有一个人，他的目的也可能变。他今天想威慑，明天想报复，后天想改造。法律条文留下来了，目的却在飘。法官要适用法律，就得替这个飘着的目的找一个落点。</p>
+<p>书里的法官给了不同的答案。伯纳姆说，因为人民通过立法机关表达了意志，法官必须尊重那个意志。福斯特说，因为法律建立在人们可以共存的契约上，共存不可能时，契约就暂停。戈德说，因为我们承诺过遵守法律，承诺可以是默示的。邦德说，因为法律本来就是不确定的，法官的自由裁量不可避免。</p>
+<p>这个停顿很重要。它告诉我们，法律没有一套从原则到规则的完整推导。它的边界由人划，划到哪里，哪里就是法律。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<p class="lead">同意能不能撤回。</p>
+<h3 class="marker">洞里的几分钟</h3>
+<p>洞里的第二十三天，五个人已经饿到极限。无线电里，医生告诉他们，不吃东西再活十天，可能性微乎其微。他们问，吃掉一个人能不能再活十天。医生说能。他们问，<span class="anchor">抽签</span>决定谁被吃行不行。医生不说话，法官不说话，牧师也不说话。</p>
+<p>于是他们自己定规矩。<span class="anchor">威特莫尔</span>带来一副骰子，他提议抽签，大家同意。他们花了很长时间讨论怎么掷才算公平，讨论了数学，讨论了每个人被选中的概率。事情本来可以这样走下去。五个人，一副骰子，听天由命。</p>
+<p>然后威特莫尔说，再等一周。他撤回了。另外四个人不愿意。他们说他出尔反尔，说他已经答应了，说现在不能退。他们继续掷。轮到他，一个被告替他掷了骰子，问他认不认这个结果公平。他没有说话。骰子对他不利。他被杀了，被吃了。</p>
+<p>先按最自然的想法走一遍。他先同意，后来反悔，别人还是按原计划办。这听起来不讲情面，但也不是完全没道理。大家一起困在洞里，一起挨饿，一起商量出一个办法。你不能在轮到自己的时候说退出。你退出了，剩下的人风险更大，一个接一个退，抽签就散了。所以另外四个人说，你不能退。这个说法有它的道理。</p>
+<p>这个想法还有一个更硬的版本。抽签是公平的，公平的程序不需要每个人都同意。只要每个人都有同样的机会被选中，结果就是公平的。威特莫尔被选中，与强弱无关，与针对无关。是骰子选中了他。骰子没有偏心。既然程序公平，他就不能抱怨。</p>
+<p>可是，这个想法有一个地方对不上。他撤回的时间点，在掷骰子之前。他并没有在掷输以后反悔。他在风险还没有分配的时候就退出了。这两件事差别很大。掷输了才反悔，是作弊。掷之前退出，是我不想参加。前者破坏规则，后者只是退出规则。</p>
+<p>退出规则当然有代价。他退出以后，剩下的人被选中的概率从五分之一变成四分之一。他如果什么都不付出，就分享别人用命换来的食物，那也不公平。可是，这个代价可以谈。他可以少吃一点，可以承诺不分享，可以等别人吃完再决定。这些都不是不可能的。另外四个人没有谈，他们直接替他把骰子掷了。</p>
+<p>这里需要引进一个区分。同意可以是一张一次性的票，也可以是一段可以随时结束的关系。前一种同意，只要第一次点了头，后面就都算数。后一种同意，每一次都需要对方还在场，还需要对方有能力说不，还需要对方说不的时候，别人会停下来。</p>
+<p>真正的同意，至少有三个条件。第一，他知道自己在同意什么。第二，他有能力说不。第三，他说了不以后，别人会停下来。第三个条件最容易被忽略，也最重要。如果一个人说不了以后，别人还可以替他掷骰子，那他的同意从一开始就是空的。他并没有在同意。他是在被通知。</p>
+<p>威特莫尔三个条件都满足了前两个。他知道抽签意味着什么，他有能力说不，他也说了不。第三个条件没有满足。他说了不，别人没有停。他们继续掷，替他掷，问他认不认。他们并没有在执行他的同意。他们在执行自己的决定。</p>
+<p>这样看，骰子的公平反而变成了一件更冷的事。它证明四个人知道自己在做什么。他们并没有一时冲动。他们讨论了数学，计算了概率，设计了程序。他们把一个不愿意的人拉进程序，然后用程序的结果告诉他，这是公平的。程序越精致，越显得他们清楚自己在做什么。</p>
+<p>戈德在书里说，这四个人的位置不像强奸受害者，倒像强奸犯。这个类比很刺人，但它抓住了一个东西。强奸的核心并不在性。它是一个人被另一个人当成了工具。威特莫尔被当成什么。他被当成食物，一个可以补充热量的身体。四个人需要他死，才能活下去，于是他被当成了一个数字。没有人把他当成一个同意的人。他被当成了一个被使用的人。</p>
+<p>有人会反驳，照你这么说，自我防卫也不成立，因为侵犯者没有同意。这个反驳不成立。自我防卫的正当性，不来自侵犯者的同意，来自侵犯者先动手。侵犯者威胁了别人的生命，别人反击，这是另一回事。威特莫尔没有先动手。他没有威胁任何人。他只是一个不愿意参加抽签的人。</p>
+<p>还有人会反驳，一个人昏迷了，不能同意，医生给他做手术，这也不需要同意。这个反驳也不成立。医生做手术，是为了救那个昏迷的人，法律预设一个理性的人在那种情况下会同意。威特莫尔没有昏迷。他清醒地说了不。他的不同意是明确的，所以不能用理性人会同意来替代。</p>
+<p>这两个反驳告诉我们，同意不是所有事情的通行证。有些时候，同意缺席，事情也可以做。救命的手术可以，自我防卫也可以。一个孩子在父母不在时被送进医院，同样不需要父母当场签字。这些例外的共同点是，当事人没有能力同意，或者当事人先威胁了别人。威特莫尔不属于这两种。他有能力，也没有威胁别人。他的不同意是有效的。</p>
+<p>同意论证也有它管不到的地方。如果五个人都困在洞里，没有人能同意，也没有人能说不，那怎么办。如果两个人都快死了，只有一个人能活，没有第三方，没有程序，怎么办。如果一个人说，我不同意，但我知道我不同意大家都会死，我仍然不同意，这时候，别人能不能杀他。</p>
+<p>这就是这本书最诚实的地方。它没有假装同意可以解决一切。它只是把同意放回它该在的位置。在一个有人说不的案子里，同意是第一道门。有人说不，门就关上了。你不能从窗户爬进去，然后说，反正结果公平。</p>
+<p>回到洞里那几分钟。威特莫尔说，再等一周。另外四个人听见了。他们可以等，可以谈，可以想别的办法。他们没有。他们继续掷。这个动作，比骰子的结果更重要。它告诉我们，在他们心里，威特莫尔的“不”不算数。一个“不”不算数的人，已经被当成死人了。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>我的看法</h1>
+<p class="lead">信服的和保留的。</p>
+<p>我被伯纳姆说服了一半。法官确实不该把自己的道德观当成法律，尤其在多元社会里，谁也不能保证自己的正义就是所有人的正义。但我不同意他把法律说成一条清楚的线。法律条文并没有一条清楚的线。它是一片需要解释的地带。法官不解释，也得解释。</p>
+<p>我被弗兰克打动，但我不愿意让同情成为唯一的法官。同情能让我们看到被告的处境，但同情也能让我们忽略被害人的处境。<span class="anchor">威特莫尔</span>在这本书里最容易被忘掉，因为他死了，不会说话。一个好的判决，应该同时看见活人和死人。</p>
+<p>我认为戈德的同意论证是全书最有力的一击。她说威特莫尔撤回了同意，后面的事就不一样了。这个论证不能解决所有问题，比如没有人能同意的时候怎么办。但它至少守住了一条底线，一个人不愿意，别人不能替他愿意。</p>
+<p>我不喜欢这本书的地方，是它有时候太像一场智力游戏。十四个人轮流上场，每个人都很聪明，每个人都能自圆其说。真实的法律不是这样。真实的法律里有疲惫的法官，有害怕的陪审员，有只想早点结案的检察官。这本书把这些人滤掉了，留下的是纯粹的理由。纯粹的理由很好看，但它不是全部。</p>
+<p>这本书的舞台是虚构的纽卡斯国，法律体系被简化成一条法典、几个判例、一个最高法院。简化有简化的好处，它把问题集中在法律推理上。简化也有简化的代价，它把很多现实里的东西挡在门外。</p>
+<p>四个被告的家人，书里一个字都没有。四个人被处死以后，他们的妻子、孩子、父母怎么活，没有人交代。威特莫尔的家人也一样。他被吃掉，他的父母、妻子、孩子是什么感受，书里没有写。这些空白并不说明作者粗心。它们是思想实验的代价。它要的是法律问题，不是伦理剧。</p>
+<p>这本书最厉害的地方，是它让每一个急着站队的人，在站队之前先停一下。你同情四个人，翻两页，威特莫尔的撤回摆在你面前。你决定坚持法律，十个救援人员的死又摆在你面前。等你觉得自己已经想清楚，五个人活下来和六个人死掉的算术还会再拦你一次。</p>
+<p>读法上，先读案情和<span class="anchor">富勒</span>的五份意见，再读后来的九份。想要现实法律结论的读者会失望。</p>
+<div class="facts-boundary"><h3>事实边界</h3><p>1. 本篇由 2026-10-22 旧稿删并改写而成，引语和数字在中文电子版里检索过。</p><p>2. 案件与纽卡斯国均为虚构。“我的看法”是解读者的判断。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《洞穴奇案》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%B4%9E%E7%A9%B4%E5%A5%87%E6%A1%88#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>

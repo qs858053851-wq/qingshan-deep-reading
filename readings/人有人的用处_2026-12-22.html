@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>人有人的用处 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   人有人的用处";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E4%BA%BA%E6%9C%89%E4%BA%BA%E7%9A%84%E7%94%A8%E5%A4%84#catalogue" title="把《人有人的用处》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">人有人的用处</div><p class="cover-sub">机器越来越能干，人用来做什么？</p></div>
+<div class="cover-meta"><p><strong>著者</strong>诺伯特·维纳</p><p><strong>译者与版本</strong>据中文电子版</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-22 删并改写</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从布朗运动到通牒</span></a>
+<a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">控制靠反馈，秩序要付代价</span></a>
+<a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">麦克斯韦妖和流水线</span></a>
+<a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">判断力强，细节要留神</span></a>
+</div></div>
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<p class="lead">按章节推进。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　维纳从熵、反馈和通讯讲起，说明机器和生物怎样靠消息控制自己。他最担心的是把人当成固定零件使用。人值得尊重，在于能学习、能改写自己。</p></div>
+<h3 class="marker">一趟行程</h3>
+<p>1950 年，控制论这个词问世两年之后，维纳（Norbert Wiener）把麻省理工学院那套关于消息与控制的讲法写成了给普通读者看的一本书。序言先换地基。吉布斯在纽哈文做统计力学，玻雷耳与勒贝格在巴黎做量度论与积分理论，他说这两条线在 1920 年以前未曾有成效地结合起来，而他自称是把勒贝格积分用到布朗运动问题上的第一人。他顺手给这段学术史下了判词，二十世纪物理学的第一次大革命应当归功于吉布斯。他给全书定的任务是，我们只能通过消息的研究和社会通讯设备的研究来理解社会。</p>
+<p>书名里的新词取自希腊字 Kubernetes，意思是舵手，维纳后来发现安培在十九世纪初已经把它用到政治科学上。新词要处理的核心概念是<span class="anchor">反馈</span>，他给的判据是，控制的依据取自机器的实际演绩，而不取自预期演绩。这个判据有性命后果。操纵电梯时只打开栅门不够，命令必须让电梯恰好在那一刻到达门前，否则乘客会踏进空阱。大炮在冻住或掺进沙子时回答命令就滞后，补救办法是记下滞后程度再补一个推进。去拿雪茄的时候他不知道自己用了哪几块肌肉，他只让「尚未取得雪茄」这个效果去改写命令。</p>
+<h3 class="marker">熵和进步</h3>
+<p>第二章进物理，也进账本。一只气体容器，两道小门，两根导管，一台热机，门上各站一个能按分子速度开关门的妖，一个只放高速分子，另一个只放低速分子，容器就分成热的一半与冷的一半，造出不违反第一定律却违反第二定律的第二种永动机。十九世纪的物理学认为信息的取得不付任何代价，二十世纪要求妖先有一双眼睛，光必须击中粒子才能指示位置，所以气体与光一旦处于平衡状态，妖就是一个瞎子，瞎到跟气室里根本没有光一样。更基本的一层是光按量子辐射，没有能量的一定损耗，信息就不能传递。</p>
+<p>他同时留了宇宙论的底牌，我们都是这个在劫难逃的星球上的失事船只中的旅客。</p>
+<h3 class="marker">蚂蚁和人</h3>
+<p>第三章拿两种生命作对比。昆虫走的是甲壳质外骨骼这条路，那是一种和赛璐珞很接近的致密死组织，等于一件紧身衣，生长只能靠脱皮，而变形太彻底，留不下经久的纪录。呼吸更致命，昆虫靠枝状气管直接向需氧组织送气，扩散时间随管长的平方变化，超过某一尺寸就低于生存点。昆虫很像那种把全部指令预先陈述在程序带上的计算机。法西斯主义者渴望拿<span class="anchor">蚂蚁</span>社会当模型来建国，维纳说这是对蚂蚁和人二者的严重误解。</p>
+<p>人这一头走的是反方向，成年人在头形、体形和骨骼上比成年类人猿更接近刚生下来的类人猿，他在动物中就是永远长不大的彼得·潘；老鼠可活三年，三个月后就开始生殖，这是十二与一之比，而人不到二十一岁不算成年，做学生的时间占了正常寿命的百分之四十。<span class="anchor">学习</span>与简单反馈的分别有个现成例子，霍尔墨斯《单马车》里那辆车用了一百年，车轮、车顶、车杠、座位没有任何一处比别处磨损更多，而自动电话接线对经常的传呼户太少、对不经常的传呼户太多，荷兰菲力普电灯公司靠记录过去的通话重新分配服务度。</p>
+<h3 class="marker">语言与消息</h3>
+<p>第四章把语言拆成三个阶段，语音学阶段在耳与内耳那一级，语义学阶段靠记忆与神经元丛里的抽象探测器，行为阶段才进入行动。每一级都掉一部分信息量，语音语言到达接收器时的信息量小于原先送出的量，而这个递减是热力学第二定律的必然结论。黑猩猩在小猩猩时期智力不输小孩，养在人的家庭里受一两年言语训练仍然不会说话，障碍在语义阶段。他判出言语不是天赋的，言语能力才是天赋的。语言能传多远也划定国家的边界，波斯大帝国靠皇家大道与沿线驿站传送诏书，罗马大帝国靠筑路。第五章把人本身也归进消息一类。</p>
+<p>体温升或降一度就得当心，升或降十度肯定要死，血液里的盐分与荷尔蒙都由抗拒变化的机制调节，这个机制叫稳态，靠的是负反馈，而保持住的是模式，他的原话是我们无非是川流不息的江河中的漩涡。用电报输送一个人于是成了可以讨论的题目，他也给出了做不到的理由，要保证消息有效，传送量至少不低于一整套《大英百科全书》的信息。</p>
+<h3 class="marker">从法庭到通牒</h3>
+<p>第六章的定义下得极硬，法律是对通讯和通讯形式之一即语言的道德控制，最严重的一处在印第安人身上，狩猎民族只承认特定地区的狩猎权，白人认为取得的却是地产所有权。第七章从麦卡锡与保密入手，说那种谨防泄密的状态只能用文艺复兴时期的威尼斯来比拟，其机构还扩张到国家下令暗杀侨居国外的工匠。保密那笔账算得最清楚，维纳负责的一类积分方程同时出现在三个彼此无关的军事计划里，同一个发现被做了三次，耽误半年到一年。第八章转到内部腐蚀，通讯工具越来越贵，小报刊与地方编辑的讲坛消失了。</p>
+<p>第九章的材料最密。最早受牛顿精神影响的两个领域是航海术与钟表制造术，经度只能靠地方时与标准时比较，于是必须带上按格林尼治校准的时计；蒸汽机的第一个形式是简陋的纽可门机，最先用它的地方是矿井抽水，那里最坏的情况靠奴隶劳动，新西班牙的银矿就是奴隶在做。计算机这条线，伯贝奇十九世纪初就有惊人的现代观念，卡在齿轮需要的动力上，布希用机械转矩放大器绕了过去。</p>
+<p>第十章给出几件实物，飞蛾与臭虫是维纳和同事做出来的趋光与避光三轮小车，过载时按向性方向振荡着觅光，与小脑受伤引起的目的震颤极为类似；听觉手套把五个频带分别送到大拇指和其余四个指头，最好的结果是十二个单字、八十次随机重复、六次错误。1948 年 12 月的巴黎《世界》上，多明我会修士杜巴勒评论《控制论》时设想出一部政府管理机器，维纳的反问是，只有两个条件能保证人事问题在数学意义上稳定，要么广大博弈者愚蠢无知、听任一位精明的博弈者愚弄，要么有人自愿把决定权交给少数拥有特权的人。</p>
+<p>摩尼教的恶魔是敌手，会为自己的捣蛋策略保密，奥古斯丁的恶魔自身不是一种力量，它只是我们弱点的量度。真正会把人碾碎的，是那些把人当齿轮、杠杆和连杆来用的组织，维纳的判词是作为机器的一个元件来利用的东西，事实上就是机器的一个元件。末句是时已近矣，善恶抉择之机已经迫在眉睫了。</p>
+<h3 class="marker">社会也是通讯系统</h3>
+<p>第三步走得更远，他直接把社会形态读成通讯结构的差异。爱斯基摩那一类社会没有领袖制度，成员之间的从属关系不显著，团体基础只是在气候与食物供应的特别条件下求生存的共同愿望。印度社会分成许多阶层，两个人之间的通讯手段受到门第与社会地位的严格限制。专制君主统治的社会里，两个臣民之间的每一关系都从属于君臣关系。还有领主与农奴构成的等级制封建社会。这四种对照共用同一个变量，谁跟谁之间可以直接传递消息。</p>
+<p>历史这一头他也给了可查的链路，波斯帝国的心脏是皇家大道与沿线驿站，罗马大帝国之所以能建立，只因为罗马筑路技术进步，这些道路不仅调动军团，也传送御诏。再往后，飞机和无线电让统治者的话可以传到地球每个角落，他由此主张世界国家不可避免。</p>
+<p>第一，假如信息可以无损地贮存与传输，那么信息不可商品化、保密终将失败、科学秘密只是时间问题这三条结论全部要改写。第二，自动化的时间表挂在政治变量上，他自己写明，若无剧烈政治变动或另一次大战，新机器需要一到二十年才能占据应有的地位，若与大国开战而急需大量步兵，这个时间很难超过两年。这套时间表里没有技术成熟度这一项，它是关于战争的预测。第三，机器能否统治人类这件事会向两端翻转，若个体差异大到无法统计，机器算不出来；若差异被抹平到零，机器就能算，而且算出的是一个比地狱还要坏的世界。</p>
+<p>第四，若自然界真的是有意欺骗的敌人，那么科学家就得改用警察与侦探的办法，得浪费许多时间去破获无中生有的阴谋，他那套建立在诚实对手之上的科学方法论立刻作废。第五，若一个体制要求科学家保持思想的一致性，科学必然瘫痪，这条外推不分左右。</p>
+</div>
+<div class="section" id="layer02" style="page-break-before:always">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<p class="lead">几条主线。</p>
+<h3 class="marker">秩序要用能量买</h3>
+<p>这根线管的是一件事，任何局部秩序都在逆着总趋势动用一笔能量预算。<span class="anchor">麦克斯韦</span>妖的门为什么开不成，因为分辨快慢本身要花能量，而能量的来源只能在系统之外，也就是那个温度好几千度的太阳。这解释了为什么生命是罕见现象而不是常态，也解释了为什么地球上可以一边总熵增加，一边长出树、长出人。验证案例是他自己的生理学陈述，人的体温维持在华氏九十八点六度，升或降一度就得注意，升或降十度肯定要死，血液里的氧、二氧化碳、盐分与荷尔蒙都靠抗拒变化的机制调节。</p>
+<p>这个案例把组织落成可读数的偏差范围，一旦超出范围，负<span class="anchor">反馈</span>就守不住模式，而模式才是这个个体的同一性，他自己把它写成了川流不息的江河中的漩涡。</p>
+<h3 class="marker">修正过头会摇起来</h3>
+<p>这根线管的是自我修正本身会不会翻车。反馈的判据是控制的依据取自实际演绩，而不取自预期演绩，这条判据在电梯门、瓦特调速器和船舶舵机上都能指认，但维纳反复提醒它不是万灵药。大炮的推进过猛，炮弹越过目标，需要一系列振荡才能拉回，而振荡可能愈来愈大。真正把这件事做成实物的是飞蛾与臭虫那辆三轮小车，车上两个向前的光电管一左一右，桥的输出不可逆，经可调节放大器通向伺服电动机去调电位计接头，另一接头由第二个伺服电动机调，同时推动操纵前轮的杠杆。</p>
+<p>放大倍数增加而过载时，小车按向性方向来回振荡着觅光或避光，而且振荡愈来愈大，与小脑受伤引起的目的震颤极为类似。这个案例的价值在于它的双向，临床现象给了机器模型，机器模型又回到医院去训练军医，这对实物后来就叫飞蛾与臭虫。</p>
+<h3 class="marker">消息会一路衰减</h3>
+<p>这根线管的是消息为什么保不住。本底噪声与运载电流的电子分立性有关，这是物理层的衰减；语言的三阶段是工程层的衰减，从语音学到语义学到行为，每一级剩下的信息量都比上一级少，维纳把这个事实判为热力学第二定律的必然结论。同一根线在法庭上有一个恶意版本，民事案件至少有三方面参加，原告、被告，以及由审判官和陪审员代表的法律体系，这是十足的冯·诺意曼意义下的博弈，对方的律师不同于自然界，他能设法把混乱引进他所反对的那一方的消息中去，而且是有意识地这样做。</p>
+<p>最贵的一次验证发生在保密体制里，同一类积分方程至少出现在三个彼此完全无关的军事计划里，三方保密程度与地点都不同，无法互相告知，于是同一个发现被重复做了三次，耽误大约半年到一年。他由此得出对于人脑说来没有马奇诺防线。</p>
+<p>这根线管的是外推的上限。沙拉托加那场败仗说明双向通讯程序价值很高，但它同时也说明社会通讯里每一环都有一个人在判断，而不只有一根导线在传信号。印第安人的土地协定把限度顶到最硬，双方对「权利」这个词编码不同，狩猎权对地产所有权，于是即使协议在形式上自愿，貌似公平的东西也不可能存在。</p>
+<p>杜巴勒设想的政府管理机器把这条线推到尽头，维纳的回答极其克制，他说这种机器自身不会兴风作浪，真正危险是被某人或某一伙人用来增强对其余人类的控制，或者政治领导人干脆不用机器，直接用一种简陋得像机器制订出来的政治技术来统治人民。他把稳定条件压缩成两条，一条是群众愚蠢无知、受一位精明的博弈者愚弄，另一条是有人自愿把决定权交给少数拥有任意特权者。1948 年美国大选与盖洛普民意测验的低命中率，被他拿来当作预测不稳定的例证，而这个失手恰好说明个体差异并没有消失。</p>
+<h3 class="marker">学会和照做</h3>
+<p>从电梯那道栅门问起。栅门打开是一个动作，命令发出去之后电梯有没有到是另一件事。如果开门的机关只认「我发过开门的命令」，乘客就会踏进空阱。要让命令站得住，发出命令的一方必须拿到关于结果的消息，这就是维纳给反馈下的定义。这一步的代价是通道，命令要传下去，结果要传回来。大炮的滞后与过猛推进说明同一个通道还会带来第二种麻烦，回话太迟，修正就会落在已经过时的位置。控制变成了通讯，它留下的疑问是，如果给机器下命令和给人下命令真的没有本质区别，人凭什么特殊。</p>
+<p>区别出现在被改的东西上。大炮的反馈元件改的是一个动作，补一个推进量。自动电话接线那件事改的是另一层，接线过程本来无法区分经常的传呼户和不经常的传呼户，对前者太少，对后者太多，荷兰菲力普电灯公司把过去的通话记录下来，据此重新分配服务度。维纳说这里用的是罗素所讲的高级逻辑类型的反馈，被改动的是操作的一般方法和演绩模式，单个动作那一级不在其中。他把这一层叫<span class="anchor">学习</span>。</p>
+<p>同样的分层出现在动物身上，巴甫洛夫的狗本来对与食物无关的声音没有唾液反应，进食时反复出现之后，声音单独出现就足以引起分泌；畜牧场用一两根细的、通高压电的导线代替牢固线网，牲畜被电过一两次以后自己就不碰了。维纳把这说成程序带中的变化。这一步留下的问题是，程序带是谁写上去的。</p>
+<p>两种生命的分别就在这一步定下来。昆虫的程序带在出生前就写完了，它很像那种把全部指令都陈述在纸带上的计算机，几乎没有反馈机制来帮它在不确定的未来中采取行动，所以它的本事大不大，基本由尺寸和遗传决定。人的程序带是边活边写的，而且写的时间长得离谱。</p>
+<p>成年人在头发、头形、体形、骨骼和肌肉上比成年类人猿更接近刚生下来的类人猿，他在动物里就是永远长不大的彼得·潘；老鼠能活三年，三个月后就开始生殖，人与鼠在这一点上是十二与一之比；在我们的社会里人不到二十一岁不算成年，现代高等职业把受教育的时间拖到三十岁左右，做学生的时间可以达到正常寿命的百分之四十。语言还要挑时间，一个由儿童组成的社会如果在形成言语的临界年龄内接触不到长辈的语言，他们照样会开口，但学到的已经不是那门语言。</p>
+<p>这一步问到了最深的东西，程序带既然是别人写上去的，那么社会为什么不干脆往里面写它想要的东西。</p>
+<p>因为写进去的方式是有限的。命令式的消息能把执行细节塞进程序带，它塞不进对事实的回报。沙拉托加那场败仗把代价摆得很清楚，命令已经下达，但从加拿大开来的英军和从纽约开出的英军没能会师，柏戈因部队惨败，维纳的判断是一个周密考虑好的双向通讯程序就能避免这种情况。巴拿马运河的控制室也一样，管理人必须在水门关不上或者军舰冲进水门之前知道出了事。</p>
+<p>保密体制的账更贵，同一类积分方程出现在三个彼此完全无关的军事计划里，保密程度与地点都不同，三方无法互相告知，于是同一个发现被重复做了三次，耽误半年到一年。这三件事的受力方向一致，一个只往下发命令的系统，必然建立在上级对事实的全盘误解之上。一个人如果只被当作元件用，他不会回报偏差，整套系统就失去了唯一能纠正自己的力量来源。</p>
+<p>还可以再追问一次，为什么不干脆把测量精度提上去。维纳给出的答案是他全书最冷的一段。用机器来统治人类就预先假定了社会已经处在熵增加的最后阶段，其中各个个体之间的统计偏差等于零。要把统计偏差真的压到零，只剩两条路，一条是广大博弈者十分愚蠢无知、受一位精明的博弈者愚弄，另一条是有人自愿把决定权交给少数几位拥有任意特权的博弈者。在这样的世界里，能让群众统计地得到幸福的唯一可能条件恐怕就是存心蓄意作出粗暴不公之举，而这对每个头脑清楚的人来讲是一个比地狱还要坏的世界。</p>
+<p>测量走到尽头遇到的问题落在选取什么信码这一级，仪器精度解决不了它，他从头到尾没有给出这个问题的裁判标准，还明确说过自己不相信能找到一种比道德信条自身更为高级的标准来评断正义概念。这条线上真正不能再往下问的地方就在这里。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<p class="lead">机制讲得最清楚的地方。</p>
+<h3 class="marker">妖先要长出眼睛</h3>
+<p>这是全书最基础的一块砖，也是唯一一块纯粹物理的砖。十九世纪的物理学家把一个思想实验摆上桌，容器里两道小门，门后各站一个能识别分子速度的妖，第一个只放高速分子过去，第二个只放低速分子过去，容器就分成热的一半与冷的一半，可以推动热机却看不出违反能量守恒。这套装置在当时被当作反例，说明第二定律也许不是铁律。维纳说，这个悖论成立的前提是十九世纪物理学认为信息的取得不付任何代价，二十世纪把这个免费午餐取消了。</p>
+<p>妖要分拣分子，先得知道分子在哪里、跑得多快，而它只能用眼睛看，光必须击中粒子才能指示位置，光与气体处在平衡状态时，妖就什么也分辨不出来。</p>
+<p>补上眼睛以后还有第二道限制。妖只能在非平衡的系统中工作，分子的恒常碰撞会把它搞得精疲力竭，只有从系统之外加进温度不同的光，它才可能持续作功。量级给得很具体，地面上遇到的粒子温度在华氏五十到六十度左右，而从太阳来的光在好几千度，正是这个落差支撑着地球上的一切局部秩序。维纳这一段的判词后来常被人单独引出来，<span class="anchor">麦克斯韦</span>妖将是一个瞎子。信息不免费这一条一立住，后面关于保密、关于专利、关于情报价值的全部讨论就接上了一块可验证的物理地基。</p>
+<h3 class="marker">流水线末端的那个人</h3>
+<p>一个普通人对这件事的直觉大概是这样。机器快、准、不喊累，人有情绪，会走神，会讨价还价。凡是能标准化的活就交给机器，剩下那些需要判断、需要临场应变的活留给人。「人有人的用处」听起来也就成了一句安慰，意思是机器总有做不到的事。</p>
+<p>拿一个最小的场景把这套直觉验一遍。流水线末端坐着一个人，工作是把外观有缺陷的零件挑出来。按上面的算法，他的动作可以被完整描述成拿起、看、放行或者剔除，要求是快和准。假如装上传感器成本更低、出错率更小，他就该换岗；他的价值等于他在这个工位上比机器便宜出来的那部分差额。</p>
+<p>维纳本人把这套算法写得更直白。他说自动机在经济上完全和奴隶的劳动相当，任何一种同奴隶劳动竞争的劳动都必须接受奴隶劳动的经济条件。这句话不需要任何人做出恶劣的决定，价格自己会走。他还补了一刀，说人在能攫取全部利润、留给公众残羹剩饭的时候很难克制自己，伐木业与采矿业的历史就是如此。到这里，那套常识版本还没有崩，它只是听起来更冷了。</p>
+<p>崩的地方来自同一本书里的另外几句话。他给<span class="anchor">反馈</span>下的定义是，控制的依据取自机器的实际演绩，而不取自预期演绩；紧接着他说，当我给机器发出一道命令时，这情况和我给人发出一道命令的情况并无本质的不同。他还专门警告那些在人的情绪和自动机的应答之间划一条鸿沟的心理学家。这几句话把「人有情绪」这条退路堵上了，那位挑零件的工人的动作确实就是一套反馈回路，它和电梯的栅门、大炮的反馈元件、瓦特调速器可以放进同一个句式里说。</p>
+<p>分水岭就是这本书真正在讲的那条机制。维纳把反馈与<span class="anchor">学习</span>分得很清楚。大炮的反馈元件改的是一个动作，补一个推进量。自动电话接线那件事改的是另一层，接线过程本来无法区分经常的传呼户和不经常的传呼户，荷兰菲力普电灯公司把过去的通话记录下来，据此重新分配服务度，维纳说这里用的是罗素所讲的高级逻辑类型的反馈，被改动的是操作的一般方法和演绩模式，单个动作那一级不在其中。把这个机制说干净只需要一句话，一个成员的偏差在系统里被当成误差处理，他就是元件；被当成新规则来处理，他才是成员。</p>
+<p>这两种处理方式可以落到流程上看，前一种让偏差变成剔除或者报废，后一种让偏差走上去改规则。</p>
+<p>这个机制还有一条冷酷的配套条件，维纳自己写出来了。用机器来统治人类就预先假定了社会已经处在熵增加的最后阶段，其中几率性可以略而不计，各个个体之间的统计偏差等于零，达到这个状态的路只有两条，一条是广大博弈者愚蠢无知、受一位精明的博弈者愚弄，另一条是有人自愿把决定权交给少数几位拥有任意特权的博弈者。他还说，在这样的人群里，能让群众统计地得到幸福的唯一可能条件恐怕就是存心蓄意作出粗暴不公之举。</p>
+<p>再走一层，「人有人的用处」在维纳那里不像一句人道主义的装饰，它更像一个工程判断。他给两种生命划界的时候看的是可改写的程度。昆虫很像那种把全部指令预先陈述在纸带上的计算机，几乎没有反馈机制来帮它在不确定的未来中采取行动，所以它的本事由尺寸和遗传决定。人这一头把学习期拖得极长，不到二十一岁不算成年，做学生的时间可以占正常寿命的百分之四十，语言的习得还挑一个临界期。这段漫长的不定型既是弱点，也是本钱，慢、贵、难管，只有它能写出新的程序带。</p>
+<p>他还留了一句判词，要是把人判定并限制在永远重复执行同一职能的话，我担心，他甚至不是一只好<span class="anchor">蚂蚁</span>，更不用说是个好人了。</p>
+</div>
+<div class="section" id="layer04" style="page-break-before:always">
+<div class="layer-tag">第四部分</div>
+<h1>我的看法</h1>
+<p class="lead">信服的和保留的。</p>
+<p>这本书最值钱的地方不在预言准不准。他对自动化时间的估计挂在战争这个变量上，对价格给出的数字带着 1950 年的市场条件。值钱的是他划出的那条线，一个把成员当元件的组织，无论材料是钢还是血肉，都已经变成那台机器。这句话的力量来自方法，他先花八章把消息、熵、<span class="anchor">反馈</span>、噪声、<span class="anchor">学习</span>这些概念一件件落到实处，再说这句话，所以它落得下去。我会保留他的核心判断，也会把它的两处软肋标出来，一处是把控制论概念平移到社会时那一步没有独立论证，一处是他的生物学材料在今天的证据水平下只能算有条件的支持。</p>
+<p>一句话说，这本书的科学部分有些旧了，它的病理诊断还没有过期。</p>
+<p>第一处漏看与他自己有关。他批评把信息当商品要吃亏，也承认信息价值里时间因素很重，却没有正面接住一个问题，如果组织能把信息的价格压到比人的工资更便宜，「与奴隶劳动竞争的劳动必须接受奴隶劳动的条件」会变成整个社会的默认设置，而不只是一次过渡期的混乱。他确实预告了那次混乱，但没有写出一个能在劳动价格上承担代价的机制。第二处漏看在制度内部，他痛骂保密体制的重复劳动与延误，却没有问一句，为什么这套体制偏偏在某些体制里活得很好。</p>
+<p>第三处在数据上，第一章那四个社会通讯模式的对照用词是印象式的，到了今天可以换成互联网到达率、识字率这类可测的东西，而他手上没有。</p>
+<p>能直接搬的是保密与重复劳动这条线。他给的判断是信息难以独占，重复发现的时间代价可以按月计。这句话今天有一个确切的对应物，同一个结论在不同的团队、实验室、部门里被反复做出来，而各方因为权限隔离无法互相告知。搬用的最小动作是给任何一个跨团队项目记一本重复账，每次出现同一问题被两次以上独立求解时，记下重复次数与额外耗时，季度汇总成月数。维纳那笔账的数字值得记住，三个保密计划各自做过同一个发现，加起来耽误了半年到一年，钱上看相当于一大批最高薪人员的年薪。</p>
+<p>搬不过去的是把社会当通讯网络那套读法。原因他自己写了一半，法律那章说正义的评判标准不能高于道德信条本身，第五章又说人格同一性可以用程序带的保持能力来说明，这两处一个承认地基是选定的，一个把个人拆成可计算的对象。更麻烦的是他的社会学材料大多来自印象式对照，没有可复用的度量。拿这本书去解释今天的舆论极化或者平台治理，只能借它的提问方式，借不到它的量。这一类映射对不上，就像他讲<span class="anchor">蚂蚁</span>社会时的那些生物学论断，今天有一半已经被新证据推翻。</p>
+<p>有一类场景可以直接按他的定义动手，凡是发出指令的人拿不到结果的流程，都值得改成双向。电梯的栅门、水闸的仪表、柏戈因部队的败仗是同一件事的三个版本。落地做法很具体，找一个你手上有权改的流程，列出它往下发的一串指令，再列出哪一步会把执行结果回到发令者手上，如果没有回路，就加一条最短的回报，回报内容只要偏差值与时间戳。投入通常是一封确认邮件、一个状态字段，或者一次五分钟的回话。这条做法今天仍然成立，因为它依赖的条件与 1950 年一样，测得到的偏差才能被修正。</p>
+<p>读法上，先读反馈和学习两部分。想找今天人工智能技术细节的读者找不到。</p>
+<div class="facts-boundary"><h3>事实边界</h3><p>1. 本篇由 2026-09-22 旧稿删并改写而成，引语和数字在中文电子版里检索过。</p><p>2. 原书写于 1950 年前后，技术预测带有时代局限。“我的看法”是解读者的判断。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《人有人的用处》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E4%BA%BA%E6%9C%89%E4%BA%BA%E7%9A%84%E7%94%A8%E5%A4%84#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
