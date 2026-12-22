@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>对赌 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong Bold";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 9pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+    @bottom-center {
+      content: counter(page);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 9pt;
+      color: #6b6a64;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+    .container {
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    padding-top: 10mm;
+    padding-bottom: 24pt;
+    margin-bottom: 32pt;
+    border-bottom: 0.8pt solid var(--border);
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 18pt;
+    text-transform: uppercase;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 34pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.22;
+    letter-spacing: 1.5pt;
+    margin-bottom: 18pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 13.5pt;
+    color: var(--dark-warm);
+    line-height: 1.75;
+    max-width: 92%;
+    margin-bottom: 20pt;
+    padding-left: 14pt;
+    border-left: 2.5pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 10.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    margin-top: 14pt;
+  }
+
+  .toc {
+    padding-top: 10mm;
+    margin-bottom: 24pt;
+    padding-bottom: 20pt;
+    border-bottom: 0.6pt solid var(--border);
+    page-break-after: always;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 22pt;
+    font-weight: 700;
+    margin-bottom: 20pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 10pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 14mm;
+    margin-bottom: 18mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 16mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+
+  h3, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 28pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  .napkin {
+    margin: 24pt 0;
+    padding: 20pt 24pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-bottom: 12pt;
+    letter-spacing: 1pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+    margin-top: 10pt;
+  }
+
+  .highlight-box {
+    margin: 24pt 0;
+    padding: 16pt 20pt;
+    background: var(--brand-tint);
+    border-left: 3.5pt solid var(--brand);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    border-radius: 0 4pt 4pt 0;
+    line-height: 1.75;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    line-height: 1.65;
+    color: var(--brand);
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: var(--stone);
+    margin-bottom: 8pt;
+    border-left: none;
+    padding-left: 0;
+    letter-spacing: 0.5pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%AF%B9%E8%B5%8C#catalogue" title="把《对赌》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">对赌</div><p class="cover-sub">一个决定的好坏，能不能只看结果？</p></div>
+<div class="cover-meta"><p><strong>著者</strong>安妮·杜克</p><p><strong>译者与版本</strong>据中文电子版</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-22 删并改写</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">牌桌上的教训</span></a>
+<a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">把决策和运气分开</span></a>
+<a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">法官和毒酒</span></a>
+<a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">好用但有门槛</span></a>
+</div></div>
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<p class="lead">从作者的经历和几个案例讲起。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　心理学博士候选人安妮·杜克中途走上扑克牌桌，发现结果会骗人。她主张把决策质量和运气分开，用下注校准信念，再靠同伴和事前约定纠偏。</p></div>
+<h3 class="marker">从博士生到牌桌</h3>
+<p>安妮·杜克二十六岁那年，原以为自己的路已经确定了。她父亲是新罕布什尔州一所预科名校的英语系主任，她在校园里长大，从哥伦比亚大学拿到英文与心理学两个学士学位，随后进入宾夕法尼亚大学研究生院，拿到国家科学基金会奖学金，读完硕士，继续攻读认知心理学博士。博士论文快要完成的时候她病了，休学，离开宾大，结了婚，搬到蒙大拿州一个只有一千二百人的小镇上。奖学金撑不住这种跨州生活，她需要钱。她的哥哥霍华德已经是职业扑克玩家，当时已经打进世界扑克系列赛的决赛，建议她去比林斯看看当地合法的牌局。</p>
+<p>比林斯市中心一间叫水晶酒吧的地下室里摆着牌桌。她在那里遇到了她后来在书里反复提到的两类人。一类是农闲季节出来消磨时间的农场主和农民，叼着烟卷，牛仔帽檐上缭绕着烟雾，一九九二年看起来像一九五二年。另一类是一个叫<span class="anchor">希腊人尼克</span>的男人，街对面连锁酒店的总经理，每天下午雷打不动地放下工作过来玩几个小时。杜克每天开车往返八十英里，从哥伦布镇到比林斯，下午早些时候赶到，一直玩到晚上回家。这种决策密度是任何一间行为实验室都难以复制的。她原本打算休假期间赚点钱，再回到学术道路上去。</p>
+<p>这个短暂的休假变成了二十年职业生涯的起点。</p>
+<p>实验室给出的第一批数据让她很不安。牌桌上的结果并不忠实地反映决策质量。一手牌打对了可能输钱，打错了可能赢钱，因为发牌是随机的，对手的牌你看不见。杜克发现，如果一个玩家用结果来修正自己的打法，他很可能在学一堆噪音。她把这个陷阱称作<span class="anchor">以结果为导向</span>，扑克圈里的老手在她刚入行时就警告过她，不能因为眼前几手牌打得不顺就改策略。这条警告听起来像纪律，其实是一整套认识论。</p>
+<h3 class="marker">超级碗最后的抛传</h3>
+<p>全书用一个体育事件开场。二〇一五年第四十九届<span class="anchor">超级碗</span>，距离比赛结束还有二十六秒，西雅图海鹰队落后四分，正在新英格兰爱国者的一码线上做二次十码进攻。所有人都等着海鹰队主教练皮特·卡罗尔把球递给跑卫马肖恩·林奇，林奇离球门那么近，又是联盟里最好的跑卫之一。卡罗尔却示意四分卫拉塞尔·威尔逊抛传，球被爱国者截获，超级碗奖杯换了主人。第二天的报纸标题几乎一边倒。《今日美国》问，究竟为什么海鹰队要采用美国职业橄榄球大联盟历史上最糟糕的战术决策。</p>
+<p>《华盛顿邮报》写下超级碗历史上最糟糕的战术决策。《西雅图时报》说这个决策导致海鹰队饮恨败北。《纽约客》说这是一名教练在超级碗中的惨烈失误。</p>
+<p>杜克把另一种算法摆了出来。当时也有少数分析者认为卡罗尔的决定至少是合理的，其中五三八网站的本杰明·莫里斯和《斯莱特》电子杂志的布莱恩·伯克给出了具体数字。出于计时管理和比赛终场的考虑，抛传完全有理由，而被截获的概率相当低。那个赛季里，球员在对手一码线上总共尝试抛传六十六次，没有一次被截获。把时间拉长到过去十五个赛季，同样情况下的拦截率约为百分之二。一次成功率极高、失败代价极低的行动，放在决策树上是一个可以辩护的选择。它失败了，这是运气。</p>
+<p>杜克并没有停在替卡罗尔辩护上，她追问的是一个更硬的问题。为什么那么多人如此确信这是一个巨大的失误。她的答案只有四个字，成王败寇。设想威尔逊完成了那次抛传，海鹰队触地得分赢下比赛，第二天的标题会变成英明决断，变成海鹰队完美突袭折冠超级碗。再设想传球未成功而海鹰队在第三或第四轮十码进攻中冲锋得分或者没得分，媒体的焦点会落在后面的场景上，第二轮十码线的那次战术口令会被彻底忽略。同一个决策，因为后面发生的随机事件不同，得到的评价完全相反。</p>
+<p>卡罗尔自己在超级碗结束后的第四天上了《今日秀》，他说这是有史以来因战术口令而导致的最糟糕的结果。紧接着又加了一句，如果我们抓住了机会，这就会是一个很棒的战术，或者会是一个还说得过去的战术，那样也就不会有人惦记这件事。这句话把决策和结果分得很清楚。杜克引它的用意也在这里，决策质量与结果质量是两样东西，把两样东西当成一样，就是她全书要拆掉的那个默认设置。</p>
+<h3 class="marker">为信念掏钱</h3>
+<p>另一个案例更能说明下注的力量。上世纪九十年代，一个叫约翰·汉尼根的职业玩家从费城搬到拉斯维加斯，凭着牌桌和台球桌上的技艺与胆量挣到了世界约翰尼这个称号。他在重大扑克锦标赛中赢得过四条世界扑克大赛手链、一次世界扑克巡回大赛冠军，以及超过六百五十万美元奖金。某天夜里，一群玩家在打牌的间隙闲聊，话题扯到艾奥瓦州首府<span class="anchor">得梅因</span>。汉尼根从没去过那里，他对那里的正常生活生出了遐想，天亮起床，白天晒太阳，一种对他越来越陌生的生活。</p>
+<p>牌桌上的人善意地嘲笑他，那地方无牌可赌，那里的酒吧很早就打烊，你会讨厌那个地方的。话题慢慢变成了一个赌约。</p>
+<p>条件谈下来是这样的。他要在得梅因住满一个月，可以练高尔夫，活动范围限于一条街上，街上只有一家酒店、一家餐厅、一间酒吧，晚上十点全部停业。赌注三万美元。这笔钱的分量两头都得算。以汉尼根当时在高额现金桌的收入，在得梅因待一个月可能损失六位数的进账，三万美元不足以让他为了钱而硬撑，但如果条件太宽松，设局的人又怕他轻轻松松就熬过去。他考虑了接受与拒绝两条互斥的路，每条路都带着新的风险和新的回报。</p>
+<p>他可能赢下或者输掉三万美元，也可能用这一个月把高尔夫练到能赢奖金，还能进一步强化自己敢接任何赌约的名声，这在职业玩家圈里是极好的资本。有些东西不好量化，他会多喜欢那里的节奏，离开牌桌休假一个月他会怎么想，也许他会在那条街上遇到一生至爱。</p>
+<p>他去了得梅因。两天之后他就明白这是个诅咒。他在酒店房间给设局方的朋友打电话试着谈判，就像商业诉讼里的当事人在审判前和解一样，对赌的世界里谈判很常见。他提出的方案是对方付他一万五千美元结束赌局，理由是他既然已经来了得梅因，就说明他完全有能力坐等收取全额赌注。对方当然不信这套说法，才过两天就提这种建议，这本身就是一个强烈的信号，说明他们不仅很可能赢下赌注，还能在对方煎熬的时候再添一点刺激。几天之内，汉尼根同意支付一万五千美元退出赌局返回拉斯维加斯。</p>
+<p>杜克用这个案例说明一件事，嘴里说说的信念不值钱，愿意为它掏钱的信念才有分量。</p>
+<h3 class="marker">从牌桌到团体</h3>
+<p>反面案例是同一个人物身上的两条线。希腊人尼克在牌桌上发展出一套信念来指导自己的打法，还非常细致地讲给牌桌上的人听，用具体的牌局结果来佐证。他执着于别人不容易猜中你的玩法这类相对普遍的说法，然后举出更极端的例子来试图说明问题。他认为起手牌两张A，也就是牌桌上最好的两张牌，实际上是最差的牌，因为每个人都会预料到你拿到了它们。按这个逻辑，最好的起手牌是一张七和一张不同花色的二，这是几乎任何玩家都想避开的组合。他偶尔真的用七二赢下彩池，赢的时候会亮出牌来说，我猜你肯定没有想到吧。</p>
+<p>有时候他在第一圈下注时就把一对A牌面朝上扔掉。</p>
+<p>希腊人尼克很少赢，却从不改变策略。他输牌的时候责怪运气不好，从不怨天尤人。他友善、好相处，是完美的对手，杜克每天算着时间到场，就为了和他同桌。有一天他没来，一位玩家小声说，他被送回希腊了，被驱逐出境。杜克说她不知道这和他那套古怪的扑克信念有没有关系，她怀疑没有。讲完这个故事，她才引出全书真正的解决方案，也就是一群愿意追求真相的人坐在一起，用规则逼着彼此说实话。</p>
+<p>这个群体有具体的章程，取自社会学家罗伯特·默顿一九四二年开始写、此后三十一年反复修改的一篇十二页论文，规范缩写为CUDOS，包含共有性、普遍性、无私利性、有条理的怀疑性四项。</p>
+<p>全书走的是一条清楚的路。起点是一个心理学博士候选人走错了路，落到蒙大拿的牌桌上，发现结果这种东西会骗人。中段是她从牌桌上学到的应对办法，把决策当成对赌，用下注逼自己把信念量化，把运气从技能里剥出来。她接着发现一个人做这件事太难，自利性偏差会把人牢牢困住，于是引入求真团体，用异质观点和问责制彼此校正。最后她把这套做法延伸到时间轴上，讲人如何与过去的自己、未来的自己合作，用<span class="anchor">尤利西斯合约</span>、情景规划、反向回顾和预先检查，在决策发生之前就把未来的各种可能性摆到桌面上。</p>
+<p>她写这些东西时已经离开职业牌桌，转而为对冲基金、企业管理层、法律和创业领域的人做培训和咨询。二〇〇二年，一位对冲基金经理因为她的朋友埃里克·赛德尔拒绝了邀请而找到她，请她给一群交易员讲几句可能适用于证券交易的扑克技巧，那是这条转型之路的起点。她给这本书起的副标题是信息不足时如何做出高明决策，全书要回答的就是这个问题。她的答案可以压缩成一句话，只有两件事在决定着我们的生活，我们的决策质量和运气，对赌思维就是学习并认识二者的区别。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<p class="lead">结果只是可能性里落下来的一次。</p>
+<h3 class="marker">结果里混着运气</h3>
+<p>杜克的论证不复杂。人的决策质量与结果质量之间只存在不完美的关联，所以把结果直接当作对决策的评分是错的。这个结论要成立，她必须证明三件事。第一，结果里混入了不可控的运气成分。第二，人的大脑在处理这类混杂信息时系统性地出错。第三，存在一种可操作的干预手段能把两者分开。她在书里为这三件事各准备了一组具体证据。</p>
+<p>一次清楚的演示发生在她做慈善锦标赛解说的时候。她告诉观众，一名选手的胜算为百分之七十六，另一名为百分之二十四。她发完最后一张牌，二十四那一方赢了。观众席上有人喊，安妮，你算错了。她说是你误解了这百分之二十四的含义。几手牌之后类似的情形又出现一次，胜算百分之十八的选手赢了，那位观众又喊，看，胜算只有百分之十八的选手赢了。杜克说就在那一刻，他改变了对错误的定义。当一个人以概率为依据做出判断却遇到相反的结果，这不意味着判断错了，只说明在一系列可预期的未来里发生了不可控的那一支。</p>
+<p>第三组材料来自博彩市场。二〇一六年七月英国公投决定脱欧，这个结果让很多人目瞪口呆，事后一些专业人士说博彩公司犯了大错。杜克指出这个指责站不住。博彩公司的目标是把两边的投注额调平，无论哪一方赢他们都能赚到同样的差价，他们承担的是零结果风险。赔率反映的是市场对公平的集体判断，而不是庄家的预测。把一次冷门结果解读为庄家判断错误，是同一个错误在另一个行业的重复。</p>
+<h3 class="marker">大脑先相信再检查</h3>
+<p>她随后给出一个令人不适的解释。人的信念形成过程并不是听到一个说法，加以验证，然后形成信念。真实过程是听到一个说法，先相信它是真的，之后如果有时间也有意愿，才偶尔去验证一下。哈佛大学心理学教授丹尼尔·吉尔伯特一九九一年在一篇论文中汇总了几个世纪的研究成果，得出结论说人类是易轻信的生物，很容易相信，却很难产生怀疑，这种相信更像是非理性的理解，而不是理性的评估。两年后吉尔伯特和同事做的一系列实验进一步证实了这一点。实验让受试者阅读关于刑事被告或者大学生的一系列陈述，用颜色区分真假。</p>
+<p>在时间压力下或者注意力被分散造成认知负荷加重时，受试者回忆陈述真假时犯的错误更多，而这些错误并不随机。在任何形式的压力下，无论标记如何显示，他们把所有的陈述都推断为真实的。杜克据此说，人的默认设置是相信所听到的一切。</p>
+<p>紧接着她给出了这一组证据里最扎人的一份。人们通常认为越聪明的人越不容易被虚假信息影响，因为聪明人更会分析来源，更会评估意见质量。二〇一二年，心理学家理查德·韦斯特、拉塞尔·梅泽夫和基思·斯坦诺维奇测试了盲点偏见，也就是人善于发现别人的偏见推理却看不见自己的那种非理性。研究结果是，一个人的认知能力越强，他的盲点偏见越大。他们对受试者做了七种认知偏差测试，认知能力对偏见盲点没有丝毫削弱作用，在七项测试中的六项里，认知能力更好的参与者表现出更大的偏见盲点。</p>
+<p>他们重复实验，得到相同结果。</p>
+<p>政治学者丹·卡汉关于动机性推理的研究指向同一个方向。他和同事让受试者分析一组实验性皮肤护理的复杂数据，这是中性话题，解释数据的能力如预期般取决于算术水平。研究人员随后保留完全相同的数据，只把皮肤护理换成隐藏持械禁令，把皮疹换成犯罪，受试者既有的政治看法立刻开始影响他们对同一组数据的解读。自由派把数据读成枪械管制减少犯罪，保守派读成枪械管制增加犯罪。真正令人意外的是算术水平的作用。与信仰相同但算术较差的受试者相比，算术较好的人在处理这种情感性话题的数据时犯的错误更多。</p>
+<p>一个人的算术越好，他越善于用这些数字去支持自己已经相信的东西。</p>
+<h3 class="marker">这套办法的边界</h3>
+<p>上世纪九十年代，纳贝斯克食品公司利用一个后来声名狼藉的信念把恶魔蛋糕推广成主导产品，把发胖的原因全部归给脂肪，糖则被排除在嫌疑人之外。在美国政府的倡导下，食品公司用糖替代脂肪作为调味成分。健康甜点系列采用绿色包装，绿色与低脂肪相关联，给人一种菠菜般的健康感。想减肥的人把这些甜点当作天赐之物，用来替代腰果一类高脂肪食品，理直气壮地整盒摄取糖分，因为包装在尖叫着宣称低脂肪。这股低脂热潮期间美国的肥胖症显著增长。</p>
+<p>作家迈克尔·波伦用“健康甜点现象”这个词来形容人们越来越多地消费某些含有较低有害成分的商品。</p>
+<p>问题在于，那些体重增加的食客很难找出原因。体重增加应该算技能范畴，作为他们接受了不准确健康信念的反馈，还是应该算运气范畴，比如新陈代谢慢？如果算运气，他们会继续吃健康甜点。杜克说，现在回想起来，当时的体重增加明显是很容易被区分的结果，之所以明显完全是因为人们已经知道健康甜点不健康，受益于后来二十年更高质量的饮食研究。处在低脂潮流里的人只能从自己的体重变化中学习，而对他们来说牌面仍然处于隐藏状态。</p>
+<p>这段材料给了杜克的主张一个明确的失效条件。当一个决策的反馈周期长达十年二十年，当结果由多因素共同决定，当一个人一辈子只做一两次同类决策，运气根本来不及被平均掉，从结果中学习这条路就走不通。她也坦白说，与国际象棋不同，人们不能简单地从结果质量回溯去判断信念或决策质量，这使从结果中学习成为一个非常偶然的过程。一个负面结果可能是在提示你回头检查决策，也可能只是运气不好。好的结果可能是好决策的证据，也可能只是走运，此时把结果当成未来重复此决策的信号就是错的。</p>
+<p>所以这本书的主张有一条清晰的有效边界。它适用于那些可以高频重复、结果能及时结算、下注可以量化的领域，例如扑克、交易、体育战术选择、产品迭代。它在这条边界之外要给的不是答案，而是一种警惕。她自己就是这么用的。她说对赌思维并没有使她成为一个永远理性、毫无情绪的决策者，她犯过并且仍在犯很多错误，但这套思维方式使她在客观性、准确性和开放性方面不断进步。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<p class="lead">一组研究和一场电影戏。</p>
+<h3 class="marker">异质的小组改变了投票</h3>
+<p>第三组证据要证明团体干预有效。后来的哈佛法学院教授凯斯·桑斯坦在芝加哥大学任教期间，与同事研究了联邦司法小组的意识形态多样性。美国上诉法院的小组由从巡回名单中随机抽取的三名法官组成，在这项涵盖了六千多项联邦上诉和近两万次个人投票的研究中，司法投票通常沿政治路线分布，这不让人意外。意外的是异质小组带来的差异。对原告总体投票率为百分之四十三的民主党任命法官，在与两名共和党任命法官同组时，对原告的投票率降到百分之十。</p>
+<p>对原告总体投票率为百分之二十的共和党任命法官，在与两名民主党任命法官同组时，投票率升到百分之四十二。这种变化在二十五个类别的多数案件中都存在，研究人员在其中找到了足够得出结论的样本量。他们的结论是，三人中来自另一党的那一票起了极大的约束作用。</p>
+<p>同一位研究者还发现法官会屈从于群体思维。数据提供了强有力的证据，表明志趣相投的法官其表现也趋于极端，一名法官向某一方投票的可能性在很大程度上取决于小组里是否有同一政党总统任命的其他法官。杜克用这份材料说明两件事，群体能纠偏也能加剧偏见，关键在于这个群体有没有明确章程去引导探索性思维。两位研究团体互动的权威学者菲利普·泰洛克和珍妮弗·勒纳在二〇〇二年的一篇论文里把两种群体推理方式区分得很清楚。确认性思维片面地试图将某个观点合理化，探索性思维公平地考虑其他可能的观点。</p>
+<p>前者放大偏见，助长动机性推理，导致从众思维；后者鼓励对替代假设做开放客观的考虑，也允许对偏见提出异议。</p>
+<h3 class="marker">一杯毒酒</h3>
+<p>电影《公主新娘》里有一场比酒的戏，恐怖海盗罗伯茨追上了绑架公主的幕后黑手维齐尼，掏出一包毒药，背对着敌人把药倒进其中一个酒杯里，然后把两杯酒分别放在两人面前。维齐尼是个聪明人，他当场做了一整套推理，分析对方是那种会把毒药倒进自己杯子的人还是倒进敌人杯子的人，列举了毒药来自澳大利亚罪恶之地的细节，还分析了聪明与对聪明的预期、不可信与对不可信的预期，一边说一边把两个杯子调换，然后看着对方先喝，自己才喝下。</p>
+<p>他放声大笑，说你犯了一个典型的错误，永远不要与西西里岛人赌命，因为死亡就在眼前。笑声戛然而止，他倒在了一旁。海盗告诉他，两只酒杯里都有毒，他花了两年的时间才获得对这种毒药的免疫力。</p>
+<p>维齐尼的推理没有出错，他掌握的信息本身缺了一块，而且他不知道自己缺这一块。他自己在死前说过一句话，你有没有听说过柏拉图、亚里士多德和苏格拉底，他们都是蠢材。这句话泄露了他对自己信息完备程度的判断。他以为自己看全了棋盘。</p>
+<p>把毒酒和抛传放在一起看。决策发生的时候，世界并不是一个确定的状态，而是一个分布。卡罗尔的抛传不是一个动作，它是一组可能结果，按当时可核对的统计，那次赛季在对手一码线上抛传六十六次，被截获零次，过去十五个赛季同类情况的拦截率约为百分之二。维齐尼的两杯酒也不是一条固定的命运，它们是两个独立的抽样，而他不知道样本空间里有他看不见的分支。所谓对赌，做的就是把这件事从底下翻到台面上。你不再说我觉得这么做对，你说我认为这么做的成功概率大约在多少，代价是多少，还有哪些我可能没看见的分支。</p>
+<p>这个区分一旦建立，同一件事看上去就完全不同了。回到那张沙发上的人。他现在要问的不是结果好不好，而是卡罗尔当时掌握的信息是什么，那次行动的成功率与失败代价的比值是多少，失败的方式有几种，每一种的后果是什么。数字摆在那里，六十六次抛传零次被截获，十五年的拦截率约百分之二，而失败之后的局面是海鹰队还有两次机会把球交给林奇。这个人算完这些，得出的结论是那次抛传在决策层面是一个可以辩护的选择，它只是撞上了那百分之二。</p>
+<p>他再看第二天的报纸，看到的就不是一群人对一个错误决定的声讨，而是一群人对一次不幸的抽样结果的迁怒。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>我的看法</h1>
+<p class="lead">信服的和存疑的都说。</p>
+<p>这本书里最让我信服的是第二层里那个首席执行官的案例。杜克追问解雇总经理的决定是怎么做出来的，然后逐条摆出公司做过的事，比照同行、明确技能差距、请高管教练、考虑职责拆分、评估外部人才市场。她问在场的人有没有谁认为这是个糟糕的决定，没有人举手。这一段把决策质量与结果质量的区分落到了可检验的操作上。一个人的自我评价可以被文件化的过程推翻，这比任何口号都有力。</p>
+<p>我不同意的地方在第五层的预先检查那一节。杜克引厄廷根的研究证明积极设想会降低成功概率，消极设想会提升成功概率，结论本身有二十多年的实验支撑，没有问题。问题在于她没有区分消极设想与焦虑。一个反复想象失败场景却没有把它转成准备动作的人，得到的是消耗。这个区别在她的书里被略过去了，而她本来是最有资格讲清楚这件事的人，因为她整本书都在教人如何把模糊的情绪转换成一个具体的概率或者一个具体的动作。</p>
+<p>书里没有谈这套方法的门槛。杜克的方法要求人给信念定价，要求人进入求真团体接受质疑，要求在情绪平稳的时候签下跨期合约。这些做法对一个资源充裕、有同伴、有复盘时间的人成本不高，对一个每天要打三份工、决策反馈以年为单位、身边没有同行可以核对的人来说，成本高到无法承受。她在书里没有讨论这套方法的门槛。汉尼根能掏一万五千美元退出赌局，这个动作本身就说明他有这个实力。</p>
+<p>另一个问题是求真团体可能变成新的身份游戏。杜克用联邦法官的研究证明异质观点能改变投票结果，这个结论有坚实的数据支撑。可她没有顺着往下问，如果加入求真团体本身变成一种身份标识，成员的动机从追求准确变成在群体里表现得更愿意被纠正，那么确认性思维只是换了一件外套。泰洛克和勒纳列出的理想受众里有观点不明确的人，这一项最难满足，因为一个长期稳定的团体很难持续保持观点不明确。</p>
+<p>第六章里的自我约束工具有一部分读起来像清单。<span class="anchor">尤利西斯合约</span>、决策脏话罐、情景规划、反向回顾、预先检查，这些工具各自都成立，但它们之间的关系没有被讲透。杜克在第一章到第五章建立了一套关于认知偏差与团体纠偏的完整论证，第六章的工具是这套论证的延伸，可延伸的理由说得不够。读者很容易把它当成一组独立的小技巧去用，而它们本来应该是同一套机制的五个出口。</p>
+<p>读法上，可以先读<span class="anchor">超级碗</span>和求真团体两部分。反馈周期很长的事，比如健康和职业选择，不要指望靠几次结果就学会。</p>
+<div class="facts-boundary"><h3>事实边界</h3><p>1. 本篇由 2026-09-22 旧稿删并改写而成，引语和数字在中文电子版里检索过。研究结论按书中转述。</p><p>2. 对适用边界的判断和“我的看法”是解读者的读法。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《对赌》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%AF%B9%E8%B5%8C#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>

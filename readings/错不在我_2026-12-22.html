@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>错不在我 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong Bold";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 9pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+    @bottom-center {
+      content: counter(page);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 9pt;
+      color: #6b6a64;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+    .container {
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    padding-top: 10mm;
+    padding-bottom: 24pt;
+    margin-bottom: 32pt;
+    border-bottom: 0.8pt solid var(--border);
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 18pt;
+    text-transform: uppercase;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 34pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.22;
+    letter-spacing: 1.5pt;
+    margin-bottom: 18pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 13.5pt;
+    color: var(--dark-warm);
+    line-height: 1.75;
+    max-width: 92%;
+    margin-bottom: 20pt;
+    padding-left: 14pt;
+    border-left: 2.5pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 10.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    margin-top: 14pt;
+  }
+
+  .toc {
+    padding-top: 10mm;
+    margin-bottom: 24pt;
+    padding-bottom: 20pt;
+    border-bottom: 0.6pt solid var(--border);
+    page-break-after: always;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 22pt;
+    font-weight: 700;
+    margin-bottom: 20pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 10pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 14mm;
+    margin-bottom: 18mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 16mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+
+  .layer-num {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+
+  h3, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 28pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  .napkin {
+    margin: 24pt 0;
+    padding: 20pt 24pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-bottom: 12pt;
+    letter-spacing: 1pt;
+  }
+  .napkin-caption {
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+    white-space: pre-wrap;
+    font-family: var(--serif);
+  }
+
+  .highlight-box {
+    margin: 24pt 0;
+    padding: 16pt 20pt;
+    background: var(--brand-tint);
+    border-left: 3.5pt solid var(--brand);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    border-radius: 0 4pt 4pt 0;
+    line-height: 1.75;
+  }
+
+  .closing-quote {
+    margin: 32pt 0;
+    padding: 24pt 28pt;
+    background: var(--brand-tint);
+    border-left: 4pt solid var(--brand);
+    font-family: var(--title-font);
+    font-size: 16pt;
+    font-weight: 700;
+    line-height: 1.6;
+    color: var(--brand);
+  }
+
+  .facts-boundary {
+    margin-top: 28pt;
+    padding: 16pt 20pt;
+    background: #ebe9df;
+    border-radius: 2pt;
+    font-size: 10.5pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E9%94%99%E4%B8%8D%E5%9C%A8%E6%88%91#catalogue" title="把《错不在我》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">错不在我</div><p class="cover-sub">为什么认一次错这么难？</p></div>
+<div class="cover-meta"><p><strong>著者</strong>卡罗尔·塔夫里斯　艾略特·阿伦森</p><p><strong>译者与版本</strong>据中文电子版</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-22 删并改写</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从一滴墨水到一场战争</span></a>
+<a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">护住的是那个好形象</span></a>
+<a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">承认与说服</span></a>
+<a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">病例扎实，外推要收着</span></a>
+</div></div>
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<p class="lead">按自我辩护出现的场合往下讲。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　两位作者追问人为什么很难说出“我错了”。行为和自我形象撞在一起时，人会不知不觉改口、改记忆、改看法来护住自己。代价落在冤案、婚姻、医学和战争上。</p></div>
+<h3 class="marker">一句人人会用的话</h3>
+<p>亨利·基辛格在20世纪70年代美国入侵越南、柬埔寨和南美洲的行动中扮演了重要角色。面对战争罪指控，他给出的回答是“一定是有人出错了，错误很可能出在我所供职的政府机构”。那个时候他的身份是国家安全顾问和国务卿，他本人就是那个政府。枢机主教爱德华·伊根在谈到一些主教反对处置猥亵儿童的神职人员时说，一旦陷入事后聪明，我们便会发现一定是有人出错了。麦当劳就他们没有告知印度教徒和其他素食主义者，他们制作的土豆食品的天然调味品里含有牛肉成分一事道歉，用的还是同一句。</p>
+<p>卡罗尔·塔夫里斯和艾略特·阿伦森把这本书的全部问题压在这一句话上。人要说出“我错了，我犯下了可怕的错误”，在情感、金钱和道义上冒的风险越高，就越难开口。更难的是面对证据的时候，大多数人不会改，反而会替自己辩护。作者引用奥尔德斯·赫胥黎的话，世上很可能不存在清醒的伪君子，纽特·金里奇不会对自己说“我真是一个伪君子”，泰德·哈加德也不会。</p>
+<p>一个罪犯为了让公众相信“事情并非如此”而讲出的话，跟他说服自己相信“自己做了一件好事”，中间隔着很远的距离。前者是撒谎，他清楚自己在撒谎；后者是自欺，他会真心相信自己已经尽力了，相信这是解决问题的最佳方式，相信那些杂种是咎由自取。作者用旅馆床罩上的一滴墨水把这条界线画得很清楚。哲学和伦理学教授戈登·马里诺把墨水滴在了丝制床罩上，他累了，也不想赔偿。朋友劝他别做这种道德狂热举动，理由是连锁酒店巴不得出点差错好提高房费。他没有去报告，但退房时在前台留了一张便条。</p>
+<p>不论受质疑的是床罩上的一滴墨水还是挪用公款，机制是一样的，一旦跨过自己划下的底线，人就会替那个错误辩护。</p>
+<h3 class="marker">决策的金字塔</h3>
+<p>书里最要紧的一个比喻是“决策的金字塔”。两个态度、能力和心理健康都差不多的年轻人，都认为作弊不是好事，都在一场决定能否考取研究生的考试里得到了一次看同学答案的机会。一个屈服了，一个忍住了。一周之后，作弊的那个会说人人都会作弊，这没什么大不了；没作弊的那个会觉得作弊无耻到应当永远开除。他们在金字塔顶端相距不过几毫米，为自己的行为辩护之后，已经滑到了塔底相对的两角。</p>
+<p>作者把考试作弊换成任何一件两难的事，换毒品，换类固醇，换一段麻烦的婚姻，换为保住工作而说谎，结论都一样，一旦选择各有得失，人就会急于为已做的那一个辩护，而在塔底时，犹豫不决会变成确定无疑。</p>
+<p>水门事件的杰布·斯图尔特·马库德走的就是这条路。哈尔德曼在圣克莱门特跟他谈那份工作时，因为高尔夫轿车没准时到而把助手狠狠训了一顿。马库德最初觉得这粗鲁过分，但急于得到工作的他很快开始替哈尔德曼辩护，当你在那里享受了片刻尊宠之后，类似高尔夫轿车出错这样的小事也会被视为不小的冒犯。他后来写道，假如戈登·利迪一上来就说要潜入民主党办公室装窃听器，他们可能会怒不可遏地拒绝；利迪拿出的是应召女郎、绑架、破坏、窃听一整套方案，于是态度缓和下来。</p>
+<p>斯坦利·米尔格拉姆的实验给了这条线一个刻度。在最初版本里，三分之二的实验对象对另一个人施加了他们以为会危及生命的电击，<span class="anchor">仅仅因为实验者反复说</span>实验要求你继续下去。作者提醒读者注意这件事的另一面。10伏感觉不到，20伏不比10伏强多少，既然已经给了20伏，给30伏又有何妨。每一步都完成了自我辩护，承诺随之延伸，等到电击强度已经很高时，想为突然中止找一个理由反倒变得困难。事前被问及会走多远时，几乎没有人相信自己会走到450伏。</p>
+<h3 class="marker">记忆替自己记账</h3>
+<p>汤姆·伯考给《时代》杂志讲他遇到过的困难采访时，说他想谈政治话题，可戈尔·维达尔只想谈论两性。维达尔的说法完全相反，说伯考把他讲成了故事里的反面人物。作者认为伯考不太可能是在说谎。作为晚间新闻的新任主播，问过与性有关的问题显然不合适，而记得自己一直选择政治这个话题要好得多。记忆就是这样成为自我辩护的历史记录者。</p>
+<p>社会心理学家安东尼·格林沃德提出过一个说法，自我被极权主义自我所控制，它会无情地毁灭那些自我不愿意接受的信息，像统治者站在胜利者的角度重写历史，区别只在于它重写历史是为了自己。</p>
+<p>作者之一卡罗尔有一本特别喜爱的儿童读物，詹姆斯·瑟伯的《奇妙的字母O》。她清楚地记得父亲给她读这本书的情景，两人一起嘲笑奥菲丽娅·奥利弗竟以为自己的名字里没有字母O。后来她发现自己的<span class="anchor">第一版是1957年出的</span>，那时父亲已经去世一年。吃惊之余她明白，是另外一个人给了她这本书，另外一个人给她读，而那个人从她的记忆里消失了。她评论说，父亲确实爱给她读书，因此推测，不，是回忆起他是那个人，完全合乎逻辑。夫妻之间也常出现这种账目。</p>
+<p>问丈夫和妻子各自承担了多少家务，妻子说至少九成，丈夫说大约四成，两边加起来大幅超过百分之百。作者说，这会诱使人推断其中一人在撒谎，而更可能的情况是每个人都在按对自己有利的方式回忆。</p>
+<h3 class="marker">认了罪的孩子</h3>
+<p>1989年4月19日晚上，一名妇女在纽约中央公园慢跑时遭到残暴的强奸和殴打。警方很快从哈莱姆区抓走五名西班牙裔黑人少年，羁押后审讯了14至30个小时。五个14岁到16岁的孩子全都认了罪，还能讲述作案细节，有人为他的第一次强奸感到懊悔，有人保证以后再也不干这种事。没有任何精液、血液或者DNA能把他们和这起案子连上，供词本身让警方、陪审团和公众相信他们就是凶手。唐纳德·特鲁普花八万美元登报呼吁判他们死刑。</p>
+<p>13年后，重犯麦迪斯·雷耶斯因别的强奸案入狱后承认自己是真凶，他的DNA与受害者体内和袜子上的精液完全吻合。2002年，撤销这五名少年强奸罪的申请获准，而当初办案的检察官和警务人员强烈反对，理由是，他们已经招供。</p>
+<p>加州埃斯孔迪多的斯蒂芬妮·克罗案几乎是同一套流程。1998年1月21日凌晨，12岁的斯蒂芬妮在自己房间里被刺死。邻居前一天夜里曾打电话报警，说附近有个叫理查德·迪由特的精神分裂症流浪汉行为怪异、跟踪过年轻妇女。侦查人员仍然认定凶手是熟人，把注意力转向斯蒂芬妮14岁的哥哥迈克尔，趁他发高烧、父母不在场，先审讯三小时，再审讯六小时，中间不休息。侦探骗他说房间里找到了妹妹的血迹，门窗都锁着，凶手一定是屋里的人。迈克尔最终承认自己在嫉妒的盛怒下杀了妹妹。</p>
+<p>开庭前夕，警方在迪由特的毛衫上发现了斯蒂芬妮的血迹。地方检察官保罗·芬斯特放弃了对孩子们的全部指控，却仍然相信他们有罪，因为这些孩子已经招供，并且没有起诉迪由特。追捕这三名男孩的克莱特和麦克当也坚信自己抓对了人，还自费出书证明看法，说迪由特不过是个替罪羊。后来接手此案的维琪·克洛克越过当地检察官办公室，把证据带到萨克拉门托，整理出长达300页的报告，列出对三名少年指控中的主观臆测和误判。2004年5月，迪由特被判定为杀害斯蒂芬妮的凶手，距离他被排除出嫌疑人名单已经过去六年。</p>
+<h3 class="marker">婚姻里的憎恨簿</h3>
+<p>黛伯拉和弗兰克的故事选自安德鲁斯·克里斯滕森和尼尔·雅各布森合著的《化解分歧》。两人和一对刚搬到这个城市来的夫妇共进晚餐，那对夫妇恩爱默契，男士说话时会蹭蹭妻子的手，会提到我们。黛伯拉回家后说出自己的感受，想重新规划生活。弗兰克累了，想睡觉。她关灯他开灯，他把头埋进枕头她就提高嗓门，最后他去了客卧反锁上门。弗兰克以为自己是个神智正常、不撒谎、不喝酒赌博、有稳定工作、脾气温和的人，而她从未给过他一丁点儿的赞赏。</p>
+<p>作者的答案是，误解、冲突、人格差异甚至吵架都杀不死爱情，真正的杀手是自我辩护。争到最后，两人各自保护的已经超出自己做过的那件事，变成了自身，于是争吵的前提从两个人都做了错事，变成我是对的那类人，你是错的那类人。</p>
+<p>约翰·哥特曼追踪了700多对夫妻，发现蔑视是最可能导致关系直线下降的原因之一。他给出一个神奇比例，美满关系里积极交流与消极交流之比为5∶1，低于这个比例，所有的失调一般都会向消极方向转化。社会心理学家阿雅拉·派恩斯报告过两个女人面对同一件事的反应。丈夫没有给艾伦买生日礼物，艾伦把自己的感受讲出来，让它随风而逝。唐娜的丈夫也没有买，她在生日那天早上六点接到堂妹的祝福电话，而丈夫静静坐在旁边，她在那天下定了离婚的决心，并且把丈夫让自己心烦的每一件事都记到<span class="anchor">憎恨簿</span>上。</p>
+<h3 class="marker">洗手、疫苗和战争</h3>
+<p>1847年，伊格纳奇·山姆维斯给他的同行提出忠告，接生婴儿前一定要先洗手。他知道医生在给产褥热病死的妇女做尸检时，手上会沾上某种病毒毒素，再把它传给分娩中的妇女。他要求学生用含氯抗菌液洗手，产褥热死亡率迅速下降，而他的同事们拒绝接受这个建议，他只能在自己的病人身上维持较低的死亡率。因为接受这个简单的救命措施就等于承认，此前那些患者的死亡是自己造成的。他们坚持愚蠢的做法，护住的是自我，那点收入从来都不是重点。</p>
+<p>这套机制在战争与国家层面照样运转。乔治·W·布什错误地声称萨达姆拥有大规模杀伤性武器，错误地宣告萨达姆与基地组织有联系，错误地预言伊拉克人会站在街头载歌载舞地欢迎美军，在入侵六周后宣布主要战斗已经结束。2006年中期选举后不久，16家美国情报机构发布报告认为，对伊拉克的占领助长了伊斯兰激进主义，而布什对一群保守派专栏作家说，我比任何时候都更加确信，我当时做出的决策是正确的。</p>
+<p>林登·约翰逊的传记作者罗伯特·卡洛说，约翰逊一旦开始相信某件事，就会完全地、绝对地相信，不管以前有什么看法，或者事实本身如何。1979年，几百名伊朗学生占领美国大使馆，把52名工作人员扣为人质444天。作者把双方对起点的追溯并列摆出来。在美国人看来这是一次无端挑衅，而在伊朗人看来，是1953年美国情报部门推动的政变先动了手。究竟是谁启动了这场危机，双方都指责对方，究竟是自我辩护让危机陷入如此被动的境地。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<p class="lead">机制从实验里来，也有启动条件。</p>
+<p>一句人都会替自己找理由，谁都会讲。要让这句话具备解释力，得先回答一个刁难。爱替自己辩护的人，是不是本来就选了那些需要辩护的东西。兄弟会的加入仪式越严苛，成员越喜爱这个团体，最容易给出的解释是，这个团体本来就吸引人，所以愿意受苦的人才去加入。假如成立，整套说法就塌了。</p>
+<h3 class="marker">实验怎么堵住退路</h3>
+<p>艾略特和贾德森·米尔斯在斯坦福大学做了一项实验，把参加性心理问题讨论小组的大学生随机分到两组。一组要通过非常尴尬的加入仪式，当着实验者的面大声背诵《查泰莱夫人的情人》和其他色情小说里明显描写性的段落。另一组只需朗读字典里与性有关的词。加入之后，两组人收听的是同一盘录音，据说是小组讨论的实况，实际上提前录好了，内容故意做到乏味透顶，发言人吞吞吐吐，还承认自己没读指定材料。经历温和仪式的人如实评价，这讨论毫无意义，那个没读材料的人是个没有责任感的白痴。</p>
+<p>经历严苛仪式的人评价这段讨论很有趣，评价发言人机智坦率，并且欣赏他承认没读材料的诚实。同一盘录音带，两种评价。随机分配排除了最初兴趣的差异，剩下的解释只有他们所付出的努力本身。</p>
+<p>第二项证据来自赛马场，那里是考察不可逆性的理想场所，因为一旦下了注就无法改主意。研究者拦下两组人，一组正要走向下注窗口，另一组刚刚离开窗口，问他们对自己所选马匹获胜的把握有多大。刚下注的人把握更大。除了那笔已经交出去的钱，什么都没变。</p>
+<p>德鲁·威斯顿和他的同事们做过一项核磁共振研究，让实验对象处理与自身立场一致或不一致的关于乔治·布什和约翰·克里信息。面对不一致的信息时，大脑的理智区完全停止工作；恢复协调之后，情绪区又兴奋起来。另一项实验选了反对死刑和赞成死刑的人，让他们阅读两篇论证充分的学术论文，一篇支持死刑具有震慑力，一篇否认。假如人是理性的信息加工者，两组看法应当靠拢。实际结果是，两组都把支持自己的那一篇称为高水平作品，都在另一篇里寻找小错误并加以夸大，最后比读文章之前更坚持原来的看法。</p>
+<h3 class="marker">它靠什么启动</h3>
+<p>整套理论底下压着一个前提。人默认持有相当积极的自我概念，认为自己有能力、有德行、而且聪明。失调之所以疼，是因为不光彩的行为撞上了这个自我形象。作者也主动交代了它的边界。一个自认为不诚实的二手车经纪人隐瞒维修记录，不会感到失调；一个自认为不讨人喜欢的女士被男士拒绝，也不会感到失调。自认为笨蛋的人做了蠢事，只会说一句我又搞砸了，我一向如此。所以真正难受的地方在于自我形象与行为之间的落差，犯错本身并不足够。</p>
+<p>这个前提一旦松动，后面全部推论跟着松动，这也是第三层要拆开看的最要紧的一根线。</p>
+<p>这套说法还有一个反向的结果。作者指出，减少失调的行为像自动调温器，会把自尊维持在一个较高的水平。同样的机制落在自尊偏低的人身上，结果会倒过来。一位自认为不讨人喜欢的女士遇到一位出色的男士认真追求她，她的答案更可能是，一旦他发现了真实的我，就会把我抛弃。朋友拿普利策新闻奖来夸她，她会说那仅仅是侥幸成功。</p>
+<p>失效条件并不隐蔽。假如一个人能毫无损失地退出选择，辩护的动力就几乎不存在。书中那个买房子的例子说得很清楚。在你喜欢上那栋房子之前，一位地质学家告诉你上方的岩石很不牢，你会欣然接受这则信息，放弃购买，虽然会难过，但不会过于伤心。等你借了钱搬进去住下，再有人提醒你上方的岩石危险，你就会替长期住下去辩护。加利福尼亚拉肯奇塔海滩边的居民每逢冬季大雨就要面对上方的岩体滑落，他们每次都会告诉自己，不会再有事故发生了。可逆与不可逆之间，隔着一整套心理机制的启动开关。</p>
+<p>另一个失效条件是身份。假如一个人已经确信自己是坏人，辩护的方向就会反过来。作者提到暴君和屠夫从不承认自己是暴君，反而坚持自己是做出自我牺牲的爱国者。这类人要维护的仍是一个正面形象，只是那个形象的适用范围狭小得可怜。所以这套理论说的是，人必须在某个尺度上仍然认为自己站得住，机制才会启动。</p>
+<p>结论是作者自己划了线。他们反复区分自我辩护和撒谎，前者是自欺，后者是明知而为。他们也强调加害者和受害者的角色由叙述位置决定，这使得这套解释不会退化成好人坏人的归类。边界出现在那些确凿的不对称情形里。作者写道，被奴役的人不可能赞美奴隶制，儿童不可能去挑逗恋童癖患者，妇女不可能要求被强奸，有过错的一方试图用一连串借口否定过错，但孰是孰非仍然十分明显。这一段防止读者把机制当成随处可用的解释，用它抹平真正的责任。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<p class="lead">两处最能带走的段落。</p>
+<h3 class="marker">作者自己也在其中</h3>
+<p>另一层动机藏在一段坦白的自陈里。<span class="anchor">麦克马丁幼儿园案</span>刚开始上头条时，两位作者都相信那些幼儿园教师犯了罪。他们没有了解案件细节，就不假思索地认定无风不起浪。案子审理结束数月之后才真相大白，最初提出控告的母亲患有颇为严重的情绪障碍，一位过激的社会工作者强迫孩子听他讲述了好几个月的对教师的道德讨伐。作者写道，作为科学家，我们理应了解更多的情况。在愤怒面前，我们丧失了科学的怀疑精神，对此我们觉得自己愚蠢，并会感到尴尬。这一段是全书里唯一一处作者把自己放进被告席的地方。</p>
+<h3 class="marker">受骗的老人该怎么劝</h3>
+<p>书里最容易被搬走的一组工具是针对骗局的应对方式。社会心理学家安东尼·普拉卡尼斯研究过骗子如何对付老年人，他讲的那个场景很具体，家中所有人都在责备被骗的老人，你难道看不出来那个人是个小偷，整个事情就是一个圈套吗，你被骗了。普拉卡尼斯的判断是，这种别人看来最自然的反应，也许是身为家人和朋友最不应该做的，因为这样的说教会让受害者更加自我封闭，而不能走出被骗的阴影。</p>
+<p>他给出的替代做法是先给以理解和支持，鼓励受害者讲出自己受骗时的想法，并且把问句从“你为什么要相信那样一个混蛋”换成“请告诉我那个人身上有什么吸引了你”。作者还给了数量背景，大约四分之一美国人被骗子骗过，每一年的电视购物从美国人兜里骗走4亿美元，老年人最容易被误导。</p>
+<p>这套办法可以原样搬到任何一次试图让某人改口的场合。作者把它抽象成一个判断，当你觉得某个人愚蠢时，对方会更不愿意说出自己的想法，而他们会投入更多金钱，购买更多杂志，因为他们希望证明自己并非愚蠢和老糊涂。这句话把说服的失败和辩护的加固连在了一起。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>我的看法</h1>
+<p class="lead">信服的和存疑的都说。</p>
+<p>我信书里的病例，对它的外推保留一些。作者用失调来解释冤案、婚姻破裂、虐囚、种族偏见和国家冲突，这些解释在证据充分的地方扎实得令人不安，在材料稀薄的地方则更像是一种统一的叙事口味。<span class="anchor">麦克马丁幼儿园案</span>和恢复记忆治疗风潮里，无数家庭被拆散，被误判的人得不到赔偿，甚至连正式的道歉也得不到，这些是确凿的伤害。而这本书能提供的最大帮助，或许是让人在做判断时，愿意先问一句这句话是不是我自己想听的。</p>
+<p>另一处盲点与这本书的核心论点存在张力。作者反复强调自我辩护是自动形成的，人们意识不到。但全书给出的解法大多依赖当事人意识到这一点，托马斯·瓦尼斯是在得知DNA结果之后才承认的，琳达·罗斯是在参加了一场被控父母的集会之后才改变立场的。假如机制真的在意识之外运行，那么这些转变是靠什么触发的，作者给出的答案是外部事件撞了进来，这层解释在书里存在，却没有被系统展开。</p>
+<p>最明显的一处是他们对心理治疗行业整体下判断的方式。书里说这一领域对从业人员有资格、培训、方法等一系列要求，但它们彼此之间却没有多少关联性，并设想了一个法律行业来对照，一边是通过难度很大的律师资格考试的科班生，一边是只花78元参加法庭礼仪周末班的人。这个类比把心理治疗行业的资质体系压成了一个极端化的图像。作者在同一章里也承认临床心理学家中许多人拥有心理学博士学位，掌握心理学研究的前沿知识。这两种描述并置在相邻几页，前一页的锐利被后一页的限定削去一半。</p>
+<p>能照着做的有一条。想买大件或做决定前，问正在比较、还没拿定主意的人，别只问刚下单的人。</p>
+<p>读法上，先读<span class="anchor">决策的金字塔</span>和几个冤案。想找改变别人的话术，这本书给得不多。</p>
+<div class="facts-boundary"><h3>事实边界</h3><p>1. 本篇由 2026-09-22 旧稿删并改写而成，引语和数字在中文电子版里检索过。案件与实验按书中转述。</p><p>2. “我的看法”是解读者的判断。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《错不在我》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E9%94%99%E4%B8%8D%E5%9C%A8%E6%88%91#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
