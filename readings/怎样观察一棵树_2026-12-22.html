@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>怎样观察一棵树 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   怎样观察一棵树";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%80%8E%E6%A0%B7%E8%A7%82%E5%AF%9F%E4%B8%80%E6%A3%B5%E6%A0%91#catalogue" title="把《怎样观察一棵树》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+
+<div class="cover">
+  <div>
+    <div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div>
+    <div class="cover-title">怎样观察一棵树</div>
+    <p class="cover-sub">看见一棵普通的树，需要练习，也需要方法</p>
+  </div>
+  <div class="cover-meta">
+    <p><strong>著者</strong>南茜·罗斯·胡格 著</p>
+    <p><strong>译者与版本</strong>罗伯特·卢埃林 摄影｜阿黛 译｜商务印书馆｜2016｜ISBN 978-7-100-12462-1</p>
+    <p><strong>解读</strong>青山 · 深度阅读 · 2026-12-22 修订</p>
+  </div>
+</div>
+
+<div class="toc">
+  <h2>目 录</h2>
+  <div class="toc-list">
+    <a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从名木古树转向普通树，按部件拆开一棵树，再用十种树和一座停车场示范观察如何发生</span></a>
+    <a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">看见需要练习，练习会改变人与树的关系</span></a>
+    <a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">三处细读：接触怎样把看变成记忆，熟悉怎样挡住视线，一条白色树皮怎样留下未解的问题。</span></a>
+    <a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 追问这本书</span><span class="toc-desc">把观察的代价、命名的矛盾、业余记录的价值和地域适用性逐一追问，看书今天还站不站得住。</span></a>
+  </div>
+</div>
+
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<div class="primer"><p><strong>三十秒版本</strong>　园艺作家南茜和摄影师鲍勃先用四年、两万英里拍遍弗吉尼亚的名木古树，随后掉头去看家门口的普通树。他们按叶、花、果、芽、叶痕、树皮逐项观察，再用十种树示范怎样把部件和季节连起来，最后把结论放回一座汉堡王停车场。</p><p><strong>读法</strong>　适合想学观察方法、愿意在通勤路上停下来的读者，不适合想找北美树种检索表的人。第一次读，从观树策略和后面的十种树读起，中间按部件分类的章节可以当工具，遇到具体树种再翻。十种树都是北美东部常见树种，中国读者不必记名字，重点看作者怎样把部件和季节连起来。译本依据商务印书馆2016年版，树种名以书后中外词汇对照表为准。</p></div>
+<table class="cast"><thead><tr><th>名称</th><th>在书里</th></tr></thead><tbody><tr><td>南茜·罗斯·胡格</td><td>作者，园艺作家，观树者</td></tr><tr><td>罗伯特·卢埃林（鲍勃）</td><td>摄影师，原工程师</td></tr><tr><td>简·康毕斯</td><td>英国物候记录者，坚持记录六十多年</td></tr><tr><td>乔治·奥威尔</td><td>作者引用的观察者，说看清眼前之物需要不断努力</td></tr><tr><td>单镜头问题</td><td>只把树看成一个整体的习惯</td></tr><tr><td>凋存叶</td><td>留在树上过冬的老叶</td></tr><tr><td>传粉滴</td><td>胚珠表面捕获花粉的液滴</td></tr><tr><td>接触、接触、再接触</td><td>作者认为最有助于理解树木的三件事</td></tr></tbody></table>
+<div class="lead">全书从一次反向决定开始。作者和摄影师放下拍了四年的名木古树，改看家门口的普通树，先给观察方法，再按部件拆开树，最后用十种树示范。这条路线要说明的是，看见一棵树需要练习，普通地方已经足够。</div>
+<h3 class="marker">一、名木之后，回头看普通树</h3>
+<p>作者南茜·罗斯·胡格是园艺作家，长期写树、教人认树；摄影师罗伯特·卢埃林（鲍勃）原来是工程师。此前一个项目里，两人跨越两万英里，花了四年拍摄弗吉尼亚州最美的树木。书从这次合作之后写起，他们掉转方向，“我们决定关注普通树木的非凡特征”。</p>
+<p>转向之后，他们发现困难不在缺少对象，而在变化太快。鲍勃说“后院里的变化太快了，我完全跟不上”，两人靠紧急邮件互相提醒。作者写这本书，是想让读者走出家门，因为“观树真正的乐趣，就在于发现这些自然现象的过程”。这句话定下全书的方向，不靠远方名树，靠身边普通树和局部细节。</p>
+<h3 class="marker">二、单镜头问题与命名的陷阱</h3>
+<p>作者从河边捡到一个毛茸茸的绿色四角星状物开始追问，后来认出那是柿子树上掉下的花。她把人们看不见树木细节的原因之一称为“<span class="anchor">单镜头问题</span>”。人们习惯用广角镜头把树看成一个整体，很少用特写镜头看花、果、芽和叶痕。</p>
+<p>接下来她谈命名。名字是共同语言，能帮人交流，也会让人以为知道名字就了解了一切。她说识一棵树像认识一个人，了解越多，关系越深；比起做学识渊博的命名者，做诚实、认真的观察者更重要。单镜头问题和命名的陷阱放在一起，把“看不见”从态度问题变成了方法问题。</p>
+<h3 class="marker">三、向下看，把地面当信息</h3>
+<p>观察策略从低头开始。许多叶子和果实长在高处，只有落在地上才能近看。作者把落叶、果荚、种子称为“散落的树木的信息”，主张在树下低头看，看叶子怎样在空中扭动、旋转、漂浮。她建议抓落叶、收集树叶，像纳博科夫写的那样按颜色排出色谱。</p>
+<p>工具也被拉进来。双筒望远镜用来看高处的花和果，放大镜或相机放大镜用来看花苞、柔毛和种子；绘画和注明日期帮助记忆，也让人发现树木现象的可预见性。作者说，绘画不必画得好，关键是画下来会看得更多。</p>
+<p>最要紧的是身体接触。她列出三件事，“<span class="anchor">接触、接触、再接触</span>”。接触可以只是用眼睛看，也可以是触摸、拥抱，甚至用力推树。拥抱树木被当作不良行为，她感到遗憾，因为双臂环绕树干，皮肤贴着树皮，是感受树木庞大和坚实的方式。这一节把观察从抬头看树冠扩展到地面和全身。</p>
+<h3 class="marker">四、叶、花、果，按部件看一棵树</h3>
+<p>叶片这一章从尺寸讲起。向阳的叶片小，背阴的叶片大，树木在利用阳光和保存水分之间保持平衡。叶形、叶缘、叶脉、颜色都值得看；秋色也不只是变黄，红色与花青素、天气和光照有关。作者主张把秋季看成一个从七月到十一月的长过程，而不是两三周的秋叶盛景。</p>
+<p>花这一章先解释为什么大多数北美树木的花看不见。它们多数是风媒花，不靠动物传粉，不必长得显眼。风媒树产生大量花粉是为了保险。裸子植物的球花分雌雄，雌球花留在树上，雄球花释放花粉后脱落。</p>
+<p>果实这一章把果实看作种子包装。传播方式有风、水、重力、动物，松鼠和冠蓝鸦都在无意中种树。作者举了三种果实细看，枫香果球“<span class="anchor">枫香果球有20多个这样的种子小室</span>”，每室通常两枚有翅种子；栎果分白栎组和红栎组，成熟和发芽时间不同；橙桑果实硕大，可能适合早已消失的大型动物。</p>
+<h3 class="marker">五、冬天看芽、叶痕、树皮</h3>
+<p>苞芽、叶痕、树皮和树枝是冬季识树的线索。冬芽在夏秋形成，冬季最清楚。大叶水青冈的顶芽像一支薄薄的矛，欧洲七叶树的顶芽像小夜灯的灯泡，北美鹅掌楸的芽被两片托叶包住，像合拢的手。</p>
+<p>叶痕是叶子脱落后留下的愈合点，里面的维管束痕是水和养分管道断开的地方。作者说，看到叶痕和维管束痕，就等于看到树木为了过冬舍弃一片叶子后留下的封口。她在黑胡桃叶痕里找到外星人 E.T. 的脸。</p>
+<p>树皮最难描述。作者和丈夫约翰去看一片刺槐林，观察五棵树后，约翰只说“这些树干很有趣”。树皮颜色受树龄、位置和基因影响，一个词无法应对所有情况。晚花稠李幼树皮上的皮孔让她想到树在呼吸；树枝的对生、互生、轮生，也能在冬天帮助认树。</p>
+<h3 class="marker">六、十种树的肖像</h3>
+<p>十种树是示范，不是检索表。作者列出的选择标准包括分布范围、常见程度、能否鲜明展示芽、树皮、花和叶痕，还有树木的魅力。她说，即使读者所在的地方没有这些北美树种，同属植物也有相似特征；找不到同属植物，观察过程仍然可以迁移。</p>
+<p>大叶水青冈最典型的是<span class="anchor">凋存叶</span>。老叶留在树上，从棕褐色褪成金色，“就像挂在晾衣绳上的袜子”，直到来年早春。作者说，至今没有人能确定为什么有些树有凋存叶，有些没有，可能与保护叶片下的芽有关。春天芽鳞脱落时会发出轻微的声响，叶片展开有先后；幼苗的子叶像扇形平台，藏在成熟叶片下面。</p>
+<p>一球悬铃木的树皮斑驳，冬季发白。叶柄基部膨大，把下方的苞芽包住；拔掉叶片，叶痕是一个围着芽的圆环。果球由许多瘦果聚合而成，“一颗果球约有800枚种子”。托叶像衣领，先于叶片变干，可以沿着叶痕上下拖动。</p>
+<p>黑胡桃的果皮刮开有柑橘气味。作者在雌花上看到一对“<span class="anchor">短粗的触角</span>”，那是柱头；她写道，这些树“从壮观的植物变成了有生命的机体”。同一棵树的雌花通常先成熟，雄花后释放花粉，以促进异花授粉。</p>
+<p>银杏是活化石，雌雄异株。雌胚珠会产生传粉滴，用来捕获花粉。作者把一根雌银杏枝条剪回室内，放在厨房窗台上，洗碗时看到两颗发亮的传粉滴，持续超过24小时。她还写银杏种子腐烂后的臭味，以及它在城市行道树里的普遍。</p>
+<p>其余六种各有入口。北美圆柏常见如杂树，雌树结蓝色肉质球果，一棵可结150多万颗；红花槭先花后叶，四岁左右就能开花；荷花玉兰的花巨大，木兰科特征可追溯到9500万年前；北美鹅掌楸的托叶包芽，聚合翅果像层层刀片；美国白栎可在吊床里仰望，树龄可达600年；北美乔松五针一束，雌球果两年成熟。</p>
+<h3 class="marker">七、停车场与六十年记录</h3>
+<p>尾声回到普通地方。作者和鲍勃在汉堡王后面的停车场碰头，交换标本，鲍勃说“我们本来可以在这里完成这本书的”。停车场周围有毛泡桐、红花槭、晚花稠李、北美圆柏、山核桃、北美乔松、矮松、美国白栎、北美红栎和蓝果树，还有垃圾和烟头。同一块地方，既能看树，也能看树与人造环境的关系。</p>
+<p>作者自己说，<span class="anchor">树木观测中最大的障碍</span>是认为熟悉的场所没有值得观察的对象。她举了英国老人简·康毕斯的例子。康毕斯从11岁开始记录树木开花时间，20岁重新开始，坚持60多年记录栎树、白蜡、欧洲七叶树和椴树长新叶的日期，科学家用她的记录研究气候变化对树木的影响。</p>
+<p>这两个例子把全书的范围收住。普通后院和停车场足够开始，业余观察也能积累成资料。作者最后说，即便自认为熟悉的树，也总有不知道的一面；一旦注意到某种特征，就不会再视而不见。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">这本书反复追问的是一个很朴素的问题。为什么我们天天从树下走过，却并没有真正看见一棵树？作者的回答沿着全书一步步展开，从方法走到关系，最后落到一个判断，看见需要练习，练习会改变人和树的关系。</div>
+<h3 class="marker">缺的是跟得上的眼睛</h3>
+<p>作者和摄影师拍完名木古树，掉头去看普通树，随即遇到一个出乎意料的困难。摄影师说“后院里的变化太快了，我完全跟不上”。这句话把问题挑明了。身边并不缺可看的东西，缺的是跟得上的眼睛。作者后来把只用一个广角镜头看整棵树的习惯称为“单镜头问题”。树太高，人又习惯看整体，花、果、芽、叶痕这些有时限的部件就被略过了。</p>
+<p>她写“观树真正的乐趣，就在于发现这些自然现象的过程”，这句话把目标从认出树移到看见变化。这里有一个很关键的重心转移。看不见被当成方法问题，不再只是态度问题。方法可以练，态度只能劝。后面所有的策略，低头看落物、用放大镜、注明日期、第二年再看，都是从这一点长出来的。</p>
+<h3 class="marker">从名字到过程</h3>
+<p>命名在书里被放在一个很微妙的位置。作者说名字是共同语言，能帮人交流，也会让人以为知道名字就了解了一切；她说“识一棵树就像认识一个人”，了解越多，关系越深。这个比喻把认识从一次鉴定拉长成一段关系。关系需要时间，于是观察变成重复。她在书里列出三件事，<span class="anchor">接触、接触、再接触</span>。接触可以是看，也可以是摸、抱、推。</p>
+<p>她还建议注明日期，因为同一现象在每年相近的时间出现，重复看才会看出规律。到这里，作者已经把“看见”拆成了可操作的动作。低头看落物，用放大镜看细部，记下日期，第二年再看。名字仍然有用，但它只负责把所见组织成语言，不负责替代所见。作者明说的是名字能帮助交流；我读出的延伸是，她真正想教的是把一棵树放进时间里看。</p>
+<h3 class="marker">看见过程，树才变成活的</h3>
+<p>书里最动人的几处，都发生在观察者看到过程的那一刻。大叶水青冈的老叶留在树上过冬，作者给它一个名字，叫<span class="anchor">凋存叶</span>；老叶从棕褐褪成金色，挂到早春，这个现象把冬季的树从静止的背景变成一段还没结束的时间。黑胡桃的雌花上有一对“短粗的触角”，作者看到之后，觉得这些树“从壮观的植物变成了有生命的机体”。</p>
+<p>银杏的传粉滴更小，她在厨房窗台上看到两颗发亮的液滴，持续超过24小时。这些细节本身很小，作用却很大。它们让树从“一棵树”变成一个有动作、有等待、有准备的生命。作者说，细致观察会让人认识到“树木是有生命、会呼吸的生物体”。这句话是全书的落点之一，因为认识会改变人看待树的方式。</p>
+<h3 class="marker">普通地方已经足够</h3>
+<p>书末把观察放回汉堡王后面的停车场，又举了一位英国老人六十多年记录开花和新叶日期的例子。作者说，<span class="anchor">树木观测中最大的障碍</span>就是认为熟悉的场所没有值得观察的对象。这句话解释了全书为什么从名木转向普通树，也解释了停车场为什么能收尾。观察的门槛与树种和设备关系不大，关键在一个人是否愿意在熟悉的地方重新看一遍。</p>
+<p>作者还引彼得·斯科特的话，说拯救自然最有效的办法是让人们重新爱上自然的真与美。把这两句放在一起，全书的路径就清楚了。先看见，再认识，然后才会爱护。我读出的延伸是，这本书真正训练的是一种注意力，树只是训练的对象。这个读法能解释书里为什么反复强调日期、重复和等待，也能解释作者为什么把初学者看得那么重。她引“新手看得最深入”这类的说法，并说真正的观察需要自己在某一天、某种光线下、某种天气里用眼睛去发现。先有问题，然后得到答案，这个顺序在书里被看得很重。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">三处都落在具体的动作和句子上。身体怎样进入观察，熟悉怎样让人跳过眼前之物，一个树皮颜色的问题又怎样停在还不知道上。</div>
+<h3 class="marker">接触、接触、再接触</h3>
+<p>作者把望远镜、放大镜、绘画和注明日期都讲完，最后给出三件最有用的事。她把观察从眼睛扩展到身体。原话是：</p>
+<p class="quote">“三件事就是<span class="anchor">接触、接触、再接触</span>。这种接触可以是仅仅用眼睛去看”</p>
+<p>“接触”连说三次，读起来像练习口令。字面是重复，底下是把“看树”拆成可以反复做的动作。她把触摸、拥抱、推树都算作观察，因为她要的是人和树之间可记住的联系。拥抱被一些人当成不良行为，她明确表示遗憾，这个细节让方法带上了具体处境。</p>
+<p>她还写：“真实的树木有着巨大的树干和厚重的枝干，只有当你站在树下，让双脚在它的树阴下扎根，才能感受和理解。”这句把“看”推到脚底。站在树阴里，身体的尺度先变了，树的大小和重量才进入经验。眼睛看到的是一棵树，身体碰到的是它占据的空间。</p>
+<p>回到全书追问的问题，人天天从树下走过却没有看见，原因之一是身体离得太远。接触、再接触，是让观察从一次抬头变成多次到场。重复让细节留下来，也让树从背景变成对象。</p>
+<h3 class="marker">熟悉的地方怎样挡住视线</h3>
+<p>书末，作者和摄影师在汉堡王后面的停车场碰头，交换标本，看停车场周围的树。她把这本书能否成立的问题压到一句话上。原话是：</p>
+<p class="quote">“<span class="anchor">树木观测中最大的障碍</span>就是认为我们熟悉的场所没有值得观察的对象。”</p>
+<p>这句的重心在“认为”。地方照旧，树也还在那里，人先替它下了判断。她接着说：“有时熟悉的事物比不寻常的事物更难以看到，因为要真正看到熟悉的事物，你必须先打破忽视它的习惯。”这里的“习惯”比“粗心”更准确。熟悉会让人自动跳过，不需要经过意识。</p>
+<p>写法上，她把障碍从对象移到观察者，又用“必须先”给出顺序。先承认自己会忽视，再谈看见。书里那个坚称枫香树不开花的邻居，正好是这句话的注脚。球果的前身就是花，只是没人往那里看。停车场也谈不上奇观，它把熟悉场所推到最普通的样子。</p>
+<p>这与全书的核心问题相接。树没有被看见，往往因为人以为已经知道它。打破忽视的习惯，得在同一地点反复看，让“熟悉”重新变得可疑。</p>
+<h3 class="marker">一条白色树皮留下的问题</h3>
+<p>一球悬铃木的树皮在冬天容易辨认，斑块脱落后露出浅色内层，河岸上远远就能看见。作者追到一个更细的问题。它是不是在冬天更白？她先记下一位植物学家的推测，树皮组织在冬季可能停止生成叶绿素，绿色退了，白色就显得更明显；随后她把这个推测停在证据前。原话是：</p>
+<p class="quote">“<span class="anchor">还没有人真正测量过悬铃木树皮在不同季节的白色程度</span>”</p>
+<p>这句话有分量，因为前面已经给了一个听起来合理的解释。她把解释停在推测的位置，并指出没有人量过季节差异，也没有人说明这种颜色差别是否存在。观察在这里换了方向，从认出悬铃木走到追问它为什么白。</p>
+<p>写法上，她先写自己看到的树皮颜色，再引植物学家的说法，最后把“可能”和“据我所知”留在句子里。读者能看见一个博物学作者怎样同时保留眼前的现象和知识的空白。她的判断没有停在命名上，名字只把对象指出来，问题还在后面。</p>
+<p>这正接上全书反复追问的事。看见一棵树，不等于知道它。把名字叫出来以后，还愿意为一个颜色、一个季节差异去找证据，观察才从识别变成了解。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>追问这本书</h1>
+<div class="lead">读完这本书，真正留下来的问题很具体。这样的观察要花多少代价，命名到底帮了什么忙，以及它在今天还能做什么。</div>
+<h3 class="marker">作者说跟不上后院的变化，这本书的方法对上班的人是不是太奢侈？</h3>
+<p>这本书的时间门槛被高估了。它要的是把一条固定路线重复几年，每天并不需要蹲守。作者说“观察树木的最佳方法是在多年内定期观察”，也说不用改变生活方式，只要看取信路上、孩子球场、地铁站附近的树。汉堡王停车场和厨房窗台上的银杏枝，都是把观察塞进日常的例子。真正的代价是注意力，不是整块时间。若住处周围没有可反复到达的树，或工作路线每月一变，方法会打折；反对者会说这仍是有闲者的爱好。可火车站、停车场和洗碗时的抬头，说明她要求的是顺手看一眼。</p>
+<h3 class="marker">她一边说命名会让人停止观察，一边又用十种树和大量术语，这不是自相矛盾吗？</h3>
+<p>她并没有偷偷把读者推回命名。她让名字当索引，后面每一章都用部件和季节把名字撑开。书里说名字能帮助把所见组织成语言并传达给他人，也说“识一棵树就像认识一个人”；到了黑胡桃一章，她记住的是雌花上“短粗的触角”。十种树的清单来自她和鲍勃能在住处附近反复观察的树，选择标准包括分布、普遍性和特征展示，没有让读者背名录。对新手，柔荑花序、维管束痕、传粉滴确实密，这是门槛；反对读法会说这仍是一本以识别为中心的书。可她在第121页把话挑明，过程适用于任何一种树，重点是“你如何去观察”。</p>
+<h3 class="marker">一位英国老人记了六十多年，业余观察非要被科学家用上才算数吗？</h3>
+<p>把那位英国老人的价值只算成气候数据，是把她的六十年看窄了。她更重要的贡献是示范一个人可以在同一地点坚持问同一个问题。书末写她从11岁开始记录，20岁重新开始，记栎树、白蜡、欧洲七叶树和椴树长新叶的日期，后来科学家用这些记录研究气候变化。作者把这种坚持和“先提问，然后回答”的教学法放在一起，说真正的观察需要自己在某一天、某种光线下、某种天气里用眼睛发现。零散、没有日期和地点的观察不能直接当气候数据；反对读法会说业余记录不可靠。可作者要的正是可重复的日期，她前面已经建议注明日期。</p>
+<h3 class="marker">十种树都在北美东部，中国读者对着本地树还能用这本书吗？</h3>
+<p>中国读者能拿走这本书的方法，拿不走它的树种表。书里十种树是作者和摄影师在弗吉尼亚中部能反复观察的北美东部树，选择标准包括分布范围、普遍性和能否鲜明展示芽、树皮、花和叶痕。她在第121页说同属植物有许多相似特征，即使找不到同属植物，书里描述的是一个发现的过程。如果读者身边有同属的水青冈、栎、松、木兰、悬铃木、胡桃或槭，叶痕、芽鳞这些部件可以对着看；物候表不能照搬，具体芽鳞形状也不能硬套。反对读法会说，离开北美树种，示范就悬空。可作者把话落在“你如何去观察”，这恰好是可迁移的部分。</p>
+<h3 class="marker">作者把保护自然寄托在重新爱上自然，这种温柔是不是太慢？</h3>
+<p>这本书的温柔有用，但只到让人愿意看为止；后面的政策与行动它接不住。作者引一位英国自然主义者说，要拯救面临威胁和毁灭的自然界，最有效的方法是让人们重新爱上自然的真与美。她把这句话放在细致观察会让人认识树木是“有生命、会呼吸的生物体”之后，路径是先改变眼睛，再谈保护。书里几乎不写物种消失和开发争议，写的多是停车场、后院、厨房窗台，这会被读成审美化的闲情。若读者看完只赞叹照片，不记录、不追问、不参与保护，这种写法就失效；反对者会说生态危机需要紧迫政策。可作者没有把观察当终点，她最后请读者带着好奇心去树林、后院，甚至废弃场所。温柔只是入口。</p>
+<div class="closing-quote"><p>把一棵树看进四季，名字才会变成关系。</p></div>
+<div class="facts-boundary"><p>解读依据商务印书馆2016年9月第1版《怎样观察一棵树》OCR文本；引文、数字按该文本核对，OCR可能有错字，树种名以书后中外词汇对照表为准。</p><p>书中观察地点为弗吉尼亚州，十种重点树为北美东部树种；同属植物有相似特征、观察过程可迁移的说法见原书第121页。</p><p>书末英国老人从11岁开始记录、20岁重新开始、坚持60多年，其记录被科学家用于研究气候变化，见原书第272至274页。</p><p>问答中的判断属于解读者读法，原书没有逐句这样表述；涉及中国读者的同属植物对照是迁移建议，不是原书事实。</p></div>
+</div>
+
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《怎样观察一棵树》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%80%8E%E6%A0%B7%E8%A7%82%E5%AF%9F%E4%B8%80%E6%A3%B5%E6%A0%91#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>

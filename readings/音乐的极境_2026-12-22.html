@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>音乐的极境 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   音乐的极境";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E9%9F%B3%E4%B9%90%E7%9A%84%E6%9E%81%E5%A2%83#catalogue" title="把《音乐的极境》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+
+<div class="cover">
+  <div>
+    <div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div>
+    <div class="cover-title">音乐的极境</div>
+    <p class="cover-sub">听音乐，也是听权力、历史与自己</p>
+  </div>
+  <div class="cover-meta">
+    <p><strong>著者</strong>爱德华·W.萨义德（Edward W. Said）著</p>
+    <p><strong>译者与版本</strong>庄加逊译｜广西师范大学出版社｜2019｜ISBN 查不到（版权页未附）</p>
+    <p><strong>解读</strong>青山 · 深度阅读 · 2026-12-22 修订</p>
+  </div>
+</div>
+
+<div class="toc">
+  <h2>目 录</h2>
+  <div class="toc-list">
+    <a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从古尔德的对位法出发，走完萨义德三十年的乐评</span></a>
+    <a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">音乐能不能被政治地听，又怎样才不被简化成政治；从对位法一路推到禁忌与晚期风格。</span></a>
+    <a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">三处细读：对位法如何成为看世界的语法，2001年那场加演，晚期贝多芬为什么拒绝和解。</span></a>
+    <a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 追问这本书</span><span class="toc-desc">追问政治与音乐的边界、禁令的代价、对位法伦理的限度，以及晚期风格今天还有什么用。</span></a>
+  </div>
+</div>
+
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<div class="primer"><p><strong>三十秒版本</strong>：萨义德是哥伦比亚大学文学教授，也是《国家民族政坛杂志》乐评人。他从古尔德弹巴赫的对位法起笔，把多条声部各自独立、同时发声读成一种伦理，再带进钢琴演奏、音乐节、歌剧制作、瓦格纳争议和晚期贝多芬。全书最后落在，批判性理解优先于禁忌。</p><p><strong>读法</strong>：适合想弄明白古典音乐如何与权力、历史纠缠的读者，也适合写乐评、做演奏的人。第一次读先看第一章、第五章、第二十六章、第四十三章、第四十四章，中间大量单篇乐评可以快读，遇到人名和版本先放过。译本译名与通行译法有差异，术语密集，读不懂时先看作者拿它类比什么。</p></div>
+<table class="cast"><thead><tr><th>人物</th><th>身份</th><th>在书里</th></tr></thead><tbody><tr><td>萨义德</td><td>巴勒斯坦裔美国批评家、乐评人</td><td>本书作者，从古尔德写到巴伦博伊姆</td></tr><tr><td>丹尼尔·巴伦博伊姆</td><td>钢琴家、指挥家</td><td>萨义德知交，瓦格纳禁忌事件的主角</td></tr><tr><td>古尔德</td><td>加拿大钢琴家</td><td>1955年录《哥德堡变奏曲》成名，1964年退出舞台，1982年去世</td></tr><tr><td>瓦格纳</td><td>德国作曲家</td><td>反犹主义者，希特勒喜爱的作曲家，以色列长期禁演</td></tr><tr><td>贝多芬</td><td>德国作曲家</td><td>晚期风格讨论的中心人物</td></tr><tr><td>阿多诺</td><td>德国哲学家、音乐批评家</td><td>晚期风格理论的来源之一</td></tr><tr><td>布列兹</td><td>法国作曲家、指挥家</td><td>瓦格纳诠释者，也是音乐会的组织者</td></tr><tr><td>所罗门</td><td>美国音乐学家</td><td>莫扎特、贝多芬传记作者</td></tr></tbody></table>
+<div class="lead">萨义德把乐评写成文化批评。他从古尔德的对位法出发，一路写到音乐节、歌剧制作、瓦格纳禁忌和晚期贝多芬，问的是同一件事，音乐能不能被政治地听，又能不能不被简化成政治。</div>
+<h3 class="marker">从古尔德的对位法开始</h3>
+<p>萨义德先写古尔德。1982年古尔德去世后，他找唱片、读文字，1983年5月写出书里第一篇关于古尔德的文章。文章抓住一个细节，古尔德弹巴赫，听者感到他在提出观点，演奏也不是一次性的短暂行为。文章题目叫“音乐本身：古尔德的对位法洞见”。他解释，<span class="anchor">对位法讲究声部的共时性以及对音乐素材的超自然把控</span>，几条旋律各自行进，又彼此呼应或对抗。</p>
+<p>巴伦博伊姆在前言里把话挑明：“在音乐中，强调一个声部而排除其他声部是违背对位法原理的”。这句话把技术翻成伦理，也解释了萨义德后来为什么总在多声部里听政治。古尔德1955年录《哥德堡变奏曲》，共录八十张唱片，1964年退出音乐会舞台，转进录音室。第二章转到钢琴家，波里尼、布伦德尔、古尔德各自代表一种演奏观。萨义德说，好的演奏让人听见作品，也听见演奏者的回应。1986年，他成为《国家民族政坛杂志》的乐评人，这个身份解释了他后来为什么总在报刊文章里同时谈演出、版本和制度。</p>
+<h3 class="marker">音乐节、音乐厅与明星制度</h3>
+<p>1980年代中段，萨义德把耳朵移到音乐厅外。拜罗伊特歌剧节创办于1876年，萨尔茨堡音乐节1877年开张，到1980年代都成了昂贵、稳定的观光项目。他引沃恩《卡拉扬传》的数字，1983年萨尔茨堡《费德里奥》服装费11万美元，布景28万美元，发型和戏服总费用五十万美元。音乐节把音乐变成排场，也把听众训练成消费者。第四章续谈音乐节，从施特劳斯《埃及的海伦》说到圣塔菲歌剧节，问音乐节还能不能容纳真正有张力的作品。</p>
+<p>他接着写托斯卡尼尼。霍罗维兹的《理解托斯卡尼尼》把这位指挥写成美国式成功和商业包装的产物。萨义德不完全同意，可承认托斯卡尼尼崇拜改变了美国音乐生活。第八章写演奏家到中年，阿什肯纳齐的指挥和演奏让他失望。第十四章写切利比达克把布鲁克纳《第四交响曲》从通常一个钟头拉到约一小时二十分钟，整场音乐会两小时。这些例子都指向同一件事，演出不只是孤立的声音，它被节日、经理、票价和明星制度塑造。</p>
+<h3 class="marker">歌剧舞台上的政治</h3>
+<p>歌剧这一组文章更直接。萨义德把大都会的《女武神》《阿依达》同市立歌剧院的《X》并置。前者把瓦格纳和威尔第做成博物馆，后者写马尔科姆·X，政治经验进了当代歌剧。他明说，歌剧制作必须包含能勾连当下、映射整体的重要概念。第六章谈音乐与女性主义，指出女性在歌剧和钢琴文献里的位置本身就是政治安排。</p>
+<p>随后是维也纳爱乐演奏贝多芬交响曲和协奏曲全集，阿巴多指挥，波里尼弹五首协奏曲；还有《塞维利亚理发师》与《唐璜》、古尔德在大都会博物馆的影片、亨德尔《朱利奥·恺撒》、巴托克《蓝胡子城堡》与勋伯格《期待》。他替亨德尔抱不平，对巴托克则有所保留，可问题都讲清楚了，演出制度越保守，作品越容易被做成古董。彼得·塞拉斯导演的莫扎特歌剧放在这一段末尾，萨义德既赞赏他把歌剧拉回当代，也怀疑他把音乐放在一边。</p>
+<h3 class="marker">1990年代：晚期风格与歌剧制作</h3>
+<p>1990年代，萨义德写理查·施特劳斯，第一次把“晚期风格”摆到正面。他说，施特劳斯的音乐由彼此悬殊的元素构成，结尾常常拒绝收束。<span class="anchor">流连、移转、回旋</span>，这是他形容《最后四首歌》结尾的话。接着是大都会的《指环》，他嫌奥托·申克和莱文的制作太传统，也承认瓦格纳的音乐本身仍然压人。</p>
+<p>歌剧制作的文章继续写《玫瑰骑士》《死屋手记》《浮士德博士》《埃莱克特拉》《塞米拉米德》《卡佳·卡芭诺娃》。第二十二章把《死城》《费德里奥》和《克林霍夫之死》放在一起，讨论音乐与政治的距离，《克林霍夫之死》把巴以冲突搬上舞台，他既批评美国舆论，也批评作品自身的偏向。第二十三章评《凡尔赛的幽灵》与《士兵们》，第二十五章写巴德音乐节。第二十六章借纳蒂埃和布列兹提出“<span class="anchor">不忠于瓦格纳就是忠于瓦格纳</span>”，为后来的瓦格纳禁忌提供诠释学依据。</p>
+<h3 class="marker">演奏、传记与音乐学</h3>
+<p>1990年代后半，萨义德把演奏、传记和音乐学放在同一张桌上。第二十四章写席夫和谢尔曼的曲目编排，重点在音乐会能不能有一个“统领贯穿的叙事目的”。第二十七章评索尔蒂的身体语言，第二十八章评《特洛伊人》，第二十九章评所罗门的《莫扎特传》，第三十章评关于古尔德的三十二个短篇。</p>
+<p>第三十一章评罗森的《浪漫一代》，把肖邦、舒曼、李斯特重新讲成巴赫对位法的继承者。第三十二章问为什么要听布列兹，答案是布列兹把音乐会变成有主题、有论证的场。第三十三章写欣德米特与莫扎特，借《画家马蒂斯》谈艺术家与社会的关系。这些文章的共同点是，演奏和写作都被当成诠释，不能只求把音弹对。</p>
+<h3 class="marker">瓦格纳、古尔德与《费德里奥》</h3>
+<p>接下来的文章集中处理瓦格纳的传记、古尔德传记和几部歌剧。第三十四章评坦纳的《瓦格纳》，嫌他把瓦格纳写得太平；第三十五章评奥斯特瓦尔德的《古尔德与天才的悲剧》，把古尔德的控制欲、疑病症和舞台焦虑摆出来。第三十六章谈《费德里奥》的三个版本和四首序曲，第三十七章评《灰姑娘》与《浪子的历程》，第三十八章评戈特弗雷德·瓦格纳的《我的自传》，第三十九章写赫里克的巴赫管风琴全集。</p>
+<p>这些文章把前面立起来的问题收拢，瓦格纳的反犹主义与音乐成就如何并存，古尔德的怪癖与知性成就如何并存，歌剧的商业化与作品的严肃性如何并存。萨义德没有给出简单答案，他让每一篇文章都落在具体的演出、版本和制作上。</p>
+<h3 class="marker">2000年后：巴伦博伊姆与不合时宜的冥思</h3>
+<p>2000年后，萨义德把批评推进到实践。第四十章写巴伦博伊姆，1999年魏玛工作坊邀请七十八位阿拉伯与以色列青年音乐家，每天排练、讨论，最后同台演出。1989年巴伦博伊姆成为第一个在西岸比尔泽特大学开音乐会的以色列人。第四十一章把古尔德写成“作为知识分子的艺术大师”，第四十二章评沃尔夫的巴赫传。</p>
+<p>第四十三章写2001年7月7日巴伦博伊姆在耶路撒冷加演《特里斯坦与伊索尔德》，约两千八百名听众鼓掌，7月25日以色列国会文化教育委员会敦促抵制。萨义德反对禁令，也承认瓦格纳可憎。他写下“<span class="anchor">禁忌与禁令不利于形成批判性的理解以及解放的经验</span>”。第四十四章评所罗门的《晚期贝多芬》，题为“<span class="anchor">不合时宜的冥思</span>”，用阿多诺的晚期风格论说明贝多芬最后十年拒绝和解。所罗门把焦点放在1816到1827年。附录把巴赫与贝多芬摆成传统与创新、系统与个人的两极。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">四十多篇文章问的是同一件事。音乐能不能被政治地听，又怎样才不至于被简化成政治？作者的回答一路变化，也一路收紧。</div>
+<p>这个追问跟作者自己的位置分不开。萨义德写《音乐之阐发》，1986年起为《国家民族政坛杂志》写乐评，在文化、政治、文学里都有著述。序里引他在《音乐之阐发》导言中的话：“面对音乐时，最主要的趣味是把西方古典乐视作文化领域的一部分，这种立场对一位文学评论家或音乐家而言都是意味深远的”。既然音乐属于文化领域，它就不可能站在权力之外；可它也不该只是政策的图解。全书要走的，就是这条窄路。</p>
+<p>问题的起点是对位法。巴伦博伊姆在前言里把话挑明：<span class="anchor">强调一个声部而排除其他声部是违背对位法原理的</span>。他接着说，这种信念延伸进政治，多方共同探讨解决方案是了结争端的必要前提。这是作者明说的。他在第一章里把对位法解释成声部的共时性，几条线同时行进，彼此“以相辅相成或是相反对抗的方式发声”。这样的音乐没有主旋律加伴奏的上下之分，听法一变，伦理也跟着出来。</p>
+<p>追问先落在演奏上。既然音乐是多声部的，弹奏本身会不会就是在提出观点？他写古尔德弹巴赫，“实为提出一些复杂且颇为有趣的想法”，演奏因此不是一次性的短暂行为。听者这一边也要交学费。前言说巴伦博伊姆听音乐“总是带着开放的耳朵”，先试着理解演奏者的意图，暂不动用现成的标准。批评家必须先进入对方，才有资格判断。这一条看上去只关弹琴，后来却撑起了他对整个音乐界的判断。</p>
+<p>目光再往外移一层，是制度。现代音乐节被他分成两种，一种是纪念，一种成了“商业噱头或旅游观光的附属产物”。萨尔茨堡一季的服装、布景、灯光和出场费，拜罗伊特的票价与旅馆，都说明一场演出背后站着谁出钱、谁买票、谁被排除。评《理解托斯卡尼尼》时，他谈的是唱片公司与广播网怎样把一位指挥造成功业。写到纽约市立歌剧院那部《X》，他说得很直接：“歌剧制作必须包含能勾连当下、映射整体的重要概念”。音乐的意义，一部分在音符里，一部分在演出制度里。把对位法移用到制度上读，是一种读法，书里给的是类比与信念，没把它说成定律。</p>
+<p>再往里走，问题落到诠释上。第二十六章拈出法国音乐学家纳蒂埃的命题：<span class="anchor">不忠于瓦格纳就是忠于瓦格纳</span>。理由是一部作品内部到处是没有解决的矛盾，把它熨平才叫真的背叛。到这里，政治就不再是贴在作品外面的标签，它长在文本的裂缝里。同一条线索也出现在论女性主义的那一篇，《女武神》里女性角色的位置本身就是一个安排。</p>
+<p>这条线推到最硬的地方，是2001年7月7日巴伦博伊姆在耶路撒冷的加演。7月25日，以色列国国会文化教育委员会敦促文化团体集体抵制。萨义德反对禁令，也不替瓦格纳开脱；他在同一篇里写下“成熟的心智理应有能力兼容两个彼此矛盾的事实”。界限画在一句话上：<span class="anchor">禁忌与禁令不利于形成批判性的理解以及解放的经验</span>。分析可以走到最远，禁令一步也不许。这道分岔是全书政治伦理的落点，也是他对自己最严的一次检验，因为被要求抵制的正是他敬重的朋友。</p>
+<p>全书最后把它收回作曲家自己身上。评所罗门的《晚期贝多芬》，他引阿多诺说，反讽的停顿成为晚期贝多芬最标志性的特征。贝多芬最后十年拒绝和解，也不肯做莎士比亚笔下“丰饶就是全部”那种安详的总结。他给这篇的标题是“不合时宜的冥思”。写一个不肯与时代讲和的作曲家，写的也是自己的姿态。</p>
+<p>这本书反复指向的东西，可以算一种读法。批判性的理解本身就是一种伦理实践，与对位法同构，让不同的声音同时在场，谁也不替谁伴奏。所以他对两头都不满意。一头是把音乐直接读成政治表态，另一头是把“非意识形态”当作护身符。他讥讽那种论调，说它宣称音乐最可取之处在于它的“非意识形态性”，于是任何从政治角度谈音乐的尝试都被当成侵犯。批判性的理解始终居于最高优先，这一句把那两个反对收进了同一句话里。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">乐评容易只留下结论。这里挑三处，看作者怎样把声音写成论点，对位法怎样成了看世界的语法，那场加演为什么值得冒犯全场，晚期贝多芬为什么拒绝和解。</div>
+<h3 class="marker">六个声部同时说话</h3>
+<p>1983年5月，古尔德去世不到一年，《名利场》登出《音乐本身》，副题为“古尔德的对位法洞见”。文中追述1961年10月波士顿的一场音乐会，帕雷指挥底特律交响乐团，古尔德弹完《勃兰登堡协奏曲》第五号，中场后弹理查·施特劳斯《钢琴与乐队戏谑曲》，弹着弹着指挥起乐队，帕雷面有愠色。</p>
+<p class="quote">就本质而言，对位法讲究声部的共时性以及对音乐素材的超自然把控，音乐相应地呈现出无止境的创造力。在对位法中，一个旋律总是在不同声部间反复出现。于是音乐呈现水平的姿态，而非线性垂直分布。任何一组序列里的音符都能呈现出无限的变化，更准确地说是转换，某组音乐序列（或某个旋律，某个主题）可能先是出现在这个声部，随后又由另一个声部接替演绎，这些声部永远持续地与其他所有声部以相辅相成或是相反对抗的方式发声。</p>
+<p>字面说的是几条旋律各自走，你接一句我接一句，谁也不给谁当伴奏。作者给的坐标，水平与垂直。垂直是旋律在上、和弦在下，水平是几条线同时铺开。勋伯格的《浮士德博士》把这种写作写成与魔鬼签约，作者又说，对位在小说里是“<span class="anchor">两军对阵般的对位法</span>”，违反规则的行为会被定罪为“魔鬼的音乐”。</p>
+<p>这一组比喻让技术有了分量。后来他判断演奏、音乐节，甚至一份禁演令，用的都是同一把尺子。他问音乐能不能被政治地听，第一把尺子就在这里。</p>
+<h3 class="marker">一首加演曲目引发的文章</h3>
+<p>2001年7月7日巴伦博伊姆在耶路撒冷的加演，把作者推到一条窄路上。长文8月刊于《金字塔日报》与《阿拉伯生活报》，10月再刊于《世界外交论衡月刊》。他把以色列禁演瓦格纳与阿拉伯世界的反正常化运动并列，说两者“确有一些相似之处”，还举阿契贝批评康拉德《黑暗的心》为例。</p>
+<p class="quote">禁忌与禁令不利于形成批判性的理解以及解放的经验，你不能用这样的禁忌、禁令来主宰真实生活。批判性的理解与解放的经验应该永远居于最高优先。无知和规避不可能是当下的适当指南。</p>
+<p>力量来自前面的让步。他写瓦格纳与纳粹的联想“确乎也是相当有道理的”，承认瓦格纳是可憎的人，也承认加演对许多仍受大屠杀记忆折磨的人是痛苦的。随后才有一句“<span class="anchor">成熟的心智理应有能力兼容两个彼此矛盾的事实</span>”，瓦格纳是伟大的艺术家，瓦格纳是可憎的人，两件事同时成立。让步走完，禁令才显得站不住。</p>
+<p>他反对的是用禁令代替分析。一个人可以不听瓦格纳，一个社会不能靠禁止某个声音维持记忆。</p>
+<h3 class="marker">结尾不肯收束</h3>
+<p>2003年9月《国家》杂志登出《不合时宜的冥思》，评所罗门的《晚期贝多芬》，文章刊出时距他去世两周。所罗门聚焦贝多芬最后十年，1816到1827年。作者借阿多诺把“<span class="anchor">突兀的停顿成为晚期贝多芬最标志性的特征</span>”当作入口。</p>
+<p class="quote">首先，与多数人的臆想不同，晚期风格的贝多芬并非关乎和解，也不是在悠闲宁静中回顾自己的悠长生涯并加以总结。那是莎士比亚在晚期作品《暴风雨》《冬天的故事》及《辛白林》（Cymbeline），或索福克勒斯在《俄狄浦斯在科洛诺斯》（Oedipus at Colonus）里做的事，这些作品，套用莎士比亚自己的文词来形容，即“丰饶就是全部”（ripeness is all）。阿多诺笔下的晚期风格，有暴力、且富有实验性精神，最重要的是，一个成果丰饶的生涯结束时自然会有止痛疗伤的功效、有容乃大的安详，但贝多芬的晚期风格拒绝有这种想法。</p>
+<p>这里把两重引文接在一起。莎士比亚与索福克勒斯像是要谈老年总结，随后由“<span class="anchor">丰饶就是全部</span>”反转，话交给阿多诺。作者补出两件具体的事，贝多芬写完《第九交响曲》的合唱乐章，很长时间里打算用器乐替代；《迪亚贝利变奏曲》最后收在一首“幽灵般的舞曲”上，表情记号是“优雅与柔和”。</p>
+<p>写贝多芬不肯收束时，作者自己已病了很多年。晚期风格于是不只是一种作曲现象，也成了他自己的位置，走到极限，仍不肯用一个漂亮的结尾把事情合上。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>追问这本书</h1>
+<div class="lead">把书合上，还有几处会让人回头争论。政治题材为什么有的成立有的失败，反对禁令到底站在哪一边，对位法伦理的边界在哪里？</div>
+<h3 class="marker">为什么《X》的政治直白能成立，《凡尔赛的幽灵》的政治寓言却让他反感？</h3>
+<p>题材的政治性本身不决定好坏；决定好坏的是作品有没有把冲突写进音乐结构。安东尼·戴维斯的《X》写马尔克姆·X，音乐却让十二音列与爵士相撞，作者说“十二音列体系与爵士乐是两种相互交战的音乐语言，它们并不能完美融合”，这种没有解决的冲突反而让作品立住。《凡尔赛的幽灵》把路易十六、玛丽皇后和博马舍都做成鬼魂，音乐混合18世纪风格、美国音乐剧和晚期现代主义，作者说“没有任何一个能赋予整体独到且成功的听觉个性”。边界也在这里。若《X》只有政治口号而没有音乐冲突，他不会替它说话；他夸的是冲突被组织成戏，不是题材正确。</p>
+<h3 class="marker">他一边说《克林霍夫之死》偏向巴勒斯坦，一边盛赞导演，这不是自相矛盾吗？</h3>
+<p>不矛盾，他把作品的政治预设和导演的形式转化分开裁判。他先指出剧作家古德曼的剧本“暗中做局”，把巴勒斯坦悲剧放在优先位置，掩饰杀害无辜观光客的罪行；随后又承认导演彼得·塞拉斯把血腥冲突消解，用“七场类似埃斯库罗斯手法的合唱”把剧情提升到仪式高度。这里的美学转化不等于洗掉政治，它让观众带着悲悯进入事件，而不是只看立场。边界也在这里。如果仪式化把具体死者变成抽象符号，让人忘了谁被杀，那就成了美学逃避。作者自己先批评作品偏颇，说明他没有全盘接受；他要求的是先分析政治，再谈形式，顺序不能倒。</p>
+<h3 class="marker">一个巴勒斯坦批评家反对以色列的瓦格纳禁令，他到底站在哪一边？</h3>
+<p>他站在反对用禁令代替分析这一边，不站在否认以色列创伤那一边。萨义德承认瓦格纳与纳粹的联想有道理，也承认加演对许多仍受大屠杀记忆折磨的人是痛苦的；他反对把禁令当成唯一回答。他拿尼日利亚小说家阿契贝批评《黑暗的心》作比。可以指出一部作品的种族偏见，不必因此禁绝它。他写“<span class="anchor">艺术与邪恶观念（及行为）之间的关系当然应该辩解清楚</span>”，并说“历史不会冻结在某一个时间点，历史里没有不变的事”。边界也在这里。反对禁令不等于主张到处演，个人可以选择不听；最有力的反对是禁令作为集体记忆的仪式，作者低估了象征伤害。他仍站这一边，因为他要的是分析，不是无知或规避。</p>
+<h3 class="marker">把对位法当成伦理，这个类比真的站得住吗？</h3>
+<p>作为听音乐的姿态，这个类比站得住；作为政治论证，它不成立。巴伦博伊姆在前言里明说“<span class="anchor">在音乐中，强调一个声部而排除其他声部是违背对位法原理的</span>”，这是作者借来的信念；可书里对位法有严格规则，违反规则会被定罪为“魔鬼的音乐”，说明多声部共存靠纪律，不是无政府。作者把类比推到多方共同探讨，是类比，不是因果。边界也在这里。音乐声部有主次，巴赫对位也不是平等选举；最有力的反对是音乐结构不能推出政治制度。它仍站得住，因为它提供一种听法，即不把任何声部当伴奏；但它不提供政治方案。</p>
+<h3 class="marker">晚年的贝多芬为什么让他着迷，这种着迷对今天还有什么用？</h3>
+<p>让他着迷的是晚期风格里拒绝和解的姿态，年龄反在其次；这姿态今天仍能戳破博物馆化的经典。音乐学家所罗门把书聚焦在1816到1827年，哲学家阿多诺笔下那种断裂被作者读成不向时代交总结，他引“<span class="anchor">作品被留在身后，沉默无语，将它的虚空朝外示人</span>”。一个不肯收束的作曲家，成了他自己的批评姿态。边界也在这里。不能把一切不合作都叫晚期风格；书里有具体音乐特征，碎片、停顿、不调和。最有力的反对是这只是美学范畴，不能当政治抵抗。作者同时用它读瓦格纳诠释，说明它也是批评姿态，但仍不能代替政治分析。</p>
+<div class="closing-quote"><p>理解先行，禁令才不会变成新的无知。</p></div>
+<div class="facts-boundary"><p>引文、人名、年份与事件均据《音乐的极境》原书电子文本核对；版本信息取自电子版OPF，版权页未附，出版社与年份以OPF为准。</p><p>2001年7月7日耶路撒冷加演、7月25日以色列国会文化教育委员会抵制、1999年魏玛工作坊七十八名青年音乐家，均见原书第四十、四十三章。</p><p>《X》与《凡尔赛的幽灵》的音乐判断见第五章、第二十三章；对位法伦理的表述见前言与第一章，作者明说的与解读者的判断已分开。</p><p>把对位法类比为政治伦理是否成立，属于解读，不是原书结论。</p></div>
+</div>
+
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《音乐的极境》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E9%9F%B3%E4%B9%90%E7%9A%84%E6%9E%81%E5%A2%83#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>
