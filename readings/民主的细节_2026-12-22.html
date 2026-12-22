@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>民主的细节 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong Bold";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 9pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+    @bottom-center {
+      content: counter(page);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 9pt;
+      color: #6b6a64;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+    .container {
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    .cover {
+      min-height: 75vh;
+      border-bottom: 1.2pt solid var(--border);
+    }
+    .toc {
+      min-height: 75vh;
+      border-bottom: 1.2pt solid var(--border);
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    padding-top: 10mm;
+    padding-bottom: 24pt;
+    margin-bottom: 32pt;
+    border-bottom: 0.8pt solid var(--border);
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 18pt;
+    text-transform: uppercase;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 34pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.22;
+    letter-spacing: 1.5pt;
+    margin-bottom: 18pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 13.5pt;
+    color: var(--dark-warm);
+    line-height: 1.75;
+    max-width: 92%;
+    margin-bottom: 20pt;
+    padding-left: 14pt;
+    border-left: 2.5pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 10.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    margin-top: 14pt;
+  }
+
+  .toc {
+    padding-top: 10mm;
+    margin-bottom: 24pt;
+    padding-bottom: 20pt;
+    border-bottom: 0.6pt solid var(--border);
+    page-break-after: always;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 22pt;
+    font-weight: 700;
+    margin-bottom: 20pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    color: var(--dark-warm);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 10pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section, .layer {
+    padding-top: 14mm;
+    margin-bottom: 18mm;
+  }
+  .section:not(:last-child), .layer:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 16mm;
+  }
+
+  .layer-tag, .layer-num {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+
+  h1, .layer-title {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+
+  h3, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 28pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  blockquote, .quote {
+    margin: 16pt 0;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-left: 3.5pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.75;
+  }
+  blockquote p:last-child, .quote p:last-child {
+    margin-bottom: 0;
+  }
+  .src, .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 24pt 0;
+    padding: 20pt 24pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-bottom: 12pt;
+    letter-spacing: 1pt;
+  }
+  .napkin-core {
+    font-size: 12pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 14pt;
+  }
+  .napkin-caption {
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .highlight-box {
+    margin: 24pt 0;
+    padding: 16pt 20pt;
+    background: var(--brand-tint);
+    border-left: 3.5pt solid var(--brand);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    border-radius: 0 4pt 4pt 0;
+    line-height: 1.75;
+  }
+
+  .ascii-box, pre {
+    margin: 16pt 0;
+    padding: 14pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 10pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow-x: auto;
+    white-space: pre-wrap;
+  }
+
+  .facts-boundary {
+    margin-top: 28pt;
+    padding: 16pt 20pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 10.5pt;
+    color: var(--stone);
+    line-height: 1.75;
+  }
+  .facts-boundary h3 {
+    font-size: 12pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 8pt;
+  }
+
+  .closing-quote {
+    margin: 36pt 0 20pt 0;
+    padding: 24pt 20pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 16pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 10pt;
+  }
+  .closing-author {
+    font-size: 10.5pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 10pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%B0%91%E4%B8%BB%E7%9A%84%E7%BB%86%E8%8A%82#catalogue" title="把《民主的细节》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">民主的细节</div><p class="cover-sub">民主落到一件件小事上，是什么样子？</p></div>
+<div class="cover-meta"><p><strong>著者</strong>刘瑜</p><p><strong>译者与版本</strong>据中文电子版</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-22 删并改写</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从选举到听证会</span></a>
+<a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">两手并用</span></a>
+<a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">三个场面</span></a>
+<a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">好读，也偏乐观</span></a>
+</div></div>
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<p class="lead">按权力制衡和公民社会两篇往下讲。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　刘瑜旅居美国时写的专栏集，从州长选举、政府关门、关塔那摩、清洁工维权、反式脂肪禁令这些具体事件，看民主在日常里怎样运转，权力怎样被钱包、法庭、媒体和社团一层层牵住。</p></div>
+<h3 class="marker">一本专栏集</h3>
+<p>这本书由一篇篇短文组成。刘瑜当时住在美国，看到一件新闻，就顺着它追下去，问这件事为什么这样办、谁能拦住谁。每篇从一桩具体的事讲起，读完一篇，读者多认识美国政治里的一个零件。</p>
+<p>前一部分讲权力制衡，后面讲公民社会，再往后谈政府该管多宽。中国读者熟悉的宏大争论，比如民主好不好，她很少正面回答，只把细节一件件摆出来。</p>
+<h3 class="marker">选谁都差不多</h3>
+<p>开篇写麻省州长选举。两个候选人，一个民主党的黑人前司法部官员，一个共和党的现任副州长。她大量读报、看电视、上网，想找出两人的本质差别，结论却是差不多，减税也不过从百分之五点三减到百分之五。</p>
+<p>另一个分歧是让非法移民读公立大学时交较低的州内学费，以及给通过驾考的非法移民发驾照。帕崔克说要给合格的人一个机会，赫利说这是拿合法居民的钱奖励违法。两边她都觉得有道理，只是对她的生活几乎没有影响。</p>
+<p>她接着说，这恰恰是好事。工人能否组工会、要不要市场经济这类大事早有共识，剩下的多是小修小补。两党为了争取中间选民，政策会向中间靠拢。假如连基本问题都没有共识，她说自己会举着选票跑向投票箱。</p>
+<h3 class="marker">一笔钱要过几道关</h3>
+<p>新泽西州面对四十五亿美元赤字，州长想把消费税从百分之六提到百分之七，州议会不同意，预算过了法定期限还没通过。州长下令关闭非基本政府部门，四万五千人临时停工，赌场也跟着歇业。几天后双方妥协，增税通过，其中一半收入用来减轻老年人的不动产税负担。</p>
+<p>这一类故事在书里很多。最低工资法案里，民主党想提高工资，共和党要求附带给小企业减税，最后两样捆在一起。刘瑜借这件事说明，保护弱势群体需要一套配套政策，只占领道德高地解决不了问题。</p>
+<h3 class="marker">钱袋子不在自己手里</h3>
+<p>她常拿中国的事对照。书里引一则报道说，中国二〇〇四年公款吃喝高达三千七百亿元。朋友问她美国有什么治理经验，她答，美国官员未必清廉，只是钱袋子归立法机关管，手伸不了那么长。宾州议会曾在没有听证的情况下给议员涨薪百分之五十四，民众抗议、民间组织告上法庭，议会只好重新投票收回。</p>
+<p>纽约州为申办奥运会要给一座体育馆注资，公众说缺钱的地方多着呢，州政府只好拒绝。连用私款请公职人员吃饭也受限制，康州规定一个官员一年接受游说者的吃请不能超过五十美元。</p>
+<h3 class="marker">部长扳不倒几个律师</h3>
+<p>联邦律师撤换风波里，司法部长背后有总统，手里有惯例，结果自己接受国会听证，职位岌岌可危。刘瑜回头讲一八六七年总统约翰逊因为要解雇战争部长，几乎被国会弹劾下台，参议院只差一票。她由此说，在这样的国家里，君要臣下，臣可以不下。</p>
+<h3 class="marker">敌人落在手里以后</h3>
+<p>她提出一个更硬的文明标准，看一个国家的敌人落到它手里之后，权利还有没有保护。<span class="anchor">关塔那摩</span>关押着大批恐怖分子嫌疑人，其中有虐待和长期不经审判的关押。</p>
+<p>她没有替这些做法开脱。她关心的是曝光之后发生了什么：媒体争相报道，人权组织提供律师，议员推动反虐俘立法，法院介入。她把这套反应比作一辆车的刹车、安全带和气囊，司机开错了路，车里还有东西能起作用。</p>
+<p>另一场风波是窃听。总统在九一一之后秘密下令监听涉及恐怖嫌疑人的越境电话和电邮，近四年后被《纽约时报》曝出，国会为此召开<span class="anchor">听证会</span>。她借这件事追问，为了安全，政府能不能绕过法律授权。</p>
+<h3 class="marker">自己组织起来</h3>
+<p>公民社会部分从“不忘记，不原谅”讲起，写水门事件过去多年，舞台和银幕还在追问当年的过错。尼克松一九七二年在五十个州里赢了四十九个，外交和国内政策都有建树，水门丑闻一出，支持率和前途一起崩塌。她对比说，这里的公众不给他三七开。接着写工会和社团。纽约公交工人罢工，让几百万人步行上班，她借此解释工会凭什么有这么大的分量。</p>
+<p>山西黑窑事件之后，她提出保护弱者最有效的办法是让弱者能自己组织起来。咖啡<span class="anchor">公平交易</span>运动则让一些消费者愿意多付钱，让拉美咖啡农拿到原先约三倍的价格。</p>
+<h3 class="marker">让老百姓开口</h3>
+<p>厦门的化工项目引发抗议，一个投了一百多亿的煤变油项目因为缺水叫停。刘瑜由此反问，不经讨论的高效到底省了什么。她介绍马里兰州一个县议会的听证会：提前登广告，公民打电话报名，按立场分组发言，每人三分钟，材料备案供人查询。</p>
+<h3 class="marker">校园里的左和右</h3>
+<p>她也写美国大学里的政治气氛。一个主张严控非法移民的演讲者到校园开讲，学生冲上台砸桌椅，把人赶走。她引二〇〇五年的一项调查，高校教师里百分之七十二自认左翼自由派，右翼保守派只有百分之十五。她在哥大认识的师生，只要知道立场的，清一色偏左。</p>
+<p>她借这件事提醒读者，左翼和右翼在外交、经济、文化三件事上的主张交错在一起，很难说哪一边更拥护自由。一个听不到对面声音的校园，对十八九岁的学生也不公平。</p>
+<h3 class="marker">政府该管多宽</h3>
+<p>后面的文章回到政府的边界。纽约限令餐馆停用<span class="anchor">反式脂肪</span>，得州州长要求六年级女生接种疫苗，加州有议员提议禁止打三岁以下孩子的屁股。三件事出发点都好，都引来同一个疑问，好的行为是否一定要靠政府强制。她把支持和反对的理由都摆开，让读者看见边界很难划。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<p class="lead">给民主祛魅，也替它辩护。</p>
+<h3 class="marker">一个词里的关键</h3>
+<p>书名里的细节两个字是她的方法。民主好不好、适不适合中国，在口号层面吵了很久，各说各话。落到一笔消费税怎么通过、一个嫌犯能不能见律师，对骂就难以继续，人得回答这一步由谁决定、错了找谁。</p>
+<h3 class="marker">先给民主降温</h3>
+<p>刘瑜没有把民主写得很美。选出来的两个人可能差别小得让人提不起劲，竞选里常常为百分之零点三的税率喊得很响，预算可以拖到政府关门，议会会趁没人注意给自己涨薪。她自己就说过，如果她是麻省公民，这场州长选举选谁都差不多。</p>
+<p>对一个以为民主一到、问题就解决的读者，这些细节是一盆冷水。制度里的人照样算计自己的职位，扯皮照样花钱花时间，被关掉的部门和停工的员工都是实打实的代价。</p>
+<h3 class="marker">再替它说话</h3>
+<p>紧接着她换一个方向看同一批事情。给自己涨薪的议会被抗议和诉讼逼得收回决定，想绕过授权监听的政府被媒体曝出、被国会追问，被解雇的清洁工有工会替他出面。毛病一直在出，好在出了以后有人能看见、能开口、能改。</p>
+<p>她对政治家的自私也不大惊小怪。议员一只眼睛盯着自己的位子，一只眼睛盯着选民。只要保住位子必须照顾选民，自私就能被用起来。书里的话是，问题在于损人利己，自私本身倒在其次。</p>
+<h3 class="marker">权力为什么要分开</h3>
+<p>书里反复出现的画面，是钱、法律和舆论分在不同的手里。议会管着钱包，法院拿着手铐，四面八方有群众的眼睛。官员想乱花钱，要先过预算审查，越了界，还可能上法庭、上报纸。</p>
+<p>这套安排不指望遇上好官。她对中国公款吃喝的分析最能说明这一点，发一张空白支票给任何人，让他自己填数字，他多半会填得很大。靠道德号召和四菜一汤的标准治不住，要改的是谁开支票、谁签字。</p>
+<p>司法部长解雇联邦律师的风波，是同一个道理的另一面。联邦律师本来由政府任命，换人有先例，程序上说得过去。引起风暴的是怀疑这次换人为了党派利益，有律师正在查执政党的议员。政党利益一旦压过公共利益，哪怕手续齐全，议会和媒体也会追上来。</p>
+<p>这里能看出她对制度的理解比条文宽。纸面上的任免权归总统，实际能走多远，要看议员问不问、记者写不写、被撤的人肯不肯开口。权力之间的制衡，需要有人一次次去启动。</p>
+<h3 class="marker">自由人的力量</h3>
+<p>分权之外，她看重社会自己的组织能力。工会、公民团体、<span class="anchor">听证会</span>和<span class="anchor">公平交易</span>运动，都是普通人不经官员代表、自己开口的途径。写黑窑时她指出，报道里有媒体、领导和警察，唯独听不到奴工自己的声音。</p>
+<p>把两部分合起来读，是一种读法：权力被分开，社会能结社，细节才有机会起作用。少了后一半，制度写得再全，也可能没有人去启动它。</p>
+<p>她也没有说这些细节可以整套搬走。书中谈最低工资时就提醒，单提一项工资会让一部分年轻非熟练工丢掉工作，需要小企业减税、培训和福利制度配合。听证会、工会、独立审查也一样，单拿出一件，离开周围的条件，效果可能差很远。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<p class="lead">一场预算战、一个敌人、一个清洁工。</p>
+<h3 class="marker">一场百分之一的预算战</h3>
+<p>读这一篇，最值得看的是谁在花钱之前能说不。州长手里有行政令，议会手里有预算批准权，选民手里有下一张选票。三方谁也不能单独决定，所以才会僵到政府关门。场面难看，代价也真实，停工的人和歇业的赌场都在承担。</p>
+<p>刘瑜盯住的是过程。议会没有盖橡皮图章，连多收百分之一、每户一年多花两百多美元，都要吵清楚。妥协的结果里还带着条件，增税的一半要返给交不动产税吃力的老人。她由这件小事对照中国的人大审议预算，没有多发议论，读者自己能看出差距。</p>
+<h3 class="marker">敌人的权利</h3>
+<p>本能反应是，对恐怖分子讲什么人权。刘瑜的追问在程序上：如果因为他是坏人就可以跳过审判，那么谁是坏人由谁认定。今天用在嫌疑人身上的办法，明天可能用在任何被贴上标签的人身上。</p>
+<p>她写得有分寸的地方在于，承认美国做了坏事，再去看坏事发生后有没有刹车。这个写法的风险是容易让人以为曝光就等于纠正。书里写到的立法和诉讼确实在推进，<span class="anchor">关塔那摩</span>本身却没有因此消失。</p>
+<h3 class="marker">一个清洁工</h3>
+<p>哈佛一个海地移民清洁工在工作时间晕倒在沙发上，学校以上班睡觉为由解雇他。他有晕厥病史，也不会说英语，对手是世界名校。他找到了服务业雇员国际工会的地方分部。</p>
+<p>工会一边提交仲裁，一边组织游行，学生团体加入，当地市议会通过决议支持他。刘瑜刚到哈佛时正好碰见那场最大的游行。这个故事和山西黑窑放在一起读，问题就很清楚：弱者有没有一个能替自己出面的组织。</p>
+<h3 class="marker">一次被赶下台的演讲</h3>
+<p>台上的人刚开口，台下有人起哄，有人背过身去，接着学生冲上去砸桌椅，示威者打出的横幅写着没有非法的人。刘瑜对这群学生的立场并不陌生，她身边的师生大多如此。她仍然把这一幕写成问题，因为主张宽容的一方在这里不肯让对方把话说完。</p>
+<p>这个场面和清洁工的故事可以对着看。一个是弱者靠组织让强大的机构听见自己，一个是人多势众的一方让少数意见发不出声。结社和示威这两样工具，本身不保证用得公道。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>我的看法</h1>
+<p class="lead">信服的和存疑的。</p>
+<p>她最让我信服的地方，是把民主从口号拉回到可以检查的动作上。谁能否决这笔钱，谁能传唤这位部长，一个被解雇的清洁工能找谁，这些问题都能回答，也能拿来问任何一个地方。读完以后，再听到关于民主的大词，会多一句追问，具体靠哪一道程序。</p>
+<p>我存疑的地方是取样。书里的故事大多停在制度起作用的那一刻，扯皮最后办成了事，丑闻最后有人负责。同一套程序也可能长期卡死，让该办的事办不成，富人和利益集团也更有本钱利用它。这一面书里提到过，写得轻。</p>
+<p>另一个弱点是体例。专栏一篇只讲一件事，篇幅短，反方的理由常常一两段带过。读者会记住很多故事，却未必能把几种制度的利弊放在一起掂量。她对中国的对照也多是点到为止，两边的历史和现实条件差别很大，书里没有细讲。</p>
+<p>读法上，挑感兴趣的篇目读就行。想系统了解美国政治制度的读者，需要另找教材。书中的法案和事件停在二〇〇七年前后。</p>
+<div class="facts-boundary"><h3>事实边界</h3><p>1. 本篇由 2026-07-14 旧稿删并改写而成，引语和数字在中文电子版里检索过。</p><p>2. 书中事件停在二〇〇七年前后，所用电子版可能不全。“我的看法”是解读者的判断。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《民主的细节》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%B0%91%E4%B8%BB%E7%9A%84%E7%BB%86%E8%8A%82#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
