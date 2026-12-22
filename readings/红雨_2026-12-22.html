@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>红雨 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   红雨";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E7%BA%A2%E9%9B%A8#catalogue" title="把《红雨》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">红雨</div><p class="cover-sub">1928年5月，湖北麻城下了一场红雨。一个县为什么在七个世纪里一次次被血洗？</p></div>
+<div class="cover-meta"><p><strong>著者</strong>罗威廉（William T. Rowe）</p><p><strong>译者与版本</strong>李里峰等译，中国人民大学出版社</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-22 删并改写</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从元末铁匠铺到1938年日军进城</span></a>
+<a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">暴力怎样一代代接上</span></a>
+<a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">一桩逃妻案和一次招抚</span></a>
+<a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">哪里站得住，哪里要打折扣</span></a>
+</div></div>
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<p class="lead">先顺着时间走一遍，看每一次大乱到来时，麻城自己有什么，外面又闯进来什么。</p>
+<p>麻城的故事从元末的铁匠铺开始，到1938年日军进城结束。七百年里大乱反复回来，每一次都是外面的大事闯进来，撞上本地现成的刀枪和旧怨。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　元末铁匠在麻城打造兵器，红巾军起事。此后七个世纪，每逢外面大乱，山寨、民团和旧怨就一起发作。晚明有奴仆占城，1920年代有农会和红枪会混战，苏区里还杀了自己人，直到日军进城。</p></div>
+<table class="cast"><tr><th>人物</th><th>身份</th><th>在书里做了什么</th></tr><tr><td>邹普胜</td><td>花桥村铁匠</td><td>为红巾军起事打造兵器</td></tr><tr><td>李贽</td><td>寓居麻城的思想家</td><td>在这里出了《焚书》，与耿定向交恶</td></tr><tr><td>梅之焕</td><td>晚明麻城的地方领袖</td><td>修寨自保，先发制人对付叛军</td></tr><tr><td>于成龙</td><td>黄州同知</td><td>招抚东山寨主刘君孚，随后平定叛乱</td></tr><tr><td>王树声</td><td>麻城青年</td><td>农会骨干</td></tr><tr><td>夏斗寅</td><td>麻城出身的国民党将领</td><td>回乡清剿，后来资助重修县志</td></tr></table>
+<h3 class="marker">一场红雨，和一个叶子形的县</h3>
+<p>1928年5月，湖北东北角的麻城县下了一场红雨。美国历史学家罗威廉在导论第一段写下这个细节，说当地人“明白这意味着什么”。那几个月，县里正在被血洗，而且这不是第一次。</p>
+<p>麻城在大别山南麓，北面是河南，东北角的松子关和长岭关是进出的要道。作者让读者把县界想成一片斜放的叶子。叶柄在西南，顺着举水河通向武汉。叶尖在东北，就是松子关。叶片中央是平地，县城和最有钱的大家族都在这里。</p>
+<p>叶片边缘是山，穷富和脾气都和中心不同。北边和西北是大别山区，穷，人少，有乘马岗、顺河集这些小镇。东边和东南是东山，丘陵，集镇是木子店。西南的宋埠是个大码头，被叫作“小汉口”。三块地方彼此看不上，晚明有人拿打油诗给它们各安了一个字，中心是“修”，东山是“朴”，大别山区是“贫”。</p>
+<p>作者的问题来自一篇1969年的论文。美国政治学家霍夫海因茨用计算机分析中国两千多个县，想知道哪里更适合共产革命生长，挑出8个例外，称为“温床县”。麻城和邻县黄安都在其中，黄安在1563年之前本是麻城的一部分。罗威廉接着问，为什么是麻城？他的办法是把时间拉长，从14世纪蒙古人被赶走，一直讲到1938年日军入侵。</p>
+<h3 class="marker">元末，铁匠铺里的红巾军</h3>
+<p>故事从元朝末年开始。1352、1353、1354年麻城连旱三年，跟着是瘟疫，县志里写到人吃人。花桥村的铁匠邹普胜，铺子里打的正是起义要用的兵器。</p>
+<p>1351年，布贩徐寿辉到铺子里找他，两人对上教派暗号，这一年8月起兵。徐寿辉被拥立为皇帝，国号天完，邹普胜做太师。1352年早春，队伍占了汉阳和武昌，部将一路打到九江、南昌和长沙。可到了1353年秋天，元军攻克都城蕲水，邹普胜就在其中。徐寿辉后来被自己的部将陈友谅在汉阳杀死。</p>
+<p>作者特别提醒，这批起义者里没有一个种地的人。领头的是游方僧人、占卜师、货郎、小五金商、渔民、船家，还有衙门里的捕快和书吏，史书统称为“无赖”。等到他们自己掌权，也照搬元朝的收税办法。</p>
+<h3 class="marker">晚明，功名和奴仆</h3>
+<p>明朝建立后，江西、福建、湖南来的军官和商人在麻城落脚，慢慢长成望族。16世纪，这里的稻米和棉花顺江卖到外省，钱换来了功名。整个明代麻城出了110个进士、421个举人，进士人数比湖北任何一个县都多。</p>
+<p>这份体面的另一面藏在田里。种田的人相当一部分是奴仆，可以买卖，可以世代继承。名将梅国桢是代表。他1583年中进士，长年在西北边关当军事长官，是县里最富的地主，也是全国蓄奴最多的家族之一。</p>
+<p>吴伟业的一句话把这件事写得很直白：“楚士大夫之仆隶盛甲天下，麻城尤甲于全楚”。作者的判断更重，他说麻城这时辉煌的文人文化，从某种意义上是建立在谎言之上的。</p>
+<p>1585年，福建来的思想家李贽搬进龙湖边的芝佛院，一住十几年。他在这里出了《焚书》，评点了一百二十回本的《水浒传》。1588年他剃发出家，又收了梅国桢守寡的女儿做女弟子，流言就起来了。</p>
+<p>他和哲学家耿定向由朋友变成对头。1600年冬天，新任知县冯应京雇了一批家仆，夷平了芝佛院。74岁的李贽由学生杨定见带着翻过大别山，逃到商城。</p>
+<h3 class="marker">晚明崩溃，保护者和起事的奴仆</h3>
+<p>1630年的最后一夜，已经有一批奴仆聚到一座庙里，举起写着“万人一心”的红旗，拿刀剑去逼主人让步，很快被压了下去。三年之后，甘肃巡抚梅之焕因西北战事失利被革职，回到麻城。他是梅国桢的侄子，家里同样蓄着大批奴仆。他自己的说法是，这个县已经落进虎口。</p>
+<p>叛军一波波穿过县境。1635年初，叛军首领老回回的队伍经过麻城，据梅之焕自己的描述，他们看见沈庄墙上密布枪炮口，没有去攻。他把沈庄当作全县防御线的东端，又陆续在山里和各村设防。据说有数十万人涌向他的寨子求庇护。</p>
+<p>他也是个下手极狠的人。回乡不久，他宣布要除“三大害”，一是山里下来的盗贼，二是衙门里的吏役，三是放肆的奴仆。他任官时处决过840名叛军，写诗为国家的暴力辩护，说“杖亦圣主恩，杀亦圣主恩”。保护者和杀人者，在他身上是同一个人。</p>
+<p>汤志就是在这时冒出来的。1642年，一个叫<span class="anchor">里仁会</span>的自保组织落到识字的奴仆汤志手里。他提出和先前那批奴仆一样的要求，废除奴役。会众据说有一万多人。1643年春，一场暴风雪之后，汤志起事，先杀了60多个本地读书人。</p>
+<p>当年4月底，张献忠占了麻城，把它改名长顺州，建起一个由原来的奴仆们组成的地方政府。汤志被任命为校尉，领4000人守县城。收编麻城人之后，张献忠的队伍从7000人扩到约57000人。</p>
+<p>局面几个月就翻了。明军重新聚起山寨，夺回了县城，接着是大规模的杀戮。张献忠率主力退出湖北，进了四川，在那里制造了帝国历史上最恶名昭著的大屠杀之一，参加的人里就有一批前麻城士绅。大乱把县里原来的上下关系全搅过一遍，留下的是仇。</p>
+<h3 class="marker">清初，山寨和东山强人</h3>
+<p>1644年北京陷落，麻城这一年反而安静。把消极的忠于明朝变成积极的反抗清朝的，是1645年7月的剃发令，每个汉族男子都要剃掉前半部分头发，留成满洲式的辫子。<span class="anchor">四十八寨</span>联盟很快复活，山寨总数在300到800座之间，跨了三个省。</p>
+<p>清军一座寨子一座寨子地啃，1649年打垮了联盟的最后一击。1656年，大学士洪承畴总结出招抚的办法，让被打败的寨主带着人归顺。二十年后于成龙又用了一遍。</p>
+<p>1673年底吴三桂起兵，三藩之乱波及湖北。麻城东山的寨主里，有人举旗，有人观望。黄州同知于成龙赶来，招抚和镇压并用，又着手推行保甲和乡勇。那一年春夏有一次近乎不流血的收场，入冬又有一场血腥的屠杀，寨主刘君孚先是举旗，后来归顺，冬天又替官府去打别的叛军。</p>
+<p>经此一役形成了一种长久的安排，国家和地方强人分享权力，东山的寨主们逐渐取代平原上那些有功名的文人，成了麻城政治里最重要的角色，这个局面一直持续到1938年日本人来。作者把这看成一次权力转移，从富有又读书的平原大家族，转到教育程度低、地方观念重的强人手里。</p>
+<h3 class="marker">盛清到晚清，碉楼和白骨塔</h3>
+<p>清朝中期麻城靠生意活得不错，商人把棉布沿长江和汉江运到四川和西北。全县常规武装加起来不超过100人，撑着秩序的是保甲组织起来的民团。太平军一来，这套东西立刻派上了用场。</p>
+<p>1857年，湖北巡抚胡林翼把大本营搬到黄州。1858年4月，年仅18岁的陈玉成率八千人进了松子关，占了麻城县城。胡林翼亲自安排三路围攻，官军从河南压下来，东山民团和宋埠商人养的团练分头合攻。血战两个月，到6月中旬，陈玉成突围逃往河南。</p>
+<p>战后县城西门外辟出大片墓地，知县修了一座<span class="anchor">白骨塔</span>纪念死者。胡林翼接着督办修碉楼、坚壁清野。到1861年麻城团练又打了一场大胜仗，省里的官员从此越来越倚重东山。</p>
+<h3 class="marker">民国，农会、红枪会和清乡</h3>
+<p>夏斗寅就是在这段日子里崛起的。他生于1884年，家在东山木子店，是当地的强人家族，父亲早逝，母亲姓梅，靠白天捡木炭、晚上纺纱养大他。1915年从保定军校毕业，成了一个会打仗、又相当“现代”的国民党将领。</p>
+<p>1926年9月国民革命军攻下武汉，麻城的农会、工会、妇女会一个个成立。董必武办学校教出来的一批青年，王树声、蔡济璜都在其中，成了农会的骨干。</p>
+<p>1927年4月初，乘马岗的大地主们请来河南光山的红枪会，同时袭击当地的农会和妇女会，打死打伤50多人。接着数千红枪会把麻城县城围了起来，蔡济璜和王树声带农会军守城。守城的人从城墙上往下倒石灰。</p>
+<p>武汉派来约300人的学生军解围。进城第二天开了公审大会，三个“土豪”被判死刑，其中一个是绰号“北虎”的丁枕鱼，他是王树声的舅舅。随后王树声的“农民敢死队”又在一次宴席上杀了丁枕鱼的儿子丁岳平，也就是他的表兄，正是带红枪会来围城的人。</p>
+<p>夏斗寅最在意的是自己的家乡。夏军的军官大多是本地人，熟悉情况，和地主保卫团一道搜捕和农会有联系的人，有时全家被杀光。在乘马岗，他下令杀光所有人口、拆掉所有房屋、宰掉所有牲畜。</p>
+<p>11月10日，缠着红腰带的起义军占了黄安七里坪，几天后成立革命政府，被一位研究者称为华中地区的第一个“苏维埃”。可是国民党从武汉派来的正规军和河南光山来的红枪会很快压了过来，搜捕一直持续到次年春天，当地人叫它“血洗”。</p>
+<h3 class="marker">苏区内外，直到日军进城</h3>
+<p>与此同时，鄂豫皖苏区在麻城和黄安北部的山地里长了起来，鼎盛时管着大约350万人。1930年12月起，国民党对苏区连发几次围剿，大片农田化为焦土。可是苏区真正的重创，来自它自己里面。</p>
+<p>1931年4月，上海中央派张国焘到鄂豫皖。他先清洗军队，再清洗县里的党组织。他在麻城特别猜疑，设在顺河集的保卫局头目陈文富，据说逮捕并“疯狂地屠杀”了估计共1175名所谓反革命分子。</p>
+<p>肃反死了多少人，至今说不清。张国焘本人给的数字是600，学者班国瑞猜测超过一万，中共官方资料通常写2500。作者的判断是，党在大别山区的本土骨干几乎被一网打尽。1932年夏，苏区在国民党围剿下垮了。</p>
+<p>1938年10月26日，日军经过几天轰炸，占领麻城县城和境内所有的主要城镇。作者在这里收笔，他说此刻当地延续数百年的领导权、冲突和暴力模式，都成了过去。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<p class="lead">这本书要解释的是，相隔几百年的屠杀为什么像同一件事。</p>
+<h3 class="marker">不是七次意外</h3>
+<p>罗威廉追问的问题只有一个：“为什么是麻城？”</p>
+<p>他的回答是，麻城的大屠杀并不是七次互不相干的意外，它们靠一套本地人自己继承下来的做法、说法和记忆接上了。这套东西包括山寨、民团、拳会，包括把敌人说成魔鬼的习惯，也包括每隔一二十年重修一次、把旧账又抄一遍的县志。</p>
+<h3 class="marker">一套传下来的做法</h3>
+<p>第一样是地盘和武器。有钱人和官员守城，乡下人进山寨。1858年胡林翼让城里富户把租谷限期搬进城，乡村的人只能靠寨子。</p>
+<p>这套办法一直用到1930年代。夏斗寅仿效胡林翼，仅1933到1934两年就建起484座碉堡。从1635年梅之焕的沈庄，到1858年的碉楼，再到1934年的碉堡，同一种做法反复出现，也反复把武器和地盘留在了本地强人手里。</p>
+<p>第二样是人。种田靠奴仆，受雇的人娶了主人家的女佣，想走时连孩子都被算作主人的财产。另一头是大量成不了家的男人，1923年官方数字显示男女比例为129比100。每次乱起，最先动的往往是这批人，1643年叫<span class="anchor">里仁会</span>，1927年换了名字叫农会。</p>
+<h3 class="marker">一套传下来的说法</h3>
+<p>第三样是把对手说成鬼。民间信仰里鬼对应游民、土匪这类危险的陌生人，鬼要吃人，对付它不能手软。梅之焕把对叛军的先发制人叫“<span class="anchor">弹压妖犯</span>”，国民党保卫团长自称“阎王”。只要敌人是魔鬼，杀他就合乎情理。</p>
+<p>第四样是记忆。同一个李贽，早年的墓志铭只如实记下他的艰苦工作，到1935年重修县志，序言却说他导致了明末叛乱和眼下的共产暴动。谁是英雄、谁是祸根随讲述者在变，而每一种讲法都在给下一次动手备理由。</p>
+<p>记忆能活多久，张献忠的故事最清楚。传说他年轻时在四川当马贩子，因偷窃被抓，押到麻城人陈楚产面前，陈放了他。张问陈的老家在哪，陈只含糊答了一句“湖广屋挂包茅树挂草，无河却有二道桥那地方”。多年后张的叛军占了麻城，看见包茅和稻草垂挂的景象，想起恩人，下令修一道城墙和一座祭坛祭祀陈。这就是拜郊城，一直是当地人的感情寄托，直到1939年被日军拆毁，日军看出它能唤起当地的抗争。</p>
+<p>这些讲法并非摆设。作者借哈布瓦赫的话说，记忆总是和当下的权力关系连在一起，既能维持它，也能质疑它。把对手说成魔鬼，把先人说成英雄，下一次动手就有了现成的理由。</p>
+<h3 class="marker">外面的大事点火</h3>
+<p>麻城的七次大乱，几乎每次都对着一件全国的大事。1351年的红巾军起义，对应黄河泛滥和元廷大规模征发民工修堤。1645年剃发令使被动的忠于明朝变成主动的反抗，1674年是三藩之乱，19世纪中叶是太平军和捻军，1927年是蒋介石清党。</p>
+<p>梅之焕的抱怨给了一点线索。他说朝廷的指挥官没有作战计划，策略就是像躲瘟疫一样绕开麻城，叛军被赶出县城，又从别的方向杀回来。朝廷不来，本地人就只能靠“我兵”，也就是自己的寨子和民团。外面的大事带来机会和理由，本地的武装和旧怨把它们变成了血。</p>
+<p>作者在结论里还补了一笔心理的东西，叫地理上的自卑情结。麻城人知道自己的家乡不是南京北京，不是苏州上海，连武昌汉口都不是，所以骄傲得有些夸张，对自治也看得很重，一遇到硬塞进来的中央集权就容易流血。他认为元末天完政权的自治宣言，<span class="anchor">四十八寨</span>，和1930年代对张国焘肃反的反抗，是同一条线。</p>
+<p>四样东西平时不一定伤人。清朝盛世里土匪异常沉默，全县靠民团维持着长期的太平。只有外面的大事闯进来、朝廷又顾不上，它们才一起发作。麻城的暴力需要本地的底子，也需要外来的火。</p>
+</div>
+<div class="section" id="layer03" style="page-break-before:always">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<p class="lead">一桩婚姻官司、一个清官故事，往深处看都通向同一个问题。</p>
+<h3 class="marker">一个逃跑的新娘</h3>
+<p>这是18世纪的一桩案子，袁枚把它写成过小说。麻城农夫涂如松娶了邻家的杨氏，两人不和，杨氏逃回娘家，劝回去后又挨打，趁涂母生病再次逃走，没人知道去向，杨家便告涂杀妻。知县汤应求觉得证据不足，接着查，发现杨氏家的族长杨同范，一个有功名的生员，曾策划过一桩婚姻欺诈。</p>
+<p>真相是杨氏回了娘家，被母亲藏了一个月，母亲要把她交给官府，派出去的儿子杨五荣却先找了族长杨同范。杨同范嗅到可乘之机，说了一句“我生员也，藏之，谁敢篡取者？”，把活人藏进院子的夹壁里，转头告涂家杀人。他们又想借一具被狗刨出来的小孩尸体冒充杨氏。杨同范又纠集几十名族人，带着武器袭击涂家，械斗从此不断。</p>
+<p>案子接着滚大。总督派去复查的邻县广济知县高仁杰，私下想夺汤知县的位子，勾结杨同范，指认那具尸体就是杨氏，汤被革职，高上任后还杀了不肯作伪证的仵作李荣。邻居老妇在杨家院里看见血迹，杨同范一句“与你何干！”打发她，她却听见墙里有人呻吟。新知县陈鼎得到消息，借口搜查妓院，突袭杨家，拆开夹壁，救出了杨氏。公开升堂时，数万人跟着去看。</p>
+<p>杨同范和杨五荣被判死刑，汤知县官复原职。袁枚的结论是，公正也许来得晚，但总会来。可麻城当地流传的另一个版本更看重武力。涂家动员几百人，把杨家大院夷平，还往下掘地三尺，那块地至今是一片沼泽洼地，叫杨基塘。作者在这里写了一句短评：“在麻城，武压倒了文。”</p>
+<p>这件事显示在麻城，一桩婚姻纠纷能把官场、宗族和暴力一起拉进来，也显示同一件事官方讲成法律故事，乡里讲成械斗故事，讲法的差别本身就是证据。</p>
+<h3 class="marker">骑黑骡进山寨的官员</h3>
+<p>1674年夏天，东山寨主刘君孚举旗响应吴三桂，知县带兵去打，败了回来。黄州同知<span class="anchor">于成龙</span>这时赶到，决定亲自去见他。</p>
+<p>按传记作者陈廷敬的写法，他是骑着一头黑骡子去的，几乎孤身一人。快到山寨时，他让随从敲着锣，一路喊：“太守来救尔山中人”。刘君孚被他的大胆弄得手足无措，让几百人拿着鸟枪和弓弩夹道排开。火把点起来，箭搭在弦上，对准了他。于成龙看都不看，继续赶骡往前走，那些人不明白怎么回事，没人敢放第一枪。</p>
+<p>到了营前，他下了骡，朝里面大喊：“老奴安在”，然后等了半个多时辰。刘的手下一个个出来看这位怪人，他问他们：“今岁山中雨水好否？”问庄稼怎么样，问他们的父母妻子躲在哪里，众人落了泪。他让人替他脱靴取水，躺下就睡，鼾声如雷。醒来，他又喊起刘君孚。刘这才明白，来的真是一个人，出来叩头请罪。</p>
+<p>照这个写法，这是一个清官靠胆量把叛乱按下去的故事。可于成龙自己的报告对会面细节只字不提，却花大量篇幅证明刘君孚根本没有接受吴三桂的官职。别的记载说刘确实效忠明朝，还窝藏过一个号称要除掉满清妖魔的人。</p>
+<p>作者认为于成龙是有意为之。他刚从对吴三桂的前线回来，朝廷正在作战，承认刘是吴三桂的同党，就等于没法再招抚他们，也会给康熙添乱。于成龙需要这些人变成无罪的良民，所以事实被他改了。</p>
+<h3 class="marker">春天的救星，冬天的屠夫</h3>
+<p>接着看刘君孚后来做了什么。六月初，他带着全体人马到白果向于成龙伏地投诚，于成龙让他去劝其他叛乱的寨主，接下来十天里，叛乱的寨主一个个由他带着来投诚。于成龙又在东山各寨推行保甲，选区长时专挑“殷实良善”的大族，而且算得很细。春天举旗的人，秋天成了官府的人。</p>
+<p>然后是同一年冬天。10月底，黄冈的寨主何士荣起兵，也是吴三桂的人，聚了约十万人。11月8日，于成龙召集各寨寨主和乡勇，有一千多人响应，联军里职位最高的将领，是刘君孚，他不久前还和何士荣一样是吴三桂的盟誓同党。他侄子刘青黎也在里面。仗打赢了。</p>
+<p>据于成龙说，战场上“尸堆如山，血流成河”。乡勇们把俘虏斩首，还割下他们的左耳当战利品。首领何士荣被斩首，何家人都被处死。两个叛军首领鲍世荣和周铁爪逃走，于成龙悬赏每人二十两银子，不到三天，刘青黎在东山的定慧寺把他们围住，杀了，领走赏金。鲍家大约六十八位亲属，不分男女老幼，被刘的民团就地处决。</p>
+<p>同一批人，春天被赦免，冬天就成了官府的刀。县里的太平，靠官府把最能打的人收过来，给他们名分，再让他们去压别的拿刀的人，刀始终没有收走。</p>
+<p>现在回头看那一程骑骡。几百支枪没放，不能只归功于一个人的胆量。于成龙给刘君孚开出赦免条件，两人先通了信才见面。刘需要一条出路，于成龙需要后方安静。这样看，那一程更像一场两边都知道结局的会面，骡子、锣声和打鼾是给山寨里几百双眼睛看的，让刘君孚低头时不至于丢尽颜面。这是一种读法，但它能解释为什么枪没响。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>我的看法</h1>
+<p class="lead">长时段的叙述很有力，文化解释要留一点余地。</p>
+<p>我被说服的是长时段的叙述。从<span class="anchor">于成龙</span>到胡林翼再到夏斗寅，三个时代的人几乎是照着前人的办法修寨、清野、办民团，这条线有实在的做法和数字撑着。</p>
+<p>第一处是魔鬼学那条线。导论把它摆得很重，可到了1920年代的关键关头，作者老实说，他在麻城没有找到直接把土豪劣绅妖魔化的证据，只是相信它存在，理由是这套说法在当地大众文化里广泛存在，而且年轻的共产党活动家也在利用本地文化。这是全书最核心的一个解释，却恰好在最需要它的地方只有推断。</p>
+<p>另一处要打折扣的是材料。1935年的县志是作者最重要的来源之一，夏斗寅是最大的捐助者，县长郑重排第二。书里关于1920、30年代“清乡”和“新生活”的官方叙述，很大程度出自这两个人出钱的书。作者对此有警觉，读者仍要记着，奴仆、被杀的农会成员和女性的话，在这类材料里很少直接出现。</p>
+<p>作者自己提了一个对照。裴宜理研究过的淮北平原，同样军事化、遍地堡垒、集体暴力长期不断，两地都被野心家视为兵家必争之地。差别在于淮北生态脆弱，水灾多，社会分层不严格，暴力是一种求生手段。麻城人口增长平稳，没有移民和土著的冲突。同样的结果有不同的来路，说明单拿生态解释不够，这也给他的文化与记忆解释留了位置。</p>
+<p>说强人既是保护者又是祸害，书里也有三个反例。一是18世纪，全县的常规武装加起来不超过一百人，社会秩序主要靠保甲和民团撑着，同样靠本地武装撑着的县，却长期平静。二是1797年的白莲教，十年内战，黄州地区只有一次被卷入，麻城自己的武装高度戒备，叛军在河边退走，当地人把这归功于出战前祈祷过的富主神。这次同一批武装只当了保护者。三是1911年的辛亥革命，麻城只死了一个人。</p>
+<p>所以保护者和祸害是同一批人，并不等于他们总在作恶。这个安排只有在外面的大事闯进来、官府又没有力气自己收拾的时候，才会翻成屠杀。外面没有大乱，强人手里的刀就只用来看家护院。于成龙自己的话也值得留意，他说这些可怕的流血事件，没有一起发生在保甲登记有效的地方。如果他说得对，这说明制度确实管用。可是他的制度，也正是靠这些强人来办。</p>
+<p>读起来最吃力的是第三章，宗族和科举名单一个接一个，和暴力的关系到最后才看出来，第一次读可以快翻。</p>
+<p>读完值得带走一个问法。一个地方的安宁，是谁拿着刀、靠什么名分换来的，下一次大事来时，这笔账由谁来结。</p>
+<div class="facts-boundary"><h3>事实边界</h3><p>1. 本篇由 2026-12-11 修订稿删并改写而成，人名、年份、数字以该稿为准，引语和数字已在中文版原书电子版里检索到。</p><p>2. 汤志起事、麻城惨案前后等处，原书前后说法不一。文化与记忆能解释多少，是解读者的判断。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《红雨》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E7%BA%A2%E9%9B%A8#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>

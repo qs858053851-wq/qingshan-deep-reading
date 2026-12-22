@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>时间的秩序 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong Bold";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 9pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+    @bottom-center {
+      content: counter(page);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 9pt;
+      color: #6b6a64;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+    .container {
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    padding-top: 10mm;
+    padding-bottom: 24pt;
+    margin-bottom: 32pt;
+    border-bottom: 0.8pt solid var(--border);
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 18pt;
+    text-transform: uppercase;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 34pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.22;
+    letter-spacing: 1.5pt;
+    margin-bottom: 18pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 13.5pt;
+    color: var(--dark-warm);
+    line-height: 1.75;
+    max-width: 92%;
+    margin-bottom: 20pt;
+    padding-left: 14pt;
+    border-left: 2.5pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 10.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    margin-top: 14pt;
+  }
+
+  .toc {
+    padding-top: 10mm;
+    margin-bottom: 24pt;
+    padding-bottom: 20pt;
+    border-bottom: 0.6pt solid var(--border);
+    page-break-after: always;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 22pt;
+    font-weight: 700;
+    margin-bottom: 20pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 10pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 14mm;
+    margin-bottom: 18mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 16mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+
+  h3, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 28pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  .napkin {
+    margin: 24pt 0;
+    padding: 20pt 24pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-bottom: 12pt;
+    letter-spacing: 1pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+    margin-top: 10pt;
+  }
+
+  .highlight-box {
+    margin: 24pt 0;
+    padding: 16pt 20pt;
+    background: var(--brand-tint);
+    border-left: 3.5pt solid var(--brand);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    border-radius: 0 4pt 4pt 0;
+    line-height: 1.75;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    line-height: 1.65;
+    color: var(--brand);
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: var(--stone);
+    margin-bottom: 8pt;
+    border-left: none;
+    padding-left: 0;
+    letter-spacing: 0.5pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%97%B6%E9%97%B4%E7%9A%84%E7%A7%A9%E5%BA%8F#catalogue" title="把《时间的秩序》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">时间的秩序</div><p class="cover-sub">我们听见时间流逝的时候，听见的到底是什么？</p></div>
+<div class="cover-meta"><p><strong>著者</strong>卡洛·罗韦利（Carlo Rovelli）</p><p><strong>译者与版本</strong>杨光 译，湖南科学技术出版社</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-22 删并改写</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">时间先被拆开，再往回找来源</span></a>
+<a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">时间来自我们打交道的方式</span></a>
+<a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">家谱、下落、信和扑克牌</span></a>
+<a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">哪里扎实，哪里要留神</span></a>
+</div></div>
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<p class="lead">照原书三部分的顺序走一遍。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　时间不像我们以为的那样统一、单向、独立和连续。物理学把这些特征一件件拆掉，剩下一个由事件和关系组成的世界。我们熟悉的时间，来自我们与这个世界打交道的方式，也来自记忆。</p></div>
+<h3 class="marker">他停下来，听时间的流逝</h3>
+<p>《时间的秩序》是一本三部分十三章的小书，作者卡洛·罗韦利是意大利理论物理学家，长期在法国马赛主持量子引力研究。全书的开头没有公式，只有一个人停下来，什么也不做，什么也不想，听时间的流逝。他说我们栖居于时间之中，就像鱼在水中，秒、时、年的洪流把我们投向生命，又把我们拖向虚无。他把这份熟悉的感受摆出来之后，问了一句让整本书转向的话，当我倾听时间的流逝时，我到底在倾听什么。</p>
+<p>他给出的第一个意外来自大学的物理课本。地球看上去是个平面，实际却是个球体；太阳看上去在天上旋转，实际转动的是我们自己。时间的结构也不像它看起来那样，并没有均匀统一地流动。他在课本里还读到另一件事，我们仍然不清楚时间到底是怎么运行的。奇特的线索把时间的本质与其他几个公认的奇迹连在一起，思维的本质，宇宙的起源，黑洞的命运，地球上生命的运行。这本书要做的就是沿着这些线索走一遍，先讲已经理解的部分，再讲尚未理解的部分，最后讲他刚刚开始瞥见的那一部分。</p>
+<p>全书分成三个部分。第一部分讲时间的崩塌，我们通常认为时间是简单、基础的东西，均匀流逝，独立于其他事物，从过去流向未来，能用钟表度量。这个印象的每一个组成部分，都在二十世纪的物理学里被一件一件拆掉。第二部分描绘拆完之后剩下的东西，一片被大风刮过的空白，那里几乎失去了时间的所有痕迹。第三部分最难，也最贴近我们自己，因为在一个没有时间的世界里，一定有什么东西造成了我们熟悉的时间的产生。</p>
+<h3 class="marker">第一部分，时间一件件失去</h3>
+<p>崩塌从最朴实的地方开始。“<span class="anchor">放在地板上的钟表</span>走得要比桌上的钟表稍微慢一点”，海拔只相差几厘米，这种差别就能被观测到。两个好朋友分开，一个住平原，一个住山里，几年后重逢，住平原的那位经历的时间更少，他的布谷鸟报时钟振动次数更少，他种下的植物长得更慢，可以想心事的时间也更少。变慢的不只是钟表，所有进程都变慢了。</p>
+<p>失去的东西可以数出来。时间是统一的这个信念，被时间延缓拆掉了。时间是单向的这个信念，被热力学第二定律与玻尔兹曼的解释拆掉了，因为熵的增大只能说明过去与未来的差别来自一个特殊的起点。宇宙有一个共同当下这个信念，被同时性的相对性拆掉了。时间独立于事物这个信念，被广义相对论拆掉了，时空就是引力场，它有自己的动力学，会弯曲、伸展、与其他场相互作用。时间连续流动这个信念，被量子力学拆掉了，普朗克时间是十的负四十四次方秒，在这个尺度之下，时间的概念不再适用。</p>
+<p>方向的消失要归到克劳修斯和玻尔兹曼。克劳修斯从萨迪·卡诺那本关于火的动力的小册子里抓住了要害，他写下一条定律，不可能把热量从低温物体传到高温物体而不引起其他变化。为了给它命名，他把这个量命名为熵，在孤立系统中熵只会增加或保持不变。玻尔兹曼接着说明这条定律背后的含义，他把熵解释成我们模糊的视野无法区分的微观状态的数量，那个关系式后来刻在他维也纳的墓碑上。</p>
+<p>当下的消失来自一个具体的假设。你的姐姐去了四光年以外的<span class="anchor">比邻星b</span>，你透过望远镜看到的她，是四年前的她的样子。问她在比邻星b上此一刻正在做什么，这个问题没有意义。在威尼斯问这里是北京的哪里，同样没有意义。书里给出的结论是，我们的当下只是周围的一个气泡，气泡有多大取决于对时间的精度要求，用纳秒衡量只有几米，用毫秒衡量有几千公里。过去与未来之间还夹着一段既非过去也非未来的时间段，火星上十五分钟，比邻星b上八年，仙女座星系里数百万年。作者把这段叫作延展的现在。</p>
+<p>独立性的消失有一个更长的故事。亚里士多德说时间就是对变化的量度，如果一切都不改变，时间也不流逝。牛顿的看法相反，存在一种绝对的、真实的、数学的时间，就算所有物体保持不动，甚至我们灵魂的活动都凝滞了，这种时间仍然会流逝。调和两人的工作留给了爱因斯坦。他的答案是，牛顿凭直觉知道的那个超越有形物质的时间与空间确实存在，它真实不虚，它是引力场，与石头、光、空气由相同材料构成。到这里，时间失去了它的独立性。</p>
+<h3 class="marker">第二部分，世界只剩下事件与关联</h3>
+<p>第二部分只讲三章，却把整个舞台换掉。世界由事件构成，不由物体构成。石头可以问它明天在哪里，一个吻问它明天在哪里则毫无意义，因为吻是事件。退一步说，即使世界真是由物体组成的，这些物体又由什么构成呢，原子由更小的粒子构成，基本粒子只是场的短暂振动，量子场只是谈及相互作用与事件时所用的语言代码。第二部分的终点是一个方程，一九六七年由德维特与惠勒发现，方程里没有时间变量。</p>
+<h3 class="marker">第三部分，往回找时间的来源</h3>
+<p>第三部分是回程。作者要问的是，如果基本层面没有时间，那么我们称之为时间的东西究竟是什么。他给出的第一条线索藏在热学时间里，时间的确定可以是模糊造成的结果，一个宏观态选定了一个特殊的变量，这个变量带有时间的特征。第二条线索来自法国数学家阿兰·科纳，量子变量交换测量次序会有不同的结果，这种非对易带来了顺序的最初形式。两条线在数学上被证明是同一现象的不同方面，而它们共同指向的那个变量，在基本层面并不存在。</p>
+<p>接下来他解释时间的方向为什么与我们有关。熵是相对量，像速度一样，只相对于某个系统才有值。宇宙最初的熵之所以显得低，也许更多来自我们与世界相互作用的方式，而非宇宙本身的属性。在宇宙无限的种类里，总会有一些物理系统，它们通过特殊的变量与世界其他部分相互作用，在这些系统那里，熵在不停增加，记忆会存在，痕迹会留下，也会有进化、生命与思想。作者提醒读者把因果关系摆正，苹果长在喝苹果酒的地方，并不是有人先决定喝苹果酒才长出苹果来。</p>
+<p>记忆也有物理来历。痕迹只能形成在熵增的方向上，记忆是痕迹的一种。要留下痕迹，必须有什么东西被捕获、停止运动，而这只能发生在不可逆的过程中，也就是把能量变为热量。电脑会变热，大脑也会变热，落在月球表面的流星会加热它，中世纪抄写员的鹅毛笔都会把他正在书写的那一页加热一点。这一切依赖过去的低熵，在没有热量的世界里，一切都会有弹性地回弹，不留下痕迹，记忆与因果就都失去了立足点。</p>
+<p>那么时间在流动的感觉是错觉吗？罗韦利认为错觉这个词用得不合适。流动感来自痕迹与预期两件事，大脑在神经系统的线路里会立刻记录下运动，一个物体先出现在一个位置，随即出现在另一位置，这并不会产生两个截然不同的信号，而只会产生一个与正看着某样东西在移动相关联的信号，时间中的延续被压缩为对一段时间的感知。他强调过去、现在与未来之间的区别确实是世界的时间结构，只是不遵循统一的秩序，一切静止、变化只是幻象的看法，他明确否掉了。</p>
+<p>最后两章把注意力转向我们自己。人不是实体，那先比丘用战车的例子回答弥兰陀王，车轮与车轴都不是那先，那先这个名字命名的只是关系与事件的集合。作者说构成我们身份的有三个要素，每个人各自的视角，我们把世界组织为实体的方式，以及记忆。奥古斯丁在《忏悔录》里问过，我们一直处在当下，怎么可能测量一段时间，他的答案是它们存在于我的头脑里。普鲁斯特在“<span class="anchor">玛德琳蛋糕</span>的香味”里找回了整个贡布雷，他在小说的最后一部写下最后一个词，时间。</p>
+<p>全书在休息这个话题上结束，他想起父亲晚年的平静，引巴赫第56号康塔塔的说法，死亡是安眠的姊妹。</p>
+<p>他把这场旅程比作侦探小说。我们要找的罪犯是创造时间的元凶，随着调查深入，嫌疑人一个一个被排除，最后剩下的只有侦探自己。他提到索福克勒斯的《俄狄浦斯王》，那个故事里罪犯就是侦探本人。书的最后落在这个位置上，我们就是时间本身，是记忆在神经元连接里开出的那片狭小而明亮的空地。他还给这些结论分了级，第一部分的内容已被无数实验证实，第二部分里关于方程形式的部分仍存在激烈的争论，而时间的起源、我们与宇宙的相互作用决定观测到的熵增这些说法，用他自己的话讲，还很迷人，但远未得到证实。</p>
+</div>
+<div class="section" id="layer02" style="page-break-before:always">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<p class="lead">作者反复做一件事，把时间拆成几层，再说明每一层只在某个尺度上成立。</p>
+<h3 class="marker">一条推理链</h3>
+<p>罗韦利在书里反复做同一件事，把时间这个词拆成几层，然后说明每一层都是特定尺度上的近似。他的核心论证可以还原成这样一条链。世界的基本描述里没有时间这个特殊变量，只有许多变量相对于彼此在变化；时间之所以出现在我们的经验里，是因为我们只与世界的极小一部分变量相互作用；这种有限的相互作用产生模糊；模糊决定了一个单调变化的变量；这个变量的方向来自过去的低熵状态，而低熵之所以出现，又与我们所处的那部分世界有关。</p>
+<h3 class="marker">模糊从哪里来</h3>
+<p>熵要能用，先得能算。玻尔兹曼把熵写成一个状态数量的对数的形式，那个关系式刻在他维也纳的墓碑上，大理石半身像把他刻画成严肃乖戾的形象，作者说他并不相信这位物理学家曾是那个样子。这个关系式要能用，必须先说明哪些状态算作被区分的状态，书里给这件事配了一个专门的概念，粗粒化，也就是微观与宏观之间的区分。宏观状态的熵由对应的微观状态的数量决定，而宏观状态本身由我们能够测量或者能够从外部施加影响的那些量确定。</p>
+<p>这里有一条作者反复强调的界限。熵不是个任意或主观的量，它依存于实际的、真实存在的物理作用。他举的例子是这个房间里的空气，把空气看作同一种类时熵取一个值，如果去测量它的化学组成，熵就会变化，而且是减小。同一个东西两个值，两个都正确，因为两次测量动用了不同的相互作用。这一点是整条论证的地基，它把熵从一个人的偏好变成一个由相互作用定义的关系量。</p>
+<h3 class="marker">世界运转靠什么</h3>
+<p>学校里教的是让世界运转的是能量，能量守恒，既不会被创造，也不会被毁灭。可如果它守恒，为什么还要不断往里补充。作者给的答案是有很多能量，并且它们并没有被消耗掉，世界运转真正需要的是低熵。太阳送来炙热的光子，地球向黑暗的天空辐射冷光子，一进一出的能量大致相等，地球在这一进一出里并没有得到能量，而一个热光子的状态数量少于十个冷光子的状态数量，低熵就是从这里源源不断来的。</p>
+<p>熵的增加并不均匀。作者用一堆木头说明。木头里碳与氢以特殊方式结合，它的熵远低于燃烧之后的产物，可它放在那里不会自己烧起来，它会在低熵状态维持很久，直到有东西打开一扇门，比如一根火柴点起的火焰。同样的道理让宇宙史走成一条断断续续的曲线，氢云要收缩数百万年才能热到引发核聚变，核聚变一开，氢烧成氦，熵才往上跳一截。我们周围的低熵能够长期存留，时间之流也就能稳定地朝一个方向走，而不会立刻退回到最无序的状态里。</p>
+<p>整条论证要靠一个前提撑住，描述世界时所用的那套模糊变量由我们与世界之间的物理相互作用决定，我们并不能凭喜好挑选它们。书里只在两处碰到它。一处是他强调模糊并不是一种心理上的构想，它依存于实际的、真实存在的物理作用，熵不是个任意或主观的量。另一处是他把熵与速度作比较，一个物体的速度是这个物体相对于另一物体的属性，熵也一样。这条前提之所以必须成立，是因为一旦模糊只是观察者的偏好，熵就会变成一个心理量，整条从模糊到时间方向的推理会立刻垮掉。他给出的理由是说得通，这还不是实验证据。</p>
+<h3 class="marker">结论分三级</h3>
+<p>他给这套主张标了三条边界。第一条，整个第二部分的成立依赖引力场确实具有量子特性，这件事在物理学界已经达成共识，支撑它的却只有理论上的论证，还没有实验证据。第二条，他在讲关联性时承认自己使用的是一种特定的量子力学解释，他自己都说这种解释在他看来难以置信，而书里接下来的评述，特别是满足爱因斯坦方程的经典时空的消失，在他所知的其他解释中并不成立。</p>
+<p>第三条，他在最后一章给全书分了级，第一部分叙述的内容已被无数实验证实，第二部分里关于基本方程不含时间变量这件事看上去可信，但方程的具体形式仍有很激烈的争论，至于时间的起源与量子非对易相关、我们观测到的熵增取决于我们与宇宙的相互作用，这些观点迷人，却远未被广泛接受。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<p class="lead">几个例子都很小，却都通向同一个问题。</p>
+<h3 class="marker">谁是长辈</h3>
+<p>书里有一个家谱的例子，专门用来对付那些认为次序必须在任意两个事件之间都能排出来的想法。斯巴达王列奥尼达是<span class="anchor">戈尔戈</span>的伯父，同时戈尔戈又是列奥尼达儿子的母亲。问戈尔戈与列奥尼达是不是同辈，这个问题没有唯一的答案，因为父子关系在人与人之间建立起的次序只是局部的，数学家把它叫偏序。宇宙的时间结构与此相似，也由圆锥组成，每个事件都有它的过去与未来，也有一大片既非过去也非未来的部分。</p>
+<h3 class="marker">东西为什么会下落</h3>
+<p>广义相对论让时间从容器变成了参与者。如果时间与空间是场，它们就与构成桌子、光、空气的材料同级，会弯曲、伸展、与其他场相互碰撞与推拉。书里用它解释一件日常的事。物体之所以会下落，是因为在较低的位置时间被地球减慢了，我们的双脚能牢牢站在地面上，是因为身体自然倾向于待在时间流逝更慢的地方，与头部相比脚部的时间流逝得更慢。引力场也可以像平面一样平滑，学校里的欧式几何在那里照样适用。</p>
+<h3 class="marker">能算出一个现在吗</h3>
+<p>同时性的相对性有一个可以算的例子。假设你姐姐住在四光年以外的<span class="anchor">比邻星b</span>，你从望远镜里看到她正在庆祝二十岁生日，然后给她发了一条无线电信息，在她二十八岁生日那天到达。按爱因斯坦定义同时性的办法，取光离开与返回的中点，你可以说现在是她二十四岁生日。这个定义能用，却给不出一个共同的当下。如果她也在远离我们，她用同一套逻辑算出的与她二十四岁生日同时的那个时刻，得到的答案与你的不同。作者据此说明，因果关系依然存在，事件的先后次序依然存在，可以被拼成一个整体的那个当下拼不起来。</p>
+<h3 class="marker">一封安慰人的信</h3>
+<p>爱因斯坦在好友<span class="anchor">米凯莱</span>·贝索去世后写过一段话，说像我们这样相信物理的人都知道，过去、现在与未来之间的区别只不过是持久而顽固的幻觉。这段话常被用来支持过去和未来同样实在的块状宇宙，作者回头查了它的出处。那封信的收件人是米凯莱的家人，尤其是他的妹妹，并不面向物理学家或哲学家，前面还有一句，现在他离开了这个奇怪的世界，比我先走一步，但这没什么。作者说这封信只是想安慰一个悲伤的妹妹，其中提及的幻觉谈的是生命的脆弱与短暂，与物理学家所理解的时间结构无关。</p>
+<p>一句常被当成物理学结论的话，原本是在安慰人。</p>
+<h3 class="marker">一副扑克牌</h3>
+<p>第十章有一个洗牌游戏。取十二张牌，六张红色六张黑色，先随意洗，看前六张，记下来，再洗一次，数一数有几张新牌跑进了前六张，这个数字从零开始增长，和有序开局时的增长一模一样，差别在于第二次是记牌的人宣布了它们特殊。这个游戏读者可以自己动手。它说明宇宙的过去未必特殊，我们所在的那个子系统特殊就够了。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>我的看法</h1>
+<p class="lead">拆得很扎实，重建的部分要按他自己标的分量来读。</p>
+<p>我认为这本书最有力的地方是先拆后建。每拆掉一层，都有一个能说清楚的实验或方程作依据，扑克牌那样的例子又让熵这个难点变得可以动手。</p>
+<p>我存疑的是他对量子力学关联性解释的用法。他把电子只在与其他物体相互作用时才会实体化这一点称为量子力学做出的最激进的发现，接着用同一套说法去描述时空的表现。他在注释里交代，那是他使用的量子力学的关联性解释，连他自己都认为难以置信，而接下来的评述在别的解释中并不成立。用一处自认为难以置信的解释去支撑关于时间结构的推论，读者在这段路上很难判断哪一步是可靠的。我更希望他把这一段单独标出来，像他标注其他不确定的部分那样。</p>
+<p>他还留下一个读者会问的问题。他在第十一章说原因、记忆、痕迹、世界生成的历史都只是统计事实的结果，因果概念在基本层次并不存在，他在注释里也承认罗素那句关于因果律是过去时代遗迹的话有些夸张。可他没往下处理一个很实际的后果，如果因果关系只是过去低熵的显现，那么医学里的因果判断与法律里的责任归属凭什么继续成立，这两个领域每天都在做他把因果降格掉的那种推理。他给出的支撑只到有效这一层。</p>
+<p>东方传统在书里多是印证，很少进入论证。书里出现了《那先比丘经》的战车比喻，那先比丘对弥兰陀王说：“大王，我被称为那先。那先只是个名字、称呼、符号、一个简单的词语，这里并没有人。”佛陀的话、《摩诃婆罗多》和《吠陀经》也出现在论证的收尾处。他没有回到经文里，看它的答案和自己说的视角、实体、记忆有什么异同。</p>
+<p>读法上，第一部分最扎实，可以慢读。第二部分术语密，抓住事件这个词就够。第三部分值得读两遍。想找实验细节和公式推导的读者，这本书给得不多。</p>
+<div class="facts-boundary"><h3>事实边界</h3><p>1. 本篇由 2026-09-22 旧稿删并改写而成，引语和数字在中文版电子书里检索过；书里未能检索到译者姓名，译者信息沿用旧稿。</p><p>2. 时间由相互作用产生是作者及其研究领域的理论主张，尚未得到实验确证。“我的看法”是解读者的判断。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《时间的秩序》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%97%B6%E9%97%B4%E7%9A%84%E7%A7%A9%E5%BA%8F#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
