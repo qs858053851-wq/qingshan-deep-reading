@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>金翼 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   金翼";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E9%87%91%E7%BF%BC#catalogue" title="把《金翼》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">金翼</div><p class="cover-sub">同一起点的两个家庭，为什么三十年后落到两头？</p></div>
+<div class="cover-meta"><p><strong>著者</strong>林耀华</p><p><strong>译者与版本</strong>据中译本电子版</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-22 删并改写</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">两家人的三十年</span></a>
+<a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">命运不靠风水解释</span></a>
+<a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">绑架与两扇门</span></a>
+<a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">账目扎实，理论偏满</span></a>
+</div></div>
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<p class="lead">顺着开店、盖房、分家和战争往下讲。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　福建一个村里，黄东林和姐夫张芬洲合伙开店，一同发家盖房。三十年里两家遇上相似的打击，黄家一次次站起来，张家从画面里消失，最后战争把黄家也打回原处。</p></div>
+<table class="cast"><tr><th>人物</th><th>身份</th><th>在书里做了什么</th></tr><tr><td>黄东林</td><td>合股人，后来独撑店铺</td><td>经营鱼米生意，撑起黄家</td></tr><tr><td>张芬洲</td><td>东林的姐夫，医生</td><td>提议开店，退休后失去位置</td></tr><tr><td>茂衡</td><td>芬洲的继承人</td><td>另开铺子，败掉家产</td></tr><tr><td>东明</td><td>东林的兄长</td><td>要求分家，经营不起</td></tr><tr><td>三哥</td><td>东林之子</td><td>受新式教育，当上教授</td></tr></table>
+<h3 class="marker">从蛮村到湖口镇</h3>
+<p>故事从福建闽江中游的一个村子开始。黄村坐落在一座山麓的低坡上，坡下是通商大道，往西两英里是湖口镇码头，从那里沿江顺流可到福州，往东二十五英里通向古田县城，所以这条路被叫作西路。拓宽之前，湖口与古田之间只能步行挑担，来往的人常到黄村茶馆歇脚，一歇就是大半天，地方上的消息都在这里换手。这个村子后来有了一个绰号。收税人有一回很不公平地对待村里一家人，东林的祖父敲响一面锣，招呼同族人出来对付税吏和他的帮手，对方立刻道歉，才没有打起来。</p>
+<p>村子从此被叫“<span class="anchor">蛮村</span>”，同一个血缘的村人紧紧团结在一起反对来者。</p>
+<p>东林的起点是有数目的。祖父有三个儿子，东林的父亲是老大，东林四岁那年父亲暴亡，年仅二十八岁。祖父置下的田产一分为三，两个叔叔各拿一份，剩下这一房七口人靠瘠田过活。祖父的棺木停在田庄小屋里等钱下葬，停了将近二十年；东林的婚事也被推后。他十四岁那年祖父去世，这是男孩第一次尝到悲伤，因为老人常带他访亲会友、穿行田地、讲神话和民间故事，把他当作可以长久作陪的伙伴。此后一家之长是他的兄长东明，东明既勤奋又看重祖上传下的那点薄田。</p>
+<p>转机出现在一次公开的羞辱之后。东明当众说弟弟又懒又笨，这辈子也别想娶到老婆。东林跑到商道边的茶馆里混，跟当地人赌钱赢了几块钱，用这笔钱向附近农民买花生，此后两三年一直做花生买卖，经常整夜不回家，睡在茶馆。茶馆老板、来往商人和村里的闲汉都成了他的朋友。二十一章回过头来看这一段，把卖花生说成是把东林从家乡引向外部世界的基点。</p>
+<p>茶馆里他遇见了姐夫张芬洲。芬洲是医生，医道祖传，二十多岁起就在上下花桥一带行医，当初正是东林的祖父看中这个斯文后生，把孙女嫁给了他。芬洲精于医道，靠这个却养不了家，他注意到湖口镇商业日渐兴盛，向东林提议到镇上开一间铺子。铺面年租五十块钱，一层泥土地面的厅堂、一道土楼梯、一间贮藏室和厨房。开张时一共四个人。芬洲做掌柜，兼抓药行医；东林身为合股人，干的是伙计的力气活；芬洲长子茂魁十二岁就会记账；还有一个学徒兼厨师叫姚云生。开头两三年主做花生和酒，后来转向鱼、米、药三宗。</p>
+<h3 class="marker">两座新居</h3>
+<p>钱攒下来之后，两个连襟同时想到盖房。他们和风水先生一起从黄村往龙头山方向找地。风水先生在山顶放好罗盘，说山代表龙，田地和庄稼代表珍珠，河水是龙的唾液，这处宝地叫“<span class="anchor">龙吐珠</span>”。芬洲瞒着东林先把这块地占了，作者写得很直白，这是芬洲第一次表现出他的自私自利。</p>
+<p>房子的名号来自外人。三哥的结拜兄弟陈香凯，二十岁，高个、方脸、宽肩，暑假到黄村来玩，一天在房后山坡上望着山脊说，这山看上去像一只鸡，头和脸朝向一边，一只金色翅膀伸向你们家的房子，这可能就是你们家繁荣兴旺的原因，让我们称你们的宅居为“<span class="anchor">金翼之家</span>”吧。黄家人非常认真地接受了这个说法，理由是香凯受过良好教育，他的话比农村民间占卜家的话分量要重。这个称呼从家里传到村民，从村民传到镇上，最后尽人皆知，成了“金翼之家”这个叫法的来路。</p>
+<h3 class="marker">同样的打击</h3>
+<p>两家接着遇到的是同一串事。一次为盖房用木材而起的官司，把东林从村里的农户变成了要在衙门里说话的人。祖父的舅舅当年让他们三兄弟在花桥边欧家土地上种树，树成材后东林要砍来盖房，欧家冲出阻挠，双方动手，数人受伤，族长欧阿水带族人持长柄大刀冲进东林家恐吓。案子从古田县法院一路翻覆，东林与叔父玉衡入狱，另外两房却撤回诉讼、放弃财产权，因为其中一房把女儿嫁给了阿水的侄孙，阿水的女婿又是另一房的侄子，那位侄子依附妻家，不断把黄家的机密报给欧家。最后定案靠的是纸。</p>
+<p>东林手里有一份一八四九年欧姓族长签给三位外甥的租地契约；阿水拿族谱主张这位族长一八四六年已经死了，照此说明立约的人早在立约三年前就不在了；东林又拿出一八五一年同一人签署、把土地卖给他祖父堂兄弟的转让契约，证明立约时此人仍在世；最后检验印章、签名、文体和纸张质地，两份契约都是真的。东林胜诉，那些法律文件后来被四哥捧着，走进了迁居的队伍。</p>
+<p>张家的衰败是从人开始的。长子茂魁十二岁就在柜台上记账，后来在福州染上瘟疫突然死去，棺材运回却按旧俗不能抬进新居，只能即刻埋葬。芬洲同情自己，也被人同情，他退了休，东林独撑店铺，成了验收大米的专家。次子茂德结婚不到两年得心脏病死，妻子惠兰守寡，先是被要求留在张家，后来人们发现她吊在房梁上，幸亏及时救下。再往后，芬洲的妻子黄氏病亡。办丧事时，失去妻子而又最为悲痛的芬洲不戴孝，这个细节被作者留在了书里。丧仪办了整整一百天。</p>
+<p>芬洲回到店里想要重新做事，却发现自己已经没有位置，没有病人来找他号脉，多数老顾客都去找云生，他解决不了的问题还得去问东林。他在家里呆不下去，在店里也找不到事情，最后直挺挺躺到床上，烦恼和忧虑带走了他的生命。</p>
+<p>东林这一支继续往前走，代价同样清楚。大哥要求分家，请来的仲裁人是伯母林氏的远房侄儿林天蓝，按习惯本该请舅舅。四个争执点被摆到桌上。金翼之家山坡下那块祭祖的地，东林主张公用，好让两房就近种稻谷、蔬菜、甘蔗、豆类和芋头，大哥以长子继承权索要补偿，最后以东林付出一千元了结；五哥和六哥的婚费，大哥要求同样给他的儿子少台留一份，最后只为五哥留了一份；存款，东林本想保留整笔，结果分光，只留一千元作修房、共同赋税和祖母丧葬的公用；湖口店铺的股份，东林自留两份半，只给侄儿一份半。</p>
+<p>契约由叔父玉衡执笔，两支各取名号，东明一支叫文房，东林一支叫武房，田、山地、树木、池塘、道路全部抽签分配，最后两口盛着熟米饭的木锅供在祖先牌位前，东林和大哥各捧一锅回自家厨房。分家第二年，大哥又计划和二哥分家，方案是四分之三的财产归自己、四分之一给二哥，还把少台结婚的费用列进去，东林看完把单子扔到一边，骂他太没良心。祖母潘氏弥留时全家聚在房里，大哥为私房钱的事在病榻前又和二哥吵起来，还疯狂推倒一个大木箱，就在这声巨响里，老祖母停止了呼吸。</p>
+<h3 class="marker">一边寿宴，一边无人送终</h3>
+<p>张家那边，茂衡继承了父亲留下的一切。他把年轻的寡嫂惠兰放回娘家，让不安分的堂弟茂月去当兵，自己开始往镇里跑。已经在东林铺子里当伙计的大哥怂恿他另开一间铺子，摆脱舅舅的控制。两人加上一个能干的名叫朱方扬的年轻人，三人合股，照东林的老办法做鱼和稻米的买卖。茂衡娶了新太太，铺张地办了婚礼，因为手面阔绰，得了个绰号叫“张百万”。生意里很快出了问题，大哥发现方扬的账有诈，要求按旧铺子的方式记账，方扬拒绝。</p>
+<p>方扬转头请茂衡吃饭，好酒好菜谈到深夜，为彼此的友谊和信任立誓干杯，然后两人就倒在同一张床上睡下。茂衡被拉过去了，大哥撤回全部资本回到东林的老店，茂衡则不断从老店里抽钱补新店的空额。他抽的钱伤到了别人，茂魁的寡妇跑来求东林别再让他提款，因为那笔财产里有她儿子成春的一份。老店因此重新分股，取消基本股份和红利之间的界限，店里只留十份股，东林自己拿五份，给大哥两份，云生、东志、凯团各一份。</p>
+<p>方扬最后把店里所有的钱吞掉，逃进山里做了土匪，留下满身债务给茂衡。茂衡卖掉田产和林产抵债，剩下只有房子和供奉祖先的那块地。他笃信风水，一连串不幸之后，同一位风水先生又把“龙吐珠”重新解释了一遍，说这块宝地已经被横穿龙头山的西路毁掉，西路就像一把剑，斩断了龙屁股，龙因此死掉，这地方成了不祥之地。他另外找了一块墓地，属于另一个强有力的宗族，只好半夜冒暴雨秘密下葬，被当地主人发现驱赶，父母的棺柩搁在山边淋雨，村里人骂他不孝。此后他闲在家里叹气，慢慢染上鸦片瘾。</p>
+<p>他病重那天，忠实的雇工培明先到金翼之家敲门，二哥是家里唯一在家的成年人，他想到茂衡没帮过自己什么忙，借口要看守空家，冷冷地拒绝了。培明又到湖口找医生云生，云生说店里的人都去福州赴宴、自己走不开，也许明天再去，而他那些医学知识和技术全部学自眼前这个病人的父亲芬洲。茂衡大口吐气，随后死去，二哥很不情愿地帮忙把尸体抬进棺材，没有举行什么仪式。张家再没有主人，培明离开，年轻的太太改嫁，留在龙吐珠房子里的只有茂魁的寡妇和她十来岁的养子。</p>
+<p>就在同一段时间，东林的六十岁寿宴在福州古田会馆办了三天。当地把这样的宴席叫长寿宴，五十岁第一次，六十岁第二次，七十岁第三次。请帖由子女签名，不列父母的名字，因为婚姻被认为是父母对孩子的责任，寿宴则由孩子们主办，三哥第一个签名。最贵重的礼物是三哥学校同事送的丝质条幅，每幅十英尺长、六英尺宽，写上东林的生平，怎么开始做生意、怎么扩大店铺、怎么置下房屋田园，特别强调他作为孝子和公益赞助人的德行。</p>
+<p>第一天请商人和家眷，戏班开场演天官赐福；第二天请市府官员、学院同事和三哥六哥的老师同学；第三天是亲密朋友和年轻晚辈。到这个时候，东林不只是镇上的名人，也成了市里的有名人物。</p>
+<h3 class="marker">种子还要埋进土里</h3>
+<p>战事把这一切重新排了位置。一九三一年九一八事变之后，东北沦陷、交通中断，东林和大哥两家合买的柏木价格一落千丈，生意完全失败，大哥的铺子再也维持不下去。地方军阀的内战让东林与大哥的铺子各损失近两万元，几乎破产。三哥当上化学教授之后，又在一桩官司里被两名警察在开船前五分钟冲进客舱逮捕，指控他携带公司基金万余元潜逃，地方法院判了六个月，上诉后仍判三个月，最后证据送到首都，最高法庭上指控失败。再往后是全国性的战争。</p>
+<p>一九三七年卢沟桥事变之后，黄家迁回黄村，东林重新住进金翼之家，生意收缩到刚开业时的规模。一九四一年春福州沦陷，内地村庄与外部世界的联系被切断，湖口商店不再是沿江交换咸鱼和大米的中间场所。一九四四年秋福州再度被占，日军打过洪三桥向内陆推进，四哥在湖口被炸弹炸伤，六哥随大批知识分子撤到大后方，与家中通信完全断绝，因为沿海省份的信件递不进内陆。黄太太先去女儿珠妹家，后来又转到福建北部山区找三哥。东林的两个孙辈参了军，大约在一九四五年五月中旬随前线队伍收复福州。</p>
+<p>东林已经七十多岁，他拒绝了孩子们让他离家避难的一切请求，仍然像年轻时那样拿锄头下地，几个孙子在他身边跟着学种地。一架敌机从头顶掠过，孙儿们仇恨地仰视天空，老人却平静地对他们说“孩子们，别忘了把<span class="anchor">种子埋入土里</span>！”</p>
+<p>最后一章把三十年分成三个阶段，先是贫穷中的合股开店、盖房、娶亲、办宴、祭祖，赚钱的主线在铺子里；接着两家同时遇到内外麻烦，芬洲因为不能适应家庭和店铺而早逝，茂衡把重建的机会用错，东林从经验里学会适应，差距越来越大；最后张家从画面里消失，黄家扩大生意、卷进地方政治，而社会和政治跑得比它快，民族危机把它打回最初的处境。</p>
+<p>作者给出的解释框架是<span class="anchor">均衡</span>与失衡，人际关系的体系处在可以称为均衡的状态，失衡之后或者恢复原状，或者建立起与旧状态有明显不同的新均衡，能推翻平衡的有四种力量，物质的、技术的、人事班底的、体系之外的。</p>
+</div>
+<div class="section" id="layer02" style="page-break-before:always">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<p class="lead">作者要从生活里找原因。</p>
+<h3 class="marker">作者跟谁争论</h3>
+<p>英文版前言的开头摆着他自己的问题。两家人一度不相上下，为什么二十余年间被两种截然不同的命运支配。他说常听人讲，一个家族的兴衰由风水的好坏决定，人的意愿完全无力与命运的力量抗衡，接着明确回答，他不信这一套，因为他受过教育，必须从生活里而不是从神话里找原因。这是他与风水决定论的正面交锋。</p>
+<p>书里同时把风水出现的次数、花掉的钱和用到的说法完整记下，东林为祖父母选墓地，风水先生说小山像老鼠、鼠头伸进丰收的田野，这种地势叫“鼠朝食”，东林买下这块地，全部用砖建了一座五十尺长、三十尺宽的坟墓，把停放近二十年的祖父母遗骸下葬；芬洲那处<span class="anchor">龙吐珠</span>被同一个先生先后定过两次价，先是宝地，后来成了被斩断龙屁股的不祥之地。</p>
+<p>他要驳的第二样东西写在弗思的导言里。过去认为中国家庭是一种和平宁静的生活，个人活动受孝顺父母、尊敬长辈这些礼俗原则的严格约束，这些原则确实起作用，但个性也确确实实、有时甚至强烈地表现出来。书里给出的反例都很难看，二哥曾拿着刀子追赶叔父，妯娌从楼梯上打到滚下去，一位儿媳拿着长刀满屋追赶自己的丈夫，还砍伤了上前拦阻的老年亲戚的手腕。</p>
+<p>弗思还把这本书的用处说得更远，说它会有助于摧毁任何残存的关于中国人在社会事务中麻木不仁、不可理解的神话，并且点出作者的叙述方法摆脱了社会学家和历史学家往往不可避免的大量引用文献资料的那套程序。最能说明作者愿意让人挑刺的一场戏，是弗思在导言里当场对他的<span class="anchor">均衡</span>概念提出保留。质疑者会问，从物理学类推而来的均衡状态是不是过于简单，这种状态实际上是否达到过，还有，个人的心理均衡与团体的社会均衡能不能区分开，后者被破坏的时候前者才得以保持。这段保留是作者自己请来的人写的，他没有删掉。</p>
+<h3 class="marker">钱落在哪里</h3>
+<p>两家挣的是同一笔钱，投向却不一样。芬洲把资源压在房子和田产上，新居盖在平地上，前内院、主要居室、厨房三部分，后面留一块高墙围住、敞开后园的园地，好接住上面龙嘴里吐出的珍珠。茂衡后来的路也照这个方向走，婚礼铺张，得了个张百万的绰号，最后靠变卖田产和林产还债，手里只剩房子和祭祖的那块地。东林把钱压在铺子股份和人的身上，他愿意让不出钱的人也拿一份股份。</p>
+<p>店里十二份股，四份红股分给云生、东志和凯团，这三个人一个管药店兼看病，一个跑福州和鱼市，一个管账，持有“红股”的人只分利润、不投资也不补亏、还随时可能被解雇。到老店最后一次分配，取消基本股与红股的界限，只剩十份，东林自己五份，给大哥两份，云生、东志、凯团各一份。他的投入里还有一块是教育，三哥进过福建协和大学、后来去了美国，六哥读到英华书院，宗姓还从祖田的租金里出钱给他做奖学金。这个方向的边界也清楚，资本配置再聪明，一样会被外面的事掀翻。</p>
+<p>东林与大哥合买的柏木，锯成约十五英尺的木梁，雨季顺流漂到湖口，捆成筏，雇四五个放排工撑十几天的水路到福州，卖给批发商再海运到东北拍卖，因为东北的采矿业需要这种木料。整个夏天木排不断运到福州，两人决定等秋天卖更高的价。一九三一年九一八事变之后东北沦陷、交通中断，柏木价格一落千丈，生意完全失败，大哥的铺子再也维持不下去。</p>
+<h3 class="marker">网连着谁</h3>
+<p>东林最早攒下的一笔资本是钱庄里的一个户头，本钱还在其次。二十二岁那年他经王一阳介绍在天济钱庄立了户，此后可以短期赊购，鱼店每月与钱庄结两次账，借款通常不超过两星期，这门生意才转得起来。往后他的网扩展到了码头、船主、五个银庄、教会学校、县里的参议、驻军的军官和福州古田会馆。这张网不写在纸上，只能从一次具体的救援里看出来。</p>
+<p>货船在柳成村附近被劫、两名水手被杀，案子交到湖口驻军手上，东林的伙计李宽被控，夜里在无照妓女家被抓到寺庙营地严刑拷问，与他相好的妓女求他无论怎样也不要招供，因为那时候即使最清白的人在酷刑之下认了罪也会立刻被枪毙。控告来自成清的父亲，一个店主，他儿子花了大笔赎金才被放回，而东林的小哥回家没花一分钱，于是他怀疑东林一伙与土匪有联系。</p>
+<p>东林叫五哥去找已经做了古田驻军中校的香凯，香凯写信给水口驻军的中校，也就是湖口驻军的直接上司，命令下来，李宽立刻被释放，湖口驻军首领和成清的父亲都被震慑住了。这张网的边界同样清楚，它长在人身上，不能过户，也不能自动复制。五哥一死，江鸥号上微妙的平衡立刻塌掉，紧接着就是争吵、诉讼和改组。凤洲那边连这种可以回话的人都没有留下，他到店里想要重新做事，却发现顾客找的是云生，自己解决不了的问题还得去问东林。</p>
+<p>家族和铺子是同一件事的两面，人与班底的更替是作者列出的四种力量之一。张家的问题出在班底上。芬洲的长子茂魁十二岁就替父亲记账，是铺子里最早的一个家内劳力，他一死，芬洲退下来，东林独撑店铺，等到芬洲想回去的时候，铺子的组织已经改过一遍，他成了多余的人。张家第二个接班人茂衡赶上了更好的机会，他年轻力壮，手里有店有田，还有东林的建议和茂魁寡妇的劝阻，这两个人都劝过他不要跟方扬合伙。他还是选了方扬，从老店抽走全部款项，这一步伤到的不止是他自己，也伤到了茂魁的寡妇和她儿子成春的产权。</p>
+<p>东林这一支的方向正相反，他把儿子们往教会、学校、军队、盐务里安排，让家里持续有人能站到新的位置上。这条线也有它的反例，六哥最后随着大批知识分子撤到大后方，在西南省份做边疆建设工作，与家中联系完全断绝，几个儿子分散在几处，家里能调动的年轻人反而变少了。</p>
+<h3 class="marker">时代怎样砸下来</h3>
+<p>有些打击不看人的选择。水牛瘟疫第一次侵袭这个地区时，牧童发现一头母牛脖子上长了个肉瘤，越长越大，第二天就死在牛棚里，疾病随即蔓延。东林家的十五头上等水牛最后只剩下一头，村里另外三群水牛也传染，这一地区没有一个村庄幸免。小哥被派去看管两头生病的公牛，遇上暴雨淋透，得了重感冒和高烧。五嫂嫁到黄家不到一年，五哥赶到岳父家时她只剩最后一口气，几天后雇人把棺木抬回来，几乎没举行仪式就埋葬了，作者在这件事后面写下，一个儿媳妇的生命就像一条水牛一样不值钱。</p>
+<p>四哥跑到山坡上拣起一块圆石头，念着弟弟的名字为他招魂，一路念回家，把石头放在小哥床头，小哥卧床两个月后恢复。这一类冲击里，关系的多寡、钱的多少、人的能干与否都不起作用。土匪、瘟疫、内战、日军，是四种不同的砸法，结局却一样，谁挨上谁受损。这一根线同时也是前三根线的边界，它一旦超过某个尺度，前面三根线就被一次抹平。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<p class="lead">关系网在这两件事上看得最清楚。</p>
+<h3 class="marker">绑架的三十五天</h3>
+<p>第一个问题只能问得这么粗，东林凭什么每次都能回来。最像样的一次答案是那场绑架。小哥和六个同学从水口雇小船回家，驶出不到二里就挨了三四十发来福枪的射击，船在离座位一英尺的地方被打穿，十一个人被迫上岸。押解的路上不停步地走，走了五英里、十英里、十五英里，有一次二十英里，九个小时没吃东西。关在崖顶小屋里，双手用绳子捆住，双脚插进两根横木柱的圆洞里，只能一排躺下，既站不起来也翻不了身。土匪在深山里大约有七十个这样用作监狱的小茅舍，从不让他们在一个地方待满一个星期。</p>
+<p>土匪的侦探认出了大部分学生的家底，六个里有四个是湖口商人的儿子，一个是县参议雷吾云的儿子，只有一个叫林楚宪的因为讲官话而成功隐瞒了身份。他们被关了三十五天。</p>
+<p>东林把自己关在与外界隔绝的店铺楼上小屋里，日夜拟订营救计划，吃不下睡不着，越想越乱，有时靠鸦片麻痹自己。他派的中间人谈不下来，湖口教堂的牧师自作主张向土匪提出一千块钱的赎金，事先没跟他商量，分家后的东林一时筹不出这笔钱，小哥因此白等了许多天。第三十六天清早有人敲门，来的人是光明，他也被关在同一处，逃出来以后在柳成村探路，回来时找不到同伴，就跑到店里来碰面。光明曾在刘凤万家做长工，和刘凤万是结拜兄弟；带路藏人的村清，是东林内弟郑安齐的邻居。</p>
+<p>这两人把逃出来的人藏在朝天村的庙里，土匪后来确实搜过朝天村，因为知道村清的家在那里，但没找到。最后东林和郑生的父亲派人去朝天村接人，先到水口，再雇一队士兵护送回湖口。这条救人的链子上，没有一环是他能用钱买来的，每一环都是别人的老关系。</p>
+<h3 class="marker">清早那两扇门</h3>
+<p>把问题缩到最小的一次，是一天清早的两扇门。茂衡病重的那个早上，张家的长工培明跑出来求人，先到<span class="anchor">金翼之家</span>叩门，二哥是当时黄家唯一在家的成年人，他想到茂衡没帮过自己什么忙，只说要负责看守空家，就把门关了。培明又走两里路到湖口找医生云生，云生正在他与大哥、杨林合伙开的店铺里，说店里其他人都去福州赴宴，他走不开，也许明天再去。当天茂衡大口吐气，死了。第二天清早培明把消息送到黄家，二哥很不情愿地跟着他把尸体抬进棺材，没有举行什么仪式。</p>
+<p>问题是同一串打击也落在黄家身上，而且更密。分家不到一年，东明病重，他讲出自己走到古田城门被拄竹杖的祖父迎头敲打、叫他回家去的幻景，三天后幻觉成了事实，第四天静静死去，遗下妻子林氏和四个孩子。东林七岁的头生女因为口袋里放了一块白糖，被祖母潘氏用竹篾片抽打，一两个小时后发抖病倒，三天后死去，家里人谁也没有注意到病情严重。五嫂嫁到黄家不到一年就病死，棺木抬回来几乎没举行仪式就埋了。五哥后来也死了。</p>
+<p>经济上的打击同样一份不少，内战中东林与大哥的店铺每家大约损失近两万元，几乎濒临破产；柏木生意撞上九一八之后东北交通中断，价格一落千丈，生意完全失败；战时轮船被毁，公司股东失去全部资本；牛瘟第一次侵袭这个地区，东林家的十五头上等水牛最后只剩下一头，村里另外三群水牛也被传染，这一地区没有一个村庄幸免。比谁遇上坏事多，是比不出结果的。</p>
+<p>黄家撑住的方式，翻遍全书几乎都是同一个形状，一个成员把另一个成员的关系兑换成当下的一次行动。东林在古田的牢里，陪他坐的是家里唯一还愿意站出来的那个贫困年迈的叔父玉衡。小哥被土匪绑走三十五天，最后把人救出来的链子上没有一环是钱买来的，带路的村清是东林内弟郑安齐的邻居，报信的光明曾在刘凤万家做长工并且和刘凤万结拜，两个人把逃出来的人藏在朝天村的庙里，土匪后来确实搜过朝天村也没找到人。</p>
+<p>伙计李宽被湖口驻军抓去严刑拷问，东林让五哥去找已经做了古田驻军中校的香凯，香凯写了一封信给他水口驻军的同僚，那位中校正是湖口驻军的直接上司，命令下来李宽立刻获释。几十年后三哥在开船前五分钟被两名警察冲进客舱逮捕，指控他携带公司基金万余元潜逃，第一次听证他静默地递上中央政府的密令，检察官转而训斥原告，案子一路打到最高法庭，靠首都的判决翻了过来。</p>
+<p>再往前追溯，东林那场赢了三级审判的官司，靠的是两份老契约，一八四九年欧姓族长签给三位外甥的租地契约，和一八五一年同一个人签署的转让契约，加上印章、签名、文体与纸张质地的检验。每一次化险为夷的背后，都站着一些并不认识彼此的人。东林自己把这层道理说透了，一个人为了要在这个世界上生存，必须与不同圈子中的人们发生多种联系。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>我的看法</h1>
+<p class="lead">佩服的和存疑的都说。</p>
+<p>这本书的分量在于把两样通常分开摆的东西并排放到了一起，一边是账目，一边是关系表，并且让读者看清这两张表在每一件具体的事上是怎么互相勾住的，李宽出狱靠的是中校写给中校的一封信，铺子进盐靠的是同学在盐务局做秘书长，儿子脱逃靠的是内弟的邻居和结拜过的长工。它的弱点在于叙述者的同情有时盖过了分析的锋利，芬洲的死被写成不能适应家庭和店铺，可书里最有解释力的一句话在更早的地方，失去妻子而感到最为悲痛的芬洲不戴孝。一个连为亡妻戴孝的身份都领不到的人，怎么可能在两个体系里找到自己的位置。</p>
+<p>这一句比那句不能适应更接近真相，作者写下它了，却没有用它。</p>
+<p>书里偏弱的是最后一章对阶级问题的处置。他在讲完耕者与地主的分配之后写到，后来所出现的这种阶级斗争只不过在地方上带来更多的一些麻烦，更促使地方景色和人际关系发生一些变化而已。这一句放在整本书里显得很轻，前面他花了大量篇幅写租佃、写雇工一年挣四五十块钱、写卖米前含水喷米增重、写东林在柜台上一把捏出米团里的水分，到了要处理这些关系本身的时候，他给了它一句过场话。同一本书里，作者对张家败落的同情是给足了的，对这套秩序为什么必须被推翻，他没写。</p>
+<p>妇女的财产位置也讲得不够。书里散落着最有力的材料，惠兰的嫁妆在分家时不算在内，茂魁的寡妇对家产有明确的一份却被小叔子一笔笔抽空，五嫂的棺木几乎没举行仪式就下葬。这些材料足以支撑一整章关于家庭内部产权怎么分配的分析，作者没有把它单独拿出来，只让它散在叙事里。第三处是他把体系里的每一点都当成单一的个体，这个抽象让他能画出一张漂亮的网，代价是所有人都变得一样重。</p>
+<p>东林和芬洲、茂衡和大哥、清妈和齐妹，在处理同一件事上的本事差得很远，而这本书把这些差别放在性格里解释，没有去追它们从哪儿来。</p>
+<p>还有一条隐含前提，人际关系的变化足够有规律，可以被解释，甚至可以预告。作者在最后一章把话说得很满，科学不过是经过组织了的常识，一门科学的目的如果是为了控制人类生活，那么对于人际关系的研究就应当做得细致周密，以期能够预料将来从而掌握将来。要做到这一步，三十年里的因果结构必须基本稳定。这本书自己也标出了这条前提的边界。内战让两家人各损失近两万元，几乎破产，日本侵略则把黄家打回最初的状态。</p>
+<p>作者在最后几页承认了这件事，他写三哥受过高等教育、有智慧，却从没有想到那场冲突会导致诉讼，即使预见到了诉讼，也绝没有想到一场民族危机的灾难会毁掉他的生意和家园。观察尺度一旦放大到县域以上，家族层面的适应能力就不起作用了。这就是这本书能管到哪儿、管不到哪儿的界线。</p>
+<p>读法上，先读故事部分，最后一章的理论放到后面看。引用书里的数字时，记得说明出自书中叙述。</p>
+<div class="facts-boundary"><h3>事实边界</h3><p>1. 本篇由 2026-09-22 旧稿删并改写而成，引语和数字在中译本电子版里检索过。书中数字来自回忆与转述，并非账册影印。</p><p>2. 对两家差异的解释和“我的看法”是解读者的读法。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《金翼》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E9%87%91%E7%BF%BC#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>

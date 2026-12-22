@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>传习录 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong Bold";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 9pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+    @bottom-center {
+      content: counter(page);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 9pt;
+      color: #6b6a64;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+    .container {
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    padding-top: 10mm;
+    padding-bottom: 24pt;
+    margin-bottom: 32pt;
+    border-bottom: 0.8pt solid var(--border);
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 18pt;
+    text-transform: uppercase;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 34pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.22;
+    letter-spacing: 1.5pt;
+    margin-bottom: 18pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 13.5pt;
+    color: var(--dark-warm);
+    line-height: 1.75;
+    max-width: 92%;
+    margin-bottom: 20pt;
+    padding-left: 14pt;
+    border-left: 2.5pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 10.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    margin-top: 14pt;
+  }
+
+  .toc {
+    padding-top: 10mm;
+    margin-bottom: 24pt;
+    padding-bottom: 20pt;
+    border-bottom: 0.6pt solid var(--border);
+    page-break-after: always;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 22pt;
+    font-weight: 700;
+    margin-bottom: 20pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 10pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 14mm;
+    margin-bottom: 18mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 16mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+
+  .layer-num {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+
+  h3, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 28pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  .napkin {
+    margin: 24pt 0;
+    padding: 20pt 24pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-bottom: 12pt;
+    letter-spacing: 1pt;
+  }
+  .napkin-caption {
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+    white-space: pre-wrap;
+    font-family: var(--serif);
+  }
+
+  .highlight-box {
+    margin: 24pt 0;
+    padding: 16pt 20pt;
+    background: var(--brand-tint);
+    border-left: 3.5pt solid var(--brand);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    border-radius: 0 4pt 4pt 0;
+    line-height: 1.75;
+  }
+
+  .closing-quote {
+    margin: 32pt 0;
+    padding: 24pt 28pt;
+    background: var(--brand-tint);
+    border-left: 4pt solid var(--brand);
+    font-family: var(--title-font);
+    font-size: 16pt;
+    font-weight: 700;
+    line-height: 1.6;
+    color: var(--brand);
+  }
+
+  .facts-boundary {
+    margin-top: 28pt;
+    padding: 16pt 20pt;
+    background: #ebe9df;
+    border-radius: 2pt;
+    font-size: 10.5pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E4%BC%A0%E4%B9%A0%E5%BD%95#catalogue" title="把《传习录》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">传习录</div><p class="cover-sub">一个人凭什么知道该怎么做？</p></div>
+<div class="cover-meta"><p><strong>著者</strong>王阳明（弟子记录编辑）</p><p><strong>译者与版本</strong>据中文电子版</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-22 删并改写</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从徐爱的三问到天泉桥</span></a>
+<a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">凭据在自己心上</span></a>
+<a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">炼金、收礼和审案</span></a>
+<a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">检验方式很有力，失准时的出路说得少</span></a>
+</div></div>
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<p class="lead">顺着几组最要紧的问答走一遍。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　弟子记下王阳明的问答。他从朱熹的格物说里转出来，认为理要在心上求，知道和做到是一回事，工夫要在日用事上做，最后归为三个字，致良知。</p></div>
+<h3 class="marker">这本书从对质开始</h3>
+<p>《传习录》是弟子记下的语录。上卷开头是学生徐爱的话。徐爱在卷首交代自己怎么进的这个门，先是听人说起就骇然，接着起疑，然后把全部心思用尽，把各种说法摊在一处互相参证，过了十多年才认定老师的话断断乎百世以俟圣人而不惑。他认定的东西很具体，就是“格物”这两个字该怎么说。</p>
+<p>他原本学的是朱熹的注。朱熹把《大学》里“在亲民”的“亲”改读作“新”，理由是后文有“作新民”一句；朱熹又把“格物”解成到事事物物上去穷究它的理。王阳明把这些都按回旧本，说“亲民”就是亲民，说格物的工夫只在身心上做。徐爱没有被一句我老师说得对说服，他拿着朱熹的注一条条来对质。这本书的运动就是从这些对质开始的。</p>
+<h3 class="marker">徐爱带着朱熹的注来问</h3>
+<p>他问的第一件事是“在亲民”。他把朱熹的根据直接摆出来，说后章“作新民”之文似亦有据，先生以为宜从旧本作“亲民”，亦有所据否。王阳明的回答很细，从“作新民”的“新”是自新之民讲起，讲到“君子贤其贤而亲其亲”，讲到舜使契为司徒敬敷五教，最后落到一句判断，说“亲民”兼着教养两意，说“新民”便觉偏了。</p>
+<p>第二问更重。徐爱问“知止而后有定”，说朱熹以为事事物物皆有定理，似与先生之说相戾。王阳明答，于事事物物上求至善，却是义外也，至善是心之本体。</p>
+<p>第三问把分歧逼到了墙角。徐爱说“至善只求诸心，恐于天下事理有不能尽”。王阳明只回了一句：“心即理也。天下又有心外之事，心外之理乎？”这一问一答后来被单独摘出来，叫“心即理”。</p>
+<p>徐爱还不服。他把孝、忠、信、仁一件件摆出来，说事父之孝、事君之忠、交友之信、治民之仁，其间有许多理在，恐亦不可不察。这一问等于在说，理明明是跟着事情走的，你怎么能说它只在心里。王阳明先叹了一句“此说之蔽久矣，岂一语所能悟”，然后一条条拆开，说事父不成，去父上求个孝的理，事君不成，去君上求个忠的理，都只在此心，只在此心去人欲、存天理上用功便是。</p>
+<h3 class="marker">从事父之孝问出来的心即理</h3>
+<p>徐爱接着问了一件非常具体的事。他说事父一事，其间<span class="anchor">温凊定省</span>之类有许多节目，不知亦须请求否。这一问要紧，因为它把抽象的“理”换成了具体的做事的规矩。王阳明的回答是“如何不请求？只是有个头脑”，然后打了个比方。讲求冬温，也只是要尽此心之孝，恐怕有一毫人欲间杂；讲求夏凊，也只是要尽此心之孝。这诚孝的心便是根，许多条件便是枝叶，须先有根然后有枝叶，不是先寻了枝叶然后去种根。</p>
+<p>这个比方把“心即理”的落点讲清楚了。他没有否认温凊定省有讲究，他换的是这套讲究的起点。你从父母冬天会冷这个念头发出去，才自然要去求个温的道理；你若先去找一本书把节目背下来，再去找一件可以尽孝的事，那就是先寻枝叶再去种根。</p>
+<p>所以“心即理”在《传习录》里一直是个做工的命题，不是一个关于世界构成的命题。徐爱后面自己想到了这一步，他说昨晚思格物的物字即是事字，皆从心上说，王阳明答了一个“然”，接着给出那串常被引用的话，身之主宰便是心，心之所发便是意，意之本体便是知，意之所在便是物。意在于事亲，事亲便是一物；意在于事君，事君便是一物。心外无物，讲的就是这个意思。</p>
+<h3 class="marker">知而不行，只是未知</h3>
+<p>徐爱在知行合一上卡得很久。他和宗贤、惟贤反复辩论，辩不出结果，只好去问先生。王阳明说“试举看”，让他先举个例子。</p>
+<p>徐爱举的是当时人常说的那句话。如今人尽有知得父当孝、兄当弟者，却不能孝、不能弟，可见知与行分明是两件。这个例子摆在桌上是很难推翻的，因为它每天都在发生。</p>
+<p>王阳明先说“此已被私欲隔断，不是知行的本体了”，接着是那句有名的话，“未有知而不行者。知而不行，只是未知。”接着他讲好好色和恶恶臭。见好色属知，好好色属行，只见那好色时已自好了，不是见了后又立个心去好。然后他加了一个更好检验的例子。鼻塞的人，恶臭就在面前，他鼻中不曾闻得，便也不甚恶，这也是不曾知臭。</p>
+<p>徐爱又问，古人也把知行说成两件，是要人见个分晓，一行做知的功夫，一行做行的功夫，这样功夫才有下落。王阳明说这失了古人的宗旨，并给出自己的表述：“知是行的主意，行是知的功夫；知是行之始，行是知之成。”他还说明了古人为什么两头都要说。有一种人懵懵懂懂任意去做，全不解思维省察，那是个冥行妄作，所以要说个知；又有一种人茫茫荡荡悬空去思索，全不肯着实躬行，那是个揣摸影响，所以要说个行。说到最后他把话钉在立言宗旨上。</p>
+<p>今人把知行分作两件去做，以为必先知了然后能行，我如今且去讲习讨论做知的工夫，待知得真了方去做行的工夫，于是终身不行，也终身不知。</p>
+<h3 class="marker">陆澄接到家信</h3>
+<p>徐爱的记录之后是陆澄的记录。陆澄问的第一件工夫叫“主一”。他说读书时一心在读书上，接客时一心在接客上，这样算不算主一。王阳明反问，那好色时一心在好色上，好货时一心在好货上，算不算主一。这一问把专心和主一分开了。主一是专主一个天理。</p>
+<p>陆澄录里最要紧的一条不是问答，是一件事。陆澄住在<span class="anchor">鸿胪寺仓</span>，家里来信说儿子病危，他忧闷得受不了。王阳明就在这时候对他说：“此时正宜用功。若此时放过，闲时讲学何用？人正要在此等时磨炼。”这不是安慰，这是把工夫的场地当场指定了。父之爱子自是至情，天理也自有个中和处，过即是私意，这就是当天要省察的东西。</p>
+<p>同一卷里还有一条可以对着看。薛侃去花间除草，随口说“天地间何善难培，恶难去”。王阳明先说“未培未去耳”，过了一会又说，这样看善恶皆从躯壳起念。薛侃不解，他就讲，天地生意花草一般，何曾有善恶之分，你想看花就以花为善以草为恶。薛侃一路追，问草到底该不该去。王阳明答得干净：“草有妨碍，理亦宜去，去之而已。偶未即去，亦不累心。”判据不在去不去，在动不动气。最后他把这个问题收在一句上，无善无恶者理之静，有善有恶者气之动，不动于气即无善无恶，是谓至善。</p>
+<p>薛侃又问佛家也说无善无恶，差别在哪，王阳明说佛氏着在无善无恶上，便一切都不管，不可以治天下。</p>
+<h3 class="marker">格竹和龙场</h3>
+<p>这些主张的来路，书里有王阳明自己的交代。那是黄以方的记录。他说众人只说格物要依晦翁，何曾把他的说去用，我着实曾用来。初年他与一位姓钱的朋友同论做圣贤，要格天下之物，就指着亭前的竹子让他去格。那位朋友早夜去穷<span class="anchor">格竹</span>子的道理，竭其心思，到第三天就劳神成疾。王阳明说他当时还以为是朋友精力不足，便自己接着格，到第七天也因劳思致疾。两人相对叹气，觉得圣贤是做不得的。</p>
+<p>这条记录的分量在于它是一次失败的实验。他按朱熹的路子走过，走了七天，身体先垮了。后来他说“及在夷中三年，颇见得此意思乃知天下之物本无可格者。其格物之功，只在身心上做”。在另一条里他对萧惠说得更直，说自己自幼笃志佛老，以为儒者不足学，后来居夷三载，见得圣人之学若是其简易广大，才自叹悔错用了三十年气力。徐爱在卷首也专门点了这件事，说别人只见先生少时豪迈不羁、泛滥词章、出入二氏之学，不知道他居夷三载、处困养静的那段工夫。</p>
+<h3 class="marker">下卷，致良知和天泉桥</h3>
+<p>陈九川的记录在下卷开头，时间是正德乙亥。他初见先生于龙江，读者正与甘泉先生论格物之说，甘泉持旧说，先生说“是求之于外了”。九川当时站在旧说这一边，后来自己读了《大学》旧本，才觉得朱熹的格物之说非是，却又怀疑先生把意之所在当成物，这个物字讲不通。这疑心压了好几年，直到庚辰年他再到虔州，才听见那句把全部问题解开的话。他说近来功夫虽若稍知头脑，然难寻个稳当快乐处，先生说你是去心上寻个天理，此正所谓理障，此间有个诀窍，只是致知。</p>
+<p>接着他说出致良知的道理，“尔那一点良知，是尔自家的准则。尔意念着处，他是便知是，非便知非，更瞒他一些不得。尔只不要欺他，实实落落依着他做去。”</p>
+<p>再过几年，到了丁亥年九月，王阳明起复，要去征思田。临走前的那个晚上，钱德洪和王畿正在争论老师的四句话。王畿引的是“无善无恶是心之体，有善有恶是意之动，知善知恶是良知，为善去恶是格物”，他认为这还不是究竟话头，若说心体无善无恶，意也该无善无恶，知也该无善无恶，物也该无善无恶；若说意有善恶，那心体里毕竟还有善恶在。钱德洪认为心体是天命之性，原是无善无恶的，但人有习心，意念上就见有善恶，格致诚正修的就是复那性体，若原无善恶，功夫也不必说了。</p>
+<p>两人谁也说服不了谁，当晚在<span class="anchor">天泉桥</span>上一起请老师裁断。王阳明说，我今将行，正要你们来讲破此意，二君之见正好相资为用，不可各执一边。他把两种人分开讲。利根之人直从本源上悟入，一悟本体即是功夫；其次不免有习心在，本体受蔽，所以且教他在意念上实落为善去恶，功夫熟后，渣滓去尽，本体也就明尽了。他说王畿的见解是他这里接利根人的，钱德洪的见解是他这里为其次立法的，两个法子合起来用，中人上下都可以引入于道，各执一边，眼前便会失人。</p>
+<p>最后他把宗旨又钉了一遍，说已后与朋友讲学，切不可失了我的宗旨，并警告说，人有习心，不教他在良知上实用为善去恶功夫，只去悬空想个本体，一切事为俱不着实，不过养成一个虚寂。</p>
+<p>这话说在临走之前。他大概知道这个分歧不会因为那一夜就消失。天泉桥上定的那四句，后人称为四句教。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<p class="lead">这些问答指向同一处，判断是非的凭据在当事人身上。</p>
+<h3 class="marker">一本语录在追问什么</h3>
+<p>全书反复追问的是一件事，一个人凭什么知道该怎么做。朱熹的路子是向外穷究事物的理，王阳明把这个凭据收回到当事人心上。</p>
+<h3 class="marker">为什么朱熹那条路接不上</h3>
+<p>王阳明的不满出在终点接不上。失败的地方不在竹子那里，在竹子和他自己之间那一段，就算把竹子的道理穷尽了，也拿不出一个能用来诚自己意的东西。这是他自己的原话，说“纵格得草木来，如何反来诚得自家意”。</p>
+<p>知识和做人的规格不同。他后面那段专门讲过，明堂辟雍的制度出自《吕氏春秋》和汉儒的训疏，《六经》《四书》里并没有详载，三代之前的圣王不一定知道。按朱熹的路子，这些制度里的道理也要一件件穷究，可这些知识多一件少一件，对做不做圣人毫无作用。他在给顾东桥的信里把这一整套称作“拔本塞源”之论不明于天下，说这样下去学者只会日繁日难。</p>
+<h3 class="marker">念头是够得着的起点</h3>
+<p>念头是当事人当下能碰到的东西。他讲得很肯定，说“意未有悬空的，必着事物”，又说心意知物“只是一件”，指充塞处谓之身，指主宰处谓之心，指发动处谓之意，指灵明处谓之知，指涉着处谓之物。这五样不是五个东西，是同一件事的五个说法，所以从哪一个进去都是同一个门。</p>
+<p>起点在念头上，就不必先有一套完整的知识再开工。他讲“我辈致知，只是各随分限所及”，今日良知见在如此，便随今日所知扩充到底，明日良知又有开悟，便随明日所知扩充到底。起点低的人也有自己的下手处，童子能洒扫应对，就在洒扫应对上致他这一点良知；卖柴人也做得。</p>
+<h3 class="marker">知和行的后果</h3>
+<p>如果知道必须带着反应，把知行分开就不只是看法不同。他在给顾东桥的回信里直接把后果说出来，说今人把知行分作两件，以为必先知了然后能行，于是终身不行，亦遂终身不知。一个词怎么理解，关系到一个人一辈子怎么过。</p>
+<p>念头上的事也因此要紧。黄直记下的一条讲得很全。他说今人只因知行分作两件，所以有一念发动，虽是不善，然却未曾行，便不去禁止；他讲知行合一，正要人晓得一念发动处便即是行了。</p>
+<p>可只盯念头也会走偏。他在给聂文蔚的信里讲了另一端。山中讲学的人专在勿忘勿助上用工，终日悬空做勿忘、做勿助，全无实落下手处，工夫只做得个沉空守寂，遇到事来即牵滞纷扰。所以“一念发动处便即是行”这句话不能反过来用成只要管住念头就够了，管住念头本身也要落在具体的事上，才有地方使力。</p>
+<h3 class="marker">标尺长在自己身上</h3>
+<p>他要做的事没有现成条目可查。徐爱替他问过这一句，说至善只求诸心，恐于天下事理有不能尽。他答的正是这个，说“心即理也，天下又有心外之事，心外之理乎”。他手里能拿来当准绳的，只有当事人在当场生出来的那个判断。</p>
+<p>标尺如果放在书上或师门的成规上，就绕过了当事人眼前这件事。他给顾东桥的回信里有一段讲得很直，大意是求之于心若不合，虽其言之出于孔子，不敢以为是也，而况其未及孔子者乎，求之于心若是，虽其言之出于庸常，不敢以为非也，而况其出于孔子乎。</p>
+<p>他的教法也按学生的反应改过。他自述居滁时见诸生多务知解、口耳异同，无益于得，姑且教他们静坐，一时窥见光景，颇收近效；久而久之，渐有喜静厌动、流入枯槁之病，于是改说致良知。他还说过“我这个话头自滁州到今，亦较过几番，只是致良知三字无病”。</p>
+<h3 class="marker">从静坐转到事上</h3>
+<p>工夫放在哪里，他也改过主意。他试过静坐，说居滁时教人静坐，一时窥见光景，颇有近效，久了却生出喜静厌动、流入枯槁的病，所以后来改说致良知。改的理由是场地错了，不是静坐本身错。“良知明白，随你去静处体悟也好，随你去事上磨练也好，良知本体原是无动无静的。”</p>
+<p>工夫在事上，见闻也没有被废掉。欧阳崇一问过这个。他说专求之见闻之末则失却头脑，落在第二义，但王阳明补了一句，说除却见闻酬酢，亦无良知可致矣，故只是一事。他的排法是见闻要挂在致良知这个头脑上，不是把见闻去掉。</p>
+<p>他在《教约》里给童子定的日程，也体现这种分寸，先考德，次背书诵书，次习礼，作课仿，次复诵书讲书，次歌诗，一天里轮着来。他讲格物自童子以至圣人皆是此等工夫，童子自有童子的格物致知。这些安排都和“随人分限所及”是一个意思。他还用过种树浇水的比方，萌芽只有那么点大，一桶水全倒上去便浸坏了他。</p>
+<h3 class="marker">整套说法压在哪一点上</h3>
+<p>要让这些话在别人身上也生效，还得有一个前提，就是人的心本来就有判断是非的能力，而且这个能力在圣人身上和愚人身上一样。他在文本里几乎把这句当公理用。“良知之在人心，无间于圣愚，天下古今之所同也。”“是非之心人皆有之，不假外求。”“良知良能，愚夫愚妇与圣人同，但惟圣人能致其良知，而愚夫愚妇不能致。”他给出的最低限度的经验支撑是盗贼那条。他说良知在人，随你如何不能泯灭，虽盗贼亦自知不当为盗，唤他做贼，他还忸怩。</p>
+<p>他要标尺长在人身上，前提是人的心本来就有辨认是非的能力，而且这个能力在圣人身上和愚人身上是一样的。他把这一条放在整套说法的门口。</p>
+<p>他没有先论证再使用，给的方式更像举例。盗贼亦自知不当为盗，唤他做贼他还忸怩；见父自然知孝，见兄自然知弟，见孺子入井自然知恻隐；良知不假外求。用的全是“自然”这个词。自然就是未经推求，所以不能再说它是由推论得来的。</p>
+<p>有几处追问，他没有正面回答为什么。有人问孔子正名一节，他直接铺陈出一整套卫辄迎父、致国请戮、尊为太公的场面，然后说孔子正名或是如此，答的是事，不是那句为什么。有人问夜怕鬼，他答若素行合于神明何怕之有，把怕鬼解成心自迷，也是先把前提收起来再说话。他把自己放在要求信任的位置上。他说过“我此论学是无中生有的工夫，诸公须要信得及只是立志”。</p>
+<p>整套说法的强度，全都压在人的心本来就知道对不对这件事上。他自己清楚这一点，所以说“人胸中各有个圣人，只自信不及，都自埋倒了”。这一句是他立论的前提，并没有经过推论。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<p class="lead">三个例子都很具体。</p>
+<h3 class="marker">成色和分量</h3>
+<p>学生问怎样才算圣人，王阳明用炼金打比方。他给学生希渊讲，圣人之才力有大小，尧舜犹万镒，文王孔子九千镒，伯夷伊尹四五千镒，但“所以为<span class="anchor">精金</span>者，在足色而不在分两；所以为圣者，在纯乎天理而不在才力也”。学生德章听了不服，说尧舜万镒、孔子九千镒未免不妥，他还回了一句，说你这是从躯壳上起念，替圣人争分两。</p>
+<p>他嫌后来的儒者把尺子放错了地方。他说“后儒只在分两上较量，所以流入功利”，并说若除去比较分两的心，各人尽着自己力量精神，只在此心纯天理上用功，便能大以成大，小以成小，不假外慕。这个说法把学到哪一步这件事从尺子上拿了下来，换成自己心上纯不纯。</p>
+<p>这个比方好在换了尺子。圣人之间能力有大有小，却都是纯金。普通人分量更小，一样可以炼到成色纯。读到这里，做圣贤从一件够不着的事，变成每个人在自己分量上能做的事。</p>
+<h3 class="marker">各随分限</h3>
+<p>一个人做到哪一步才算数，他把门槛放得很低，低到当下能做。他说各随分限所及，今日良知见在如此，便随今日所知扩充到底。种树浇水的比方说的是同一件事，萌芽只有这些，就只把这些水灌下去，一桶水全倾上便浸坏了。边界是这句话不能拿来安慰自己。他同时骂过一种做法，说诸君功夫最不可助长，不可因为前日用了功如今不济，便矫强做出一个没破绽的模样，这就连前面那点工夫都坏了。随分限可以缓，矫饰不行。</p>
+<h3 class="marker">今天该收，明天不该收</h3>
+<p>有个例子最能看出良知怎么用。黄勉之问“无适也，无莫也，义之与比”是不是事事都要如此。他答固然是，但须识得个头脑，义即是良知。接着讲受人馈送的事。也有今日当受的，他日不当受的；也有今日不当受的，他日当受的。你若执着今日当受便一切受去，执着今日不当受便一切不受去，便是适莫，便不是良知的本体。关键在“今日”两字。上一次的处理结果不能当这次的依据，因为能当依据的只有这一次现场冒出来的那个判断。</p>
+<h3 class="marker">除草的那一问</h3>
+<p>薛侃除草那一段可以再看它怎么收的。薛侃一路追问草该不该去，王阳明没有回避，该去就去。真正要他留意的是除草时心里有没有动气。这一问一答里，判断善恶的位置从草身上挪到了人身上。</p>
+<h3 class="marker">父兄掉进深渊</h3>
+<p>讲学招来非议，他的态度书里有记录。他说天下之人见其若是，遂相与非笑而诋斥之，以为是病狂丧心之人，接着一句“是奚足恤哉”。他自己解释这个不在乎的理由，用的是一个人看见父兄掉进深渊的比方。他说若夫在父子兄弟之爱者，则固未有不痛心疾首，狂奔尽气，匍匐而拯之，彼将陷溺之祸有不顾，而况于病狂丧心之讥乎。</p>
+<p>他更在乎的是这套话能不能传下去。钱德洪在《传习续录》的序里记了一句“今吾师之殁，未及三纪，而格言微旨，渐觉沦晦”。不到三十六年，宗旨就开始晦了，钱德洪把原因归到门人自己身上，说“岂非吾党身践之不力，多言有以病之耶”。书里还有一条更早的预示，是王阳明自己在越中讲学时说的，他叹世儒与他论学真是圆凿方柄，说此道坦如道路，世儒往往自加荒塞，终身陷荆棘之场而不悔。他的判断是，这套话最容易的结局是被听懂、被赞叹、然后不再有人照着做。</p>
+<h3 class="marker">审案子的属官</h3>
+<p>一位属官说簿书讼狱繁难，不得为学，王阳明回的话正落在这里，我何尝教尔离了簿书讼狱悬空去讲学，尔既有官司之事，便从官司的事上为学，才是真格物，最后一句是“簿书讼狱之间，无非实学；若离了事物为学，却是著空”。</p>
+<p>王阳明接着一件件说给他听。审案时不可因其应对无状起怒心，不可因言语圆转生喜心，不可因嘱托加意治之，不可因请求屈意从之，不可因己事烦冗苟且断之，不可因旁人谮毁随人意思处之，然后说这就是格物致知。这几条说的都是一个坐堂的人当场会起的念头，读起来像一张自查的单子。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>我的看法</h1>
+<p class="lead">信服的和存疑的分开说。</p>
+<p>我认为这本书最有用的地方是它换了检验方式。懂不懂要看当场的反应，嘴上说得熟不算数。属官审案那一段尤其扎实，每一条都能对照自己。</p>
+<p>存疑的第一处是良知失准之后怎么校准。他说得非常清楚要用良知当准则，说要精细省察克治，惟恐此心有一毫偏倚。他也承认过遮蔽的事实，说虽有时而或蔽，其体实未尝不明也，察之而已耳。可“察”这个动作由谁来做，他没答。如果那个用来察的也是良知，那它是不是在察自己，书里没有下文。</p>
+<p>第二处是做不到的人。有人问上智下愚为何不可移，他答“不是不可移，只是不肯移”，把问题交回给当事人。这句话在教人的场合是有效的，能顶住一句推脱；放在一个人真的做不到的时候，它就没有出口了。</p>
+<p>第三处对今天的人更明显。整套工夫都要求人在事上练，而事都嵌在关系里。父子有亲，君臣有义，这是《教约》里给童子开的第一课，五伦是社会结构。他讲的很多具体场景有硬前提，比如他劝人不要因为怕鬼而怕，前提是素行合于神明。可到了儿子病危那一刻，他给的仍是“此时正宜用功”。在他的框架里，当事人几乎没有被结构性处境卡住的情形，凡遇卡住的都读成自己的私意。这一步跳跃书里没有交代。同一个问题他还给过一个更露骨的回答，说今人于吃饭时虽然一事在前，其心常役役不宁，只缘此心忙惯了所以收摄不住。</p>
+<p>忙被当成了心的状态。</p>
+<p>书里的五伦和制度场景今天搬不过来。他在<span class="anchor">天泉桥</span>把两种教法分成利根人和其次的人，这个分法的起点是那些人有条件坐下来听讲，有时间读书，没事的时候可以在山中静坐。他批评“宁不了事不可不加培养”的时候讲了道理，说那是先有功利之心，把了事和培养看成两件事。这套话对当时那些靠读书应举吃饭的人也未必轻松，他说过以亲之故而业举，为累于学，则治田以养其亲者亦有累于学乎，把生计问题直接归到志不真切上。</p>
+<p>生病也是一个难处。陈九川卧病虔州，他去看，问“病物亦难格，觉得如何”，这句话里他自己承认病这件事不好格。九川答功夫甚难，他给的办法是“常快活便是功夫”。这话安慰的分量比方法重。</p>
+<p>读法上，先读上卷徐爱记的部分，问答完整，分歧清楚。再读下卷天泉桥一节。书信部分议论长，可以挑顾东桥、聂文蔚两封。没有宋明理学底子的读者，记住格物、良知两个词就能往下走。想要系统论证的人会失望，语录是一问一答，不按体系排。</p>
+<div class="facts-boundary"><h3>事实边界</h3><p>1. 本篇由 2026-09-22 旧稿删并改写而成，引语已在所用电子版原书中检索核对。</p><p>2. “我的看法”是解读者的判断。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《传习录》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E4%BC%A0%E4%B9%A0%E5%BD%95#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>

@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>呼啸山庄 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   呼啸山庄";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%91%BC%E5%95%B8%E5%B1%B1%E5%BA%84#catalogue" title="把《呼啸山庄》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">呼啸山庄</div><p class="cover-sub">恨要怎样才会停下来？</p></div>
+<div class="cover-meta"><p><strong>著者</strong>艾米莉·勃朗特</p><p><strong>译者与版本</strong>据中文电子版，未署译者姓名</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-22 删并改写</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">两户人家的三十年</span></a>
+<a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">看选择和后果</span></a>
+<a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">那只松开的手</span></a>
+<a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">前半部最紧</span></a>
+</div></div>
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<p class="lead">从房客进门讲起，再按年份往下。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　老恩萧抱回弃儿希刺克厉夫。他和恩萧家的凯瑟琳一起长大，她却嫁给了埃德加·林惇。他发财归来报复，夺走两家房产，最后在两个年轻人面前松了手。</p></div>
+<table class="cast"><tr><th>人物</th><th>身份</th><th>在书里做了什么</th></tr><tr><td>希刺克厉夫</td><td>恩萧收养的弃儿</td><td>出走又归来，夺走两家房产</td></tr><tr><td>凯瑟琳</td><td>恩萧的女儿</td><td>爱希刺克厉夫，嫁给埃德加</td></tr><tr><td>埃德加·林惇</td><td>画眉田庄主人</td><td>凯瑟琳的丈夫</td></tr><tr><td>辛德雷</td><td>恩萧的儿子</td><td>虐待希刺克厉夫，赌掉山庄</td></tr><tr><td>哈里顿</td><td>辛德雷的儿子</td><td>被养成粗汉，后来学会念书</td></tr><tr><td>小凯瑟琳</td><td>凯瑟琳的女儿</td><td>被逼嫁给林惇，后来教哈里顿识字</td></tr><tr><td>丁耐莉</td><td>女管家</td><td>故事的主要讲述人</td></tr><tr><td>洛克乌德</td><td>房客</td><td>记下听来的故事</td></tr></table>
+<h3 class="marker">一个房客撞进了呼啸山庄</h3>
+<p>故事从一个外人的日记开始。一八〇一年，城里来的洛克乌德先生租下<span class="anchor">画眉田庄</span>，骑马四英里去拜访房东。房东住在山顶的呼啸山庄，那几棵矮小的枞树全朝一个方向歪，可见北风有多大。门上刻着年代“一五〇〇”和一个名字“哈里顿·恩萧”。房东希刺克厉夫皮肤黝黑，像吉普赛人，衣着举止又像乡绅，迎客的一声“进来”是咬着牙说的。洛克乌德去逗一只母狗，结果招来一屋子狗围攻。</p>
+<p>第二天他又去，赶上大雪。屋里坐着一个不到十七岁的金发少妇，对他冷冰冰的，还有一个衣着破旧、像长工又不像长工的年轻人。洛克乌德把他们的关系全猜错了。她是房东的儿媳，丈夫已经死了；年轻人报出自己的名字，正是门上刻的哈里顿·恩萧。雪封了路，没人肯给他带路，他抢了一盏提灯想走，又被两条狗扑倒，只好留宿。</p>
+<p>洛克乌德接连做了两个梦。第二个梦里，窗外枞树枝不停地敲玻璃，他打破玻璃去抓树枝，却抓住一只冰凉的小手。一个声音哭着说“让我进去！”，自称凯瑟琳·林惇，说她在旷野上迷了路。他吓得把那只手腕按在碎玻璃上来回擦，直到血染湿床单。那声音还说“已经二十年啦”。他大叫起来，希刺克厉夫举着蜡烛冲进来，脸色煞白。洛克乌德退出房间后，看见房东爬上床，扭开窗子，哭着喊“进来吧！进来吧！”，窗外只有风雪。</p>
+<p>回到田庄，洛克乌德着凉病倒，只好请女管家丁太太坐下来讲讲邻居的事。这一讲，就讲了好几个晚上。</p>
+<h3 class="marker">弃儿进门</h3>
+<p>一个夏天的早上，老恩萧要步行去利物浦，来回六十英里。他问儿子辛德雷要什么礼物，辛德雷要小提琴；女儿凯瑟琳不到六岁，要一根鞭子。三天后的深夜他回来了，解开裹成一团的大衣，里面是一个又脏又破的黑头发孩子，只会说没人听得懂的话。他对太太说，“你一定得当作是上帝赐的礼物来接受，虽然他黑得简直像从魔鬼那儿来的。”小提琴在大衣里挤碎了，鞭子也丢了。</p>
+<p>希刺克厉夫挨打不哭，被掐也只吸一口气。老恩萧偏偏最喜欢他。有一回老恩萧买来两匹小马，希刺克厉夫挑了漂亮的那匹，马跛了，他就逼辛德雷换，威胁要去告状。辛德雷用秤砣砸倒他，他爬起来，照样牵走好马。</p>
+<p>两年后恩萧太太去世。辛德雷越来越恨这个夺走父爱的外人，被送去上大学。老恩萧晚年脾气暴躁，老仆约瑟夫天天在他耳边讲灵魂和管教，凯瑟琳专挑父亲生气的事做。一七七七年十月的一个夜里，老恩萧坐在炉边椅子上睡过去，再没醒来。那晚凯瑟琳和希刺克厉夫哭完，在房里用孩子话互相描画天堂，互相安慰。</p>
+<p>辛德雷回来奔丧，带回一个来历不明的妻子弗兰西斯。他把希刺克厉夫赶到仆人中间，不许他再跟副牧师读书，叫他下地干活。凯瑟琳把学到的东西教给他，陪他在地里干活，两个人最大的乐趣是一早跑到旷野上待一整天。洛克乌德在窗台上读到的日记，写的就是这段日子，礼拜天被约瑟夫关在阁楼听三个钟头讲经，凯瑟琳撕了经书的书皮，希刺克厉夫把另一本踢开。</p>
+<h3 class="marker">画眉田庄的那扇窗</h3>
+<p>一个礼拜天晚上，两个孩子溜出门，跑到四英里外的画眉田庄，扒着客厅窗台往里看。希刺克厉夫后来向耐莉描述，里面铺着猩红色地毯，天花板镶金边，玻璃坠子吊灯闪闪发光，林惇家的兄妹埃德加和伊莎贝拉独占着这间屋子。他们在窗外大笑，惊动了里面的人。逃跑时，田庄放出的牛头狗咬住了凯瑟琳的脚踝。</p>
+<p>林惇家认出这是恩萧小姐，把她留下养伤，把希刺克厉夫赶了出去。凯瑟琳在田庄住了五个星期，一直住到圣诞节。她骑着小黑马回来时，戴着插羽毛的海狸皮帽，穿长长的骑马服，手指白得像没干过活。她在希刺克厉夫脸上亲了七八下，又忍不住笑他脏。希刺克厉夫甩开手说，“我高兴怎么脏，就怎么脏。”</p>
+<h3 class="marker">我就是希刺克厉夫</h3>
+<p>同一个晚上，凯瑟琳到厨房找耐莉，说埃德加向她求婚，她已经答应了，要耐莉说她对不对。耐莉问她为什么爱埃德加，她说因为他漂亮，年轻活泼，爱她，将来有钱，她想做附近最了不起的女人。耐莉一条条说糟。凯瑟琳捶着额头和胸口，说在灵魂所在的地方，她感到自己错了。</p>
+<p>她讲了一个梦。梦里她到了天堂，哭着要回人间，天使们发怒，把她扔回呼啸山庄的草原上，她高兴得哭醒了。然后她说，要不是辛德雷把希刺克厉夫贬得这么低，她不会想到嫁给埃德加，“现在，嫁给希刺克厉夫就会降低我的身份，所以他永远也不会知道我多么爱他”。坐在高背长椅另一头的希刺克厉夫，听到这里就悄悄起身走了。</p>
+<p>他没有听到后面的话。凯瑟琳说他“比我更像我自己”，说她对林惇的爱像树林里的叶子，到冬天会变，对希刺克厉夫的爱像下面<span class="anchor">恒久不变的岩石</span>，“耐莉，我就是希刺克厉夫！”她还说，嫁给林惇就能用丈夫的钱帮希刺克厉夫摆脱哥哥。</p>
+<p>耐莉告诉她希刺克厉夫可能听见了。凯瑟琳冲出去找，在雷雨里站了半夜，浑身湿透。那一夜雷电劈断了屋角一棵树，砸塌了一截烟囱。希刺克厉夫再没回来。凯瑟琳发了热病，林惇老夫人把她接到田庄调养，老夫妇俩都被传染，几天内先后去世。三年后，一七八三年，埃德加在吉默吞教堂娶了凯瑟琳。</p>
+<h3 class="marker">他带着钱回来</h3>
+<p>一七八三年九月的一个傍晚，耐莉挎着一篮苹果从花园出来，门廊里一个高个子男人叫她的名字。他穿黑衣，黑胡须遮了半张脸，像当过兵。耐莉问他这几年去了哪里，他不说，后来也没人知道他的钱怎么来的。凯瑟琳一听是他，扑上去搂住埃德加的脖子报喜，又要在客厅里分摆两张桌子，埃德加和伊莎贝拉一张，她和希刺克厉夫一张。</p>
+<p>希刺克厉夫说，他原本打算只看她一眼，然后去跟辛德雷算账，再自杀逃避法律。他没有住进村里，住进了呼啸山庄。辛德雷跟他赌钱，输给他，又请他再来。耐莉觉得奇怪，一个人怎么会住进他最恨的人的家。后来她明白了，他是住在债主的位置上。</p>
+<p>十八岁的伊莎贝拉迷上了他。凯瑟琳劝小姑别做梦，说他是“一片长着金雀花和岩石的荒野”。第二天，凯瑟琳当着他的面揭穿伊莎贝拉的心事，取笑她。希刺克厉夫只问了一句，“她是她哥哥的继承人，是吧？”凯瑟琳说埃德加将来会有儿子，叫他别打邻居财产的主意。耐莉看见他一个人在那里冷笑。</p>
+<p>没过几天，耐莉从厨房窗口看见希刺克厉夫在院子里搂住伊莎贝拉亲吻。凯瑟琳和他在厨房大吵，他说她待他“很恶毒”，又说“暴君压迫的奴隶，他们不反抗他；他们欺压他们下面的人”。埃德加带着仆人进来赶他走，凯瑟琳锁上门，把钥匙扔进炉火，讥笑丈夫胆小。埃德加脸色惨白，还是一拳打在希刺克厉夫喉头，绕出去叫人。希刺克厉夫用火钳撬开锁走了。</p>
+<p>凯瑟琳把自己锁在卧室里，三天不吃东西，想吓住丈夫。耐莉以为她装病，没有告诉埃德加。第三天夜里她发起高烧，把枕头撕开，一根根认羽毛，田凫的，松鸡的；对着镜子认不出自己，以为自己躺在山庄的老卧房里；又推开窗子迎着冬天的风，指着远处山庄的烛光，说她要回家。埃德加这才进门，又惊又怒。</p>
+<h3 class="marker">最后一次见面</h3>
+<p>耐莉去山庄看伊莎贝拉，被希刺克厉夫逼着答应替他送信。一个礼拜天，趁埃德加去教堂，他进了凯瑟琳的房间。两个人抱着，互相指责，又互相饶恕，脸贴着脸哭。凯瑟琳问他，等她埋进土里二十年，他会不会去爱别人；他说她明知道自己只要活着就忘不了她。她说，“我饶恕你。饶恕我吧！”教堂散了，埃德加上楼，凯瑟琳死死抱住不让他走，他留下了。凯瑟琳昏了过去，再没清醒。</p>
+<p>那天午夜，她生下一个七个月的女婴，两个钟头后去世，女儿也叫凯瑟琳。天亮后耐莉在园子里找到希刺克厉夫，他守了一夜。听说她到死没提他，他用头撞树干，像一头被刺中的野兽。凯瑟琳没葬进林惇家族的墓，也没葬在恩萧家坟边，葬在墓园一角靠着旷野的青草坡上。</p>
+<h3 class="marker">山庄换了主人</h3>
+<p>不到半年，辛德雷醉死了。律师查明，他早把每一码地都抵押出去换钱赌博，承受抵押的人就是希刺克厉夫。六岁的哈里顿原该是附近一流的绅士，现在在自己家里像个仆人，没有工钱，也不知道自己受了骗。下葬那天，希刺克厉夫把孩子放在桌上说，“现在，我的好孩子，你是我的了！”又说要看看用同样的风去吹，这棵树会不会长得跟另一棵一样弯。</p>
+<h3 class="marker">第二代</h3>
+<p>一八〇〇年三月，小凯瑟琳十六岁生日那天去旷野找松鸡窝，撞上了希刺克厉夫。他把她领回山庄，见长高了的林惇。他对耐莉坦白，他要这两个表亲相爱结婚，因为遗嘱里没有条文保证田庄归小凯瑟琳，林惇一死，财产就归他。他又对着哈里顿得意，说哈里顿是“金子却当铺地的石头用了”，自己的儿子是“锡擦亮了来仿制银器”。哈里顿念不出门上刻的字，林惇当着表姐笑他。</p>
+<p>一八〇一年八月，埃德加病重，同意女儿在旷野上见林惇。林惇浑身发抖，求她别走。希刺克厉夫出现，说埃德加活不长了，把两人骗进山庄，锁上门。小凯瑟琳去抢他手里的钥匙，用牙咬他的拳头，他把她拉到跟前跪下，对着她的头脸一阵狠打。耐莉被关了五天四夜，每天只见到送饭的哈里顿。这几天里，小凯瑟琳被逼和林惇结了婚。</p>
+<p>当晚希刺克厉夫来领人。他对耐莉说，前一天他叫掘坟人拨开凯瑟琳棺盖上的土，又看见了她的脸，还把靠自己这边的棺木侧板敲松了。不到一个月，林惇病死，临死前被逼写了遗嘱，把能留的东西全留给了父亲。两座房子、两家的地，都归了希刺克厉夫。一八〇一年十一月，他把画眉田庄租给了洛克乌德。洛克乌德在山庄看见的，就是这样一屋子人。</p>
+<h3 class="marker">松手和结局</h3>
+<p>有天早饭，小凯瑟琳往哈里顿的粥盆里的樱草插花，又叫他拔掉约瑟夫的醋栗丛给她种花。希刺克厉夫发作，她顶撞说，“你已经占有了我所有的土地”，他揪住她的头发要打，手却忽然松开了。那天晚上，他看着两人从书上抬起头来，两双眼睛都像凯瑟琳·恩萧，对耐莉说他报仇的意志已经消失了。</p>
+<p>此后他吃不下，睡不着，夜里在旷野上游荡，对着空处凝视，脸上带着又痛苦又狂喜的神情。他吩咐耐莉，要按他和掘坟人说好的办法安排两具棺木。四天没吃东西后，一个下雨的早晨，耐莉发现他死在那张<span class="anchor">橡木</span>卧榻里，窗子开着，雨打湿了床单，眼睛合不上，嘴角像在笑。只有哈里顿守着尸体痛哭了一夜。</p>
+<p>他照自己的意思葬在凯瑟琳身边。牧羊的孩子说在山岩底下看见希刺克厉夫和一个女人，羊都不肯走。哈里顿和小凯瑟琳定在一八〇三年元旦结婚，婚后搬去画眉田庄。洛克乌德绕道去墓园，找到并排的三块墓碑，凯瑟琳的在中间，埃德加的长了青苔，希刺克厉夫的还光秃秃的。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<p class="lead">书里没有人出来下结论。</p>
+<h3 class="marker">评语常常靠不住</h3>
+<p>小说里没有人出来下结论，耐莉的评语也常常靠不住。作品的判断藏在选择和后果的先后顺序里。</p>
+<h3 class="marker">两头都想留住</h3>
+<p>一七八〇年那个晚上，凯瑟琳给自己的选择找了两个理由。一个是体面，埃德加漂亮、有钱，嫁过去她就是附近最了不起的女人。一个是她觉得更高尚的理由，用丈夫的钱帮希刺克厉夫摆脱哥哥。耐莉当场就说，埃德加可没她估计的那么顺从，这是最坏的动机。</p>
+<p>小说没有让耐莉说完就算，它让这个打算真的去试了一次。三年后希刺克厉夫回来，凯瑟琳果然要丈夫把他当朋友，要在客厅里摆两张桌子。只撑了几个月。厨房里那场吵闹之后，埃德加问她，要希刺克厉夫还是要他，同时做两个人的朋友不可能。凯瑟琳答不出来，只能把自己锁进房间绝食。她原本以为婚姻能装下两份感情，到头来连自己的身体都装不下这个分裂。</p>
+<p>书对她的判断，就是这条从卧室到墓地的路。她临死对希刺克厉夫说，如果她做错了，她就为此而死。作者没有再加一句评语。</p>
+<h3 class="marker">报复靠的是一张张纸</h3>
+<p>希刺克厉夫回来时，读者会等一场决斗。实际上他几乎没有亲手杀过谁。辛德雷是在赌桌上把每一码地押给他的，醉死以后，律师向埃德加证明山庄归承押人所有。伊莎贝拉是自己跟他走的，他关心的问题早就问过了，她是不是她哥哥的继承人。小凯瑟琳的婚礼是在锁着的门里办的，可婚礼本身合乎手续。</p>
+<p>这一连串事情让人看见一件冷冰冰的事实。希刺克厉夫童年受的是拳头，长大后还给别人的是契约。拳头只能伤人一时，契约能把一个孩子的出身改掉。哈里顿原本是一流的绅士，后来连自己家门上的名字都念不出。</p>
+<p>这些账还靠一套继承规矩撑着。凯瑟琳嫁给埃德加，等于把自己的未来押在林惇家的财产上；小凯瑟琳只是女儿，希刺克厉夫说遗嘱里没有条文保证田庄归她；她嫁给林惇，她的动产就成了丈夫的。整条报复路线都踩在这些规矩上。换到一个女儿可以直接继承、婚后财产各归各的世界，希刺克厉夫的办法就要落空大半。书里的法律细节是小说里的法律，未必处处合乎当时英国的实际，这一点我没有去核，只能说作品里的因果是这么设计的。</p>
+<h3 class="marker">两座房子之间</h3>
+<p>呼啸山庄在山顶，风大，屋里一个大厅当起坐间，狗和人挤在一起，礼拜天要在阁楼听三个钟头的经。<span class="anchor">画眉田庄</span>在山谷里，猩红地毯，镶金的天花板，孩子为一只小狗吵架。两座房子相隔四英里，中间是一片旷野。</p>
+<p>书里的人一越过这四英里，就会变。凯瑟琳在田庄住五个星期，回来就成了小姐，从此过起两副面孔的日子。伊莎贝拉从田庄嫁上山，信里问耐莉，她住在山庄的时候怎样保住人的同情心。小凯瑟琳从田庄被带上山，也学会了冷言冷语。凯瑟琳那句“降低我的身份”，说的就是这两座房子之间的高低。</p>
+<h3 class="marker">一个不肯放手的念头</h3>
+<p>希刺克厉夫停不下来，是因为凯瑟琳。她死后十八年，他说她日日夜夜扰着他，他在她的屋子里睡不着，一闭眼就觉得她在窗外。他让掘坟人敲松棺木一边，又付钱买下自己死后和她合葬的安排。</p>
+<h3 class="marker">同样的风</h3>
+<p>第三个证据是希刺克厉夫自己设下的一个实验。辛德雷下葬那天，他说要看看同样的风能不能把这棵树吹得一样弯。他做到了一半。哈里顿果然没念过书，说话粗，被他教得嘲笑一切“兽性以外的东西”。他对耐莉得意，说辛德雷要是能看见儿子，大概也会骄傲。</p>
+<p>另一半没有照他的设计长。哈里顿始终爱他。后来小凯瑟琳向哈里顿揭发公公怎样对待他父亲，哈里顿严肃地拦住她，说就算希刺克厉夫是魔鬼，他也站在他一边。希刺克厉夫死后，全家只有他守着尸体哭了一夜，亲手往坟上铺草皮。</p>
+<p>这一处结果改写了全书的账。暴力可以一代一代往下传，仇恨却没有跟着传下去。哈里顿身上传下去的是希刺克厉夫童年那份能忍耐的倔强，而希刺克厉夫自己当年缺的，恰好是一个肯一直爱他的大人。这个判断书里没有说破，是从结果倒推出来的，算我的一种读法。</p>
+<h3 class="marker">听来的故事</h3>
+<p>讲述人也要留神。凯瑟琳私下怎么想、希刺克厉夫在外三年做了什么、山庄里的后半段日子，读者全是从耐莉、伊莎贝拉、齐拉嘴里听来的，再经过洛克乌德的笔。耐莉恨过希刺克厉夫，也说过她不爱凯瑟琳。她对每个人的评语都带着她自己的偏向，书里的事实却常常和她的评语对不上，这本身就是作品的一部分。拿她的评语当结论，书就窄了。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<p class="lead">一顿早饭里藏着全书的收场。</p>
+<h3 class="marker">一顿早饭</h3>
+<p>一八〇二年四月，呼啸山庄里已经是另一番样子。哈里顿胳臂受伤，待在家里，小凯瑟琳和他和好不久，正在教他念书。那天早上她趁耐莉不注意，叫哈里顿把约瑟夫心爱的<span class="anchor">黑醋栗</span>拔掉一大片，好给她种花。吃早饭时，她坐得离哈里顿比平常近，往他的粥盆里插了几枝樱草，逗得他两次差点笑出声。</p>
+<p>约瑟夫进来告状，说他的醋栗树全给毁了。希刺克厉夫问是谁干的，小凯瑟琳顶了一句，叫他别吝惜几码地给她种花，“你已经占有了我所有的土地！”希刺克厉夫说她从来就没有什么土地。她又说，还有她的钱，还有哈里顿的土地和钱，现在她和哈里顿是朋友了，她要把他做过的事全告诉哈里顿。</p>
+<p>希刺克厉夫脸色发白，站起来，一把揪住她的头发。哈里顿去掰他的手，求他饶她一回。耐莉说，他那样子像是要把她撕碎，她刚鼓起勇气要上前，他的手指忽然松开了。他的手从她头上移到她肩上，注意地看着她的脸，然后用手捂住眼睛站了一会，才勉强平静地叫她走，叫所有人都躲开他。</p>
+<p>读到这里，最自然的理解是他心软了。十八年的报复做到了头，看见两个年轻人好起来，人心里残存的那点良善醒了过来。耐莉当时也往这个方向猜，她觉得是良心把他的心变成了人间地狱。这种读法很顺，也合乎我们对一个坏人改好的期待。</p>
+<p>可是书里接下来的话，一句句跟这个理解对不上。当天晚上，希刺克厉夫自己对耐莉解释。他说这是一个很糟糕的结局，他准备了一辈子要毁掉这两所房子，现在一切都在他手里，没有人能拦他，可他发现，掀起任何一所房子的一片瓦的意志都已经消失了。紧接着他特意否认了宽宏大量的说法，说他只是失掉了欣赏他们毁灭的能力，懒得去做无谓的破坏。</p>
+<p>要找别的解释，得回头看那天晚上他说的另一段话，以及耐莉随手记下的一个细节。耐莉说，那天傍晚两个年轻人一起从书上抬起头望他，她这才注意到，他们的眼睛十分相像，都是凯瑟琳·恩萧的眼睛。哈里顿的整个模样更像她。希刺克厉夫那晚对耐莉说，哈里顿仿佛是他青春的一个化身，而他四周的一切，地上的石板、云、树、男人女人的脸，连他自己的脸，都在提醒他凯瑟琳存在过，而他失去了她。</p>
+<p>把这几句话放在一起，就能看出他的报复一直靠着一个条件。恨要落下去，对面得是一个敌人。辛德雷是夺走他的人，埃德加是娶走她的人，他们的孩子是他们的延续，所以可以拿来做筹码。这十八年里，房子、地契、婚姻和遗嘱，是他和那个失去的世界保持联系的唯一办法，他用占有代替不了的东西。现在两个孩子坐在他面前，他看见的是凯瑟琳的眼睛，是他和凯瑟琳一起长大的那个少年。恨落到这样的影子上，就落不下去了。</p>
+<p>回到早饭桌上，那个松开的手就好懂了。他揪着她头发的那一刻，小凯瑟琳刚刚把账摆到台面上，你占了我的地，还有哈里顿的地。这是一场报复者最熟悉的对话，他本可以照旧打下去。他的手移到她肩上，看着她的脸，然后捂住自己的眼睛。他在她脸上看到了另一个人，捂住眼睛是为了不看。随后他说的话也合上了，他赶她走，赶所有人走，可是这一回他没有再定下什么新的惩罚。</p>
+<p>这个读法有一个难处。小凯瑟琳的眼睛从生下来就是她母亲的。一八〇〇年她十六岁第一次被领进山庄，一八〇一年他把她锁起来、打她的脸、逼她嫁给垂死的林惇，那时她的眼睛同样像凯瑟琳，他照样下得了手。更早的时候，就在挖开坟墓、重新看见凯瑟琳的脸、自称平静了的那个晚上，他当场把小凯瑟琳带回山庄去受苦。如果影子能让恨落空，为什么那时不能？</p>
+<p>我能找到的回答只有两点，都来自书里。一是那时他的网还没收完，林惇还活着，田庄还没到手，他仍然对这个世界有所求。二是一八〇二年的不同在于两个影子合在了一起，哈里顿是他自己的少年，小凯瑟琳是凯瑟琳的眼睛，两人并排坐在炉火边念书，几乎就是当年他和凯瑟琳在一起的样子。这两点能让解释站住，可站得不算牢，毕竟是从书里的结果往回推。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>我的看法</h1>
+<p class="lead">信服的和不耐读的都说。</p>
+<p>最让我信服的是前半部，从老恩萧抱回孩子到凯瑟琳之死。每个转折都有具体的动作托着，一盆苹果酱、一张记点子的日历、一把扔进炉火的钥匙，人物的选择和后果咬得很紧。</p>
+<p>最不耐读的是第二代的前半段，大约从小凯瑟琳十六岁生日到被骗进山庄。林惇从头到尾只会哭和抱怨，书信往来、偷偷探访写得很长，同一种可怜样子重复了好几回。洛克乌德的俏皮话也常常隔在读者和故事之间。不过这一段也有作用，它让读者亲眼看到希刺克厉夫怎样一步步把网收紧，等到结尾他松手的时候，读者知道他放下的是什么。</p>
+<p>书里最大的空白是希刺克厉夫失踪的三年。他怎么从一个不识字的长工变成有钱有派头的人，耐莉不知道，书也不告诉我们。这块空白让他的复仇显得像天降的力量，也让读者没法判断他的钱从哪里来、是否干净。</p>
+<p>书外对得上的，是一个家里的“降级”怎样往下传。辛德雷把希刺克厉夫降成长工，希刺克厉夫再把哈里顿降成长工，用的几乎是同一套办法，不许读书，叫他干活，让他看不起读书人。这种在家里受了欺负、长大后照样欺负下一个孩子的事，并不只发生在小说里。书里的例外也值得记住，哈里顿挨了同样的对待，却没有长出同样的恨，书里能找到的原因是有人一直被他爱着，后来又有人肯教他。</p>
+<p>第二块是他的来历。老恩萧只说是在利物浦街头捡的，耐莉逗他说也许父亲是中国皇帝，母亲是印度皇后。他死后墓碑上只刻了一个名字和死期，因为没人知道他姓什么、几岁。作者把他放在家族和法律之外，又让他用家族和法律报复，这是有意的安排还是写作上的省略，我说不准。</p>
+<p>这本书还提醒人留意转述。洛克乌德听耐莉讲，耐莉又转述伊莎贝拉和齐拉，每过一道手，事实上就多一层讲述人的好恶。生活里听一桩家务纠纷、一次单位里的冲突，常常也只有一个讲述人。读完这本书能落下的一个动作是这样的，下次只听到一方讲某件旧事时，先问两个问题，她当时在不在场，她自己在这件事里做了什么。</p>
+<p>读法上，先记住两条时间线，开头雪夜里的三个人是故事的结果。读到第二代觉得拖沓时，盯住财产怎样一步步换手。</p>
+<div class="facts-boundary"><h3>事实边界</h3><p>1. 本篇由旧稿删并改写而成，引语和数字已在中文电子版里检索过。该电子版没有版权页，人名依正文译法。</p><p>2. 停手原因等解释和“我的看法”是解读者的读法。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《呼啸山庄》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%91%BC%E5%95%B8%E5%B1%B1%E5%BA%84#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>

@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>人类网络 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   人类网络";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E4%BA%BA%E7%B1%BB%E7%BD%91%E7%BB%9C#catalogue" title="把《人类网络》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">人类网络</div><p class="cover-sub">一个人在关系网里的位置，怎样决定他的处境？</p></div>
+<div class="cover-meta"><p><strong>著者</strong>马修·杰克逊（Matthew O. Jackson）</p><p><strong>译者与版本</strong>余江 译，中信出版集团 2019 年版</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-22 删并改写</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从一场抗议到一张正在重连的网</span></a>
+<a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">位置替一个人说话</span></a>
+<a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">村庄、棋盘和一篇论文</span></a>
+<a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">数据很硬，几处前提要记着</span></a>
+</div></div>
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<p class="lead">按原书章节顺序挑主干讲。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　一个人在关系网里站在哪里，决定他能听到什么、影响谁、会被什么传染。杰克逊把位置拆成几种可以计算的指标，再用它解释疫病、金融危机、阶层固化和观点分裂。</p></div>
+<h3 class="marker">网络换了工具，没换介质</h3>
+<p>2010 年 12 月 17 日，突尼斯中部小城西迪布济德，26 岁的街头小贩穆罕默德·布瓦吉吉在被警察公开羞辱并没收货品之后，往自己身上倒满汽油自焚。他的家人长期直言批评政府，他因此频繁被当地警察骚扰，那天早上的羞辱是最后一根稻草。视频经社交媒体流传，此前几周维基解密刚曝光一批机密文件，抗议很快越过国界，突尼斯政府在 2011 年 1 月中旬倒台，阿尔及利亚、阿曼、埃及、也门、巴林、利比亚、摩洛哥和叙利亚等地随后也爆发抗议。</p>
+<p>作者提醒读者别把账全算给技术。同样一件事在几十年前只值几千人上街，这一次成了阿拉伯之春，差别是手机、脸书和推特把传递成本压到近乎为零。可传递消息与愤怒的依旧是人挨人的网络，一个人告诉另一个人，一个熟人转给一个熟人。工具换了，介质没换。这是全书的第一句判断，后面九章都在拆这张介质。</p>
+<p>难处在这里。一个 30 人的家长群里，两两组合数是 435 对关系，每一对可以是朋友也可以不是，于是可能的网络总数是 2 的 435 次方，约等于 10 的 131 次方。作为对比，可观测恒星大约 3 乘 10 的 23 次方，已知宇宙的原子总数约为 2 的 275 次方。斑马和鳄鱼可以被分类，人类网络无法穷举，只能挑出关键的结构特征来算。</p>
+<p>书里给出第一张对照图，数据来自美国一项叫 Add Health 的高中调查。图 (a) 是某所高中真实的亲密朋友网络，图 (b) 的节点数和联系数与之完全相同，由计算机随机生成。真实那张网上有十来个学生没有任何亲密朋友，更普遍的是分隔，上半部分的学生很少与下半部分结为朋友；一旦把自我认同为黑人的学生标上花格，分隔立刻显形。随机生成的网络里没有这种东西。杰克逊由此提出全书要回答的问题，一个人在网络里站的位置，怎么替他说话。</p>
+<h3 class="marker">位置可以算出来</h3>
+<p>第一个数是度，也就是你有多少朋友、熟人和关注者。乔丹仅在运动生涯阶段就从希望他推销产品的公司拿到 5 亿美元以上报酬，耐克一家付了 4.8 亿美元，而他打篮球的薪水才刚过 9000 万美元。被多少双眼睛盯着，可以直接换成人对别人决策的影响力。度也会骗人，社会学家斯科特·菲尔德 1991 年把这件事说成友谊悖论。科尔曼 1961 年那份高中女生数据里，14 个女生中有 9 个的朋友平均拥有的朋友数超过她自己；换到 146 人的更大样本，80 人的朋友数低于朋友的平均朋友数。</p>
+<p>最受欢迎的人在所有人的朋友名单里都被过度代表，这个偏差在推特上被放大到超过 98% 的用户关注者少于他们关注的对象。</p>
+<p>第二个数是特征向量中心度，用来回答“关键是你认识谁”。书里有一对虚构的对照人物，南希和沃伦的度数都是 2。沃伦的朋友各自只有 2 个朋友；南希的朋友分别有 7 个和 6 个朋友。按每深一度权重减半来算，南希得到 2 加 11/2 再加 3/4，共 8.25 分，沃伦只有 3 分，求解特征向量后差距约为 3 倍。这套算法有商业后果。1995 年布林受命带正在考虑读博的佩奇参观斯坦福校园，两人结识，1996 年开始为网络设计搜索引擎，机器最初放在佩奇宿舍，布林房间当办公室。</p>
+<p>算法原名 BackRub，取自反向链接，1997 年迁出并更名 Google，那是 googol 的变体，指 1 后面加 100 个零。</p>
+<p>第三个数是<span class="anchor">传播中心度</span>，这是作者自己定义的指标。2006 年他在麻省理工学院与阿比吉特·班纳吉讨论，经迪弗洛的姐姐安妮联系到印度南方<span class="anchor">卡纳塔卡邦</span>的 BSS 银行，研究团队里还有当时的研究生阿伦·钱德拉塞卡。银行只贷给 18 至 58 岁的女性，每个家庭一笔，妇女分成五人一组承担连带责任，一个人违约全组算拖欠。银行想散布消息又不愿依靠村政府和村种姓政治，团队于是在 2007 年银行进入之前先把 75 个村庄的关系网测绘下来，再挑出教师、店主和自助团体带头人当初始种子。</p>
+<p>结果出人意料，种子的度与传播速度没有关联，特征向量中心度最高的村子参与率是最低村子的三倍，而用约三次迭代、每次向朋友谈及的频率约 1/5算出来的传播中心度，解释力又比特征向量中心度高出好几倍。</p>
+<p>第四个数是中介中心度，衡量谁是不可替代的过桥人。作者翻出 1433 年的佛罗伦萨。那年 9 月，<span class="anchor">科西莫</span>·美第奇在阿尔比齐家族军队的监视下被执政团决议逐出城；他把大量资本抽走，加上对卢卡战败的经济压力，城里爆发严重金融危机；1434 年秋他在盛大游行中返回，几天后里纳尔多·阿尔比齐被永久驱逐。作者用戴尔·肯特整理、帕吉特与安塞尔拓展的 92 个精英家族数据库算出差距，超过一半的成对家族最短连线通过美第奇家族，通过斯特罗齐的只有约十分之一。</p>
+<p>教皇庇护二世留下的说法是“政治问题在科西莫的房子里解决，由他选的人出任职务，他才是决定战争与和平的人，他是无冕之王”。</p>
+<h3 class="marker">疫病和钱走的是同一张网</h3>
+<p>第 3 章换了对象。1347 年前后腺鼠疫沿丝绸之路从中国到君士坦丁堡，再随热那亚商船进入西西里岛，巴黎和佛罗伦萨的人口在两三年内减少约一半，欧洲总计死掉超过四成人口。真正说明问题的是速度，整场瘟疫在欧洲推进的平均速度约为每天两公里，即便按当时徒步的标准也算慢。那两公里就是中世纪人类网络的密度读数。</p>
+<p>作者拿美国中西部一所高中 18 个月的恋爱与性关系网做对照，大多数学生只有一两个交往对象，图上却出现一条包含 288 名学生、刚好超过全校一半的巨型分支，另有 63 对学生的关系只存在于彼此之间。疾病不需要滥交者或性工作者，只需要每个人有一个以上的连接。</p>
+<p>传染的门槛可以被写成一个数。平均朋友数从 0.5 增到 1.5，网络就从几乎没有连接跨到大多数人互通；基本再生数大于 1 就蔓延，小于 1 就消亡。作者摆出一组参数，埃博拉在几内亚和利比里亚略高于 1.5、在塞拉利昂接近 2.5，麻疹是 12 至 18，白喉、腮腺炎、小儿麻痹和风疹在 4 至 7 之间。</p>
+<p>野牛的数字更狠，18 世纪可能超过 5000 万头，到 19 世纪末只剩约 500 头，转折点是 19 世纪 70 年代那种有 1/4 英里可靠射程的夏普斯步枪，猎人能在远距离打死一头野牛而不惊扰兽群。天花则是人类唯一正式根除的疾病，最后一例 1977 年出现在索马里，1980 年宣布消灭。</p>
+<p>第 4 章把钱接上来。2008 年 9 月 15 日雷曼兄弟申请破产，美国股市当天应声下跌超过 4 个百分点，一年半内道指从 2007 年 10 月的 14000 点以上跌到 2009 年 3 月的 7000 点以下。</p>
+<p>书里有一个具体到申请表的人，希拉·拉莫斯在阿拉斯加做过美容店、零售连锁店，还给公用事业公司砌过水泥围墙，搬到佛罗里达后用储蓄和出售父母住房的钱买下一栋 30 万美元的房子，又贷款 9 万美元买下草坪护理企业，车祸后生意停摆，于是借了 14 万美元，2006 年 12 月再借 26.2 万美元。三笔都是可变利率。她告诉贷款经纪人自己无法工作，申请表上写的是受雇并有 6500 美元月收入。房子被强制拍卖，她与监护的孙子孙女搬进帐篷。</p>
+<p>金融网络有三处和疾病不一样。参与者和联系类型庞杂得多；多联系往往分散风险，这和疾病正好相反；还有一处在没有接触的情况下也成立，只要大家都认为某家银行会破产，它就会破产。作者因此把金融体系最危险的形态定在中间地带，连通到足以形成巨型分支，分散程度又不够。</p>
+<p>规模经济在主动把人往这个形态推，1980 年被美国联邦存款保险公司接受的商业银行超过 14000 家，到 2006 年只剩 5000 多家，总资产反而增长了 8 倍以上；美国最大五家银行占国内银行业总资产的比例从 1990 年的 10% 升到 2015 年的接近 45%。他把“大而不能倒”改写成“密而不能倒”，又借前经济顾问委员会主席艾迪·拉齐尔的比喻问这场危机到底是什么形状，是“爆米花还是多米诺”，玉米粒在同样的热油下同时爆开，或者骨牌一张推一张。</p>
+<p>AIG 那 2.7 万亿美元场外衍生品里有 1 万亿美元集中在 12 家交易对手身上，所以答案是两者兼具。央行和监管机构在他笔下是“没有驾驶仪的飞机”，必须靠极其有限的信息快速决策。</p>
+<h3 class="marker">网为什么分层</h3>
+<p>第 5 章回答这张网为什么是分块的。印度种姓制度下，跨种姓婚姻只占 5%，同一个村子里同种姓家庭之间的连接频率是不同种姓之间的 15 倍，据估计村民送给或借给他人的钱有 80% 到 90% 流向自己的同一种姓。这种倾向的学名叫同质性，由拉扎斯菲尔德与莫顿在 1954 年命名。</p>
+<p>美国高中里同种族结为朋友的几率是跨种族的 15 倍以上；坦桑尼亚埃亚西湖附近的哈扎人约 1000 人，人与人之间的体重差异每缩小 7.5 公斤，相互联系的概率提高到原来的 3 倍；德国一家在线约会网站超过 10 万名用户，女性发给教育程度相似男性的概率比平均高约 35%，发给教育程度较低男性比平均低 41%。</p>
+<p>作者还给出这个偏差的不对称后果，按每 9 名白人对 1 名黑人的比例算，每名黑人会有 9 名白人朋友，每名白人只有 1 名黑人朋友，而 PRRI 2013 年那份覆盖 2000 多名成年人的调查显示三分之二的白人没有任何其他种族的亲密朋友。</p>
+<p>第 6 章把分层接到机会上。代际收入弹性衡量父母的相对收入地位有多少复制到子女身上，美国是 0.47，德国是 0.32，秘鲁最高约为三分之二；与此同时约 84% 的美国人赞同“如果努力工作，我的生活将得到改善”，德国只有 62%，某些社会流动性最低的州乐观情绪最高。教育这头的差距可以被数出来。</p>
+<p>高收入家庭儿童在跨入小学时比受救济家庭儿童多听了大约 3000 万个词汇，职业阶层父母每小时给孩子讲超过 2000 个词，受救济家庭约 600 个；来自最富裕 1% 家庭的学生上常青藤的概率约为最贫困 20% 家庭学生的 77 倍。找工作这头的机制更直接。</p>
+<p>1951 年发表的第一份详细研究里，被访谈的纺织工人超过一半靠朋友介绍找到工作；一战期间被随机分到百人连队的士兵，十年后战友的总体就业率每提高 10%，自己的就业概率提高 4%，这个影响只存在于同一连队内部；达特茅斯学院随机分配宿舍的新生，同宿舍伙伴从失业换成就业会使自己的就业概率比平均高出 24%。格兰诺维特在马萨诸塞州阿姆赫斯特市发现，只有六分之一的职位信息通过紧密关系传过来，超过四分之一来自较疏远的关系。</p>
+<p>招聘行业给这两类人起了两个绰号，网上随机投递的申请者被叫作“荷马”，取自《辛普森一家》里无精打采的荷马·辛普森，令人满意的候选人叫“紫松鼠”，因为这样的人很难找，通常靠推荐而来。</p>
+<p>这一层还有一个真正带随机化的证据。美国国会 1992 年授权“<span class="anchor">奔向机会</span>：公平住房”项目，在巴尔的摩、波士顿、芝加哥、洛杉矶和纽约选了 4600 个公共住房家庭，随机分成三组，一组拿到的代金券条件是在贫困发生率较低的社区使用，一组可以任意使用，一组不发作为控制组。切蒂、亨德伦与卡茨把这批信息与国税局纳税记录接通后发现，13 岁以前迁往较富裕社区的儿童在二十多岁中段的收入比控制组高出约三分之一，搬家时 8 岁的儿童一生收入多出约 30 万美元。</p>
+<p>而可以任意使用代金券的那一组，很多人只是抵扣原租金而没有搬家，收入效应只有搬家组的一半左右。</p>
+<h3 class="marker">一群人什么时候一起犯错</h3>
+<p>观点的形状可以被统计出来。用 1870 年至 1990 年的国会演讲测试，听众只听一分钟词汇片段，有 55% 的把握判断演讲者属于哪个党派，只比随机猜测高 5 个百分点；到 2008 年，一分钟的片段就能给出 82% 的把握，四分钟能到 95% 以上，而对 1990 年以前的演讲，四分钟的准确率只有 65%。用 GovTrack 数据按至少半数议案投票选项相同连线，1990 年有 82% 的参议员配对彼此相连，2015 年只剩 53%。</p>
+<p>2015 年那次议会共 339 次投票，投票选项仅有 11% 相同的两位参议员，是加州的民主党人芭芭拉·伯克瑟与佛罗里达的共和党人马尔科·卢比奥。</p>
+<h3 class="marker">一张正在重连的网</h3>
+<p>第 9 章把镜头拉到全球。健身应用 Strava 让宾州纳萨雷特的戴夫与澳大利亚阿德莱德的丽萨在 2014 年互相关注，两人从点赞和开玩笑走到长途通话，戴夫随后去了澳大利亚，2016 年两人结婚，他求婚的办法是骑车走一条精心策划的路线，让 Strava 地图上显示出“Marry Me Liisa”。</p>
+<p>同一章里还有一条更干净的因果证据，罗伯·詹森分析印度南方的市场，在有手机之前同一天同类同品质的沙丁鱼在两个市场能卖到每公斤 4 卢比和 10 卢比以上，价差经常达到 8 卢比左右，手机服务推出后价差收窄到不足 2 卢比。</p>
+<p>战争这一头，1820 年至 1949 年每年每对国家发生战争的平均次数是 0.00059，1950 年至 2000 年降到 0.00006，几乎减到原来的十分之一；每个国家在 1951 年以后的平均盟国数量增加到之前的 4 倍以上，如今的任意联盟有 95% 的概率能维持到五年以上。代价也在同一章里。两个世纪前只有 2% 的世界人口是城市居民，1950 年是 30%，2008 年越过 50%，如今超过 54%，中国几十年前超过四分之三的人住在农村，如今超过一半进了城。</p>
+<p>作者用《二十四孝》里王祥解衣卧冰求鲤的故事对照 2012 年修订的法律条文，那次修订后的《老年人权益保障法》第十四条要求赡养人履行经济上供养、生活上照料和精神上慰藉的义务，几个月后一位 77 岁老太太起诉女儿，法院判令女儿及其丈夫每两个月至少探访一次。印度那边的数字是，与没有引入小额信贷的村庄相比，引入信贷的 43 个村庄网络稠密度降幅多出约 15 个百分点，人们更多从银行借钱，更少麻烦朋友。</p>
+<p>全书收尾时，杰克逊先给自己降温，说或许只是傲慢才让人误以为正在改变生活的潮流是独一无二的。随后他给出一份确定性清单，变多的是更稠密的网络、更强的同质性、更严重的两极分化、更快的信息扩散与传染，网络连接的微小变化可能造成巨大后果。要对付的四件事也列得很具体，理解经济连接带来的收益与风险，认识人类网络在疾病传播中的连通性，认识生活中大量存在的外部效应，以及跟同质性的副作用斗争。他确认自己唯一拒绝的选项是“从根本上改变人们的社交网络”，理由是历史上大规模社会工程留下的多数是灾难。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<p class="lead">几章换了题材，问的是同一件事。</p>
+<h3 class="marker">全书在追问什么</h3>
+<p>杰克逊反复问一件事，一个人在网络里站的位置，怎么替他说话。每一章换一个场合回答，曝光、影响、信息、担保，都从位置来。</p>
+<p>度、特征向量中心度、<span class="anchor">传播中心度</span>、中介中心度，是同一件事的四种刻度。人脉越广，你能影响的人越多，能被你影响的人也越多，同时你能被别人影响、被别人传染的面也越大。友谊悖论把这件事说得最清楚，14 个女生里有 9 个的朋友拥有的朋友比她自己多，因为受欢迎的人在所有人的朋友名单里被反复数到。</p>
+<h3 class="marker">损失落在块与块之间</h3>
+<p>分块本身不是损失，损失是块与块之间信息与担保的差价。作者拿出的最硬证据是“<span class="anchor">奔向机会</span>”那 4600 个家庭，13 岁以前迁往较富裕社区的儿童在二十多岁中段的收入比控制组高出约三分之一，搬家时 8 岁的儿童一生收入多出约 30 万美元，上大学的可能性提高约六分之一。这一效应独立于家庭本身，因为家庭是随机分配的。</p>
+<p>把每个人当成彼此独立的个体是看不清问题的。现实中一个人的信息、担保和参照标准，全由身边有限的那一圈人提供。位置决定你能听到什么。内华达州帕朗市的女孩克莱尔在拉斯维加斯到死亡谷之间长大，那座小城夏季平均气温超过 100 华氏度，有赌场和合法妓院，25 岁以上成年人只有 13% 有本科学历。</p>
+<p>她 12 年级时去塔霍湖参加全州最优秀的 100 名高中生竞赛，在飞机上遇到一个来自拉斯维加斯的男孩，对方说自己上的是磁石学校，她和同乡瑞恩在剩下的旅程里一直追问对方的受教育史，出国时间、机器人俱乐部、导师、大学预科课程。她后来写下的感受是，那个男孩是他们永远无法访问的另一个星球的公民，而还有很多遥远的星球是他们甚至看不见的。</p>
+<p>她还有一处自述更具体，有次听到一位排球教练说要还清学生贷款，她以为大学就像餐厅，吃完饭再付钱；等到需要母亲和继父的收入信息与纳税材料时，他们拒绝提供，她猜是出于难为情。信息匮乏在这里不表现为懒，它表现为一整套流程她从未见过。</p>
+<h3 class="marker">担保和参照标准</h3>
+<p>网络位置做的第二件事是提供担保。印度村庄有项检验，93% 的借贷关系有一个共同的朋友加持，这个比率比彼此之间没有借贷的任意两个家庭存在朋友加持的比率高出 63%，没有任何共同朋友的两个人相互提供借贷极为罕见。作者与合作者把这个机制叫加持，共同的朋友充当证人、保证人或者执行人。</p>
+<p>纽约衣料加工公司那位 CEO 的话把事情说得很直白，他和一个叫戴安娜的人完全没有往来，不知道对方手里有一千万还是十美元，之所以愿意帮忙，是因为共同的生意伙伴诺曼开了口，原本 80 美分的价格他只收了 40 美分。学术圈里有一个更著名的例子，约翰·纳什被普林斯顿研究生院录取，靠的是理查德·达芬一封全文只有三句话的推荐信，大意是即将从卡耐基理工学院毕业的 19 岁的纳什是位数学天才。</p>
+<p>这封信的分量来自达芬本人的声望，作者的解释是他毕业于物理专业、从事数学研究，在傅立叶级数和数论、网络理论、几何规划上都有贡献，所以当他说纳什是天才时，的确知道自己在说什么。担保在结构上是一个第三方抵押，它替一个陌生人省掉了核实的成本。</p>
+<p>网络位置做的第三件事是设定参照标准，决定一件新事物在你眼里算不算正常。作者与卡尔沃-阿尔门格尔设计过一个叫“退出游戏”的模型，一个人如果朋友中有一半以上退学，他也会退学，换成上大学或者参与犯罪同样成立。印度农村的新技术推广提供了一个实证版本，福斯特与罗森茨韦格发现等着瞧的态度极大延缓了新高产作物的扩散，最贫困的农民本来能从新技术里获益最多，可四周的穷邻居都不肯试，大家就一起错过。</p>
+<p>达蒙·森托拉那个超过 1500 人的在线实验给出了更干净的读数，把参与者连成高度聚集的网络之后，同一条信息的扩散速率比在较稀疏的网络里高出 42%，即使聚集网络里人们的平均距离更远。印度村庄的聚集系数是 0.22，提供互惠帮助时是 0.29，而单靠年龄、性别、教育、宗教这些同质性设定只能算到 0.05 左右，剩下的是人主动挑朋友挑出来的。参照标准不产生动机，它决定一个人做这件事时觉得自己是正常的还是异类的。</p>
+<h3 class="marker">为什么没有人负责</h3>
+<p>这些损失谁该负责？作者的答案是没人，因为这里发生的正是外部效应。人际关系带来的信息与通道对别人有价值，可这个价值不出现在你自己决定交不交朋友的成本收益表里。作者与亚瑟·沃林斯基 1996 年的研究说明，网络环境中无所不在的外部效应使人们经常形成并非最优的网络，在许多情况下另外的网络结构会让所有人的状况都得到改善。正向外部效应导致人们在建立多少关系、关系该多多样这两件事上投入不足，负外部效应导致相反结果。</p>
+<p>作者自己划了一条红线，提醒同质性问题、引导网络往良性方向走是可行的，可是大规模的社会工程改造在历史上留下的多数是灾难，他同时承认你也不可能让每个人都奔向机会。这条红线背后是一处方法上的限制，作者在讨论贸易与和平时写道，无法对有贸易和无贸易的并行世界开展可控实验。全书给出的政策建议之所以都是小颗粒的，比如给同一社区的两个人而不是两个社区各一个人提供援助，或者把补贴投在早期教育上，原因就在这里。</p>
+<p>外部效应可以被测量，却很难被整体纠正，因为纠正它需要一个能操纵整张网的权力，而那种权力的历史记录并不好看。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<p class="lead">三处都能看到数字背后的机制。</p>
+<h3 class="marker">七十五个村庄</h3>
+<p>最扎实的一处是作者自己做的研究。银行进村之前，团队先把村里的关系网测绘下来，之后看消息传得多快。</p>
+<p>结论是三组数字。初始种子的度与传播速度没有关联，控制村庄特征之后依然不显著，甚至呈现不显著的轻微负向。银行凭直觉挑的教师、店主和自助团体带头人，人脉多寡几乎没有用。特征向量中心度最高的村子，参与率是最低村子的三倍。而按大约三次迭代、每次向朋友谈及的频率约 1/5算出来的<span class="anchor">传播中心度</span>，解释力是特征向量中心度的好几倍，即使固定传播概率与迭代次数，它带来的 R² 增幅仍是特征量的 3 倍以上。同一批数据里，三种指标给出了三种答案，这比任何单一胜出的结果都有说服力。</p>
+<h3 class="marker">宽容的人也会住成两边</h3>
+<p>温和的偏好也能造成鲜明的隔离。托马斯·谢林设计过一个 13 个家庭的棋盘格游戏，实心与花格两类家庭各占一处，每户最多 8 个邻居，只要邻居里有三分之一与自己同类型就满意。不满意的家庭随机搬到空格，一户移动会改变新老邻居的满意度，连锁就此展开。全部搬迁结束时，尽管所有家庭都能接受混居，图上仍留下边界分明的隔离。关于真实世界里白人家庭搬走的临界点，研究给出的区间是 5% 到 20%，说明搬走者的实际偏好比谢林模型假设的更极端。</p>
+<h3 class="marker">十二个孩子的论文</h3>
+<p>第 7 章从学信息转到学得对不对。1907 年高尔顿在《自然》杂志发表《民意》，记录普利茅斯一场肉畜展览上的竞猜，约 800 人各花 6 便士下注，猜一头将被屠宰的牛的重量。这头牛最后称重 1198 磅，787 份有效估计的平均数是 1197 磅，中位数 1207 磅，误差都不超过实际重量的 1%。集体智慧成立需要三个条件，观点多样、没有系统性偏差、综合方式正确。这三条一旦断掉，同一群人就会犯下大错。</p>
+<p>1998 年 2 月 28 日英国《柳叶刀》发表安德鲁·<span class="anchor">韦克菲尔德</span>与另外 12 名研究者的论文，称自闭症与麻腮风三联疫苗存在联系，论文只基于 12 名为研究挑选的儿童，作者本人还从一家准备起诉疫苗生产商的法定机构拿经费。当年英国报告 74 例麻疹病例，MMR 疫苗接种率很快从 90% 降到 80%，几年间麻疹病例增加 20 倍以上。2010 年英国医学委员会认定韦克菲尔德行为不端并收回其行医执照，同年《柳叶刀》撤销论文。</p>
+<p>损失已经落地，作者的好友与论文合著者托尼·卡尔沃-阿尔门格尔 2007 年去世，同一年因接种减少，西班牙报告了上万起腮腺炎病例。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>我的看法</h1>
+<p class="lead">服气的和存疑的分开说。</p>
+<p>这本书读起来要费力，最值钱的地方是它把“位置”拆成了四个可以算的数，而且每一根线都配了能查的数据。BSS 银行那 75 个村庄的研究是作者自己做的，时序优势清楚，解释力对比也够狠。我对它的不满集中在一点，作者写第 9 章收尾时给了一份四件事的清单，理解经济连接的收益与风险、认识疾病传播的连通性、认识外部效应、跟同质性的副作用斗争，这四条里只有第一条和第四条有可执行的落点，中间两条更多是提醒。</p>
+<p>他排除大规模改造社交网络的理由我认同，历史上那类工程留下的多数是灾难，可是当同质性本身会自我强化、而强化机制又植根于每个人都在按自己利益交朋友时，仅靠提示和定向援助能不能抵消那个反馈，书里没给答案。</p>
+<p>还有一个前提作者没有论证。整本书把位置当成可客观测量的东西，而测量依赖受访者准确回忆并如实报告自己跟谁有往来。他在脚注里承认，印度村庄那个93% 的借贷关系有共同朋友加持的比例可能被低估，因为通过调查收集网络信息时会漏掉某些关系连接。这句话的分量比它看起来大。如果漏掉的人并不同质，那么算出来的中心度、聚集系数、加持比例就会一起朝某个方向偏，而偏多少没有人知道。这项检验在这本书里没有出现。</p>
+<p>金融那一章还有一个前提。作者在图 4.1 的四个格子里说明，金融环境从 (b) 形态走向 (c) 形态会变得更安全，而对疾病传染而言情形正好相反。同一个结构变化，一个系统受益，另一个系统受损。这意味着第 4 章关于“密而不能倒”的整套判断，依赖现实落在中间地带这个前提。如果监管把分散度推过某个阈值，同一套网络工具会给出方向相反的政策建议。工具没变，结论翻转。</p>
+<p>时间上也要打折扣。全书用到的脸书数据是 2011 年前后的截面，99.9% 的用户落在同一个巨型分支、平均距离 4.7 这两个数被反复引用，而社交平台的规模、形态与使用方式在那之后变化很大。他把这些数字当成结构性质的例证，这个用法本身没错，问题是读者容易把 4.7 当成一个稳定常数。</p>
+<p>读法上，第一到第三章和第五、六章最值得读。第四章讲金融的部分适合对 2008 年危机感兴趣的人。想要现成处方的读者会失望，书里的建议都很小。</p>
+<div class="facts-boundary"><h3>事实边界</h3><p>1. 本篇由 2026-09-22 旧稿删并改写而成，引语和数字已在中文版电子书里检索过。</p><p>2. 书里多数证据来自观察数据，相关不等于因果。“我的看法”是解读者的判断。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《人类网络》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E4%BA%BA%E7%B1%BB%E7%BD%91%E7%BB%9C#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
