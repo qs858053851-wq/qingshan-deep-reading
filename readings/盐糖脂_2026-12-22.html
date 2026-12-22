@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>盐糖脂 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong Bold";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 9pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+    @bottom-center {
+      content: counter(page);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 9pt;
+      color: #6b6a64;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+    .container {
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    padding-top: 10mm;
+    padding-bottom: 24pt;
+    margin-bottom: 32pt;
+    border-bottom: 0.8pt solid var(--border);
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 18pt;
+    text-transform: uppercase;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 34pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.22;
+    letter-spacing: 1.5pt;
+    margin-bottom: 18pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 13.5pt;
+    color: var(--dark-warm);
+    line-height: 1.75;
+    max-width: 92%;
+    margin-bottom: 20pt;
+    padding-left: 14pt;
+    border-left: 2.5pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 10.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    margin-top: 14pt;
+  }
+
+  .toc {
+    padding-top: 10mm;
+    margin-bottom: 24pt;
+    padding-bottom: 20pt;
+    border-bottom: 0.6pt solid var(--border);
+    page-break-after: always;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 22pt;
+    font-weight: 700;
+    margin-bottom: 20pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 10pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 14mm;
+    margin-bottom: 18mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 16mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+
+  h3, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 28pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  .napkin {
+    margin: 24pt 0;
+    padding: 20pt 24pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-bottom: 12pt;
+    letter-spacing: 1pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+    margin-top: 10pt;
+  }
+
+  .highlight-box {
+    margin: 24pt 0;
+    padding: 16pt 20pt;
+    background: var(--brand-tint);
+    border-left: 3.5pt solid var(--brand);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    border-radius: 0 4pt 4pt 0;
+    line-height: 1.75;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    line-height: 1.65;
+    color: var(--brand);
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: var(--stone);
+    margin-bottom: 8pt;
+    border-left: none;
+    padding-left: 0;
+    letter-spacing: 0.5pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E7%9B%90%E7%B3%96%E8%84%82#catalogue" title="把《盐糖脂》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">盐糖脂</div><p class="cover-sub">明知道有问题，为什么停不下来？</p></div>
+<div class="cover-meta"><p><strong>著者</strong>迈克尔·摩斯　张佳安 译</p><p><strong>译者与版本</strong>中信出版社</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-22 删并改写</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从一顿晚宴讲起</span></a>
+<a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">问题在结构里</span></a>
+<a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">便利店和盐罐</span></a>
+<a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">证据扎实，出路偏弱</span></a>
+</div></div>
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<p class="lead">配方、实验和公司决策。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　调查记者摩斯用公司内部文件、当事人口述和实验数据，写美国食品巨头怎样调配盐、糖、脂肪，让人多吃。行业自己早已知道问题，却很难停手。</p></div>
+<h3 class="marker">三十一层的那顿晚餐</h3>
+<p>一九九九年四月八日傍晚，明尼阿波利斯刮起了大风，风速每小时四十五英里。市中心南六街的一栋办公大楼前，礼宾车和出租车排成长队，十一名美国龙头食品公司的总裁依次下车。他们乘电梯上到三十一层，风猛烈地敲打着窗户。大楼不远处是密西西比河上最大的瀑布，这座城市因此被称为面粉工业之都。把这些平日里互相争夺货架的竞争对手请到一张桌子上的人是皮尔斯伯里的高管詹姆斯·贝克，那年他五十五岁，化学家出身，有食品科学博士学位，一九七九年起担任这家公司的技术总监。</p>
+<p>到场的公司包括雀巢、卡夫、纳贝斯克、通用磨坊、宝洁、可口可乐和玛氏，另外两个座上宾来自嘉吉和泰莱，这两家向在座的每一家公司供应盐、脂肪和糖。</p>
+<p>晚宴的议题只有一个，肥胖。这件事在当时已经让这些公司坐立不安。贝克后来回忆说：“人们已经开始谈论含糖税的问题，而我们这些公司也对此倍感压力。”他和几位同行提前准备了一份计划，核心是让总裁们承认食品行业对肥胖负有责任，然后拿出资源去研究美国人暴饮暴食的原因。为了不让这些高管难堪，策划者把要传达的信息压到最浅显的程度，连座位图都审了好几遍。贝克对这批人的脾性摸得很透，他们的位置由一种叫作胃份额的东西区分，谁都不想在这种场合做出任何承诺。</p>
+<p>正式发言的人是卡夫的副总裁迈克尔·<span class="anchor">穆德</span>。他不是不谙世事的研究员，几年前的反式脂肪风波就是在他手上平息的，公司内部把他看作行政总裁的军师。他站到台前，身后的大屏幕亮起，一共一百一十四张幻灯片，没有修饰，把头条新闻、短语和数字直接摊开。超过半数的美国成人超重，接近四千万成人体内脂肪含量过高；儿童的肥胖比例比一九八〇年多出近一倍，肥胖的孩子超过一千二百万人；社会成本每年在四百亿到一千亿美元之间。接着是糖尿病、心脏疾病、高血压、胆囊疾病、骨关节炎，以及乳腺癌、结肠癌、子宫癌。</p>
+<p>他告诉这些总裁，肥胖是引起这些健康危机的原因之一。</p>
+<p>穆德最出人意料的一手，是把加工食品行业的第三根支柱和香烟拉到一起。他先念了耶鲁大学心理学及公共卫生学教授凯利·布劳内尔的一段话：“作为一种文化，我们非常厌恶那些烟草公司针对儿童所做的广告，但对这些食品公司做同样的事情，我们却坐视不理。”然后屏幕上出现一个很大的黄色警告标志，上面写着滑坡。他向满屋子的总裁提问，如果在座各位从没想过这个行业有一天会走下坡路，那现在就该看一眼这块牌子。</p>
+<p>卫生局局长在一九六四年对烟草公司发起过最猛烈的攻击，如今也准备针对肥胖病的成因出一份报告，而控诉烟草公司的律师们正在蠢蠢欲动。穆德随后给出方案。行业应当承担部分责任，用自家的科学家和专业知识去研究暴食，设立一个公式来引导市场上食品的营养结构，尤其是针对儿童的那部分，再配合一场覆盖面极广的公众宣传。他在方案里加了一句限制条款，绝不能把暴饮暴食的原因归结为人们对食品和饮料的过度消费。</p>
+<p>发言结束，所有人的目光转向一个人，通用磨坊的董事长斯蒂芬·桑格。在这件事上通用磨坊要承受的损失最大，它出品的谷物早餐约值二十亿美元，从Count Chocula到Lucky Charms，这些产品挨的批评甚至超过了汽水。桑格站起来，提醒在场的人消费者十分善变，今天担心糖，明天担心脂肪，多数情况下他们喜欢什么就买什么。他接着说的话被贝克记了下来：“对于他们来说，营养就是扯淡。这就是一个典型的消费者心理。对于他们来说，如果哪个食物好吃，他们根本不会兜兜转转地去买味道不好的食品。”</p>
+<p>他说通用磨坊不会因此退缩，也会督促其他公司照做。当时并不是每个人都同意他，但没有人表示反对，会议就此画上句点。多年以后，贝克仍然记得那种无力感，他补充了桑格话里的意思：“我们不会放弃我们的瑰宝，也不会因为有一帮研究者在那叫嚷肥胖问题就改变自己的配方。”</p>
+<h3 class="marker">从实验室到货架</h3>
+<p>书里的时间从这里往回退，退到一九七〇年代的费城。莫奈尔化学感官中心的科学家把不同甜度和咸度的食品发给一百四十名成人和六百一十八名九到十五岁的孩子，爱吃重口味的孩子数量是成人的一倍，非裔美国人对重口味食物的偏爱同样明显。资助这项研究的菲多利在内部备忘录里写了一句话，黑人儿童特别是青少年最喜欢极咸的食品。再往后一点，是布鲁克林大学安东尼·斯科拉法尼用小白鼠做的那批实验，一九七六年论文发表，他证明甜食能让老鼠越过本能的畏光去抢食。摩斯跟着三个人把这条线走完。</p>
+<p>第一个是霍华德·<span class="anchor">莫斯科维茨</span>，哈佛实验心理学博士，毕业后被陆军招到纳提克的实验室，一九七二年某天他的同事约瑟夫·巴林特弗盯着他画的倒置U形曲线说道：“那就是你的<span class="anchor">极乐点</span>。”第二个是阿尔·克劳西，一九四六年从南太平洋退役回到布鲁克林，本想去约翰·霍普金斯读医学院，一份食品公司的招聘改变了路线，他后来做出即食布丁、果珍和字母麦片。</p>
+<p>第三个是罗伯特·林义山，菲多利的首席科学家，一九八五年二月十五日在洛杉矶听到芬兰药理学教授讲减盐经验，当晚在圣莫尼卡的一间餐厅里向那位教授做了一场近乎忏悔的长谈。</p>
+<p>为了不让读者在六十年的时间里迷路，可以先把这本书的年份排一排。一九七二年，陆军实验室里那句极乐点的命名落下。一九七五年，休斯敦的牙医埃勒·夏伦买回七十八种麦片测糖，哈佛的营养学教授吉恩·梅耶在报纸上问了一句到底是谷物还是糖。一九七六年，三巨头因垄断被联邦贸易委员会起诉。一九七七年，一万二千名健康专家签署请愿书，要求禁止在儿童节目里播含糖食品广告，同一批人把两百颗蛀牙装进袋子寄到了委员会。</p>
+<p>一九七八年，公共利益科学中心的迈克尔·雅各布森递上那份把盐重新分类的请愿书，罗伯特·林在菲多利内部写下了关于盐的应对备忘录。一九九一年，莫奈尔用定制<span class="anchor">盐罐</span>查清了钠的真正来源。一九九九年四月八日，十一名总裁在明尼阿波利斯坐到同一张桌子上。二〇〇三年，卡夫成立外部专家小组，开始跟自己最赚钱的产品过不去。二〇一一年，金宝汤把汤里的盐加了回去。书里的倒叙都回到过这些年份上。</p>
+<p>这本书的起点是那顿晚宴，行业内部早就有人知道问题出在哪里。终点落在两个地方。一个是二〇一一年五月的瑞士洛桑，雀巢的研究机构里有七百名员工，其中三百五十名科学家，每年做七十多种临床试验，乳化实验室里的电子显微镜正在追踪脂肪从口腔进入小肠的全过程，一位科学家拿出了他称之为胶囊油的发明，用糖或蛋白质分子把向日葵油和菜籽油包裹起来，磨成粉末之后掺进酥饼和薄脆饼干，让大脑产生和饱和脂肪一样的快感。</p>
+<p>另一个是费城北部的草莓庄园，那里街角处处是便利店，门边是饮料，接着是甜蛋糕和咸味零食，收银台前是糖果机，孩子们走一趟就能用一点零六美元买齐薯片、糖果和含糖饮料。学校的家长在寒冬里站到人行道上，试图拦住去买零食的孩子。摩斯为这本书花了三年半，他进过公司的档案室，也坐到过这些人的餐桌上，最后把问题交回给站在货架前的人。</p>
+<h3 class="marker">极乐点和脂肪</h3>
+<p>起点是那条倒置的U形曲线。糖的浓度往上加，喜欢程度先升后降，这个形状在莫斯科维茨的陆军实验室里就被画出来了，他也不是第一个发现它的人，他做的是把这条曲线的经济含义算清楚。查尔斯·莫蒂默当年在通用食品的总部给研发人员下过一道指令，不要告诉他该怎么到达目的地，只要告诉他方向，这条曲线就是那个方向的可计算版本。</p>
+<p>莫斯科维茨后来发现，顶端不是一个点，而是一段可以互相替换的区间，少用一点调味剂仍然能落到同样的满足度上。这一点听起来像实验室的细节，落到生产线上是成本，赖斯纳用一个具体数字说明过，一点六九毫升的糖可以替代两毫升的调味剂，效果一样，省下来的钱按百万计。问题在这里出现，既然顶端是一段区间，那么把所有产品都推到区间中央是不是最稳妥的做法？</p>
+<p>梅瑟曼把这种矛盾叫作感官特定饱腹感，大脑对强烈浓郁的味道更容易疲劳，疲劳之后会抑制对这种味道的渴望。这条原理直接改写了配方设计的规则，最热销的产品要刺激味蕾又不落在单一的浓味上，可口可乐被技术人员比作上好的红酒，喝完不留不舒服的余味，邓恩说公司的技术人员早就掌握了这个平衡。于是问题变成，配方可以同时容纳几种成分来避免单调，这个容量有没有上限？</p>
+<p>答案分两半。第一半是糖有断点，脂肪没有，被试在糖的那一侧会出现满足度下降的转折，在脂肪那一侧没人喊停，奶油越多评价越好。第二半来自他把糖和脂肪放进同一种食物之后再让人打分的那组测试，受试者估得出糖，估不出脂肪，脂肪因此可以从人的感官里溜过去。</p>
+<h3 class="marker">四根线拧在一起</h3>
+<p>第一根线处理产品问题，它要求把吃东西这件事拆成几个可以单独调节的数值，然后一档一档地试验。莫斯科维茨把它总结成一套流程，先做出几十种差别极小的版本，请普通消费者来品尝，把感受和购买意愿打分，再用联合分析之类的数学模型找出可控因素与消费者反应之间的对应关系。胡椒博士在二〇〇四年用这套流程做出六十一种配方，从三十一种普通版本到三十种低糖版本，随后在洛杉矶、达拉斯、芝加哥和费城办了三千九百零四场品尝会。</p>
+<p>他把最终结果画在一张图上，倒置的U形曲线顶端不是某一个点，而是一段区间，只要少用一点调味剂就能得到同等的满足感。米歇尔·赖斯纳说得很直接，这看起来好像没什么，可对公司来说是数以百万计的资金。</p>
+<p>这套办法的验证案例写在卡夫与纳贝斯克的账上。二〇〇三年奥利奥的销量出了麻烦，纳贝斯克的经理达利尔·布鲁斯特得到的调查答案是，购物者不愿意走到饼干货架那一列，因为担心自己会一包接一包吃光。他们的对策是把饼干做成一百卡路里装，去掉奶油夹心，改成奶油口味的华夫，然后推出三层奥利奥、香蕉奶昔口味、软糖冰激凌口味，到二〇〇七年又添了夹心软蛋糕，多了大约一克饱和脂肪、四克糖和九十二卡路里。到二〇一二年奥利奥诞生一百周年，这个系列在美国的年销售额是十亿美元，海外部分另加一亿。</p>
+<p>同一家公司做过另一件方向相反的事，纳贝斯克想追上好时的巧克力夹心饼干，被卡夫反对肥胖的配比上限挡住，最终还是推出了巧克力面包，脂肪含量与对手持平。布鲁斯特后来去了卡卡圈坊，他说得很实在：“我们的目标是不要越来越差，但最好还是能够超过别人。”</p>
+<p>第三根线处理身体问题，它从小养成口味，把起点抬上去。莫奈尔的研究者莱斯利·斯坦跟踪了六十一个孩子，从出生开始分组，一组跟着父母吃咸麦片、饼干和面包，另一组吃新鲜水果和蔬菜。两个月大时两组孩子对盐水都没有兴趣，到六个月大时已经分开，吃水果蔬菜的孩子更愿意喝白开水，吃含盐食品的孩子开始偏好盐水。孟妮拉测出的儿童糖分极乐点同样在这个方向。</p>
+<p>她更关心的是这个偏移对后面几十年意味着什么，一个孩子的口味一旦按加工食品的标准校过一次，他就会认为食物本该是这个味道，而她用一个词概括了厂家的做法，控制，或者说利用孩子的生物学。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<p class="lead">产品、知识、身体和组织。</p>
+<h3 class="marker">配方决定吃多少</h3>
+<p>把三组证据串起来，摩斯的论证依赖一条他没有明说却必须成立的前提，一个产品的配比是决定人吃多少的主导变量，而且这个变量可以由卖方单方面设定，消费者吃进去多少基本由不得自己。这条前提在他的材料里被反复印证，却没有在总量层面被检验过。卡夫二〇〇四年前后宣布减少两百种产品里总值三百亿卡路里的热量，到米歇尔·奥巴马动员全行业时，这个承诺加码到二〇一五年减少一点五万亿卡路里。</p>
+<p>摩斯自己算了一笔账，按每人每天两千卡路里计算，全美一年的摄入量是七十三万卡路里乘以人口，减掉的那部分不到集体食用量的百分之一。</p>
+<p>他的结论在另一个方向上也有明确的失效条件。真正让这些公司掉头的不是营养学，是能不能卖出味道，所以一旦减配比被消费者尝出来，健康诉求就会退让。二〇一一年七月十二日，金宝汤的新任首席执行官丹尼斯·莫里森宣布把汤品的含钠量从四百八十毫克回调到六百五十毫克，理由是要改善味道，当天公司股票收盘涨了一点三个百分点，标准普尔的分析师给出了赞许。</p>
+<p>摩斯也没有把行业当作唯一变量，他自己承认缺少运动、经济条件和其他饮食因素的对照，所以他证明的是行业内部那套逻辑如何运转，这场流行病该有多少记在这套逻辑的账上，他在书里把判断留给了读者。</p>
+<h3 class="marker">研究经费和同行死局</h3>
+<p>第二根线处理知识问题，它让研究经费、研究结论和传播渠道依次落在同一个人手里。莫奈尔化学感官中心在书里被反复提到，它每年从联邦拿到的经费是一点七五亿美元，只够一半开支，另一半来自食品企业，包括菲多利这样的咸味零食生产商。研究者的独立性在中心内部是真实存在的，莫奈尔确实做出过对行业不利的结论。影响力走的是另一条通道，赞助方在公司大厅那块刻着名字的金匾上留名，可以自由进出实验室，通常比外界早三年看到研究成果，还可以请中心的科学家按照公司的需求做专门实验。</p>
+<p>摩斯没有说这些科学家收钱改结论，他说的是研究方向的选择权和结论的知情权被分配出去了。</p>
+<p>第四根线处理组织问题，它把一个结构性的死局安在每一家公司的门口。比伯把这句话说得很完整，人们本可以指着这些东西说糖太多了盐太多了，可这正是消费者想要的，公司并没有拿枪指着谁的头，如果不提供这些选择，购买量会下降，竞争对手就会占走市场。品牌经理考核的是当年业绩，一家公司自己减配比，好处落在全行业，代价落在自己账上，所以人人都等别人先动。</p>
+<p>这条线的验证案例是二〇〇三年到二〇〇四年的卡夫。公司成立了外部健康和营销专家小组，把标签上的每份含量改成整包含量向食品药品监督管理局报备，发布减少两百种产品热量的计划。市场的反应是股价在夏秋两季跌了近百分之十七，同期竞争对手上涨百分之五。培基证券的分析师在电话会议上把话说得很明白，如果打算在国内把销售额提高百分之二到三，那就必须让人们变胖。联席首席执行官贝琪·霍顿当年十二月被调离，十八个月后离开公司，推动这件事的迈克尔·<span class="anchor">穆德</span>在二〇〇四年底也走了，卡夫反过来被同行孤立。</p>
+<p>通用磨坊负责对外交流的副总裁汤姆·福赛斯给出的评价是，卡夫提前采取行动，这是很微妙的公关策略，可它是一家奶酪食品公司，很多产品没法往健康方向转。</p>
+<h3 class="marker">身体记账太慢</h3>
+<p>再把时间尺度摆到桌子上，问题的性质就变了。德鲁诺斯基说过，只要吃下能引起血糖升高的食物，四个小时后人就会食欲大增，吃完薯片一小时后会想吃更多的薯片。四个小时的食欲和一个十年后的体重，中间隔着太长的时间。人每天做出的进食决定在几百次这个量级，每次决定都用当天的饱足感和眼前的味道结算，而它的后果要等到十年后上称才出现。到这里就碰到了真正不能再往下问的限制，身体里没有一个器官负责把今天的味道兑换成十年后的体重，反馈的接收端在时间上被拆开了。</p>
+<p>摩斯能做的只是把这层限制指出来，剩下的事交给厨房之外的人。</p>
+<p>既然身体的反馈被时间拆开了，就有一个现成的替代方案，把这个反馈装回制度里，用标签或限量替消费者记账。这条路上真的走过人。芬兰在二十世纪七十年代末期的钠摄入量平均每天超过两茶匙，东部地区的心血管疾病比率当时是世界上最高的，当局把目标直接对准加工食品厂家，每一种含盐量高的食品外包装都必须印上醒目警告，同时铺开一场长时间的公众教育。到二〇〇七年，芬兰的人均盐消耗量下降了三分之一，死于中风和心脏疾病的人数下降了百分之八十。</p>
+<p>摩斯在脚注里提醒读者，这是一次国家层面的实践，参加者不能随机挑选，变量也没有被控制，所以减盐与心脏病下降之间的因果力度至今不能完全确定。这一点恰好说明装回反馈的装置有多难校准。</p>
+<p>金宝汤后来的选择把这条路的尽头写得很清楚。二〇一一年七月十二日，新任首席执行官丹尼斯·莫里森宣布把汤品的含钠量从四百八十毫克回调到六百五十毫克，理由是减少含钠量固然重要，也必须做点别的事来改善味道。当天公司股票收盘涨了一点三个百分点，标准普尔的分析师给出了赞许。到这里就碰到了这套机制真正不能突破的地方，替代方案本身要过价格和口味两道闸门，而这两道闸门的所有者与需要被保护的人是同一批消费者。</p>
+<p>摩斯给出的最后一个回答也停在这里，他自己承认价格敏感性才是那个绕不开的变量，把新鲜食物与加工食品之间的价差缩下来，比任何一条禁令都难。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<p class="lead">三处把机制讲得最实。</p>
+<h3 class="marker">一个六十四盎司的下午</h3>
+<p>先从一个足够小的场景说起。二〇〇五年夏天的一个午后，一个人在加油站便利店买了一瓶六十四盎司的可乐，冰镇的，瓶身上的水珠顺着指缝往下淌。他坐进车里，副驾驶上放着一包刚拆开的薯片，拧开瓶盖喝了一口，味道很顺，甜和咸之间没有一处硌人。他开车回家，路上把可乐喝掉了大半瓶，薯片吃掉一整包。到家的时候他没觉得撑，晚饭照吃，米饭和肉都没少，只是少喝了一碗汤。这件事在他的记忆里没有留下任何痕迹，那就是一个普通的下午。</p>
+<p>把这个下午背后的常识摊开来看，它其实是一套相当合理的推理。口渴就喝，饿了就吃，吃到不饿就停。身体会告诉他什么时候够了，味道太腻他自然会放慢速度，所以一个人最终吃进去多少，由他自己的饱足感和意志决定。绝大多数人在绝大多数场合里都是靠这套常识过日子的，而且过得还行。这套常识有一个隐含前提，身体的信号是及时而诚实的，它会在热量刚好够了的那一刻踩下刹车。</p>
+<p>缺口就出现在这瓶可乐和这包薯片上。那瓶可乐含四十四茶匙糖，薯片每盎司揣着一百六十卡路里，而他吃完之后并不觉得撑，晚饭也没少吃。按照那套常识，他应该在喝到一半时感到够了，他没有。更要紧的是他没有感到任何不正常，那天下午和别的下午完全一样，身体一次报警都没有。这样的事一天发生几次，一年发生一千多次，十年之后体重计上会多出一个数字，而这个数字和他记忆里的那些下午完全对不上账。</p>
+<h3 class="marker">六十二个盐罐</h3>
+<p>第三组材料是可以被别人重做的实验结果。一九九一年莫奈尔化学感官中心为找钠的来源做了一次测试，六十二名参与者用定制的<span class="anchor">盐罐</span>吃了一个星期，每天留尿样。结果很干脆，盐罐贡献的钠只占一周摄入量的百分之六，天然存在于食物里的钠占百分之十多一点，剩下的四分之三来自加工食品。</p>
+<p>莫奈尔还做过小朋友的实验，朱莉·孟妮拉让三百五十六个五到十岁的孩子测糖的<span class="anchor">极乐点</span>，其中一个穿粉色短袖衫的六岁女孩塔基亚娜在含糖量百分之二十四的香草布丁上停下来，这个甜度是多数成年人接受水平的两倍，有些孩子还能往上走到百分之三十六。</p>
+<p>西雅图的亚当·德鲁诺斯基做过两组实验，十六名本科生尝二十种牛奶、奶油和糖的混合物，他没有等到脂肪的断点，脂肪越多被试越喜欢；几年后他又找了五十名大学生给十五种糖和脂肪比例不同的糖霜蛋糕打分，这些人能大致估出糖，却估不出脂肪，而这正是他把脂肪叫作隐形脂肪的由来。荷兰的米勒·维斯卡和同事把油脂从汤和面包里藏起来，五十七名参与者看不见脂肪时多吃了大约一成。</p>
+<h3 class="marker">盐为什么最难减</h3>
+<p>刚说的都是糖和脂肪那一半，盐那一半有它自己的逻辑。罗伯特·林在一九七八年那份备忘录里把购买决策写成了一个等式，口味加上便利加上价格与实惠，再减去成本、健康顾虑和质量问题，只要左边的收益大于右边的阻力，购买就会发生。他后来在菲多利的实验室里做过多年的验证，薯片在传送带上缓缓移动，盐从上方的大箱子里倾倒下来，没粘住的部分掉到地上堆得高高的，最后被扫进垃圾箱，他一度想过用静电把盐吸附上去，很快发现没有人关心这点浪费，因为盐每磅只要十美分。</p>
+<p>真正让他放弃静电方案的原因更实在，含盐量一旦降下去，产品对味蕾的刺激就不够了，而那种刺激正是等式左边最大的一项。</p>
+<p>盐还有两项与味道无关的用处，正好解释了为什么减盐比减糖难得多。一项是掩味，康尼格拉那类的加热即食食品在再加热之后会产生所谓的<span class="anchor">过热味</span>儿，那是肉类脂肪氧化之后的味道，业内有人形容它像硬纸板或者湿狗毛，伊利诺伊大学的食品科学教授苏珊·布鲁尔说这种味道一旦出现食品就完蛋了，最干净的解决办法是加新鲜香草，可香草比盐贵得多，于是工厂用大量的盐把它盖住。另一项是功能，盐让面包有稳定的质地，防止大型机器在快速运转时失灵，让发酵的速度与烤箱的节拍对上。</p>
+<p>到这一步就能看清减盐的难处在哪里，减掉的不只是一个味道，还有几样一直在替生产线干活的东西，而替代品要么更贵，要么会带出苦味，要么得再加糖和脂肪把被削弱的吸引力补回来。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>我的看法</h1>
+<p class="lead">被说服的和还缺的。</p>
+<p>我被说服的地方是那组<span class="anchor">盐罐</span>实验，六十二个人带着定制盐罐吃了一周，每天留尿样，最后盐罐贡献的钠只占百分之六，剩下的四分之三来自加工食品。这个数字把责任从餐桌上搬到了工厂里，也让读者明白为什么减盐的开关握在公司手里。我不太同意的地方在后记给出的对策。他把希望压在消费者读标签和做出选择上，而书里已经提供了三个反例，草莓庄园的母亲要搭出租车才能买到新鲜蔬果，卡夫单独行动被同行孤立，汤品的含钠量被首席执行官一句话加了回去。</p>
+<p>当改变的前提是一方自愿做亏本买卖时，这份对策就弱了，而他本来有材料把这件事说到监管与规则这一层。</p>
+<p>他漏掉的第一件是执行层面的账，他引用卡夫那几次减排承诺里的大数字，同时自己算出这些数字摊到全美总摄入量上不到百分之一，却没有接着追下去，这些热量究竟减在哪几条产品线上。第二件是非裔与拉美裔社群的证据有明确的来源，胡椒博士二〇〇四年在四个城市选取四百一十五名测试者时就写明了要深化在这些社区的根基，卡夫在二〇〇〇年前后也发现非裔美国人偏爱甜味更浓和带果味的饮料，而这条线在书里散落出现，没有被集中处理。</p>
+<p>第三件是他把华尔街当成最常见的解释，他引用了前皮尔斯伯里总裁的一句话，我们迷上了价格低廉的食品，这与我们热衷于使用廉价能源是一个道理，可价格这条线在他的书里始终没有作为独立变量被拆开，营养学证据和商业动机谁在起主导作用，他基本站在后者这一边就停了。</p>
+<p>这条链上还有一节常常被漏掉，价格。前皮尔斯伯里的总裁詹姆斯·贝克说过一句很实在的话，我们迷上了价格低廉的食品，这与我们热衷于使用廉价能源是一个道理，真正的问题在于价格的敏感性，食用新鲜健康的食物开销太大，于是肥胖病的问题里藏着一个巨大的经济问题，它在资源少和知识匮乏的人身上表现得最明显。摩斯把这条线放到了后记里。他还写过一个更细的观察，行业里那些最清楚这套配比的人都管住了自己。</p>
+<p><span class="anchor">莫斯科维茨</span>本人不喝汽水，鲍勃·林不吃薯片和绝大多数重度加工食品，而杰弗里·比伯在卡夫任职期间把自己的胆固醇盯得很紧，雀巢的坎塔雷尔干脆把晚饭里的肉去掉。他们并不是靠意志赢了这场仗，他们只是知道那张配方表上写了什么，而柜台前的人要到很多年以后才能从自己的体重上把它算出来。</p>
+<p>如果下一次你站在超市的货架前，拿起一包写着低脂或者无添加糖的零食，先把包装翻过来看整包的钠含量和糖含量，再看一眼营养成分表上写的那份量是不是你能停下来的量，如果整包的分量与你实际会吃掉的量差着两三倍，把这一包放回去。这个动作不需要营养学知识，只需要一分钟。</p>
+<p>读法上，先读晚宴、<span class="anchor">极乐点</span>和盐的几章。已经熟悉营养学的读者，主要收获在公司内部的决策过程。</p>
+<div class="facts-boundary"><h3>事实边界</h3><p>1. 本篇由 2026-09-22 旧稿删并改写而成，引语和数字在中文电子版里检索过。人物言论来自原书采访记录。</p><p>2. 书中多为美国情况。“我的看法”是解读者的判断。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《盐糖脂》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E7%9B%90%E7%B3%96%E8%84%82#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>

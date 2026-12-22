@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>公正 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   公正";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%85%AC%E6%AD%A3#catalogue" title="把《公正》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">公正</div><p class="cover-sub">分东西之前，要不要先说清什么是好生活？</p></div>
+<div class="cover-meta"><p><strong>著者</strong>迈克尔·桑德尔</p><p><strong>译者与版本</strong>据中文电子版</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-22 删并改写</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从冰价讲到共善</span></a>
+<a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">中立做不到</span></a>
+<a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">合同、谎话和天赋</span></a>
+<a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">批评中立有力，对辩论太乐观</span></a>
+</div></div>
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<p class="lead">按书里的案子推进。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　一场飓风把冰价抬高，引出全书的问题，凭什么说一件事公平。桑德尔拿一串案子检验福祉、自由和美德三条路，最后主张分配问题绕不开对良善生活的公开辩论。</p></div>
+<h3 class="marker">飓风后的冰价</h3>
+<p>2004年夏天，查理飓风横扫佛罗里达，造成二十二人死亡，财物损失一百一十亿美元。风雨刚过，奥兰多的加油站把一袋原本两美元的冰卖到十美元，小型发电机从两百五十美元涨到两千美元，一间平时四十美元的汽车旅馆房间涨到一百六十美元。有居民清一株倒在屋顶上的树，被开价一万零五百美元。</p>
+<p>佛州本来就有反哄抬法。灾后州检察署接到两千多件投诉，西棕榈滩一家<span class="anchor">戴斯旅馆</span>被要求退还超收的钱，还缴了七万美元罚款。经济学家索维尔和专栏作家杰克比却替涨价说话。他们的理由很干脆，价格由供需决定，高价能抑制浪费，也能把外地的冰、发电机和修屋顶工人吸引过来。市场能承受的价格，就不算哄抬。</p>
+<p>佛州检察长克里斯特不同意。他谈的是另一种自由，没有停在供需曲线上。“<span class="anchor">在紧急时期，受迫的买方没有自由</span>。”一个带着老伴和身障女儿逃难的老太太，住不起一百六十美元一晚的旅馆，这不是她自愿选择的结果。她是在别无选择时被要价。</p>
+<p>桑德尔把这场争吵拆成三种理由。第一种看福祉，涨价到底让整体过得更好还是更坏，穷人在灾后的损失要不要算进去。第二种看自由，买卖双方是不是真的自愿。第三种看美德，发灾难财是不是一种贪婪，一个美好社会该不该纵容这种贪婪。三种理由都有人用，而且常常混在同一句话里。</p>
+<p>这就是全书起点。正义不是一个远离生活的哲学题目，它就藏在冰袋、旅馆房间和修屋顶的报价单里。桑德尔不急着站队，他先让我们看见，自己生气时其实已经用了一套道德判断。</p>
+<h3 class="marker">电车与天桥</h3>
+<p>一辆电车的煞车坏了，前方轨道上有五名工人。你可以把车转到岔道，岔道上只有一名工人。多数人说，转，死一个总比死五个好。同一个故事换一个版本，你站在天桥上，身旁有个大胖子，把胖子推下去可以挡住电车，救下五个人。多数人又说，不行，绝对不能推。</p>
+<p>两个版本的差别在哪里。有人说是意图，开车转岔道的人想救五个人，并不想杀那一个；推胖子的人却直接把胖子当成了挡车的工具。有人说是同意，岔道上的工人和天桥上的胖子都没有同意牺牲自己。还有人说是责任，司机本来就在开车，路人本来没有介入。桑德尔不替我们选答案，他让我们看见，光会算人命多少，解释不了这两种反应。</p>
+<p>书里接着讲了一个真实案例。2005年6月，美国海军士官卢特雷尔和三名海豹特种兵在阿富汗山区执行任务，被两名牧羊人和一个十四岁男孩撞见。放人，可能被塔利班知道；杀人，又下不了手。卢特雷尔投了放人的一票。一个半小时后，他们被八十到一百名塔利班包围，三名战友战死，赶来救援的直升机被击落，机上十六人全数阵亡。</p>
+<p>卢特雷尔后来在书里骂自己，说那是他这辈子最蠢的决定。桑德尔用这个案例说明，真实的选择比电车难题多了一样东西，后果不确定。牧羊人会不会去通风报信，当时没人知道。事后的惨剧让答案看起来很清楚，事前却没有一把可以替人做决定的尺。</p>
+<p>电车难题真正逼出来的问题，是人可不可以被当成工具。如果为了五个人可以牺牲一个，为什么不能为了五个人把胖子推下去。如果胖子不能被推，那么在什么情况下，一个人可以被拿来换别人的命。桑德尔把这个问题一路带到康德，带到战争，带到器官移植和安乐死。</p>
+<h3 class="marker">勋章和红利</h3>
+<p><span class="anchor">紫心勋章</span>从1932年起颁发给在战斗中被敌方打伤或打死的美国军人。伊拉克和阿富汗战争后，许多退伍军人被诊断出创伤后压力症候群，至少三十万人饱受恶梦、忧郁和自杀念头之苦。他们的团体主张，心理创伤也该有资格领紫心。2009年，美国国防部决定不扩大范围，理由之一是心理创伤难以客观诊断，理由之二是它不是敌军故意造成的。</p>
+<p>反对的声音里，有紫心军团说，受勋的基本条件是“流血”。支持心理创伤者获勋的前陆战队上尉波德鲁说，反对声浪来自军方一种根深蒂固的看法，认为创伤后压力等于脆弱。桑德尔说，这场争论表面在争医学诊断，底下在争勋章到底表扬什么。若它表扬的是牺牲，心理创伤也是牺牲；若它表扬的只是看得见的伤口，那么“流血”两个字就把荣誉限定在一种身体事实上。</p>
+<p>华尔街纾困案是另一个版本。2008年金融风暴后，美国政府拿出七千亿美元救银行。拿到纾困金的美国国际集团（AIG）一边靠政府的一千七百三十亿美元活下来，一边准备给闯祸的金融商品部门发一亿六千五百万美元红利，领超过百万的员工有七十三人。《纽约邮报》的标题是“慢着，你们这些死贪心鬼”。众议院通过法案，要对这些红利征百分之九十的税。</p>
+<p>桑德尔说，民愤的重点其实不只是贪婪。华尔街景气好时也发巨额红利，那时没人说不该。人民真正受不了的，是失败者拿纳税人的钱领赏。奥巴马说得很白，美国人不嫉妒成功，但金融界主管凭什么凭失败获得奖励。这里争的是一份道义应得，谁配拿，为什么配拿。</p>
+<h3 class="marker">三条路各走一遍</h3>
+<p>书的结构像一趟走了十章的课。第二章讲功利主义。边沁说，道德的最高原则是幸福的最大化，快乐减痛苦的总和越大越好。他拿这套原则设计监狱、贫民劳役所，连乞丐都要抓进去，因为街上的乞丐让心软的人难受，让心硬的人厌恶，两者都损及公众幸福。桑德尔用几个反例顶住这套算术，罗马人把基督徒丢给狮子、逼供恐怖分子的女儿、勒瑰恩小说里那个被关在地窖的孩子。只要总幸福够大，功利主义就可能替残忍找到理由。</p>
+<p>第三章讲自由至上主义。诺齐克说，只要一个人的财产来路正当，后来又在自由市场里转手，政府就没有权拿走。课税等于拿走我的劳动，拿走我的劳动等于拿走我的一部分，最后等于把我当成了政府的财产。桑德尔用乔丹的例子把这条逻辑推到底。在诺齐克的设想里，球迷自愿每次花五美元看乔丹打球，赛季结束乔丹拿三千一百万美元，这不是抢来的。可是，如果乔丹有权拥有自己的天赋和劳动，那么他为什么不能卖肾，为什么不能自愿被人吃掉。自由至上主义一旦认真到底，会走到让人不舒服的地方。</p>
+<p>第四章讲市场。南北战争时，有钱人可以花三百美元免役，或花一千五百美元请人代役。今天美国用募兵制，看起来废除了强制，其实是花钱请人去冒险。桑德尔问，这和当年请枪手有什么道德差别。另一半讲代孕。“<span class="anchor">婴儿M</span>”案里，玛丽签了契约，拿一万美元替威廉夫妇怀孕，孩子出生后却舍不得。初审法官说契约就是契约，二审法官说有些东西不该用钱买。两条理由都指向同一个问题，市场是不是万能的。</p>
+<p>第五章讲康德。康德说，人不是工具，人是目的。道德的价值不在后果，而在动机。你诚实，是因为诚实本来就该做，不是因为诚实能带来好名声。他给定然律令两个版本，一个说你的行为准则要能放诸四海，一个说永远不要把人不当人。桑德尔用康德解释，为什么不能推胖子，为什么自杀和杀人在康德眼里是同一类错，为什么对门口的凶手说谎会违反一种绝对的义务。</p>
+<p>第六章讲罗尔斯。罗尔斯设想一群人躲在“<span class="anchor">无知之幕</span>”后面选社会规则，他们不知道自己会是有钱人还是穷人，是白人还是黑人，是健康还是残疾。既然如此，他们不会选功利主义，也不会选彻底放任的市场，而会选两条原则，一是人人平等的基本自由，二是只允许对最底层有好处的不平等。这就是差异原则。桑德尔说，罗尔斯的厉害之处，是把天赋和努力都放进了“道德上任意的因素”。你跑得快，不等于你道义上就该拿得多。</p>
+<p>第七章讲大学平权。霍普伍德成绩不差，却没被德州大学法学院录取，她认为学校给少数族裔降低了门坎，对白人不公平。支持平权的理由有三种，纠正考试的文化偏差、补偿历史错误、促进校园多元。桑德尔把最后一种理由推到极致，如果大学录取只是在为学校的目的挑人，那么大学可不可以拍卖名额，可不可以优先录取校友子女。答案又回到亚里士多德，大学是干什么的。</p>
+<p>第八章讲亚里士多德。正义是给人应得的东西，但应得多少要看分配的是什么。最好的长笛给吹得最好的人，因为长笛的目的就是吹出好音乐。桑德尔用拉拉队、高尔夫球车和大学招生说明，目的论不是古人的古怪想法，它每天都在用。卡莉坐轮椅，却是最会带动气氛的拉拉队员；职业高尔夫球手卡西·马丁想坐球车，PGA说走路是比赛的一部分。两件事都要先回答，这项活动到底是什么。</p>
+<p>第九章讲社群。德国人为大屠杀赔偿，澳洲人为被掳的一代道歉，美国人为蓄奴制和日裔集中营道歉。反对者说，我又没蓄过奴，凭什么要我负责。桑德尔说，这种反对背后是一种无羁绊的自我，认为人的义务只能来自自己的选择。可是，家庭、乡里、国族加在我们身上的责任，很多并不是我们选的。麦金太尔说，人是讲故事的动物，我的故事嵌在别人的故事里。第十章把这些线收在一起，主张正义不可能完全脱离美德与共善。</p>
+<h3 class="marker">问题带到哪里</h3>
+<p>桑德尔在最后一章亮出自己的立场。他偏爱第三条路，也就是培养美德和思辨共善。功利主义把正义变成算计，自由主义把权利看得很重，却把人们带进公共领域的喜好全部照单全收，不肯问这些喜好本身值不值得尊重。他认为，这两条路都不够。</p>
+<p>他主张，正义社会需要公民一起思考什么是良善生活。他并不主张由多数人投票规定别人怎么活。他要说的是，法律和制度不可能真的对良善保持中立。婚姻、大学、军队、市场，每一个制度都有它想奖励的东西。我们可以假装不谈，但制度已经在谈了。</p>
+</div>
+<div class="section" id="layer02" style="page-break-before:always">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<p class="lead">判断要在案子和原则之间反复修正。</p>
+<h3 class="marker">在案子和原则之间来回走</h3>
+<p>桑德尔没有先立一条大原则，再拿例子去证明它。他先从我们对具体案子的判断出发，问这个判断背后用的是什么原则，再拿另一个案子去试这条原则。试不通，就回头改原则，或者改原来那个判断。</p>
+<p>电车难题就是这样用的。我们先说转岔道是对的，背后的原则是死一个比死五个好。再把胖子推下天桥，同一个原则却让我们说不对。于是我们得找新的区别，意图、工具化、同意、责任。找到之后，再拿它去试别的案子。这套来回修正的做法，桑德尔称为道德思辨。</p>
+<p>这个方法有一个好处。它不要求读者先接受一套形而上学，也不要求读者相信哲学家比普通人更懂善恶。每个人带着自己的直觉进来，在案子里被逼着把直觉说清楚。说不清楚的地方，就是论证要补的地方。</p>
+<p>它也有一个风险。如果我们的直觉只是从小被教出来的偏见，那么来回修正到最后，可能只是把一束偏见整理得更整齐。桑德尔自己引了这个质疑。他的回答是，道德思辨不能一个人关在房间里做，必须拿到公共场合，让不同的人互相追问。这个回答不算彻底，但至少承认了问题。</p>
+<h3 class="marker">生气里藏着三种理由</h3>
+<p>这三种理由不是硬塞给当事人的。他引了当时的报纸、检察长和经济学家的原话，让读者看见，同一场争论里，双方确实在用不同的尺。索维尔谈的是价格信号和供应，克里斯特谈的是受迫的买方没有自由，报纸标题谈的是“发灾难财”的秃鹰。三种语言各有各的道德重量。</p>
+<p>第二件证据是<span class="anchor">紫心勋章</span>。国防部说心理创伤难以客观诊断，这个理由听起来很技术。可是，同样不是敌军故意造成的耳膜震破，却可以领勋章。桑德尔把这条不一致摆出来，说明真正的理由不在诊断，而在荣誉。勋章要表彰的是什么，这个问题不解决，诊断标准怎么改都只是表面。</p>
+<p>第三件证据是华尔街红利。如果民愤只是因为贪婪，那么景气好时的巨额红利也该被骂。可是当时没人骂。桑德尔由此推出，民愤的对象是失败，是失败者不该拿赏。这个区分很关键，因为它把争论从市场效不效率拉到了谁配得到什么。</p>
+<p>三件证据放在一起，指向同一个结论。人们在公共争论里实际使用的正义观，比教科书上的派别复杂得多。福祉、自由、美德经常同时出现，而且互相拉扯。他的任务，是把这套正义观说清楚，没有打算消灭这种复杂。</p>
+<h3 class="marker">一个没说出口的前提</h3>
+<p>桑德尔的论证有一条没有明说的前提。他假设，我们对具体案子的道德判断，虽然会出错，却不是纯粹的口味。它们可以被理由支持，也可以被更好的理由推翻。如果这个前提不成立，那么他所谓的道德思辨，就只是在整理一群人的偏好。</p>
+<p>这条前提还带出另一个假设。他假设，公共辩论可以让不同的人看见彼此的理由，即使最后不能达成一致，也能让分歧变得更清楚。这个假设不是没有根据，历史上废奴、民权、同性婚姻的争论都改变过很多人的想法。但它也不是必然成立，宣传、恐惧和利益可以让公共辩论变成互相喊话。</p>
+<p>论证的边界在哪里。如果有一套程序，可以在不诉诸任何良善观的情况下，把权利和正义全部定下来，那么桑德尔的核心主张就错了。罗尔斯的正义论正是这样一套程序，桑德尔花了很大力气去反驳它。如果罗尔斯成功，桑德尔的第三条路就没有必要。</p>
+<p>另一个边界是制度的目的。桑德尔说，分配要看制度是干什么的。可是，制度的目的往往由有权的人说了算。大学说自己的目的是多元，企业说自己的目的是利润，军队说自己的目的是保卫国家。谁有资格定义目的，桑德尔没有给出一个制度上的答案。这是他的论证最容易被攻击的地方，也是他最后只能诉诸公共辩论的原因。</p>
+<p>最大的失效边界是权力。三根线都要有人来解释。解释后果的人、判定同意的人、定义目的的人，往往不是同一批人，权力就藏在这些位置里。在一个权力不平等的社会里，三根线都可能被掌权者拿来替自己背书。桑德尔的公共辩论，假设参与者愿意听理由，也假设理由能改变人。这个假设一旦不成立，三根线就只剩下修辞。</p>
+</div>
+<div class="section" id="layer03" style="page-break-before:always">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<p class="lead">三处最考验直觉。</p>
+<h3 class="marker">代孕合同，两位法官</h3>
+<p>“<span class="anchor">婴儿M</span>”案是第四件证据，也是全书最锋利的一件。玛丽签了合同，拿一万美元替威廉夫妇怀孕，孩子出生后却反悔。初审法官索柯说，合同就是合同，两个成年人自愿交易，一方有对方想要的东西，另一方有对方想要的钱，没有谁强迫谁。他还说，威廉付钱买的是一项服务，不是买孩子，因为孩子本来就是他的基因。</p>
+<p>二审法官威伦茨把这份合同推翻了。他的理由有两条。第一条，玛丽在怀孕前不可能真正知道跟孩子分离是什么感觉，所以她的同意不算完全知情。第二条更根本，有些东西不该用钱买，商业代孕就是把孩子和女人的生育能力变成了商品。</p>
+<p>桑德尔说，这两条理由分别对应两种正义观。第一条还在自由内部打转，问同意是不是真的。第二条已经跨出自由，问市场有没有边界。索柯和威伦茨的分歧，在于两种道德框架，跟谁更懂法律无关。</p>
+<p>结论是，不一定。同意是合同有道德份量的一个条件，却不是全部。合同还要满足互惠，还要在公平的背景条件下签订。“婴儿M”案里，玛丽签了字，但她是在没钱、没经验、不知道分离是什么滋味的情况下签的。初审法官说合同就是合同，二审法官说，这样的同意不算真同意。</p>
+<p>书里还有两个更小的例子。芝加哥一位老太太修马桶，被要价五万美元，她签了合同，但没人会说这份合同公平。两个小孩换棒球卡，哥哥懂得多，拿两个替补换弟弟的明星卡，父亲会插手，因为弟弟的同意不算真正知情。这些例子说明，同意可以在形式上成立，在道德上却不成立。</p>
+<h3 class="marker">对门口的凶手说什么</h3>
+<p>结论是，康德认为说谎违反了对人性的义务，即使对方是凶手。推理是，说谎的准则一旦普遍化，承诺和真话就不再可信，整个说真话的制度会瓦解。更重要的是，说谎者把自己的目的放在他人的理性之上，没有把对方当成能自己判断的人。</p>
+<p>桑德尔替康德留了一个出口。你不需要睁眼说瞎话，你可以说一句技术上真实、却会误导凶手的话。比如告诉他，一小时前在杂货店看到你朋友。这句话是真的，凶手会往错的方向找，你也没有破坏说真话的义务。桑德尔用克林顿的性丑闻说明这种区别，总统在电视上说，他和那个女人并没有性关系。他的律师坚持那不是说谎，只是误导。</p>
+<p>边界在于，这个区别细到有点可笑。大多数人会觉得，对凶手说谎没什么不对，康德在这里太僵硬。桑德尔自己也承认，他的辩护不一定能救回康德的原意。但这个例子仍然有用，它让我们看见，有些道德义务是不看后果的，哪怕后果很糟。</p>
+<h3 class="marker">天赋算不算功劳</h3>
+<p>结论是，不完全是。罗尔斯说，天赋的分配是自然乐透彩，谁生下来跑得快、算得快、长得高，不是自己选的。努力也受家庭、教育、健康、出生顺序影响。你愿意努力，可能只是因为你刚好在一个鼓励努力的环境里长大。</p>
+<p>书里用几个数字把这件事说得很清楚。2007年美国大企业执行长的薪酬是一般劳工的三百四十四倍，1980年只有四十二倍。1980年的执行长难道不如2007年的执行长聪明、努力吗。美国执行长的平均收入是日本执行长的八倍多，难道美国人的才能是日本人的八倍。这些差距更像运气和市场结构，不像道义应得。</p>
+<p>边界在于，这不等于努力没有意义。罗尔斯没有说人可以不负责，他说的是，不能把市场给你的报酬说成你道德上应得的奖励。合法期望仍然要保护。你按规则赚到的钱，政府要拿走一部分，必须有正当理由。桑德尔也担心，完全否定道义应得，会让人觉得自己做什么都一样，反而削弱责任。</p>
+<h3 class="marker">身体是不是我的财产</h3>
+<p>结论是，自我所有权是一个很有力的起点，却不能一路推到尽头。诺齐克说，我拥有我自己，劳动和劳动成果也跟着归我，政府不能拿走。这个推理链很漂亮，但它会走到一些让人不安的地方。</p>
+<p>如果我真的拥有自己，我就可以卖一颗肾。那我可不可以卖第二颗肾，明知会死。我可不可以在自愿的情况下被人杀死、吃掉。罗滕堡食人魔的案子，就是这条逻辑的极限测试。如果自我所有权是唯一的依据，政府似乎没有理由禁止这些事。大多数人到这里会退缩，说明我们其实相信，人的身体和生命不是普通的财产。</p>
+<p>边界在于，自我所有权在法律制度里仍然有用。它保护人不受强迫劳动，不受未经同意的器官摘取，也保护人选择自己的生活方式。桑德尔没有要把这个观念全部扔掉。他要说的是，它不能成为唯一的道德语言。人还有尊严，尊严不等于财产权。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>我的看法</h1>
+<p class="lead">信服的和存疑的。</p>
+<p>我被桑德尔说服的地方，是他对中立的批评。法律和制度确实不可能对良善生活完全中立。婚姻、教育、市场、军队，每一个制度都在奖励某种东西。假装不谈，只会让定义权落到最有权力的人手里。</p>
+<p>我没有被完全说服的地方，是他对公共辩论的乐观。他说，只要大家愿意把理由说出来，分歧至少会变得更清楚。这个说法在课堂里成立，在社交媒体和党派政治里很难成立。人们常常被身份、恐惧和利益推着走，理由只占很小一部分。桑德尔对此知道，却没有给出足够强的回应。</p>
+<p>书里也有一些章节比较薄。罗尔斯那一章，把很多批评压缩成几个段落，读起来像在赶路。亚里士多德替蓄奴制辩护那一段，处理得很快，虽然桑德尔承认那是目的论的黑暗面，但没有充分展开。相比之下，<span class="anchor">紫心勋章</span>、代孕、平权这些案例写得最扎实，因为材料够具体，正反双方都有话可说。</p>
+<p>第一个盲点是权力。桑德尔说，制度的目的要由公共辩论来决定。可是，现实里的公共辩论不是在一个平等的房间里进行的。谁能上电视，谁能资助研究，谁能组织工会，谁能让自己的声音被听见，这些都不平等。目的的定义权，往往跟着权力走。桑德尔对这一点有意识，却没有给出制度上的解法。</p>
+<p>第三个盲点是社群主义的风险。桑德尔说，人不是无羁绊的自我，社群塑造了我们是谁。这个说法有道理，但它也可以被用来替排外、民族主义和多数人的道德专制辩护。一个社群可以很温暖，也可以很压迫。桑德尔没有充分回答，怎么区分好的归属和坏的归属。</p>
+<p>如果要给一个马上能用的动作，我会建议，下次开会讨论一条规则，不管是加薪、录取、排班还是预算，先问三个问题。谁承担代价，同意是不是真的，这件事到底是为了什么。把三个答案写在白板上，再开始吵。多数时候，吵到一半就会发现，大家争的其实是这件事的目的，数字只是表面。</p>
+<div class="facts-boundary"><h3>事实边界</h3><p>1. 本篇由 2026-11-24 旧稿删并改写而成，引语和数字在中文电子版里检索过。案例按书中所述，时间以成书时为限。</p><p>2. “我的看法”是解读者的判断。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《公正》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%85%AC%E6%AD%A3#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>

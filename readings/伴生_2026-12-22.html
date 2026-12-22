@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>伴生 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   伴生";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E4%BC%B4%E7%94%9F#catalogue" title="把《伴生》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">伴生</div><p class="cover-sub">人和动物，怎样一起受伤又一起恢复？</p></div>
+<div class="cover-meta"><p><strong>著者</strong>阿伊莎·阿赫塔　小庄 译</p><p><strong>译者与版本</strong>上海译文出版社</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-22 删并改写</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从一条狗讲起</span></a>
+<a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">看见，和看不见</span></a>
+<a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">病房和厨房</span></a>
+<a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">故事有力，证据要分层</span></a>
+</div></div>
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<p class="lead">按作者的章节推进。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　九岁那年，小狗西尔维斯特走进阿伊莎的生活，她在替狗说话时第一次替自己说话。多年后她走访灾区、病房和牧场，追问人与动物怎样一起受伤，又怎样一起恢复。</p></div>
+<h3 class="marker">九岁那年的一条狗</h3>
+<p>1970年代末，阿伊莎一家从伦敦搬到弗吉尼亚阿灵顿。父亲在华盛顿特区附近的酒店餐厅当服务员，找到一套便宜的复式公寓。一年后，外公外婆、两个阿姨和舅舅戴夫搬到隔壁。戴夫只比她大十岁，更像哥哥。他从一窝被遗弃的小狗里挑出一条棕色小狗，给它取名<span class="anchor">西尔维斯特</span>。</p>
+<p>她此前从未养过动物。西尔维斯特有部分德国牧羊犬血统，胸前有一撮白毛，走路总贴着阿伊莎的腿。她去树林里玩，他跟着；她在公寓后的树丛里哭，他舔她的手和脸。她后来把这片树丛叫作纳尼亚，只有他们能进去。</p>
+<p>同一段时间，另一个成年人也进了她的生活。一个常来照看孩子的家族朋友，按巴基斯坦习惯被她叫作叔叔。她五岁那年，他在父母卧室里第一次侵害她。此后五年多，从伦敦到美国，他每周或每年几次地重复这件事。他告诉她，不要告诉任何人。她照做了。</p>
+<p>她五岁那年突然不说话。父母带她看听力专家、内科医生、行为学专家，最后学校的语言学家说，家里同时说英语和乌尔都语让孩子混乱了。这个解释是错的。她后来明白，自己是在第一次侵害之后停止说话的。语言是人类最新近演化出来的能力之一，也是最容易在创伤中失守的能力。</p>
+<p>九岁那年，她放学回家，听见西尔维斯特在叫。她走进卧室，看见戴夫抓着狗往墙上摔，一次，又一次。狗夹着尾巴，呜咽着回到他脚边。戴夫说，他在训练狗，狗在床上尿了，这样训练很正常。她站在那里，等到他停手，才去检查狗有没有受伤。</p>
+<p>接下来四个月，戴夫继续打狗。她想报警，又怕警察不管，怕戴夫惹上麻烦，怕大人说“动物而已”。她没有打那个电话。她对自己说，狗也许没有那么疼。这个说法编了几个月，直到西尔维斯特在一次去小溪边玩的时候跑丢。</p>
+<p>她蜷在床上哭，想象狗在湍急的水里翻滚、撞上岩石。她捂着肚子，痛得下不了床。那一刻她明白，自己不只替狗难过，她也在和狗一起疼。她之前把狗的痛苦缩小，是为了让自己能在同一个屋檐下活下去。</p>
+<p>狗丢了三个晚上。戴夫在公寓附近的灌木丛后找到他，把他抱回来。西尔维斯特挣脱戴夫的怀抱，扑向她。她检查他的爪子，做出一个决定。一个星期五下午，她走进外公外婆的公寓，对戴夫说，西尔维斯特也差不多是她的狗，他不能再伤害他，如果再打，她就告诉妈妈。戴夫从此没有再打过这条狗。</p>
+<p>这是全书的第一条线。一个九岁女孩在狗的身上看见了自己，又在替狗说话的时候，第一次替自己说话。她后来写道，西尔维斯特是她的朋友、兄弟、父亲和孩子，但大多数时候，他只是西尔维斯特。这句话把狗从一个象征还原成一个具体的生命。</p>
+<h3 class="marker">飓风里的一头猪</h3>
+<p>2005年8月，卡特里娜飓风逼近新奥尔良。吉姆是镇上人叫“猪佬”的人，每天早上和一头三百磅的母猪<span class="anchor">罗蒂</span>散步一个半小时。罗蒂是十年前妻子从一窝小猪里挑的，因为她小时候读过《夏洛的网》，想要一头猪。吉姆挑了最胆小的一只，后来爱上了她。</p>
+<p>8月25日飓风登陆，29日袭击新奥尔良，电力系统瘫痪，超级穹顶被砸出一个洞。吉姆和妻子以为地势高出地面八英尺的百年老屋能撑过去。星期一晚上，房子像巨人手里的玩具一样摇晃。罗蒂焦虑，吉姆喂她一碗酒，在壁橱里用毯子给她做了一个窝。</p>
+<p>第二天，水从下水道口渗出来。附近的堤坝已经垮了。不到两小时，水淹到第三级台阶，鱼在前院游。几天后，水到了五英尺半，超过隔壁皮卡车的车顶。直升机撤走了大部分居民，没有撤动物。吉姆留下来，除非能带上动物，否则他不走。</p>
+<p>电话响了。加拿大AM的制片人谭看到了士兵拍的视频，打电话给国际动物福利基金会的搜救队。摄影记者跟着救援队划船到那所房子，看见吉姆站在台阶上，问他们能不能带上他的猪。吉姆说，她是我的孩子，我不能扔下她。救援队把罗蒂带走，安置在一个有猫、狗、牛、马和山羊的避难所。洪水退去后，吉姆和罗蒂团聚。罗蒂跑出来，在他身上蹭来蹭去。她2015年去世，十五岁。</p>
+<p>同一场飓风里，美联社记者拍下另一个瞬间。一个男孩抱着小狗雪球，和父母一起登上开往休斯敦的巴士。一名警察把狗带走。男孩歇斯底里地喊“雪球，雪球”，然后开始呕吐。大多数被留下的动物没有回来。书中说，只有15%到20%的动物和人类家庭重聚，雪球永远消失了。</p>
+<p>卡特里娜之后，美国国会通过了《宠物疏散运输标准法案》，要求州和地方政府把动物救援写进紧急疏散计划。民主党与共和党罕见地一起支持，法案轻松通过。2011年艾琳飓风来袭时，大多数居民带着动物撤离。这是书里最清楚的一次制度变化，它来自公众看见了一个男孩和一条狗，也看见了一个男人和一头猪。</p>
+<h3 class="marker">病房和监狱</h3>
+<p>1977年1月，俄亥俄州<span class="anchor">利马州立</span>精神病犯罪医院18号病房。两名保安叫醒四十个最危险的病人，押他们去餐厅。早餐后，大约十个人扑向狱警，把他们绑起来，等待上午值班的护士，计划劫持她逃跑。暴徒砸碎电视、饮水机、椅子、沙发和窗户。狱警冲进来时，日间活动厅几乎被毁光，只有两样东西没有被动过，一个水族箱和一个鸟笼。没参加暴动的病人围着它们，保护里面的鱼和两只玄凤鹦鹉。</p>
+<p>社工大卫·李在改革后提出，把三只长尾鹦鹉和两个水族箱放进两个病房，试六十天。他选了一个住着最抑郁、最有自杀倾向病人的病房，和一个住着老年病人的病房，又找了两个人员配置和病人构成几乎相同的病房做对照。三周后，病人开始带客人去看“我的鱼”“我的鸟”。第四周，鹦鹉有了名字，落在病人肩膀上。</p>
+<p>六十天后，有动物的病房用药量只有对照组的一半，暴力事件更少，没有自杀企图，对照组有八次。大卫把项目扩展到十九个病房中的十五个，最后有两百多只动物，栗鼠、兔子、豚鼠、鸟、猫，还有骆驼、鹿、山羊、绵羊、鸭子和鸡。一个从没说过话的病人，在房间里放了一只玄凤鹦鹉，几天后开口说的第一个词是“鸟食”。出院时，他要求把鸟一起带走。</p>
+<p>2015年，印第安纳彭德尔顿惩教所开了猫咪庇护所。一个二十三岁、看起来像十六岁的囚犯在那里工作。他十七岁时掐死了十岁的继弟，被判终身监禁。他说不清为什么。他从小跟着单亲母亲搬来搬去，继父换了一个又一个，动物是他唯一稳定能抱、能摸、能照顾的东西。在庇护所，他每小时挣十五美分，比油漆店少十美分，但他愿意免费做。他给每只猫记笔记，吐了没有，有没有皮疹，什么时候吃药。他说，这些猫咪是他起床的原因。</p>
+<p>纽约警察局2015年成立了美国第一个全职调查动物虐待的侦探小组。之前，虐待动物的报警通常转给美国防止虐待动物协会，协会只有大约十八名调查员。现在，纽约五个区的三万四千名警察都可以接手，八名专职警探负责复杂案件。联邦调查局也把虐待动物从“其他”类改成A组犯罪，和谋杀、强奸一样单独统计。</p>
+<h3 class="marker">从“动物而已”到农场</h3>
+<p>第五章从法律问起，谁算动物。纽约州说，动物是除人类以外的所有生物。得克萨斯州说，动物是驯养的生物，包括流浪或野生的猫狗，以及从前捕获的野生生物，但不包括牛、山羊、猪和鸡，它们是“家畜”。美国《动物福利法》把为研究饲养的鸟、大鼠、小鼠、农场动物都排除在外。于是，一只狗被扔进垃圾桶可以是重罪，一只浣熊被烧死只是轻罪，一只猫在实验室里被毒死则受法律保护。</p>
+<p>第六章去了俄克拉何马州的一个蛋鸡场。农场主从1957年买第一只鸡开始，把规模做到三万只。鸡舍里，五只母鸡挤在一个铁丝笼里，每只大约六十到六十五平方英寸，比一张信纸还小。鸡的喙被加热的刀片切掉三分之一到三分之二，因为没有麻醉，行业把这叫“剪喙”。鸡舍里氨气刺鼻，苍蝇成群，地上是蛆。农场主说，这是小工厂，平均规模的农场有十万只，最大的有二十万。</p>
+<p>农场主对几只病鸡很温柔。他在角落里用铁丝围出一小块地，铺上干草，把站不起来的鸡放进去，亲手喂。他说，他不忍心把她们关在笼子里。但他对另外两万五千只鸡的办法没有变。鸡的产蛋期结束，他把她们装进翻斗车，用二氧化碳闷死。他说，鸡会惊慌，互相踩踏，90%在二氧化碳打开之前就窒息了。他和儿子、孙女都不忍心杀，可他们还是杀。他说，“我们只是闭上眼睛不去想。”</p>
+<p>猪场也一样。怀孕的母猪被关在妊娠箱里，箱子的宽度刚好容下她的身体，她不能转身，不能挠痒，只能站着或躺着。美国97%的猪生活在工厂化农场。母猪一年两次人工授精，生下的猪仔被带走，她回到妊娠箱，再循环。工人说，把几个月没走过路的母猪赶到产房很容易，“你会惊讶它们有多喜欢走路”。</p>
+<h3 class="marker">红色拖车开进牧场</h3>
+<p>得克萨斯州，十五岁的女孩参加“美国未来农民”项目。她以为会学怎么照顾动物，第一堂课却是给山羊做胴体评级。她养了一头猪，叫<span class="anchor">胖墩儿</span>。她每天下午给他洗澡、清理猪圈，把头枕在他身上，让他把头搁在她腿上。老师让她用鞭子训练猪，她不肯。老师抢过鞭子，用金属那头打猪，猪哭了，她也哭了。她抢回鞭子，退出训练。</p>
+<p>牲畜展上，胖墩儿得了高分，有人当场买下他，递给她一张两千美元的支票，让她拿着奖状拍照。她抱着猪哭，父母站在旁边不说话。拍完照，猪被装上卡车。那是她最后一次见他。一个同学问她，你拿了钱，猪也得到了安置，为什么还要哭。她说，“我刚刚失去了我的朋友。”</p>
+<p>蕾妮是养牛场主的妻子。丈夫汤米靠繁育奶牛和卖牛犊补贴退休生活。每年，一辆红色拖车开进牧场，把牛犊带走。母牛在后面哭号，沿着栅栏追拖车，直到拖车拐弯消失。蕾妮说，那声音像在喊杀人啦。她开始叫汤米谋杀犯。汤米反问她，你手里拿着福乐鸡三明治，吃着汉堡和牛排，你说我在谋杀奶牛？</p>
+<p>蕾妮答不上来。她开始看屠宰场的视频，在办公室里哭。汤米说，她哭得他连电视都听不见。她问汤米，“你为什么不把牛卖给我？”汤米觉得她疯了，说在得州没有这样的地方。她筹了三万六千美元，汤米勉强同意以一美元的价格把土地租给她两年。保护区就这样开始。他们的婚姻差点散了，后来汤米也留了下来。有人告诉蕾妮，“你要开始像爱奶牛那样爱你的丈夫。”</p>
+<h3 class="marker">最后一次去兽医那里</h3>
+<p>阿伊莎十九岁那年，西尔维斯特肝衰竭。戴夫开车到阿伊莎父母家，告诉她，狗只剩几天。他问她，要不要一起去。第二天下午，她在动物医院外的停车场找到戴夫，先钻进车后座，跪在车厢底板上，和西尔维斯特单独待了一会儿。</p>
+<p>狗太瘦了，肋骨一根根露出来，眼睛发黄、凹陷，肚子胀得很大。他看见她，用最后的力气摇了摇尾巴。她把头靠在他头上，闻他身上的麝香味，试着忘掉便溺和疾病的气味。她摸他柔软的肚子，眼泪流下来，他舔了舔她的脸。这是他最后一次安慰她。</p>
+<p>戴夫扑在狗身上，发抖，大哭，像在请求原谅。兽医让他们单独待着。戴夫抚摸着狗的鼻子、耳朵、爪子，检查那条插过针的后腿，看到上面多了绷带，低下头去亲吻伤口。他和狗的尸体待了半个小时，后来把狗火化，骨灰盒放在床边。兽医悄悄对阿伊莎说，他送走过很多动物，从没见过哪个主人哭得像戴夫那样。</p>
+<p>这本书没有让戴夫说出一句道歉。它让读者看见，一个人可以在多年里伤害一条狗，也可以在最后抱着这条狗的尸体哭到站不起来。这两件事同时存在，不能互相抵消。阿伊莎没有替戴夫解释，也没有替自己原谅。她只是把这一幕写下来，让读者自己判断。</p>
+<p>全书最后，她回到得克萨斯保护区，坐在草地上，一头叫水手的奶牛慢慢走过来，用角轻轻抵她的胳膊。她站起来，看见水手温和的棕色眼睛。她写道，这双眼睛和西尔维斯特的眼睛没什么不同。故事在这里停下，没有升到时代或文明，只停在一头牛的眼睛里。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<p class="lead">同理心需要对象，也需要环境。</p>
+<h3 class="marker">照看、否认和命名</h3>
+<p>书里有一条没有明说的前提，同理心是一种可以跨物种转移的能力。你如果能对一条狗心软，就更容易对一个人心软；你如果允许自己伤害一只动物，就更容易允许自己伤害一个人。这个前提支撑了全书的因果链，却没有被严格证明。心理学研究显示，对动物和人类的疼痛反应有重叠，但重叠不等于同一套开关。</p>
+<p>第二条前提是，动物的痛苦可以被人类读懂。书里大量描写狗的眼神、猪的叫声、母牛追拖车的声音，读者很容易跟着进入。可是动物不会用人类语言报告疼痛，人只能根据行为推断。作者有时走得很远，比如她说猫在被压碎的脊髓实验里用头蹭研究员的手，这个动作可以被读成寻求安慰，也可以被读成别的。她把这当作一个开放的疑问，没有把它当成结论。</p>
+<h3 class="marker">残忍怎样被当成正常</h3>
+<p>基思回信了，语气轻佻，要求拥抱、亲吻，叫她漂亮的人。他们每周通电话，聊了几个月。他讲自己不到九岁就开始杀地鼠。农民出钱让他们兄弟清除地鼠、郊狼和兔子，他和兄弟用棍子把困住的地鼠打死。他父亲拿35毫米胶片拍下一次“处决”，一边拍一边笑，说这是“一些天生杀手处决了一只地鼠”。</p>
+<p>他六岁时捡到一只断翅的乌鸦，放在卧室的盒子里，想养好它。哥哥和邻居家的孩子把乌鸦从窗户扔出去，摔在车道上。他为了报复，把哥哥的飞机模型也扔出窗外。父亲回家后责怪他弄坏飞机，说那不过是一只笨乌鸦。</p>
+<p>他有一条叫公爵的狗，从五岁起就睡在他床上。他父亲说公爵不打猎，把狗扔进峡谷。公爵爬了出来，再也不靠近父亲。基思十六岁时，父亲说公爵中毒了，必须“把狗放倒”，说埋在了公园里。几周后，基思在公园的山上找到公爵的尸体，闻到了腐肉的味道。</p>
+<p>他二十一岁那年，在父亲的移动房屋公园里修水管，一只猫抓住他的手。他把猫甩到人行道上，又抓住它，把它勒死。他说，当时没有自责，反而有一种快感，因为猫抓了他，他扯平了。后来他毒死五十只海鸥，用弓箭射死一条狗，把狗钉在电线杆上。他给当地报纸写信，说虐待动物是成为杀人犯的征兆，他父亲不但不制止，还到处吹嘘他“照顾”流浪猫狗。</p>
+<p>阿伊莎在他身上看到自己的影子。她也曾看着戴夫摔<span class="anchor">西尔维斯特</span>，也曾把同情压下去，也曾接受这很正常的说法。区别在于，她周围的人没有摧毁她对动物的爱。戴夫打狗，但没有人告诉她，打狗是对的；她爱西尔维斯特，这件事被允许。基思的父亲、兄弟、邻居一起告诉他，伤害动物是可以的，甚至值得夸耀。</p>
+<p>书里没有把基思当成一个解释一切的样本。它承认，不是每个虐待动物的人都会杀人，戴夫就没有。它也不认为基思的暴力只由动物虐待造成，家庭、酗酒、控制欲、性格都在里面。它要说的是，当暴力被文化许可，被权威示范，被“这很正常”包起来，一个人压制同理心就会容易得多。</p>
+<h3 class="marker">这套看法在哪里失效</h3>
+<p>这本书最容易失效的地方，是把极端案例当成普遍规律。基思是一个连环杀手，他的童年充满了极端的暴力、酗酒和父亲的示范。用他来解释普通人为什么会对动物冷漠，力量不够。书里也承认这一点，所以它同时写了戴夫、蛋鸡场主、纽约的公寓管理员，这些没有杀人的人。普通人的冷漠更像蛋鸡场主的那句话，“我们只是闭上眼睛不去想”，它不需要一个邪恶的父亲，只需要一个被正常化的系统。</p>
+<p>第三条前提是，相关性足够强，可以支持行动。虐待动物与人类暴力之间有统计关联，屠宰场与暴力犯罪之间也有关联，但这些都是相关性。书里没有说只要虐待动物就一定会杀人，它说的是，当我们看到这些信号，应该多问一句。这个较弱的主张更容易站住，也更符合她提供的材料。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<p class="lead">两处转变写得最实。</p>
+<h3 class="marker">六十天的鹦鹉和鱼</h3>
+<p><span class="anchor">利马州立</span>医院的试验最扎实。社工大卫·李给一个病房放进鸟和水族箱，另一个不放，试六十天。有动物的病房用药量只有对照组的一半，暴力事件更少，没有自杀企图，对照组有八次。一点需要每天喂的生命，把人从自己里拉了出来。</p>
+<h3 class="marker">厨房里的蕾妮</h3>
+<p>得克萨斯的夏天，蕾妮站在厨房里，听见红色拖车开进牧场。她后来对阿伊莎回忆，那天和之前十几次一样，汤米和朋友把牛犊围起来，赶上车。母牛跟在后面叫，沿着栅栏跑，拖车拐弯，她们还站在栅栏边上看。蕾妮说，那声音像在喊杀人啦。她躲在屋里，还是听得见。</p>
+<p>缺口出现在她关不上耳朵。母牛叫得太久，追得太远，拖车拐弯以后还站在那里。她开始叫汤米谋杀犯。汤米反问她，你手里拿着福乐鸡三明治，吃着汉堡和牛排，你说我在谋杀奶牛？她答不上来。她确实在吃肉，她确实享受着丈夫的生计。可她也确实听见了那头母牛在叫。两套知识撞在一起，旧的那套不够用了。</p>
+<p>同理心在这里不像一个总开关，更像一个需要具体把手的开关。把手是一个需要她、她够得着、她能叫出名字的生命。她给那头小牛取名<span class="anchor">吵闹女孩</span>，用奶瓶喂她，看她长大。名字一出现，小牛就从“牛犊”变成了这一个。然后，类比开始工作。那头母牛追拖车，像不像一个母亲看着孩子被带走。她自己没有孩子，这个声音正好撞在她自己的空缺上。她一旦看见一头母牛，其他母牛也变成了母亲。</p>
+<p>把新机制放回蕾妮的厨房，同一个场景就变了。红色拖车还是那辆车，母牛还是那样叫，汤米还是那个靠卖牛犊补贴退休的人。变化在于，蕾妮不再把这件事当成天气。她问汤米，“你为什么不把牛卖给我？”汤米觉得她疯了，说在得州没有这样的地方。她没有停。她筹了三万六千美元，汤米勉强同意以一美元的价格把土地租给她两年。保护区就这样开始。</p>
+<p>他们的婚姻差点散了。蕾妮叫丈夫谋杀犯，汤米叫她伪君子。两个人住在同一栋房子里，分房睡。汤米后来问，“你要我做什么？”蕾妮答不上来。她不能要他继续养牛，也不能要他立刻变成另一个人。她能做的，是把牛买下来，把土地租下来，把红色拖车挡在自己的牧场外面。这个动作很小，只够救下这一群牛，但它让一个抽象的道德冲突变成了一个可以动手的工程。</p>
+<h3 class="marker">同理心可以被养大，也可以被压碎</h3>
+<p>另一个反例更日常。蛋鸡场主在角落里设了一个医疗单位，把站不起来的鸡放进去，铺上干草，亲手喂。他对那几只鸡很温柔。另外两万五千只鸡仍然关在铁丝笼里，脚踩在电线上，羽毛磨掉，露出红色的皮肤。鸡的产蛋期结束，他把她们装进翻斗车，用二氧化碳闷死。他说，“我们只是闭上眼睛不去想。”他有照看，却只对例外生效。那一点点温柔，反而让整个系统更容易继续运转。</p>
+<p>所以，同理心不是道德保证。它是一种能力，可以被养大，也可以被压碎。它需要一个不惩罚温柔的环境，需要制度把个人的顿悟固定下来。家暴庇护所收不收动物，医院问不问家里有没有宠物，法律把动物算不算进疏散计划，保护区有没有钱付饲料和兽医，这些看着琐碎的东西，决定了一个人的同理心能不能落地。把希望全押在一个人的顿悟上，太薄。</p>
+<p>反过来，当这张网破了，人就会把残忍当成生存技能。屠宰场的工人每天要杀几千只动物，不麻木就活不下去。公寓管理员把浣熊留在夹子里，不是因为他不知道动物会疼，他有一套自己的理由，狂犬病、租客、工作。这些理由听起来都很实际，实际到把一只动物变成了一件麻烦。要拆掉这些理由，靠更具体的制度，比更高的道德更管用，比如不能让夹子留一夜，比如庇护所必须收动物，比如农场必须允许外人看。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>我的看法</h1>
+<p class="lead">信服的和留意的。</p>
+<p>我在读这本书时，最被说服的是利马的对照试验和家暴庇护所的数字。一个是病房里的用药量和自杀企图，一个是两千多家庇护所里只有四家收动物。这些材料不需要读者先相信动物有灵魂，它们只要求读者承认，人和动物的关系会影响人的安全。最没有说服我的是基思那一章，它太极端，容易让读者把暴力理解成一个连环杀手的个人故事，而忽略普通的、制度化的冷漠。</p>
+<p>我对这本书的整体判断是，它最好的部分都停在具体的人、具体的动物、具体的机构上。它写蕾妮在厨房里哭，写大卫在车库里翻照片，写女孩抱着猪拍那张哭着的照片，写戴夫亲吻狗腿上的针眼。它最弱的部分，是它偶尔想把这一切上升成“人性”或“文明”的大词。那些大词没有必要，具体的故事已经足够重。</p>
+<p>这本书的视角主要是美国中产的眼睛。她写家暴庇护所、无家可归者、屠宰场工人，也写他们的困境，但她自己始终是一个可以离开的人。她可以开车回酒店，可以坐飞机回家，可以在保护区待一周再走。这个位置不是错，但它限制了她能看到的东西。比如，她没有仔细问，那些在屠宰场工作的移民工人，除了暴力之外，还面对着什么。</p>
+<p>她也没有充分处理种族和阶级。动物保护运动在美国历史上曾经被用来指责穷人和少数族裔，说他们“残忍”不文明。书里写到斗兽、斗鸡、公寓管理员烧浣熊，这些行为确实存在，但把它们放进一个更大的结构里看，会发现执法往往落在最没有权力的人身上。纽约警察局抓的那个六十八岁老太太，因为两只水龟被起诉，她和那些开斗狗场的人，受到的对待不一样。</p>
+<p>读法上，先读九岁那年和红色拖车两部分。想看严格研究综述的读者，需要另找原始文献，书里没有脚注。</p>
+<div class="facts-boundary"><h3>事实边界</h3><p>1. 本篇由 2026-11-24 旧稿删并改写而成，引语和数字在中文电子版里检索过。个人经历与访谈按作者自述转述。</p><p>2. 书中数据多为美国情况，相关性研究不等于因果。“我的看法”是解读者的判断。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《伴生》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E4%BC%B4%E7%94%9F#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
