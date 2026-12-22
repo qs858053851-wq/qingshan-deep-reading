@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>发现东亚 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong Bold";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 9pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+    @bottom-center {
+      content: counter(page);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 9pt;
+      color: #6b6a64;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+    .container {
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    .cover {
+      min-height: 75vh;
+      border-bottom: 1.2pt solid var(--border);
+    }
+    .toc {
+      min-height: 75vh;
+      border-bottom: 1.2pt solid var(--border);
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    padding-top: 10mm;
+    padding-bottom: 24pt;
+    margin-bottom: 32pt;
+    border-bottom: 0.8pt solid var(--border);
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 18pt;
+    text-transform: uppercase;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 34pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.22;
+    letter-spacing: 1.5pt;
+    margin-bottom: 18pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 13.5pt;
+    color: var(--dark-warm);
+    line-height: 1.75;
+    max-width: 92%;
+    margin-bottom: 20pt;
+    padding-left: 14pt;
+    border-left: 2.5pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 10.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    margin-top: 14pt;
+  }
+
+  .toc {
+    padding-top: 10mm;
+    margin-bottom: 24pt;
+    padding-bottom: 20pt;
+    border-bottom: 0.6pt solid var(--border);
+    page-break-after: always;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 22pt;
+    font-weight: 700;
+    margin-bottom: 20pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    color: var(--dark-warm);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 10pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section, .layer {
+    padding-top: 14mm;
+    margin-bottom: 18mm;
+  }
+  .section:not(:last-child), .layer:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 16mm;
+  }
+
+  .layer-tag, .layer-num {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+
+  h1, .layer-title {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+
+  h3, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 28pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  blockquote, .quote {
+    margin: 16pt 0;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-left: 3.5pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.75;
+  }
+  blockquote p:last-child, .quote p:last-child {
+    margin-bottom: 0;
+  }
+  .src, .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 24pt 0;
+    padding: 20pt 24pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-bottom: 12pt;
+    letter-spacing: 1pt;
+  }
+  .napkin-core {
+    font-size: 12pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 14pt;
+  }
+  .napkin-caption {
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .highlight-box {
+    margin: 24pt 0;
+    padding: 16pt 20pt;
+    background: var(--brand-tint);
+    border-left: 3.5pt solid var(--brand);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    border-radius: 0 4pt 4pt 0;
+    line-height: 1.75;
+  }
+
+  .ascii-box, pre {
+    margin: 16pt 0;
+    padding: 14pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 10pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow-x: auto;
+    white-space: pre-wrap;
+  }
+
+  .facts-boundary {
+    margin-top: 28pt;
+    padding: 16pt 20pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 10.5pt;
+    color: var(--stone);
+    line-height: 1.75;
+  }
+  .facts-boundary h3 {
+    font-size: 12pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 8pt;
+  }
+
+  .closing-quote {
+    margin: 36pt 0 20pt 0;
+    padding: 24pt 20pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 16pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 10pt;
+  }
+  .closing-author {
+    font-size: 10.5pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 10pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%8F%91%E7%8E%B0%E4%B8%9C%E4%BA%9A#catalogue" title="把《发现东亚》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">发现东亚</div><p class="cover-sub">东亚是怎样被叫出来的。</p></div>
+<div class="cover-meta"><p><strong>著者</strong>宋念申</p><p><strong>译者与版本</strong>据中文电子版</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-22 删并改写</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">“东亚”从哪里来</span></a>
+<a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">往概念深处走</span></a>
+<a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">沈惟敬的故事</span></a>
+<a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">缺了谁</span></a>
+</div></div>
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<p class="lead">论证、证据和三条线。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　宋念申从十六世纪讲起，说明“东亚”是在战争、贸易、传教和命名里互动出来的，它的现代性有自己的来路。</p></div>
+<h3 class="marker">问题和前提</h3>
+<p>宋念申的论证，不是从理论大厦顶端往下撒结论，而是像考古一样，一层一层挖开我们习以为常的概念，看看底下埋着什么。他的核心方法可以概括为一句话，先问这个词从哪来，再问谁在用这个词、用来干什么，最后问如果我们不用这个词，世界看起来会怎样。</p>
+<p>第一项前提，“东亚”不是地理事实，而是认知产物。 亚洲和欧洲明明连在一块大陆上，为什么被分成两个“洲”？不是因为喜马拉雅山比乌拉尔山更矮，而是因为欧洲人需要制造一个“他者”来定义自己。“东亚”（East Asia）从词源上就是“东方的东方”，屁股坐在西边。</p>
+<p>第二项前提，本地人接受这个标签的过程，就是自我被重塑的过程。 最典型的例证是福泽谕吉的《脱亚论》，要“脱亚”，先得承认自己是“亚”。</p>
+<p>第三项前提，民族国家不是历史的终点，而是近代的发明。 我们今天用“中国”“日本”“朝鲜”这些概念去套16世纪，就像用智能手机去描述电报时代，工具本身会扭曲你看到的东西。</p>
+<h3 class="marker">三个证据</h3>
+<p>证据一，<span class="anchor">丰臣秀吉</span>的朝鲜战争。 1592年，丰臣秀吉动员十五万大军入侵朝鲜，表面是一场区域战争，实则是一场概念战争。秀吉在《致朝鲜国王书》中自称“太阳入怀”的神之子，要使四百州尽化我俗，他不是在打仗，而是在重新定义“天下”的中心。而明朝和朝鲜对此的反应，完全基于宗藩礼制的逻辑，征者，上伐下也，敌国不相征也。（《孟子》），在他们眼里，日本根本没有资格发动一场“对等”的战争。</p>
+<p>证据二，清朝的多元帝国。 皇太极1636年改国号为“大清”，同时接受满洲汗、蒙古大汗、汉人皇帝三重身份，这不是简单的改朝换代，而是一次意识形态的重新组装，彻底颠覆了清朝是外来政权的简单叙事。</p>
+<p>证据三，<span class="anchor">沈惟敬</span>这个“无赖”。 在朝鲜战争中，明朝派了一个市井出身、毫无正经功名的沈惟敬去和日本谈判。此人不费一兵一卒，让日军退出汉城、归还人质，做到了名将做不到的事。但他在三国史书中都是反派。为什么一个“无赖”能游刃有余？又为什么三国不约而同要把他钉在耻辱柱上？</p>
+<h3 class="marker">三个假设</h3>
+<p>假设一，概念先于身份。 他认为不是先有一个“中国”实体，然后才有了“中国”这个词；而是这个词被反复使用、争夺、改造，才慢慢凝固成我们今天理解的实体。这意味着，如果你要改变一个身份，最有效的办法不是找回传统，而是重新定义那些关键词。</p>
+<p>假设二，现代性不是欧洲的专利。 他反复强调16世纪是东亚现代的起点，不是因为欧洲影响到了东亚，而是因为东亚内部已经发生了足以被称为“现代”的变化，火器的普及、全球贸易的参与、思想的重构。这个假设如果成立，那么现代化=西化的等式就彻底崩塌。</p>
+<p>假设三，历史叙述本身就是政治行动。 他对韩国电影《鸣梁海战》的分析不是影评，而是展示，历史记忆如何被当代政治重新激活。</p>
+<h3 class="marker">命名</h3>
+<p>最明显的例子是“东亚”这个词本身。它不是东亚人发明的，而是欧洲人制造的认知工具。但本地人接受了这个标签之后，就开始用它来自我定义，福泽谕吉“脱亚”，要先承认自己是“亚”；中国“亚非拉”团结，要先承认自己是“亚”。每一次使用，都在强化这个概念，同时也在被这个概念塑造。</p>
+<p>更隐蔽的例子是“<span class="anchor">朝贡</span>”。我们今天习惯把朝贡理解为小国向大国称臣，但宋念申引用濮德培的研究指出，朝贡是一种“跨文化语言”，参与者有相当大的灵活性来为不同目的服务。朝鲜对明朝“事大”，既是外交姿态，也是国内治理的需要；日本室町幕府向明朝“请求册封”，是为了获得贸易特权，不是政治臣服。同一个“朝贡”行为，在不同语境下完全是不同的事情。但一旦被统一命名为“朝贡体系”，我们就倾向于把它看作一个固定的制度，而忽略了其中的博弈和弹性。</p>
+<h3 class="marker">边缘</h3>
+<p>满洲是明朝眼中的“边疆”，但正是这个“边疆”政权，重新定义了“中国”的含义。清朝不是汉族王朝，也不是简单的外来征服，它是一个多元帝国，同时操持满、蒙、汉三种政治语言。皇太极同时接受三个身份（满洲汗、蒙古大汗、汉人皇帝），这不是权宜之计，而是一种全新的国家形态。从这个“边缘”兴起的政权，最终把“中国”的概念从汉族中心主义中解放出来，变成了一个多族群的“天下”。</p>
+<p>同样，朝鲜半岛在中日之间长期被视为“小国”，但1592年的战争证明，它是东亚地缘政治的枢纽。丰臣秀吉要打明朝，必须先过朝鲜；明朝要保东北，必须先保朝鲜。朝鲜的“小”是体量上的，不是结构上的，它是两个大国之间的缓冲带，也是两种秩序（日本的武家天下 vs 明朝的宗藩礼制）碰撞的前线。</p>
+<p>耶稣会士也是边缘人，他们来自欧洲，在东亚没有根基，却成为连接两个世界的关键节点。<span class="anchor">利玛窦</span>用“西儒”身份打入明朝士大夫圈，郎世宁用画笔在清宫立足，他们既不是纯粹的“传教士”，也不是被同化的“本地人”，而是游走在两种文化之间的翻译者。这种边缘位置，反而给了他们独特的视角和行动空间。</p>
+<h3 class="marker">互动</h3>
+<p>宋念申说，中、日、朝/韩的“现代”命运，不是三条平行线，而是一张网。丰臣秀吉入侵朝鲜，不是为了打朝鲜，而是为了打明朝，这本身就说明三国的命运是纠缠在一起的。清朝建立后，朝鲜的思明情绪（认为明朝才是正统，清朝是“夷狄”）持续了两百多年，这种情感不是单纯的“忠诚”，而是朝鲜自我认同的基石，没有清朝这个“他者”，朝鲜的“小中华”意识就无从建立。</p>
+<p>思想流动也是如此。朱舜水（明朝遗民）流亡日本，成为水户学派的精神导师；姜沆（朝鲜学者）被掳到日本，带去了李滉的理学思想。这些流亡者不是被动的文化输出，而是在异国他乡重新激活、改造了本土思想。日本的“朱子学”和中国的“朱子学”不是一回事，朝鲜的“朱子学”又是另一个版本，它们在互动中各自演化，最终形成了三种不同的“现代性”路径。</p>
+<h3 class="marker">几个追问</h3>
+<p>三个关键事件集中在16世纪，1543年葡萄牙火绳枪传入日本（种子岛），1592年丰臣秀吉入侵朝鲜，1600年前后德川家康建立江户幕府、努尔哈赤统一女真。火器的普及改变了战争形态，朝鲜战争撕裂了传统宗藩秩序，满洲崛起重新定义了“中国”的含义。这些不是孤立事件，而是同一个结构转变的不同面向，东亚从“天下”秩序向“民族国家”秩序的漫长过渡，已经开始。</p>
+<p>宋念申引用美国学者Noel Perrin的《弃枪》指出，日本在江户时代“放弃”了火器，不是因为“传统精神”，而是因为承平两百年后，大规模枪械生产的经济环境和安全需求都不复存在。这说明历史不是线性进步的，“发展”和“放弃”都是特定环境下的产物。这个洞见只有在16-17世纪的长时段中才能看清，在19世纪的“冲击-反应”框架中会被完全遮蔽。</p>
+<p>皇太极1636年改国号为“大清”，同时接受三个身份，满洲人的汗、蒙古人的大汗（博格达·彻臣汗）、汉人的皇帝（宽温仁圣皇帝）。多尔衮代表满洲、巴达礼代表蒙古、孔有德代表汉人，分别跪献表文，这不是表演，而是一种政治声明，这个国家不是任何一个民族的财产。</p>
+<p>努尔哈赤创制八旗制度，在满洲八旗之外分设蒙古八旗和汉军八旗。1635年，皇太极以“满洲”作为女真诸部的统称，把过去分裂的部落聚拢到一个新名称之下。这些制度设计不是为了“同化”汉族，而是为了管理多元，让各族群都在帝国框架中有位置，同时保持各自的认同。</p>
+<p>但近代民族主义兴起后，“汉族”被定义为“中国”的核心，清朝就被重新叙述为外来征服。这个叙事服务于反清革命的需要，但扭曲了历史。宋念申引用王元崇的研究，清通过与朝鲜建立宗藩关系，在入关前就已经在塑造自己的“中国”认同，不是假装中国，而是重新定义“中国”的含义。</p>
+<p>中国叫“朝鲜之役”（万历三大征之一），强调“上伐下”的宗藩伦理，“仁恩浩荡，恭顺者无困不援；义武奋扬，跳梁者虽强必戮。”日本叫“文禄·庆长之役”，突出丰臣雄才大略和武将勇猛。朝鲜叫“壬辰倭乱”（后改为“壬辰卫国战争”），强调民族创伤和抵抗精神。</p>
+<p>同一个事件，三种命名，三种情感，三种身份。中国要证明“保护屏藩的道德责任”，日本要证明“自古以来”的扩张野心，朝鲜要证明“民族主体性”。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<p class="lead">从地名到主权。</p>
+<h3 class="marker">地图上的名字</h3>
+<p>我们打开地图，看到亚洲东部有一块区域，包括中国、日本、朝鲜半岛。小学地理课告诉我们，世界有七大洲，亚、欧、非……“东亚”是亚洲的东部。这看起来是再自然不过的事实。</p>
+<p>但宋念申在第一句话就戳破了这个表象：“其他大洲都边缘清晰、相对独立，为什么欧洲和亚洲明明属于一个大陆板块，却被分成两个'洲'？”乌拉尔山脉并不比喜马拉雅山更有地理分隔意义，也从未成为东西交往的屏障，那它凭什么成为洲界？</p>
+<p>“亚细亚”（Asia）来自古希腊语，意思是“东方”。最初只指希腊旁边的小亚细亚，后来逐渐扩大，变成涵盖地球近30%陆地面积、超过60%人口的超大区域。“东亚”（East Asia）从词源上就是“东方的东方”，屁股坐在西边。</p>
+<p>黑格尔把世界历史归拢到“绝对精神”自我实现的阶梯，中国和印度是心智未开的儿童，希腊是青年，罗马是成年，日耳曼基督教文明是最高峰。马克思继承了这种时间性，但把物质生产当作历史动力，“亚细亚生产方式”因为大规模灌溉产生的集权统治，导致社会过于稳定而缺乏发展动力。韦伯分析中国、印度的宗教，论证为什么“资本主义精神”只存在于新教国家。</p>
+<p>三个人，三种理论，但共享同一个结构，亚洲存在的意义，在于证明欧洲何以是欧洲。 亚洲是欧洲的“反题”（antithesis），专制对自由、停滞对进步、愚昧对文明。</p>
+<h3 class="marker">脱亚</h3>
+<p>1885年，福泽谕吉在《时事新报》发表《脱亚论》，说要与西洋文明国家共进退，拒绝与中国、朝鲜这样的“恶邻”为伍。但这篇文章发表后影响甚微，直到1933年才收录进全集，1950年代才被重新“发现”，1960年代才成为讨论焦点。</p>
+<p>为什么一篇被遗忘近百年的文章，会在二战后幽灵般苏醒？因为“脱亚”二字形象地概括了明治维新以来日本的某种心路历程，不是因为它“真实”描述了历史，而是因为它“有用”，可以服务于新的政治叙事。</p>
+<p>更关键的是，福泽谕吉写《脱亚论》时，先要承认自己是“亚洲人”，才能谈“脱亚”。而东亚人接受“亚洲”标签，恰恰是从这个时候开始的。1885年之前，没人说我们是东亚人，这个概念不存在于本地人的自我认知中。</p>
+<p>中国也一样。二战后，新中国把自己放在“亚非拉”民族解放的大框架下，“亚洲”不是地理的、文明的、种族的，而是政治的标签，象征第三世界革命。日本近代的“亚细亚主义”，以种族对抗、文明竞争为核心，早期曾激励过中国、朝鲜、印度的民族主义者，因为他们都需要一个反西方的框架来定义自己。</p>
+<h3 class="marker">天下</h3>
+<p>但“天下”不是我们今天理解的“领土”或“疆域”。宋念申引用大量史料指出，明朝的“天下”以理学为正统，周边政权（朝鲜、安南、琉球）不同程度地承认差序格局，在<span class="anchor">朝贡</span>制度下从事多边交往和贸易。但日本游离于这个体系之外，保持着政教制度的独特性。朝鲜奉明朝为上国，使用明朝正朔，引入中原典章制度，但在某些时候，朝鲜觉得自己才是中华文明的真正代表，只是体量稍小。</p>
+<p>“天下”不是一个固定的地理边界，而是一张关系网，中心与边缘的相对位置，取决于谁承认谁、谁向谁朝贡、谁使用谁的历法。它不是“民族国家”那种“非此即彼”的归属，而是“差序格局”，远近亲疏，各安其位。</p>
+<p>“大清”（daicing gurun）这个国号本身，就是满语的战士之国，同时被汉臣解释为“宽温仁圣”，同一个词，在不同语言中承载着不同的政治想象。</p>
+<h3 class="marker">主权</h3>
+<p>19世纪，欧洲殖民势力扩张，带来的不只是枪炮和商品，还有一整套认知框架，民族国家、主权边界、线性进步史观。这套框架被包装成“科学”“理性”“现代”，而“天下”“朝贡”“差序格局”被贬为前现代“封建”“落后”。</p>
+<p>但这里有一个悖论，欧洲人自己并不是一开始就用民族国家来理解世界的。罗马帝国、神圣罗马帝国、哈布斯堡王朝，这些都不是“民族国家”。民族国家是近代西欧的产物，是在和殖民地社会的碰撞中逐渐塑造的。它“吸纳了其他地区的经验，只不过最终还是要为霸权服务”。</p>
+<p>基岩：“东亚”这个概念之所以成立，是因为“民族国家”这个概念先被确立了。而“民族国家”之所以被确立，是因为殖民现代性把它包装成了唯一合理的组织形式。这不是一个历史事实，而是一个政治行动，一个持续了四百年的、不断自我强化的政治行动。</p>
+<p>宋念申引用美国历史学家濮德培（Peter C. Perdue）的研究，宗藩话语是一种“跨文化语言”，使用者有相当大的灵活性来为不同目的服务。</p>
+<p>但“朝贡体系”这个词，是19世纪西方学者（如费正清）为了理解东亚国际关系而发明的分析框架。它把灵活多变、充满博弈的实践，压缩成了一个“制度”，有规则、有等级、有中心。这个框架方便了西方学者的理解，但也遮蔽了历史的复杂性。</p>
+<p>更关键的是：“朝贡体系”被用来和“条约体系”（威斯特伐利亚体系）对比，前者被定义为前现代，后者为“现代”。这种对比本身就是欧洲中心主义的，它预设了现代=西方，而东亚只有“接受”或“拒绝”两种选择。宋念申的整部书都在挑战这个预设。</p>
+<p>福泽谕吉的“脱亚”与冈仓天心的亚洲是一体（The Awakening of Asia）看似针锋相对，实则共享同一个前提：“亚洲”是一个有意义的分类。20世纪初，日本同时存在两种声音，一种要抛弃亚洲，一种要领导亚洲，它们看似对立，实则共享同一个概念框架。</p>
+<p>更深层的原因是，日本在明治维新后迅速工业化，成为东亚唯一成功现代化的国家。这种“成功”带来了两种心理，一是我们不再是亚洲人了（脱亚），二是我们有责任带领亚洲对抗西方（兴亚）。两种心理都源于同一个焦虑，如何定位自己在世界中的位置？</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<p class="lead">一个掮客身上的东亚。</p>
+<p>1592年，<span class="anchor">丰臣秀吉</span>十五万大军跨过对马海峡，朝鲜君臣一路北逃，向明朝求救。万历皇帝终于确认日本意在中原，派兵渡江援朝。但第一批明军在平壤吃了败仗，辽东铁骑完败于日本鸟铳。朝廷需要一个能和日本人谈判的人。</p>
+<p>这个人出身嘉兴市井，早年往来日本，会日语，人到暮年，没什么正经功名。兵部尚书石星请他出山，他答应了。从此，这个六十多岁的老混混，在东亚最宏大的历史舞台上，开始了他最荒诞的表演。</p>
+<p>他先去了日本军营。小西行长是日军先锋，正为补给发愁。<span class="anchor">沈惟敬</span>对他说，明朝愿意谈判，条件是你们退出汉城。小西行长同意了，不是因为信任这个老头，而是因为再打下去，他的军队就要饿死在朝鲜的冬天里。沈惟敬回到明朝军营，说日本人愿意投降，请求册封。明军统帅李如松将信将疑，但沈惟敬确实让日军退出了汉城，归还了汉江以南诸道，释放了朝鲜人质。</p>
+<p>但问题才刚刚开始。丰臣秀吉根本不想投降，他要的是明朝割让朝鲜南部四道，并且派公主和亲。沈惟敬知道这些条件明朝绝不会接受，于是他做了一个决定，伪造文书。他把丰臣的苛刻条件改成“请降求封”，把明朝的册封诏书说成是天朝恩准。他带着伪造的文书去了日本，丰臣秀吉以为明朝来乞和了，高高兴兴接受了册封，然后发现被骗，大怒，驱逐沈惟敬回朝鲜。</p>
+<p>沈惟敬回到朝鲜，又伪造了丰臣的谢恩状，送回北京。万历皇帝以为天下太平，准备班师。直到丰臣秀吉第二次出兵，谎言才被戳破。沈惟敬被捉拿归案，问斩。</p>
+<p>三国的史书都把他写成反派。中国的《明史》说他“欺君罔上”，朝鲜的《惩毖录》说他“以媾和为名，故不为我国所喜”，日本的史料干脆不提他，一个骗子，不值得记载。</p>
+<p>答案藏在沈惟敬写给朝鲜高官金命元的“自辩书”里。他说，朝鲜官员对他“前恭后倨”，需要他的时候“涕泣叩头”，事情办成了就“小邦君臣责任也，老爷不须挂意”。他成功劝服小西行长后，问朝鲜官员如何善后，对方回答得很有气魄。可一旦日本再次发兵，这些官员“只有号泣阙下之一策”。</p>
+<p>他不知道的是，“文章”和“功业”从来就不符合。文章是认知、叙述、阐释，是我们用来理解世界的故事。功业是现实、操作、博弈，是我们真正在做的事情。两者之间的裂缝，是政治永恒的常态。沈惟敬之所以能在裂缝中游刃有余，是因为他比那些满口仁义道德的官员更清楚，宗藩体制的话语框架下，具体实践有很大的回旋余地。</p>
+<p>但翻译者的命运从来都是悲剧。当谎言被戳破，三国都需要一个替罪羊。沈惟敬就是那个被牺牲的人，不是因为他说了谎，而是因为他暴露了“文章”和“功业”之间的裂缝。这个裂缝不能被人看见，因为看见它，就意味着整个宗藩体制的合法性都要动摇。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>我的看法</h1>
+<p class="lead">信服的和遗漏的。</p>
+<p>第一，个体命运的缺失。 全书是结构视角，个体在历史洪流中的挣扎、选择、痛苦，被有意淡化。1592年朝鲜战争中，一个普通农民经历了什么？一个被掳到日本的朝鲜工匠后来怎样了？这些故事在宋念申的框架里没有位置。这不是缺点，是选择，但如果你想理解历史如何影响普通人，这本书给不了。</p>
+<p>第二，东南亚、南亚、中亚的缺席。 宋念申谈“全球史”时，东亚仍是中心。16世纪的东南亚（马六甲、暹罗、缅甸）在全球贸易中的角色，南亚（印度次大陆）对东亚思想的影响，中亚（丝绸之路）作为连接欧亚的通道，这些在书中只是背景。如果“东亚现代”真的是全球现代的一部分，那么其他区域不应该只是配角。</p>
+<p>第四，环境史的缺席。 16-17世纪的小冰期对东亚农业的影响、白银贸易对南美矿山生态的破坏、日本森林砍伐与建筑需求的关系，这些“物质性”的历史，在概念分析的框架中被边缘化了。</p>
+<p>我们今天的联合国、WTO、国际法院，这些“文章”和实际的政治博弈之间，裂缝有多大？想想伊拉克战争，联合国没有授权，但美国打了。想想气候变化，各国签署了协议，但排放量继续上升。想想南海争端，国际法说一套，军舰做一套。<span class="anchor">沈惟敬</span>如果在今天，大概会在联合国做翻译，或者在国际投行做并购顾问，同样的技能，同样的裂缝，同样的命运。</p>
+<p>宋念申说，历史叙述不可能摆脱现实政治的影响；或者干脆说，再貌似客观的历史叙述，本身也是有政治性的。沈惟敬的故事就是一个完美的例证，三国的史书都在用同一个事件来建构不同的身份认同，而沈惟敬这个不和谐音符必须被消音，才能让叙事保持连贯。</p>
+<p>宋念申的整部书，都在追问这个选择过程是如何工作的。“东亚”这个概念是怎么被选中的？“中国”“日本”“朝鲜”这些标签是怎么被赋予特定含义的？为什么同一个战争，三国选择了完全不同的记忆？</p>
+<p>宋念申的书没有给出解决方案。它只是展示，裂缝存在，而且永远存在。任何试图消灭裂缝的努力，无论是用“民族国家”的统一叙事，还是用“全球化”的同质化梦想，都是在重复沈惟敬的悲剧，用更大的谎言来掩盖更小的裂缝。</p>
+<p>也许，唯一诚实的态度是承认裂缝的存在，然后在裂缝中继续工作。就像沈惟敬在宗藩体制的裂缝中翻译了三国的需求，就像<span class="anchor">利玛窦</span>在儒耶之间的裂缝中翻译了两种世界观，就像宋念申在“中国中心”和“欧洲中心”之间的裂缝中，翻译了一种新的“东亚”视角。</p>
+<div class="facts-boundary"><h3>事实边界</h3><p>1. 本篇由 2026-07-14 旧稿删并改写而成，引语和数字在中文电子版里检索过。</p><p>2. {note}“我的看法”是解读者的判断。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《发现东亚》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%8F%91%E7%8E%B0%E4%B8%9C%E4%BA%9A#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
