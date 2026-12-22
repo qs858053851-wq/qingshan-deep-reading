@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>如何有效阅读一本书 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   如何有效阅读一本书";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%A6%82%E4%BD%95%E6%9C%89%E6%95%88%E9%98%85%E8%AF%BB%E4%B8%80%E6%9C%AC%E4%B9%A6#catalogue" title="把《如何有效阅读一本书》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+
+<div class="cover">
+  <div>
+    <div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div>
+    <div class="cover-title">如何有效阅读一本书</div>
+    <p class="cover-sub">一本不分类的笔记本，把读书改造成一条有出口的流水线</p>
+  </div>
+  <div class="cover-meta">
+    <p><strong>著者</strong>奥野宣之</p>
+    <p><strong>译者与版本</strong>张晶晶｜江西人民出版社｜2016年1月｜ISBN 978-7-210-08297-2</p>
+    <p><strong>解读</strong>青山 · 深度阅读 · 2026-12-22 修订</p>
+  </div>
+</div>
+
+<div class="toc">
+  <h2>目 录</h2>
+  <div class="toc-list">
+    <a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">五个步骤、一本笔记本，读书从一次性行为变成可管理的流程</span></a>
+    <a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">笔记真正改变的，是读书前、读书中和读完之后的姿态。</span></a>
+    <a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">三处细读：盖章的卡片、两首辞世诗、一条从摘抄长出的评论。</span></a>
+    <a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 追问这本书</span><span class="toc-desc">从一元化与索引的矛盾问到手写与拍照之争，再问这套方法今天还剩下多少效力。</span></a>
+  </div>
+</div>
+
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<div class="primer">
+<p><strong>三十秒版本</strong>　作者把读书拆成选书、购书、读书、记录、活用五步，用一本不分类、按时间顺序记的笔记本把它们串起来。清单决定读什么，三枚书签分三次筛出重点，摘抄与评论交替写进笔记，最后靠重读和索引让笔记随时可用。</p>
+<p><strong>读法</strong>　适合读了不少书却说不清收获、想给读书定个流程的人；不适合想找速读技巧，或指望读完就记住全书的人。第一次读可以从第三章入手，那是全书方法的核心；第二章讲购书清单与报纸书评，可按需翻看；第五章的19个技巧与附录的26款文具属于生活习惯与工具偏好，快读即可。书中讨论的是日本出版环境，清单上的单行本、丛书、新书记号与序列号，以及各报书评委员会的选书倾向，都以此为准。</p>
+</div>
+<table class="cast">
+<tr><th>概念</th><th>白话</th></tr>
+<tr><td>信息一元化</td><td>与读书有关的东西全记进同一本笔记本，不分类、不设分册。</td></tr>
+<tr><td>购书清单</td><td>写下书名、作者、出版社三项，去书店照着找、照着确认。</td></tr>
+<tr><td>三枚书签</td><td>通读、重读、标记三道程序中断时各夹一枚，标明进度。</td></tr>
+<tr><td>葱鲔火锅式笔记</td><td>○后面抄原文，☆后面写自己的话，两者交替出现。</td></tr>
+<tr><td>枢纽书</td><td>能不断引出其他书的书，以它为起点扩大读书范围。</td></tr>
+</table>
+<div class="lead">这本书的骨架是一条流水线，五个工位由一本笔记本串起来。每一步都配一件具体工具，按顺序走一遍，就能看清这本笔记本在读书里到底做了什么。</div>
+<h3 class="marker">「读过」不算读过</h3>
+<p>前言开头作者连问四个问题。这本书讲了什么内容？你最喜欢书的哪一部分？这本书对你有什么影响？它的优点又在哪里？他说多数人答不上来，而最常见的自我安慰是“100%的内容只要记得住1%或2%就好了”。他不接受这个说法，理由是“人类是健忘的生物，就连昨天吃过的饭都需要认真回忆才能想起来”。他拿拍照和抄写比过效率，说花三十分钟抄一篇文章，比用手机一分钟拍下三十本书的信息更有效率。</p>
+<p>他把目标改写成一句话：“读完每一本书，都能有扎实的收获。”紧接着说，一个月读很多书、读一本书只用几十分钟这样的能力，在这个目标前都是苍白无力的。这句判断给全书划了边界，后面所有工具都不为提高阅读量，只为一本书留下痕迹。</p>
+<p>完全版的开头有一段对比。用智能手机拍照，花三十分钟能保存三十本书的信息；把一篇文章抄在笔记本上，也要三十分钟。作者说前者不如后者有效率，因为抄写时“某段文章、某个词、作者的语气和思想等等，都会随着抄写时的身体感觉被深深地刻印在头脑和身体里”。他承认这想法可能显得过时，但认为单就“写读书笔记的效果”来讲，结论毋庸置疑。全书后面主张手写、主张摘抄，依据都在这里。</p>
+<h3 class="marker">一本笔记本装下整条流水线</h3>
+<p>作者先列出四种笔记，随想笔记、购书清单、剪报、笔记，然后主张四样全记进同一本笔记本，不设分册。他给这种做法取名<span class="anchor">信息一元化</span>。理由是找东西靠不靠得住，取决于东西是不是都放在同一处，分类分得细不细帮不上忙。他用钱包和纸箱打比方，三四个钱包再认真整理也会想不起医保卡在哪个，一个钱包塞满杂物，倒在桌上一件件看总能找到。结论写得很硬：“只要在这里找，就一定能找到；在这里找不到的话，那就是没有。”</p>
+<p>接着他把读书拆成五步，选书、购书、读书、记录、活用。一般人的读书只有购书、读书、归档三步。五步里只有“读书”这一步基本不用笔记本，因为边读边记不现实，只需要折角或留记号。这一步把读书从一次性行为改成可分段管理的流程，后面每章各管一个工位。</p>
+<p>一元化还配了五条操作，可以写任何内容，按时间顺序写，每篇开头写日期，用速记略记，可以粘贴。日期统一成六位数列，例如“080722”表示2008年7月22日；略记的典型例子是把外务省缩写成GMS。</p>
+<h3 class="marker">先决定读什么</h3>
+<p>第二章处理选书和购书，工具是购书清单，只要三项，书名、作者名、出版社名。有这三项就能在书店实现<span class="anchor">指名购买</span>，翻开目标书，决定要不要买。</p>
+<p>作者说列清单有两个理由。一是培养目的意识，“所谓读书的动机或目的性，就好比照片的‘焦点’”，同一本书抱着不同目的读，效果不同。二是清单是“为了促进主观购书的矫正装置”，能挡掉冲动购买，对畅销书尤其要问一句为什么非读不可。他也承认清单会越列越长，所以偶尔要“大刀阔斧地对清单进行缩减”。</p>
+<p>线索从哪里来。他主张先用“被动声呐”接收，电视、聊天、街上的见闻都先写进随想笔记，日后再去查书名。实体店与网购也有分工，内容已知的书才在网上买，完全陌生的作者和书名要去店里看实物。在实体店买书的经过会被记进“自己与那本书的故事”。</p>
+<p>还有一个渠道叫<span class="anchor">枢纽书</span>，指能不断引出其他书的书。作者更信书里推荐的书，理由是广告是出版社的宣传工具，书评的首要目的是登载在刊物上，两者都有夸张，而作家在书里介绍的书已经过筛选。他也讲报纸书评，各报书评委员会成员不同，选书倾向不同，纸质适合熟读，网络不适合。</p>
+<h3 class="marker">为了写笔记而读书</h3>
+<p>第三章是全书的中心。作者先把门槛降到最低，一句话也算笔记。他给的例子是2013年8月5日读完一本书，只写下一句“这本书比我想象中有意思”。能坚持下去比写得漂亮重要。他引法国文学专家鹿岛茂的话，说“图书都是有重点的，没有必要从头到尾详读”。</p>
+<p>真正的翻转在这里。以写笔记为前提，读书的重心从“因为读了书而写读书笔记”变成“为了写读书笔记而读书”。因为要挑出值得抄的段落，读的时候会主动找“打动人心的内容”，也会不由自主地重读几遍。作者因此允许跳读，“积极地‘跳读’和‘速读’，保持张弛有度的节奏，可以把更多精力集中在好书的精华内容上”。跳读在这里是筛选的一环，服务于摘抄，这一点容易被读成速读术。</p>
+<p>在书上做记号分三步。通读时把觉得有价值的那一页折角；读完再读折角的页，仍觉得好就把另一个角也折上；第三次读折起两角的页，仍值得读才画线。厚书或有难度的书，三道程序可以分开进行，中断处用书签标记，于是有了三枚书签，<span class="anchor">通读书签、重读书签、标记书签</span>。三枚都夹进书里，就可以开始写笔记。作者说这样读书时不必握着笔，读书归读书，做记号归做记号。</p>
+<h3 class="marker">摘抄与评论交替写</h3>
+<p>写笔记先写三项，日期、书名、作者名。想记得更深，再加两项，摘抄和评论。作者给这套格式取名<span class="anchor">葱鲔火锅式</span>笔记，因为摘抄和评论放在一起，像葱段金枪鱼火锅里鱼肉和大葱的关系。具体格式是○后面抄原文，☆后面写自己的话，两者交替。</p>
+<p>他给的例子是这样的，○后面写“自杀者中有三分之二是因为抑郁。”并标上页码，接着☆后面写“作者说，世界上的自杀者比在战争中死去的人还要多。”两条规则都简单。摘抄“不要省略，要保持原汁原味”，评论可以很简陋，“写几句‘好棒！’‘什么？！’也未尝不可”。交替书写是为了趁印象还鲜明写下感想，免得抄完再回头已经忘了当时的反应。同样的原则也用在复印粘贴上，他贴的是三岛由纪夫与文艺评论家福田恒存关于死亡的对谈那一页，因为那一页最贴近书的主旨。</p>
+<p>选哪一段抄，标准在读者这一侧。“一定要摘抄让自己心动的语句”，客观重要但没有共鸣的段落不抄，那种内容看目录和前言就够了。作者还提醒，让人觉得“理应如此”的段落不值得抄，让人认识发生动摇的才值得。</p>
+<p>另有两种贴出来的笔记。剪报式把书腰、信息卡片、书签、宣传单，甚至旅途中买书留下的票根贴进笔记。复印粘贴只挑最贴近主旨的一页，他举三岛由纪夫的随笔集《为了年轻的武士们》，做了十几处标记，最后只贴一页与福田恒存关于死亡的对谈。他引叔本华《论读书》里的话，说读书如果只为模仿别人的想法，就是思想上的懒惰。○与☆的分工，就是把借来的和自己的想法分开存。</p>
+<h3 class="marker">放一放，再重读</h3>
+<p>第三章末尾给了两条时间上的建议。读完的书先放在桌上，过一段时间再写笔记，因为“读完一本书的时间越长，在读书中产生的感情变化就会越模糊”，原来画出十处以上，一段时间后缩成两三处，写笔记的时间从一小时以上降到十五分钟。再一条是规定自己每周做一次笔记，免得书堆太多。他还说做好笔记以后没有保存原书的必要，这句话后面跟着一句独立成行的话，“读书体验比书本身更重要。”</p>
+<p>第四章讲活用，先给重读定了几条规矩。场景要固定，作者把时间定在晚饭后到睡前，大约19点到21点。频率要量化，一周一次或三天一次。写的时候就要想好日后怎么读，贴点复印件，用喜欢的钢笔。</p>
+<p>重读的收益他举了自己的例子。2013年1月他读完捷克作家卡雷尔·恰佩克的《各种各样的人》，把《美国派》那篇多达九页的全文抄了下来，当时只对故事里那个盖房子的恰佩克写了一句“有意思”。那座古典风格的房子因为瓦匠和木工罢工、热衷聊天、大中午去喝啤酒，花了两年才建成。后来重读，他读到“这两种生活方式恐怕都是在浪费时间，但都没有浪费自己的人生”，才写下“浪费时间不算什么，但请不要浪费人生。”摘抄在前，理解在后，中间隔着时间。</p>
+<p>输出和检索是第四章的后半。写博客书评时，○摘抄放进双引号，其余是☆评论稍加修改，除了首尾两段，正文基本由笔记拼成。解决个人烦恼的办法是选三本同主题的书，让它们互相辩论，最后由自己判断。创意来自既有信息的重组，他引美国广告大师詹姆斯·韦伯·扬的话，“所谓创意，只是把原有的元素重新组合而已。”</p>
+<p>检索靠三层，便利贴标参考过的页，扉页写目录加色块或纸胶带做标签，电脑里做索引，每条六项，笔记本编号、阅读日期、笔记类型、书名、作者、出版社。他把约200本笔记编成几百行文字。他也对“书读百遍，其义自见”提出疑问，现在大部分书用白话文写成，重读可以按需要选择。</p>
+<h3 class="marker">十九个技巧与第三要素</h3>
+<p>第五章的19条技巧多是把方法落进日常，比如多用参考书、订阅杂志、逛旧书店、把没读完的书堆成一字板书架、把名著放在枕边等它变有趣、常带三本书、杂志边撕边读、准备一支想珍藏的钢笔、把名言贴在显眼处。其中两条和做笔记直接相关，一条是用<span class="anchor">独创版权页</span>记下购书店铺、购买日期、阅读结束日期、标记结束日期、制作笔记日期；另一条是书架分区，其中一块叫“爱读之书一角”，只放作者眼里超一流的书。</p>
+<p>附录列了26款文具。推荐国誉Campus笔记本时，作者补了一句，成本与采购难易度都不容忽视，按自己常用提包的大小挑就行。后记把落点说清：“那不如让‘笔记本’成为读书的第三要素。”书与自己之外多出一个中介，多出“笔记本与自己”“笔记本与书”两种联系。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">这本书反复追问的是，怎样读，才能让一本书在合上之后还留下能拿出来用的东西。作者把答案压在一本笔记本上，而笔记本真正改动的地方，是读书前、读书中和读完之后的三次姿态。</div>
+<h3 class="marker">问题从“读过”开始</h3>
+<p>这个问题换了个方向。作者关心的问题从读了多少本，变成一本书有没有在读者身上留下可检查的成果，说不说得清它讲了什么，说不说得清它改变了自己什么。我把它读成一次考题的重设，考的是几个月后还能不能把这本书重新拿出来用。全书反复追问的就是这一句，后面每一件工具都要通过这场考试。</p>
+<p>这个目标把速读、多读放到了次要位置，也解释了全书为什么围着笔记本转。写下来的东西可以离开当时的脑子，过些日子再被翻出来；只靠眼睛过一遍，作者的说法是“只是这样读过，就等于没有读过”。后面所有工具都在回答同一个问题，怎样让一本书留下痕迹。</p>
+<h3 class="marker">买书之前，姿态已经变了</h3>
+<p>第一处变化发生在选书。购书清单只记书名、作者名、出版社名三项，作用叫“指名购买”。作者说这是为了培养目的意识，并把读书的动机比作照片的“焦点”：“即使拍摄同样的场景，聚焦于面前的花朵和聚焦于远处的建筑，得到的效果完全不同。”清单还被他称为“为了促进主观购书的矫正装置”，用来挡住冲动购买。</p>
+<p>这一步的深意在于把“为什么要读这本书”提前问出来。带着理由进书店，读的时候才知道哪里该用力。作者举过例子，为回复上司而读的书，浏览一遍能交差即可；为解决自己一直烦恼的问题而读的书，就值得多花时间。选书的姿态改了，读书的姿态跟着改。</p>
+<p>这些信息能接得上，靠的是第一章的容器。所有与读书有关的东西进同一本笔记本，不设分册，作者给出的保证是“<span class="anchor">只要在这里找，就一定能找到；在这里找不到的话，那就是没有。</span>”容器唯一，选书、阅读、重读才连成一条线。</p>
+<h3 class="marker">读的时候，已经在为写做准备</h3>
+<p>第二处变化落在阅读本身。作者说读书的重心变成了“<span class="anchor">为了写读书笔记而读书</span>”。要写，读的时候就必然带着挑选的眼睛。读不懂的地方会多停一会儿，没兴趣的地方可以直接越过，一本书读几遍、在哪里停下，都由最后要抄的那一页决定。跳读和速读在这里不算偷懒，它们是筛选的一环，把时间让给值得抄的段落。读的姿态被写的要求重新安排，这是全书最要紧的一次因果倒转。</p>
+<p>筛选靠三道程序和三枚书签，摘抄与评论靠○与☆分开。更关键的是选段标准，作者说“<span class="anchor">一定要摘抄让自己心动的语句</span>”，客观重要但没有共鸣的段落不抄，那种内容看目录和前言就够了。标准放在读者这一侧，读书的着眼点就从作者要说的道理，转到哪一句真正打动了自己。这一步把读者自己的话写进笔记，日后写书评、解忧、做创意，都沿用这个分工。</p>
+<h3 class="marker">放一放，再拿出来用</h3>
+<p>第三处变化在读完以后。作者建议读完先放一段时间再写笔记，放置后仍然觉得好的才抄。时间在这里做了过滤器，当时觉得非抄不可的句子会减少，留下的更经得起回看。他几年前抄下九页《美国派》，当时只写“有意思”，重读时才读出“这两种生活方式恐怕都是在浪费时间，但都没有浪费自己的人生”，并写下“<span class="anchor">浪费时间不算什么，但请不要浪费人生。</span>”摘抄在前，理解在后，中间隔着时间。</p>
+<p>再往后是检索与输出。便利贴、扉页目录、色块标签和电脑索引，把约200本笔记编成几百行文字；博客书评的正文，除首尾两段，基本由○摘抄与☆评论改写而成；解决烦恼时选三本同主题的书互相辩论；创意来自既有信息的重组。笔记从保存过去，变成随时可调用的材料。</p>
+<p>作者明说的是读书要有扎实的收获、笔记要能坚持。我读出来的是，全书真正的主张在于，写笔记把读书从“读完就好”改成以输出为前提。这是一种读法。也正因为如此，他才说做好“葱鲔火锅式”笔记以后没有保存原书的必要，才在后记里让“笔记本”成为继“书”与“自己”之后的第三要素。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">方法书容易写成说明书，这本书有几处写出了方法的来路。一个关于坚持的场景，一次重读书评的意外，一段从摘抄长出来的评论，看清它们，就能明白一本笔记本怎样把读过变成可用。</div>
+<h3 class="marker">空白格与红印章</h3>
+<p>作者解释为什么很多人做不下去笔记时，讲了自己上小学的事。暑假清晨去公园做广播体操，可以在卡片上盖章。同一张纸片，盖满印章和留着空白，给人的感受完全两样。</p>
+<p>他写道：“我上小学时，街边的公园每年暑假都会组织做广播体操，只要早早起床去参加，就可以在卡片上盖一个印章。看到厚纸片上罗列的红色印章，心情就会一片晴朗。相反，如果纸片上全是空白格，就会感到很不愉快。印章虽小，却带来了很大的动力，这是无法用理论解释清楚的，或许是一种本能反应。而读书笔记也有同样的作用。”</p>
+<p>这段写法很朴素，先摆事实，再承认解释不了。红印章和空白格是同一张纸的两种状态，作者用它说明连续性本身就有力量。他接着说“读书笔记就像日记一样，一旦停止就很难恢复，如果搁置了很久，重新开始做笔记时就会产生强烈的抵触感”。办法也随之而来。用专门的本子，没时间就筛选摘抄或用标记代替，坐地铁时把感想写在便利贴上再贴进去。</p>
+<p>坚持靠的是让进度看得见，意志力排在后面。盖章的比喻之所以成立，是因为空白格会让人不愉快，笔记的空白页同样会提醒你停过多久。书要留下痕迹，前提是这套动作能持续。作者把“能坚持下去”放在“写得好”前面，就是出于这个原因。</p>
+<h3 class="marker">两首辞世诗</h3>
+<p>作者读冈仓天心的《茶之书》，把重点放在第四章“茶室”，边读边做摘抄和评论。读完以后，他翻回几个月前剪下的《读卖新闻》连载，那是齐藤写的书评，想看看别人怎么读这本书。</p>
+<p>齐藤写到日本茶道宗师千利休切腹，引了一首辞世诗：“<span class="anchor">汝来吧，永世不朽之剑！见佛杀佛，见鬼杀鬼，汝将开辟出汝之道路。</span>”作者读到这里起了疑，因为他记得书里没有这样的句子。他重翻《茶之书》，找到的是另外两句：“人生七十，力围希咄，吾以此剑，祖佛共杀。”</p>
+<p>两首诗差别太大，一句像战歌，一句像自嘲。作者去查，发现《茶之书》用英语写成，齐藤参考的是讲谈社学术文库版，自己读的是岩波文库版。他又翻岩波文库版的解说，知道“力围希咄”是感叹词，相当于“哎呀”或“怎么回事”，于是两种译法都说得通，反而让他想再读一遍讲谈社版。</p>
+<p>这段的写法值得看一眼。作者没有裁判哪一版译得对，先写自己记得书里没有这样一句，再把两首诗并排放着，让差别自己说话，结尾落在想再读一遍讲谈社版这个动作上。整段由一次起疑推进，到查证，到承认两种译法都说得通，疑问被交回给下一次阅读。这正是笔记与书评的分工，重读书评后他写下通过书评“脱离了我习惯的角度，看到了完全不同的一本《茶之书》”，一次阅读分成两份，一份是自己读到的，一份是另一个人读到的。笔记保存的不只是摘抄，它把一次阅读放回时间里。</p>
+<h3 class="marker">从一句摘抄长出的评论</h3>
+<p>作者读山崎元的《上两年班就辞职》，在笔记本里抄下一段关于次贷危机的话，然后写自己的评论。</p>
+<p>“○正如2007年浮上水面的“次贷危机”造成了海外大型证券公司市场信用急剧下降，如果在功利主义的驱使下出现了不正之风，造成的后果大多很严重。<span class="anchor">功利主义就是一种放大风险的装置。</span>（P47）”</p>
+<p>他接着写：“☆既然不管损失10亿日元还是100亿日元，横竖都是死， 身为上班族的投资者会选择赌成功后报酬多的，也就是100亿日元的那个选项。所以功利主义是诱发赌博经济的起因。”</p>
+<p>作者自己说，这条评论只是“现学现卖”，把书里的意思换了个说法。他没有停在这里，又写了一条：“☆日本泡沫经济崩溃后也引发了亚洲的通货膨胀和美国等多国的泡沫经济现象。这样看来，难道功利主义不止会招致危机，还会制造泡沫吗？”</p>
+<p>两条评论的差别在于，第一条仍在解释作者，第二条开始追问作者没有回答的事。他把“放大风险的装置”往前推了一步，问它是否也会制造泡沫。作者引用叔本华《论读书》里的话：“如果你觉得读书就是为了模仿别人的想法，那么这是思想上的懒惰。请丢开书本自己思考。”他说不必做得那么决绝，但“自己当下的想法才是最重要的”。</p>
+<p>这也是○与☆必须分开的理由。摘抄保存作者的话，评论保存自己当时的话，两者放在一起，重读时能看见落差。书要变成能用的东西，靠的正是这一步，把借来的思考留在纸面上，再让自己的话接上去。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>追问这本书</h1>
+<div class="lead">方法书最经得起追问，因为它每一步都能拿去试。下面几个疑问都落在具体做法上，看这套笔记读书法哪里结实，哪里需要条件。</div>
+<h3 class="marker">一元化说不要分类，第四章又要扉页目录和索引，这两件事怎么并存？</h3>
+<p>一元化省掉分类，没有省掉定位，扉页目录、色块标签和电脑索引都是定位工具，两件事不打架。第一章给一元化的保证是“只要在这里找，就一定能找到”，靠的是容器唯一；第四章用便利贴、扉页目录和含六项的索引，靠的是位置可查。作者自己划了界，说“如果积累的读书笔记不满10本，用上面介绍的方法查找就足够了”，超过这个量才需要索引。边界在于一元化的成本随册数上涨，一年写上十几本，维护索引本身就是一份工作。最有力的反对读法是索引就是另一种分类。区别在于分类要求事前预测以后会找什么，索引只记录已经写在哪儿。</p>
+<h3 class="marker">作者说做好葱鲔火锅式笔记就没有保存原书的必要了，可他又讲书与笔记交叉使用，哪一句算数？</h3>
+<p>两句话都算数，笔记替得掉书的内容，替不掉书这个实物。他重读《茶之书》时，正因为岩波文库版与讲谈社学术文库版的译法不同，才要翻回原书核对，这是笔记给不了的；抄下九页《美国派》那次，靠笔记就够。第五章第18条把笔记的复印件夹回书里，说明他保留的是书和笔记彼此对照的关系。判断只在以文字为主的书上成立，图鉴、画册、靠版式说话的书，笔记替代不了。反对的看法会说“没有保存原书的必要”是过头话。它更像是处理旧书的许可，作者紧接着讲的是每年处理几次旧书、用笔记来减少藏书量。</p>
+<h3 class="marker">花三十分钟抄一篇文章，比一分钟拍下三十本书更有效率，这个结论今天还站得住吗？</h3>
+<p>结论成立，但作者给的理由要换掉。他把效率归到身体记忆上，自己也说“这些方法不依靠最新的脑科学”；起作用的是抄写逼你做筛选，拍照两样都没有。摘抄要挑“一定要摘抄让自己心动的语句”，还要写☆评论，一分钟存三十本省掉的正是这两步。他并不排斥数码，用亚马逊的“心愿单”做在线清单，用电脑编索引。边界很清楚，只求存档备查，拍照更快；要留下判断，慢就是功能。反对读法会追问手写是否真能加深记忆，这一点书上没有证据，作者给的是个人经验，不能替他升级成结论。</p>
+<h3 class="marker">书腰、票根、撕杂志、准备一支钢笔，19个技巧里这些算方法还是趣味？</h3>
+<p>它们是给坚持供能的装置，方法另有其物。作者讲暑假广播体操盖章时承认“这是无法用理论解释清楚的，或许是一种本能反应”，靠空白格的不愉快说明连续性有力量。卡波特削铅笔那条，作者说准备工序多是为了调动热情。真正管流程的是另外几条，未读完的书堆成一字板书架、去掉外封标记未读、书架分出爱读之书一角。边界是这些技巧长在日本出版形态上，书腰、双封（一层护封套着一层封面）、新书按出版社排架的序列号，换个地方就失效。反对读法认为这是拿趣味凑篇幅，作者在后记说仅供参考，自己的做法更有效也没关系。</p>
+<h3 class="marker">把读书改成以写笔记为前提，代价是什么？</h3>
+<p>代价是把一部分阅读让给了产出，作者自己留了退路。他允许跳读速读，摘抄标准放在读者一侧，损失有限；但《白鲸》他两年后才读得下去，名著那条写的是“等这本书变得有趣的那一天再读”，这种阅读不能以产出为前提。他把阿兰的《幸福散论》称作塑造自己的书，那是心灵支柱，不是素材。所以这套方法管的是想有收获的读书，消磨和陪伴型的阅读被它排除在外。反对读法会说读书本来就该有产出，回应是作者在后记里写“如果读者们觉得自己习惯的做法比作者介绍的有效也没关系”，这句话等于承认方法有适用范围。</p>
+<div class="closing-quote"><p>一本书真正读完，是在你重读笔记的那天。</p></div>
+<div class="facts-boundary"><p>书中引语、做法与数字均据江西人民出版社2016年版《如何有效阅读一本书》（奥野宣之著，张晶晶译）核对。</p><p>手写与拍照的对比、重读频率、文具选择均为作者个人经验，书中未提供对照数据。</p><p>第五章技巧与附录文具依赖日本出版与文具市场形态，转用于其他环境需另作判断。</p><p>完全版新增的技巧与活用案例出自作者自述，书末后记未逐年列出。</p></div>
+</div>
+
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《如何有效阅读一本书》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%A6%82%E4%BD%95%E6%9C%89%E6%95%88%E9%98%85%E8%AF%BB%E4%B8%80%E6%9C%AC%E4%B9%A6#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>

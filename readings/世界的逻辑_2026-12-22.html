@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>世界的逻辑 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   世界的逻辑";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E4%B8%96%E7%95%8C%E7%9A%84%E9%80%BB%E8%BE%91#catalogue" title="把《世界的逻辑》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+
+<div class="cover">
+  <div>
+    <div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div>
+    <div class="cover-title">世界的逻辑</div>
+    <p class="cover-sub">资本如何把危机推给别的时间和其他地方</p>
+  </div>
+  <div class="cover-meta">
+    <p><strong>著者</strong>大卫·哈维 著</p>
+    <p><strong>译者与版本</strong>周大昕 译｜中信出版社｜2017年6月｜ISBN 978-7-5086-6978-6</p>
+    <p><strong>解读</strong>青山 · 深度阅读 · 2026-12-22 修订</p>
+  </div>
+</div>
+
+<div class="toc">
+  <h2>目 录</h2>
+  <div class="toc-list">
+    <a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从中国的水泥到巴尔的摩的空房，再到蒙马特高地与房贷违约，一条资本积累的空间主线</span></a>
+    <a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">资本遇到过剩压力，为什么总要去改造空间，这套办法把代价推给了谁，它又在哪里失效。</span></a>
+    <a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">三处细读：圣心堂地下的空间重叠、超市货架上的时空压缩、纽约天际线与还债。</span></a>
+    <a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 追问这本书</span><span class="toc-desc">五问追到书的边界：中国算不算例外，空间论述是谁的，货币估值为何无解，城市权利要付什么代价，七个层面能不能当战略。</span></a>
+  </div>
+</div>
+
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<div class="primer"><p><strong>三十秒版本</strong>　地理学家哈维长期研究城市与资本，他从中国2011~2013年消耗66.51亿吨水泥发问，这样的建造为何发生，代价由谁承担。他的回答是，过剩资本会投入建成环境和地理扩张，把危机在时间上推后、在空间上转移，城市被反复重建，危机也反复回来。</p><p><strong>读法</strong>　适合想弄清城市、住房与资本关系的人，不适合想找投资或政策操作手册的读者。第一次读，从引言、第一章、第三章、第四章、第十章入手；第二章大半是对马克思文本的清理，第七章哲学成分最重，可以快读或先跳过；第八、十一章分别依赖英国文学与理论史背景。各章原为不同年代的文章，每章末尾的小结交代了写作年份和缘起。读时留意1871年巴黎公社与1971年公社百年纪念这两组年份不要混淆。</p></div>
+<table class="cast"><caption>读这本书要认得的几个词</caption><thead><tr><th>词</th><th>白话</th></tr></thead><tbody><tr><td>资本的第一循环</td><td>生产领域的投资：买劳动力与生产资料，卖出商品收回投资和利润。</td></tr><tr><td>资本的第二循环</td><td>流入建成环境和耐用消费品的资本，数额大、回收期长。</td></tr><tr><td>资本的第三循环</td><td>投在科技、教育、医疗以及治安军事上的开支。</td></tr><tr><td>时空办法</td><td>用时间推后和地理扩张来吸收过剩资本。</td></tr><tr><td>时空压缩</td><td>1970年代后生产、消费、金融与意象加速，改变了时间和空间的经验。</td></tr><tr><td>掠夺式积累</td><td>私有化、债务、知识产权与金融投机这类持续的掠夺。</td></tr><tr><td>城市权利</td><td>城市生产者对自己集体建造的城市提出的要求。</td></tr></tbody></table>
+<div class="lead">这本书由引言和十一章组成，各章原本是不同年代的文章。贯穿它们的是同一条线，资本遇到过剩压力，就把资金投向建筑、城市和远方，把危机推到别的时间、别的地方。下面按原书顺序，讲这条线经过的几处转折。</div>
+<h3 class="marker">一、从中国的水泥到巴尔的摩的空房</h3>
+<p>全书开篇先摆一个数字。据美国地质勘探局的测算，“中国在2011~2013年消耗了66.51亿吨水泥，竟超过美国在整个20世纪里44.05亿吨的水泥消费总量”。2008年美国消费萎缩，中国出口受挫，政府安排了6 000亿美元资金，要求银行为地方建设项目放贷，房地产与基础设施的固定资产投资一度占到GDP的一半左右。</p>
+<p>传导链的起点在美国。次贷让数百万家庭失去住房，美国消费者停止采购，中国的出口工厂订单下滑。哈维引国际货币基金组织与国际劳工组织的联合调研，危机在中国造成约300万人净失业，而政府当年创造了2 700万个就业岗位。</p>
+<p>案例摆到世界各地。西班牙在马德里南部的雷阿尔城修了新机场，投资额超过10亿欧元，没有飞机起降，运营公司在2015年破产拍卖时拿到的竞价是1万欧元。哈维说，这一切发生的理由只有一条，“资本积累再生产的要求”。</p>
+<p>第一章回到1969年的巴尔的摩。哈维刚到约翰·霍普金斯大学任教，参与了马丁·路德·金遇刺后城市骚乱相关的住房调查。他发现越是居住拥挤的地段，空置房越多，巴尔的摩有大概5 000套空置房，许多条件还不错；银行不愿给老城区的旧房放贷，理由是那块地迟早拆迁重建。他用马克思关于使用价值与交换价值的矛盾解释，同一间房，对房东是收入来源，对租客是遮风挡雨的居所。</p>
+<p>结论写得很直白，“市场机制是导致肮脏混乱城市面貌的元凶”，政策于是陷入两难。重新开发只是转移贫困，不开发则日渐衰败。恩格斯1872年的《论住宅问题》早已写明这一点。哈维说这一章的方法意义大于结论，城市问题不能在城市的政策里解决，要追问资本积累的机制。这篇1971年提交给美国地理学家协会会议的文章，当时有意隐瞒了理论来源。</p>
+<h3 class="marker">二、把空间写进马克思</h3>
+<p>第二章做的是文本工作。哈维指出，马克思资本积累理论里的地理维度长期被忽略，原因之一是马克思关于世界市场的写作零散，计划中的著作没有完成。他把《资本论》和《政治经济学批判大纲》里散落的段落收拢起来，运输业的产品是“售卖地点的变化”，远距离贸易要靠信用支撑。</p>
+<p>这些线索汇成一句话，“<span class="anchor">用时间消灭空间</span>”。哈维的解释是，这句话并不表示空间不重要，它提出的问题是空间要怎样被组织、建造和使用，才符合资本对流通时间的要求。运输和信用压缩时间，工厂和城市把人口与生产集中起来，两种趋势互相拉扯。</p>
+<p>矛盾落在固定资本上。道路、港口、厂房一旦建成，价值就钉在土地上，移动即毁。哈维引马克思的意思说，这样的地理风貌“既是过去资本主义发展的辉煌成果，也是阻止资金继续积累的牢笼”。他还记下马克思在对外贸易一节里的判断，比较富有的国家会剥削比较贫穷的国家，即便后者从交换中得到好处。</p>
+<p>这些零散论述被系统化后写进了1982年的《资本的限度》。空间由此进入资本积累的内部。</p>
+<h3 class="marker">三、过剩资本的三个出口</h3>
+<p>第三章给出全书的核心机制。资本的第一循环是生产，货币买劳动力和生产资料，产出商品，卖出后收回投资和利润。麻烦在于单个资本家各自行动，合起来会造成过度积累，表现为商品卖不掉、利润率下降、设备闲置、工人失业。</p>
+<p>哈维把生产和消费不在同一时期完成的假设放进来。固定资本和耐用消费品构成“<span class="anchor">资本的第二循环</span>”，其中很大一块是建筑环境。他写道，“一种可行但临时的方法就是将过剩资本投入到第二循环”。“可行但临时”四个字是全书的关键，办法本身会变成新的问题。</p>
+<p>个人资本家难以独自进入第二循环。这类投资数额大、回收期长、难以定价，建成之后又是所有人可用，所以要靠资本市场或国家来组织，并依靠信用体系先造出虚拟资本。第三循环投的是科技、教育、医疗，以及警察和军队这类约束劳动力的开支。</p>
+<p>按这套框架，危机分三类，局部危机、轮换危机、全球危机。他特别指出，建筑环境一旦吸收大量过剩资本，就为下一轮资产贬值埋下伏笔。</p>
+<h3 class="marker">四、蒙马特高地上的两座纪念碑</h3>
+<p>第四章是全书唯一的完整历史叙事，讲巴黎圣心堂。普法战争期间，法国天主教徒勒让提在普瓦捷起誓，若巴黎不落入普鲁士之手，就建一座供奉圣心耶稣的教堂。战后保守派推动全国捐款，1873年国民议会通过法律，宣布这座教堂属于公共设施，可以征地；1875年6月16日奠基，1919年才正式完工。</p>
+<p>选址在蒙马特高地，正好压着1871年巴黎公社最初的战场。普法战争法国战败，巴黎被围，市民组织国民自卫军。3月18日清晨，政府首脑梯也尔派兵进城收缴国民自卫军的大炮，士兵拒绝开枪，两名将军被民众拖到玫瑰街6号枪杀。3月28日公社宣布成立，5月的“流血周”里大约有2万~3万名公社社员被杀。</p>
+<p>圣心堂地下有一个耶稣工人堂，由天主教工人捐资修建，位置正是瓦尔兰牺牲之处。哈维点出这层重叠，“<span class="anchor">耶稣工人堂所在之处也正好是“受难者瓦尔兰”牺牲的地方</span>”，同一座建筑，上层纪念右翼的将军，地下供奉左翼的烈士。他还写到1971年2月，被警察驱散的示威者跑进圣心堂躲避，那是巴黎公社一百周年的纪念。</p>
+<p>建筑的命运一直摇摆。1882年众议院以261票对199票废除了1873年的法律，议案却因程序问题没有再提交；1897年拆除动议再被提出，最后以322票对196票否决。哈维用这座建筑说明，城市景观里存着阶级斗争的沉淀。</p>
+<h3 class="marker">五、时空压缩与企业主义城市</h3>
+<p>第五章讲1970年代之后的转变。福特模式靠大规模标准化生产、稳定的劳资关系和福利国家支撑，1973年的经济危机说明它难以为继。取而代之的是灵活积累，分包与外包、实时供货、小批量生产、电子化控制。生产周期缩短，交换和消费跟着加速，消费对象也从耐用品转向参观、观影、健身这类服务。</p>
+<p>哈维在这里给出一个反直觉的判断，“空间障碍的消失并不意味着空间重要性的下降”，接着补上“空间障碍越小，空间越重要”。资本越能流动，各地越要打造差异来吸引它。他把这种由速度、意象和金融构成的经验称为时空压缩，并认为马克思的商品生产理论稍加拓展就能解释意象的商品化。</p>
+<p>第六章讲城市治理的变化。1985年，七个发达资本主义国家八个大城市的学者、商人和官员在奥尔良开会，议题是城市衰退与财政困难。“自20世纪70年代初以来，从城市管理主义过渡到某种程度的企业主义还是持续和反复出现的主题”。巴尔的摩的转折点是1978年公投把一块公共土地交给私营开发商，后来建成港湾区。</p>
+<p>哈维归纳出四类竞争策略，争夺国际分工中的生产优势，经营消费空间，争夺金融、政府机构与信息这类控制功能，争夺中央政府的转移支付。后果是双面的，巴尔的摩旅游业从业人数从不足1 000人增至1.5万人，而1984年一份国会报告称它是美国“最破败”的城市。</p>
+<h3 class="marker">六、自然、地方与工人的忠诚</h3>
+<p>第七章处理环境。1970年地球日，哈维在巴尔的摩听了一天演讲，第二天在非裔居民常去的左岸爵士俱乐部，乐手们说美国最大的环境问题是总统尼克松。他把这种分歧当作起点，环境问题的定义本身就是政治斗争的场所。</p>
+<p>他先问自然能否用货币估值。可以做，但问题成串，货币本身不稳定，市场价格暴涨暴跌，生态系统的各部分不能简单相加，贴现率把未来的风险折成今天的收益，世代之间的公正也没有同一把尺子。他的结论是货币估值天生带有反生态的性质，但完全抛开货币也不现实。</p>
+<p>第二个问题是价值是否内在于自然。他举生育学文献把精子写成进取的探索者、把卵子写成被俘获的对象，又举达尔文的进化论带上人工育种和马尔萨斯人口论的成见。这些说法把社会上的等级投射到自然身上，可见所谓自然性质常是社会建构的产物。他主张用辩证法把社会与自然看作一个整体，城市本身就是一种生态系统。</p>
+<p>第八章从一座工厂讲起。1973年，牛津郡东部的考利汽车厂雇用了27 000名工人，牛津大学的雇员只有3 000人；到1993年，工人数降到5 000以下，大学雇员增至7 000人左右。1988年英国宇航公司收购罗孚后，工人发起保厂运动，哈维参与了研究项目，并与合作者海特在保住工厂还是另找出路上产生分歧。</p>
+<p>他借英国文化理论家雷蒙德·威廉斯的“斗争特殊主义”解释这种困境，地方斗争从具体利益出发，随后把自身经验普遍化为所有人的道路。威廉斯的小说《忠诚》把这个道理写成一场家庭冲突，母亲对着从剑桥回来的儿子怒吼“这根本就不美”。</p>
+<h3 class="marker">七、掠夺式积累与危机的城市根源</h3>
+<p>第九章把机制推到全球。哈维把用时间推后和地理扩张吸收过剩资本的做法叫“时空办法”，并指出1970年代以后扩大再生产越来越难，掠夺的比重随之上升。他说“原始积累”这个词不适合形容一个持续的过程，改用“<span class="anchor">掠夺式积累</span>”，其中包括私有化、债务、知识产权和金融投机。</p>
+<p>历史分期跟着调整。政治思想家阿伦特把1884~1945年以欧洲为中心的帝国主义称为资产阶级政治统治的第一阶段，哈维接着她的分期往下排，认为1945年之后是美国主导的第二阶段，1973年之后进入第三阶段，核心是华尔街与美国财政部。1997年亚洲金融危机中，对冲基金攻击泰铢与印尼盾，随后低价收购资产。</p>
+<p>第十章把这条线拉回房地产。哈维批评席勒2011年2月5日发表在《纽约时报》上的文章《房地产泡沫难得发生》，说把这场泡沫当成罕见事件是对资本主义历史的误读；他同样批评世界银行2009年发展报告主张放开土地与房地产市场管制。他给出的数字是美国住房抵押贷款余额约占GDP的40%，发展中国家不到10%。</p>
+<p>对中国，哈维给的是机制说明。“中国之所以能如此大无畏地推进城市化和基础设施投资，并在较短时期内彻底改变了中国国土内的空间地理面貌，在很大程度上要归功于中央政府对银行体系的有效控制”。他也写到土地征用、强制拆迁和北京十年间300万人的搬迁。章末，他把“<span class="anchor">城市权利</span>”提为口号，主张把城市看作剩余价值的生产场所。</p>
+<p>最后一章收束全书。哈维列出七个相互关联的活动层面，从技术和组织形式一直到对世界的思想观念，认为资本演化是它们协同演化的结果，没有哪一层居支配地位。这个结论挡住的是单因解释。没有哪一层能单独决定变革的时机和路径，所以替代政治只能在各层面之间同时发力，城市权利这样的诉求也要落到跨层面的联合上。</p>
+<p>这本书从水泥讲到教堂、工厂和房贷。十一章各自成篇，问的是同一件事，资本为了延续自己，反复改造时空。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">全书追的是同一个问题。资本遇到过剩压力，为什么总要去改造空间，这套办法能撑多久，代价又落在谁身上。顺着三个时刻看它怎样一步步加深，也看哈维自己给这套解释划的边界。</div>
+<p>资本卖不掉商品、闲置了产能、找不到有利可图的投资时，为什么会去修路、盖楼、造城？这种延续为什么总把账推到别的时间、别的地方？哈维把这个疑问放在引言最前面，从中国三年消耗的水泥问起，然后给出答案：“资本积累再生产的要求”。十一章的标题看上去互不相干，追的是同一条线。他自己说，这是“串联起本书各章的主旨，尽管各章标题看似毫无关联”。</p>
+<p>第一个时刻是19世纪的巴黎。奥斯曼的改造吸收了大量剩余资本和劳动力，宽阔的大道既便于资本流动，也便于军队调动。圣心堂建在蒙马特高地，压在1871年巴黎公社最初的战场上；哈维把公社与1971年公社百年纪念时示威者进入圣心堂并置，让一座建筑承载两段记忆。从这里可以读出哈维的一个基本主张，空间在哈维笔下是资本积累的产物和积极要素，远不止是资本活动的一块背景。他在第二章写得更干脆，“<span class="anchor">空间的生产也是生产力</span>”。</p>
+<p>第二个时刻在1970年代之后。福特模式靠大规模标准化生产和福利国家支撑，1973年的危机说明它难以为继，资本转向灵活积累，生产、交换、消费与金融一起加速。哈维在第五章给出一个反直觉的判断，“空间障碍的消失并不意味着空间重要性的下降”。资本越能流动，各地越要打造差异来吸引它，城市治理从管理主义转向企业主义，城市之间的竞争变成外部强制。到这一步，“用时间消灭空间”不再只是流通中的技术问题，它开始改写城市政治。</p>
+<p>第三个时刻是2008年。房地产与住房抵押贷款成为危机的策源地，发达国家的住房抵押贷款余额约占其GDP的40%，发展中国家不到10%。哈维批评席勒把这场泡沫说成罕见事件，也批评世界银行2009年发展报告还在主张放宽土地和房地产管制。他把中国的6 000亿美元刺激计划放进全球资本循环来看。出口受挫，政府命令银行放贷，大规模建设吸收过剩产能和失业人口。危机从一个地方被推到另一个地方，从一段时间被推到另一段时间，最后以更集中的形式回来。</p>
+<p>代价落在谁身上，是贯穿全书的另一面。贫民区在重新开发中被转移，断供和强制拍卖把住房从家庭手里夺走，土地征用与大规模搬迁把成本推给居民。恩格斯在1872年的《论住宅问题》里已经写过，“资本主义生产方式每夜用来禁锢我们的工人的这些传染病发源地、最可耻的洞穴和地窖，并不是在被消灭，而是在……被迁移！”哈维用“<span class="anchor">掠夺式积累</span>”替换“原始积累”，指私有化、债务、知识产权和金融投机这类持续发生的掠夺，它并未随资本主义初期一同结束。</p>
+<p>这套解释有边界，哈维自己划得很清楚。他把过剩资本流入建成环境称为“一种可行但临时的方法”，办法本身会变成新的问题。建成环境吸收大量过剩资本之后，又为下一轮资产贬值埋下伏笔。他在第三章小结承认这套框架“看上去过于简化，有待细化和发展（尤其是国家和信用的角色）”。对中国的分析，推荐序也提醒过，他对中国政府政策的理解未必准确。时空办法能说明危机为什么被推后、被转移，说明不了它何时以什么形式返回。</p>
+<p>问题于是回到引言最后那句追问，即是否应放弃制造这些过剩资本的体系。哈维把“<span class="anchor">城市权利</span>”提为动员口号，主张把城市看作剩余价值的生产场所，让参与城市生产和再生产的劳动者对城市拥有集体权利。他把巴黎公社更多理解为对城市权利的争取，这与传统评价有差异，推荐序点出了这一点。这是他给出的出口，能不能走通，他没有许诺。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">哈维最见功力的时候，是让一个具体场面替理论说话。圣心堂地下一间小堂、超市货架上一排啤酒、纽约天际线上反复出现的高楼，这三处都能看出他怎样把资本积累写进砖石和日常。</div>
+<h3 class="marker">圣心堂地下的一间小堂</h3>
+<p>圣心堂建在蒙马特高地上，游客进门先看到拱顶上的耶稣像，往下走才到地下。地下有一间耶稣工人堂，由信奉天主教的工人捐资修建。哈维写到这里，点出这间小堂的位置正好是装订工瓦尔兰被枪杀的地方。</p>
+<p>他写道：“但由于命运的变幻莫测，历史忽然有了充满讽刺意味的转折，耶稣工人堂所在之处也正好是“<span class="anchor">受难者瓦尔兰</span>”牺牲的地方，于是在这基督圣殿中，上面是为了纪念右翼势力牺牲的两位将军，地下却又在无意中供奉着左翼最著名的烈士。”</p>
+<p>字面说同一座建筑里，上层纪念镇压公社时被杀的两名将军，地下供奉被镇压的公社社员。底下的曲折在于捐款者的本意，勒让提把工人的捐献解释成对国际工人联合会的谴责，位置却由历史安排好了。哈维的写法是先写视线与地形，他写站在拉雪兹神父公墓的梯也尔墓前能望见圣心堂，站在公社社员墙前却看不到，两段记忆因此有了方向；写到地下小堂才让空间自己开口。城市景观由资本和权力造出，同时也把被压下去的记忆固定在原地。</p>
+<h3 class="marker">超市货架上的时空压缩</h3>
+<p>讲时空压缩时，哈维从卫星通信和集装箱一路写到超市货架。他记下两个年份。1970年，美国大城市只有少数几家专营食品店才能买到法国奶酪；巴尔的摩的啤酒货架上只有一个本地品牌。二十多年后，货架上摆着密尔沃基和丹佛的地区品牌、加拿大和墨西哥啤酒，再往后是欧洲、澳大利亚、中国和波兰的啤酒。</p>
+<p>他接着说，以前颇为奇特的食品如今在货架上随处可见，以前价格相对低廉的本地美食反倒变贵，因为许多本地产品也被拉进了长途贸易。</p>
+<p>字面在说食品的品种和价格变了。底下是运输与信用压缩了流通时间，商品从远处来，本地产品也被拉进长途贸易。写法上，哈维把“用时间消灭空间”放进一串能在超市里核对的例子里，不用数字，用清单，再补一层英国超市里的肯尼亚扁豆、加利福尼亚芹菜和牛油果、北非土豆。资本为了缩短周转时间而改写地理，改写的证据就在餐桌上；空间障碍越小，地方差异越要被重新利用。</p>
+<h3 class="marker">天际线为什么会先起来</h3>
+<p>2008年危机前，美国西南部和佛罗里达的房价在涨，住房抵押贷款被证券化卖给投资者。哈维引戈茨曼和纽曼对20世纪20年代的研究，他们画出纽约高层建筑施工的变化图，1929年、1973年、1987年和2000年前都出现热潮。20世纪20年代佛罗里达的建筑许可证价值在1919~1925年暴涨了8 000%，全国房产估值同期增长约400%。</p>
+<p>哈维写道：“<span class="anchor">金融市场的乐观精神能让建筑立起来，却不能让建筑还债。</span>”</p>
+<p>字面说的是融资能开工，还债要靠租金和收入。底下是虚拟资本，土地价值来自对未来租金的预期，信用把未来收入折成今天的资本，建筑周期与信贷周期叠在一起。写法上，哈维把一张施工图和几个危机年份并置，让同一座天际线反复出现；他还点出纽约帝国大厦在1931年5月1日开业，距股灾两年，距房地产泡沫破灭三年多。过剩资本固定在建筑里，等价值无法实现就以贬值收场，危机因此从城市里长出来。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>追问这本书</h1>
+<div class="lead">这一部分把书里几处没说完的地方问到底。中国案例算不算例外，哈维从马克思那里拿走了多少，环境章的悖论为什么停在无解，城市权利要付出什么代价，七个活动层面能不能撑起一份政治战略。</div>
+<h3 class="marker">他把中国写成挽救世界经济的国家，为什么又说中国这种城镇化方式不可取？</h3>
+<p>哈维从未把中国当成例外，他给的是机制说明，态度本来就有两面。引言里他写“2008年之后，中国在挽救全球资本主义体系方面居功至伟”，第十章把原因落在“中央政府对银行体系的有效控制”，同一篇引言里又说“窃以为，中国这种城镇化的方式并不可取”。两句放在一起读像矛盾，其实是同一个判断的两面，能救是因为国家能命令银行放贷，不可取是因为代价落在土地征用和搬迁上。他还写到2015年风险达到顶点，而书里没有后续数据来验证这个时点，推荐序也提醒“对于中国政府政策的理解未必准确”。机制部分站得住，时点判断站不住。如果他判断错的是时间而不是方向，这套框架仍然有效。</p>
+<h3 class="marker">第二章那些从马克思旁注和插曲里整理出的空间论述，究竟是马克思的，还是哈维自己的？</h3>
+<p>这是哈维自己的体系，他只是把马克思散落的论述当作许可。第二章末尾他自己交代，把这些论述综合起来时，还天真地以为主流马克思主义政治经济学学者会赞赏这些新发现，结果大部分马克思主义研究者无视了它。他反复说明空间与地理“也不是对成型理论的补充”，并给出结论，“空间的生产也是生产力”。方法上他把运输、信用和固定资本接成一条线，再推出“用时间消灭空间”。最有力的反对意见来自推荐序，说他对历史唯物主义的理解“并非完整、准确”，弱化了阶级关系分析。正因为他承认这是加工，第二章才站得住；宣称这是马克思本意，反而站不住。</p>
+<h3 class="marker">第七章承认货币估值反生态，又说离不开货币，这个悖论为什么停在“暂时无解”？</h3>
+<p>这一章他放弃了给出行动标准，这是自觉的退让。把货币估值的几重难处一一列过之后，他写“货币估值天生就有反生态的属性”，又写“要想在实践中完全抛开货币估值是不可能的”，并把悖论判为“暂时无解”。但他没有停手，而是写下“所有生态项目（观点）都是政治经济项目（观点），反之亦然”，随后把环境观点按威权主义、企业国家管理主义、多元自由主义、保守主义等八种政治归属排开。若读者要一份可操作的环保纲领，这章确实偏弱；若把它看成环境论证的政治地图，它比多数绿色理论诚实，因为它先承认自己无法绕开货币。</p>
+<h3 class="marker">把巴黎公社定性为争取城市权利，代价是什么？</h3>
+<p>代价是把阶级斗争从中心挪到旁边，用城市空间上的斗争替换了它。第十章写“巴黎公社运动实质更是对城市权利的争取，而不是要求变革生产中的阶级关系”，推荐序直接点出“这与马克思关于巴黎公社的评价有明显差异”。</p>
+<p>他自己也知道这个口号的空处，说城市权利“是稍显宏大的符号”，成败“取决于谁去给这个符号添加革命性的内容”。他也留了余地，认为城市生活的变革“或许是走向反对资本主义转型的唯一道路”。如果城市生产者真能组织起来，这个替换成立；如果他们像书里写的“灵活就业”那样分散，城市权利就只是把阶级问题换了个地理说法。我倾向于认为替换有代价，但在工厂正在消失的地方，它比守着工厂更有出路。</p>
+<h3 class="marker">七个活动层面的结论是“任何时间从任何地方入手”，这样的战略还能算战略吗？</h3>
+<p>它给反对派一份诊断清单，却把优先级推给了实践。第十一章写“其实我们可以在任何时间从任何地方入手，只要我们不停留在出发点上就可以”，紧接着又写“如果不能从内部开始运动，或不能在各层面之间运动，那么最终社会变革将陷于失败”。韩国新城规划会上那位建筑师打断讨论，说“其实真正的问题只有一个，那就是思想观念”，哈维用它示范单因解释的毛病，这正说明七层面框架的价值在防止简化。书里的正面例子是阿巴拉契亚矿工占领莫斯三矿，工厂、社区与法律三条线同时动起来，可以照着七个层面拆开看。</p>
+<p>代价是它解释不了为什么有些运动赢、有些输，也回答不了先做什么。最有力的反驳是这等于没有战略。我仍认为它有用，因为书里给了跨层面联合的实例，阿巴拉契亚矿工占领莫斯三矿那一段，就是工厂、社区与法律同时发力的例子。</p>
+<div class="closing-quote"><p>资本用空间推后危机，代价总由住在那里的人先付。</p></div>
+<div class="facts-boundary"><p>本部分引用的原文、数字与年份均出自中信出版社2017年版《世界的逻辑》（The Ways of the World）中译本。</p><p>中国2008年后的房地产与债务走势、2015年以后的变化，原书写作时未及展开，本文的追问依据原书判断，不作事实补充。</p><p>推荐序作者的评价与哈维本人的表述分别引述，未作合并。</p><p>原书各章原为不同年代发表的论文与讲演，部分写作年份仅在小结中说明。</p></div>
+</div>
+
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《世界的逻辑》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E4%B8%96%E7%95%8C%E7%9A%84%E9%80%BB%E8%BE%91#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>

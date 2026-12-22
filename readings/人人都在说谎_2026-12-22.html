@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人人都在说谎 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   人人都在说谎";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E4%BA%BA%E4%BA%BA%E9%83%BD%E5%9C%A8%E8%AF%B4%E8%B0%8E#catalogue" title="把《人人都在说谎》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+
+<div class="cover">
+  <div>
+    <div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div>
+    <div class="cover-title">人人都在说谎</div>
+    <p class="cover-sub">搜索框里的真话，和数字本身说的谎</p>
+  </div>
+  <div class="cover-meta">
+    <p><strong>著者</strong>赛思·斯蒂芬斯–达维多维茨</p>
+    <p><strong>译者与版本</strong>胡晓姣 张晨 左润男｜中信出版集团｜2018｜ISBN 978-7-5086-9387-3</p>
+    <p><strong>解读</strong>青山 · 深度阅读 · 2026-12-22 修订</p>
+  </div>
+</div>
+
+<div class="toc">
+  <h2>目 录</h2>
+  <div class="toc-list">
+    <a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从奥巴马选情里的一个反常发现讲起，沿着作者用搜索、色情网站、脸谱网和纳税记录做的研究，看大数据能做什么，又在哪里失效。</span></a>
+    <a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">谎言能不能被数字痕迹拆穿，这些痕迹又在什么时候骗人，最后落到谁有权使用它们。</span></a>
+    <a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">三处原文细读：说谎的排比、放大的目光、预测个人时的停手处</span></a>
+    <a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 追问这本书</span><span class="toc-desc">数据拼接算不算证据，估算能不能当结论，作者对企业与政府为何两套标准，这套方法今天还灵不灵。</span></a>
+  </div>
+</div>
+
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<div class="primer"><p><strong>三十秒版本</strong>：人们面对问卷、朋友和自己会说谎，搜索框却记下另一种答案。作者用谷歌搜索、色情网站、脸谱网和纳税记录研究性、种族、健康、政治，证明数字痕迹能揭示隐秘态度，也反复提醒它会被过拟合、平台和权力扭曲。</p><p><strong>读法</strong>：适合对大数据、社会科学方法和调查偏差感兴趣的读者，不适合想找统计教材或纯技术操作的人。第一次读，从绪论、第4章和第7章读起，能先拿到全书主张与边界；第5、6章案例密集，可按兴趣挑读。这个译本保留了作者大量脚注，第3章脚注里对谷歌流感趋势初始版本的承认值得留意，书中敏感词照原书保留。</p></div>
+<table class="cast"><thead><tr><th>概念</th><th>白话</th></tr></thead><tbody><tr><td>数字吐真剂</td><td>人们在搜索框里承认不会对调查承认的事，搜索数据因此更接近真实想法。</td></tr><tr><td>社会期许误差</td><td>受访者为了让自己看起来好一点，系统性地少报或错报。</td></tr><tr><td>维度的诅咒</td><td>变量太多、观察太少时，总有一个变量会碰巧显得显著。</td></tr><tr><td>断点回归</td><td>用一条分数线把几乎相同的人分成两组，比较分数线两侧的结果。</td></tr></tbody></table>
+<div class="lead">这本书从2008年奥巴马选情里的一个反常发现出发，追问搜索、点击、交易这些数字痕迹能不能揭穿人们向问卷隐瞒的事，又会在哪里同样说谎。作者把大数据拆成四种功能，再一条条划出它的边界。</div>
+<h3 class="marker">一个被五家期刊拒稿的发现</h3>
+<p>2008年奥巴马竞选时，盖洛普等民调说种族不是选民考虑的因素。作者当时是经济学研究生，他打开谷歌趋势检索一个侮辱黑人的词，发现它的搜索量和“偏头痛”“经济学家”“湖人队”大致相当，其中20%还带着“笑话”一词。</p>
+<p>这个结果让他去比较各地搜索率与奥巴马相对民主党候选人克里的得票变化，估算显性种族主义让奥巴马在全美损失近4个百分点。论文起初被5家期刊拒稿，审稿人不相信有这么多美国人怀有这种想法。2016年，统计学家纳特·西尔弗发现特朗普在共和党初选中的支持率与这幅种族主义搜索地图高度相关。作者由此提出全书的方法论，人们搜索什么，本身就是关于人的信息；搜索框像忏悔室，他把这类数据称为<span class="anchor">数字吐真剂</span>。心理学家平克在序言里说，网络搜索和其他在线回应不是大脑可视仪，却为窥视人类心灵提供了前所未有的机会。</p>
+<h3 class="marker">祖母的择偶建议错在哪里</h3>
+<p>同一章里，作者用出生地、母亲婚姻状况和球员名字三份证据研究NBA球员出身，发现出生在富裕县的孩子更可能进入NBA，身高每增加1英寸进入NBA的概率翻番。乔丹有稳定的中产家庭，道格·伦天赋极高却因成长环境屡次与球队冲突，最终入狱。作者用这些例子说明，最好的数据科学往往出于直觉，结论却常常反直觉；平克在序言里用<span class="anchor">小数定律</span>来概括这种从小样本推及整体的毛病。</p>
+<p>同一章里，作者用出生地、母亲婚姻状况和球员名字三份证据研究NBA球员出身，发现出生在富裕县的孩子更可能进入NBA，身高每增加1英寸进入NBA的概率翻番。乔丹有稳定的中产家庭，道格·伦天赋极高却因成长环境屡次与球队冲突，最终入狱。作者用这些例子说明，最好的数据科学往往出于直觉，结论却常常反直觉；平克在序言里把用小样本推断整体的毛病称为<span class="anchor">小数定律</span>。</p>
+<h3 class="marker">弗洛伊德能被数据证伪吗</h3>
+<p>弗洛伊德认为梦和口误会泄露被压抑的欲望，波普尔说这套理论无法证伪。作者找到两类新数据。一类是记录梦境的手机应用Shadow，他统计数万个梦里出现的食物，发现香蕉、黄瓜出现的频率与人们平时吃它们的频率一致，形状并不额外加分。</p>
+<p>另一类是微软收集的拼写错误记录，他写了一个按人类替换字母频率犯错的程序Error Bot，程序也会把“lipstick”拼成“lipsdick”，把“luckiest”拼成“fuckiest”。这说明与性有关的错字可以由随机错误产生，不必假设潜意识。不过色情网站数据又留下弗洛伊德的回声，男性搜索排名前100的词条中有16个是乱伦主题，女性有9个，多是父女场景；“我想和……做爱”的自动补全最常见的是“妈妈”。章末，作者把大数据的本事归为四项，提供新型数据、提供可信数据、放大人群子集、进行快速因果试验。后面几章基本按这四项展开。</p>
+<h3 class="marker">数据不只是数字</h3>
+<p>第3章换一个问题，什么算数据。谷歌工程师发现，失业率与“骚货”“蜘蛛纸牌”这类搜索高度相关，因为失业者待在家里，有大量时间。这个例子说明新数据之所以有价值，是因为过去没人搜集过，跟量大不大关系不大。谷歌当年胜出靠的是链接，抓更多网页帮不上忙。别的搜索引擎数关键词出现次数，谷歌创始人把其他网站指向某个页面的链接当作判断。</p>
+<p>相马专家杰夫·塞德走得更远。他测量马匹左心室大小，发现这是预测赛马成绩的重要变量，并用这套数据劝马主留下后来成为三冠王的“美国法老王”。同章还展示文字和图片如何变成数据，根茨科和夏皮罗统计报纸用词判断政治倾向，约会录音里的用词可以预测第二次约会，高中年鉴照片显示美国人越来越爱笑，卫星夜间灯光可以估算发展中国家GDP。作者反复说，大数据革命的关键是数据的质，不是数据的量。</p>
+<h3 class="marker">搜索框是一间忏悔室</h3>
+<p>绪论里的安全套数字在这里被重新解释，女性自报每年用掉11亿个，男性自报16亿个，年销量不足6亿个。作者用搜索和色情数据估算约5%的美国男性是同性恋者，脸谱网数据约2.5%，差异说明很多人没有出柜。“无性婚姻”的搜索量也远高于“不愉快婚姻”。2015年圣贝纳迪诺枪击案后，奥巴马演讲期间“杀死穆斯林”的搜索增至三倍，负面搜索翻倍。仇恨搜索的地理分布推翻了南方共和党人为主的旧印象，作者称之为隐形显性种族主义。</p>
+<p>他另外查看了“风暴前线”的会员资料。这是由前三K党头目创立的白人民族主义网站。搜索数据则显示，奥巴马当选次日，这个网站的搜索量增加约10倍。章末他提醒，脸谱网是数字化的吐真剂的反面，人们在那里展示有教养的自我。</p>
+<p>绪论里的安全套数字在这里被重新解释，女性自报每年用掉11亿个，男性自报16亿个，年销量不足6亿个。作者用搜索和色情数据估算约5%的美国男性是同性恋者，脸谱网数据约2.5%，差异说明很多人没有出柜。他还发现“无性婚姻”的搜索量远高于“不愉快婚姻”。2015年圣贝纳迪诺枪击案后，奥巴马演讲期间“杀死穆斯林”的搜索增至三倍，负面搜索翻倍。仇恨搜索的地理分布也推翻了南方共和党人为主的旧印象，作者称之为隐形显性种族主义。风暴前线会员资料显示，奥巴马当选次日该网站搜索增加约10倍。章末他提醒，脸谱网是数字化的吐真剂的反面，人们在那里展示有教养的自我。</p>
+<h3 class="marker">把数据放大，把世界当实验室</h3>
+<p>第5章讲放大。作者用脸谱网数据看棒球迷，发现男孩在8岁左右最容易形成终身球队忠诚，球队在他8岁时夺冠，比他19岁或20岁时夺冠重要8倍。经济学家拉杰·切蒂拿到美国国税局约12亿份纳税记录，追踪出身贫穷的孩子长大后的收入，一直拆到县和社区，发现他们变富的概率各地差异巨大；他还用这些数据看逃税如何在邻里间传播。</p>
+<p>第6章把观察变成实验。2000年2月27日，谷歌把用户随机分到20个链接和10个链接两组，A/B测试从此成为互联网的日常工具。前谷歌员工丹·西罗克把这套方法带进奥巴马竞选，测试出家人照片加“了解更多”按钮的组合，注册量增加40%，筹款也随之提高。</p>
+<p>经济学家列维特想说服一家电子公司做电视广告试验被拒，只好借超级碗做自然试验。超级碗是美国收视最高的体育赛事，广告位以百万美元计，他算出一般电影投入300万美元，票房增加830万美元。史岱文森高中是纽约最难进的公立高中之一，用分数线做断点回归后发现，录取对后续成绩和大学录取没有显著影响，研究者称之为“精英幻觉”。</p>
+<h3 class="marker">数据也会说谎</h3>
+<p>作者还指出指标会替代目标，计步器让耶鲁教授佐薇·钱斯为了步数在屋里来回走，考试成绩让教师应试，棒球数据低估防守。解决办法是补小数据，脸谱网在点击数据之外仍给用户发问卷，盖茨基金会发现考试成绩、学生调查和教师观察合并最好。</p>
+<p>第8章把问题推到权力。贷款申请文本里，提到上帝的人拖欠债务的可能性是不提者的2.2倍；赌场用“二重身”估算顾客的“痛点”，也就是用行为高度相似的别人来推他下一步会做什么，在他输到临界点前用免费牛排把人劝离；政府能否用个人搜索阻止犯罪，作者用每月约350万次自杀相关搜索说明想法普遍、行为稀少，结论是谨慎，既出于道德也出于数据科学。</p>
+<h3 class="marker">一门零敲碎打的科学</h3>
+<p>结论回应波普尔。波普尔认为社会科学家不够科学，作者说大数据让社会科学有了可检验的经验研究，但它不会以E=MC2那样的简洁公式出现，进步是零敲碎打的。他举了两个新试验。EDU STAR平台随机测试不同课程计划，发现用游戏学分数反而得分更低；Jawbone用数千次试验帮用户早睡，平均多睡23分钟。</p>
+<p>最后，数学家乔丹·艾伦伯格用亚马逊引用数据估算书籍读完率，作者据此自嘲，大数据告诉他“几乎没有什么人还在读这本书”。全书从搜索框里的真话开始，到承认读者也不会读完结束，说谎与吐真剂首尾相接。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">全书反复追问的只有一个问题，人们向调查、向朋友、向自己说的谎，能不能被搜索、点击、交易留下的痕迹拆穿，而这些痕迹本身又会在什么时候骗人。作者一边证明前者，一边承认后者，最后把问题交到了权力手上。</div>
+<p>这个问题为什么必须由一本关于大数据的书来问，作者在书里交代得很清楚。社会科学最常用的工具是问卷，问卷记录的却是人希望被看见的样子。1950年丹佛研究与马里兰大学的调查都显示，居民自报的投票、捐款、成绩比官方记录高出一截。作者把这种让人看起来好一点的做法叫<span class="anchor">社会期许误差</span>，并引用调查方法研究者的判断，在现实生活中大约有1/3的时间人们都会说谎，这些习惯延续到了调查中。这不只是技术上的小毛病，它意味着了解人的整条管道都在测量一个修饰过的版本。</p>
+<p>搜索提供了另一条管道。作者把条件列得很具体，线上，独自一人，没有人当面采访，还有明确的动机去搜自己想搜的东西。他在绪论里写下全书的方法论宣言：“人们搜寻信息这一行为本身就是信息。”这句判断解释了他的很多结论为什么与调查相反，投票意向、性行为次数、同性恋人口、对某个族群的敌意，在搜索里都换了面貌。同一批人，在不同场合给出不同的答案，问题就出在场合上。</p>
+<p>但这套推理有边界，作者自己标出了条件失效的地方。他说脸谱网这样的大数据源往往与数字吐真剂相反，人们在那里展示有教养的自我。同一批人，在搜索框里承认不会对调查承认的事，在社交平台上只发想被人看见的事。所以<span class="anchor">数字吐真剂</span>不是互联网的天然属性，它只在匿名、独处、有求于搜索的时刻成立。这一步把书名从一句指控变成了一个可以检验的命题。</p>
+<p>第一个时刻，搜索框让人说出调查里不肯承认的话；第二个时刻，它连公共判断也一起纠正。圣贝纳迪诺枪击案后，媒体一致称赞奥巴马那场关于包容的演讲，搜索数据却显示演讲期间和之后，与穆斯林相关的负面搜索翻番，“杀死穆斯林”增至原来的三倍，同情难民的搜索下降。作者由此得出方法上的结论：“有时我们需要互联网的数据来纠正自我认可的本能。”数字吐真剂最深的一层用法在这里，它不只测别人，也测讲述者自己。</p>
+<p>第三个时刻，作者把镜头转回数据本身。与萨默斯用几个月测试股市，没有找到能用的信号。他把原因归结为<span class="anchor">维度的诅咒</span>，变量越多、观察越少，越容易撞上偶然的显著。给1000枚硬币编号，每天抛一枚并记录标普涨跌，两年后总有一枚看起来能预测市场。推文情绪基金、智商基因研究都栽在同一个地方。要防住它，只有样本外检验，以及对自己一共试过多少次保持诚实。</p>
+<p>比过拟合更难办的是测量本身。能计数的东西常常不是真正在意的东西。计步器让耶鲁教授在屋里来回走，考试成绩让教师应试，棒球数据长期低估防守。作者给出的补救落回小数据，问卷、访谈、球探的眼睛。这里可以看出作者真正的立场。大数据的革命性与它的局限来自同一个地方，它把人的行为变成了可以放大的记录，也把人的行为压缩成了记录得到的那一部分。</p>
+<p>最后一个时刻，问题从数据能告诉我们什么，变成谁有权用这些数据对我们做什么。贷款文本能预测违约，赌场能算出哪位顾客快输到临界点，搜索能标出谁在搜自杀的办法。作者把这条线一路推到政府用个人搜索阻止犯罪，结论是“我们务必要小心谨慎”，并且说明这既是道德和法律的理由，也是数据科学的理由。他划的线在这里，从一群人身上的比例走到某一个具体的人，证据的分量和误判的代价都变了。</p>
+<p>作者明说，本书的主要目标之一是就大数据能做什么这一问题提供一些缺失的证据；结论里他说得更直白：“社会科学正在成为一门真正的科学，而且这一新的、真正的科学将会改善我们的生活。”同时他坚持这门科学的进步是零敲碎打的，“社会科学革命不可能以简洁的公式形式出现，如E=MC2”。一种读法是，全书其实在给数字吐真剂写使用说明，什么条件下有效，什么条件下失效，谁不该拿着它去用。作者反复说大数据有力量，也反复说它的边界，这两件事在他那里是同一件事的两面。</p>
+<p>书名那句话也在这个框架里被重新解释。说谎不是例外，它是数据里的常态偏差，所以任何一份自陈数据都得先问一句，这里的激励机制是什么。作者最后把自己也写进说谎者之列，用书籍读完率的数据自嘲，承认叙事者同样不可靠。先承认人人都在说谎，包括讲述者本人，才有资格谈什么数据更可信。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">数据能揭穿谎言，也能制造幻觉。三处原文分别写说谎怎样成为日常、放大数据时作者看到了什么人，以及预测到个人时他为什么停手。</div>
+<h3 class="marker">一串排比先把书名说完</h3>
+<p>第4章一开篇，作者还没有拿出任何一份数据，先写了一段排比。他要论证的是一个统计学概念，社会期许误差，却从每个人都能对上号的日常谎言写起。</p>
+<p>“人人都在说谎。人们谎称他们在回家的路上喝了多少酒，谎称自己多久去一次健身房，谎称买那双新鞋花了多少钱，就连看没看过那本书也会说谎。他们请病假，但并未生病。他们说常联系，其实只是套话。他们说跟你没关系，可实际上说的就是你。他们说爱你，却并未付出真心。<span class="anchor">他们心情沮丧，却强颜欢笑。</span>他们说喜欢女人，但真正爱的是男人。”</p>
+<p>字面上，这是一串从喝酒、健身、鞋价到请病假的日常小谎。底下藏着问卷最怕的东西。调查问的正是这些事，而回答早已被修饰过。写法上，作者把主语固定成“他们”，动词从“谎称”落到“请病假”“说常联系”，句子越写越短，最后一句不再用“谎称”，直接说出性取向的自我隐瞒，语气忽然变重。读者读到这里，已经把说谎当成了日常语法。这也解释了作者为什么后来要去找搜索框。如果自陈数据天生带着一层修饰，真正能拿来对照的，只能是那些没有观众的行为记录。</p>
+<h3 class="marker">三个“当我放大”，把统计还原成人</h3>
+<p>第5章讲放大数据。作者先承认，朋友推荐的小说和传记他读不进去，觉得那些故事不具代表性。接着他写了一段自己为什么偏爱数据的话。</p>
+<p>“对我来说，我在本书中试图呈现的内容是与众不同的，这些内容基于数据和数字，具有很强的阐释性和深远的意义。数据如此丰富，我们完全可以看到这些数据所代表的人。<span class="anchor">当我放大埃德蒙顿每分钟的耗水量时</span>，我看到了人们在这一回合结束时正从沙发上站起身来；当我放大从费城搬到迈阿密开始税收作假的人时，我看到了这些人正在公寓大楼里与邻居交谈，了解税收作假手段；当我放大每个年龄段的棒球迷时，我看到了我自己的童年和我弟弟的童年，看到了数百万个成年人在看到自己支持的球队夺冠时依然会热泪盈眶，而这支球队早在这些人还是8岁的孩子时便赢得了他们的热爱。”</p>
+<p>三个“当我放大”对应三项研究，耗水量、税收作假和球迷忠诚。字面上他在描述数据操作，底下发生的是方法的一次转身。统计表里的分钟、搬家记录和出生年份，被他读成了具体的人在沙发、楼道和球场上的动作。写法上，排比句的主干完全相同，宾语却越来越私人，从全市用水落到“我自己的童年和我弟弟的童年”。这正是全书对数字吐真剂的期待，它不只统计人群，还能把人群还原成一个个有恐惧、有偏好的人。</p>
+<h3 class="marker">预测一个人时，作者在哪里停手</h3>
+<p>第8章从一桩凶案写起。阿德里安娜·多纳托的前男友在案发前几周搜索过如何谋杀，她并不知道。作者顺着这件事问，政府该不该用个人搜索记录提前干预，然后把结论收在下面这段。</p>
+<p>“然而，总的来说，我们必须非常谨慎地使用搜索数据来预测个人层面的犯罪。数据清楚地告诉我们，<span class="anchor">虽然有很多可怕的搜索，但很少会有此类行为发生</span>。迄今为止，还没有任何证据表明，政府可以通过检查这些搜索预测到十分可怕且发生率极高的行动。所以，在政府依靠数据干预个人犯罪层面，我们务必要小心谨慎。这不仅仅是出于道德或法律的原因，至少目前来说这也是出于数据科学的原因。”</p>
+<p>字面上，这是一句克制的结论。底下，作者先把道德理由放在一边，给出一个数据理由。每月约350万次自杀相关搜索，真正发生的自杀却少得多。想法普遍，行为稀少，预测个人的失败就在这里。写法上，几个短句一层压一层，先给判断，再给事实，再指出证据缺口，最后把道德、法律与数据科学并列，让读者看到它们指向同一个方向。这也是全书给数字吐真剂划下的最后一道线。它可以测一个县、一座城市、一群人。测到某一个人时，样本太少，代价太大。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>追问这本书</h1>
+<div class="lead">把书合上，还有几个问题会自己冒出来。拼接起来的数字算不算证据，一个推测能不能当结论，作者对企业与政府的两套标准站不站得住，这套方法今天还灵不灵。</div>
+<h3 class="marker">谷歌趋势只比较相对频率，作者却拿谷歌广告关键词补出绝对量，"每年700万次"这样的数字还能当证据吗？</h3>
+<p>能当证据，因为这些数字在论证里只承担量级说明，关键推断靠的是地区之间的相对高低。作者在绪论脚注里交代，谷歌趋势只允许比较不同搜索的相对频率，无法报告任何特定搜索的绝对数量，所以他常拿谷歌广告关键词辅助；第4章那个每年约700万次的数字就来自后者。全书最硬的一步其实不用绝对量，哪里的搜索率更高，奥巴马在哪里的得票损失更大，这是相对比较。边界在于，一旦问题从"哪里更多"换成"总共有多少人在做这件事"，这种拼接就会失准，作者没有给出两套工具的误差范围。</p>
+<h3 class="marker">约5%的美国男性是同性恋者这个估算，是拿男性色情搜索里同性内容的比例推出来的，可作者自己说色情网站是"被精心挑选过的样本"，这个数字还能信吗？</h3>
+<p>这个数字只能当上限估计，不能当人口普查的结果。第4章脚注15承认色情网站算是一个被精心挑选过的样本，因为许多同性恋者可能使用以同性色情为主的网站，色情网站报告的男性同性搜索比例也低于谷歌。作者于是走了第二条路，用脸谱网上"出柜"率随同性婚姻支持度上升的关系反推，得出同样5%左右，两条独立路径吻合他才敢下笔。旁证是妻子在不容忍州更常搜"我的丈夫是同性恋者吗"。边界在女性身上最清楚，他直接承认做不了，因为女性很少看色情片，样本不具代表性。</p>
+<h3 class="marker">作者把种族主义搜索地图同时用来解释奥巴马的得票损失和特朗普的初选版图，可这只是相关性，这个论证靠什么撑住？</h3>
+<p>靠的是排除法，作者没有做因果识别。绪论里他逐一排掉教育水平、年龄、教会参与度和枪支持有，还做了一个关键对照。种族主义搜索率高的地区，只有奥巴马比克里差，换成别的民主党候选人就没有同样落差。第4章又把搜索估出的显性敌意和隐性关联测试放在一起比。隐性关联测试让受试者快速配对词语，测的是他自己未必承认的联想，它对奥巴马两次选举的预测力明显更弱。边界是地区层面的搜索率推不出个人投票行为，两次选举也不够。特朗普那部分来自纳特·西尔弗的观察，作者把它收进自己的图里，证据强度弱于前面那个对照。</p>
+<h3 class="marker">作者说政府用个人搜索预测犯罪要"小心谨慎"，可同一章里企业用贷款文本和赌场的"痛点"挑顾客，他为什么没给出同样的门槛？</h3>
+<p>因为他对企业和政府的期待不同，企业的滥用他交给消费者去反击。第8章承认让公司拿人们写下的词预测违约会让人毛骨悚然，还设想过一个真急需医疗费、将来也一定还钱的女人被拒贷的情形；可他的结论落在Yelp上每少一颗星餐馆收入下降5%~9%，落在比价网站把定期寿险价格压下来。对政府他给的克制理由出自数据科学，他举出每月约350万次自杀相关搜索，指出想法普遍、行为稀少。这个理由对企业同样成立，企业按违约概率拒贷时误判的代价没人统计。这是他全书最松的一处。</p>
+<h3 class="marker">全书的数据大多来自搜索框和色情网站，可作者自己说社交平台只展示修饰过的自我，如今人们的网络行为越来越多发生在那些平台上，这套方法还站得住吗？</h3>
+<p>站得住的是那套问法，失效的是匿名搜索等于真话这个默认前提。结论里他说社会科学革命不可能以简洁的公式形式出现，如E=MC2，进步是零敲碎打的；第7章写脸谱网在点击、点赞之外仍给数百名用户发问卷，问他们想不想在新闻推送里看到刚读的文章，说明他早知道平台行为数据不够。问法本身经得住迁移，拿到任何一份自陈数据先问激励机制是什么，这一条今天比2013年更有用。边界是个人层面的预测会越来越难，行为分散在多个平台，平台的推荐算法还在塑造人们看到什么。</p>
+<div class="closing-quote"><p>无人观看时留下的痕迹最诚实，一旦用来评判人，它也开始说谎。</p></div>
+<div class="facts-boundary"><p>本篇依据中信出版集团2018年11月第1版，胡晓姣、张晨、左润男译，人名与术语以此版本为准。</p><p>谷歌流感趋势被高估的具体幅度与时间，原书正文未给出，只在第3章脚注承认初始版本有重大缺陷，本篇按原书口径呈现。</p><p>约5%的美国男性是同性恋者系作者基于色情搜索与脸谱网数据的推测，作者本人说明这是估算；特朗普初选与种族主义搜索的关系是相关性，原书未做因果识别。</p><p>文中"每年约700万次""每月约350万次自杀相关搜索"等数字为作者依据谷歌工具所作分析，口径见原书脚注，未逐条复核。</p></div>
+</div>
+
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《人人都在说谎》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E4%BA%BA%E4%BA%BA%E9%83%BD%E5%9C%A8%E8%AF%B4%E8%B0%8E#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>

@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>可塑的我 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   可塑的我";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%8F%AF%E5%A1%91%E7%9A%84%E6%88%91#catalogue" title="把《可塑的我》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+
+<div class="cover">
+  <div>
+    <div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div>
+    <div class="cover-title">可塑的我</div>
+    <p class="cover-sub">性格不是写好的剧本，看见旧模式，做小行动，人生始终有选择</p>
+  </div>
+  <div class="cover-meta">
+    <p><strong>著者</strong>陈海贤</p>
+    <p><strong>译者与版本</strong>人民邮电出版社｜2021年3月｜ISBN 978-7-115-55472-7</p>
+    <p><strong>解读</strong>青山 · 深度阅读 · 2026-12-22 修订</p>
+  </div>
+</div>
+
+<div class="toc">
+  <h2>目 录</h2>
+  <div class="toc-list">
+    <a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">七章三十五课，从人生阶段、事业、关系、生活四块拆开困境，再回到早年找来源，最后落到每天可做的小练习。</span></a>
+    <a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">人为什么能变、又为什么难变：早年形成的底层逻辑怎样参与制造当下的处境，小行动又怎样把它改写。</span></a>
+    <a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">三处细读：一个两岁孩子怎样换方法，一场酒局怎样推演，半梦半醒里的全能感。</span></a>
+    <a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 追问这本书</span><span class="toc-desc">五个追问落在最容易读偏的地方，最后一个问题问自助的边界在哪里。</span></a>
+  </div>
+</div>
+
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<div class="primer">
+<p><strong>三十秒版本</strong>　人的性格和处境不是写好的剧本。作者用“心理基因”统称一个人早年形成的安全感、信任、自主性和应对方式，说明这套基本逻辑怎样变成成年后的关系剧本、工作选择与人生困境，再给出看见旧模式、做小行动、积累新经验的方法，把中年危机改写为中年黄金期。</p>
+<p><strong>读法</strong>　适合正被中年焦虑、职业倦怠或反复出现的人际冲突困住、想弄清原因的人，也适合愿意动笔做一遍自我梳理的读者；不适合想找速效技巧的人，35 课里大半是解释加练习。第一次读，先看前言，再读 1.5 的四问、3.1 的依恋循环、5.5 的心理基因报告，其余按自己的问题挑章，第二章的职场细目与第四章的体力、财富管理可以快读。书中“心理基因”是作者自创的说法，与基因检测无关，读到这个词不必往生物决定论上想。</p>
+</div>
+<table class="cast">
+<thead><tr><th>概念</th><th>白话</th></tr></thead>
+<tbody>
+<tr><td>心理基因</td><td>早年形成的观念、想法与处理情绪和事情的方式，作者用它统称一个人理解世界和自己的基本逻辑。</td></tr>
+<tr><td>依恋循环</td><td>需求、表达、满足或不满足、心理结果四步，解释早年互动怎样变成成年后的稳定反应。</td></tr>
+<tr><td>CCRT</td><td>核心关系冲突主题，用来找出一个人在不同关系里反复出现的同一类冲突和诉求。</td></tr>
+<tr><td>镜映</td><td>父母像镜子一样照出孩子的感受，孩子由此知道自己的感受叫什么。</td></tr>
+<tr><td>心理健身房</td><td>把理解转成每天可做的小练习，练自信、自尊和分析力。</td></tr>
+</tbody>
+</table>
+<div class="lead">全书先按人生阶段、事业、关系、生活四块拆开成年人的困境，再回到 0 至 18 岁找这套逻辑的来源，最后用一套每天可做的小练习把理解落到行动上。</div>
+<h3 class="marker">失控是慢慢攒出来的</h3>
+<p>作者做了 14 年心理咨询，咨询时长超过 1 万小时，来访者的落点很相似，“他们觉得自己的人生在某些方面已经失控了”。</p>
+<p>失控怎么来的？她说过程缓慢、日积月累，每一步都是你有意识做的，只是当时不知道会走到这里。为了说清这件事，她提出一个自己造的总称，叫<span class="anchor">心理基因</span>：“心理基因是人从很小的时候就逐渐建立起来的，是人们理解周围世界、周围人以及自己的底层逻辑。”它影响一个人对事情的感受和理解，感受和理解又决定行为，所以一个人面对周围发生的事情时的各种反应，就是它的表现形式。</p>
+<p>看清之后为什么还是改不动？作者说弯路多半来自对掌控的误解，她列了三条，一是以为掌控是什么事都按自己想要的方式发生，二是以为目标必须按计划节点完成，三是以为掌控靠日复一日的严格自律和自我批评。真正能掌控人生的人，变化来了能从容面对，目标受阻能调整计划，别人要咬牙自律才做得成的事，他们做得毫不费力，没有内耗。全书的三步框架也在这里，即弄清什么让你失控、找出阻碍改变的观念、制订一个可行的计划。</p>
+<h3 class="marker">把危机当成发展信号</h3>
+<p>第一章从时间入手。作者说，“很多25～40岁的人都会面临或经历一个问题：泛中年危机。”中年危机的潜伏期一般从 25 岁起，根源在 18 至 25 岁。她把人生比作种子发芽，危机是内在发展动力冲破外在束缚，动力不足才变成内心冲突和焦虑，所以焦虑像晴雨表。成年是前后相接的几段，二十几岁是成年初显期，“这一概念指介乎青少年和成年之间的过渡阶段”，心理课题是亲密与孤独。</p>
+<p>接着按阶段讲。青春期的任务是整合自己身上的各种特点，整合不成的人二三十岁还在意别人怎么看自己。成年初显期“指介乎青少年和成年之间的过渡阶段”，任务是亲密与孤独。30 岁前后要找到立足点，作者建议用四个维度检查方向，问它给不给你自信，除收入外有没有收获，增加还是消耗你的力量感，消耗的部分能不能舍弃。</p>
+<p>成年中期的核心问题是繁衍与停滞。繁衍被扩展成传承学识经验、提携后辈；停滞对应人们常说的“油腻的中年人”。这一章落在 1.5 的四问上，问你所处的世界和环境安全吗，无论是否成功你都值得被无条件喜欢吗，你有什么可以赖以为生的能力，发挥能力时你能做多少、做到什么程度。</p>
+<h3 class="marker">玩不够的人，事业上会卡住</h3>
+<p>第二章谈事业，先谈心态。作者说，工作一段时间后失去热情，常见原因有三种，本来就不喜欢这一职业，过往经历让人无法激活活力，职业倦怠。三者要分清，因为把倦怠误认成“不适合”，人会做出错误的转行决定。</p>
+<p>接着讲玩耍。七十多年的追踪研究里有个叫米西的个案，父母状态稳定。她 2 岁参加透明箱子实验，箱子里的玩具打不开，她哭了一会儿，两三分钟后情绪恢复，又回去继续想办法。作者从这个两岁孩子身上点出四样东西，能直接表达喜爱并主动追求，能坚持但不固执，能觉察情绪，能暂时离开压力源再回来。</p>
+<p>她的推论是，“一个人的玩耍质量很大程度上决定了人生的质量”。很多人的专注力涣散，是因为小时候专注时总被打断。她给成年读者的练习是一周内做三件“没有意义”的事。2.4 讲人脉，核心是能否跟别人玩到一起、有没有共同经历；2.5 讲工作中的存在感与意义感。</p>
+<h3 class="marker">关系里反复上演的同一出戏</h3>
+<p>第三章处理关系，起点是一个模型。作者介绍<span class="anchor">依恋循环</span>，“依恋循环模型包括四个步骤”，需求、表达、满足或不满足、心理结果。需求被满足，人会慢慢相信世界安全、自己被看见、需求是正当的；没被满足，常见的走向是愤怒或抑郁。她说这个循环是心理基石中的最小单元，日复一日重复，就成了稳定的人格。</p>
+<p>需求分三对，生理上是食物、接触、运动，心理上对应爱的需求、联结的需求、情感流动的需求。表达有两种扭曲，一种是希望什么都不用说对方就能懂，一种是拐弯抹角先让人亏欠再提要求。</p>
+<p>接着是 <span class="anchor">CCRT核心关系冲突主题</span>，用来找一个人在多种关系里反复出现的同一类冲突。小马的例子是，从小到大几乎所有闺密都背叛她、占她便宜，作者分析她会在交往新闺密时无意识地给对方占便宜的机会来试探对方。人内心有剧本就会不自觉地按剧本行动，还会找来演员把戏演完。</p>
+<p>3.3 从一位身家过亿却总难拒绝别人借钱的朋友讲起，他说不借会觉得自己没有能力。作者借此讲限制性观念，识别方法是听到“应该”两个字，就留意那里有一个被限制住的需求。3.4 把关系分成一元、共生与多元，3.5 讲亲子，建议把周围的亲密关系当镜子。</p>
+<h3 class="marker">掌控不是把每一步都攥紧</h3>
+<p>第四章回到生活管理。作者先分清掌控和控制，掌控是知道自己能控制什么、不能控制什么，用灵活方案达成目标；控制是每一步都必须按自己的方式来。她把过度控制称为自律的误解，健康的自律是在一段时间里平衡要做的事和自己的情绪。</p>
+<p>情绪控制能力被写成像肌肉一样可以练。她的练法是刻意延迟，想吃零食时，觉察到自己在逃避情绪，然后在压力下多待一会儿，把吃零食推迟 10 分钟、20 分钟，最后可能就不吃了。精力上，她说一天的意志力、精力、专注力像 100 份，白天用完 90 份，晚上只剩 10 份，抵不住夜宵的诱惑很正常。</p>
+<p>体力管理讲睡眠、体能活动、进食。睡眠周期通常 90 分钟左右，一晚经历 3 到 4 个周期，建议把睡眠时长调成 90 分钟的倍数。财富管理把钱分成五种形态，收入、存款、债务、财富目标、有害的收入，存款的意义是缓冲。</p>
+<p>4.5 讲成年中期的角色转换，三步是稳定现状、查漏补缺、参考人生阶段重新规划。作者明确反对休克式重建，不建议一时冲动辞职、脱产或创业。查漏补缺靠自我觉察，晚上回顾今天做了什么、当时什么感觉、对自己有什么意义。</p>
+<h3 class="marker">回到 0 到 18 岁找源头</h3>
+<p>第五章把前面散落的能力按年龄排了一遍。0 到 18 个月是前语言期，经历只能作为身体记忆存下来。米西 18 个月参加陌生情景实验，妈妈离开会哭，妈妈回来后“情绪很快（1～3秒）就稳定下来了”，随后玩耍和探索的质量明显提高。作者由此讲安全感和基础信任。</p>
+<p>心理韧性对应 7 到 12 岁。作者说这一阶段要养成的能力，是面对重复和不愉快的过程时调节焦躁，坐得住只是外在表现，逆商就是从这里发芽的。她提醒家长注意两点，一是自己平时坐不坐得住，二是别把注意力时长要求错，一二年级的孩子能高质量集中约 20 分钟，10 岁左右才到 40 到 45 分钟。</p>
+<p>自我整合对应 12 到 18 岁，三个主题是明白自己是谁，观察面对自己时产生的情绪反应，在现有基础上找到发展路径。作者区分描述和评判，注意力集中 50 分钟是描述，“我这人就是个多动症”是评判。5.5 把人格发展线和性格发展线合起来，形成心理基因报告。</p>
+<h3 class="marker">情商长在人格成熟之上</h3>
+<p>第六章谈情商。作者先纠正一个流行说法，“高情商并不只是会说话”。她给情商三条标准，一是能协调自己的感受、情绪和想法，二是协调之后内心平稳，独处也舒服，三是能同时体察别人的情绪，在双方之间找到平衡点。</p>
+<p>心理防御机制被比作心理的免疫系统，常见的有压抑和反向形成。作者给三条判断健康与否的标准，看它是否帮你看清现实，是否有助于发展对外界的适应，是否灵活多样。</p>
+<p>6.3 用一位母亲和孩子讲<span class="anchor">镜映</span>。孩子受了欺负回来打妈妈，想让妈妈知道自己被人打的感觉，又说不出来。妈妈若先问他是不是很难受，再告诉他这种感觉叫难受、下次可以直接说，孩子就学会用语言表达。6.4 把镜子推进一步，从小照的都是哈哈镜，长大照正常镜子反而不适应。</p>
+<p>6.5 给出落点，“高情商是人格成熟之后的一种必然表现”。人格成熟的标志是能做出有意识的选择并承担结果，能理解自己的过去并明确立场，能分析不同做法的结果以及自己的承受能力。她还提醒关系的平衡是动态的，双方对结果的满意度控制在 60 到 90 分就好。</p>
+<h3 class="marker">改变靠每天的小练习</h3>
+<p>第七章把前六章的理解转成训练。作者列了五条原则，认知改变必须由行动跟进；刻意练习要选择更困难的路径，但只是多个 20 度的转变；习惯不可能一天改完；越早期的影响转变周期越长，可能需要两三年；决定从何入手后，每天坚持。</p>
+<p>7.2 用一串日常表现让人对照自己的心理基因，比如很难坦然接受别人的好意，计划一变就焦虑。7.3 讲基本功，自信从一件真正能完成的小事开始，入门练习是每天 10 分钟自我关怀；自尊的练习是做出本能反应前先停顿 20 秒；分析能力可以用思维导图每天分析一件事。</p>
+<p>7.4 给了三个随时可用的工具。呼吸调节里最具体的是 448 呼吸法，吸气 4 拍、屏住呼吸 4 拍、呼气 8 拍，急性焦虑时连续做 10 到 20 次。身体扫描是把注意力依次放到身体每个部位，完成一次通常要 45 分钟到 1 小时。觉察日记最好用纸笔写。7.5 收束全书，作者说人改变了自己就改变了世界，最后落在一句判断上，人生永远都会有选择。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">全书反复追问的是一件事，一个人被早年形成的模式推着走了几十年，为什么还能改，靠什么改。作者的答案散在七章里，连起来是一条线。</div>
+<p>作者在咨询中听到的来意都很相似，“他们觉得自己的人生在某些方面已经失控了”。她把失控的发生说得很平淡，“这个过程的发生是缓慢的、日积月累的”。于是问题分成两半，这套推着人走的东西是什么，它凭什么能被改写。这本书之所以把大量篇幅放在成年后的职场、关系、生活管理上，是因为它要先让人看见自己在哪些地方被推着走，才谈得上改。</p>
+<h3 class="marker">难变，因为决定选择的逻辑很早就装好了</h3>
+<p>作者给这套东西起名<span class="anchor">心理基因</span>。她的定义是，“心理基因是人从很小的时候就逐渐建立起来的，是人们理解周围世界、周围人以及自己的底层逻辑”。它影响一个人对事情的感受和理解，感受和理解又决定行为，所以一个人面对周围发生的事情时的各种反应，就是它的表现形式。难变的地方在于它不进入意识。一个人以为自己在做选择，其实是在重复同一套解释，同样的解释带来同样的决定，同样的决定带来同样的结果。</p>
+<p>作者同时给了可变的一句判断，“自我的发展就是一个从平衡到失衡，再从失控到重新掌控的过程”。她把失衡写进发展的定义里，人走出舒适的状态被她看作常态，危机因此有了另一种身份。1.1 里那个种子发芽的比方，说的就是这件事，冲破外在束缚的动力不足，才会变成内心冲突和焦虑。焦虑被她当作提示，当作晴雨表，而不是需要消除的症状。</p>
+<h3 class="marker">难变还因为，人自己在配合旧剧本</h3>
+<p>难变的机制写在<span class="anchor">依恋循环</span>里。需求、表达、满足或不满足、心理结果，四步转一圈，她说“这一循环是一个人心理基石中最小单元”，日复一日重复，就成了稳定的人格。一个人以为自己只是在跟不同的人打交道，其实每一次都在同一个环节上做出同样的反应。</p>
+<p>到了<span class="anchor">CCRT核心关系冲突主题</span>这一层，重复有了具体的形状。小马从小到大几乎每个闺密都占她便宜，灰姑娘的方案被同事拿去邀功，功劳“如你所愿”地被抢了。这套剧本在成年后是这样一步步演实的，先试探，看对方会不会也这样对待自己；再让步，把不满咽回去，告诉自己算了；最后失望，印证了原先的判断，下一次更确信人就是这样。绕上几轮，剧本就从别人的行为变成了自己的证据。人心里有剧本，就会不自觉地按剧本行动，还会找来演员把戏演完。</p>
+<p>这里有一个容易被读歪的地方。有人把心理基因读成命运，把原生家庭读成判决书。作者在讲父母对亲密关系的影响时挡了一句，“起跑线固然会对最终的成绩有一定影响，但是后续的长跑过程才是真正的决胜因素”。她讲关系三阶段，讲“我们一生都在弥补童年时期的缺失”，是让人认出自己在补什么，不是让人认命。</p>
+<h3 class="marker">能变，靠的是每天一次的小小反证</h3>
+<p>第七章把话说得很直，“认知改变引起的人生改变，必须以行动为保障”。但她对行动的要求很低，低到每天都能完成，比如一件力所能及的小事，每天 10 分钟自我关怀，在做出本能反应前先停顿 20 秒，睡前写觉察日记。这些练习的共同点，是让人得到一次与旧预期不符的经历。我每天出现，我确实做到了；我停了一下，事情没有变糟。用旧模式解释不了这些经历，新经验才有机会慢慢盖过旧经验。这是一种读法，作者本人没有用“反证”这个词，但她反复强调改变靠实践、体验和反复练习。</p>
+<p>她把这一整套练习叫<span class="anchor">心理健身房</span>。健身房这个说法本身就在讲道理，知道举哑铃能练肌肉并不会让手臂变强，得真的去举。这种模式的改变她估了两三年，这个时间尺度也解释了为什么只能从小处开始，一次改完不现实，每天坚持才现实。</p>
+<p>全书的落点在 7.5。作者说“愤怒、激动和兴奋在身体反应上都相差无几”，同样是心跳加速，理解成爱还是理解成恐惧，由人自己决定。可塑性最后落到解释权上，落到那句“人生永远都会有选择”和“当你改变了你自己，你就改变了这个世界”。作者想让读者带走的，是一份把解释权从早年经验那里拿回来的能力，而不是一套技巧。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">三处细读，一处讲一个两岁孩子在受挫时换掉自己的办法，一处讲一场酒局上的四步推演，一处讲婴儿与半梦半醒之间的相似。三处都在回答同一个问题，旧模式为什么黏得住，又从哪里开始松。</div>
+<h3 class="marker">她向妈妈演示了两遍</h3>
+<p>房间里放着一块很长的跷跷板，左端伸进一只箱子，右边可以坐人。把右边压下去，左边的玩具就露出来，可跷跷板太长，孩子压住右边就够不到左边的玩具。米西想把玩具拿出来，把妈妈拉到右边，指着跷跷板演示了一遍，请妈妈压住。实验规定妈妈可以说话，不能动手。</p>
+<p>“但是实验规定妈妈不能直接动手帮她，妈妈就向她解释了，妈妈不能帮你，你自己去想想有没有什么办法可以不用我动手。米西以为妈妈不能理解她，于是她又把整个过程演示了一遍。但是妈妈还是微笑着表示她明白但她不能帮米西。这个反应就让米西开始有些不耐烦了，或者感到了一些压力，她开始皱起眉头。”</p>
+<p>字面上是一个两岁孩子重复请求、第二次被拒、皱起眉头。要紧的是她第一次被拒后的判断，她以为妈妈不能理解，把拒绝当成误会，没有当成妈妈不在意自己。第二次被拒，情绪起来了，停在皱眉，没有变成哭闹。妈妈随后说“你看那边有一些别的小玩具，你能不能试一下把小玩具拿过来”，她搬来小玩具，一个个压在跷跷板上，拿到箱子里的玩具，然后“拿着玩具跑过去窝在妈妈怀里”。</p>
+<p>作者没有写一句她学会了变通，只把动作一步步摆出来。目标始终是那只玩具，她盯的是玩具，不是妈妈必须按她说的做。</p>
+<p>作者在 5.2 里说，很多人求助被拒会难受，别人给别的办法会觉得不对，“一定要用自己的方法解决这个问题”。米西两岁就能放下自己的方法，靠的是她不必从一次拒绝里推出自己被拒绝。小时候没被满足的人也可以“在现在的阶段为自己创造机会，重新发展自主性和能动性”。</p>
+<h3 class="marker">他吹嘘的时候，她在想什么</h3>
+<p>6.3 里有一场应酬。晚上和几个人吃饭，其中有几位握着你想要的机会。某位喝多了，开始不断吹嘘自己曾经跟知名人士合作过。你听着不舒服，开始想自己为什么要坐在这里。</p>
+<p>“这个知名人士，很有可能实际上在日常工作中压力很大，平时可能也被其他人压着一头，在工作中也会遇到各种各样的问题，甚至还有可能有些更知名的人士不愿意跟他合作，项目推进也非常不顺利。吹嘘自己可能正好反映了他的内心压力也很大，也很自卑。当然，吹嘘是一种低情商的行为，因为会让别人感觉不快。但是如果要理解他，就可以将这一行为理解为他不过是利用喝酒的机会宣泄自己而已。”</p>
+<p>作者用四步走了一遍这个场面，先看清自己的厌恶，再想对方在什么处境里，再判断此刻在发生什么，最后回到自己的目的。最后一步最容易失守。“当被一些并不重要的细节触及敏感点的时候，他们就会跳起来，而忘记自己真正想要的是什么。”</p>
+<p>这段的分寸在于，她给吹嘘的人补了一段看不见的处境，同时明说吹嘘是低情商的行为。两边都不取消，读者才愿意跟着往下想。</p>
+<p>这也是她把情商称为平衡力的地方。她说高情商的人“有能力在双方的情绪以及交际方面找到平衡点”，6.5 里给出的满意度是“60～90分”。同一句吹嘘，读成挑衅，人就跳起来；读成一个人在酒桌上宣泄压力，人就还能谈合作。</p>
+<h3 class="marker">半梦半醒里的全能感</h3>
+<p>3.4 讲<span class="anchor">一元关系</span>，作者没有从定义说起，先请读者回想一个早晨的状态。</p>
+<p>“你可以想象一下早上起床前半睡半醒的状态，你觉得腿特别麻、特别疼，像针刺的一样，你被这样的感觉刺激醒了。等你完全清醒后，你可能发现不是你的腿出了问题，而是晚上睡觉时压到了腿，于是你就会知道，这个疼痛是外界引起的，而不是半梦半醒时的单一感觉。婴儿期的原始精神状态就类似这种半梦半醒的状态。”</p>
+<p>字面上讲的是腿麻，底下讲的是分不清内外。婴儿的全部世界就是这个状态，有刺激，有反应，还分不出哪一下是外面来的、哪一下是自己发出来的。作者接着写，“比如，他饿了就会哭，然后他发现“我哭一下，就不饿了”。”被照顾得好的孩子由此得到一种感受，“我很好，我什么都可以做得到，只要想得到，就能做得到”。这份全能感谈不上自大，它来自分不清内外。</p>
+<p>用一个读者都体验过的瞬间解释一个抽象概念，是全书常用的写法。腿麻那一下，读者一秒就懂，懂了婴儿的状态，术语才落得下来。</p>
+<p>这个比方也解释了难变的一端。全能感期被过度满足的人会把别人的帮助当理所当然；没被满足的人则会一直找那个“一个眼神对方就能懂我的灵魂伴侣”。作者引弗洛姆的话，“我们一生都在弥补童年时期的缺失”。7.3 里给的第一件练习是每天 10 分钟自我关怀，也就是独处。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>追问这本书</h1>
+<div class="lead">五个追问都落在最容易读偏的地方。一个两岁孩子、一个章节顺序、两句互相顶着的话、一个借来的词、一条停止线。</div>
+<h3 class="marker">读到米西在透明箱子和跷跷板前的表现，忍不住对照自己小时候，可她的家庭一路顺遂，这样对照是不是又添一次自责？</h3>
+<p>米西是标尺，不是门槛，拿她对照自己不必变成一次新的自责。2.3 写她两岁在透明箱子前“径直走向房间里的那堆普通玩具，坐下来开始玩那堆普通玩具”，两三分钟后情绪恢复再回来；5.1 写她十八个月在陌生情景实验里，妈妈回来时“情绪很快（1～3秒）就稳定下来了”。作者交代，米西“是一个很难得一见的典型，其典型之处在于她的家庭环境良好、父母心理状态稳定”。样本的用处是让人看清能力长什么样，不是用来算自己欠了多少。</p>
+<h3 class="marker">作者把 0 到 18 岁的梳理放在第五章，先看职场、关系和生活，再回头看童年，这个顺序是必需的吗？</h3>
+<p>把 0 到 18 岁放到第五章是有意的，先让人在成年生活里撞上旧模式，回头翻才不至于变成翻旧账。前四章讲的是当下的处境，泛中年危机、职业倦怠、依恋循环、精力与财富，工具也在第三章给全了。第五章把年龄对上去，最后在 5.5 合成心理基因报告。代价是急着找原因的人可能翻到第五章就停，把梳理当成结论。</p>
+<h3 class="marker">前言批评“通过日复一日的严格自律与自我批评来实现成长”，第七章却要求每天坚持、早年模式改两三年，这两句摆在一起该听哪一句？</h3>
+<p>两句不冲突，作者反对的是由自我批评驱动的自律，要求的是每天完成而不是每天完美。前言把“通过日复一日的严格自律与自我批评来实现成长”列为第三种误解；7.1 第五个原则说“当决定从何入手后，要做的只是每天坚持”，并强调“完成比高质量完成更重要”。第四原则给出两三年这个周期，是让人对速度有预期，不是加压。最有力的反对是，任何“每天坚持”的清单一旦没完成，低自尊的人仍会拿它责怪自己，这个风险作者没有正面处理。</p>
+<h3 class="marker">把早年形成的这套模式叫“心理基因”，5.5 又直接用“基因检测”做标题，这个比喻会不会把人推向决定论？</h3>
+<p>这个比喻是全书最省事也最危险的一处，换来通俗，代价是容易被读成命运。前言把它定义成“人们理解周围世界、周围人以及自己的底层逻辑”；5.5 的标题直接叫“基因检测”，内容却是拿纸笔比对前几章的练习题，合成一份报告，没有量表也没有检测数据。作者挡过一句，小时候没被满足的人可以“在现在的阶段为自己创造机会，重新发展自主性和能动性”。反对的读法是，叫基因就是暗示不可改。批评有道理，但书里没有一处说它不可改，5.5 的落点是“个人发展的蓝本”，用来规划，不用来判定。</p>
+<h3 class="marker">书里说咨询师会先考察来访者的心理承受能力，那读到哪一步就该放下练习去找专业帮助？</h3>
+<p>自助有停止线，线划在维持不住日常的地方，不在感觉没变好的地方。4.2 讲咨询时说，“咨询师会在咨询之前考察来访者的心理承受能力，做好防护准备”，因为剖析、剥离、重建的过程里人很脆弱。7.2 说“上瘾行为超过三个月，就要考虑自己可能在依恋方面存在失调”。两处指向同一件事，出现失调信号时，先找专业的人。作者的界线不看问题的层次，看的是日常生活还维不维持得住，自助和求助是并行的两条路。</p>
+<div class="closing-quote"><p>失控是慢慢攒出来的，选择可以从每天十分钟开始。</p></div>
+<div class="facts-boundary"><p>书中案例、数字与引文均据人民邮电出版社 2021 年 3 月版《可塑的我》，ISBN 978-7-115-55472-7；米西所属的长期追踪研究，原书未给机构与研究者姓名。</p><p>“心理基因”为作者自创的总称，指早年形成的观念与应对方式，与生物基因检测无关；书中未提供量表、信度效度数据或常模。</p><p>临床案例与追踪个案属示范性材料，原书未给样本量、对照条件或统计检验，不能当作因果实验证据；严重心理困扰仍需专业帮助。</p></div>
+</div>
+
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《可塑的我》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%8F%AF%E5%A1%91%E7%9A%84%E6%88%91#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>

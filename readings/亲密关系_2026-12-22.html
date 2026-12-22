@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>亲密关系 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   亲密关系";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E4%BA%B2%E5%AF%86%E5%85%B3%E7%B3%BB#catalogue" title="把《亲密关系》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+
+<div class="cover">
+  <div>
+    <div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div>
+    <div class="cover-title">亲密关系</div>
+    <p class="cover-sub">关系科学把相爱与相处拆开，逐层看需要、知觉、交换、冲突与承诺如何塑形。</p>
+  </div>
+  <div class="cover-meta">
+    <p><strong>著者</strong>罗兰·米勒</p>
+    <p><strong>译者与版本</strong>王伟平｜人民邮电出版社｜第6版</p>
+    <p><strong>解读</strong>青山 · 深度阅读 · 2026-12-22 修订</p>
+  </div>
+</div>
+
+<div class="toc">
+  <h2>目 录</h2>
+  <div class="toc-list">
+    <a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从归属需要讲到修复，沿着吸引力、知觉、交换、冲突与承诺看关系怎样成形。</span></a>
+    <a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">相爱为什么不能保证相处，关系怎样被期待、交换与沟通一层层塑形。</span></a>
+    <a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">三处细读：一句话怎样被听错，一次冷落怎样变成伤口，一场争执怎样变成循环。</span></a>
+    <a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 追问这本书</span><span class="toc-desc">把关系科学放回它自己的证据里，追问归属需要、相关与因果、暴力分类、预防项目和样本边界。</span></a>
+  </div>
+</div>
+
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<div class="primer"><p><strong>三十秒版本</strong> 这本书把亲密关系当成可实证研究的对象。人因归属需要靠近他人，吸引力、知觉、沟通、交换、冲突、权力与承诺层层叠加，塑出关系的走向；激情会减弱，相伴之爱、公平、沟通与承诺可以维持关系。全书从关系是什么讲到如何维持和修复。</p><p><strong>读法</strong> 适合想用研究证据理解关系的人，不适合找恋爱技巧的人。第一次读可从第1、4、6、11、13章读起，第2章研究方法别跳过，第7、9、12章可按兴趣选读。这个译本术语多，先记住 CL、CLalt、顺应等白话意思；第6版资料约在2010年前后，样本多为北美大学生与已婚夫妻，读结论时留意适用范围。</p></div>
+<table class="cast"><thead><tr><th>概念</th><th>白话</th></tr></thead><tbody><tr><td>归属需要</td><td>人需要稳定、关爱的亲密联系，得不到会出问题。</td></tr><tr><td>比较水平 CL</td><td>判断自己应得的关系结果的标准。</td></tr><tr><td>替代比较水平 CLalt</td><td>换一个伴侣或独自生活时预计能得到的结果。</td></tr><tr><td>自我实现的预言</td><td>错误的期望引导对方照期望行动，最后变成现实。</td></tr><tr><td>人际隔阂</td><td>说话人的意图和听话人实际受到的影响之间那道缝。</td></tr><tr><td>要求/退避模式</td><td>一方追问、一方退缩，且会自我延续。</td></tr><tr><td>投入模型</td><td>承诺由满意度、替代选择和投入共同决定。</td></tr><tr><td>情境性伴侣暴力</td><td>伴侣冲突中突然爆发、双方都失控的暴力。</td></tr></tbody></table>
+<div class="lead">这本书讲亲密关系由什么塑形，以及它怎样维持和修复。它把亲密关系当作可观察、可比较、可检验的对象，沿着吸引力、社会认知、沟通、相互依赖、冲突、权力与承诺逐层推进，最后落在解体与修复上。</div>
+<h3 class="marker">先把关系拆成六个成分</h3>
+<p>书从一个人独占别墅、美食和网络却见不到任何人的黄金周设想开始，问这样的假期滋味怎样。作者随即列出亲密关系与泛泛之交的六个差别，分别是了解、关心、相互依赖性、相互一致性、信任和承诺。六个成分不必同时齐全，缺一项，亲密程度就弱一层；最满意的关系通常六项都在。</p>
+<p>接着作者把<span class="anchor">归属需要</span>立为全书地基。人需要长久而关爱的亲密联系，需要得不到满足会出问题。证据不靠抒情。握住爱人的手能减弱面对威胁时的脑反应，看爱侣照片能减轻疼痛，有人接纳和支持时伤口愈合更快；一项历时9年的纵向研究发现，缺乏亲密关系的人死亡率是正常人的2到3倍。作者也承认亲密关系有代价，害怕秘密被利用、害怕依赖后失去自主、害怕被抛弃，这些担忧并非空想。</p>
+<p>第1章余下篇幅交代关系的外围条件。文化规范在变，初婚年龄、同居、未婚生育、离婚率都与祖辈不同。性别比率指人口中男女数量的比例，男性偏多时两性角色更趋传统，女性偏多时更趋宽松。个人经历留下依恋类型，巴塞洛缪把成人依恋分成安全、痴迷、恐惧、疏离四种，背后是回避亲密与忧虑被弃两个维度。自尊像社会关系测量仪，低自尊者更容易怀疑伴侣的爱。</p>
+<p>性别差异常被夸大，作者说男人和女人都来自地球；更值得看的是性认同差异和人格，演化则用来解释择偶与嫉妒，作者明说其中不少是猜测。最后，关系由两个人互动生成，整体大于部分之和。</p>
+<h3 class="marker">先教读者怀疑</h3>
+<p>第2章先不谈恋爱，先教读者怀疑。作者说书店和网络上“充斥着指导人际关系发展的各种建议和意见，大部分所谓的专家根本就没有研究过人际关系”，所以要先分辨可信结论和奇谈。关系科学的历史很短，20世纪30年代才有儿童友谊、求爱和婚姻的实证研究，60至70年代实验室研究兴起，伯恩的态度相似性实验让人际吸引进入教科书。</p>
+<p>研究设计决定能回答什么问题。相关设计只说明两个变量一起变化，可能是X引起Y，可能是Y引起X，也可能是第三变量同时推动两者。实验能操纵一个变量并把参与者随机分配，因果推断更清楚，但能操纵的关系事件有限。横断设计比较不同年龄的人，容易把年龄和成长背景混在一起；纵向设计追踪同一群人，却要面对参与者流失；回溯设计靠记忆，记忆会随新信息改写。样本也有限，作者自嘲本书的参与者多来自西方的、受过良好教育的、工业化、相对富裕和民主的文化，“有点怪异”。</p>
+<p>数据来源同样各有代价。自我报告能进入报告者的内心，却会受理解错误、记忆错误、自我服务偏差和社会赞许性偏差影响；观察法能记录行为，却有反应性；生理测量和档案材料能避开反应性，但成本或信息有限。作者还谈了研究伦理和统计，提醒相关结果可能由偶然、特殊样本或未预计的失误造成。元分析把许多研究合在一起看，才让这门年轻学科能积累出比较可靠的结论。</p>
+<h3 class="marker">谁进入视野，谁被喜欢</h3>
+<p>第3章从奖赏模型出发。他人出现对我们有奖赏意义，直接奖赏包括关注、接纳、聪明、美丽、金钱和地位，间接奖赏更隐蔽，比如人们更容易喜欢名字和自己相似的人。吸引力不只取决于对方有什么，也取决于我们自己的需要、偏好和当时的情境。</p>
+<p>最先起作用的是临近。麻省理工学院的住宿生被随机分到公寓，房间距离越近，成为朋友的可能性越高；教室里的曝光效应也说明，重复接触通常会增加喜欢，女生在课堂上出现次数越多，学生越觉得她有吸引力。临近增加接触，接触带来熟识，熟识又增加喜欢。可是过度接触、令人厌烦的邻居也会让人更讨厌，所以临近会放大已有的情感。</p>
+<p>长相吸引力随后登场。人们受“美的就是好的”这一简单刻板印象影响，认为俊美之人更有趣、更善社交、更容易成功；职场、课堂和法庭里都能看到长相带来的差别。作者说美丑判断有跨文化的一致性，婴儿也偏爱成人认为漂亮的面孔，平均、对称、腰臀比例等特征都有影响。文化也改变审美，富足年代更推崇苗条。礼尚往来让人们喜欢那些喜欢自己的人，相似性让人们喜欢与自己相像的人，障碍则让得不到的东西更有吸引力。最后，人们通常与容貌、资源、适配价值相当的人配成一对，匹配是广泛的过程，相异相吸多半是把不同优势拿来交换。</p>
+<h3 class="marker">知觉会把期待变成现实</h3>
+<p>第4章把镜头转向知觉。第一印象形成得很快，人们看到一张脸约十分之一秒就能判断吸引力、可爱和可信赖；首因效应让最先获得的信息影响后来信息的解释，验证性偏差让人去找能证明自己判断的信息。归因也有偏差，行动者把自身行为归因于外部压力，观察者却把同样行为归因于对方性格；自我服务偏差让人把成功归自己、把失败推给外部。关系信念更会改变相处方式，宿命信念认为好姻缘天注定，成长信念认为关系靠努力维护，后者更能在冲突后修复关系。</p>
+<p>第4章最重要的转折是<span class="anchor">自我实现的预言</span>。作者说，错误的期望最终会变为现实，因为知觉者会以符合期望的方式行动，被期望的人再以类似方式回应。明尼苏达大学的电话交谈实验里，男生以为电话那头的女生很漂亮，就表现得更热切；女生并不知道自己被贴了标签，却真的表现得更讨喜。另一项实验让参与者以为陌生人喜欢或讨厌自己，结果他们真的引出了相应的反应。知觉者往往把对方的反应归因于对方的性格，很少意识到正是自己的期望造出了这个现实。</p>
+<p>第5章讲沟通。沟通并不只是把一句话从一个人传到另一个人，传递者的意图要编码成言语和非言语信息，接受者再解码，最后产生的影响只有接受者自己清楚。作者把意图和影响之间的缝叫<span class="anchor">人际隔阂</span>，并指出它更可能出现在亲密关系里，因为人们不会像对陌生人那样努力检查彼此是否听懂。非言语沟通提供信息、调控交往、限定关系，面部表情、注视、身体动作、身体接触、人际距离和副语言都在传递意思，副语言指语调、语速、停顿这类声音里的信息。自我表露按讲自我表露层次的社会渗透理论从浅到深、从窄到宽展开，真正的亲密还需要双方感到对方有应答性。</p>
+<p>沟通不良有固定的样子。不幸福的伴侣数怨并诉，一件事没说完就翻出旧账；读心，替对方把话说完再反驳；反向抱怨，用对方抱怨自己的话回敬；用“是的，不过”顶回去。冲突升级后出现批评、蔑视、防卫和石墙，石墙是沉默、走开、不作反应。作者给出的应对是精确表述、积极倾听、守礼而镇定、尊重和确认。精确表述用行为描述和第一人称陈述，讲清情境再讲自己的感受；积极倾听用复述和知觉检验；守礼而镇定要求愤怒时先暂停；确认承认对方观点的合理性。这些技能共同降低误解和敌意。</p>
+<h3 class="marker">满意度不等于依赖度</h3>
+<p>第6章用相互依赖理论算关系账。结果等于奖赏减代价；比较水平CL是我们认为自己应当得到的结果，满意度等于结果减CL；替代比较水平CLalt是换一个伴侣或独自生活时预计能得到的结果，依赖度等于结果减CLalt。两个公式合起来回答一个常见困惑。有人对关系不满意却不离开，因为替代选择太少，或者离开的代价太高。满意度和依赖度是两件事，这一点是全书最要紧的工具之一。</p>
+<p>奖赏和代价并不对称。作者用丢钱和捡钱的例子说明，失去通常比同等程度的得到影响更大；亲密关系里的讨厌事件也比同等程度的合意事件更引人注目。他写道，表扬能削弱批评带来的打击，但两者加在一起你还是会略微有点苦恼，<span class="anchor">坏的比好的更有力量</span>。戈特曼和利文森观察夫妻回忆争执，提出满意的亲密关系需要至少5比1的奖赏与代价比率；高风险组夫妻中56%在四年后离婚或分居，低风险组为24%。</p>
+<p>奖赏和代价还受两种动机支配。接近动机追求快乐和奖赏，回避动机逃避痛苦和惩罚，两者彼此独立。关系可以既安全又沉闷，也可以既兴奋又危险。作者由此解释为什么有些关系没有冲突却不幸福，因为回避目标实现了，接近目标没有实现。公平理论则看双方的贡献与结果是否成比例，获益不足通常带来苦恼，过度获益不一定让人不舒服；研究结果相互矛盾，作者说最合理的结论是折中。</p>
+<p>承诺是第6章的落点。投入模型认为承诺来自满意度、替代选择的质量和投入程度，三者共同决定人是否留下。作者还区分个人承诺、强迫承诺和道德承诺，个人承诺出于吸引和满意，强迫承诺出于离开代价太高，道德承诺出于责任感。承诺会带来顺应、牺牲意愿和感知到的优越感，让人在关系里做出短期看并不划算的事。交换关系和共有关系的区分也在这里出现，共有关系里的人更关注伴侣的幸福，不急着算回报。</p>
+<h3 class="marker">友谊、爱情与性各有各的规则</h3>
+<p>第7章讲友谊。友谊的属性包括尊重、信任、资本化、社会支持与应答性；朋友共享好消息时，快乐会增加，这叫资本化。友谊有共同的文化规则，公平、信任、自我表露、支持和关爱都在其中。友谊随年龄变化，童年期重接纳，青春期前期重亲密，青春期出现性需要；成年后恋爱和婚姻会让朋友相处时间减少，出现二元退缩。女性友谊常以情感分享和自我表露为特征，男性友谊常围绕共同活动，作者用“面对面”和“肩并肩”来概括。羞怯和孤独是友谊的两大障碍，羞怯会引出对方冷淡，孤独会让人的行为更令人生厌，两者都可能自我延续。</p>
+<p>第8章讲爱情。斯腾伯格的爱情三角理论把爱情拆成亲密、激情和承诺，三者组合出喜欢、迷恋、空爱、浪漫之爱、相伴之爱、愚昧之爱和完美之爱。浪漫之爱依赖唤醒和理想化，吊桥实验说明恐惧引起的唤醒会被误认为吸引力；激情会因幻想、新奇和唤醒减弱而消退。作者问爱情能持久吗，答案是浪漫爱情通常会减弱，但相伴之爱可以维持。促使人们结婚的爱情和使人们数十年厮守在一起的爱情并不一样，长期关系更多靠友谊、承诺和共同活动。</p>
+<p>第9章讲性。性态度受时代和文化影响，男性平均比女性更能接受随意性行为；性行为、性欲望和性满足都受关系质量影响。男性平均比女性有更高的性驱力，书中报告男性每周约体验37次性欲望，女性约9次；21%的女性和32%的男性报告至少有一次伴侣外性行为。安全性行为受风险低估、性唤醒、饮酒、人众无知、权力不等、禁欲教育和避孕套带来的愉悦减少等因素影响。性沟通与性满足密切相关，能坦率谈论喜好和界限的伴侣更满意；性胁迫则包括言语哄骗、灌醉、威胁和暴力，会损害身心健康。</p>
+<h3 class="marker">压力、冲突与权力把关系推到明处</h3>
+<p>第10章讲压力与紧张。人因归属需要而关注伴侣怎样看待自己，知觉到的关系价值低于期望就会受伤。感情创伤和身体疼痛有相似的生理反应，常见止痛药醋氨酚能缓解社会拒绝带来的痛苦；伴侣排斥、嫉妒、说谎和背叛都会让人感到关系价值下降。嫉妒分反应性嫉妒和怀疑性嫉妒，前者有现实威胁，后者没有事实根据。说谎很普遍，大学生每天平均说两次谎，每3个交往对象对其中一人说谎；人们辨别事实与谎言的正确率约54%。背叛几乎总是给关系带来负面影响，宽恕能改善关系，但没有悔意的宽恕可能削弱自尊。</p>
+<p>第11章讲冲突。冲突不可避免，因为两个人的情绪和偏好总会有差别，亲密关系里还长期存在自主与联系、开放与封闭、稳定与变化、聚合与分离四组辩证张力。冲突的过程包括激发事件、归因、介入和升级、要求与退避、协商和顺应。作者把<span class="anchor">要求/退避模式</span>写成一方批评、唠叨、提要求，另一方逃避、退避、采取守势，而且这种模式会自我延续。戈特曼区分多变型、确认型、逃避型和敌对型夫妻，前三类都能维持关系，敌对型最危险；约2000对已婚夫妻的调查中，24%至少一方属敌对型，25%双方属确认型。</p>
+<p>第12章讲权力和暴力。权力是影响他人行为并抵制他人影响的能力，来源包括奖赏、强迫、合理、参照、专家和信息。较小利益原则指出，对继续关系利益较小的一方拥有更多权力；替代选择少、投入多的一方更依赖，也更少权力。资源控制、社会规范和性别角色让异性恋关系里男性平均拥有更多权力，平等分享决策权的夫妻更幸福、冲突更少、更不容易离婚。</p>
+<p>暴力分三种。<span class="anchor">情境性伴侣暴力</span>最常见，通常从失去控制的冲突中突然爆发，双方都可能冲动出手；亲密恐吓是一方把暴力当作控制工具，更可能单方、持续、升级，亲密恐吓者约89%为男性；暴力抵抗是对亲密恐吓的反击，最少见。书中报告22%的女性和7%的男性曾遭亲密伴侣暴力攻击。受害者不离开，往往因为离开的代价高、替代选择少、害怕报复，也有人因依恋模式而留在施虐关系里。</p>
+<h3 class="marker">解体与修复</h3>
+<p>第13章讲解体。美国每年离婚数量约为结婚数量的一半，婚姻的平均时长超过18年，只有约三分之二的已婚夫妻婚龄达到10年。离婚率上升的原因包括对婚姻的期望更高、女性经济独立、个人主义和社会流动削弱社区规范、无过错离婚法让离婚不必再证明对方有过错、婚前同居、离婚家庭的孩子长大后更可能离婚。莱文杰的障碍模型看吸引力、替代选择和障碍，障碍指钱、房子、孩子、亲友压力这些离开的代价；卡尼与布拉德伯里的模型看脆弱、应激和适应。两者都提醒，离婚不是单一原因造成的。</p>
+<p>纵向研究把线索收得更紧。PAIR项目追踪168对1981年结婚的夫妻，13年后35%离婚、20%不幸福、45%可称幸福。胡斯顿发现，持续的动力模型能预测婚姻幸福，幻灭模型最能预测离婚；那些在7年或更多年婚姻之后离婚的夫妻，在婚姻刚开始时往往特别深情，后来浪漫情感下降得最快。EYM项目追踪1986年结婚的174对白人夫妻和199对黑人夫妻，16年后36%的白人夫妻和55%的黑人夫妻离婚，社会经济条件对婚姻结果影响很大。分手和离婚都有步骤，通常先是不满积累，再是协商、尝试修复、公开苦恼、善后和复兴。</p>
+<p>第14章讲维持和修复。承诺的人会在认知上把自己和伴侣看成“我们”，用积极错觉看伴侣，认为自己的关系比别人的好，无视替代选择，贬低有吸引力的情敌。行为上，他们愿意牺牲，支持伴侣成为想成为的人，这种潜移默化的影响叫<span class="anchor">米开朗基罗现象</span>；他们还会顺应伴侣的偶尔冒犯，用自控避免以牙还牙，一起玩乐，宽恕。卡纳里和斯塔福德总结的维持策略里，积极性、保证和分担任务最能预测幸福婚姻。</p>
+<p>修复关系有自我实践、预防性维持和婚姻治疗。PREP通常包括5次约12小时的训练，参加者比79%未参加者后来状况更好，但长期效果还不确定。婚姻治疗里，行为夫妻治疗改变行为，认知行为夫妻治疗改变行为和认知，整合行为夫妻治疗还教人接纳改变不了的部分，情绪中心治疗从依恋安全入手，顿悟导向治疗看过去关系留下的模式。认真接受这些治疗的夫妻约60%到70%有效。作者最后说，亲密关系像汽车，需要保养，也会出故障，但很多问题可以修。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">相爱为什么不等于相处得好。这本书把这个问题拆成知觉、交换、沟通与承诺，再一段段追下去。</div>
+<h3 class="marker">问题从日子里长出来</h3>
+<p>这本书从头到尾在回答一个问题。两个人彼此喜欢，为什么日子过起来会走样？它关心的既不是恋爱技巧，也不是缘分深浅。第1章先给亲密关系列出六个成分，了解、关心、相互依赖性、相互一致性、信任、承诺，随后把归属需要立为地基。地基之上，作者把关系拆成可观察的过程。谁进入我们的视野，我们怎样解释对方，怎样说话，怎样算账，怎样冲突，怎样留下或离开。相爱是一个时刻，相处是一连串过程，两者之间隔着知觉、交换与沟通。</p>
+<p>作者的总结论在开篇就摆着，“人际关系是由多种影响因素构成的”。这句话听起来平淡，落到书里却是一套完整的因果链。吸引力决定谁先进入视野，知觉决定怎样解释对方的行为，交换决定留下还是离开，冲突与沟通决定关系在压力下往哪边走，承诺决定人愿不愿意为关系改变自己。相爱只占链条的起点。</p>
+<h3 class="marker">期待会把对方变成期待的样子</h3>
+<p>吸引期最先起作用的往往是知觉。第4章说，第一印象形成得很快，看到一张脸约十分之一秒就能判断吸引力、可爱和可信赖。判断一旦形成，验证性偏差会让人去找能证明自己判断的信息，行动者与观察者的归因差异会让人把对方的反应归因于对方的性格，很少想到那反应是自己引出来的。这一串偏差单独看都不大，合起来会改变关系的走向。</p>
+<p>作者把这个机制叫自我实现的预言。<span class="anchor">错误的期望最终变为现实</span>，因为知觉者会以符合期望的方式行动，被期望的人再以类似方式回应，最后知觉者把对方的反应当作自己判断正确的证据。Curtis 和 Miller 的实验里，被告知陌生人会喜欢自己的参与者，见面时开朗、积极、讨人喜欢，真的得到了对方的喜欢；被告知对方会讨厌自己的参与者小心翼翼、戒心重重，对方也真的讨厌他们。两组人见到的陌生人并无差别，差别出在他们带进去的期待。</p>
+<p>这一层解释了恋爱初期的一个悖论。理想化既是吸引力的来源，也是后来失望的来源。第8章说爱情在一定程度上是盲目的，恋爱中的人会低估或忽视伴侣的缺点。第4章说，如果人们了解伴侣各方面的情况，却能以善意而大度的方式诠释，这种积极错觉对关系有益；可一旦在伴侣身上凭空虚构令人期待的品质，幻想终会破灭。第13章的幻灭模型把这条线索接了过去。PAIR 项目发现，在7年或更多年婚姻之后才离婚的夫妻，婚姻刚开始时往往特别深情款款、浪漫温馨，后来浪漫情感下降得最快。</p>
+<h3 class="marker">不幸福为什么还留下</h3>
+<p>进入相处期，问题从喜欢不喜欢变成划不划算。第6章用三个量把关系算清楚。结果等于奖赏减代价，结果减比较水平 CL 等于满意度，结果减替代比较水平 CLalt 等于依赖度。两个公式分开，就解释了一个常见现象。有人对关系不满意却不离开，因为替代选择太少，或者离开的代价太高。满意度和依赖度是两件事。</p>
+<p>这套算法还有一个不对称的前提。负面事件比同等程度的好事权重更高，失去通常比得到影响更大。这个偏差在相处里会慢慢显形。恋爱时被忽略的缺点，婚后成了每天要面对的现实；一次没接的电话、一句敷衍的回答，单看都小，落在期待上就成了关系贬值的证据。作者说满意的亲密关系需要正面交流远多于负面交流，负面事件权重更高，就意味着维持满意要付出更多正面交流。</p>
+<p>维持关系靠的是正面交流压过负面交流，冲突本身不致命。作者又指出，比较水平会随经验升高。连续几个月享受伴侣的按摩和美食之后，交通堵塞造成的一次缺席就会让人不满。期望升高而结果不变，满意度就下降。德国一项追踪3万多人18年的研究发现，婚姻带来的快乐两年后大部分减少。相爱时的高峰，本身就在推高后来的标准。</p>
+<h3 class="marker">冲突来时往哪边走</h3>
+<p>冲突不可避免。第11章说，伴侣越是相互依赖，要协调的活动越多，冲突就越可能发生。平均而言，配偶每两周报告约7次难忘的意见差异。冲突本身不致命，冲突怎样进行才要紧。第5章指出，传递者的意图和对接受者产生的影响并不相同，这就是人际隔阂。作者还说，<span class="anchor">人际隔阂更可能出现在亲密关系之中，而非陌生人之间</span>，因为人们不会像对陌生人那样检查彼此是否听懂。亲密反而更容易误解。</p>
+<p>作者把最伤关系的一种循环叫要求/退避模式，具体表现为“<span class="anchor">一方（要求者）批评、不断唠叨、向另一方提出要求，而伴侣（退避者）逃避正面接触、退避、采取守势</span>”。这种模式会自行延续。退避者越退缩，要求者越坚持；要求者越施压，退避者越抵触。在全世界，多数情况下女性是要求者，男性是退避者。作者说，应该反对这一模式，部分原因是这种模式能自行延续。</p>
+<p>PAIR 项目的纵向结果把前几层收在一起。胡斯顿比较了三种解释。持续的动力模型说问题在婚前就埋下，突现的危难模型说问题在婚后出现，幻灭模型说问题出在期望落空。前两个模型能解释婚姻幸福程度的差异，预测离婚最有力的却是幻灭模型。浪漫爱情变化的大小和速度最能预测离婚，夫妻带进婚姻的问题决定离婚的快慢。注定要离婚的夫妻并不总是变得暴躁和仇恨，他们通常只是失去了曾经体验到的快乐。理想化越强，后来的落差越大。</p>
+<h3 class="marker">作者真正想说的</h3>
+<p>把这些时刻串起来，作者的答案就清楚了。相爱是吸引与激情的产物，相处是知觉、交换、沟通与承诺的持续结果。激情会随时间减弱，作者说得很直，促使人们结婚的爱情和使人们数十年厮守在一起的爱情并不一样。关系能不能维持，更多取决于相伴之爱、公平、沟通和承诺。第14章列出一整套维持机制，认知上把伴侣看成“我们”，行为上愿意牺牲、支持对方成为想成为的人，遇到冒犯时选择顺应。作者还强调自我控制，认为自控让人少发脾气、更可能宽恕、更能抵抗诱惑。</p>
+<p>这里要分清作者明说的和解读者读出的。作者明说的是关系科学的结论。关系由双方的需要、期待、选择与相互依赖共同塑形，关系可以修复，修复有可检验的方法。解读者读出的是一套关系伦理，尊重、确认、公平分担、宽恕，以及反对把伴侣当作可操控的对象。这是一种读法，依据散在第5章的确认、第6章的公平、第10章的宽恕边界、第12章的平等伴侣关系和第14章的维持策略里。</p>
+<p>还要挡掉一种常见误读。有人把这本书当成恋爱技巧手册，作者在开篇就否认，“<span class="anchor">本书并不是一本傻瓜式的操作手册</span>”。书里的方法建立在证据上，也建立在边界上。宽恕有益，但伴侣没有悔意时宽恕会削弱自尊；冲突不一定有害，敌对型夫妻的冲突才危险；激情会消退，这不等于婚姻失败。第6版的证据大体反映2010年前后的研究，样本多为北美大学生与已婚夫妻，作者自嘲这些参与者“有点怪异”。读结论时要把适用范围一起读进去。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">三处细读，都落在关系最容易走样的地方。一句话怎么被听错，一次冷落怎么变成伤口，一场争执怎么变成循环。</div>
+<h3 class="marker">一句话要经过几道翻译</h3>
+<p>两个人面对面说话，看上去简单。说话的人心里有一个意思，把它变成声音；听话的人听到声音，再还原成意思。作者把这条链拆成四段，依次是传递者的意图、编码出的言语和非言语信息、接受者的解码，以及最后在接受者身上产生的影响。意图是私密的，影响也是私密的，只有中间两段露在外面。</p>
+<p>拆开之后，作者给出全章最反直觉的一句判断。</p>
+<p>“传递者的意图和对接受者产生的影响并不相同，这就是我们所面临的人际隔阂（interpersonal gap）。事实上，人际隔阂更可能出现在亲密关系之中，而非陌生人之间（Savitsky et al.，2011）。我们不会想到伴侣也会误解自己，故而不像与陌生人相处那样努力检查彼此是否达成共识。”</p>
+<p>“更可能出现在亲密关系之中”这一句值得停一下，道理就在最后半句。对陌生人，人们会下意识核对对方有没有听懂；对伴侣，人们假定不用核对，误解于是有了藏身之处。作者给了一个不点名的例子。一位害羞的大学男生课后闲聊，问心仪的女生“这个周末你有什么安排？”，他心里认为自己的示爱意图显而易见。女生没有接住这层暗示，含糊地应了一句。男生把它读成明确的拒绝，“心灵就会受到伤害，从此和该女生保持距离，而她或许永远不知道究竟发生过什么。”</p>
+<p>写法上，作者先摆机制，再给一个几乎人人都演过的场面。机制是冷的，场面是热的。他不拿抽象名词收尾，把后果落在两个人的距离上，一个走了，一个不知道发生过什么。这正好接上全书追问的那件事。相爱的时候，人最容易把心意当成共识，把熟悉当成理解。这种<span class="anchor">人际隔阂</span>不会因为感情深而变窄，它只是更少被检查。</p>
+<h3 class="marker">六、五、三、三、二</h3>
+<p>先看一个实验室程序。你在一间房里向另一间房的陌生人介绍自己，屏幕上每六十秒亮出一个数字，那是对方给你的评价。有一组参与者拿到的序列是 6、5、3、3、2。作者说，这种一路走低的评价“特别令人痛苦，甚至比稳定的拒绝激起更多的消极行为反应（Buckley et al.，2004）”。</p>
+<p>“显然关系贬值（relational devaluation）——即我们感知到的关系价值减少或者他人对我们的尊重明显下降——带给人的感受尤为可怕，会引起多种痛苦的情绪反应。”</p>
+<p>字面上，这是一个关于评分的实验。底下发生的事是，参与者在五分钟里看着一个本来已经拥有的位置一点点消失。作者还比较了两个方向。别人从矛盾情感转向欢迎我们时，自尊上升得很快；可一旦出现任何程度的拒绝，自尊立刻掉到最低点，对方只是有点讨厌还是非常讨厌，几乎没有区别。人对接纳的细微增加敏感，对拒绝的程度却不敏感，这一模式有演化学上的解释。</p>
+<p>接着是身体层面的证据。应对感情创伤的生理系统与应对身体疼痛的系统一样，服用醋氨酚的大学生“在一周半之后比服用安慰剂的学生感情创伤更少（Dewall et al.，2010）”。作者还写了传接球实验。三个刚认识的人在房里等主试，头一分钟你还接到球，接下来的四分钟没有人把球投给你。事后参与者得知这是电脑程序控制的，仍然受到伤害，连自己不屑的团体的排斥也会让人难受。</p>
+<p>这些细节把归属需要从一句公理变成可测的东西。被冷落之所以疼，因为<span class="anchor">关系贬值</span>意味着自己在对方心里的位置下降。相处里最容易被忽略的恰恰是这种小幅度的下降，一次没回的消息，一句敷衍的回答。它们单看都不算什么，可它们传递的正是同一件事。这也接上全书追问的那件事，相爱时把对方想得越好，后来的冷淡就越像贬值，理想化正是失望的原料。</p>
+<h3 class="marker">谁追问，谁退开</h3>
+<p>一对夫妻为某件事起了争执。一方反复追问，另一方不接话。追问的人声音更大，沉默的人退得更远。作者把这一循环称作要求/退避模式，并指出它在性别上有相当稳定的分布。</p>
+<p>作者把这种循环放到实验室里看。研究者请夫妻讨论一个有分歧的议题，记录谁在提要求、谁在退开。两性在冲突的其他反应上差别不大，在这种模式上却分得很清楚，全世界的观察里，多数情况下女性是要求者，男性是退避者。分布这么稳定，说明问题不在某对夫妻的脾气。</p>
+<p>作者没有停在描述上，他摆出两种解释。一种是性认同差异，社会鼓励女性公开、有表达能力，鼓励男性独立、自主，于是女性在关系里寻求亲近，男性在关系里保护自主。另一种叫<span class="anchor">社会结构假设</span>，认为这种模式产生于男性和女性在社会和婚姻等方面权力上的差异，能随心所欲的一方会抵抗改变。两种解释听上去都成立，作者用一个设计把它们放在一起检验。</p>
+<p>研究者请夫妻做两次讨论，一次让妻子提出她想改变的事，一次让丈夫提出他想改变的事。结果是，谁手里有想讨论的议题，谁就倾向要求；谁面对伴侣提出的问题，谁就倾向退避。角色跟着议题走，不跟着性别走。作者由此说，这两种解释大体上都正确。妻子更常提问题，丈夫退避得更彻底，两条原因叠在一起。</p>
+<p>这一段的分量在实验设计。作者先给两个互相竞争的说法，再让同一个程序同时检验它们，最后承认两个都对，这种处理在书里反复出现。要求/退避最伤人的地方是它会自己转下去。追问换来沉默，沉默又换来更重的追问，两个人都没有恶意，循环却越收越紧。相爱的时候，两个人愿意为对方改变；相处的时候，改变由谁提出、谁有权拒绝，就成了另一回事。</p>
+<p>三处合起来，讲的都是心意怎样在半路上变形。意图要经过翻译才到达对方，关系价值在细节里一点点被重新估算，争执一旦成环就自己加速。相爱是两个人的心意，相处是这些过程每天运行的结果。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>追问这本书</h1>
+<div class="lead">把这本书放回它自己的证据里，问几个读完才会冒出来的问题，归属需要与具体伴侣怎么并存，相关研究能不能撑起因果结论，暴力与性别的账该怎么算，一本2010年前后的教材今天还能用到哪一步。</div>
+<h3 class="marker">归属需要说伴侣是谁关系不大，可第3章又用相似和匹配解释谁进入视野，这两层怎么并存？</h3>
+<p>归属需要解释人为什么总要有人，不解释为什么是这个人。第1章说得很直白，“归属需要也和我们伴侣是谁并无太大的关系，只要他们能给予我们持续的关爱和包容，我们的归属需要就能得到满足”，还说“即使一段重要的亲密关系终结，我们也往往能找到替代伴侣”。第3章的临近、相似、匹配，第6章的CLalt，回答的是另一个问题，在众多可能的人里，谁被选中、谁被留下。边界在于，需要层面可以替换，关系质量层面不能替换；作者也承认，亲密关系的质量会影响身心健康，满意的伴侣关系比不幸福的伴侣关系带来更多幸福感。</p>
+<h3 class="marker">第2章反复警告相关不等于因果，可书里大量结论来自相关研究，作者凭什么给建议？</h3>
+<p>书里最硬的结论来自实验和纵向追踪，最软的是横断相关，作者靠的是多方法三角互证。第2章说“没有一项研究是完美的”，又说“不同的研究者使用不同的方法研究某个特定的课题”，元分析把许多研究合在一起看；第14章的PREP有干预实验，第13章的PAIR和EYM是长期追踪。边界是，有些结论仍只能算相关，比如公平与满意，第6章自己承认研究结果相互矛盾，过度获益并不总是降低满意度。读这本书时，把“相关”与“导致”分开，是作者对读者提出的要求。</p>
+<h3 class="marker">5:1的比率到底在量什么，是奖赏与代价，还是正面交流与负面交流？</h3>
+<p>5:1来自对夫妻争执的观察编码，量的是正面交流与负面交流的比率，作者把它推广成了奖赏与代价的经验值。第6章写，“要保持满意的亲密关系，我们或许需要保持至少5:1的奖赏-代价比率”，紧接着又说高风险组夫妻“正面交流和负面交流的比率维持在5:1或者更高”。这两个说法在书里靠得很近，却不在同一个层面，一个是行为观察，一个是关系结果。边界是，这个比率来自样本有限的已婚夫妻，是预测性经验值，不能当成给关系打分的公式；作者自己也说，不能维持大量正面交流的夫妻，婚姻失败的危险要增加一倍。</p>
+<h3 class="marker">女性在情境性伴侣暴力中和男性一样多，为什么作者还说男性更暴力不算错？</h3>
+<p>因为暴力要分类，总数会骗人。第12章把暴力分成情境性伴侣暴力、亲密恐吓和暴力抵抗；情境性伴侣暴力是冲突失控，双方都可能冲动出手，女性甚至稍多。但亲密恐吓是一方用暴力控制另一方，“绝大部分的亲密恐吓者（89%）是男性”；伤害后果也不对称，“女性更可能丢东西、脚踢、嘴咬或拳打她们的伴侣，而男性则更可能掐脖子和毒打他们的伴侣”，发生伴侣暴力时“大部分伤害（62%）的受害者是女性”。边界是，如果只数谁先动手，会得出两性对称；把控制、伤害和杀人算进去，结论就翻过来。</p>
+<h3 class="marker">PREP的长期效果还不确定，作者为什么还把它当作预防性维持的代表？</h3>
+<p>因为作者看重的是在问题发生前调整期望和沟通，短期有效、风险低，比等到关系破裂再治疗更划算。第14章报告，参加PREP的普通人“比79%的没有参加此项训练的人后来状况要更好，至少一段时间如此”，但作者紧接着承认“这类培训大部分的参与者都是中产阶级白人，他们要求美好婚姻的动机非常强烈，不过训练的长期效果还不确定”。边界是，PREP不能保证婚姻不出问题，它更像给关系做保养；真正出了问题，书里转向婚姻治疗，并说认真接受行为疗法、情绪中心疗法或顿悟导向治疗的夫妻约60%到70%有效。</p>
+<h3 class="marker">作者自嘲参与者“有点怪异”，那书里的比例和性别差异，中国读者该怎么用？</h3>
+<p>机制可以借，比例要打折。第2章说本书大部分研究来自“西方的、受过良好教育的、工业化的、相对富裕和民主的文化”，参与者“有点怪异”。书里也给了跨文化的证据，比如腰臀比0.7、要求/退避模式中“在全世界，多数情况下女性是要求者而男性是退避者”；但它同时提醒，中国大学生比美国大学生更可能遵从父母的婚姻愿望。边界是，不能把美国的离婚率、性欲望次数、同居比例直接当成中国数据；判断一个结论能不能用，先看它讲的是人类基本过程，还是某个社会条件下的比例。</p>
+<h3 class="marker">第6版资料停在2010年前后，书里说Facebook上花的时间越多嫉妒越多，今天刷短视频、看伴侣的点赞列表，这个结论还成立吗？</h3>
+<p>机制还成立，平台换了，证据不能直接搬。第10章引的研究发现，“人们在Facebook上花的时间越多，由此导致的嫉妒越多”，它说的是留言墙、好友列表、伴侣与前女/男友的“新”照片这些模糊信息。今天算法推送、点赞列表、阅后即焚把模糊信息放得更大，怀疑性嫉妒更容易被点燃；但书里的调查是2009年前后的样本，不能直接推广到短视频平台。边界是，如果伴侣之间公开透明，或者一方是安全型依恋，嫉妒未必增加；技术放大的主要是怀疑性嫉妒，反应性嫉妒需要现实威胁。</p>
+<div class="closing-quote"><p>激情决定谁开始，承诺、公平与沟通决定谁留下。</p></div>
+<div class="facts-boundary"><p>依据人民邮电出版社《亲密关系》第6版中译全文，引文、数字与人名均按该版本核对。</p><p>第6版英文原著出版于2012年，所引研究大体反映2010年前后的文献状况；书中的比例与样本结论不宜直接当作中国数据。</p><p>关于网络社交与嫉妒、PREP长期效果、公平理论的分歧，原书本身已注明证据有限或研究结果矛盾。</p><p>书中涉及性别、暴力与性取向的争议性议题，作者多处标明演化解释带有猜测性；以上按原书立场转述，未把推测写成定论。</p></div>
+</div>
+
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《亲密关系》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E4%BA%B2%E5%AF%86%E5%85%B3%E7%B3%BB#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>
