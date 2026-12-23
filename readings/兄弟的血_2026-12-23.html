@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>兄弟的血 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%85%84%E5%BC%9F%E7%9A%84%E8%A1%80#catalogue" title="把《兄弟的血》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">兄弟的血</div><p class="cover-sub">一个刺客想当英雄，逃了十二天，最后发现自己什么也没改变</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[美] 詹姆斯·L·斯旺森（James L. Swanson）</p><p><strong>译本</strong>英文原书 Manhunt: The 12-Day Chase for Lincoln's Killer，HarperCollins</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">按时间顺序，从就职典礼的阳台讲到烟草仓里的一枪</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">大事件由一连串小人物的选择拼成，名声和意义不由动手的人决定</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">窖藏松林、烟草仓对峙、临终看手</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">这本书好看在哪里，哪里要留神</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">1865年4月14日晚上，演员约翰·威尔克斯·布斯在福特剧院开枪打中林肯。此后十二天，联邦政府调动军队和侦探追捕他。斯旺森几乎按小时重走了这条路。书里的问题很具体，一个全国知名、断了一条腿的人，怎么能躲这么久，又是怎么被找到的。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　南北战争刚分出胜负，布斯同时安排刺杀总统、副总统和国务卿。只有他本人得手。他带着伤腿逃进马里兰南部，靠一批同情南方的人掩护，渡过波托马克河进入弗吉尼亚。4月26日凌晨，追兵在加勒特农场的烟草仓围住他，放火，一名士兵开枪打中他的脖子，天亮时他死了。</p></div>
+<div class="primer"><p><strong>读法</strong>　当惊险小说一样从头读就行。记住下面这张表里的人，后面不会乱。</p></div>
+<table class="cast"><tr><th>人物</th><th>身份</th><th>在书里做了什么</th></tr><tr><td>布斯</td><td>26岁的当红演员，出身演艺世家</td><td>策划并实施刺杀，逃亡十二天</td></tr><tr><td>赫罗尔德</td><td>药房伙计，熟悉马里兰乡间道路</td><td>一路给布斯当向导和帮手</td></tr><tr><td>鲍威尔</td><td>受过伤的前南军士兵</td><td>闯入国务卿西沃德家行刺</td></tr><tr><td>阿策罗特</td><td>普鲁士移民，马车漆匠</td><td>被派去杀副总统，临阵不干</td></tr><tr><td>马德</td><td>马里兰乡村医生</td><td>给布斯接腿、留宿，事后撒谎</td></tr><tr><td>琼斯</td><td>替南方偷渡人员和邮件的船家</td><td>把布斯藏在松林里，再送他过河</td></tr><tr><td>斯坦顿</td><td>联邦战争部长</td><td>指挥全部搜捕</td></tr><tr><td>加勒特一家</td><td>弗吉尼亚农户</td><td>不知情地收留布斯，又把他锁进仓房</td></tr><tr><td>科比特</td><td>纽约第16骑兵团中士</td><td>隔着板缝开枪打中布斯</td></tr></table>
+<h3 class="marker">阳台上的听众</h3>
+<p>故事从一场就职典礼开始。1865年3月4日，林肯宣誓连任，发表那篇主张对谁都不怀恶意的演说，布斯就站在上方的阳台上看着他。一个月后里士满陷落，李将军投降。4月11日林肯在白宫前谈到让一部分黑人获得选举权，布斯在人群里对赫罗尔德说，这意味着黑人公民权，他要了结这个人，又对鲍威尔说，这是林肯最后一次演讲。</p>
+<p>布斯原本的计划是绑架。他想把总统劫到南方去换俘虏，3月那次行动落了空。战局一倒，绑架没有意义了，他改成杀人。4月14日中午他到福特剧院取信，听说总统当晚要来看喜剧《我们的美国表亲》。他熟悉这座剧院，三月份还在这里演过戏。几个小时里，他托寄宿屋女主人苏拉特太太把望远镜捎到乡下酒馆，租好一匹枣红母马，挑了一支单发小手枪和一把刀。晚上八点他召集同伙分派任务，三个目标，同一个钟点。</p>
+<p>林肯那一天心情很好。内阁会议上他说起一个反复做的梦，下午和妻子坐车出游，说从今天起战争算是结束了，还谈到任满以后想去看看太平洋。</p>
+<h3 class="marker">十点一刻</h3>
+<p>总统包厢外只坐着一名贴身男仆。布斯递上名片进去，用事先藏好的一根木杠顶住外门，从钻好的小孔往里看。他算准第三幕第二场，台上只剩一个演员、全场会大笑的那句台词，在笑声里开枪。子弹从林肯左耳后下方打进脑中。同在包厢的拉思伯恩少校扑上来，被他一刀划开手臂。布斯从包厢跳上舞台，马刺挂住旗子，左腿落地时折了。他朝台下喊出弗吉尼亚州的格言 <span class="anchor">Sic semper tyrannis</span>，意思是暴君总有此下场，然后一瘸一拐地穿过后台。</p>
+<p>一千五百多人里，只有一位叫斯图尔特的律师立刻追了上去，还是晚了一步。布斯在后巷夺回缰绳，踢开替他牵马的少年，向东南奔去。过海军船厂桥时，哨兵按规定不该放行，盘问几句还是让他过了。他竟照实报了自己的姓。</p>
+<p>差不多同一时间，鲍威尔冒充送药的人进了西沃德家。国务卿因坠车卧床，鲍威尔打伤他的儿子，冲进卧室连刺数刀，女儿范妮和看护兵鲁宾逊拼命拦阻。西沃德满身是血，却活了下来。鲍威尔不认识城里的路，出门后迷了方向，在树上藏了两夜。阿策罗特根本没有动手，喝酒，扔刀，当掉手枪借了十美元，跑去表兄家。</p>
+<p>剧院里乱成一团，有人喊杀了他，有人喊找医生。林肯夫人玛丽起初看不出丈夫伤在哪里，衬衫是干净的，脸上没有血。拉思伯恩的手臂血流不止，却还得挣扎着去搬开顶门的木杠，外面的人越推，门卡得越紧。</p>
+<p>剧院里，二十三岁的军医利尔最先赶到包厢，摸到伤口后断定没有救。人们把总统抬过街，没处安放，对面一栋寄宿屋的房客举着蜡烛喊把他抬进来。床太短，林肯只能斜躺着。斯坦顿赶到后把后厅当作临时战争部，连夜取证、发电报、下令抓人。第二天早晨七点二十二分，林肯去世。</p>
+<h3 class="marker">医生家和松林</h3>
+<p>布斯半夜到苏拉特的酒馆取了枪和望远镜，连马都没下，告诉看店人，他们大概已经杀了总统和国务卿。凌晨四点他敲开马德医生的门。医生发现他左腿腓骨断在踝上两英寸，用纸盒做夹板，削木板做拐杖，让他睡在家里。</p>
+<p>马德和布斯早就认识，还介绍他结识过苏拉特。下午他进城，看到满街骑兵，知道了刺杀的事。他回家痛骂布斯连累自己，却没有报告，还指给他下一站。两天后他才托一位亲联邦的堂兄去说，家里来过两个陌生人。</p>
+<p>下一站是考克斯上校家。考克斯把两人藏进附近的松树林，请来琼斯。琼斯做了多年的秘密摆渡人，南方垮台让他赔掉了三千美元债券和两千多美元薪水。他本来不想沾手，看到布斯躺在地上的样子又心软了。他的办法是不动。四处都是骑兵，那就在林子里等，等搜查过去。他每天揣着食物和报纸来，一篮玉米装作喂猪。有一回骑兵就在两百码外经过。为免嘶鸣暴露，赫罗尔德把两匹马牵到沼泽边射杀沉掉。</p>
+<p>布斯最急着要报纸。他想读到南方人称颂自己，读到的却是全国骂他，连同情南方的人也不出声。他托人转交报馆的那封声明，受托的演员吓得烧掉了。他在一本旧记事本上自己写辩词，说国家的苦难都由林肯而起，上帝只是让他充当惩罚的工具。</p>
+<h3 class="marker">追兵在哪里</h3>
+<p>首都这边乱得很。上百人被抓，剧院被查封。4月17日夜里，士兵正在苏拉特太太的寄宿屋带人，鲍威尔扛着一把镐头找上门，自称是来挖沟的。苏拉特太太对天发誓不认识他，其实认识。仆人认出了他，两人一起被带走。阿尔诺德、奥劳克林、剧院工人斯潘格勒和阿策罗特也陆续落网。</p>
+<p>4月20日斯坦顿贴出悬赏，布斯五万美元，赫罗尔德和约翰·苏拉特各二万五，藏匿者以同谋论，可判死刑。重赏招来大批人，也招来大量假线索。医生这条线最扎实。侦探几次上门，在屋里找到一只靴子，内侧写着布斯名字的缩写。马德的说法一点点改口，最后承认那人是布斯。可这时布斯早已离开。</p>
+<p>钱也撬不开这张网。琼斯在小镇酒馆里遇到一个侦探，对方当众说，谁给出线索可得十万美元。琼斯那时正穷得厉害，知道人就在自己安排的树林里。他听完没有接话。后来他回忆说，让他闭嘴的那样东西叫荣誉。作者没有替他拔高，这种忠诚服务的对象是一个刺客，也是一场刚打输的、为蓄奴而战的事业。</p>
+<h3 class="marker">一条划错的河</h3>
+<p>20日晚，琼斯听说骑兵往别处去了，决定当夜送人。他让布斯骑马，自己在前面探路吹口哨。经过他家时，布斯想进去喝口热咖啡，琼斯不许，说这是他最后的机会。他事先让从前的奴仆亨利把小船留在河湾里。借着蜡烛光，他在罗盘上指好方向，只收了十八美元船钱。</p>
+<p>两个人还是划错了，天亮时回到马里兰一侧，又耽搁了一天多。布斯在那里写下第二段日记，说自己像狗一样被赶过沼泽和树林，布鲁图斯因为同样的事受人敬仰，他却被当成杀人犯。22日夜里他们再次下水，次日到了弗吉尼亚。</p>
+<p>他以为进了弗吉尼亚就到了自己人中间。一位姓斯图尔特的医生只给了一顿饭就赶他们走。他们闯进自由黑人卢卡斯的小屋，布斯拔刀逼老人让出地方。第二天他给斯图尔特写了封挖苦的短信，塞上两块五毛钱，说自己还有点自尊。</p>
+<p>24日在拉帕汉诺克河渡口，他们遇到三个刚回乡的南军骑兵。赫罗尔德沉不住气，脱口说他们就是刺杀总统的人。三人答应帮忙。过了河，布斯高兴地喊自己在弗吉尼亚安全了。其中年纪很轻的杰特把他带到加勒特农场，说是一名受伤的南军士兵，姓博伊德。老农答应照料一两天。</p>
+<h3 class="marker">加勒特家的两天</h3>
+<p>布斯在这里睡了九天来第一张像样的床。他在门廊抽烟，陪孩子玩罗盘。饭桌上家人议论刺杀，有个女儿猜凶手是拿钱办事的，他笑着说那人一分钱没拿，大概是图出名。听到悬赏十四万美元，他嫌说少了。</p>
+<p>25日下午情形突变。路上有骑兵消息，布斯急忙要枪，和赫罗尔德钻进树林。加勒特的儿子约翰起了疑心，怕他们偷马。晚上他不让两人进屋，让他们睡烟草仓，等他们睡下后悄悄上了锁，自己和弟弟躲在玉米棚里守着。</p>
+<p>追兵这时靠的是一份电报。有人报告两名男子渡过波托马克河，这条情报说的其实另有其人，却把侦探贝克、康格和中尉多尔蒂的二十六名骑兵引到了弗吉尼亚。渡口的渔夫看照片认出了赫罗尔德和布斯，渔夫太太还说出杰特常住保灵格林的一家旅店。半夜士兵把杰特从床上拖起来，他立刻带路。</p>
+<p>布斯和赫罗尔德对这一切只猜到一半。他们听见大队骑兵从门前轰隆驰过，没有停，以为危险过去了。赫罗尔德还向约翰打听哪里能买马、雇车，蹲在地上划算一张十美元纸币值多少硬币。车没有雇到，两人决定次日一早再走。这一晚的拖延要了布斯的命。</p>
+<h3 class="marker">烟草仓</h3>
+<p>26日凌晨两点多，骑兵围住仓房。约翰被逼进去劝降，被布斯骂了出来。侦探喊话，说不出来就放火。赫罗尔德撑不住了，布斯骂他胆小鬼，随后向外面声明这年轻人没有武器，让他出去。布斯自己提出，让士兵后退一百码，他出来决斗，后来又减到五十码。对方拒绝。</p>
+<p>火点起来了。火光让里面的人一览无遗。中士科比特从板缝里看着他端起卡宾枪向门口移动，开了一枪。子弹穿过颈椎，布斯全身瘫痪。士兵把他抬到加勒特家门廊上。他低声请人告诉母亲，他是为国而死。他一再求人杀了他。临终前他让人把手抬起来，看了看，说 <span class="anchor">Useless, useless</span>。</p>
+<h3 class="marker">之后</h3>
+<p>斯坦顿不许布斯的遗体成为圣物。军方放出风声说沉了河，实际上秘密埋在兵工厂的地下。八名被告交军事法庭审判。7月7日，鲍威尔、赫罗尔德、阿策罗特和苏拉特太太被绞死，马德等三人终身监禁，斯潘格勒判六年。马里兰和弗吉尼亚那些藏过、送过布斯的人，除马德外都没有受罚。1869年约翰逊总统赦免了活着的几名囚犯，也准许布斯家领回遗体。</p>
+<p>赏金随后成了另一场追逐。侦探、军官、士兵、线人纷纷递交申请，夸大自己，压低别人。没到过现场的侦探头子拉斐特·贝克起初分到一万七千五百美元，国会复查后大幅削减。开枪的科比特同别的士兵一样，拿到一千六百多美元。在场的人结局也各不相同，拉思伯恩后来神志失常，1883年在德国杀死了当年包厢里坐在他身边的未婚妻、此时的妻子。科比特多年后在堪萨斯州议会拔枪，被关进疯人院，逃走后下落不明。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">斯旺森很少站出来发议论，他让细节自己说话。读完能归出几层意思。</p>
+<h3 class="marker">历史由很多小选择拼成</h3>
+<p>全书反复出现同一类瞬间。哨兵放不放行，医生报不报告，船家收不收留，一个十几岁的孩子把不把马缰绳交出来。任何一个人换个做法，结局都可能不同。刺杀本身也一样，包厢外只有一个男仆，门后能藏一根木杠，窥孔可以事先钻好。作者把这些写得很细，读者自然会明白，国家大事落到地面上，常常就是某个普通人几秒钟的决定。</p>
+<h3 class="marker">逃亡靠的是一张人情网</h3>
+<p>布斯能躲十二天，本事只占一部分。马里兰南部在内战中一直同情南方，藏人、传话、摆渡有现成的门路。琼斯守口近二十年。士兵写家书抱怨这里的人都是叛徒，什么也问不出。联邦有电报、轮船和上千人马，进了这样的地方照样像瞎子。最后撕开口子的，是一条认错了人的情报加上一个胆怯的年轻人。</p>
+<p>这张网也有边界。邦联已经垮了，肯冒死帮忙的人越往南越少。医生怨他，农户赶他，儿子锁他。布斯设想中会迎接英雄的那个南方，在路上一次也没有出现。</p>
+<h3 class="marker">动手的人决定不了意义</h3>
+<p>这是书里最清楚的一层。布斯是演员，他把刺杀当成演出，选在剧院，跳上舞台，喊出台词，还指望事后听掌声。他逃亡途中最在意的是报纸怎么写。可意义是别人给的。他想杀掉暴君，结果林肯在耶稣受难日中弹，几天之内被人当作殉道者。他想让南方振作，结果南方的将领纷纷撇清关系。</p>
+<p>尾声里作者把账算得很直。战争没有因此延长，奴隶制没有救回来，联邦政府没有倒，三个目标有两个没死。布斯唯一做成的事是杀了林肯，而这件事让他最恨的人进了美国的圣殿。临终那两个词，在作者看来就是他真正的墓志铭。</p>
+<p>家里人同样要替他承受。他的姐姐阿西娅正怀着双胞胎，听到死讯后面朝墙躺下，默默感谢上帝。在她看来，弟弟总算不必上绞架。哥哥埃德温忠于联邦，痛恨他做的事，四年后仍悄悄写信给总统讨回遗体，好让母亲安心。刺客想要的是公开的不朽，留给家人的是一座没有墓碑的坟。</p>
+<h3 class="marker">记忆会把罪人磨圆</h3>
+<p>可故事没有停在失败上。很快有人为他写诗、出小说、编他没死的传说。斯旺森指出，一百多年过去，布斯在不少美国人心里从凶手变成了忧郁浪漫的反英雄，通往剧院的街上挂着印他头像的旗子，换成刺杀肯尼迪或马丁·路德·金的凶手，没人能接受这种事。他的担心在最后几页说得很明白，布斯代表的那套种族仇恨并没有跟他一起埋掉。马德医生的例子同样如此。他临终前私下承认早就认出了布斯，可好心医生受冤的版本靠家人和电影流传了下来。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处都发生在逃亡路上最安静或最紧张的时刻。</p>
+<h3 class="marker">松林里读报的人</h3>
+<p>琼斯带来的报纸，是布斯在林子里唯一能听到的观众反应。他一辈子靠观众活着，懂得掌声和嘘声的分量。这一回他自认演了平生最重要的一场，躺在湿冷的地上，腿肿着，穿着黑色礼服式的外套，一页页翻过去，全是咒骂。</p>
+<p>最刺痛他的大概是沉默。那些平时咒骂林肯的人，没有一个在纸上替他说话。他解释动机的信又被朋友烧掉。于是他拿出记事本自己写。写给谁看呢，当时一个读者也没有。他开头记下那一天是耶稣受难日和三月十五那样的凶日，说自己开枪前先喊了那句拉丁格言。实际情形是先开枪后喊话。仅仅过了几天，他已经在改自己的演出。</p>
+<p>这一段好在作者不替他下判断，只把他想要的和他读到的摆在一起。人的自我叙述和世界的回应差到这个地步，比任何谴责都清楚。</p>
+<h3 class="marker">仓房内外</h3>
+<p>烟草仓对峙是全书的高潮，也是最有戏剧味的一段，却充满笨拙。二十多个骑兵对两个人，一名军官和两名侦探互相争指挥权，派一个手无寸铁的平民进去劝降。连赫罗尔德投降都争了半天，因为外面坚持要他先把枪交出来，里面的布斯高声声明枪全是他的，这年轻人什么也没有。</p>
+<p>布斯在这时显出两副面孔。几分钟前他还威胁要打死同伴，转眼又替他开脱，放他一条活路。赫罗尔德确实有过好几次甩掉他的机会，每次都回来了。布斯对下面追兵的队长说，自己有过六七次开枪打他的机会，没有打。侦探手里正举着蜡烛，听了赶紧放下。</p>
+<p>他要决斗，要对方后退，喊人给他准备担架。作者提醒读者，他在舞台上演过许多次悲剧英雄的死，这次在给自己安排最后一场。可结尾没照他的剧本走。开枪的是一个脾气古怪的中士，从板缝里，在侧面，没有任何对决。康格起初还以为他是自杀。</p>
+<p>科比特事后说是上天指引他。军令本来要活捉，可现场没人下过不许开枪的命令，他也就没受处分。斯坦顿想从布斯嘴里挖出南方高层的阴谋，这条路从此断了。</p>
+<h3 class="marker">看手</h3>
+<p>临终这几页节奏忽然慢下来。布斯脖子以下动不了，咳不出，喝不下。一个以嗓音出名的人，只能用气声说话，士兵要把耳朵贴到他嘴边。他请人转告母亲那句话，康格逐字复述向他确认。</p>
+<p>天快亮时，他让人把他的手抬起来给他看。这双手几小时前还握着枪，十二天前扣过扳机。他看着，说了两遍没用。说的可能只是瘫掉的手，也可能是整件事。作者在章末和尾声里选了后一种读法。</p>
+<p>同一个清晨，几百公里外的奥尔巴尼，排了一夜队的人正从林肯灵柩前走过。斯旺森把两处并排写，一边是一个人在门廊上断气，旁边有个女子替他润嘴唇，另一边是整座城市静默送行。布斯想要的正是后一种场面，他帮对手得到了。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">一本写得极好看的追捕史，长处和短处都来自同一种写法。</p>
+<p>我认为它最扎实的地方是细节的密度。时间、道路、天气、谁说了什么，读起来像在现场，而作者在卷首说明这是真实的故事。读者由此能理解几件教科书讲不清的事，为什么现代化的国家机器在敌意的乡村里会失灵，为什么抓人靠的常常是运气。</p>
+<p>保留意见也有。为了让场面活起来，书里常写人物当时心里怎么想、眼前看到什么，这类句子有的来自事后回忆，有的只能是作者的合理推想。多数当事人是在被捕、领赏或几十年后开口的，各有各的算盘。加勒特家事后就改过说法。另外，叙述几乎贴着布斯走，林肯遇刺对黑人、对战后重建意味着什么，只在首尾带到。想理解那段政治，得另找书。</p>
+<h3 class="marker">布斯是疯子吗</h3>
+<p>书里的布斯很清醒。他会算时间、挑地点、编身份、应付盘问。他的问题在信念和虚荣缠在一起。种族观念是他动手的直接理由，这一点他在林肯谈选举权那晚说得毫不含糊。把他写成一时发狂，等于放过了他相信的那套东西。</p>
+<h3 class="marker">刺杀能改变历史吗</h3>
+<p>这本书给的答案偏向否定，而且限于布斯想要的那个方向。南方军队已经投降，一颗子弹翻不了盘。说刺杀什么也没改变就过头了。林肯不在了，战后由约翰逊主政，走向很可能因此不同。书里没有展开，我也只当作一个开着的问题。</p>
+<h3 class="marker">军事法庭公正吗</h3>
+<p>平民由军事法庭审判，当时内阁里就有人反对。苏拉特太太被处死，她的儿子后来在民事法庭上因陪审团无法达成一致而脱身，两相对照很难让人安心。她是否知情，书里的材料倾向于知情，可量刑该不该到死，读者可以自己衡量。</p>
+<h3 class="marker">那些帮他的人是坏人吗</h3>
+<p>书里的答案不整齐。琼斯冒着绞刑的风险给一个落难者送饭，对钱不动心。卢卡斯被刀逼着让出屋子。弗里曼太太和那位渡口渔夫身处两头的压力之间。马德为自保一路撒谎。同样是“帮了布斯”，有的出于信念，有的出于胆怯，有的只是被蒙在鼓里。书的好处是让这些人分开站着。</p>
+<h3 class="marker">今天读它有什么用</h3>
+<p>一是看清动手的人常常误判观众。以为自己代表沉默的多数，做完才发现身边没有人。二是留心事后的美化。赞颂、传说和影视会一点点换掉原来的事实，马德和布斯都是例子。</p>
+<p>读法上，前两章写刺杀当天，可以一口气读完。松林和渡河几章节奏慢，别跳，全书的道理多半藏在那里。最后一章讲审判、赏金和各人结局，有兴趣再细看。</p>
+<p class="closing-quote">他想演一出南方英雄的戏，结果替对手完成了加冕。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据英文原书 Manhunt（James L. Swanson 著，HarperCollins）通读整理，中文书名沿用书库原名。书中引语除标出的英文短句外，均为解读者意译，不宜当作原文引用。</p><p>2. 人名中译按常见译法，个别次要人物从简。医生斯图尔特与剧院里追赶布斯的律师斯图尔特是两个人。</p><p>3. 人物心理和部分场面来自当事人事后回忆及作者的叙述处理。第四部分是解读者的判断。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《兄弟的血》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%85%84%E5%BC%9F%E7%9A%84%E8%A1%80#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
