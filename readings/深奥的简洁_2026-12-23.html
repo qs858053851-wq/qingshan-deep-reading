@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>深奥的简洁 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%B7%B1%E5%A5%A5%E7%9A%84%E7%AE%80%E6%B4%81#catalogue" title="把《深奥的简洁》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">深奥的简洁</div><p class="cover-sub">天气、地震、堵车、胚胎和生命看着乱得没法收拾，底下却常常是几条很朴素的规则，这本书带你一层层看下去</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[英] 约翰·格里宾</p><p><strong>译本</strong>马自恒译，江苏凤凰文艺出版社2020年版</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从台球碰撞走到外星生命</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">两条朴素规则怎样长出复杂世界</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">一锅热油、一堆沙和一池雏菊</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">讲得漂亮，外推有时太快</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">格里宾是写科普的天文学出身作者。他在前言里说，复杂性科学看着吓人，其实核心只有两件事，系统对初始状态很敏感，以及系统的结果会反过来影响自己。全书七章就是在一步步证明这一点。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　很小的差别会被放大，输出又喂回输入，简单规则便能长出复杂行为。最有意思的事发生在秩序和混乱的交界处。天气、动物斑纹、地震、物种灭绝和生命起源，都可以从这个角度看。</p></div>
+<div class="primer"><p><strong>读法</strong>　前三章是数学和物理的底子，第四、五章最精彩，第六、七章讲进化和地球。怕公式的可以先读第二章的蝴蝶效应，再跳到沙堆。</p></div>
+<table class="cast"><tr><th>章</th><th>主题</th><th>抓手</th></tr><tr><td>一、二章</td><td>时间方向与混沌</td><td>气体盒子、三体、天气</td></tr><tr><td>三章</td><td>走向混沌与分形</td><td>水龙头、海岸线</td></tr><tr><td>四章</td><td>远离平衡时的自组织</td><td>对流、化学钟、豹纹</td></tr><tr><td>五章</td><td>幂定律与网络</td><td>地震、沙堆、纽扣</td></tr><tr><td>六、七章</td><td>进化与地球生命</td><td>青蛙苍蝇、盖亚</td></tr></table>
+<h3 class="marker">从一个有秩序的宇宙说起</h3>
+<p>书从伽利略和牛顿讲起。伽利略让球从斜面滚下，弄清了加速度，还敢想象一个没有摩擦的理想世界。牛顿用同一套定律解释苹果和月亮，宇宙看上去像一只走得很准的钟。</p>
+<p>但牛顿定律算两个天体很漂亮，换成三个互相吸引的物体就没有解析解，只能一步步近似。牛顿担心行星迟早跑偏，说上帝会出手扶正。后来拉普拉斯算出木星和土星的轨道变化会周期性回转，才说自己用不着上帝这个假设。</p>
+<p>拉普拉斯还设想一个知道一切位置和速度的智慧体，能看清整个过去和未来。格里宾用三颗台球同时相撞的情形提醒读者，这个机械宇宙有缝，只是当时没人在意。</p>
+<p>接着是时间箭头。牛顿定律正着放倒着放都成立，可冰块只会化，气体只会散。热力学用熵来量混乱程度，封闭系统里熵只增不减，这就有了过去和未来。</p>
+<p>玻尔兹曼用概率解释它。气体全挤到盒子一侧并非绝对不可能，只是可能性小到等上整个宇宙寿命也轮不到。庞加莱又证明，封闭盒子足够久以后会回到原状，可那个时间长得毫无实际意义。</p>
+<p>热力学本身是蒸汽机时代催生的。拉姆福德看工人凿炮管，发现马越使劲工具越烫，热就是功的一种形态。焦耳让下落的砝码搅水，量出多少功能换多少热。能量守恒和熵增这两条定律就此立住。</p>
+<p>傅立叶则发现热从热处流向冷处的快慢同温差成正比。一个盒子里每秒发生无数次碰撞，没人追得上单个分子，平均下来却规律得很。怎样从单个分子跳到整体，当时没人说得清，这正是后面各章的题眼。</p>
+<p>麦克斯韦把电磁现象写成一组方程，自动推出光速。这组方程同牛顿定律一样没有时间方向。台灯的光倒着跑回灯里也不违反方程，可现实里从没见过。宏观和微观的这道裂缝，当时让物理学家很困惑。</p>
+<p>玻尔兹曼试图从分子碰撞里直接推出时间方向，被指出论证开头就偷偷放进了方向。他又猜我们身处一个平衡宇宙里的偶然起伏。以今天看到的尺度这说不通，作者却提醒别急着笑话他。</p>
+<h3 class="marker">混沌回来了</h3>
+<p>瑞典国王庆生出了道题，问太阳系稳不稳定。庞加莱参赛得奖，后来发现自己证错了。改正时他看到，大多数情况下相关数列并不收敛，初始条件差一点点，结果可以天差地别。</p>
+<p>他还发明了用相空间看问题的几何方法。一个系统在某一刻的全部状态缩成一个点，随时间画出轨迹。轨迹会被某些区域吸过去，这些区域叫吸引子。碗里打转的弹珠最后停在碗底，碗底就是最简单的吸引子。</p>
+<p>理查德森想用数学算天气，设想要6.4万人拿着计算器坐在大剧场里分工。这个梦想后来靠电子计算机实现了大半。1959年洛伦兹用一台小计算机做天气模型，为省时间把上次打印的数字手工输进去接着算。</p>
+<p>打印只保留到小数点后三位，计算机里存的是六位。一杯咖啡的工夫，两次结果已经毫无关系。这就是后来说的蝴蝶效应。作者提醒，蝴蝶扇翅引发龙卷风只是个比喻，现实里没法追查到某一只蝴蝶。</p>
+<p>可也别把混沌当成一切都乱套。行星轨道严格说也混沌，可数学家算下来，几十亿年内大改的可能微乎其微。月亮还稳住了地球的倾角。小行星带里的空隙则是木星共振把石头赶了出去。</p>
+<p>格里宾由此得出一个推论，宇宙的位置数值大多是无限不循环小数，任何计算机都存不下。能完整模拟宇宙的只有宇宙自己，原则上无法详细预测。</p>
+<p>庞加莱当时还研究了一种简化情形，两个大天体加一粒小到可忽略的尘埃。哪怕如此，尘埃的轨道仍可能无限复杂，在截面上永不回到原处。作者用河流打比方，两个紧挨着的水分子，遇到三角洲可能从此分道扬镳。</p>
+<p>线性和非线性的差别他讲得很朴素。走两步是走一步的两倍，这是线性。如果每一步都是上一步的两倍，第十一步就比前十步加起来还长。这样的系统里，起点的一点误差会很快胀大。</p>
+<p>计算机时代的研究还发现，小行星受木星周期性拉扯，像荡秋千一样轨道越来越扁，最终撞上内行星。作者认为六千多万年前那次撞击，多半就来自这种混沌，它给哺乳动物腾出了位置。</p>
+<h3 class="marker">走向混沌的路</h3>
+<p>第三章从河水绕过石头讲起。流得慢时水面平顺，快一点石头后出现漩涡，再快漩涡脱落，最后成了乱流。同一个系统，只改一个参数，就从有序走进混乱。</p>
+<p>水龙头滴水也一样，一拍一滴，开大一点成两滴一组，再变四滴，很快乱成一片。这叫周期加倍。生态学里的逻辑斯谛方程能算出同样的东西，下一代数量由这一代决定，繁殖率超过某个值就开始分叉。</p>
+<p>费根鲍姆发现，相邻分叉之间的区间按固定比例缩小，约为4.669比1，不管系统是虫子、电路还是化学反应。只要结果会反过来影响自己，就走同一条路。</p>
+<p>混沌和分形由此接上。分形是越放大越见同样结构的图形。曼德博研究电话线噪声，发现安静和嘈杂时段的分布层层相似。他还问英国海岸线有多长，答案是尺子越小量得越长。</p>
+<p>用同样的办法可以给分形算维度，挪威海岸大约是1.52。作者指出肺、血管也有类似分形的结构，基因里只需存几条重复指令，不必画出每根血管。</p>
+<p>数学史上几个曾被当成怪物的图形在这里派上用场。皮亚诺曲线是一条填满整个平面的线。康托尔集合不断挖掉线段中间三分之一，最后只剩无数个点。谢尔宾斯基三角形反复挖掉中间的小三角。</p>
+<p>更神的是掷骰子游戏。在纸上标三个点，每次按骰子结果走到某个顶点的中点，落下一个记号。几百步以后，杂乱的点里浮现出那个三角形。随机加上一条简单规则，得到了规整的图案。</p>
+<p>科赫曲线则每段中间鼓出一个小尖角，无穷重复下去长度无限，两端却没有动。它的维度算出来约为1.26，介于线和面之间。</p>
+<p>斯梅尔研究过一种马蹄变换，像面师傅把面团拉长再对折。重复下去，原来挨着的两点可能分得很远。混沌的几何来历就在这一拉一折里。曼德博集合用一行复数式子迭代出惊人的花纹，作者说它是最复杂也最简单的东西。</p>
+<h3 class="marker">热油里长出蜂巢</h3>
+<p>第四章把目光放到远离平衡的系统。死掉的生物接近平衡，活着的生物靠能量流过。平底锅里一薄层硅油从下面均匀加热，温差到了某个点，表面忽然分成许多整齐的六边形。</p>
+<p>普里戈金证明过，接近平衡时系统会停在产生熵最慢的稳定状态。离平衡远了，新的秩序才会冒出来。能量从哪来？太阳。太阳为什么发热？重力。格里宾说时间的箭头归根到底由重力决定。</p>
+<p>图灵在1952年设想，两种化学物质一个促进、一个抑制，扩散快慢不同，均匀的混合液就能自己长出斑点。当时没人知道有这样的真实反应。</p>
+<p>苏联化学家贝洛索夫其实碰到了。他的溶液在黄色和无色之间来回变，期刊认定违反热力学第二定律，拒绝发表。他心灰意冷，只在一本会议文集里塞了两页摘要。后来扎鲍廷斯基接手，才让西方知道。</p>
+<p>穆雷用类似机制解释哺乳动物的皮毛。胚胎太小画不出花纹，太大又混成一色，中间依次是条纹、斑点和大块斑。斑马两个种的条纹疏密不同，可能只是胚胎里反应开始的时间差了两个星期。</p>
+<p>图灵的想法反直觉。大家以为扩散只会把东西搅匀，他指出两种物质一快一慢，反而能从均匀里挑出斑点。他当时只能用纸笔做近似计算，知道要等计算机进步才能看清全貌。书里也提到他不到42岁就去世，留下许多没做完的事。</p>
+<p>海鱼和蝴蝶的花纹也能类似解释。一种海水鱼长大时条纹间距不变，多出来的条纹从原有条纹分岔长出，日本学者用同一机制做出了模型。蝴蝶翅膀上的眼斑随温度渐变，手指多一根则是到了某个临界点突然换了样。</p>
+<p>格里宾借此强调，发育里的小变化有时只带来小改变，有时带来大改变。进化要先看懂形态怎样长出来。</p>
+<h3 class="marker">地震、沙堆和纽扣</h3>
+<p>第五章是全书的高潮。里克特和古登堡统计全世界的地震，把震级和次数画在对数坐标上，得到一条直线。大约每1000次5级地震对应100次6级、10次7级。这叫幂定律。</p>
+<p>它的意思是大地震和小地震是同一种过程，不需要特别的原因。同样的规律出现在城市人口、堵车、股价波动上。所谓1/f噪声，是一类大小事件按这种比例混在一起的信号，音乐和说话里都有。</p>
+<p>巴克的沙堆模型把这件事讲透了。往桌上一粒一粒加沙，坡度到临界点后开始塌。某一粒沙可能什么也不引发，也可能引发大崩塌，系统自己停在临界状态上。小孩的积木在格子上玩也能看到同样现象。</p>
+<p>考夫曼用地板上的纽扣和线说明网络。随机把纽扣两两串起来，线的数目超过纽扣一半时，一个超大的纽扣团突然出现。他据此猜想，原始化学汤里互相催化的分子多到一定程度，生命就会以相变的方式出现。</p>
+<p>他还用随机连接的灯泡模拟基因网络。每个灯泡接两个时，十万个节点的系统很快落进只有317步的循环。他猜人体的细胞种类就对应这些循环。作者说明这还在研究中，有争议。</p>
+<p>经济里也能看到类似的东西。曼德博早年跟踪过钢铁和棉花期货价格，起伏符合幂定律。作者认为这意味着股市崩盘可能由一连串小事引出，相信有谁能完全掌控经济的人脱离了现实。阿瑟的研究则说明正反馈能让并非最好的产品赢。</p>
+<p>堵车模型更贴近日常。车少时通畅，车多过一个密度就几乎瘫住，一辆车贴得太近踩一下刹车，后面就可能堵上一大片，当事人早开走了。他还指出车流密时降低限速反而让大家更快到达。</p>
+<p>考夫曼对网络的兴趣还有一个细节。他原想做哲学家，后来学医。灯泡网络里每个灯泡只接一个时什么也不发生，接超过两个就全乱，恰好两个时稳定又有变化。这就是他说的混沌边缘。</p>
+<h3 class="marker">进化和整个地球</h3>
+<p>第六章先讲清达尔文的三步，后代像父母，复制有差异，适应环境的留下更多后代。赢不赢看的是能否活下来繁殖，和别的物种比不比得过并不是重点。</p>
+<p>可物种彼此牵连。青蛙舌头变黏，苍蝇身体变滑，两边都在进步，局面照旧。这就是红皇后效应，拼命跑才能停在原地。史密斯用鹰派和鸽派的博弈说明，进化出的稳定比例未必是大家最好的结局。</p>
+<p>巴克和斯内彭做了个模型，每次淘汰最不适应的物种，连同两个邻居换新值。系统长期平稳，偶尔爆发大灭绝。再加入捕食关系，灭绝规模的分布就和化石记录对上了。</p>
+<p>作者据此说大灭绝不必非有大原因。小行星撞击是真的，可规模相近的撞击并未引发同样的灭绝。二叠纪末大陆连成一块，一个小扰动可能波及几乎所有生命。</p>
+<p>第七章讲拉夫洛克。NASA要去火星找生命时，他建议先看大气。死行星的气体会归于化学平衡，活行星的大气远离平衡。地球有两成氧气，没有生命补充，大约一千万年就会被锁进化合物。</p>
+<p>这就是盖亚假说。为了回应批评，他做了雏菊世界，黑雏菊吸热，白雏菊反光，太阳越来越亮，两种花比例变化，地表温度却长期稳定。海藻释放的含硫气体帮云成核，是现实里的一个反馈例子。</p>
+<p>最后一章望向别的星球。只要能测到行星大气里的臭氧特征，就有理由怀疑那里有生命在维持不平衡。作者由此收束，复杂的我们由宇宙里常见的元素组成，并不需要特别的魔法。</p>
+<p>红皇后之外还有一个进化景观的比喻。山丘代表好策略，山谷代表坏策略，物种只能往上爬，困在低一点的山头上就过不了谷。共同进化让山峰本身不断移动，于是总有新机会。有性生殖加速变异，让长得慢的动物也追得上细菌。</p>
+<p>间断平衡同渐变主义看似对立，格里宾说并不冲突。老鼠按每代两万分之一慢慢长成大象那么大，只需十万年，在化石里就像一夜之间。个体层面一直是渐变，只是时间尺度让它显得突然。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">格里宾想让读者带走三层意思。</p>
+<h3 class="marker">复杂和难懂是两回事</h3>
+<p>复杂系统由许多较简单的部分彼此作用组成。科学的老办法是找对那几个简单部分。原子内部的细节在大多数化学里可以忽略，气体分子可以当弹球。</p>
+<p>混沌和分形也一样。逻辑斯谛方程只有一行，却能从稳定走到乱。作者反复强调，新东西没有推翻牛顿，只是显出朴素法则在长期积累后能做到什么。</p>
+<p>前言里他引了盖尔曼的话，世界上看到的复杂只是“从深奥的简洁中浮现出的复杂表象”。书名就从这里来。</p>
+<h3 class="marker">有意思的事发生在边缘</h3>
+<p>太平静的系统什么也不发生，太混乱的系统记不住任何东西。对流胞、化学钟、滴水节奏、沙堆和灯泡网络，都在两者之间出现结构。</p>
+<p>这个看法改变了对秩序的理解。秩序可以不靠设计者，只要有能量不断流过、部分之间有反馈、连接的密度合适。作者把生命也放进这一类。</p>
+<p>解读者认为这里最值得记的一点是对预测的态度。决定论和不可预测可以同时成立。能知道一类事件按什么比例发生，和能知道下一次在哪发生，是两种能力。</p>
+<p>书里还有一处细节值得记。稀疏连接的网络容易到达临界，连得太密就陷入混沌。所以关键在连接的数量和方式，零件多少倒在其次。</p>
+<h3 class="marker">大事不一定有大原因</h3>
+<p>幂定律的教训是，同一套机制能产生各种规模的结果。地震、崩盘、大灭绝，出了大事人们总想找一个同样大的起因。书里说小扰动落在临界的网络上也够了。</p>
+<p>这对风险判断很实际。百年一遇的旱灾过去以后，第二年再遇上的概率并不因此降低。作者也说温室气体造成的长期升温是另一回事，要从趋势里看，不能被单次事件牵着走。</p>
+<h3 class="marker">生命放进宇宙里看</h3>
+<p>第六、七章把视线从个体挪到网络。进化发生在个体上，可命运牵在别的物种和环境上。盖亚的意思是生命和环境互相改造，并不要求谁为谁牺牲。</p>
+<p>格里宾的落点很温和，宇宙并非为人类设计，人类却在其中很自在。这是一种去掉神秘色彩后仍然保留的惊奇。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三段讲得最好。</p>
+<h3 class="marker">洛伦兹的那杯咖啡</h3>
+<p>这一段有科学里少见的戏剧性。没有宏大设备，只是一次图省事的重算。误差不到千分之一，两个月后的天气面目全非。读者一下就懂了初始条件敏感是什么意思。</p>
+<p>作者没有就此夸大。他接着讲现代气象员怎样用几组略有不同的初值做集合预报，结果相近就较有把握，分得很开就承认没把握。混沌在这里变成了可以实际使用的知识。</p>
+<h3 class="marker">被拒稿的化学钟</h3>
+<p>贝洛索夫的故事让人唏嘘。现象摆在眼前，编辑却因为违反定律而不信。定律本身没有错，错在把只适用于平衡附近的理解当成了全部。</p>
+<p>书里还引了爱丁顿的话，违反热力学第二定律的理论没有希望，只会“在最深的羞辱中崩溃”。把它和贝洛索夫放在一起读，分量很重。反常结果需要严格检查，也需要有人愿意多看一眼。</p>
+<h3 class="marker">米堆里的那一粒</h3>
+<p>挪威的研究者用米粒做沙堆，把部分米染色。他们以为新米会顺坡滑走，结果有些米埋在深处很久，才在某次崩塌中露出来。每一粒都牵动整体，整体也影响每一粒。</p>
+<p>比起公式，这个画面更能让人记住临界网络的含义。作者也交代了机制并不清楚，这份老实让人信服。</p>
+<p>另一个让人记得住的细节是作者自己的脚注。他排队买东西时听到排水管滴水，正好是四滴一组的节奏。他老实说不确定是不是因为自己早就想听到它。这种自我提防在全书里并不少见，也是值得学的读书态度。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一本编织能力很强的科普书，把几十年的研究串成了一条线。</p>
+<h3 class="marker">最被打动的地方</h3>
+<p>它让读者看到很多门类的问题可以用同一套眼光看。从时间方向到斑马条纹再到火星大气，过渡自然，人物故事也用得好。敢于承认不知道的段落不少。</p>
+<p>雏菊世界尤其好。一个花田模型就把盖亚从听着玄的说法变成可以推敲的机制。拉夫洛克用大气判断火星有没有生命的思路，也十分利落。</p>
+<h3 class="marker">想反对的地方</h3>
+<p>幂定律被用得太宽。一组数据在对数坐标上像直线，不等于背后是同一个机制。作者提醒过热潮会让人什么都套，可后面谈经济、城市、灭绝时，论证仍偏快。</p>
+<p>生命起源和细胞类型两处更该留心。考夫曼的猜想漂亮，细胞类型数的估算建立在当时对基因数目的推断上，读者别当成已经证实的结论。书是2004年的，寻找行星的部分如今已经大变样。</p>
+<p>中译本和原书有几处需要核对。有的地方说昂萨格的倒易关系被称为热力学第二定律，按通行说法是第四定律。费根鲍姆常数有一处印成4.699。编注也指出个别计算有问题。</p>
+<h3 class="marker">怎么读，给谁读</h3>
+<p>第一章的热力学和第二章的相空间最容易让人停下，停下时抓住例子就好。第四、五章值得慢读。读完想一想身边哪件事是小扰动落进了临界网络，也想一想哪件事其实并不是。</p>
+<p>适合对自然规律好奇、不怕一点数学名词的读者。想系统学混沌理论的人，需要另找带公式的教材。</p>
+<p class="closing-quote">全书从一个盒子里的气体走到另一颗行星的大气，问的其实是同一件事，能量流过时秩序从哪里来。格里宾给的回答没有神秘成分，读完依然让人觉得世界很奇妙。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据马自恒中译本正文整理，含作者注和编注。</p><p>2. 书中科学结论反映原书写作时的认识，原书版权年为2004年。解读者未逐项核对其后的研究进展。</p><p>3. 热力学第四定律一处是解读者根据通行说法作出的提示。</p><p>4. 第二部分的归纳和第四部分评价是解读者的看法。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《深奥的简洁》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%B7%B1%E5%A5%A5%E7%9A%84%E7%AE%80%E6%B4%81#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
