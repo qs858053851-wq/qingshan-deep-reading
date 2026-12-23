@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>盲视 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E7%9B%B2%E8%A7%86#catalogue" title="把《盲视》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">盲视</div><p class="cover-sub">一艘飞船去会见外星来客，船上全是改造过脑子的人，最后逼出一个问题，聪明的东西到底需不需要知道自己存在</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[加] 彼得·沃茨</p><p><strong>译本</strong>胡纾译，四川科学技术出版社2013年版</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">半个脑子的观察者和一座会说话的废墟</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">自我意识也许只是昂贵的累赘</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">抓住外星人之后的两场实验</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">点子锋利得惊人，论证有跳步</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">2082年2月13日，六万多个探测器同时在地球上空燃烧，像给全世界拍了一张照片。人类顺着随后截获的信号，派出一艘叫忒修斯号的飞船。故事由船上的记录员席瑞·基顿事后讲述。以下有完整剧透。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　飞船在太阳系外缘找到一个叫罗夏的外星构造体。它会说流利的人类语言，却完全不懂自己在说什么。船员发现它和它的爬行生物聪明到远超人类，同时没有自我意识。最后飞船撞向它，只有席瑞一人逃回。</p></div>
+<div class="primer"><p><strong>读法</strong>　想看故事，从第一部分顺读。只关心那个著名的问题，读第二部分和第三部分。</p></div>
+<table class="cast"><tr><th>人物</th><th>身份</th><th>特别之处</th></tr><tr><td>席瑞·基顿</td><td>综合观察者，叙述者</td><td>童年切除半个大脑</td></tr><tr><td>朱卡·萨拉斯第</td><td>指挥官</td><td>用古基因复活的吸血鬼</td></tr><tr><td>艾萨克·斯宾德</td><td>生物学家</td><td>靠植入接口感受数据</td></tr><tr><td>苏珊·詹姆斯</td><td>语言学家</td><td>一个身体里四个人格，合称四人合体</td></tr><tr><td>阿曼达·贝茨少校</td><td>军事专家</td><td>指挥一群机器步兵</td></tr><tr><td>罗伯特·坎宁汉</td><td>替补生物学家</td><td>斯宾德死后唤醒</td></tr></table>
+<h3 class="marker">一个学着扮演人的孩子</h3>
+<p>开篇是席瑞八岁那年。他刚做完手术，为治癫痫切掉了半个大脑。唯一的朋友帕格被六个孩子围打，他看着，一点也不想帮，后来想起故事里都夸救人的人，才捡起石头砸过去。帕格吓坏了，说从前的席瑞已经死了。</p>
+<p>从那以后，席瑞靠观察别人的动作、表情和语气推算他们在想什么，再挑合适的反应。他做得太好，长大后成了职业的综合观察者。这一行的工作是把超级专家们看不懂的发现，翻译给普通人听。</p>
+<p>这个时代的地球很拥挤也很空虚。许多人把身体交给营养液，意识住进叫天堂的虚拟世界，席瑞的母亲海伦就是其中之一。人类改造自己，跟机器和人工智能抢饭碗，连性爱都多半换成了模拟品。</p>
+<p>帕格是他和这个世界的接头人。成年后帕格研究神经经济学，把一个叫切尔西的女人介绍给他。她靠调整别人的大脑谋生，坚持真人见面、肌肤相亲。两人走到一起，又在她一次次想替他做微调时越走越远。</p>
+<p>这些回忆穿插在任务中间，读起来像另一本小说。席瑞把恋爱看成两个系统互相争夺控制权，切尔西只想让他开心。她后来承认，她本以为能让他不那么愤怒。</p>
+<h3 class="marker">被照了一张相</h3>
+<p>探测器坠落后，人类叫它们萤火虫。随后一个在太阳系边缘发信号的天体被发现，席瑞的父亲吉姆是军方人物，打电话告诉儿子，他被选进了队伍。席瑞没法拒绝，原来的工作合同早被人掐断了。</p>
+<p>忒修斯号带着船员冬眠出发。醒来时他们发现多睡了将近五年，飞船中途改了航向，跑到了离家半光年的地方。指挥官萨拉斯第告诉大家，目标是一个比木星重十倍多的暗天体，代号大本。</p>
+<p>指挥官是吸血鬼。书里设定这个物种在远古灭绝，后来人类用基因把它复活。他们智力远超人类，能同时看见一个立方体错觉图的两种样子，也天生以人为猎物。他们看见直角交叉会癫痫发作，要靠药物压住。</p>
+<p>其余几人同样古怪。斯宾德的感官接在仪器上，能尝出化验结果。詹姆斯的大脑经手术分出四个人格，都是语言学家，轮流使用一张嘴。贝茨手下的机器步兵绝对服从她。</p>
+<p>出发前沃茨还交代了一段思想史。面对外星生命，人类分成几派。乐观者认为能跨星际的文明一定成熟和善，悲观者认为宇宙里根本没别人，还有一派历史学家认为，先进工具本来就是为对付敌人造出来的。</p>
+<p>地球最后选择派出忒修斯号，并带上一名军人，算是对第三派的一点敬意。贝茨因此常被别的船员当作随时会开火的人，实际上她在每次争论里几乎都主张再等一等、先别惹对方。</p>
+<h3 class="marker">会说话的荆棘王冠</h3>
+<p>在大本的云层上方，藏着一个城市大小的东西，像扭成一团的黑色荆棘，强磁场和辐射包着它，它还在不断长大。它开口就用人类语言，自称罗夏，这名字取自一艘地球货船。</p>
+<p>罗夏礼貌地劝他们走开，说这里很危险。詹姆斯和它聊了几个小时，渐渐起疑。萨沙是她体内的一个人格，忽然对罗夏爆了一句粗口，对方毫无反应地接着聊。她的结论是这东西只会按规则拼接语言，什么也没听懂。</p>
+<p>书里借这个机会讲了中文屋。一个不懂中文的人关在屋里，照着规则手册处理纸条，屋外的人会以为他懂中文。席瑞听到这里心里明白，自己就是一间中文屋。他能解读任何人，靠的也是形式，不靠体会。</p>
+<p>靠近之后，罗夏突然翻脸，说他们全都死定了，还点名苏珊第一个。四人合体认为这只是从人类对话里学来的威胁句式。斯宾德则打赌说，它真动手时不会只是吓唬几句。</p>
+<p>为了看清它，忒修斯放出大量探测器和镜面，拼出全貌。探测器发现大本周围有几十万个小飞行器在大气里进出，像在给这颗气态巨行星做改造。贝茨警告说不管里面是谁，对方既能重塑这么大的天体，却一直躲着人类。</p>
+<p>萨拉斯第听完各方意见，决定主动靠近。第一架探测器刚碰到罗夏就被能量击毁。随后他们从船上切开它的表皮，露出蜂窝一样的甬道。两周后伤口自己开始长合。</p>
+<h3 class="marker">进到里面</h3>
+<p>探测器一个个烧毁，人只好自己下去。辐射会在几小时内给身体造成致命损伤，靠冬眠箱事后修复。连一向只旁观的席瑞也被命令出勤。萨拉斯第说得很直白，在这里他只是一团物质。</p>
+<p>罗夏内部的磁场直接搅乱人脑。斯宾德以为自己瞎了，手却能接住扔来的电池。贝茨平静地说自己已经死了，不存在。詹姆斯想把自己的腿扯下来。每个人都清楚这是病，可一点也不妨碍他们确信无疑。</p>
+<p>书名就来自这里。盲视指眼睛和脑干还看得见，意识里却什么也没有。斯宾德解释说，他大脑的一部分看见了电池，另一部分不知道。席瑞查资料发现人脑还有一长串类似的毛病，有人失明却坚称自己看得见。</p>
+<p>第一次下去的间隙，席瑞回忆起前女友切尔西。她是做大脑微调的专家，想帮他打开童年记忆。他看见母亲为了让儿子亲近自己偷偷给他用药，父亲掐住母亲的喉咙。记忆刚掀开一角，他就拒绝继续了。</p>
+<p>第一次进入时贝茨宁可待在帐篷外，因为她觉得自己已经死了。进了帐篷她又恢复正常，转头催大家抓紧干活。下一轮她两次看见上帝，一进屏蔽就立刻不信了。</p>
+<p>这些场面让船员开始怀疑，自己在里面看到的每一样东西。席瑞在船上冬眠箱边也瞥见过多关节的影子，他没有告诉任何人为什么害怕。</p>
+<h3 class="marker">抓活的</h3>
+<p>詹姆斯和队伍在一次入侵中被突然合拢的隔膜分开，冲出去时激光被反射回来，斯宾德前额被打穿，没能救回。替补坎宁汉解冻上岗，他浑身尼古丁味，对席瑞毫不掩饰反感。</p>
+<p>之后他们终于撞见罗夏的居民。那东西有许多分节的胳膊，能在人眼球跳动的空当里移动，单个人完全看不见它。三个人同时在场，伪装才失效。机器步兵把第一只打成焦尸，第二次行动抓回两只活的。大家叫这类生物攀爬者。</p>
+<p>两只活的被坎宁汉取名小伸和小缩。解剖数据显示它们没有大脑，神经分散在全身，拥有几十万只眼睛。坎宁汉还发现它们没有基因，靠物理规律像蜂巢一样长成，离开罗夏的磁场就慢慢衰竭。</p>
+<p>坎宁汉有自己的苦处。他为了能直接感受仪器数据，切掉了大量原有的感官。进入罗夏附近后植入设备必须关掉，他只能对着屏幕一格一格地看，像突然失去眼睛和耳朵。席瑞这时反而第一次读懂了他。</p>
+<h3 class="marker">越界之后</h3>
+<p>它们隔着墙偷偷敲击交谈，詹姆斯欣喜若狂。要弄懂它们，只剩一个办法，电击它们，逼它们解题。性情最温和的语言学家亲手执行，不肯让别的人格沾手。两只生物解素数和多维图形飞快，却始终没法让她明白它们的语言。</p>
+<p>坎宁汉越想越怕。这些东西能在几毫秒内读出人脑哪里在活动，连看哪里都能算准。他认定抓来的其实是间谍，罗夏对他们做过什么，他们可能根本记不得。</p>
+<p>席瑞自己也在垮。切尔西早已离开他，后来染上一种让全身钙化的病毒，临死前三次打来电话。他翻遍了人类告别的资料，找不到合适的说法，最后只让她看见一片沉默。这段回忆是全书最冷也最痛的地方。</p>
+<p>同一时期船上的关系也在变。贝茨对吸血鬼的命令只肯表面服从，席瑞从她的表征里读出她在考虑夺权。苏珊为审讯痛苦不堪。斯宾德死后，蜜雪儿这个人格常常躲起来守着他的冬眠箱。</p>
+<p>坎宁汉的发现让所有人都坐不住。他说罗夏能让人做出动作，还发誓是自己愿意的。萨拉斯第冷冷地回应，说人脑本来就在这样骗自己，然后宣布只剩十五天。</p>
+<h3 class="marker">撕开那层壳</h3>
+<p>萨拉斯第忽然当众袭击席瑞，撕裂他的手，一边逼问他自我意识有什么用。这场暴力是设计好的。萨拉斯第要他丢掉中立观察者的躲藏处，亲身相信一个结论，好回地球说服别人。</p>
+<p>席瑞缩在帐篷里好几天。坎宁汉点破他一直在看见攀爬者的幻影，他大脑深处早推断出它们的样子，只是意识层面不肯承认。萨沙随后解释了全部的关键。对没有自我意识的智能来说，人类充满感受和自指的话语毫无信息，只会消耗对方的处理能力，等于一种攻击。</p>
+<p>按这个推理，人类每天往太空广播，早就在不知情中宣了战。和平沟通无从谈起，因为开口本身就是战争。</p>
+<p>那场袭击里有一段很长的独白，席瑞分不清是谁在说话。它列举人类自以为靠意识完成的事，问清楚了才发现，学习、判断、创造都可以在不知不觉中进行。意识还常常碍手，比如它让人只能看见错觉图的一面。</p>
+<p>伤养好后席瑞和几个人谈话。坎宁汉说他一直在用僵尸式的推算冒充理解别人。贝茨的兵变其实从未发生，是他把自己的恐惧投射到了她身上。</p>
+<h3 class="marker">最后的棋</h3>
+<p>罗夏开火，两只俘虏逃逸时被打碎，飞船脊柱受伤。随后大批攀爬者扑上船身。苏珊脑中冒出一个新人格夺了控制权，把飞船开向罗夏。萨拉斯第抗癫痫的药失效，被自家步兵刺穿头颅。</p>
+<p>他的尸体还在动，是飞船的智能接管着。一直发号施令的很可能是这台机器，吸血鬼只是它的嘴。贝茨留下断后。忒修斯号装满反物质撞向罗夏，席瑞被塞进返航的小艇，任务只剩一个，活着回去作见证。</p>
+<p>返程要几十年，他大部分时间处于假死状态。父亲的一封信漂到他手里，说母亲已死，老家局势动荡，话里像在警告他别回来。广播里的人声越来越少。他推断吸血鬼正在夺回地球，而自己也许是最后一个有自我意识的人。</p>
+<p>结尾他终于能共情了，代价是身边已经没有可以共情的人。书的最后一句请读者想象自己就是席瑞。</p>
+<p>回望整个任务，席瑞也想明白了萨拉斯第的布局。让语言学家自己发现外星生物的暗号，故意把船摆在敌人面前诱它开火，都是为了看清对手。船员们从头到尾被当作棋子，因为没有人喜欢听命于机器。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">沃茨借一场第一次接触，问了三层问题。</p>
+<h3 class="marker">智能和意识是两回事</h3>
+<p>第一层最有名。人们习惯认为越聪明的东西越清醒，沃茨把两者拆开。攀爬者能算素数、能读人脑、能造飞船，却没有一个内在的我在感受这一切。萨拉斯第逼席瑞听下去的话，大意是意识反应太慢，还常常抢功。</p>
+<p>书里拿日常经验作证。钢琴家一想手指就弹错，开车的人到了地方记不起怎么拐的弯，难题常在不去想的时候解开。身体做决定早于意识知道自己做了决定。意识更像事后写的摘要。</p>
+<p>沃茨再往前推一步。如果它不帮忙，还耗能量、拖反应，那么演化里没有它的生物反而占便宜。人类以为最高贵的东西，可能只是一次设计失误。</p>
+<p>坎宁汉在船上打过一个比方。一台监测宇宙射线的仪器，把传感器掉头对准自己，会继续按同样的方式读自己的线路，然后对自己得出一套错误的理解。人的自我意识也可能是这样接错了方向。</p>
+<p>他又说，没有意识的个体只要模仿得够像，就能混进人群、给家里写信，旁人看不出来。萨沙问那社会顶层是不是早有这种人，他说也许他们刚走上那条路。席瑞偷听到这里，知道有一半是在说自己。</p>
+<h3 class="marker">人本来就看不见世界</h3>
+<p>第二层在罗夏内部那些病例里。大脑只是在维持一个模型，感官不断修补它。修补一停，人照样相信旧画面。知道自己死了、知道自己看得见，这种确信不需要证据，理性完全插不上手。</p>
+<p>萨拉斯第讲得更狠，大脑首先为生存服务。他的原话是“大脑是生存引擎，不是真相探测器”。罗夏对船员做的事，人类平时早就在对自己做。</p>
+<h3 class="marker">理解别人靠什么</h3>
+<p>第三层落在席瑞身上。他自称只解读表面，朋友帕格安慰他，说这种临时拼出来的共情比原版还强。坎宁汉指责他窥探和操纵。切尔西只希望他真心说出爱她的话，他却把一切看成策略。</p>
+<p>三个人的话合起来，逼出一个问题。我们对旁人的理解，有多少是感受到的，有多少是推算的。席瑞和罗夏用的是同一种手法，区别在于他会痛苦。全书结尾让他找回感受，正是沃茨给这个问题留的余地。</p>
+<p>书名因此有两个方向。外星生物看得见却不知道自己看见。席瑞知道很多却不知道自己知道。人类看着世界，以为看见的就是真的。</p>
+<p>这里还有一层认识论上的提醒。船员最危险的时刻，是他们感觉最笃定的时刻。看见上帝、认定自己死了、确信腿不是自己的，强度都远超日常判断。确信感本身是大脑的一种输出，它不为内容作担保。</p>
+<h3 class="marker">文明的岔路</h3>
+<p>书里还有一条社会线索。天堂里的人选择模拟的快乐，超级专家为了跟上技术不断切除自己的感官，吸血鬼的意识正在退化。坎宁汉甚至猜社会顶层早已聚集了一批不太需要感受的人。</p>
+<p>沃茨没有说这一定会发生。他让几种力量都朝同一个方向走，让读者自己看出趋势。解读者觉得，这比外星人更让人不安。</p>
+<p>这条线索和吸血鬼连在一起看更清楚。萨拉斯第算得比谁都准，却要靠药物和机器维持，关键时刻还可能只是飞船的传声筒。最聪明的那个角色，恰恰最难确认他有没有自己。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处最见功力。</p>
+<h3 class="marker">罗夏的接话</h3>
+<p>詹姆斯和罗夏的对谈写得极好。开头像一场教科书式的第一次接触，对方有问有答，还会说为你们的安全着想。疑点一点点攒起来，代词混乱，回避问题，情绪反应对不上。</p>
+<p>萨沙那句突然的脏话是实验。对方照旧平稳回应，读者后背发凉。原来几个小时的交流是空的。沃茨用对话本身完成了一次论证，比任何说教都有力。</p>
+<p>这一段放在今天读别有意味。现在很多人天天同能流畅回话的程序聊天，书里提出的那个疑问不再遥远。解读者要提醒一句，小说的设定不能当作对现实系统的判断。</p>
+<p>更妙的是视角。席瑞把原始信号调出来，发现送进耳朵的根本没经过翻译，外星信号本身就带着地道的人声。熟悉的语言让每个听者自动补上一个说话人。这正是全书要拆掉的那个补全动作。</p>
+<p>罗夏还会生气、会冷笑、会换声音。这些都让人更相信里面有谁。作者把情绪也算进可以模仿的东西里，读到这里，很难再凭语气判断对面是什么。</p>
+<h3 class="marker">电击旁边的那个人</h3>
+<p>审讯一章最难受。詹姆斯坚信语言能化解一切冲突，为此不惜把大脑分成几块。到头来她发现，弄懂对方的最快办法是伤害它，一直伤到能把语言和尖叫分开。</p>
+<p>她亲手按键，拒绝服用消除内疚的药。坎宁汉说别把它们当人会好受些。她最后崩溃地说自己正在折磨比自己更有智慧的生命，连抱歉都没法翻译过去。这一幕把认识和残忍绑在一起，很难忘。</p>
+<p>沃茨写这段时没有把谁写成恶人。坎宁汉一边指责苏珊，一边给俘虏取昵称又劝别人别把它们当人。苏珊用编号称呼它们，是老办法。席瑞只在一旁记录。三种回避方式摆在同一个房间里。</p>
+<p>读者会发现自己也在找理由，反正它们没有意识，痛不痛又有什么关系。这个念头一冒出来，书的问题就从外星人转到了读者身上。</p>
+<h3 class="marker">一通接不了的电话</h3>
+<p>切尔西的死同外星人无关，却是全书的心脏。她身体一点点变硬，舌头越来越僵，还在安慰他不是他的错。席瑞研究了几百万个临终案例，觉得每一句都是别人的。</p>
+<p>读到这里才明白，他缺的正是那个不用研究就能脱口而出的东西。后来他说自己找不出任何合适的运算法则。一本谈意识无用的书，在这里写出了没有它会错过什么。</p>
+<p>切尔西手背上有一只会发光的蝴蝶纹身。她高兴时翅膀发亮，分手那天颜色一点点褪成炭灰。席瑞从头到尾能解读这只蝴蝶，就是说不出她想听的话。这样的小物件比任何理论都让人记得住他缺了什么。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一本点子密度很高、读起来费力的硬科幻。</p>
+<h3 class="marker">最被打动的地方</h3>
+<p>它把一个哲学问题写成了生死问题。意识有什么用，通常是课堂上的讨论，沃茨让它决定一场战争的胜负。神经病学的案例用得也好，每一种错觉都落在某个具体的人身上。</p>
+<p>叙述方式很聪明。讲故事的正是一个怀疑自己没有内心的人，还承认转述时替别人翻译过。读到末尾再想开头，他的每个判断都要打折扣。</p>
+<h3 class="marker">想反对的地方</h3>
+<p>从攀爬者没有自我意识，推到意识对智能毫无用处，中间跳得很大。小说里的反例是作者造出来的，它证明这种生物可以想象，证明不了它真的可能。坎宁汉自己也说过意识这么贵总该有点用。</p>
+<p>吸血鬼的设定很炫，但他的逻辑常被一句人类理解不了带过，情节上的几处转折因此像被直接宣布。后半部的袭击、叛乱和反转来得太密，头一遍读很容易糊涂。</p>
+<p>除了席瑞，多数人物更像一种改造方案的样本。书里女性角色的命运多半围着他的情感缺口展开，这也是可以批评的地方。</p>
+<p>还有一处要留心。书里把脑科学的个案推得很远，一种在病人身上出现的现象，到了罗夏里可以按需制造。读者可以享受这个想象，别把它当成结论。</p>
+<h3 class="marker">怎么读，给谁读</h3>
+<p>遇到术语不必查清，沃茨关心的是那种眩晕感。第一章的童年打斗、罗夏开口、盲视发作、袭击之后的那段独白，这四处读懂了，主线就不会丢。</p>
+<p>适合对脑科学、人工智能和心灵哲学好奇的读者。想要温暖的接触故事的人可能会失望。解读者的建议是读完隔几天再翻开头，那个八岁孩子的话分量会完全不同。</p>
+<p class="closing-quote">作者在给中国读者的话里回忆，这本书曾被六家出版社退稿，是他免费放到网上以后才有了读者。一本怀疑自我意识的书，靠一批读者认真琢磨它活了下来。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据胡纾中译本全文整理，含作者致中国读者的话和译者脚注。</p><p>2. 所读版本未见作者的尾注和参考文献，书中科学依据未逐一核对。</p><p>3. 吸血鬼、攀爬者、罗夏等均为小说设定。</p><p>4. 飞船智能是否一直在指挥、地球后来发生了什么，书中以叙述者推断的方式给出。</p><p>5. 第二部分的归纳和第四部分评价是解读者的看法。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《盲视》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E7%9B%B2%E8%A7%86#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
