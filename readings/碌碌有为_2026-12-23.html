@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>碌碌有为 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E7%A2%8C%E7%A2%8C%E6%9C%89%E4%B8%BA#catalogue" title="把《碌碌有为》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">碌碌有为</div><p class="cover-sub">微观历史视野下的中国社会与民众</p></div>
+<div class="cover-meta"><p><strong>著者</strong>王笛</p><p><strong>译本</strong>中信出版集团2022年10月第1版，上下两卷</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从杜二嫂的家走进传统中国</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">普通人的日子撑起一部历史</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">这本书要回答一个很朴素的问题，帝王将相之外的中国人，过去是怎么过日子的。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　历史学家王笛用十四章讲传统中国的普通人怎样活着，从人口、衣食住行、农业、集市，一直讲到信仰、家族、法律、江湖、文人、科举和民间组织，最后得出结论，社会有活力，国家才稳得住。</p></div>
+<div class="primer"><p><strong>读法</strong>　全书两卷，每章前有问题、后有小结，可以当词典翻。想抓主线，先读自序、引言和结论，再挑感兴趣的章节。</p></div>
+<h3 class="marker">一户农家和一种看法</h3>
+<p>王笛在自序里先介绍一个人。杜二嫂生于1900年前后，是成都附近石羊场的农家妇女。她前四十多年里，义和团、辛亥革命、军阀混战、北伐、抗日战争接连发生，表面看都没有直接改变她的人生。她靠缫丝和经营，从丝织佣工做到小型个体老板。</p>
+<p>可是往细处看，联系就出来了。四川丝织业长期受洋货冲击，抗战爆发后洋货难进内地，杜家这样的丝织户反倒遇上了好商机。国家的大命运就这样落到一户人家的账本上。杜家的材料来自燕京大学学生杨树因1944年前后做的实地研究，书中许多章节都回到这户人家。</p>
+<p>引言解释了全书的方法。作者借法国历史学家布罗代尔的分法，把历史分成长时段、中时段和短时段，自己要写的是中时段的社会史。他打了个比方，“海面上的波涛往往由下面的潜流决定”。政治事件是波涛，人们的生活、习惯和组织是潜流。</p>
+<p>全书两卷十四章。上卷讲人、日常和文化，下卷讲家、群体和法律，末尾有一篇结论。每一节原本是一堂音频课，书里保留了清楚的问题和要点。</p>
+<h3 class="marker">人多，地少，人往哪里走</h3>
+<p>第一章从石羊乡1943年的人口统计讲起。全乡一万二千四百多人，女多于男，5岁以下儿童占比最大，15至25岁的青年最少。作者从这几个数字里读出战争、内迁和溺杀女婴旧俗的影子，也提醒传统时代的人口统计常常漏掉女性。</p>
+<p>接着是移民。永嘉之乱、安史之乱、靖康之乱推动人口南迁，经济和文化重心随之南移。清初的湖广填四川重塑了四川。许多四川人都说祖上来自麻城孝感乡，有学者认为这里面有身份选择的成分，家谱丢了的人，往往认一个更体面的来处。</p>
+<p>人多究竟是包袱还是本钱，作者认为要看处在什么经济里。农业社会土地开垦到头，多出来的人就成了压力。书中引洪亮吉的算法，一个成年人一年要4亩地的产出，而乾隆后期人均耕地只剩2.65亩。进入工业社会，劳动力又成了资源。</p>
+<p>第一章还讨论社会分层。传统社会像一座金字塔，皇帝和贵族在顶上，下面按士农工商排列。作者强调各层之间可以流动，科举和财富是两条主要通道，向上和向下都有可能。</p>
+<p>连锁反应也是这一章的主题。新作物让山地能养活更多人，人口跟着膨胀，土地承载到了极限，游民增多，社会不稳。书中把太平天国视为一个极端的例子，称这场战争让中国人口损失了六分之一。</p>
+<p>移民到了新地方也带着旧身份。成都的外省商人按同乡建会馆，各占一行生意，新来者与老住户常起冲突。还有许多人靠修家谱寻根，南雄珠玑巷、洪洞大槐树的故事都这样流传下来。</p>
+<h3 class="marker">穿什么，吃什么，住哪里</h3>
+<p>第二章写衣食住行。衣服分等级，明黄色只有皇帝和太后、皇后能用，宋初规定百官按品级服紫、朱、绿、青，百姓只能穿黑白。住房也分长幼尊卑，东北农家的炕，靠锅台的炕头留给男性长辈，孙女睡炕梢。客家土楼为械斗和动乱而建，北京四合院一家一院，各有各的道理。</p>
+<p>第三章讲农业。从郑国渠、井灌、龙骨水车到施肥和治蝗，作者把种地写成一套不断积累的知识。清代赈灾有报灾、勘灾、审户、发赈的完整程序，实际执行中却有拖延和贪污，有的官员往救命粥里掺沙土。范仲淹在杭州救荒时放开游乐、动员寺院兴工，让灾民有活可干，是书里的正面例子。</p>
+<p>环境账也算进去了。人口增加以后，毁林开荒、围湖造田带来水土流失和水患，水利工程又让用水纠纷不断。</p>
+<p>衣食住行在书里还是权力和观念的载体。龙纹只属于皇家，明初规定商人不得穿绸纱，可见钱多未必地位高。南方民居要防匪防械斗，祖先牌位进了堂屋，一座房子同时是住处、仓库和祭坛。</p>
+<p>出行部分讲车船、轿子、桥梁和驿站。驿站是官府的通信系统，百姓用不上。长江流域的长途贩运养出了商帮和行会。作者以此说明，西方到来之前，中国内部的经济并没有静止。</p>
+<p>农村生活水平那一节引了中外学者的比较研究。小农家庭靠种地加纺织养活自己，首要目标是满足一家人的消费。近代打开国门以后，经济作物和手工业品卷入世界市场，自给自足的格局受到很大冲击。</p>
+<h3 class="marker">从赶场到城市</h3>
+<p>第四章回到石羊场。场只有一条街，逢农历初三、初六、初九赶集，附近的簇桥、白家场错开日子。杜二嫂就趁簇桥场期收购生丝。集市卖货，也放贷赊账，说书唱戏，传递消息。一个农民一生的活动范围，往往不出周围几个场。</p>
+<p>城市部分讲手艺人、小贩、商帮、庙会和街头。作者认为，传统中国城市没有西式广场，却有寺庙前的空地、街道和勾栏瓦舍这类公共空间。清末以前，小商贩使用街头很少受官府限制。地方精英主持善堂、消防、赈济，形成官与私之间的公共领域。</p>
+<p>庙会把宗教、买卖和娱乐合在一处。平时受约束的女性借庙会出门交往，赌博也常被默许。引用学者赵世瑜的看法，这里面有一种暂时颠覆日常的狂欢精神。到了近代，新式娱乐和商场兴起，庙会渐渐衰落。</p>
+<p>商业这条线一直写到近代。钱庄管银钱兑换，账局放款，票号专营汇兑，多由山西商人经营。西方商业、工厂和银行制度进来以后，买办出现，士绅下海办企业，张謇这样的状元也开了纱厂，士农工商的次序松动了。</p>
+<p>第五、六章转向文化和日常。皇历由钦天监颁行，既指导农时，也写满宜忌，私刻的通书还顺带卖药卖香。风俗十里不同，北京有填仓，北方给新生儿办洗三。成都茶馆尤其动人，苦力在那里歇脚，市民在那里洗脸、理发、谈生意，平均一条街就有一家。</p>
+<p>节日和礼仪也分官民。皇帝登基要祭天，清代每年办冰嬉庆典，带着练兵的用意。民间的二十四节气和农谚指导农时，婚礼靠仪式和宾客得到社会承认，葬礼按丧服的等级排出亲疏。</p>
+<p>第六章还讲人际关系和物。作者借费孝通的差序格局，说每个人像投进水里的石子，关系一圈圈向外推。椅子传入后，人们从席地而坐改为垂足而坐。马吊演变成麻将，朝廷和知识分子都想禁，始终禁不住。</p>
+<h3 class="marker">神灵、宗族和法律</h3>
+<p>第七章讲信仰。佛寺既是礼拜处，也放贷、办救济、给赶考书生借住。据书中数据，清初敕建寺庙一万二千多座，私建的有六万七千多座，官府的管束远没有条文那样严密。财神、妈祖、灶王爷各有来历，关帝随晋商的脚步从盐业保护神变成财神。</p>
+<p>第八章讲家族。宗法以血缘定亲疏，祠堂、族田、族谱、族学把一族人拴在一起。传统家庭以父子为主轴，夫妻为配轴。近代以来父权式微，夫妻关系逐渐成了中心。</p>
+<p>第九章的题目是这样一个判断，中国有法制，没有法治。法律儒家化以后，身份决定刑罚轻重。父打子无罪，子打父判斩。州县官集审案、缉捕、验尸于一身，人情常常盖过律条。作者用《儒林外史》《金瓶梅》《红楼梦》里的案子来说明。</p>
+<p>过继和上门女婿这些办法，是宗族给香火问题打的补丁。兄弟婚前和睦，成家以后常为分家产翻脸。作者借《红楼梦》《家》《白鹿原》看大家族怎样兴盛、守礼，又怎样在新思潮和国家权力进入乡村时松动。</p>
+<p>法律部分还讲了等级特权。八议让皇亲功臣免受一般审讯，丈夫打妻子与妻子打丈夫的处罚轻重悬殊。清代州县衙门处理的案件里民事约占三分之一，朝廷却把它们看作细事，交给州县官自己处理。</p>
+<h3 class="marker">江湖、书斋和民间组织</h3>
+<p>第十、十一章写社会边缘和秘密组织。镖局随晋商长途贸易而兴，又因票号、电报、火车和枪支而衰。乞丐、江湖艺人、妓女各有生存规则，赌博、鸦片和人口买卖屡禁不绝。白莲教、义和拳、哥老会、青帮一一登场。</p>
+<p>四川的哥老会叫袍哥。引言里那个开枪打死亲生女儿的雷明远，就是当地袍哥的副舵把子，事后没有受到任何法律追究。同一个人后来交不上租、抽鸦片、花光钱财，也就丢了地位。抗战时不少袍哥出川作战，乡镇长和保甲长里袍哥极多，茶馆里的吃讲茶替代了许多诉讼。</p>
+<p>第十二、十三章写读书人。蒙师在江南很多年薪不足二十两银子，经师能高出一倍以上。师爷替不懂钱粮刑名的官员办事。科举给寒门留了一条上升的路，代价是漫长的消耗，张謇前后读书35年。书院和私学在官学之外撑起大半教育。</p>
+<p>第十四章写会馆、账局、票号、善堂、农会、商会、工会和学术团体。结论合起来谈社会的演变、结构和动力。作者否定中国历史只在王朝里循环，认为文化和经济一直在变。士绅是官与民之间的缓冲层，清末这一层被抽掉，王朝也就失了根基。</p>
+<p>近代的组织变化尤其快。行会照顾同乡和同业的生老病死，工厂兴起后，工人发现这套办法应付不了监工的鞭子和低工资。辛亥革命和五卅运动前后，工会逐步从地缘结社转向政治组织。</p>
+<p>自由职业者也结成团体。书中写到西医和中医两个职业团体的对抗，1929年中央卫生委员会决议，1930年底停止中医注册，中医药团体联合商会抗争游说，决议最终没有生效。一场行业竞争牵动了国家政治和对传统的评价。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">王笛写这么多琐事，目的在结论里说得很清楚，看历史要换一个站的位置。</p>
+<h3 class="marker">站到普通人那一边</h3>
+<p>作者把史观分成两种，一种盯着帝王和英雄，一种盯着民众和日常。开疆拓土在前一种眼里是功业，在后一种眼里要先问老百姓付了什么代价。他认为中国历史上相对安定的年景本该是常态，实际上少得很。</p>
+<p>这就是书名的意思。普通人忙忙碌碌，看上去没干什么大事，可种地、纺丝、赶场、祭祖、打官司、送孩子读书，这些事合起来才是社会本身。写他们，等于承认他们的日子值得被记住。</p>
+<p>杜二嫂因此很重要。她没有名垂史册的事迹，可从她身上能同时看到手工业、家庭经济、女性地位、佛教信仰、集市网络和战争的影响。一个小人物串起许多大题目。</p>
+<h3 class="marker">国家之下另有一套秩序</h3>
+<p>全书反复出现一个现象，许多事并不由官府来办。用水由渠长和水册分配，纠纷到茶馆评理，孤寡靠宗族义田，赶考靠会馆，修桥救火靠善堂和街坊。清代正式官僚机构到县为止，县以下主要靠士绅和地方精英。</p>
+<p>作者由此反驳一种流行看法，即大工程和大疆域必须靠强大的专制政权。他认为历代水患和边患说明，高度集权在治水和戍边上付出了惨重代价。权力集中时，皇帝听不到实情，官员只对上负责，一处断裂就会全盘崩溃。</p>
+<p>他的办法是让社会有空间。中间组织能消化矛盾，也能在官府失灵时兜底。清廷编练湘军、淮军时权力下放，反而续了命。清末新政想把权力收回去，加上铁路国有，最后众叛亲离。结论里最直白的一句话是“权力不作为，反而是最好的作为”。</p>
+<p>作者还提醒读者注意规模的代价。他认为王朝越大，权力和资源越集中，动乱一来波及越广。百姓从庞大帝国里得到的安全感，常常比想象中少。</p>
+<p>宗族、会馆、善堂、茶馆这些东西，在他笔下是一层缓冲。百姓遇事有地方可去，官府也不必事事扛在肩上。书中引托克维尔讲法国的话，政府揽下一切，人们遇到任何不幸也就都怪到政府头上。</p>
+<p>城市里同样如此。成都的街坊自己选会首办清醮会、土地会，几条街分摊费用，祭神之外也热闹一场。茶馆、行会、善堂和街坊组织分担了很多日常事务。作者把它们看作社会自我修复的能力。</p>
+<h3 class="marker">变化一直在发生</h3>
+<p>另一层意思是反对停滞论。唐宋以后文艺走向平民，宋代出现纸钞和商业繁荣，明清有长途贩运，近代工商阶层和工人登场。服装、家具、茶馆、婚丧、父子关系都在变。传统中国走的路和西方不同，但一直在走。</p>
+<p>同时他也强调变化的节奏有快有慢。政治革命可以很快，风俗、观念和人情往往留得很久。今天父母对子女升学的急切，老人帮着带第三代，在书里都能找到长长的来路。</p>
+<p>写法本身也在传达主张。作者大量使用小说、游记、竹枝词和族谱，让妇女、苦力、乞丐这些很少自己留下文字的人露面。他也承认这很难，中国历史向来由精英书写，下层人的记录保存得少。</p>
+<p>所以他主张宏观和微观要结合。只看大事，人会变成数字。只看小事，又说不清它们从何而来。杜家因抗战多接了生意，就是两种视角接上的地方。</p>
+<p>公共事务上的例子还有律师公会。1913年宋教仁遇刺后，上海律师杨景斌顶着舆论压力为嫌疑人应桂馨辩护，要求走独立审判。他因此被指控时，公会决定派律师支持他。作者借此说明，职业团体能守住个人守不住的程序。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">这本书的好看处在细节，下面几处最能见出微观视角的力量。</p>
+<h3 class="marker">成都茶馆里的一天</h3>
+<p>写茶馆的部分最有现场感。有人起床第一件事是去茶馆，喝完早茶才回家洗脸吃饭。取热水不便的人家，索性到茶馆洗脸，晚上还在那里洗脚。理发的、掏耳朵的、卖零食的都在里面讨生活。</p>
+<p>茶馆还是法庭和交易所。两边起了争执，请一位有声望的人来评理，输的一方付茶钱、赔不是。一间铺子里同时装着休闲、生计和权力。看懂了茶馆，就明白地方社会离开衙门也能运转。</p>
+<h3 class="marker">陕西人背土建会馆</h3>
+<p>城市移民那一节有个故事。陕西商人想在成都建会馆，好不容易买到一块低洼泥地，本地人又不许他们就地取土。同乡会号召陕西人每次从老家带一袋干土，两年把洼地填平。</p>
+<p>作者老实说，这故事真假无从考证，冲突可能被夸大。但它能流传，本身就说明本地人和外来者之间的摩擦很深。对传说既不照单全收，也不随手扔掉，这种读法比故事本身更有价值。</p>
+<h3 class="marker">一场“洗三”</h3>
+<p>新生儿出生第三天办洗三。收生姥姥备好槐条艾叶水，亲友按长幼往盆里添水添钱，添什么她就接什么吉利话。洗完用大葱在孩子身上轻打三下，取聪明伶俐的意思，再把葱扔上房顶。</p>
+<p>这套仪式既给婴儿清洁，也向亲族宣告家里添了人。作者写风俗时常有这样的双层看法，一件事有实际用处，也在维系关系。书里的婚礼、葬礼和节庆都可以照这个路子去读。</p>
+<h3 class="marker">一个村名在族谱里活下来</h3>
+<p>安徽利辛许多人说祖先来自山东枣林庄，史料里却找不到这个地方。研究者靠一部家谱知道它在兖州，再查地方志，才发现村子几经改名。一个小村庄没进正史，走出去的移民把它记在族谱上。</p>
+<p>这一段把移民史从数字变成了人。族谱当然会添改，“罗贵传奇”就有不同版本，可正是这些版本让人看到一族人怎样理解自己的来历。</p>
+<h3 class="marker">雷明远的两张脸</h3>
+<p>袍哥头目雷明远在河边打死女儿和她相恋的小裁缝，不用负任何责任。后来他交不起租，田被地主转给别人，吸鸦片又养不起手下，地位随之瓦解。</p>
+<p>这个人把书里几条线拧在一起。父权、帮会、法律空白和经济基础全在他身上。读到这里会明白，国家管不到的地方可以长出互助，也可以长出私刑。</p>
+<h3 class="marker">乞丐不领情</h3>
+<p>清末民初成都警察收容乞丐，把旧庙和粥厂改成教养工厂，强制劳动，也教手艺。许多乞丐并不欢迎，他们中流传一句话，“要上二年三年饭，给个县长也不换”。</p>
+<p>精英眼里的改良，落到被改良者身上是另一回事。作者没有把乞丐写成只等人拯救的对象，他们有组织、有规矩，也有自己的算盘。</p>
+<h3 class="marker">赈灾钱都吃到哪里去了</h3>
+<p>道光、咸丰年间治水经费达四千万两白银，黄河决口反而更频繁。书里引了一则河官宴席的记载，一道猪肉菜只取每头猪背上一小片，几十头猪就此丢掉。钱的去向一目了然。</p>
+<p>这一节把制度漏洞写得很具体。程序条文再周密，只要办事的人层层经手、上下缺少监督，灾民拿到的可能只是一碗掺了杂物的稀粥。</p>
+<h3 class="marker">书场外的考场</h3>
+<p>科举一节写得很有体感。考生天没亮就在贡院门口排队，一手拿笔砚，一手托着铺盖，搜身后钻进自己的考棚。夏天尘土飞扬，下雨时要用衣服护住卷子，几天不得离开。</p>
+<p>书里还提到19世纪南阳一次县试，近两千人争16个文生员和16个武生员名额。把这两段放在一起，范进中举后发疯就不难懂了。制度给了穷人希望，也让多数人把大半生耗在希望上。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">我把它看作一部很好的中国社会入门书，长处和短处都来自它的体例。</p>
+<p>长处是覆盖面广而且好读。一般通史按朝代走，读完记住的多是皇帝和战争。这本书按生活的门类走，想知道古人怎么挣钱、打官司、办丧事、赶考，翻到就有。每节末尾列参考文献，方便追着读下去。</p>
+<p>短处也要说清。作者在后记里坦白，“本书不是运用原始资料的原创性学术研究”，形式接近教科书。材料跨越唐宋到民国，地域从成都平原到华北、江南，常常并排摆在一起。读者容易把某时某地的情形当成整个传统中国。小说里的案子可以帮助理解观念，却不能当作司法实况的统计。</p>
+<p>结论的力度超过了前面章节能提供的证明。书里写到宗族、袍哥、善堂替社会分担了许多事，也写到杀女、溺婴、身份特权和帮会压榨。所以社会自治强，未必等于个人过得好。权力退出以后谁来保护弱者，作者主张自由、多元和民间社会发展，但这个问题值得再往下追。</p>
+<p>书中也有值得对照着读的地方。讲范仲淹救荒、湘淮军分权这些例子时，作者倾向于从中读出社会活力的好处。同样是权力下放，也可能带来军阀割据，写袍哥时提到的四川军阀防区制，就是书里自己给出的材料。</p>
+<p>还有取舍的问题。书名强调普通人，可不少章节的材料仍出自官修制度、文人笔记和名家小说，普通人自己的声音并不多。杜二嫂开场很动人，后面出场时深时浅。读者若期待一部从头到尾跟着一户人家走的微观史，会有落差。</p>
+<p>比较战争死亡人数时，书中引了维基百科的战争列表。历代人口和伤亡数字的估算分歧很大，这类跨文明的排名我会存疑。</p>
+<p>另外，各章小结常常整段重复正文，问题清单也很长，通读时会有些疲沓。当工具书分章读，体验会好很多。</p>
+<p>我最认同它提供的提问方式。听到任何宏大叙述，先问一句，这对一个像杜二嫂那样的人意味着什么。这个问题放到今天也管用。</p>
+<p class="closing-quote">一部社会史读到最后，记住的会是赶场的日子、茶馆的热水和族谱里的村名。大时代从这些地方经过，也在这些地方被人一天天过完。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本篇依据中信出版集团2022年10月版电子书（全2册）撰写。自序、引言、结论、后记读了主要部分，十四章每章抽读了开头、中段和结尾，没有逐字通读，参考文献未核查。</p><p>2. 书中人口、银两、寺庙数量等数字按原书转述，没有另查其他史料。</p><p>3. 袍哥人物的名字在引言中作雷明远，在第十一章中作雷鸣远，本篇用前者。</p><p>4. 杨树因研究报告的题目在书中注释和后记里写法略有不同，本篇只称实地研究。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《碌碌有为》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E7%A2%8C%E7%A2%8C%E6%9C%89%E4%B8%BA#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
