@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>洪业 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%B4%AA%E4%B8%9A#catalogue" title="把《洪业》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">洪业</div><p class="cover-sub">清朝开国史，一个边疆政权怎样接手一个瘫痪的帝国</p></div>
+<div class="cover-meta"><p><strong>著者</strong>（美）魏斐德</p><p><strong>译本</strong>陈苏镇、薄小莹等译　新星出版社2013年版</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从辽东到紫禁城，从南京到三藩</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">征服靠合作完成，合作的条件决定了新王朝的样子</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">祖大寿、扬州、剃发令、陈名夏</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">大结构与个人抉择之间</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">这本书讲的是明朝怎样垮掉，清朝怎样站住。时间从明末辽东的溃败写起，到1681年三藩之乱结束为止。作者把朝廷、军营、城镇和乡村放在同一张图上，写了几十年里无数人的去留。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　明朝先在财政、党争和军制上失去了行动能力。满洲人在辽东学会了使用汉人的官僚、将领和大炮。1644年李自成进北京，吴三桂引清兵入关。此后清朝靠大批降官降将征服全国，又花了近四十年才把这些合作者和地方势力重新装进中央集权的框架里。</p></div>
+<div class="primer"><p><strong>读法</strong>　全书十五章，人名和地名极密。抓住一条线就不会迷路，即每一群人为什么合作、为什么抵抗、代价由谁承担。</p></div>
+<h3 class="marker">一个先从边地开始的故事</h3>
+<p>开篇写的是辽东。明朝靠卫所制度守边，军户世代当兵，到晚明这套制度早已朽坏。辽东的汉人军户和边民长期与女真人杂处、贸易、通婚，许多人在文化上两边都沾。这个模糊地带后来成了清朝的人才库。</p>
+<p>努尔哈赤从1583年起兵，逐步统一女真各部，建立八旗，1616年称后金汗。1618年他以七大恨起兵攻明，抚顺守将李永芳投降。次年萨尔浒一战明军大败，1621年辽阳陷落，1622年明军又丢了广宁。</p>
+<p>辽阳之后，金政权对境内汉人一度严厉高压，引发反抗和逃亡。军事上的推进也遇到硬墙。1626年袁崇焕在宁远靠西洋大炮挡住了努尔哈赤，这位开创者不久去世。</p>
+<p>继位的皇太极改了路子。他善待汉人，设文馆，开科取士，仿明制立六部，用汉官来削各旗贝勒的权。一个部落联盟开始向皇帝制国家转变，1636年国号改为清。</p>
+<p>辽东汉人的去留尤其要紧。守将、军户、商人和翻译里，有人很早就同女真往来。他们投向哪一边，常常取决于谁能保住家产和部属。努尔哈赤对归顺者时而恩养时而猜忌，皇太极才把这件事做成稳定的政策。</p>
+<p>对明朝来说，辽东是一个越填越深的坑。军饷逐年加派，运输艰难，将领各有私兵。朝廷一面依赖这些边将，一面怀疑他们。经略换来换去，稍有挫败就有人下狱处死，前线的人自然要给自己留后路。</p>
+<h3 class="marker">朝廷自己把手脚捆住</h3>
+<p>关内的情形正相反。魏忠贤当权时清洗东林党人，崇祯即位后清算阉党，党争并没有停。江南士人结社成风，1629年张溥在苏州组织复社，到会者六百多人。科举、文学和政治从此缠在一起。</p>
+<p>崇祯疑心很重，认定大臣聚在一起支持某个主张就是结党。钱谦益因为得到众人推举，反而被皇帝当场拿下。首辅换得极勤，战略问题总被当作道德立场来争。</p>
+<p>袁崇焕擅杀毛文龙，又背上通敌的嫌疑，1630年被处以极刑。此后想同清议和、腾出手对付内乱的大臣，都顶不住主战的舆论。皇帝密令试探和议，消息一泄露，经手的兵部尚书就被处死。</p>
+<p>书里花了不少篇幅写江南社会。那里商业发达，功名人数暴涨，大户靠联姻和科举维持门第，城市里生员与市民常常一起闹事。1626年苏州百姓为营救东林人士周顺昌打了缇骑，参加者中就有后来复社的骨干。</p>
+<p>复社不只是文会。成员通过它求功名、造声望、影响人事。1630年南京乡试和次年会试，社中人大批中式。张溥一派又活动周延儒复出当首辅。以清议自命的人，也在用银子和宦官走门路。</p>
+<p>北方官绅看在眼里的则是另一幅图景。战场在北方，加派多落在北方，朝中重要位置却越来越多归了南方人。这条裂痕到清初仍在，北方降官和南方士大夫的争斗几乎是它的续篇。</p>
+<p>外患和内乱在1642年前后合到一处。松锦失守，清军又深入山东，掳掠而去。周延儒出京督师，不敢出战，却虚报大捷，事发后被赐自尽。崇祯对大臣彻底失去信任，皇帝和官僚之间已经没有办法商量事情。</p>
+<h3 class="marker">松山和锦州</h3>
+<p>皇太极这边则在一场场围城里吸收明军。1631年围大凌河，守将祖大寿粮尽出降，随后以回去夺取锦州为名脱身，回到明朝阵营。皇太极仍然优待他留下的子侄和部将，这批辽东军人后来立下大功。</p>
+<p>1641年至1642年的松锦之战更关键。总督洪承畴统十三万人援锦州，兵部催战，部队分散，一夜溃败。松山城破后洪承畴被俘，最终归降。祖大寿也再度投降。明朝最能打的一批边军和统帅，从此站到了对面。</p>
+<p>皇太极对明朝并不急于求成。他几次率兵绕道入关，掠走人口和财物，同时试探议和，清廷内部则有汉官力劝他一心夺天下。到崇祯末年，清军已经有能力在华北来去，却还没有取代明朝的现成机会。机会要由别人造出来。</p>
+<h3 class="marker">北京的四十二天</h3>
+<p>明末的灾荒和欠饷催生了流寇。李自成在河南得到一批士人相助，1644年在西安建号大顺。北京此时府库空虚，京营老弱，官员大多预感王朝要完了。4月下旬城破，崇祯自尽。</p>
+<p>李自成起初对士大夫颇为看重，牛金星等人替他网罗名士，准备按开国的礼仪登基。许多南方出身的年轻官员也去投帖求官。作者写到无锡几个士人的钻营，有人前几天还发誓殉国，转眼就挑出黄布欢迎新君。</p>
+<p>可大顺政权同时靠拷打官员筹饷。文官想建立朝廷，将领要的是现钱，两套做法无法并存。京城的上层由此断定这是一伙流寇。吴三桂的转向，让这个政权失去了在华北站住的机会。</p>
+<p>大顺入京后只从几千名明朝官员里挑了九十二人任用，其余交给将领拷打追赃。士大夫起初的观望和投效很快变成恐惧。驻守山海关的吴三桂本来有归顺之意，最后转向清军借兵。</p>
+<p>当时清廷正由睿亲王多尔衮摄政。范文程劝他抓住时机，洪承畴建议改掉以往抢掠的打法。5月27日清军与吴三桂在山海关击败李自成。大顺军退回北京，李自成仓促登基，次日放火撤离。</p>
+<p>北京的士绅穿好礼服出城，以为迎来的是明朝太子，看到的却是多尔衮。他随即为崇祯发丧，让明朝官员照旧任职。6月下旬，他又收回了强迫平民剃发的命令。</p>
+<p>迁都北京本身也有争论。满洲贵族里有人习惯抢掠后撤回关外，多尔衮决定留下来。当年10月年幼的顺治到达北京，随后举行登基大典。一个入关助剿的说法，从此变成了接收整个天下的宣告。</p>
+<p>对退到陕西的大顺军，清廷并不放松。阿济格从北路进，多铎从河南叩潼关，大炮起了决定作用。李自成放弃西安时又一次纵火掠财，这个政权最后也没有建立起可以依靠的根据地。</p>
+<h3 class="marker">合作者撑起新政府</h3>
+<p>吴三桂引来的援兵，很快显出自己的打算。多尔衮给他的回信以管仲改事桓公作比，许诺封藩，实际是要他归顺。山海关一战，吴军打头阵，清军在风沙中从侧面切入。胜负一分，谁是主人也就定了。</p>
+<p>清廷进关后最缺的是能治理汉地的人。北方官员成批归降，山东士绅尤其积极，因为他们急需军队镇压本地的盗匪和起义。新政府废除明末加派的辽饷、剿饷和练饷，沿用六部和内阁的旧架子。</p>
+<p>任用降官也有门槛问题。明朝官员刚刚投过大顺，名节已经受损，清廷干脆不追问。剃发归顺的官复原职，地方上愿意交出册籍的予以保护。北京周围的接收因此相当顺利，整套衙门几乎原样开门办公。</p>
+<p>同时，满人的特权造成严重的伤害。北京内城的汉人被迫迁出。京畿大片土地被圈给旗人，失地农民有的逃亡，有的被迫投充为依附佃户。一边在争取人心，一边在制造流民，这个矛盾贯穿整个开国时期。</p>
+<p>行政上的难题同样棘手。明朝的账册散乱，清廷只能以万历年间的额数为底收税。冗员要裁，胥吏难管，京师的粮食靠运河。新政府在很长时间里都是边打仗边修补一台旧机器。</p>
+<p>降官也把旧日的恩怨带进了新朝。冯铨因为早年依附魏忠贤屡遭弹劾，多尔衮反过来指责弹劾者结党，把他保了下来。原因很直接，这些人率先剃发，也肯听摄政王的话。</p>
+<p>阿济格和多铎分路追击大顺军。1645年初潼关、西安相继易手，李自成南走湖广，当年秋天死在九宫山一带。清廷于是可以掉头对付南方。</p>
+<h3 class="marker">南京的一年</h3>
+<p>崇祯死讯传到南京后，大臣们拥立福王，史可法主持军务。可是北面的防线交在四个拥兵自重的将领手里，朝中马士英、阮大铖与东林复社一派重新开战。收复北方还是偏安江南，也成了党争题目。</p>
+<p>南京还派左懋第带着金银北上，想以赎金和岁币换清军退出关外。多尔衮拒绝，左懋第后来不降被杀。同行的副使陈洪范暗中投清，回南京做了内应。</p>
+<p>1645年初，将领高杰被许定国诱杀，黄河防线破了。5月20日清军攻下扬州，史可法被俘不降而死，城中遭到大屠杀。随后南京几乎不战而降，大批勋贵和大臣列名归顺，福王被俘。</p>
+<p>阎尔梅曾写长信劝史可法北上，认为河北、山东的百姓还心向明朝。史可法顾虑后方和军阀，没有照办。作者借这一来一往写出两种责任，一种要求立刻为信念行动，一种要求掂量整个局面能否承受。</p>
+<p>南京的命运还牵着一桩假太子案和一桩童妃案。弘光皇帝被指冷落旧妻、来路可疑的太子又引得军民同情，朝廷威信大受损伤。清军进城后，多铎在宴席上让弘光坐在那位太子下首，当众责问他篡位和逃跑。</p>
+<p>这场羞辱有政治用处。清廷一面宣布大赦，一面列数南明君臣的罪过，把自己说成替崇祯复仇的继承者。许多官员需要一套说得过去的理由，这套说法正好递到了他们手里。</p>
+<h3 class="marker">剃发令点燃江南</h3>
+<p>起初江南的归顺相当平稳。钱谦益等降官派人到各城劝说士绅交出户口赋税册籍，许多地方为了保境安民照办了。</p>
+<p>占领南京后的军队安置本身就是麻烦。二十多万降兵要吃粮，城里房子不够，马匹缺草。清军兵力有限，根本无力逐县驻防，只能靠地方头面人物维持秩序。和平接收是当时成本最低的办法。</p>
+<p>1645年7月，清廷改变主意，严令军民一律剃发。在汉人看来这是毁伤父母所赐的身体，也是亡国的标志。原本已经投降的城镇纷纷复叛，士大夫和农民一时站到了一起。</p>
+<p>书中对各地起事的过程写得很细。嘉定、昆山、松江、江阴各有各的头面人物，起因里有忠君，有保护头发，也有佃户和奴仆对大户的积怨。清朝官员喜欢把他们一概叫作盗匪，实情要混杂得多。</p>
+<p>抵抗很快暴露弱点。士大夫与下层义军彼此猜疑，各支队伍不相统属，水军和民兵敌不过李成栋的部队。松江失守，陈子龙出逃，夏允彝投水自尽。许多幸存者削发为僧或隐居不出。</p>
+<p>诗人万寿祺参加松江一带的行动，被捕后脱身，回到淮安卖字卖画。他穿儒服，戴僧帽，喝酒吃肉。作者把这副不伦不类的打扮看作幸存文人的缩影，一半是过去的身份，一半是眼下的处境。</p>
+<p>抵抗还换了形式继续存在。鲁王、唐王和后来的永历政权不断派人带着空白官札潜回江南，僧人、道士和小本商人替他们传信。清方顺着一份文书就能抓出一串人。复明活动越来越像零散的密谋，离能收复一座大城很远。</p>
+<p>和谈与劝降也没有停过。洪承畴在南京总督军务，一面举荐旧官，一面搜捕密谋者。江南的平定靠军队，也靠让大多数人重新种田、经商、应考的办法。巡抚土国宝把一部分扣下的稻谷还给粮商，劝他们照常贩运。</p>
+<h3 class="marker">北方并不平静</h3>
+<p>在北方，陕西、山西、山东、河北的反清武装此起彼伏，有打明朝旗号的，也有民间教派和山寨盗匪。清廷一面派孟乔芳等汉军旗人清剿，一面编保甲、收兵器、考核地方官、给自首者赦免。</p>
+<p>1648年形势突然恶化。降将在南方反正，山东榆园军攻占曹县，大同总兵姜瓖起兵，回民在甘肃起事。清军用重炮和屠城逐一扑灭。曹县之乱牵出降清军阀刘泽清，他被处死。山东最后靠总督张存仁联合地方缙绅和乡长才安定下来。</p>
+<p>在江南，吴易的太湖水军1646年败亡。次年一批密谋起事的文人被清洗，陈子龙在押解途中投水而死。武装抵抗的骨干大多丧失，不满仍在。</p>
+<p>清廷自身也在学习分辨对象。山西的民间教派起事接连不断，官府开始区分被煽动的百姓和带头的人，准许自首免罪。武器管制先严后松，良民经担保可以保留刀枪自卫。硬的一手和软的一手一直交替使用。</p>
+<p>大同和蒲州的结局说明硬的一手有多硬。大同守军杀了姜瓖投降，清军把城墙拆低。蒲州城破后死者约万人。西北的孟乔芳收复城镇一百多座，杀死和俘获的人超过十七万。书里的平定二字，背后是这样的数字。</p>
+<p>松江那批人的结局集中体现了这一层。清廷从缴获的书信里顺藤摸瓜，牵出成批士人，年轻的夏完淳当面痛斥洪承畴后被杀。此后长江下游的官职交给可靠的人，清廷对招抚政策的设计者也敢于怀疑了。</p>
+<p>战事并未给地方留下多少喘息。同一个县可能先被乱兵抢，再被官军剿，最后还要清查谁通过敌。书中反复出现的招抚和剿灭之争，关系到普通村庄能不能活下去。官员报喜太多，北京看到的局面常常比实情好。</p>
+<h3 class="marker">从摄政到亲政</h3>
+<p>多尔衮掌权后一步步抬高自己，从叔父摄政王到皇父摄政王，逼死豪格，贬抑济尔哈朗。他倚重冯铨等北方降官，也提拔陈名夏等南方名士，同时保留满人在官僚体系里的优先地位。</p>
+<p>1650年最后一天他病死于塞外。几周之内对手清算了他的势力，十几岁的顺治开始亲政。顺治整顿吏治，重新起用南方士人，反对朝中按满汉和地域结党。</p>
+<p>朋党的影子还是回来了。陈名夏被指结党营私，又私下主张恢复明朝衣冠，1654年被绞死。此后顺治对江南旧臣越来越不耐烦，陈之遴等人先后被逐。</p>
+<p>这一阶段朝廷的争论已经换了内容。过去争的是能否打下天下，现在争的是考绩按什么办，南人和北人各占多少名额，满官和汉官能否一视同仁。争论仍然激烈，发生的场所却是一个正在定型的清朝政府。</p>
+<p>顺治还设法把权力收回到皇帝手里。内院迁近内廷，诸王管部的做法取消，河道交给专门的总督。许多改革由明朝旧臣提出，在前朝办不成，在新朝靠皇帝拍板办成了。</p>
+<p>这段时间里海上威胁仍在。张名振的水军几次进逼崇明和长江口，无锡等地有人密谋接应。清廷一边搜捕，一边仍须向南方士人敞开仕途。处死陈名夏的同一天，皇帝还给几位为明朝殉节的江南士大夫赐了谥号。</p>
+<h3 class="marker">最后的收束</h3>
+<p>1659年郑成功率大军围攻南京，江南响应者寥寥，清军一次突击就把他打回海上。1662年吴三桂在昆明绞死永历帝。</p>
+<p>顺治晚年和鳌拜辅政时期，清廷转向江南缙绅的经济特权。1661年的哭庙案和奏销案让大批有功名的地主下狱或革去功名。此后均田均役的办法陆续推行，税收逐步充实。</p>
+<p>这套整顿对国家财政很有用。1645年到1661年间，在册丁口从一千万增到一千九百万，在册土地也几乎翻倍。王宏祚主持编成《赋役全书》，重新核定各地的定额。缙绅逃税的空间一步步收窄。</p>
+<p>剩下的大患是清朝自己养出来的三藩。吴三桂、耿精忠、尚之信相继叛清，一度占去华南大半。福建总督范承谟和广西巡抚马雄镇拒降被杀。多数汉官这次站在北京一边，1681年叛乱平定。书到这里结束。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">魏斐德要回答的问题是，一个人数很少的边疆政权，凭什么能接管中国并开出一个强盛时代。他的回答落在合作两个字上，也落在合作带来的账单上。</p>
+<h3 class="marker">危机是全球性的，解决是具体的</h3>
+<p>前言把明清交替放进17世纪的长时段危机里。美洲白银流入减少，通货紧缩和灾荒叠加，气候偏冷，疾病流行。许多国家在这一时期陷入动荡。中国的特别之处在于恢复得比别处快。</p>
+<p>但作者没有让气候和白银替人做决定。同样的压力下，崇祯朝廷寸步难行，辽东的新政权却能不断调整。差别出在组织能力和用人方式上。明朝的问题是皇帝、内廷、外廷和地方缙绅互相拆台，任何加税、议和、裁费的主张都会撞上某一群人的道德或利益。</p>
+<p>人的作用仍然很大。熊廷弼、袁崇焕提过可行的守边办法，史可法主张守江南必须战于江北。这些判断并非全错，却都要经过皇帝的猜疑、同僚的弹劾和军阀的盘算。一个方案能否执行，和它对不对是两回事。</p>
+<h3 class="marker">征服靠内应，也靠需要</h3>
+<p>书中反复展示，清军的每一步大进展背后都有汉人。制度设计出自范文程、宁完我等人，大炮由汉人工匠铸造，松锦之后的战略靠洪承畴，入关靠吴三桂，治理北方靠成批的明朝旧官。</p>
+<p>合作的动机很杂。有人为保命，有人为官位，有人看中新朝肯推行在明朝推不动的改革。财政能手王宏祚就属于最后一种。也有北方士绅急需军队弹压本地叛乱。作者对这些人很少一概谴责，他追问的是处境。</p>
+<p>这样一来，忠与降之间的界线就很复杂。殉国者保住了名节，降官里有些人保住了百姓和秩序，也有人只是保住了自己。钱谦益自认忍辱可以减少流血，世人仍叫他两朝领袖，取的是衣领衣袖的讽刺。</p>
+<h3 class="marker">地区和利益比口号更持久</h3>
+<p>另一条暗线是地区。山东士绅急着归顺，因为本地阶级冲突激烈，需要清军保护。江南士绅起初观望合作，碰到剃发令才翻脸，事后又慢慢找到妥协的办法。同样读圣贤书的人，选择受脚下土地的处境牵制。</p>
+<p>多尔衮和顺治都在利用这种差别。用北方人牵制南方人，用汉军旗人充当中间层，再用文官制度约束宗室。皇帝反对一切朋党，实际也在不同群体之间不断调配分量。</p>
+<p>乡村秩序是合作的底层。明末的社会军事化让地主、佃户、奴仆、盐徒和溃兵都拿起了武器。士绅害怕身边的暴动，清军恰好能提供弹压。作者因此常把同一个地方的抗清和内斗放在一起写。</p>
+<p>这也解释了抵抗为什么难以持久。忠君的读书人需要能打仗的人，招来的却常是亡命之徒。他们既要借这些力量，又看不起也约束不住。联盟内部的裂缝，清军往往不必费力就能利用。</p>
+<p>时间顺序也值得留意。清廷先靠降将打仗，再靠降官治民，等局面稳定才回头收拾缙绅特权和藩王兵权。每一步都借上一步的盟友压住眼前的对手。合作者的价码随着王朝站稳而下降。</p>
+<h3 class="marker">儒家化是条件，也是代价</h3>
+<p>清廷要赢得士大夫，就得承认他们的经典、科举和文官体制。多尔衮和顺治都这样做了。结果满洲军事贵族逐渐被纳入文官秩序，旗人后代学着做诗人和经师，皇帝借文官牵制宗室和武将。</p>
+<p>反过来，士大夫也交出了一些东西。结社被禁，品评朝政的空间关闭，缙绅的免税特权被削减。作者认为清朝解决了晚明君主专制的危机，方式是让一个外来政权有力量同时压住军事贵族和地方精英。第十四章末尾的话很干脆，“夷狄之人毕竟是对中国晚期君主专制制度危机的一种解决形式”。</p>
+<p>忠君观念也在这个过程里换了主人。明朝遗民写史、治学、归隐，其中有人反思空谈心性误国。清廷则表彰殉明的忠臣，也表彰为清朝死节的汉人旗人。忠诚被抽离出具体的王朝，变成一种可以为在位者服务的品德。</p>
+<p>范承谟被关了七百天，在墙上用炭写字，临刑前整好衣冠向北叩头。马雄镇眼看两个儿子被杀仍不肯降。他的家世里有1621年为明朝集体殉难的长辈。作者用这个家族说明，六十年过去，清朝已经有了自己的忠臣。</p>
+<p>前言还强调和解要付出道德上的代价。和平恢复得越快，许多人心里的不安越难消除。作者让这种不安贯穿全书，钱谦益的自我辩解、吴伟业临终的自责，都是同一笔账在个人身上的样子。</p>
+<h3 class="marker">制度接得上，人才用得上</h3>
+<p>作者很看重延续性。清廷沿用明朝的部院、赋额和科举，只做有限改动。改动虽小，推行的力量不同。一个不欠江南大户人情的朝廷，可以去碰明朝不敢碰的账。</p>
+<p>博学鸿儒和修《明史》是另一种延续。许多遗民不肯出来做官，却愿意把史稿交给入局的朋友。清廷给了他们一个替故国作传的地方，也由此把他们接进了自己主持的文化事业。</p>
+<p>还有一点容易忽略。清廷自己也在被改造的途中不断争吵。皇太极读辽金元史，引以为戒的是汉化丢掉武力。宁完我早年主张仿明制，晚年又担心朝廷汉化过头。接受多少、保留多少，一直没有现成答案。</p>
+<h3 class="marker">成功里埋着后来的困难</h3>
+<p>全书最后一章把目光拉长。清初重建秩序太成功，君主权威高了，官僚的主动性低了，又长期没有同等级的对手逼它改革。到19世纪外力再来，整套结构很难自我调整。</p>
+<p>这是书名的两层意思。洪业指开国的大事业，作者也让读者看到它终究会耗尽。重建时用过的办法，在另一个时代可能变成束缚。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<h3 class="marker">祖大寿的两次投降</h3>
+<p>大凌河之围是书里写得最细的段落之一。城中原有三万人，围到最后只剩一万多，饥民相食。祖大寿和皇太极对天盟誓，又提出由他回锦州做内应。皇太极明知有风险，仍然放人。</p>
+<p>祖大寿一去不返。皇太极没有迁怒，他继续养护对方的子侄。十年后锦州再度被围，祖大寿又要投降，见面时皇太极说了一句分寸极准的话，“往事已毕，自后能竭力事朕则善矣”。</p>
+<p>这个故事好在它让人看见招降是一门长期生意。一次被骗换来的，是一整批将领相信新主子说话算数。作者把它放在很靠前的位置，读到后面山海关和南京的大规模归降，就知道根子扎在这里。</p>
+<h3 class="marker">扬州和南京只隔几天</h3>
+<p>扬州一段并置了两种东西。史可法知道大势已去，写家书安排后事，杀信使、烧劝降信，城破后拒绝为清朝收拾江南。随后是持续多日的屠城。作者引用亲历者王秀楚的记录，读来很难受。</p>
+<p>紧接着是南京。勋臣和大臣开门迎降，名单排成长串。作者特意引了多铎的军报，里面对扬州的抵抗只有寥寥几句，对南京降臣的官衔却一个个列清。胜利者心里看得起谁，从篇幅上就能读出来。</p>
+<p>这两段并排放着，读者很难再用一个词概括士大夫。同一批受过同样教育的人，在同一个月里做出了相反的选择。</p>
+<h3 class="marker">洪承畴怎样从死人变成总督</h3>
+<p>松山城破后，北京以为洪承畴已经殉国，崇祯下令为他立祠祭奠。他其实被押到了沈阳。皇太极对他礼遇极厚，诸王不解，皇太极的解释是大家好比盲人走路，如今得了一个引路的。</p>
+<p>三年后这位引路人到了南京，总理招抚江南。他见过旧日同僚的鄙夷，仍不断举荐前明官员。后来太湖和淮安的复明线索牵到他身上，清廷也曾对他起疑。一个合作者要同时承受两边的不信任。</p>
+<p>这段经历的妙处在前后对照。一个朝廷为他举哀，另一个朝廷因他得利。忠臣名单和功臣名单上，同一个名字可以先后出现。</p>
+<h3 class="marker">一道发式命令</h3>
+<p>剃发令的章节最能显出作者的眼力。政权更迭本身，许多城镇已经接受。地主交了册籍，市民摆了香案。真正把人逼反的是要每个男人在自己头上表态。</p>
+<p>书里记下一个细节，太仓一带城里人已经剃发，乡下人还没剃，两边互不往来，剃了头的人下乡可能被杀。社会裂缝原本在贫富之间，一道命令让它暂时改了走向，上下层一起对外。</p>
+<p>可是这种联合撑不久。士绅害怕失控的农民胜过害怕清军，一些城镇的头面人物又把城交了出去。作者把这两面都写足了，抵抗的壮烈和它的脆弱因此同样可信。</p>
+<p>这些场面有一个共同的长处。作者不急着下判断，他把当事人的话、旁人的记载和结局依次摆开，让读者自己掂量。史料多的地方像小说一样好看，史料不足处他会说一句据说或一种记载。</p>
+<h3 class="marker">万寿祺和顾炎武的一次会面</h3>
+<p>1651年顾炎武到淮安拜访万寿祺。一个四处奔走，一个在水边的草堂卖画。万寿祺作画相赠，顾炎武回以长诗，把他比作化为鱼而误入渔网的白龙，诗里还约他等待时机。</p>
+<p>作者细读这首诗，读出的是将信将疑。两个人嘴上不认清朝，心里大概明白复明的希望很小。次年万寿祺病逝，没写完的词里还记着墙角挂着旧年号的历书。宏大的历史到这里缩成一间屋子。</p>
+<h3 class="marker">榆园军与曹县</h3>
+<p>山东西南的榆园军是书里另一处好看的地方。二十多个营寨彼此独立，又互相声援，打着明朝的旗号，营中有大炮、女人和牲畜。清军靠重炮轰塌曹县城墙，又靠拆桥、用间和乡长联保一点点把它磨掉。</p>
+<p>牵连刘泽清的审案像一部公案小说。一个女仆翻墙被捉，一封据说丢失的密信，一句嘲笑满人的闲话，层层对上。多尔衮起初很谨慎，怕汉人降将觉得自己无端被疑。定案要经过满汉高官会议。处死一个降将，也要算政治账。</p>
+<h3 class="marker">范承谟的官帽</h3>
+<p>全书接近尾声时有一场极安静的戏。范承谟在福州狱中每逢初一十五，戴上皇帝赐的官帽，穿着与母亲分别时的长袍。1676年耿精忠准备投降，先要灭口。刽子手摘他的帽子，他戴着枷锁扼住对方喉咙。</p>
+<p>卫兵把人拉开后，他自己戴好帽子，整衣北拜，然后就死。他的父亲范文程帮清朝取得天下，儿子替清朝守住了臣节。开国时靠的是换主子的人，守成时表彰的是不换主子的人，这个转弯在一家两代身上完成。</p>
+<h3 class="marker">陈名夏之死</h3>
+<p>陈名夏是贯穿后半部的人物。他是崇祯末年的探花，降过李自成，又事清朝，做到大学士。宁完我揭发他说过一句话，“只须留头发、复衣冠、天下即太平矣”。</p>
+<p>宁完我的反驳也很直白，理由是清朝兵少，靠的是便于骑射的装束。一个汉人老臣，为满洲的军事优势辩护，去弹劾另一个汉人。满汉之争、南北之争、官员考绩之争，全压在这一件案子上。</p>
+<p>皇帝最后免他当众斩首，改为绞死。过了些时候，有人再议论他，顺治沉默片刻说了四个字，“陈名夏终好”。书把君臣之间这点犹疑保留下来，制度史里忽然有了人的体温。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p>这本书最有力量的地方，是拒绝把明清交替讲成善恶对决。它让人看到，一个政权失效以后，每个阶层首先要找的是能维持秩序的力量。士绅、军阀、胥吏、农民各有各的算盘，这些算盘合在一起决定了胜负。</p>
+<p>它也很考验耐心。人名成串出现，时间常常来回跳，地方叛乱一章接一章。初读的人容易在中段失去方向。我的建议是先读前言、第四章、第七章、第八章和第十四章，再回头补辽东和北方。</p>
+<p>有一点值得带着怀疑读。用危机解决来概括清朝的成功，容易让屠城、圈地和强制剃发显得像必要成本。作者自己写了这些代价，并没有替它们开脱。读者仍要记得，秩序得到恢复是事后的总账，承担账单的人当时没有选择。</p>
+<p>另一个启发同今天有关。明朝末年并不缺看得清问题的人，缺的是让正确建议活下来的环境。每个方案都先被问成忠奸，做事的人自然越来越少。任何组织里，这都是值得警惕的信号。</p>
+<p>还要留意作者的取材。书里大量使用官方实录、奏报、文集和地方记载，声音最清楚的是官员和士人。农民、妇女、旗下奴仆多半出现在别人的记录里。读到他们的沉默，也是读这本书应有的一部分。</p>
+<p>和常见的清初叙事相比，它把降臣写得很细。很多书里这些人只是一个标签，在这里他们有官职、同乡、老师、债务和害怕。读者未必原谅他们，但会明白人在制度崩塌时能选的路有多窄。</p>
+<p>读完可以拿它问自己一个问题，手上的合作靠什么维持。靠一时的好处，条件一变就散。靠说话算数和清楚的边界，才经得起挫折。</p>
+<p class="closing-quote">朝代换了，治理国家要靠的人还是那些人。怎样用他们，又让他们付出什么，决定了一个新政权能走多远。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本文依据陈苏镇、薄小莹等的中译本（新星出版社2013年8月版）改写，原著者为Frederic Wakeman, Jr.，引文均按该译本原文核对。</p><p>2. 阅读范围方面，前言、第一章和第二章正文通读，第三章至第十五章为每章开头、中段、结尾的分段选读，约占各章篇幅的一半以上。各章注释、附录和引书目录基本未读。</p><p>3. 第一部分对未逐段细读之处只写主要脉络。书中个别人名、数字在电子版里有错字或译者已注明的笔误，本文未逐一考辨。</p><p>4. 书中史实判断反映原著成书时的研究状况，此后清初史研究的进展，本文未作比对。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《洪业》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%B4%AA%E4%B8%9A#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
