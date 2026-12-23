@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>回归故里 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%9B%9E%E5%BD%92%E6%95%85%E9%87%8C#catalogue" title="把《回归故里》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">回归故里</div><p class="cover-sub">一个工人的儿子重新认父母</p></div>
+<div class="cover-meta"><p><strong>著者</strong>迪迪埃·埃里蓬</p><p><strong>译本</strong>王献译 · 后浪版</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead"></p>
+<p>迪迪埃·埃里蓬是法国学者，写过福柯传记和研究同性恋问题的著作。他出身兰斯的工人家庭，20岁去了巴黎，几十年很少回头。父亲去世后他回到母亲身边，翻看旧照片，开始追问自己当年逃离的到底是什么。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　作者能够坦然书写同性恋带来的羞耻，却一直说不出工人出身带来的羞耻。这本书补上这一半，把自家三代人的经历放进阶级、学校和政治里看，并追问父母一辈为什么从支持共产党转向极右翼。</p></div>
+<div class="primer"><p><strong>读法</strong>　全书分五章加一个终章，回忆与理论交织。第一、二章讲家人，最好读；第三章讲投票，是争议最多的部分；第四、五章讲求学和性向。引到的法国理论家很多，不熟悉也可以跳过去先看事情。</p></div>
+<h3 class="marker">回到一个没去过的家</h3>
+<p>父母在兰斯附近一个叫米伊宗的地方住了将近二十年，作者从没去过。父亲患阿尔茨海默病，被送进疗养所以后，他才第一次上门。那年最后一天刚过午夜，母亲在电话里告诉他，父亲一小时前去世了。他没有参加葬礼，不想同三十多年没联系的兄弟见面。</p>
+<p>第二天他陪母亲看照片。他发现自己研究过那么多统治机制，写过那么多关于羞耻的文字，却从未把社会阶级当作主题。他一直用父亲厌恶同性恋来解释自己同家庭决裂，现在他怀疑，这个体面的解释也许替他回避了另一个原因，他想离开自己的阶级。</p>
+<p>回乡之后的几个月，母亲对他讲个不停，童年、婚姻、做过的工作，一样一样往外倒，像要把丢掉的时间补回来。他听她讲自己时很专心，听到侄儿们的琐事就犯困。和解是从这种并不浪漫的长谈里开始的。</p>
+<p>父亲的病还让他害怕遗传。他靠背诵诗句检查自己的记忆，忘掉一个名字或电话号码就紧张。他对父亲没有感情，父亲的影子却以这种方式住进了他的脑子。他用一个词描述自己的处境，是不安，算不上哀悼。</p>
+<h3 class="marker">父亲</h3>
+<p>父亲生于1929年，是家里长子，祖母一共生了十二个孩子。德军占领时期，少年的父亲要骑车到很远的地方弄吃的。他不到14岁进工厂，想当制图员，夜校念了一阵就放弃了。那几张画满图表的网格纸，他一直压在抽屉底层。</p>
+<p>在作者的记忆里，父亲大喊大叫、愚蠢暴力。四五岁时他见过父亲醉酒回家，抄起瓶子一个个摔向墙壁。他也见过父亲钓鱼时的另一副样子，耐心教孩子们动作。后来他才听说，父亲在电视上看到他谈自己的书，感动得哭了，还说谁敢说闲话就扇谁。</p>
+<p>读了美国作家鲍德温写父亲的文字，作者得出一个判断。父亲身上他所厌恶的东西，是社会强加给父亲的。生在何时何地，决定了他能看到什么、怎样同人相处。</p>
+<p>祖父母住在兰斯的花园城。那是天主教实业家为多子女的工人家庭建的住宅，盼着工人多生育、顾家庭、远离酒馆和政治。到作者小时候，这片地方已经破败。祖父是木工，下班还给邻居打家具，54岁死于喉癌。不识字的祖母62岁还在打扫办公楼。</p>
+<p>父母在周六的平民舞会上认识。父亲后来从纯劳力做到熟练工，再到工长，他为能指挥别人干活而自豪，儿子当时只觉得可笑。钓鱼是父亲最大的爱好，家里会为此在野外度过整天，作者很快就觉得无聊，只想回去看书。</p>
+<p>父亲喜欢修修弄弄，还用旧餐桌给儿子改过一张书桌。作者偏偏什么手工都不学。他后来明白，这种笨手笨脚是自己挑的，为的是和父亲不一样。</p>
+<p>母亲放下自己的怨气替丈夫说话，劝儿子“对他别太苛刻了，他这辈子不容易。”这句话在全书里分量很重，因为说它的人恰恰最有理由恨他。</p>
+<h3 class="marker">母亲与外祖母</h3>
+<p>母亲是私生女。外祖母生她时还不到17岁。战争中外祖母去德国做工，把孩子托给别人，后来停止寄钱，孩子进了孤儿院。解放后外祖母因同德国军官交往的传言被剃了头。母亲晚年才把这些讲出来。</p>
+<p>母亲读书成绩很好，想当小学老师，战争断了这条路。她做女佣时受过雇主家男人的骚扰，拒绝之后被赶走。20岁嫁给父亲，她从来没有爱过他。两人争吵大半辈子，她也动过手，有一次把丈夫的胳膊打出两处骨裂。</p>
+<p>为了让作者读完高中，母亲进工厂做流水线，每天站着盖瓶盖。她午夜睡下，凌晨4点起床，儿子则在房间里读马克思和波伏娃。她的身体如今痛得难以动弹。作者说，一个年迈工人的身体就是阶级社会的全部真相。</p>
+<p>母亲十五六岁时已经把男人看透。为了尽早独立，她嫁给了身边现成的这一个。婚后住过一间屋子睡四口人、没有浴室的房子，直到20世纪60年代初才搬进有浴室的公租房。她还做过非法堕胎，作者记得那次去巴黎郊区途中全家的沉默。</p>
+<p>她一直觉得自己本可以过另一种生活。成年以后她报过一个电脑培训班，下了班去上课，花了许多钱，最后因为听不懂放弃。</p>
+<h3 class="marker">离家</h3>
+<p>作者11岁进了公立高中，是家里第一个接受中学教育的人。哥哥一年后去肉铺当学徒，两人从此越走越远。母亲一方面盼他读书，一方面又被他的变化刺痛。他11岁回家背一首英文儿歌，母亲突然暴怒，因为她听不懂。</p>
+<p>他后来成了极左派青年，嘴上歌颂工人阶级，心里嫌弃眼前这对工人父母。他承认，自己当时颂扬抽象的无产阶级，正好可以离真实的工人更远。父亲看见他读《世界报》，气得骂那是蛊惑人心的报纸，起身走开。</p>
+<p>他学着改掉口音和用词，学着欣赏艺术、听古典音乐。回到家里又得小心地拣回旧说法，免得母亲嘲笑他说话像写书。</p>
+<p>哥哥搬过动物骨架，伤了肩膀，写书时在比利时靠社会救助生活。两个弟弟一个卖汽车，一个当了宪兵。日子比父母宽裕，仍旧在很窄的几条路里选。作者问自己有没有带他们读过书，答案是没有。他说自己被教育系统奇迹般地放过，却没有回头拉任何一个人。</p>
+<h3 class="marker">从共产党到国民阵线</h3>
+<p>作者小时候，全家把共产党直接叫作党。祖父、父亲、伯伯们参加集会，选举时投共产党。世界分成我们和他们。作者认为，投这一票是工人确认自己、让别人听见的方式，他们关心的是身边的不公，对苏联政策并不在意。</p>
+<p>几十年后，这个家庭里有人把票投给极右翼的国民阵线。母亲承认投过一次，说只是给他们一个教训。两个弟弟长期是忠实选民。母亲堕过胎，却投给反对堕胎权的政党，她的回答是两件事没有关系。</p>
+<p>作者的解释落在左派身上。1981年左派执政以后，社会党逐渐改用个人责任、社会共识之类的说法，阶级从政治语言里消失。感到被抛弃的人，转向唯一看起来还在意他们的一方。他也不替工人开脱，种族主义在家人的日常话语里早就根深蒂固。</p>
+<p>父母搬去米伊宗，是因为受不了原来的社区。母亲抱怨北非移民家庭的孩子多、设施总被破坏、厨房的气味和噪音。作者无法判断哪些是事实哪些是夸大。他在电话里反驳，母亲说你住的地方当然不会这样，他答不上来。</p>
+<p>他由此追问，邻里摩擦怎样变成一张选票。他的看法是，极右政党没有改变这些情绪，只给了它们一套说法，让人以本国人的身份要求独占权利。在父母早年的语言里，分穷人和富人、分本国人和外国人两种划法本来就同时存在，哪一种占上风取决于政治。</p>
+<h3 class="marker">学校的筛子</h3>
+<p>父亲那一代，工人孩子读到14岁就离开学校，家里和本人都觉得理所当然。到作者这一代，门槛换了形式，仍然存在。音乐课上资产阶级同学听几个小节就能报出曲名，他只会讲笑话起哄。</p>
+<p>改变他的是一个同班男孩，大学教师的儿子。作者爱慕他而无法开口，模仿他读书、谈电影，连字迹都照着写。靠这段友谊，他对学校的反叛没有变成对文化的拒绝。</p>
+<p>进了大学，他仍然吃亏在不懂门道。他不知道有高等师范学校预备班这回事，选了冷门的路还自以为高人一等。靠一项师范生津贴他才能继续读书，两次考教师资格都没通过，只好去当守夜人、值夜班维护电脑。</p>
+<p>他后来比较自己和布尔迪厄。布尔迪厄少年时也是又爱读书又闹事，最后走进了精英学校。作者很快放弃了扮演强悍男生，倒向那些拉小提琴、谈艺术的同学。他把这条路形容为一次再教育，要靠忘掉过去的自己来学会新东西。反抗意味着被淘汰，服从才能留下。</p>
+<p>兰斯大学的哲学系沉闷守旧，老师不讲黑格尔，听到弗洛伊德和波伏娃就皱眉。他靠自学读萨特，后来到索邦才遇见好老师。</p>
+<h3 class="marker">兰斯的另一面</h3>
+<p>兰斯对他还是一座耻辱之城。那些骂同性恋的词，父亲对着电视骂过，他自己也为了撇清嫌疑用来骂过别人。17岁起他在剧院附近找到同性恋者聚会的地方，在那里学到暗语、读物和音乐，也见过殴打和警察的羞辱。</p>
+<p>他认为自己受着两道社会判决，阶级一道，性向一道。他认下了后一道，拼命逃开前一道。一边做回自己，一边拒绝成为本该成为的人。</p>
+<p>自由的滋味他也写了。他在交友场所结识了不同阶级的人，听到别处的生活，开始向往巴黎。20岁那年他搬过去，一半为了波伏娃书里写过的知识分子世界，一半为了能自由地做同性恋者。父母希望他留下来交工资，没能拦住。</p>
+<h3 class="marker">绕回原处</h3>
+<p>在巴黎，他靠同性恋圈子里的一次晚饭结识报社的人，当上文学记者，又结交了布尔迪厄和福柯。他后来写成福柯传记，转入学术。多年后他重返法国大学任教。母亲问他教什么，他说社会学，母亲问，是关于社会的吗。</p>
+<p>写完书稿，他读了威尔士作家雷蒙·威廉斯写儿子奔丧的小说，眼里噙满泪水。他遗憾没有试着理解父亲，也遗憾自己任凭那个暴力的世界击败了自己，就像它击败父亲一样。</p>
+<p>转入学术之后，他四处讲学，又获得耶鲁大学颁给他的一个奖项。准备获奖演讲时，父亲刚去世不久，他决定从翻照片讲起，反过来追问自己那些成名著作里缺了什么。这本书就是沿着这个问题写完的。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead"></p>
+<p>把书里的论点抽出来，大致有这样几条。</p>
+<p>第一，离开一个阶级会留下长久的分裂。作者借布尔迪厄的说法叫分裂的习性。他在资产阶级面前替出身撒谎，在家人面前浑身不适，两头都不完全属于。这种不适不会因为成功而消失，回家时反而更清楚。</p>
+<p>第二，个人的性格和命运很大程度上早被社会判定。上学到几岁、能想象什么职业、知不知道某所学校存在，这些在本人做决定之前已经划定。弱势者常常以为自己主动放弃了学业，作者认为这正是筛选运行的方式。</p>
+<p>第三，羞耻有政治性。同性恋的羞耻经过几十年运动，可以公开谈论，甚至转为骄傲。出身底层的羞耻没有这样的语言，连写过许多理论的人也绕着走。能不能说出一种耻辱，取决于有没有给它提供词汇的运动。</p>
+<p>第四，不要美化工人阶级。作者批评那些没见过工人却歌颂工人本能智慧的知识分子，也批评年轻时的自己。同一群人可以罢工时不分肤色团结，平时又用侮辱性词汇称呼移民。哪一面占上风，看谁在组织他们的经验。</p>
+<p>第五，政治身份是被建构的。工人并不天生属于左派，即使在共产党的全盛时期，也有大量工人投右派。政党提供看世界的分类，是穷人和富人，还是本国人和外国人。左派放弃前一种分类，后一种就填了进来。</p>
+<p>第六，对决定论和自由不必二选一。作者认为人可以挪动一点位置，可以重新塑造自己，但过去一直留在身上。绝对的解放并不存在。他喜欢萨特论热内时的意思，要紧的是人拿别人塑造出的自己做了什么。</p>
+<p>第七，学术话语自己也带着出身。他批评社会学家阿隆说自己当年没有阶级意识，认为这种不自觉恰好暴露了身份。他对敬重的布尔迪厄也不客气，指出那本自我分析省略了最要紧的转变过程。</p>
+<p>第八，记忆受政治框架的塑造。同性恋运动给了他回头解释少年经历的词汇，阶级那一半当年也有马克思主义的词汇，却是抽象的，装不下自己的父母。一个人能从过去里看见什么，和他手里有什么概念有关。</p>
+<p>第九，不同的压迫不必排出先后。20世纪60年代的左派只承认阶级斗争，后来兴起的运动讨论性别、性向和种族，又常常忘了阶级。作者认为一个人身上本来就叠着几种处境，理论应当能同时装下它们，还要为将来没有预料到的新问题留位置。</p>
+<p>第十，代表权决定立场。多数穷人很难单独发声，要靠政党替自己说话。谁能提出问题、谁来定义什么算正当的问题，决定了不满流向哪里。因此任何政党和它身边的知识分子想垄断这种定义权时，都值得警惕。</p>
+<p>还有一层关于遗产。作者认为，朋友之间的阶级差距常在无心的话里露出来。父亲去世时，一个富裕的朋友提醒他打开遗嘱时应该在场，仿佛工人家庭也有遗嘱和公证人。没有人想伤人，那道线照样划了出来。</p>
+<p>把这几条连起来看，作者关心的是人怎样被塑造，又能在多大程度上重新塑造自己。家庭、学校、侮辱和选票，是他用来回答这个问题的四块材料。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead"></p>
+<p>几处最见力量的地方。</p>
+<p>下面几处，有的胜在场面，有的胜在敢说。</p>
+<h3 class="marker">照片</h3>
+<p>全书从看照片开始。活生生的家人面前，人容易只看见脾气和琐事。老照片里的房间、衣服、身体，一下子把一个人放回他的阶层。作者对这个瞬间抓得很准，翻过家里旧相册的人大概都懂那种恍惚。</p>
+<p>他由此说到贵族和富人的家庭照片同样带着阶级，只是那些人不觉得。他批评阿隆看着自家体面的合影却说当年没有阶级意识。意识不到自己属于哪一层，通常是上层才有的余裕。作者小时候跟母亲去雇主家，听见女主人训斥母亲，母亲躲进厨房流泪，那一刻他就知道了我们和他们。</p>
+<h3 class="marker">英文儿歌</h3>
+<p>11岁的孩子兴冲冲背一首刚学的诗，母亲暴怒，喊着要他马上翻译。这个场面胜过许多理论。母亲自己放弃过学业，儿子带回来的第一件新东西，让她觉得被比了下去。爱他读书和恨他读书，在同一个人身上同时发生。</p>
+<h3 class="marker">流水线和阶梯教室</h3>
+<p>母亲在工厂盖瓶盖，儿子在房间读康德。作者引女作家埃尔诺的话讲这种不平等，又回忆母亲晚上精疲力竭却高兴地说挣到了钱。写到这里他很少辩解，只承认当时的自己对母亲在工厂的遭遇并不关心。</p>
+<p>这份诚实是全书最可贵的东西。他可以轻易把自己写成受压迫的少数，他同时写自己是怎样嫌弃、疏远、欠账的那个人。两个弟弟说被他抛弃，他承认从没问过他们的感受。</p>
+<p>书中另一处同样的坦白是关于外祖父。擦玻璃的老人在巴黎街头高兴地叫住他，他却怕熟人看见。老人是共产党的支持者，盼着革命，而这个自称站在工人一边的青年为和他站在一起感到难堪。政治上的立场和身体上的嫌弃可以在一个人心里并存很多年。</p>
+<h3 class="marker">耻辱的儿子</h3>
+<p>第五章写恐同的辱骂，是全书情绪最重的部分。他说那些词在他明白意思之前就已经在耳边，明白以后便一直跟着。17岁第一次被警察盘查，40年后仍记得恐惧。他用一句很短的话总结自己：“我是羞辱的产物。我是耻辱的儿子。”</p>
+<p>紧接着他又讲到转变。他借萨特论热内的思路，决定不再怀着羞耻和恐惧过一辈子。19岁或20岁他向朋友说出实情，朋友们早就猜到。写这段时他很清醒，认为侮辱的痕迹不会消失，人只能在伤害和骄傲之间保持平衡。</p>
+<h3 class="marker">母亲的钱</h3>
+<p>父亲死后，银行通知账户里的几千块钱要分给子女一部分。母亲愤怒地说“不管怎么说这是我的钱！”那是两个人省吃俭用攒下的防身钱。最后儿子们签字放弃。几行文字把贫穷写得很实，钱少到不值得叫遗产，对攒它的人又是全部保障。</p>
+<h3 class="marker">投票的比较</h3>
+<p>第三章比较两种投票。投共产党时，人们理直气壮，在政党里塑造自己。投国民阵线时，多半遮遮掩掩，只是把各自的偏见汇在一起。同样是让别人听见，一个是肯定自己，一个靠贬低更弱的人。这个区分比简单指责选民受骗要细。</p>
+<h3 class="marker">父亲的电视机</h3>
+<p>父亲对着电视机骂人的段落写了两面。同一台电视机前，他替红旗和工人说话，也用脏话骂屏幕上的同性恋者。儿子从中学到了阶级的忠诚，也从中学到了耻辱。</p>
+<p>所以作者后来听说父亲看到自己上节目时落泪，才会那样震动。一个他认定了几十年的人，原来还有他从未见过的一面，而能问清楚的时间已经过去。书里没有把这件事写成大团圆，父子终究没有说上话。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead"></p>
+<p>我认为这本书最值得带走的，是它对自我叙述的怀疑。人讲自己的来路，往往挑一个最好讲的版本。作者讲了几十年逃离恐同父亲，这话是真的，但只真了一半。很多从小地方、普通人家走出来的读者，会认出那种介绍父母职业时的迟疑。</p>
+<p>他写母亲尤其有分量。母亲受过的苦是具体的，她嘴里的种族歧视也是具体的。作者没有因为前者原谅后者，也没有因为后者抹掉前者。电话里他只能嘟囔一句不同意，这个无力的瞬间很真实。</p>
+<p>它也有明显的局限。政治分析主要依靠一个家庭和已有理论，数据很少，工人选票转向的原因还有产业衰退等因素，书里着墨不多。这类解释在法国和英语世界引起过不少讨论，把责任主要归给左派精英，是其中一种看法，可以同别的解释对照着读。</p>
+<p>文字上，理论引述和脚注密，有些段落重复。终章讲自己的学术成就，读来不如前面动人。父亲和兄弟始终没有自己的声音，父亲已经去世，弟弟只有几句邮件。我们看到的是走出去的人对留下的人的理解，读时要记着这一层。</p>
+<p>还有一点值得想。作者的出走确实救了他，没有那次逃离，就没有后来写书的人。他并不说自己当初应该留下。他要做的是把代价算清楚，承认哪些账是时代和制度的，哪些是自己的。对同样靠读书走远的人，这种分法比单纯的愧疚有用。</p>
+<p>读它还可以连带读几部书里反复提到的作品，埃尔诺写父母的小书篇幅短，霍加特写英国工人文化的著作则更系统。作者的理论段落如果觉得吃力，先读埃尔诺，再回来读第三、四章，会顺畅很多。</p>
+<p>读完不妨做一件小事。找一张家里的旧照片，问问长辈当年本来想做什么。母亲想当小学老师，父亲想当制图员，这样的话不问就永远没人知道。</p>
+<p class="closing-quote">离开容易讲成胜利，回头看才知道账还没结。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据后浪版中译本写成，王献译。引号内文字照录该译本。</p><p>2. 书中家人经历为作者本人及其母亲的叙述，未另行核实。</p><p>3. 第三章的政治分析是作者的观点，写于2009年前后法国的背景下，之后的选举格局又有变化。</p><p>4. 关于本书的公共讨论仅作简略提及，未逐一引述。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《回归故里》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%9B%9E%E5%BD%92%E6%95%85%E9%87%8C#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
