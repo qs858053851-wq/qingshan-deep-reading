@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>寻路中国 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%AF%BB%E8%B7%AF%E4%B8%AD%E5%9B%BD#catalogue" title="把《寻路中国》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">寻路中国</div><p class="cover-sub">开着租来的吉普，从长城脚下开到浙南的工厂</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[美]彼得·海斯勒（何伟）</p><p><strong>译本</strong>李雪顺 译 · 上海译文出版社 · 原著2010年</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">长城、村庄、工厂三段路</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">路修到哪里，人就变成什么样</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">读完以后的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">一个在中国住了多年的美国记者考了中国驾照，然后开车去看这个国家正在变成什么。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　第一段沿长城向西，看到干旱、空心的北方农村。第二段在北京北面的小村三岔住下，看一户农民怎样靠旅游生意翻身，又在村里的选举中受挫。第三段到浙江丽水，看一家小厂从无到有，看打工者怎样学会讨价还价。</p></div>
+<div class="primer"><p><strong>读法</strong>　三部分可以分开读。第一部像公路游记，笑料多；第二部最细，读起来像长篇小说；第三部节奏快，名字和数字多。赶时间的话，先读三岔村。</p></div>
+<h3 class="marker">考一张驾照</h3>
+<p>2001年夏天，作者已经在中国住了五年。以前出门坐车坐船，一路昏睡；他想自己开车，因为开车时人脑清目明。外国人换驾照程序简单，考官抽着烟，让他开了五十码就说可以了。驾照上写着中文名字何伟。</p>
+<p>书里穿插着驾照理论考题，读来像黑色幽默。例如过积水路段该怎么办、别人问路该不该故意指错。作者用这些题目提醒读者，这个行当里没有想当然的事。</p>
+<p>他向首都汽车租一辆中国产切诺基，每天大约两百块钱。租车在当时刚兴起，工作人员要对着车身示意图记划痕。他建议还车时加满油，对方笑他不了解中国人。</p>
+<p>首都汽车的王先生每次都和他一起查油表，记下半箱差一点。作者建议租出时加满、还车也加满，王先生说在中国行不通，还回来的车油箱里根本没油。几次争论之后他放弃了，因为和这么和气的人吵架几乎做不到。</p>
+<p>车撞了反倒不是大事。在北京开车难免剐蹭，停在街上当场讲价了事。他回忆第一次在首都街头走路时不断被人撞到推到，拿了驾照才发现开车上路也是一样。</p>
+<p>路上最难对付的是别的司机。他总结出一套看车识人的办法，开高档车的生意人无所畏惧，最廉价的车光脚不怕穿鞋，小镇上的公务车喇叭震天。高速公路刚修好，车很少，警察也几乎不巡逻。</p>
+<p>作者还把汽车放进历史里讲。民国时红十字会为赈灾在华北修路，孙中山写信邀请福特来办厂，计划经济年代几乎没有私家车，改革以后外国车企必须找国有伙伴合资。他租的切诺基就来自最早、也走得很辛苦的那家合资厂。</p>
+<h3 class="marker">沿着城墙向西</h3>
+<p>作者小时候看地图，就想沿着长城穿过中国。《中国汽车司机地图册》里长城的垛口标记横贯北方，他决定照着走。地图上很多道路没有名字，走错是常事。</p>
+<p>河北秋收时节，农民把庄稼摊在柏油路上，让过往车辆脱粒。第一天他小心地停车询问，第三天看见谷堆就加速。长城两侧的灰砖被村民拆去盖房，他在营房村看见院里堆着一米多高的旧城砖。</p>
+<p>他一路遇见葬礼、风水先生和业余的长城研究者。一位姓陈的农民带他看北魏、汉、明三代墙体，并解释村名宁鲁原意是平定北方来敌，周围还有一串杀胡、破胡式的地名。</p>
+<p>规定上外国记者下乡要事先申请，租来的车也不能开出北京。所以他常睡帐篷，避开需要向警察报住客名单的旅馆。夜里月亮升起把帐篷照亮，他以为是警车灯。</p>
+<p>长城本身也让他做了功课。后来流传甚广的长城形象，有不少来自外国人的想象，比如月球上能用肉眼看到它的说法。实际的墙分属不同朝代，有砖石的，也有夯土的，学院里长期少有人系统研究，做田野考察的多是业余爱好者。</p>
+<p>露营的规矩也很细。天黑扎营，天亮就走，不生火；住小镇就找卡车司机的旅馆，因为那里很少登记外国人。后备厢里塞满可乐、饼干和糖，几天没洗澡就找理发店花几块钱洗头。</p>
+<p>他常说走错路是常事。地图上一条细红线可能是新柏油路，也可能是干涸的河床。好些天他走不到两百公里，因为总有脱粒、羊群和葬礼需要停下来看。</p>
+<h3 class="marker">黄土和沙地</h3>
+<p>西行越远，风景越荒。山西右玉的干部用数字和宴席接待他，向他介绍世界银行的植树项目。宴席散后他掉头回去，看见村民在山坡上挖坑。一个年轻人告诉他，挖一天坑换五袋方便面，不干就领不到救济。</p>
+<p>山坡上坑很多，树看不见。这位年轻人说问题出在县里的干部，上面的领导是好的，这是作者在农村常听到的说法。作者认为地理条件才是更深的难处，山高、离工厂远，村子注定竞争不过沿海。</p>
+<p>沙漠里有用水泥做的交警塑像，举着手臂对着空路。他还搭过一个姓甄的退伍兵，对方每个月坐车到沙漠里走走，怀念部队里集体高于个人的日子，半途又央求开一开吉普。</p>
+<p>在榆林以北，长城一点点被沙子埋掉。他讲到游牧民族和农耕帝国在这里的长期拉锯，讲到后来鼓励垦荒、种水稻的运动怎样耗尽水源，也看到当地改种柳树、用柳叶喂羊以后，一户蒙古族人家的日子好了起来。</p>
+<p>他遇到的每个村子人口都在减少。一路看过去，长城像一条把人和历史串起来的线，而住在线边上的人正在离开。第一部写得松散热闹，底色是一种告别。</p>
+<p>在一段沙地上，他按地图开进一条小路，车轮陷到看不见轮毂，幸好遇到另一辆车把他拖出来。地图上画着的路和脚下的路常常对不上，这件事贯穿全书。</p>
+<h3 class="marker">搬进三岔</h3>
+<p>第二部开始于2002年。作者和美国朋友郭眯眯开车进燕山，在北京北面找到小村三岔，租下一所有土炕的房子，每月三百六十元。村里人口从三百多降到不足一百五十。</p>
+<p>村民进门不敲门，会盯着外国人看很久。头两次过夜，一个没能把房子租给他们的邻居叫来了警察。房东的经手人魏子淇向他解释了缘由，从此成为书中的主角。</p>
+<p>魏家男人一代代守着土地，女人多从外村嫁来。魏子淇的妻子曹春梅原在制衣厂做军服，经人介绍认识他。她记得婚礼花了六百九十元，收礼后还剩一千三百元。</p>
+<p>三岔没有商店和餐馆，隔一两天有小贩开货车上山。一家年收入两千元左右，靠核桃、板栗和杏仁。庙在文革中毁掉，学校在九十年代初关闭。作者原本想在这里安静写作。</p>
+<p>魏子淇个子矮、皮肤黑，说话风趣，读过一些法律书，总在琢磨往前走。曹春梅说当初看中他，就是因为他说话和别人不一样。两人在怀柔打过工，都嫌城里人多，怀孕后回到村里。</p>
+<p>春天清明节只有魏家男人上坟，天不亮扛着铲子爬山，四排土堆代表四代人，没有一个刻字。村子的来历有好几种传说，修墙士兵后裔、逃难的刺客、皇后的轿夫，谁也拿不出凭据。</p>
+<h3 class="marker">一个孩子的病</h3>
+<p>魏家儿子魏嘉出现了严重的血小板下降，流鼻血止不住。作者和朋友们在国外医生的邮件建议和北京医院之间奔走，开车把孩子送进城。作者由此第一次真正进入了村民的生活。</p>
+<p>村里邻居生病，大家会送现金，病好后主人请客。这件事之后，村民打招呼热情多了。作者说三岔成了他在中国最有回家感觉的地方。魏嘉出院后胖了八斤多。</p>
+<p>冬天村里人一天只吃两顿，窝在炕上。魏全有记住了中央电视台天气预报三十四个城市的顺序，在墙上地图一一标号，他本人最远只到过北京。</p>
+<p>孩子住院时抽血、验血、转院的过程很折腾，作者对城里医院的冷淡和村民的无力写得很具体。回村以后，父母照着医生的药让他吃类固醇，看到他哭还学猴子逗他，逼他改掉从城里病友那里学来的娇气。</p>
+<p>那个冬天魏子淇教儿子写字，一起听英语磁带。第二年秋天，魏嘉要到十公里外的沙屿村上寄宿小学。开学通知是村里大喇叭临到周五才广播的，曹春梅笃定地等着，果然等到了。</p>
+<h3 class="marker">长城驿栈</h3>
+<p>2002年村里土路铺成水泥路，北京的汽车多起来。城里人开车来爬野长城，魏子淇夫妇给人做饭，每位二十元。冬天别人冬眠，他铺晒坝、盖厨房、挖鱼塘，开起了长城驿栈。</p>
+<p>他学会进城穿皮鞋，学会请人吃饭拉关系，为做生意重新抽起烟。名片上写的卖点却很老实，爬长城、喝泉水、睡热炕。他明白城里人要买的是乡下的简朴。</p>
+<p>做生意之后他入了党，党又给他带来客人和改建厨房的补助。党支部发的礼品被他摆在显眼处，其中一幅电子日历上是一座谁也不认得的外国城市，后来有人认出是丹佛。</p>
+<p>家里一直照顾他那位聋哑、智力有障碍的哥哥魏宗漏。为了继续领到扶持，魏子淇带他办身份证。这个人一生走过的最远的地方，就是这几趟下山。</p>
+<p>他为装修跑怀柔买水泥，学会带手机、换黑皮鞋。作者把怀柔写得很妙，它是农民的城市，新开的百货大楼里，乡下来的人像体操运动员一样踏上扶梯。</p>
+<p>修路之后垃圾也来了，方便面袋堵住溪沟，直到2006年县里才定期清运。城里人开始到附近买房租房，有的整片果园被推平盖楼。搅屎棍也和北京人签了长租，房子改到一半又加价，从此无人问津。</p>
+<p>村民闲聊很有意思。帮魏家改厨房的几个人从日本多小说到秦始皇派人出海，又跳到朝鲜和泰国。他们对外面世界好奇，喜欢用中国去解释一切。</p>
+<h3 class="marker">一场村选举</h3>
+<p>村民不满党支部书记，一些人劝魏子淇参选。整场选战没有纲领，也没人提村里具体怎么改，大家算的是谁和谁是亲戚、谁请过谁吃饭。绰号搅屎棍的党员替他四处游说。</p>
+<p>选前三天镇里来了干部，绕着路灯和水泥路夸现任书记。轮到魏子淇表态，他只说了句干得不错。结果书记胜出，他排第四，什么职位都没得到。</p>
+<p>事后他才知道，有个自称支持他的农民一直在给对手通风报信。他喝了一阵闷酒，发誓不再碰地方权威。作者看到书记在母亲葬礼上痛哭，对她的看法也多了一层。</p>
+<p>输掉以后魏子淇分析得很清醒。他说书记还怕他，因为他懂政策和法律，早年还为哥哥的事闹到过镇政府。想再往上走，只能等现任退休并点头。作者由此写出村级政治的现实。</p>
+<p>同一年春天曹春梅开始心慌，看了中医，又去找自称开了天眼的人，回来在神龛前供奉蛇、兔、狐。魏子淇平时不信这些，挖鱼塘时却认真请人看位置。魏嘉在学校当过纪律委员，同学鼓励他竞选，他嫌麻烦不干。</p>
+<h3 class="marker">去丽水找一座工业城</h3>
+<p>第三部换到浙江南部。作者想看高速公路怎样改变一个地方，沿330国道寻找城市。这一带的镇子各做一样东西，下斜村做体育器材，桥头镇做纽扣，还有做扑克、吸管、雨伞和袜子的。</p>
+<p>丽水当时城市居民收入在全省排末位，有人称它浙江的西藏。经济开发区主任王丽炯当过坦克兵，向他展示平整土地的办法，就是铲掉山头填深沟。开发区已经推平了一百八十座山头。</p>
+<p>第三部开头，温州租车公司交给他一辆油箱空空的桑塔纳，还车时剩下的油会被抽走卖掉。他说南方人用生意头脑解决了北京的油量难题。</p>
+<p>金丽温高速当时还在赶工，他沿旧国道走，夜里能看到远处的电焊弧光。通车以后路面很好，出口却大多没开，他从工业小镇上空开过去，像坐飞机偷看别人的生活。</p>
+<p>各镇的宾馆房间里摆着本地产品当广告，永康的房间里放着一台人体成分测试仪。丽水当时还没有自己的专长，像一块白板，所以他选定这里，看一座工业区从土地上长出来。</p>
+<p>王主任的履历很有时代特点，下过乡，进过炸药厂，开过五年坦克，又到银行和开发区。他说开坦克只管朝目标前进，并给开发区定下口号，一个人做两个人的事，一天做两天的事。</p>
+<h3 class="marker">胸罩调节环工厂</h3>
+<p>作者选了一家生产胸罩调节环的小厂长期跟访。老板是温州人王老板和高老板，技术靠师傅罗师傅和染色工小龙。小厂订单少时裁人、发脾气，订单多时又把人叫回来。</p>
+<p>安徽来的陶家是故事的另一半。十五岁的小女儿陶玉凤拿着姐姐的身份证应聘，随后姐姐、父亲和亲戚一个个进厂，一度占了三分之一的工人。父亲统管女儿的工资。</p>
+<p>玉凤按件计酬安放衬骨，每副五分钱，熟练后一小时能挣六元四角。她说喜欢这活，不用跟着机器的节奏走，脑子里什么也不想。她的梦想是攒钱回老家盖一栋两三层的房子。</p>
+<p>小龙是贵州苗族青年，靠看样品调颜色。他在宿舍墙上写励志句子，爱读一本教人处世的《方与圆》，想念独自留在老家种地的母亲。</p>
+<p>小厂起步很寒酸，几台机器、几个客户，工人宿舍是没装修完的房间。夏天车间热得男人都光着上身。颜色要靠客户寄来的几条肩带去猜，小龙剪一截对比，试三次才配准。</p>
+<p>陶家从安徽农村全家出来，父母在厂外摆地摊卖旧杂志和日用品，母亲踩缝纫机替女工改工服。派年龄最小的女儿先进厂，再一个带一个，是一套很有效的办法。</p>
+<p>罗师傅当初为了多要工钱，谎称自己已有一个儿子。后来第一个孩子真的出生了，他抱歉地向作者说明。孩子五十天大，就能在机器声里睡着。</p>
+<h3 class="marker">搬迁、讨价还价和危机</h3>
+<p>订单回暖后，两位老板悄悄准备搬厂，对地点守口如瓶。老陶代表着厂里约四分之一的劳动力，偏要先问清搬到哪里。王老板跟他谈话时会结巴，双方像温火一样慢慢磨。</p>
+<p>工厂后来迁到温州南边一片即将改作绿化带的地区，因为租金便宜、监管松。罗师傅因欠薪近一万元离开，到南方帮别人装同样的机器。2008年金融危机来了，许多厂裁人或倒闭。</p>
+<p>丽水一家房地产公司向一万五千多人非法集资超过八亿元，资金链断裂后高管被捕。政府则用大规模基建和家电下乡刺激内需。作者最后看到新的开发区又要削平四百座山头。</p>
+<p>开发区的夜晚没什么娱乐，马路就是舞台，卡拉OK一块钱一首，还有卡车改装的杂技团专门停在男工多的厂子附近。宿舍墙上写满励志句子，书摊上最好卖的是教人成功和处世的书。</p>
+<p>作者还见过一些敢替自己争利益的人，例如一个一边做地砖生意、一边拒绝拆迁补偿、设法让报纸关注自己遭遇的人。作者欣赏这种个人主义的苗头，也看到它暂时还停在个人打算上。</p>
+<h3 class="marker">书的结尾</h3>
+<p>作者的中国驾照在2007年过期，他已回到美国，又适应了不按喇叭的开车方式。同年年底他回中国换了新证，再到温州租车，油表照旧亮着红灯。</p>
+<p>他也回到当年看爆破的地方，山头不见了，立着几家新工厂，其中一家处理仿皮厂的有毒溶剂，标语写着保护环境。两年前是山，两年后是厂，作者说只有在中国能有这种经验。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">三段路看起来分散，其实在回答同一个问题。</p>
+<p>海斯勒很少直接宣布观点。三段叙事摆在那里，读者自己会看出它们的联系。道路、汽车和工厂正在把一个以土地和熟人为基础的社会，推向流动和买卖，而人的观念跟得快慢不一。</p>
+<h3 class="marker">路先到，人跟着走</h3>
+<p>北方村子的人沿着新路南下打工，三岔因为路铺好了迎来游客，丽水因为高速公路开通而变成工业城。作者用汽车做线索，让基础设施这样的大词有了具体去处。</p>
+<p>他也写了路的另一面。路把年轻人带走，村小学关门；路带来垃圾、土地买卖和村里的猜忌；路修得快，地图和管理都追不上。</p>
+<p>在他笔下，修路既是民生工程，也是应对危机的手段。九十年代末如此，2008年后仍是如此。地方靠削山填沟招商，农民靠进城挣钱消费，这套办法见效快，账要以后算。</p>
+<h3 class="marker">即兴的能力</h3>
+<p>书里的人最擅长边做边学。司机刚拿驾照就上路，农民一夜学会开饭馆，老板没什么培训就办厂，小女孩几天练出每小时上百副的手速。官员的履历从炸药厂跳到坦克、银行、开发区。</p>
+<p>作者对这种活力明显欣赏。他也看到代价，学会赚钱快，学会别的东西慢。很多人的本事只用来解决自家的难题，很少指向公共问题。</p>
+<p>魏子淇是最好的例子。他从没做过生意，几年里学会装修、营销、拉关系和看政策风向。小龙靠样书抄下外文染料名，硬是摸出了配色的门道。这种学习多半没有老师，错了就改。</p>
+<h3 class="marker">关系和规则</h3>
+<p>租车时的油箱、村选举里的请客、工厂招人靠假身份证，背后都是规则写得详细、执行看情面。人们用熟人网络填补制度的空缺。</p>
+<p>魏子淇学过法律，知道怎样利用政策；老陶不懂法律，靠人数和身板谈条件。两个人都清楚，只靠纸面上的权利得不到东西。</p>
+<p>这套办法有效，也很累。选举中人人猜别人的动机，请客吃饭却绝口不提正事。工厂里老板瞒着搬迁地点，工人靠辞职威胁涨薪。信任很薄，每件事都要重新试探。</p>
+<h3 class="marker">意义的空缺</h3>
+<p>曹春梅立起神龛请人看邪，搅屎棍成了村里能看见鬼怪的人，一位演员在飞机上仍扮着毛泽东，工人读励志书。作者写这些时带着好奇，没有急着嘲笑。</p>
+<p>我读出来的是，生活变化太快，旧的依靠拆掉了，新的还没有长成。人们抓住手边能解释运气和焦虑的东西。收入上升和内心不安常常一起出现。</p>
+<p>孩子身上的变化更让人在意。魏嘉喜欢英语和计算机，他说过离开村子以后要住到北京后海边上。玉凤十五岁就想着开自己的工厂。下一代的愿望已经和土地没什么关系了。</p>
+<h3 class="marker">外国人的位置</h3>
+<p>作者一直在场，也一直在影响现场。他开车送孩子看病，改变了魏家和他的关系；他送的酒进了橱柜；工人和他混熟以后向他倒苦水，还邀他入股。他如实写出这些，读者可以自己掂量旁观者的分量。</p>
+<p>他对人少有俯视。写村民盯着外国人看，他说那种不回避的好奇有一种优雅。写迷信、写造假，他先交代人的处境，再让事情显出荒唐。幽默有锋芒，落点多在自己和大家共有的窘态上。</p>
+<h3 class="marker">作者看到的希望和隐忧</h3>
+<p>结尾前他写到一些个人主义的迹象，有人学会摆脱群体思维、自己拿主意。他同时认为，把个人经验用到社会层面还需要关键一步。</p>
+<p>对基建刺激，他引了评论者的问题，为什么不把钱投到教育。他没有给答案，只指出政府选了屡试不爽的办法。这个判断写于2009年前后，读时要记得时间。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">好看的地方几乎都在小事上。</p>
+<h3 class="marker">用别人的轮胎脱粒</h3>
+<p>农民把谷子铺在路上，过车越多越好。一个外国人从不忍心碾到专门加速，轮下噼啪作响，后视镜里农民拿着耙子冲上来。三天完成的适应，写得又准又好笑。</p>
+<p>这个场景也有分量。违反交通和卫生规定的做法，在当地是省力的常识。作者没有说教，让读者自己感到两套道理怎样撞在一起。</p>
+<p>更妙的是驾照考题的穿插。作者在最紧张或最荒唐的地方插进一道题，正确答案常常比现场还离奇。题目是官方的严肃文本，一字不改地放在那里，讽刺自己就出来了。</p>
+<h3 class="marker">开过去没有问题吧</h3>
+<p>右玉的宴席上，干部们用一条条理由劝酒，酒都斟上了、你经验丰富、警察看见外国人不会管。作者逐条记下，像一份逻辑研究。</p>
+<p>同一天他回到山坡，听见五袋方便面。宴席和坑窝只隔几公里。这种并置比任何议论都有力。</p>
+<h3 class="marker">魔鬼叔叔</h3>
+<p>魏嘉入学报名那天，用英语向老师问好。老师问谁教的，他认真地说是“魔鬼叔叔”。一个寄宿制学校最小的一年级生，就这样被留在院坝里。</p>
+<p>后来他上课走动，校长讲话时蹲下玩石子。父亲开完家长会一言不发地吃饭。城乡两套行为方式，在一个六岁孩子身上拉扯。</p>
+<p>作者没有解释这个称呼背后有多少亲昵。一个外国人在村里几年，从被举报的可疑分子变成孩子口中的叔叔，这一句话把过程交代完了。</p>
+<h3 class="marker">那瓶舍不得喝的酒</h3>
+<p>作者送给魏子淇一瓶洋酒。他从不打开，把礼盒摆在柜上，有客人就拿给大家传看，猜价钱。一位工人感叹够买十瓶二锅头。</p>
+<p>作者原先为送酒给爱喝的人而内疚，后来明白这瓶酒的用途是被看见。乡下的体面有自己的经济学。</p>
+<h3 class="marker">五十八丈零五寸</h3>
+<p>三岔村后山的长城石板记着1615年两千四百名士兵修了五十八丈零五寸。村民对这段历史兴趣不大，魏子淇收着两具明代信号炮，还问作者要不要带回美国。</p>
+<p>他后来画长城地图，为的是想怎样从旅游中赚钱。过去在他手里先要有用，才值得保存。作者的好奇和村民的务实放在一起，很耐看。</p>
+<p>还有一段写魏子淇办完哥哥的身份证。照片上的老人弓着腰、眼里哀伤，作者说如果快门晚按一点，或许能拍到那一丝笑意。身份证让他第一次知道了这个朝夕见面的人叫什么。</p>
+<h3 class="marker">抱走孩子的老陶</h3>
+<p>陶家摊位对面，一对夫妻吵架，丈夫走了，妻子把店里袜子点着，婴儿在地上大哭。围观的人劝她，老陶一句话不说，走过去把孩子抱到自己摊上，拿个塑料蜘蛛侠哄他。</p>
+<p>老陶平时斤斤计较，连女儿的工资都攥在手里。这一刻他干脆利落。海斯勒笔下的人很少是单一的好人或坏人。</p>
+<h3 class="marker">二十五排的毛泽东</h3>
+<p>飞温州的早班机上，一位特型演员带着妆坐在经济舱中间座位。下机后作者问他从前做什么，他只用毛主席的轶事回答，名片上印着七个头衔。走进厕所时他还在低声念叨美国记者几个字。</p>
+<p>这段插曲和主线关系不大，却很能说明作者的眼力。表演和真实的边界，在一个急速变化的社会里常常是糊的，他让读者笑完之后有一点不自在。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">二十年后再读，它像一份细致的现场记录。</p>
+<p>我最看重的是长时间的跟踪。海斯勒没有急着给中国下结论，他先让你认识几个人，记住他们的脾气和算盘。三岔写了几年，工厂写了两年多，人物会变、会失败、会打脸先前的印象。快速采访写不出魏子淇选举前后的心理起伏。</p>
+<p>作者很清楚自己的外来身份。他写村民怎样看他、写考官和宾馆经理，也写自己替人开车进城时的冒失。这让叙述有分寸，不装作比当地人更懂。</p>
+<p>限制也要记住。他跟踪的是几个地点、几户人家，北京郊区和浙江都不能代表全国。官员给的数字他自己也怀疑。关于未来的判断，有些已经被后来的发展改写。</p>
+<p>和许多宏观著作相比，这本书不提供模型，也很少给政策建议。想知道中国经济增长的原因，它只能给出几个切面。它擅长回答另一类问题，增长落到一个具体的人身上是什么滋味。</p>
+<p>人名多是音译，中译本的表述经过出版和翻译环节，与英文原版是否完全一致，本文没有逐段对照。涉及制度的段落，想深究的读者可以找原版核对。</p>
+<p>另一个提醒是，外来者的敏锐有时靠的是陌生感。方便面换劳动、假身份证进厂，对本地人可能是常事。看到常事被郑重写下来，值得想一想自己忽略了什么。</p>
+<p>如果你在农村或工业城镇长大，读这本书大概会认出很多亲戚。如果没有，它能帮你理解过年回家时那些看上去矛盾的话，既要赚钱又怕变化，既抱怨干部又想入党。</p>
+<p>书里最让我放不下的是那些没有结果的事。搅屎棍的半截砖墙还立在村里，小龙的计划还寄托在遥远的将来，玉凤的房子还没有盖。作者停笔时他们都在半路上，这很诚实。</p>
+<p>它最适合和自己的记忆对读。问问家里人村口的路是哪年铺的，铺好以后谁走了、谁回来了、谁开起了店。一条路的历史，往往就是一家人的历史。</p>
+<p class="closing-quote">车开过去了，路边的人还在按自己的办法过日子，这本书把那一刻留了下来。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据上海译文出版社李雪顺中译本电子版写成。引文照原书；全书较长，按主要章节和段落阅读，个别过渡情节从略。</p><p>2. 人名多为中文译本中的音译或化名，数字和官员说法均出自书中，没有另行核实。</p><p>3. 书中情况主要发生在2001至2009年，不代表今天。</p><p>4. 未与英文原版逐段对照。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《寻路中国》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%AF%BB%E8%B7%AF%E4%B8%AD%E5%9B%BD#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
