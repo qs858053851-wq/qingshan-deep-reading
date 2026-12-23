@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>随机漫步的傻瓜 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E9%9A%8F%E6%9C%BA%E6%BC%AB%E6%AD%A5%E7%9A%84%E5%82%BB%E7%93%9C#catalogue" title="把《随机漫步的傻瓜》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">随机漫步的傻瓜</div><p class="cover-sub">一个期权交易员追问，我们口中的本事有多少其实是运气</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[美] 纳西姆·尼古拉斯·塔勒布（Nassim Nicholas Taleb）</p><p><strong>译本</strong>盛逢时译，中信出版社，2012年7月第3版</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">三篇十四章讲了哪些故事和道理</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">为什么结果不能证明决策，人又为什么改不掉这个毛病</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">俄罗斯转盘、看多却做空、神秘来信</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">锋利之处和过头之处</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">作者做了多年期权交易。他看着身边的人靠好行情暴富，又在某个月里全部赔光。他写这本书，是要说清一件事，分明靠运气得来的结果，常被当成靠本事得来的。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　只看结果会把幸运的傻瓜当高手。要看那些本来可能发生却没发生的情况，还要看赢一次赚多少、输一次赔多少。人的大脑不擅长做这两件事。</p></div>
+<div class="primer"><p><strong>读法</strong>　全书是故事、数学直觉和个人脾气的混合。前两篇讲道理，第三篇讲怎么跟自己的弱点相处。书里几乎不用公式。</p></div>
+<table class="cast"><tr><th>人物</th><th>身份</th><th>说明了什么</th></tr><tr><td>塔利波</td><td>极怕风险的交易员</td><td>赚得不算多，但炸不掉</td></tr><tr><td>约翰</td><td>高收益债券交易员</td><td>七年成英雄，几天赔光</td></tr><tr><td>卡洛斯</td><td>新兴市场债券交易员</td><td>越跌越买，赔掉的远多于赚到的</td></tr><tr><td>马克与珍娜</td><td>纽约律师和他的妻子</td><td>只和赢家比，会觉得自己失败</td></tr></table>
+<h3 class="marker">从梭伦的警告讲起</h3>
+<p>开篇是一个老故事。最富有的国王克罗伊斯问希腊智者梭伦，自己算不算最幸福的人。梭伦说，世事难料，只有能幸福到终点的人才配这个称呼。后来国王兵败将被处死，才喊出梭伦是对的。作者坦言两人年代对不上，这次会面是虚构的，但他把这句警告当作座右铭。靠运气得到的东西，运气也能收回去。</p>
+<p>他给全书列了一张对照表。左边是运气、随机性、噪声、逸事，右边是技术、决定论、信号、法则。书里所有的故事，都是有人把左边认成了右边。反过来的错误也有，他认为代价小得多。</p>
+<h3 class="marker">富邻居与怕死的交易员</h3>
+<p>塔利波拿过古代文学和数学学位，读过统计学和哲学，在芝加哥看见一个交易员开着红色跑车冲到交易所门口，从此入了行。他做事极保守，损失到一定程度立刻离场，从不卖可能让他赔个底朝天的期权。他的目标是能一直留在这一行。平均下来他每年能存50万美元，在华尔街算不得出众。</p>
+<p>街对面的约翰比他晚五年入行，收入至少是他的10倍，房子一扩再扩。塔利波的太太在约翰太太面前很不自在，塔利波自己也开始怀疑是不是错过了什么。1998年9月的一个早晨，他看见约翰没穿西装，在前院抽烟。约翰被解雇了，也几乎失去了一切。</p>
+<p>作者由此提出“另类历史”。假如让同一个人把这些年重过许多遍，塔利波的结局大多差不多，约翰的结局里有很多是倾家荡产。同样是1000万美元，靠俄罗斯转盘赢来的和靠当牙医攒下的，价值并不相同。我们只看到实际发生的那一条，就把转盘赢家当成了榜样。</p>
+<p>塔利波不肯持有股票，存款只放公债，因此错过了大牛市，资产增长落在周围人后面。他并非不眼红。心理学研究他读过，道理全懂，对街那栋越来越大的房子照样让他难受。作者让这个主角既清醒又小心眼，读者很容易认出自己。约翰出事那天，塔利波一面内疚，一面压不住高兴，因为多年的谨慎终于显得有道理。</p>
+<p>作者还讲了牙医和彩票得主。把一个牙医的人生重过几千次，好坏相差有限；把中奖的门卫重过一百万次，几乎每次都还是门卫。比较两个人的财富，要比他们所有可能的人生，不能只比碰巧发生的这一次。</p>
+<h3 class="marker">蒙特·卡罗和时间尺度</h3>
+<p>作者喜欢用计算机随机生成成千上万条可能的历史，这就是蒙特·卡罗方法。他用它看清一个道理，观察得越频繁，看到的噪声越多。书里有个牙医，投资年回报比国库券高15%，波动10%。按年看，赚钱的概率是93%；按月看是67%；按秒看只有50.02%。他要是整天盯着屏幕，一天里快乐和难受的分钟几乎一样多，而赔钱的痛又比赚钱的乐强烈得多。一年只看一次，二十年里他预计只会失望一回。</p>
+<p>所以作者不看日报，不追财经新闻，宁可读旧书。新闻每天为微小波动编理由，老的观念经过很多轮荣衰还留着，噪声已经滤掉不少。他同样看不起满嘴术语的文章和企业套话，还拿随机拼句子的程序开玩笑。</p>
+<p>书里还穿插了他对历史的看法。人很难从别人的教训里学东西，像孩子非要自己烫过手才记得火炉。股灾前总有人说这次不一样。他见过1987年、1990年、1994年、1998年和2000年炸仓的人，说辞惊人地相似，书店里明明摆着讲崩盘的书，他们认为那些事轮不到自己。</p>
+<h3 class="marker">两个炸掉的人</h3>
+<p>卡洛斯是哈佛出身的经济学硕士，专买新兴市场债券，逢跌就加仓，前些年每次都涨回来，一共赚了近8000万美元。1998年夏天俄罗斯债券从五十多美元一路跌到十美元以下，他始终认定这是别人被迫抛售造成的，俄罗斯不会倒。他把个人财富的一半也押进去，最后赔掉3亿美元，被解雇。</p>
+<p>约翰靠借钱放大利差，个人财富一度超过1600万美元，团队用模型算出这种下跌要100万亿亿年才有一次。它在那年夏天发生了。他手里还剩将近100万美元，给雇主造成的亏损超过6亿美元。</p>
+<p>作者列出这类人的毛病。过分相信自己那套理论；赔了钱就改口说自己是长线投资；事先没想过亏损时怎么办；价格说他错了，他说市场错了。他们赚钱时看着像高手，只是做法碰巧合那几年的行情。作者还提醒，在任何一个时点，赚钱最多的交易员往往是最差的那个。</p>
+<p>两人的结局并不需要很大的行情。约翰团队里的数学好手替他算风险，数字算得很细，前提却是未来像过去。市场跌幅其实不算大，是借来的钱把它放大了。那套风险模型给了他继续加码的胆量。卡洛斯那边，每天早上和各地经济学家通电话，大家看法一致。作者借一位老交易员的话称之为消防站效应，消防员闲着聊久了，会形成外人看来很荒唐的共识。</p>
+<p>作者还借生物进化打了个比方。最适应眼下环境的物种，可能正是最经不起罕见变故的那一个。一段行情会把恰好合拍的人推到前排，同时把更谨慎的人挤走。</p>
+<h3 class="marker">赢的次数多没有用</h3>
+<p>一次周会上，有人问作者对股市的看法。他说下周有大约七成可能小涨。同事追问，他不是刚大量卖空了吗。作者答，涨的可能性大，可是一旦跌，会跌很多。重要的是概率乘以金额。他举的赌局是一千次里999次赚1美元，一次赔1万美元，胜率极高，期望值却是负的。</p>
+<p>他自己的做法反过来，经常赔小钱，等稀有事件来时赚大钱。他相信市场低估罕见事件的价格。墨西哥比索长期稳定，吸引人来吃利息，然后突然崩掉，下一批不知道往事的人又接着进来。</p>
+<p>同一个道理也出现在统计里。从一个装着红球黑球的罐子里取球，取得越多心里越有数。可如果红球极少，多少次只见黑球也不能让人放心。要是还有个调皮孩子偷偷换掉罐里的球，过去的样本就彻底失效。市场里的规则和参与者一直在换，作者因此不信任单凭历史序列得出的风险数字。</p>
+<h3 class="marker">黑天鹅和波普尔</h3>
+<p>看过再多白天鹅，也证明不了天鹅全是白的，一只黑天鹅就能推翻。这是休谟提出的归纳问题。作者从索罗斯那里接触到波普尔，接受了一个立场，理论无法被证实，只能暂时没被推翻。落到交易上，他用历史和统计寻找下注机会，却不用它们估计自己最多会输多少。进场前先想好什么情况说明自己错了，到了那一步就认赔离开。</p>
+<h3 class="marker">打字机前的猴子</h3>
+<p>让无限多的猴子乱敲键盘，总有一只敲出《伊利亚特》。你愿不愿意押这只猴子下回敲出《奥德赛》？作者用一个算术实验说明。一万名经理人全凭抛硬币决定盈亏，赔一年就淘汰，五年后仍有313人连年赚钱。就算每人赚钱的概率只有45%，也还剩184人。只看这些人，个个是明星。</p>
+<p>马克年收入约50万美元，胜过99.5%的美国人，可他住在公园大道的一栋楼里，是邻居中最穷的，妻子常常崩溃。输家不住在那里。畅销书《邻家的百万富翁》总结有钱人的节俭习惯，作者指出它只看了赢家，又恰好取样在一轮大牛市里。</p>
+<p>同样的错觉到处都是。基金只在跑赢时打广告；出版社只印好评；回测软件试得够多，总能找到一条在过去很灵的规则；另类疗法只请痊愈者现身。作者最传神的例子是神秘来信，后面细说。</p>
+<p>连科学研究也躲不开。没有得出结果的实验很少发表，留在纸面上的多是显著的那部分。医生和患者因此高估某些疗法。作者的提醒是，看到一项成果，也要问有多少次尝试没被写出来。</p>
+<h3 class="marker">世界不按比例奖赏</h3>
+<p>沙堡加到最后一粒沙才垮。演员、软件、键盘布局也一样，一点偶然的领先会滚成全部。经济学家阿瑟用一个改变规则的摸球游戏说明，先猜中的人以后更容易猜中。比尔·盖茨能干而勤奋，可很多人用他的软件，只是因为别人也在用。</p>
+<h3 class="marker">大脑是概率盲</h3>
+<p>人一次只能想象一种状态，很难同时想着72%活着和28%死掉。塔利波35岁时查出癌症，读到五年存活率72%，心里浮现的是自己滑雪的样子。书里还有那道著名的题。一种病的患病率千分之一，检测误报率5%，随机查出阳性，真有病的概率多少？很多医生答95%，正确答案约2%。</p>
+<p>记者常把没有证据说明有效，写成证据说明无效，理财专家把出生时的平均寿命套到68岁的人身上。作者说这些偏见来自进化，人的身体为生存和繁衍打造，没打算做概率题。</p>
+<p>期权最能暴露这个毛病。一份期权九成可能到期作废，一成可能值10美元，很多人觉得它等于零，实际期望值是1美元。作者说卖期权的人日子舒服，每天进一点小钱，买的一方要忍受长期小赔。多数人受不了后一种滋味，于是明知道有尾部风险还是去卖。他引同行的俏皮话，卖方吃得像小鸡，拉得像大象。</p>
+<h3 class="marker">知道了也改不掉</h3>
+<p>第三篇作者坦白自己同样迷信。有天他坐错一个街口下车，当日大赚，第二天竟吩咐出租车停在同一处，还打着前一天那条沾了咖啡渍的领带。斯金纳的鸽子在随机喂食下各自练出古怪舞步，人也差不多。</p>
+<p>他的办法很朴素。像奥德修斯的水手那样往耳朵里塞蜡，不看绩效、不看评论，除非越过预定的门槛。看电视就把声音关掉。信念上学索罗斯，昨天看空，今天发现不对就掉头。最后一章转向斯多噶式的态度，运气管得了结果，管不了人的举止。赔钱时对助手更客气，不怪别人，不自怜。后记里塔利波治好了病，财富更多，却在一个大风天驾直升机坠毁。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">全书绕着一个意思打转，评价一个决定，要看它在所有可能情况下会怎样。</p>
+<h3 class="marker">结果是很差的裁判</h3>
+<p>一个决定好不好，在做出的那一刻就定了大半。事后的输赢里掺着运气。可是社会按结果发奖金、写传记、给头衔。成功者把功劳归给自己，失败者才会提运气。书里两位老板，一位稳重得体却听不懂随机性，另一位喜怒无常却只关心产生盈亏的机制。作者认为后者可靠得多。</p>
+<h3 class="marker">看不见的那一大群</h3>
+<p>我们能看到的只有活下来的人，评价他们必须知道起点有多少人。一万人里剩三百个赢家毫不稀奇，十个人里出一个才值得看。绩效记录在牙医、钢琴家那里很可信，因为随机成分小；在市场里单独拿出来几乎说明不了什么。</p>
+<h3 class="marker">不对称</h3>
+<p>知识不对称，推翻一个说法比证明它容易。收益也不对称，小概率的坏事可以大到让人出局。两件事合起来，就是他的行事原则，可以用过去找机会，不能用过去保证安全。</p>
+<h3 class="marker">知识帮不了多少，靠机关</h3>
+<p>作者没有许诺读完就能理性。他承认自己情绪上和约翰、卡洛斯没有两样，区别只在知道这一点。所以他的建议都是改环境，少看、预设退出点、把巧克力从桌下拿走。想靠意志硬扛的人，多半扛不住。</p>
+<h3 class="marker">社会比较让人算错账</h3>
+<p>马克一家的故事说明，偏差伤人的地方在情绪。妻子知道丈夫聪明又勤奋，可抬眼看到的全是更有钱的邻居，她拿错了参照的人群。作者明说，劝她读一本讲概率的书顶多管一个小时，真正有用的办法是搬到收入普通的社区去。人对地位的感受由眼前看见谁决定，讲道理改不过来。</p>
+<p>这和他对自己的处置是一个路数。看不见就不难受，选什么进入视野，比事后说服自己有效得多。塔利波对约翰的嫉妒若只来自报纸上的名字，分量会轻很多，偏偏那人就住在对街。</p>
+<h3 class="marker">尊严是留给自己的部分</h3>
+<p>运气做最后裁判，这话听着灰暗，作者给出的出口是举止。掌控不了输赢，还能掌控怎样接受输赢。这让一本讲概率的书，结尾落到了古典伦理上。</p>
+<h3 class="marker">噪声会伤人</h3>
+<p>很多人以为多看一点信息最坏也就是浪费时间。书里的看法更重，过多的信息有毒。因为赔钱的刺痛大于赚钱的愉快，看得越勤，情绪账户亏得越多，接着就容易在错误的时候动手。减少观察本身就是一种风险管理。</p>
+<p>他对预测的拒绝也从这里来。一位父亲的朋友追着问他欧洲债券走势，他说没有看法，对方恼了。靠说对说错吃饭的是评论员，交易员靠的是对了赚多少、错了赔多少。</p>
+<h3 class="marker">理论也要受这个检验</h3>
+<p>作者对金融学的火气，来自长期资本管理公司那样的例子。诺贝尔奖得主以为能测量风险，1998年差点拖垮金融体系，事后归咎于稀有事件和别人抢跑。作者追问，凭什么知道那是稀有事件。他更佩服索罗斯，到处承认自己容易犯错。</p>
+<p>他也区分科学和科学家。科学可以自我纠错，单个科学家和普通人一样护着自己投入过的观点。作者公司开会时，先让在场的人承认大家都是傻子，只是知道这一点的人不多。</p>
+<h3 class="marker">人情的一面</h3>
+<p>书里并不只算账。作者承认自己爱诗，受不了把一切都理性化，还说日常小事不必那么讲科学。只有在可能危及生存的地方，才必须讲。多数人恰好反过来，对琐事精打细算，对身家性命凭感觉。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处最能看出他怎样把抽象道理讲活。</p>
+<h3 class="marker">俄罗斯转盘</h3>
+<p>一个富翁出1000万美元请你玩，左轮六个弹仓装一颗子弹。六种历史里五种让你发财，一种让你没命。赢家会被记者称赞，被邻居当榜样。作者接着指出现实更凶险，弹仓可能有几百几千个，玩过几十次就忘了里面有子弹，而且连枪管都看不见。</p>
+<p>这个比方好在一下子分开了两样东西，账户里的数字和取得它时冒的险。会计眼里两个1000万一模一样。明白了这一点，再看任何暴富故事，都会想问同一把枪里装了几发子弹。</p>
+<h3 class="marker">看好后市，所以做空</h3>
+<p>周会上的那段对话是全书最好的场面之一。一个人说市场多半会涨，又说自己押它跌，全场摸不着头脑。战略家逼他表态是看涨还是看跌，他说除了动物学上的意思，他不懂牛和熊。</p>
+<p>这里没有任何高深数学，只是把会不会发生和发生了值多少钱分开。大多数人天天把两者混在一起。买彩票、卖保险、借钱给朋友，都是同一道题。投资家罗杰斯用九成期权到期亏损来否定买期权，作者一句话点破，没看剩下那一成赚多少。</p>
+<h3 class="marker">神秘来信</h3>
+<p>1月2日你收到匿名信说本月股市上涨，果然涨了。2月又说跌，又对了。连中数次后，对方邀你投资基金，你拿出全部积蓄，钱再没回来。真相是骗子向一万人寄信，一半说涨一半说跌，下个月只给猜对的那半继续寄。最后剩几百人，个个亲眼见证了神准。</p>
+<p>这个故事的厉害在于，收信人每一步推理都说得过去，证据全是真的。错在他看不见另外九千多封信。把骗子换成一群基金经理，没有人存心行骗，结果一模一样。</p>
+<h3 class="marker">一个医生都会算错的题</h3>
+<p>千人里一人有病，检测对健康人有百分之五会误报。查1000人，真病人约1个，被误报的约50个。拿到阳性的51人里只有1个真有病。数字摆出来人人能懂，不摆出来多数医生答错。</p>
+<p>作者插了一句追问，这辈子你有多少次被告知得了某病、吃了有副作用的药，而真实可能性只有百分之二。同一类错误还出现在法庭上。辛普森案里律师说家暴丈夫只有一成会杀妻，问题问反了。应该问的是，妻子已经被杀且曾遭家暴，凶手是丈夫的可能性多大。书里给出的数字是高达五成。把条件放错，结论就能差出几倍。</p>
+<h3 class="marker">公园大道上最穷的一家</h3>
+<p>公园大道那一章写得像短篇小说。马克从小城考进哈佛和耶鲁，熬成律所合伙人，丢了第一段婚姻，长了一身松肉。按任何常理他都是赢家。可接孩子时别人的冷淡、电梯口更大的钻石，让第二任妻子反复追问他为什么不争气。</p>
+<p>作者随后把比较对象一层层换掉。和全美国人比，和中学同学比，和哈佛、耶鲁的同学比，马克一路领先，只有和同楼邻居比时垫底。他住进这栋楼，本身就把失败者全部挡在了视线外。一个抽象的统计概念，通过一个家庭的难堪讲得清清楚楚。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这本书很能让人清醒，也有明显的脾气。</p>
+<h3 class="marker">站得住的部分</h3>
+<p>另类历史、幸存者偏差、概率和期望值的区别，这三样经得起反复使用。作者的长处是自己下场，敢拿出租车迷信这样的丑事举例，读起来比说教可信。他对交易员炸仓的描写细，亏损时的嘴硬每一步都认得出来。</p>
+<h3 class="marker">要打折扣的地方</h3>
+<p>第一是傲气。记者、MBA、经济学家、有钱邻居被他整批嘲笑。其中有些批评有理，整批否定就过了。书里偶尔承认风险经理夹在两头的难处，多数时候不留情面。</p>
+<p>第二是他自己的策略缺少账本。经常小赔、偶尔大赚，长期能否划算，取决于为稀有事件付的价钱。书里讲了逻辑，没有交出可核对的长期业绩。读者可以学他防爆仓，照着他去买期权则要谨慎。</p>
+<p>第三是进化论和脑科学的段落写得很满。血清素决定地位、人一次只能想象一种状态之类的说法，是作者引当时研究做的推断，后来的争论书里自然没有。</p>
+<p>第四，运气说用过头会变成另一种懒。作者本人划过界，牙医和钢琴家的记录是可信的。随机成分大小因行业而异，这句限定很重要，别丢。</p>
+<p>还有一点读时要留意。书里把运气和能力分得很清楚，现实中两者常缠在一起。一个人敢下注、守得住纪律，本身也会影响他遇到好运的次数。作者说过长期看好本事的人会爬上来，这和他对短期结果的怀疑并不矛盾，只是长期有多长，他没有给出办法判断。</p>
+<h3 class="marker">怎么用</h3>
+<p>遇到漂亮业绩，先问有多少人一起出发、失败的去了哪里。做决定前问最坏能赔多少、能不能承受。给自己定一个认错的条件，写下来。少盯账户，隔久一点再看。这四条不需要任何数学。</p>
+<p>时间有限的话，读第一、二、六、八、十一章就抓住了主干。</p>
+<p class="closing-quote">命运女神唯一管不到的，是你怎样待人处事。赢的时候想一想那些没发生的历史，输的时候守住自己的样子。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据盛逢时中译本（中信出版社，2012年7月第3版）整理。书前各方赞誉和专家推荐未纳入内容概述。</p><p>2. 书中数字和案例照录中译本，未与英文原版对勘。人物塔利波、约翰等依书中叙述，不作现实人物理解。</p><p>3. 第四部分是解读者的判断。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《随机漫步的傻瓜》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E9%9A%8F%E6%9C%BA%E6%BC%AB%E6%AD%A5%E7%9A%84%E5%82%BB%E7%93%9C#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
