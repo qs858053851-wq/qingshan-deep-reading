@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>小城畸人 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%B0%8F%E5%9F%8E%E7%95%B8%E4%BA%BA#catalogue" title="把《小城畸人》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">小城畸人</div><p class="cover-sub">俄亥俄州一座小城里，一群说不出话的人和一个将要离开的青年</p></div>
+<div class="cover-meta"><p><strong>著者</strong>舍伍德·安德森</p><p><strong>译本</strong>吴岩 译 · 原作1919年出版</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">二十几个人的小城</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">畸人从哪里来</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">读完以后的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">书里没有大事件。一个个居民在傍晚、雨夜和雪夜里想把心里的东西说出来，多数时候没有说成。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　十九世纪末的俄亥俄小城温士堡，许多人被某个念头、某次羞辱或某种渴望困住。年轻记者乔治·威拉德成了他们想倾诉的对象，最后他坐火车离开。</p></div>
+<div class="primer"><p><strong>读法</strong>　当短篇读可以，当一部长篇读更好。留意手、房间、黑暗和那些话到嘴边的时刻。</p></div>
+<h3 class="marker">开头的老作家</h3>
+<p>全书先写一个白胡须的老作家。他请木匠把床垫高，两个老人却聊起战争，木匠为饿死的兄弟哭了。夜里作家半睡半醒，看见认识过的人排成长队从眼前走过，个个都成了畸人。</p>
+<p>他起床写下一本从未出版的书。书里说，世界上原有许多美丽的真理，一个人抓住其中一个，认定它是自己的，拿它过全部生活，这个人就变形了，那个真理也成了假的。后面二十几篇可以看作这段话的例证。</p>
+<p>这个温士堡是一座一千八百人上下的小城，有杂货店、酒吧、长老会教堂、车站和周围的浆果田。时间大约在内战过后几十年，工厂时代刚要到来。故事之间不按时间严格排列，同一个冬夜会从几个人的角度讲几遍。</p>
+<p>几乎每篇都绕着一个居民展开。先交代他的样子和来历，再写到某个晚上，积了多年的东西突然冒出来。第二天生活照旧。</p>
+<h3 class="marker">手</h3>
+<p>第一个故事的主人公叫飞翼比德尔鲍姆。他二十年来躲在小城边上，一双手总要藏进口袋，采草莓却快得全城引以为傲。只有乔治来时，他才敢大声说话，劝这个年轻人别怕做梦。</p>
+<p>他原是宾夕法尼亚一所学校的教师，习惯边说话边抚摸孩子的肩膀和头发。一个迟钝的学生把自己的幻想当事实说出来，家长信了。他挨打，夜里被一群人拿着绳子赶出城。</p>
+<p>书写得很清楚，那些指控来自幻想。可他自己始终没弄明白出了什么事，只觉得毛病在手上。夜里他跪在地上一粒粒捡面包屑吃，手指快得像在数念珠。</p>
+<p>两人在田野里最亲近的一刻，教师讲到忘我，手又搭上了年轻人的肩膀。他脸上忽然全是惊恐，把手插进裤袋匆匆回家。乔治决定再也不问那双手的事，心里明白老人怕他，也怕所有人。</p>
+<h3 class="marker">纸团和母亲</h3>
+<p>里菲医生指节很大，把想法写在纸片上塞进口袋，揉成硬纸团扔掉。一个怀了孕、惊慌的高个姑娘来找他，后来嫁给他，不到一年就死了。书里拿秋天果园里歪扭的苹果比他，甜味都在隆起的地方。</p>
+<p>乔治的母亲伊丽莎白在丈夫经营的破旧旅馆里拖着病体。她年轻时想当演员，想过另一种生活。她最大的愿望是儿子别变成一个精明而乏味的人。</p>
+<p>有一晚她听见丈夫教儿子打起精神出人头地，决心拿剪刀杀了他。等儿子推门进来说自己要离开小城，她高兴得想哭，嘴里说出的却是让他出去和年轻人玩玩。</p>
+<p>他们母子平时很少说话。黄昏坐在窗前，看面包师追打药房老板的猫，看得母亲哭起来，觉得那场没完没了的争斗像自己的一生。分别时两人说的总是那几句客气话。</p>
+<p>乔治也有自己的夜晚。一个叫路易丝·特鲁霓虹的姑娘写信说愿意跟他，他哆嗦着去赴约。事情过后他在街上想找人说话，心里得意，又低声告诉自己她没有抓到什么把柄。</p>
+<h3 class="marker">想当先知的农场主</h3>
+<p>虔诚这一组篇幅最长，跨了三代。杰西·本特利在内战中失去几个哥哥，从神学院回来接管农场。他瘦小而狂热，把农场越扩越大，相信自己像旧约里的人物，上帝该给他一个儿子。</p>
+<p>生下来的是女儿路易丝。她在冷淡里长大，进城寄住，因为用功读书被同住的姑娘排挤。她写纸条求房东的儿子爱她，对方只懂得亲吻。婚后她脾气暴烈，对儿子大卫时冷时热。</p>
+<p>杰西把外孙接到农场，老宅变得快活起来。他两次带孩子进树林求神显灵。第二次抱着羊羔、拿着长刀走向大卫，孩子吓得用弹弓打中他额头，以为打死了人，从此离开，再没有回来。</p>
+<p>农场那几篇里还有一层时代的变化。杰西买机器、排沼泽、种洋葱，头脑越来越像商人，又拼命想回到牧人与祭坛的年代。丰收之年他决定献祭还愿，两股劲在同一辆马车上走向树林。</p>
+<p>大卫在农场过得很快乐。早晨数母猪后面的小猪，听老雇工讲白马黑腿的笑话，夜里有姨婆坐在地板上陪他睡。正因为有过这段日子，树林里那把刀才把一切毁得干净。</p>
+<h3 class="marker">一肚子话的人</h3>
+<p>煤油公司经纪人乔·韦林一有念头就抓住人讲个不停，从河水上涨推到上游下过雨，从腐烂推到世界着了火。全城怕他，又因为他带球队赢球而敬他。他爱上一个姑娘，对方父兄是出名的凶人。</p>
+<p>所有人都以为要出事。结果两个凶人被他关在房间里听庄稼全毁以后怎样培育新品种，听得着了迷，跟着他走上街。这是全书少有的喜剧，话一多，反倒无人受伤。</p>
+<p>帕雪瓦尔医生也爱讲话。他讲一个油漆匠哥哥和偏心的母亲，来历前后含糊。一个女孩坠车身亡，他拒绝下楼，从此认定全城要来绞死他。他要乔治记住，人人都是基督，都被钉在十字架上。</p>
+<p>另外两个人也在找一个听众。乔治的朋友赛思·李奇蒙沉默寡言，大家以为他有城府。他嫌城里人废话多，决定出去找工作。乔治托他向银行家的女儿海伦转达爱意，他照说了，又握着她的手坐在花园里。</p>
+<p>赛思原本对走不走还能动摇，一度想留下。雷声一响，海伦眼里的冒险变回普通后院。他说这是最后一次见面，回家时断定她以后会爱上一个话多的人。</p>
+<p>汤姆·哈德家五岁的女儿遇见一个来小城戒酒的陌生人。那人说自己是个找不到对象的多情人，对孩子说要做一个坚强、敢于被人爱的女子，给这种品格起名叫坦迪。孩子从此哭着要叫这个名字。</p>
+<p>埃尔默和雷也有各自的前情。考利家开着一间什么都卖又什么都卖不掉的铺子，父亲穿着结婚时做的长外套，遇到推销员就拿不定主意。儿子为这件外套、这间铺子羞得发狂。</p>
+<p>雷是五十岁的长工，手裂得生疼，家里六个孩子。提问的黑尔是城里出名的浪荡子，父亲当年醉驾马车迎着火车冲过去。老实人和浪子站在玉米堆之间，忽然说上了心里话。</p>
+<h3 class="marker">等待的人</h3>
+<p>爱丽丝·欣德曼十六岁时和一个年轻记者好过。他去了芝加哥，起初天天写信，后来忘了。她在布店里等，攒钱，对自己说自己是他的妻子，一直等到二十七岁。</p>
+<p>一个下雨的夜晚，她脱了衣服冲到雨里，想拉住随便哪个寂寞的人。路上是个耳背的老头，没听清她喊什么。她爬回房间，堵上门，强迫自己面对一件事，许多人注定孤单地活着和死去。</p>
+<p>电报员沃许·威廉丑陋邋遢，恨一切女人。他告诉乔治，他曾经很漂亮，很爱妻子，发现她有情人后把她送回娘家。他去接她和解时，岳母让女儿脱光衣服走进客厅。他抄起椅子打了那位母亲。</p>
+<h3 class="marker">牧师和女教师</h3>
+<p>牧师柯帝斯·哈特门从教堂钟楼的小窗看见邻居女教师靠在床上读书吸烟。他打破彩窗一角偷看，一边祈祷一边责怪上帝，冻了一夜又一夜。</p>
+<p>那位教师凯特·斯威夫特认定乔治有才气。她在雪夜里跑到报馆，催他去了解人生，别只摆弄字句。两人抱在一起的瞬间她又用拳头打他，跑了。牧师紧接着闯进来，举着流血的手，说上帝借这个女人向他显现。</p>
+<p>同一个夜晚三个人各有各的理解。乔治躺在床上想了很久，只知道有些东西他没有领会。</p>
+<p>里菲医生和伊丽莎白的几次长谈，是书里少有的双向交流。她说起婚后一个下午赶着马车在雨里狂奔，想离开城市、婚姻和自己的身体。医生听着听着去抱她，话却听不进了。</p>
+<p>连最懂她的人也在那一刻走了神。她后来在病中把死亡想成一个情人，求他多给一个钟头，好告诉儿子钱藏在哪里。</p>
+<h3 class="marker">房间里的人</h3>
+<p>伊诺克·罗宾逊在纽约学过画，说不清画里藏着的那个受伤女人，索性赶走朋友，在房间里造出一群想象的人物陪自己。他结过婚，又离开妻儿回到房间。</p>
+<p>后来一个健壮的女邻居常来坐。他需要她又怕她，非要她明白自己多么了不起，等看见她眼里确实明白了，他又受不了，破口大骂把她赶走。想象中的人物也跟着她走出门去，房间从此空了。</p>
+<h3 class="marker">年轻人的撞击</h3>
+<p>蓓尔·卡彭特借和乔治散步刺激酒吧侍者艾德。乔治在小巷里忽然觉得自己长大了，满口豪言，带她上山，被艾德一次次扔进灌木丛。</p>
+<p>埃尔默·考利觉得全家古怪，认定乔治代表全城在嘲笑他家。他要向乔治证明自己不怪，话说不出来，末了在车站把偷来的二十块钱塞给对方，挥拳猛打，跳上货车走了。</p>
+<p>雇工雷·皮尔逊被年轻同伴问该不该娶怀了孕的姑娘。他想起自己被婚姻拴住的一生，跑过田野要喊他快逃。追上时对方已决定结婚，因为自己想要家和孩子。雷明白，不管劝什么都是谎话。</p>
+<p>汤姆·福斯特是另一类人。他跟外祖母从辛辛那提回到老家，见过大城市的脏事，性子却极温和，坐在杂货店后头闻炒咖啡的味道就很快乐。</p>
+<p>他爱上了海伦，用想象出来的比喻对付这份心思。一个春夜他买了瓶威士忌到城外喝醉，回来对乔治说自己和她到过海边。乔治发了火。清醒后他说，大家都受苦和做错事，他也想尝一点，学到东西。</p>
+<h3 class="marker">母亲去世，儿子上车</h3>
+<p>伊丽莎白生前和里菲医生在诊所里说过许多别处说不出的话。两人刚抱在一起，楼梯上的脚步声打断了他们。她藏着父亲给的八百元，留给儿子进城用，临死时说不出来，钱一直封在墙里。</p>
+<p>母亲去世时乔治十八岁。他先想着被取消的约会，在遗体旁遐想姑娘的嘴唇，接着羞愧，疑心白布下面是个年轻女人，最后在走廊里哭出来。</p>
+<p>秋天集市结束的夜晚，他和海伦·怀特坐在空看台上，没说什么话，在黑暗里互相挨着，后来像两只小动物一样跑下山。四月早晨他上了西去的火车。车开出很久，他想的都是小事，推木板车的老人，点路灯的人，窗口贴邮票的海伦。</p>
+<h3 class="marker">故事之间的那条线</h3>
+<p>把各篇接起来的是乔治的成长。开头他听比德尔鲍姆劝他做梦，中间听医生、教师、画家各自交给他一番道理，后面在几次难堪里发觉自己的豪言没有多少分量。</p>
+<p>他母亲的故事也分两处讲。前面是她拿起剪刀又放下，后面才知道墙里藏着钱，她年轻时为什么匆忙嫁人。读到后面再想前面那场母子对话，分量重得多。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">安德森关心的是人心里积着的话，和它说不出口时把人扭成什么样子。</p>
+<h3 class="marker">真理怎样让人变形</h3>
+<p>比德尔鲍姆守着自己手有罪的念头，沃许守着女人都已死去的结论，杰西守着自己蒙神拣选的信念，爱丽丝守着我是他妻子这句话。每个念头起初都有来由，多半来自一次真实的伤。</p>
+<p>问题出在只剩它一个。念头替人解释了一切，人就不再看见面前的人。杰西看不见外孙吓坏了，乔·韦林看不见听众想走。畸形说的是这种偏向一侧的生长。</p>
+<p>作者对他们没有嘲笑。序里说畸人有的有趣，有的几乎美丽，里菲医生的苹果也是一样的意思。</p>
+<p>几个宗教人物尤其能看出这一点。杰西要神迹，牧师把偷看到的场面解释成启示，帕雪瓦尔把自己的恐惧讲成人人受难。大词能把一个人的欲望和害怕包起来，让他自己认不出来。</p>
+<p>身体常比话诚实。比德尔鲍姆的手、里菲的指节、杰西抽搐的左脸、乔·韦林敲人胸口的食指，作者反复写这些部位。人嘴上讲不清的事，在动作里漏出来。</p>
+<h3 class="marker">倾诉和接不住</h3>
+<p>这些人找乔治，是因为他年轻，还没有定形，又在报馆做事。他们想让他记住，想经由他活出另一种可能。母亲要他保住梦，父亲要他精明，教师要他去生活，帕雪瓦尔要他学会鄙视。</p>
+<p>他常常接不住。他嫌烦，误会对方爱上自己，或者满脑子是自己的前途。书里的理解总是晚一步，说的人和听的人时机很少对上。</p>
+<p>倾诉在书里多半发生在黑暗中。田埂上、铁轨旁的枕木堆、雨夜的小房间，看不清脸的时候话才出得来。灯一亮或者脚步声一响，话就缩回去。</p>
+<p>所以安德森写的寂寞并不靠独居来证明。爱丽丝有母亲和同事，比德尔鲍姆有雇主，牧师有妻子和会众。身边有人，说不出口，寂寞照样成立。</p>
+<p>还有一层是语言的问题。作者让伊诺克在心里讲得头头是道，一开口只剩结巴。雷准备了满肚子忠告，见面一个字也没有。埃尔默反复冒出的，是从傻老头那里学来的洗烫上浆那几个词。</p>
+<p>书里流畅的话反而可疑。乔治十八岁那年对海伦吹牛要做大人物，事后自己都羞。报馆记事本上的消息记得清清楚楚，人心里要紧的事一条也没有登出来。</p>
+<h3 class="marker">一个正在过去的时代</h3>
+<p>虔诚一篇里，叙述者跳出来说，工业、铁路、报刊和汽车改变了中西部人的想法。过去沉默寡言的农民，如今满口别人的话。杰西在求神与赚钱之间动摇。</p>
+<p>这条背景很轻，却解释了不少不安。小城在变大，老办法撑不住心里的要求，新办法还没有学会。年轻人一个接一个想走。</p>
+<p>女人的处境在这里也能看见。爱丽丝等一个不回来的人，路易丝·本特利用功读书反遭冷眼，想有人爱只换来亲吻。凯特到过欧洲，在小城只能被看成嘴尖的老处女。时代给她们的出口很少。</p>
+<h3 class="marker">短篇连成一部书</h3>
+<p>每篇只写一个人的要紧时刻，人物又在别处走过。面包师和猫出现在两篇里，海伦从几个人的眼里各看一次，医生、旅馆、大街反复出现。</p>
+<p>读到末尾，温士堡成了一个有形状的地方。邻居彼此认识几十年，仍然不知道对面窗子里的人在熬什么。</p>
+<h3 class="marker">结尾为什么那么淡</h3>
+<p>全书前面的夜晚大多激烈，最后两篇安静下来。看台上的两个人承认对方也在心里一个人，坐着就够了。离别那天邮局的女职员说了一句祝福，乘务员照常剪票。</p>
+<p>这种淡有意思。成长在书里说的是知道自己很小，知道别人也在熬，然后仍旧上路。</p>
+<p>乔治带走的回忆全是小事。那些人托给他的话有没有用上，作者没有说。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">四处写法很省，分量很重。</p>
+<h3 class="marker">面包屑</h3>
+<p>第一篇结尾，被赶出家乡的教师在灯下跪着捡面包屑。作者把这个姿势比作神父做礼拜，又提醒那是神经质的手指。</p>
+<p>前面讲完了冤屈，这里不再控诉。一个人二十年的惊恐全在动作里，读者看得见他饿的并不是面包。</p>
+<h3 class="marker">母亲的那两句话</h3>
+<p>母子重复那段客气话，一次在她病中，一次在她动过杀心之后。母亲说你最好出去和年轻人玩玩，儿子答说想去散一下步。</p>
+<p>同样的句子，第二次底下压着狂喜。她一直盼着儿子不做乏味的人，听见他要走，想哭出来，脸上已经做不出欢喜。对话越平常，读者越难受。</p>
+<h3 class="marker">看台上的两个人</h3>
+<p>集市结束后的看台空了，白天挤满过人。乔治坐在黑暗里，先觉得自己渺小，又对城里那些惹他生气的人生出尊敬。海伦心里是差不多的感受。</p>
+<p>他们吻了一下，停住，后来打闹着滚下山。全书那么多人抓住别人不放，这两个人倒能在一起安静一会儿，再各自走开。</p>
+<h3 class="marker">雨里的那一声喊</h3>
+<p>爱丽丝的奔跑可能很容易写成笑话。安德森让路上出现一个耳背老人，他大声问她说什么。期待中的回应就这样落空。</p>
+<p>接下来是堵门、发抖和哭。笔调始终平稳，没有替她辩解。那句许多人必须孤寂地生和死，是她自己终于承认的事，冷得很，也有一点勇气。</p>
+<h3 class="marker">房间空了</h3>
+<p>伊诺克讲到最后，说那个女人出门时把房里的生命一起带走。听上去古怪，意思很清楚，他造的人物经不起一个真人的注视。</p>
+<p>一个孤独的人最怕的可能是被看清。作者让少年命令老人讲下去，老人讲完却赶他走，之后在黑暗里呜咽说自己完全孤单。说出来没有治好他。</p>
+<h3 class="marker">树林里的刀</h3>
+<p>杰西要献的是羊羔，孩子看见的是一个面目大变的老人举刀过来。两种理解同时成立，祸事就发生在中间。</p>
+<p>大衣袋里那把打松鼠的弹弓早在前面就交代过。用它打倒外祖父时，作者让大卫联想自己成了大人。杰西醒来以后只说上帝的使者带走了孩子，仍旧没有看见是自己吓走了他。</p>
+<h3 class="marker">雷没说出口的话</h3>
+<p>两个雇工站在玉米地里，一老一少忽然亲近起来。黄昏的颜色让雷想起年轻时想去西部、当水手的念头，他丢下破大衣狂奔。</p>
+<p>等他赶到，话全没了。回家路上他又想起小屋里和瘦腿孩子们的晚上。这篇没有判定婚姻好坏，两种说法都只有一半是真的，所以他说什么都不算数。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这本书适合慢慢读，一晚两三篇就够。</p>
+<p>我最看重它的诚实。它写寂寞，没有许诺一番深谈就能解开。好几次话终于说出来，听的人反而逃开，说的人更空。现实里也常是这样。</p>
+<p>它的同情很宽，但要分清一点。理解沃许的伤，不等于接受他对女人的辱骂。牧师偷窥、艾德动手、乔治对路易丝·特鲁霓虹的轻率，书里写出了缘由，做法仍然伤人。</p>
+<p>女性人物尤其值得单独读一遍。伊丽莎白、爱丽丝、路易丝、凯特的渴望写得很深，她们能走的路却很窄。男主角坐上了火车，她们大多留在原地。</p>
+<p>弱处也看得见。篇篇在黑暗里爆发，读多了会觉得节奏相似。人物常由叙述者直接解释，讲道理的句子有时抢在场景前面。畸人这个概念包得住很多人，也可能把他们看得太一样。</p>
+<p>对现在的读者，它提醒一件很日常的事。人反复讲同一个话题，或者忽然发作，背后可能有一件从没讲清的事。听一听是好的，也要知道自己接不接得住。</p>
+<p>它还可以拿来照自己。有没有哪一个道理，我抓得太紧，拿它解释所有人。发现有，就多问对方一句，再下判断。</p>
+<p>和同类作品比较时，它常被放在美国小城文学的脉络里。中译本的推荐序认为它让怀乡的小城叙述转向人心的压抑，并影响了后来的作家。这是评论者的看法，读正文时可以自己验一验。</p>
+<p>吴岩的译文出自几十年前的旧译修订，句子带着那个年代的腔调，个别用语今天读着生。慢一点读，反而合这本书的节奏。</p>
+<p>如果只挑几篇试读，可以先读开头的畸人志和手，再读母亲、曾经沧海和没有说出口的谎言，最后读离去。喜欢的话再回头补虔诚四篇，那一组节奏最慢，需要耐心。</p>
+<p>读完不妨回到开头的老作家。他没有变成畸人，书里猜测是因为他没出版那本书，也因为身体里还有年轻的东西。守住一点没有定论的地方，人就还能活动。</p>
+<p class="closing-quote">火车开走了，温士堡留在窗后，那些没说完的话跟着乔治上了路。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据吴岩中译本电子版写成，人名与地名照该译本，改排为简体。解读中未直接引用原文长句。</p><p>2. 译序说明书名和篇数的处理经过，本文所称篇目以电子版目录为准。</p><p>3. 关于人物和写法的判断是解读者的看法。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《小城畸人》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%B0%8F%E5%9F%8E%E7%95%B8%E4%BA%BA#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
