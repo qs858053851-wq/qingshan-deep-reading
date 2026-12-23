@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>事实即颠覆 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E4%BA%8B%E5%AE%9E%E5%8D%B3%E9%A2%A0%E8%A6%86#catalogue" title="把《事实即颠覆》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">事实即颠覆</div><p class="cover-sub">一个历史学家带着笔记本走进刚刚过去的十年，追问事实怎样被找到、被扭弯、被守住</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[英] 蒂莫西·加顿艾什</p><p><strong>译本</strong>于金权 译，广西师范大学出版社 2014年</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">按原书七章的顺序，从贝尔格莱德的街头讲到风琴里的老鼠</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">一个写当下的人，凭什么说自己写的是真的，写错了又怎么办</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">白宫里的一个下午、一份三十八人的名单、书架上的两块石头</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">这本书经得起多少后来的事，该先读哪几篇</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">这是一本文集，收的是作者在2000到2009年间写的报道、评论和演讲。他在牛津和斯坦福做历史研究，动笔时却常常像记者，先到现场记笔记，再回书房反复想。题目散得很开，有革命、欧洲、伊斯兰、美国和几位作家，串起它们的是同一件事，弄清到底发生了什么。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　一位历史学家记录新世纪的头十年。他写塞尔维亚和乌克兰的和平革命、欧洲的迷茫、自由与信仰的冲突、美国打伊拉克的代价，又写奥威尔和格拉斯。他相信查实的事能戳穿谎言，也承认自己看错过。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合关心当代政治，又想知道好的纪实写作靠什么站得住的人。第一次读可从《序言》《事实文学》《总统先生》入手，再按兴趣挑地区。</p></div>
+<table class="cast"><tr><th>概念</th><th>白话</th><th>书里的例子</th></tr><tr><td>事实的颠覆性</td><td>查实的事能让掌权者和宣传者的说法站不住</td><td>情报有多不牢靠，若早知道，伊拉克战争的表决也许两样</td></tr><tr><td>当下历史</td><td>用研究历史的功夫写正在发生的事</td><td>基辅和贝尔格莱德的现场记录</td></tr><tr><td>事实文学</td><td>用文学的手艺写真事，细节不许编</td><td>1989年布拉格剧院里的那本笔记</td></tr><tr><td>自由主义</td><td>法治下的自由、权力受限、市场、宽容等几条底线</td><td>末尾专文讲这个词在美国怎样成了骂人话</td></tr></table>
+<h3 class="marker">序言先交代立场</h3>
+<p>序言第一句就亮出主张。“事实具有颠覆性，能够推翻民选领导人和独裁者、传记作家和自传作者、间谍和英雄、拷问官和后现代主义者的断言”。他举的头一个例子是伊拉克。2002年7月23日唐宁街开会，英国情报首脑汇报华盛顿之行，说那边想借恐怖主义和大规模杀伤性武器之名推翻萨达姆。</p>
+<p>纪要接下来还有一句，中译本写成情报和事实正在“搜集”。公开的英文原文用的是 fixed，意思是情报和事实正被摆弄得配合政策。读到这里要换过来，否则整个例子的分量就丢了。作者由此写道，历史学家和记者首要的工作是找事实，“事实像鹅卵石”，铺成分析的路；路通向哪里可以争，石头本身得经得起查。</p>
+<p>他还提到报业的一句老话“评论是自由的，但事实是神圣的”，接着说如今更贴切的讲法是“评论是自由的，但事实是昂贵的”。派人到现场要花钱，名报的驻外机构正一个个关门，而摄像机和手机又让人人都能留下现场记录。事实的来源在变多，可靠的查证却在变贵。</p>
+<p>他把自己的做法叫当下历史，分三步。先在大学里读材料、问专家，再到现场去，最后回来写和讨论。他尤其看重中间一步，在那个地方、那个时刻摊开笔记本，是多数历史学家得不到的机会。他也交代，对伊拉克战争，他没有支持，但也没有一开始就坚决反对，因为太信任提供事实的人。“我错了。”</p>
+<h3 class="marker">一连串天鹅绒革命</h3>
+<p>第一章写和平的政权更迭。2000年秋天，塞尔维亚统治者米洛舍维奇输了总统选举还想赖账。煤矿工人罢工，地方市长带车队进京，10月5日议会和电视台被占。作者赶去追问亲历者，结论是四样东西凑在一起，先前就有的多党选举、新式的和平革命、一小段暴力转折，还有暗地里的交易。军队和强力部门为什么没有镇压，他承认这是最模糊的部分。</p>
+<p>米洛舍维奇的塞尔维亚并非严丝合缝的极权国家，作者叫它“民主专制国家”，有选举，有反对党，也有暗杀和操控。正因为留着选票这道缝，人们才能数出他输了。街头的学生组织、独立电台和疲惫的百姓，各做各的一份。反对派推出的候选人以迟钝出名，有记者对作者说，“我想要一位乏味的总统，还想生活在一个乏味的国家里。”</p>
+<p>2004年的基辅更像一场全民觉醒。总理亚努科维奇靠舞弊宣布胜选，对手尤先科此前中了二氧芑的毒，脸毁了，他说那是“当今乌克兰的面貌”。广场上搭起帐篷，一个工业城市来的工人举起手宣布“这个国家召唤我。”最高法院下令重选，波兰等国从中调停。作者认为西方出过钱出过力，但帮的是乌克兰人自己想做的事。</p>
+<p>两年后的白俄罗斯没有走到这一步。作者在网上征求读者看法，发现各方都在用说法制造现实，反对派网站上一万人的队伍很快成了四万。他坚持无论事实多难找，街上有多少人、关了多少人总有个确数，先查清，再解读。这一章最后把1968年和1989年放在一起，前者改变了文化和社会，后者改变了政治和经济制度。</p>
+<h3 class="marker">欧洲在找自己的故事</h3>
+<p>第二章转向欧洲。开篇在波兹南，万圣节满城的人去扫墓，作者写记忆怎样把死者、生者和后人连成一个民族。回到酒店他发现这栋楼出自希特勒的建筑师之手，记忆的另一面就在脚下。随后他问英国算不算欧洲，答案是“属于，但不只属于欧洲”。</p>
+<p>关于欧盟的道德本钱，他逐条筛。基督教传统、启蒙、社会模式都不够独特或站不稳；欧洲的农业补贴还很难看，一头欧洲奶牛拿到的钱远多过一个非洲人。他认为最结实的一条是用谈判代替打仗，“布鲁塞尔的口水是和平的代价”。另一条是用加入欧盟的前景吸引邻国走向民主，手段平和，结果也更牢。</p>
+<p>2007年，他替欧洲拟了一个新故事，编进自由、和平、法律、繁荣、多样性和团结六条线。他不主张靠敌人来认出自己，欧洲唯一明确的对立面是过去的自己，包括南斯拉夫的战争。同一章还写了卡钦斯基兄弟当政的新波兰，和从摩尔多瓦分出去、满街苏联旧物的德涅斯特河沿岸。</p>
+<h3 class="marker">伊斯兰、恐怖和自由</h3>
+<p>第三章从一个难题开始，谁算恐怖分子。作者在马其顿见了一位武装领袖，主张看四样，生平、目标、手段和背景。当还有别的路可走时拿起枪，分量就大不一样。这个回答不求一把尺子量到底，要一件件具体地看。在另一篇里，他引一位分析人士的估计，英国穆斯林中的坚定狂热分子约占百分之一，“两边倒”的同情者约占一成。反恐能不能赢，要看后面这些人往哪边走。</p>
+<p>欧洲的穆斯林是这一章的重心。在巴黎北郊，他走出埋着查理·马特的教堂，看见满街阿拉伯和非洲裔购物者，心想穆斯林靠移民和生育终究赢了当年那一仗。附近一位活动人士对他大声说“我，是法国人！”作者担心的是夹在中间的大多数，他们会倒向哪边，取决于无数普通欧洲人怎样待他们。</p>
+<p>对言论和历史，他也划了线。言论自由不能因为害怕冒犯而缩水，作家拉什迪受到的威胁容不得含糊。法律也不该强行规定历史结论，法国议员想把否认亚美尼亚大屠杀定为犯罪，他明确反对，“没有人可以将历史真相合法化”。另一篇短文提醒，世俗主义是公共生活怎样安排，无神论是关于有没有神的主张，两者不能混。</p>
+<h3 class="marker">美国的八年</h3>
+<p>第四章以2001年初夏白宫的一次会面开场，作者被请去给出访欧洲前的小布什出主意。几个月后飞机撞上世贸大厦，他随即写下评论，说美国可能走向几条不同的路。2003年他批评美国知识界流行的反欧情绪，听鲍威尔在联合国拿出证据后，又写文章为犹豫不决辩护。</p>
+<p>到2006年他已经说得很直，美英借虚假的借口打进伊拉克，赢家是伊朗，一连串事情都在恶化。2008年大选，他跑到密苏里一个叫华沙的小镇看种族观念，又在华盛顿街头看人们庆祝奥巴马胜选。人群喊“是的，我们能行！”他回到旅馆却在问，他们真的能行吗。</p>
+<p>章末的《自由主义》解释他自己的立场。在美国，这个词被政敌抹成高税收和道德放任。他列出一组最低要素，法治下的自由、受限和负责任的政府、市场、宽容，加上对个人和普遍价值的看重。他的俏皮话是“美国人热爱自由主义，但不敢说出口。”</p>
+<h3 class="marker">走出西方</h3>
+<p>第五章去了缅甸、伊朗、香港、埃及和巴西。缅甸一篇写于2000年，受访者一律用代号，因为露出名字就要回牢房。一位坐过牢的人告诉他狱里吃老鼠，没法烧，“我们就让它们在太阳下晒干然后生吃”。农村里人们互相打招呼似的问“手指还是汤勺”，手指表示碗里米够多，能抓着吃，汤勺表示只剩稀汤。他拜访了昂山素季，她设想用真相委员会处理旧账。</p>
+<p>在伊朗，他见到大批不满现状的年轻人，也发现他们一致反对外国轰炸，因此主张西方别做让政权重获支持的事。在香港，他感到经济重心正向东移。在埃及，他判断穆巴拉克之后伊斯兰力量只会更强。在圣保罗和里约的棚户区，他看到少年进贩毒团伙，也看到母亲领了补贴送孩子上学。</p>
+<h3 class="marker">作家、事实和尾声</h3>
+<p>第六章写和事实打交道的人。格拉斯瞒了六十多年的党卫军经历，作者认为问题主要在他事后长期一边训人一边隐瞒，回忆录本身仍是好书。电影《窃听风暴》让他回头谈自己的东德秘密警察档案，三百二十五页记录，他比作有毒的玛德莲蛋糕，还找到了当年的告密者和军官。奥威尔占两篇，一篇论他的诚实，一篇查他交给外交部的名单。哲学家伯林和事实文学各有专文。</p>
+<p>第七章是三篇短文。一篇说全球资本主义赢得太彻底，可地球撑不住人人无限制地想要更多。一篇借新奥尔良的风灾提醒，文明那层外壳很薄。最后一篇写于平安夜，感叹自己这一代欧洲人运气太好。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">全书反复追问的是，一个写当下的人怎样知道什么是真的，又该怎样对写下的东西负责。</p>
+<p>历史学家通常等尘埃落定再动笔，手里有档案，也知道结局。作者偏要在事情发生时就写。好处是气味、声音和当事人的犹豫还在，代价是他不知道后来会怎样，身边的每个人又都想让他相信某个版本。</p>
+<p>第一层回答很朴素，到场，记下来。1989年布拉格的剧院里，反对派开会，只有他这个外人拿着本子，心想“如果我不记下来，就没有人记下来了。”基辅和贝尔格莱德的报道都靠这股劲。事实在这里是对付强权的武器，选票数得出来，人数查得清楚，统治者就赖不掉。</p>
+<p>写白俄罗斯时他有一句拗口的话，“有太多的人，也只有这么多人走上街头。”太多是道义上的判断，只有这么多是数出来的数目。他同情街上的人，可不让同情把数字撑大。按序言的说法，事实本身也要经受全部现有证据的考验，合心意的那些尤其如此。</p>
+<p>对手却不止一种。一种直接造假，白俄罗斯的政权和帮它出主意的人靠话术造出另一个现实。另一种更难察觉，拿真真假假的材料按政策需要重新摆放，伊拉克情报就属这一类。作者承认自己栽在后一种上，他太信任唐宁街和美国国务卿鲍威尔这些拿出材料的人。</p>
+<p>可是到场还不够。记忆会改口，作者形容“记忆是一个可以重新加工的CD”，人人脑中都住着一位小说家。于是在《事实文学》里，问题从怎样搜集事实深入到怎样管住自己。他把纪实与虚构之间看成一道没有岗哨的边境，作家很容易从事实那边走进虚构而不自知。</p>
+<p>守这道边境的理由首先是道德的。“描写现实世界的文字会在现实世界里产生影响。”他写自己的秘密警察档案时，差点把一个并非告密者的人写成告密者。写错一个名字，受害的是活人。他由此提出两项检验，写的事是否真实，写的人是否诚实。</p>
+<p>诚实并不等于自称客观。奥威尔写西班牙内战时提醒读者，要当心他的偏见、他对事实的误解和他只从一个角度看问题造成的曲解。作者的读法是，奥威尔等于说不要相信我，结果读者反而信了他。把自己站在哪里讲明白，读者才知道该在哪里打折扣。</p>
+<p>有人会把这种态度读成和稀泥，书里的意思相反。奥威尔认为“只有不属于任何党派的作家才能诚实。”作者紧接着说这不等于骑墙，奥威尔去西班牙打过仗，喉咙被子弹打穿。作者自己对独裁、对强迫戴头巾和强行禁头巾，态度都很明确。他把犹豫留给证据确实两面的问题。</p>
+<p>事实还有第二重麻烦，查实了也未必好判断。秘密警察档案里的每一行都可能是真的，读的人若用非黑即白的办法，会认定告密者必是坏人、异见者必是好人；若一概说可以理解，又抹掉了害人者和受害者的界线。作者找当年盯过他的人谈话，每人的故事都可以理解，他形容为太可以理解了，这正是危险所在。奥威尔那份名单也是这样，纸面确凿，它意味着什么要放回1949年去看。</p>
+<p>走出欧洲以后，问题又多了一层，外人到底能看见多少。在缅甸，他为了保护受访者改用代号，还得删掉会暴露身份的细节，读者想核对也核对不了。可核查和保护活人在这里直接相撞，他选了保护人，同时告诉读者自己隐去了什么。</p>
+<p>在巴西，他赞叹种族通婚带来的美，随即提醒自己，一个外来者到棚户区转几天就说“这些人多么漂亮！”是危险的，他说会写东西自嘲，然后还是照实说出自己的感受。这几处的做法相同，看到的写下来，看的人是谁、看了多久，也一起交代。</p>
+<p>最后一层是时间。写白宫会面时，作者指出历史学家几乎做不到的一件事，是理解当时人们还不知道什么。知道了结局，就容易以为结局早已注定，他借柏格森的说法叫它“回顾决定论的错觉”。所以他保留各篇原来的判断，把发表年份标在文末，只改重复和笔误，让读者能看见他哪里看错了。</p>
+<p>我读到的主线是，事实的颠覆性先对着别人，后来也对着作者自己。它能推倒米洛舍维奇的谎言，也照出作者在伊拉克问题上的轻信。书里没有用一句话这样总结，但序言认错、正文留着旧判断，指向的就是这一点。</p>
+<p>这也解释了为什么他自称自由主义者，却总爱写自己的犹豫。先认定立场再挑事实，最省力，也最容易把事实摆弄得配合政策。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">下面三处分别是一次会面、一份档案和一篇文章的结尾。三处都很具体，看得出作者怎样处理手里的材料。</p>
+<h3 class="marker">白宫里的两个钟头</h3>
+<p>2001年5月31日，作者和几位学者、记者坐进白宫，给即将访欧的总统上课。布什突然走进地图室，他几小时后在机场记下第一印象，“很高。方脸、褐色皮肤。黑色西装。相当正式的问候。简洁的风格。”全是眼睛看到的，没有一个评语。</p>
+<p>接着是对话。总统自称直率的德州人，问大家“我们希望欧盟成功吗？”作者和同行的记者说当然希望。他又说起一次峰会，有人称他是世上最有权势的人，他承认胜任这份工作需要点时间。作者写道，他显然对自己有些怀疑，“我也是。”</p>
+<p>两个多小时里话题一个个过去。谈气候，总统认定欧洲人想借减排条约占便宜，说《京都议定书》“一塌糊涂”。谈盟国，他的判断跟着各国现任领导人走，好打交道的就喜欢。作者一条条记下，末了才给出画像，说他是保守的东海岸绅士和鲁莽的德州牛仔的混合。</p>
+<p>然后文章跳到四个月后。那些飞机来了，世界知道了答案，作者判定他无法胜任。写到这里他突然刹住，说当时在场的人并不知道这一切。这个转折很见功夫。他先让事后的判决落下来，再亲手把读者拉回那个还不知道结局的下午。</p>
+<p>结尾是回程的经济舱。邻座是一位又胖又热情的美国人，问他去华盛顿干什么。他看了看窗外，答道“喔，我刚刚会见了政府的一些人。”一场关系世界走向的谈话，被压成一句闲话。文末他还提醒，引语来自自己和同行事后整理的笔记，使用时要记着这一层。</p>
+<h3 class="marker">名单就在眼前</h3>
+<p>《奥威尔的名单》开头，作者坐在外交部一位高级档案保管员的桌前，面前是一个暗黄色皮革文件夹。里面是1949年5月2日打出的副本，列着三十八名记者和作家。奥威尔认为他们同情共产主义，不宜请去做反共宣传。收件人西莉亚·科万是他的朋友，当时在外交部的宣传部门任职。</p>
+<p>争论多年的两派各有现成说法。作者把指控拆开来查。说奥威尔是冷战一方的人，他认为成立；说他向秘密警察告密，他认为不成立，也没有证据显示名单上的人因此受害。名单里有一位后来被证实是苏联特工，也有判断失准的地方，笔记本里还有今天读来刺眼的族裔标注，他都照实写出。</p>
+<p>奥威尔自己掂得出这张纸的分量。寄信时他写明名单必须严格保密，因为把一些人说成共产主义追随者会损害名誉。作者还翻了他更长的底稿笔记本，上面的红蓝记号、划掉又圈回的名字，显出他下判断时也在反复。</p>
+<p>最见分寸的是结尾。查完这些，他并没有替奥威尔开脱到底，仍说最令人不安的是，一位名字几乎等于政治独立和新闻诚实的作家，怎么会卷进官僚宣传部门的合作里。这份不安是查清事实以后剩下的。事实洗掉了夸大的罪名，没有洗掉问题本身。</p>
+<h3 class="marker">书架上的两块石头</h3>
+<p>《事实文学》原是诺贝尔文学奖百年研讨会上的讲话。讲完记忆、造假和边境，作者忽然描写自己书架上的两样东西。一块是圆润的天然石头，灰里带一点粉色，和家人在苏格兰东北角的海滩上捡的。另一块是参差不齐的柏林墙碎片，一面带着鲜艳的涂鸦。</p>
+<p>在这之前，他刚举过一个反面例子。《碎片》以集中营幸存儿童的口吻写成，感动过许多人，后来被揭出是编造的。同样的句子，一旦知道事情没有发生过，分量就全变了。所以两块石头出场时，读者心里正需要一点摸得着的东西。</p>
+<p>一个天然，一个人造；一个光滑，一个粗糙；一个来自家人的下午，一个来自时代的裂口。他把它们叫作“事实文学的一首石头诗”。这里没有议论，可读者记得序言里的鹅卵石比喻，事实忽然有了重量和手感。石头可以摆在不同位置，拼出不同图案，却不能凭空变出一块。</p>
+<p>紧接着的两句把文章收住。实事求是对作家是很大的约束，但自我约束对艺术至关重要，“在这条边境上，我们应该坚守。”他讲守则时不靠训诫，先让人摸到两件真东西。整本书的脾气大致在此，判断可以大胆，根脚要摸得着。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这本书最可贵的是把看法和看法的来历一起交出来。后来的事让其中一些判断落了空，读法也因此要变一变。</p>
+<p>我被说服的是他处理事实的习惯。说自己在场还是转述，引语从哪里来，哪里只是推测，大多交代得清楚。写奥威尔名单和秘密警察档案的几篇尤其好，查到哪里说到哪里，查完仍不好判的就照实说不好判。文末标年份、保留误判，也让人可以复核他。</p>
+<p>存疑的也有。他最熟的是中东欧，那几篇有细节、有老朋友、有多年的积累。到埃及、巴西、香港，篇幅短，停留浅，读起来更像聪明的旅行随笔。他为伊拉克问题上的犹豫辩护时，还把萨达姆储有大量生化武器当作支持开战的理由之一，后来证明没有。</p>
+<p>拿今天的事回看，缅甸后来开放过，2021年军人又夺了权；英国在2016年公投决定脱离欧盟；乌克兰从2022年起陷入全面战争。他写欧洲靠吸引力改变邻国时的那份信心，现在要打些折扣。这些不能算他失职，当时谁也看不见。书里有用的是判断的根据，结论本身可以过期。</p>
+<p>还有一点要留意。这是文集，同一个立场、同一些例子会重复出现，篇与篇的分量差得很远，不必从头读到尾。想看现场功夫，读米洛舍维奇、乌克兰和缅甸三篇；想想写作伦理，读《事实文学》和奥威尔两篇；关心欧美关系，读《总统先生》和《欧洲实力有道德基础吗？》。</p>
+<p>中译本有几处要当心，除了开头说的那个关键词，还有把小布什写成第四十二任总统之类的错。梁文道的导读题为《老英国自由派的犹豫》，抓得很准，可以读完正文再看。想找一套政治理论的人会失望，想学怎样一边下判断一边给自己留下被纠正余地的人，会有收获。</p>
+<p class="closing-quote">他让读者看见自己哪里看错了，这比句句说中更难得。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 观点、场景和引文依据于金权译《事实即颠覆》（广西师范大学出版社2014年9月第1版，ISBN 978-7-5495-5686-1），原作 Facts are Subversive 出版于2009年。</p><p>2. 2002年7月23日会议纪要的英文原句为 the intelligence and facts were being fixed around the policy，中译本作“搜集”，与原意不合。中译本又称小布什为美国第42任总统（应为第43任）；《为骑墙派辩护》评的是2003年鲍威尔在安理会的发言，文末却标作2001年。</p><p>3. 缅甸2021年政变、英国2016年脱欧公投、乌克兰2022年以来的战争属书外公开史实。第二部分末段关于事实转向作者自己的说法是解读者的读法。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《事实即颠覆》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E4%BA%8B%E5%AE%9E%E5%8D%B3%E9%A2%A0%E8%A6%86#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
