@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>山月记 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%B1%B1%E6%9C%88%E8%AE%B0#catalogue" title="把《山月记》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">山月记</div><p class="cover-sub">一个人和他放不下的那件事</p></div>
+<div class="cover-meta"><p><strong>著者</strong>中岛敦</p><p><strong>译本</strong>韩冰、孙志勇译 · 中华书局版</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead"></p>
+<p>中岛敦是日本昭和时期的作家，1909年生，1942年去世，只活了三十三岁。他出身汉学世家，小说常从中国古书取材。这个译本收了九篇作品，短的几页，长的《光·风·梦》写小说家史蒂文森的最后几年。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　一个诗人变成老虎，一个射手忘了弓，一个史官受刑后把书写完。九篇故事换了许多时代和地方，反复问同一件事，一个人认定要做的事，会把他变成什么样。</p></div>
+<div class="primer"><p><strong>读法</strong>　先读《山月记》《高人传》《李陵》三篇，能很快摸到作者的路数。《弟子》和《光·风·梦》篇幅较长，节奏慢一些。书末有译者之一韩冰的评介，适合读完再看。</p></div>
+<h3 class="marker">山月记，变成老虎的诗人</h3>
+<p>唐代陇西人李徵少年登第，性情孤傲，嫌小官的差事屈辱，辞官回乡专心写诗。诗名迟迟不来，生活日渐困窘，只好再去做地方小吏，昔日看不起的人成了上司。一次出差途中他半夜发狂，冲进山野，从此失踪。</p>
+<p>第二年，他的老友袁傪奉命出使岭南，清晨过山林时遇到一只猛虎。虎扑到一半又躲回草丛，里面传出人声。李徵隔着草丛讲述经历，说自己一天里只有几个小时还有人的心，这样的时间正越来越短。</p>
+<p>他请袁傪记下自己还背得出的几十首诗。袁傪觉得作者资质第一流，可离第一流的作品似乎在某个微妙处还差一点。李徵随后剖析自己，想靠诗成名，却不肯拜师切磋，又不愿与俗人为伍。他给这种心理起名叫“懦弱的自尊心和自大的羞耻心”。</p>
+<p>他最后才托付妻儿，并自嘲先惦记诗稿后惦记家人，正因为是这样的人才沦为兽身。袁傪走上山丘回望，老虎在月下咆哮几声，跃回草丛。</p>
+<p>他讲起变化之初的事。那晚他听见屋外有人叫他名字，追出去狂奔，不知不觉手脚并用，身上生出力气和毛。起先他以为在做梦，后来看见兔子跑过，人心忽然消失，回过神来嘴边都是血。他说最怕的是有一天完全做惯了老虎，连恐惧也没有了。</p>
+<p>临别前他当场作了一首诗，抒写同类为官、自己为兽的悲哀。他还叮嘱袁傪回程别走这条路，到那时自己可能认不出故人。袁傪的随从照着记下了诗稿，李徵的声音又高声诵读起旧作，格调很高。</p>
+<h3 class="marker">牛人、盈虚，两个落进黑暗的贵族</h3>
+<p>《牛人》写鲁国大夫叔孙豹。他做过一个屋顶压下来的梦，被一个面黑如牛的男子救下。多年后，早年一夜情缘生下的儿子找上门，长相同梦中人分毫不差，取名为牛。竖牛伶俐能干，渐渐成了父亲与外界之间唯一的通道。</p>
+<p>他两头传假话，借父亲之手害死长子，逼走次子。病中的叔孙豹发觉时，身边已经叫不到任何别人，饭菜被竖牛吃掉，三天后饿死。结尾写他临终所怕的已经超出一个想杀他的人，是世界本身冷酷的恶意。</p>
+<p>《盈虚》写卫国太子剻聩。他谋刺后母不成，流亡十七年才夺回君位，登位后忙着报复旧怨、补偿享乐。他让人割下一个戎人妇女的头发给宠姬做假髻。后来政变出逃，跌伤了脚，爬进一户人家求救，主人正是那妇人的丈夫。</p>
+<p>剻聩初回国时也并非毫无道理可讲。他在外吃尽苦头，看着儿子占着本该属于自己的位子，心里积的怨很深。可一旦大权到手，他想做的不过是清算旧人、斗鸡取乐。小说末尾他抱着一只早被捂死的公鸡在草丛里爬，君主的体面一点不剩。</p>
+<p>两个故事都短，写法像史书，一件事接一件事，很少停下来解释。读者看着他们一步步走进去，自己早就看出危险，当事人偏看不见。</p>
+<h3 class="marker">高人传，忘了弓的射手</h3>
+<p>赵国人纪昌立志做天下第一射手。师父飞卫要他先练不眨眼，他钻到妻子织布机下盯了两年。再练看小如大，对着一只虱子看了三年，虱子在眼里大如马匹。</p>
+<p>学成之后他想除掉师父好独占第一，两人对射，箭在空中相撞落地。飞卫怕他再动念，指他去山里找更高明的甘蝇。甘蝇两手空空，做出拉弓的样子，高空的老鹰应声落下。</p>
+<p>纪昌学了九年下山，面容像木偶，再不碰弓。邯郸人反而更加敬重他，传说屋顶夜里有弓弦声，盗贼翻墙被杀气打落。去世前一两年，他在朋友家看到一件器具，认不出那是弓。</p>
+<h3 class="marker">夫妇与狐凭</h3>
+<p>《夫妇》的背景是帕劳群岛。老实人吉腊·克西桑受够了泼辣善斗的妻子爱必鲁。当地女人争情人可以公开决斗，爱必鲁从无败绩，直到遇上住在男子公社的丽美。吉腊后来随丽美逃到她的村子，爱必鲁闹了一场，很快嫁给村里的富人。两人分处两地，各自过得很好。</p>
+<p>《狐凭》写湖上部落里的夏克。弟弟死于外敌之手后，他开始说胡话，先是替弟弟说，后来替鲤鱼、鹰和母狼说。人们爱听，也开始怀疑这些故事是他自己编的。他拿长老取笑，长老记了仇，又指出他整个冬天不劳动。</p>
+<p>春天他忽然讲不出新故事，没有人替他说话，部落借雷声定了他的罪，杀了他分食。小说末句说，早在荷马之前，“有一位诗人就这样被吃掉了”。</p>
+<p>夏克的变化写得很细。他起初只是伤心弟弟惨死，后来发现听众脸上的惊恐和放松都随他的话起伏，乐趣再也压不住，故事越编越巧。他自己也弄不清这算不算中邪。等灵感一走，连旧故事都讲得没了光彩，从前最热心的听众反过来怨他白吃了大家的过冬口粮。</p>
+<h3 class="marker">弟子，子路与孔子</h3>
+<p>游侠子路提着公鸡牵着公猪去羞辱孔丘，几番问答之后当场拜师。他佩服老师这个人，对礼乐细节却总是不耐烦。他有自己不能让步的东西，一种对信义近乎直觉的坚持。</p>
+<p>他心里一直有个疑问，为什么常常邪恶得势、正直受苦。孔子的大才大德换来的是终身漂泊，他为此不平，决心做老师的盾牌。师生在明哲保身上也有分歧，一个大臣因直谏被杀，孔子认为不智，子路想不通。</p>
+<p>晚年他在卫国做官，政绩很好。政变发生时别人往外逃，他往里冲，要救主人孔悝。受伤倒地后他把冠扶正系好，喊出“君子是正冠而死的”。孔子听到消息潸然泪下。</p>
+<p>师生相处的细节很多。孔子嫌子路鼓瑟有杀伐之气，子路闭门苦思到消瘦。有人说老师闲话，他挥拳就打，孔子后来苦笑说，自从子路入门，耳边再听不到恶言。陈蔡绝粮时他带着怒气去问，听了回答又高兴得拿起兵器起舞。</p>
+<p>周游列国的漫长年月里，子路渐渐明白了老师那种不绝望、不轻视现实、在给定范围内做到最好的智慧。他不再盼哪位诸侯用孔子之道，却认定这趟旅程本身有超出一时一国的意义。</p>
+<h3 class="marker">李陵，三个人三种活法</h3>
+<p>汉将李陵带五千步兵深入匈奴腹地，以寡敌众苦战多日，箭尽之后被俘。朝廷上人人顺着武帝的怒气指责他，只有太史令司马迁替他辩护，结果被处宫刑。</p>
+<p>司马迁在蚕室里痛不欲生。他觉得自己没有做错任何事，错的似乎只是活着这件事本身。支撑他的是父亲临终托付、也是他自己离不开的修史工作。他逼自己相信，从前那个伟丈夫已经死了，剩下一台书写的机器。</p>
+<p>李陵起初想找机会立功回汉。后来武帝误信传言，以为他替匈奴练兵，杀了他全家。他于是娶了单于的女儿，接受王位，却始终不肯带兵打汉朝。</p>
+<p>旧友苏武被扣北海牧羊，衣食无着，拒不投降。李陵两次去看他，觉得自己所有的不得已在苏武面前都站不住。武帝死讯传来，苏武南望恸哭呕血。多年后苏武归汉，李陵设宴送别，边舞边唱，泪流满面。司马迁则写完《史记》，整个人像空了一样。</p>
+<p>李陵在胡地的日子写得很耐心。单于厚待他，左贤王跟他学箭，两人打猎时还结下友情。他发现匈奴的许多风俗在那片土地上自有道理，汉人的礼节反倒可疑。心情烦闷时他纵马狂奔几十里，累到没有力气再想胡汉之分。</p>
+<p>司马迁一边的笔墨集中在内心。他把怨恨依次投向皇帝、奸臣、老好人，最后回到自己身上，仍找不到出口。重新动笔以后他几乎不开口说话，写到受过宫刑的人时会不由得呻吟。写作中他让屈原、荆轲这些人替自己发声。</p>
+<h3 class="marker">光·风·梦，史蒂文森在萨摩亚</h3>
+<p>全书最长的一篇，第三人称叙述同史蒂文森的手记交替。他患肺病咳血，为了气候迁到南太平洋的萨摩亚，盖房开荒，自称蚕，不管幸福与否都得吐丝。土人叫他茨西塔拉，意思是讲故事的人。</p>
+<p>岛上由英、美、德三国势力操纵。他同情无冕的酋长玛塔法，给《泰晤士报》写公开信，四处奔走调停。战争还是来了，玛塔法被流放，他帮不上忙，一再责骂自己是无用的文人。</p>
+<p>他同时被稿债、咳血和创作停滞折磨。他怀念苏格兰，回想同父亲的信仰冲突，怀疑自己只是个通俗小说家。后来被释放的酋长们自愿为他修了一条路，这是当地人最不愿做的苦活。他感动得像孩子。</p>
+<p>手记里也有很多日常。猪拱玉米田，含羞草怎么也除不干净，仆人被假装召来的怪物吓得坐立不安。他说自己最快乐的时刻之一是独自在密林里挥斧。可可下种那天全家都成了泥人，账目上的钱却总是不够，他想起晚年被债务逼着赶稿的司各特。</p>
+<p>叙述者的部分补出他的来历。他出身爱丁堡的灯塔工程师世家，不肯继承家业，也丢掉了父亲的信仰。他追随年长自己的美国女子芳妮远赴加州，几乎送命。婚后芳妮照料他也管束他，连《化身博士》的初稿都被她丢进火炉。</p>
+<p>临终前不久，他在黎明的山冈上看日出，心中的阴郁一扫而空。1894年12月3日他突然倒下。萨摩亚人连夜开路，把他葬在山顶。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead"></p>
+<p>九篇放在一起，能看出中岛敦反复在想几件事。</p>
+<p>第一，人身上有一个自己管不住的东西。李徵叫它猛兽，说世人都是驯兽师，猛兽就是各人的性情。叔孙豹遇到的是来自外面的恶意，剻聩毁在自己的报复心上。这种东西不一定被理性驯服，有时它就是这个人的全部。</p>
+<p>这一点在几个故事里表现得各不相同。子路的那份东西让他赢得老师的喜爱，也让他死在卫国的院子里。史蒂文森身上那股写的冲动，像秋千一样把他荡到高处，医生的话全被抛在脑后。人说自己在做选择，很多时候是那个东西在选。</p>
+<p>第二，执着于一件事，会同时成就和毁掉一个人。李徵为诗变兽，纪昌把射术练到忘掉弓，司马迁靠修史活下去，也被修史耗空。作者没有简单赞美专心，他让每一种专心都带着代价，有的滑稽，有的可怕。</p>
+<p>第三，写作尤其危险。夏克从讲故事里尝到化身他物的乐趣，从此不事劳作，最后被吃掉。李徵写诗写到不像人。史蒂文森把自己比作吐丝的蚕。作者本人一直在病中写作，这些人身上显然有他自己的问题。</p>
+<p>还要看到听众和读者的位置。夏克的故事随听众的脸色生长，最后也毁在人群手里。李徵托人传诗，盼的是有人看。史蒂文森嘴上轻视大众，又承认自己全身心依靠他们。写给自己和写给别人，这些人谁也没能分得干净。</p>
+<p>第四，命运不讲道理，人怎样接它却有分别。李徵说连理由都不知道就被强加的事，也只能接受。子路问天为什么不赏善。司马迁相信什么样的人遇什么样的事，宫刑打碎了这个信念。苏武不问道理，只是不低头。同样的无理，各人接住的姿势大不一样。</p>
+<p>第五，对文明的自大要怀疑。帕劳的夫妇故事、湖上部落、匈奴风俗、萨摩亚的酋长，都被写得有自己的道理。匈奴单于说汉人只是会掩饰，史蒂文森认为殖民政策应当从热爱当地人做起。作者在日本殖民机构任过职，笔下这份清醒值得注意。</p>
+<p>作者也不肯把任何一种接法捧成标准答案。苏武令人敬畏，可李陵留在胡地有妻有子、有朋友，也有自己的道理。孔子的审时度势有智慧，子路的不管不顾有热度。两边都写足了，判断留给读者。</p>
+<p>第六，古书里的人可以活过来。他借司马迁的困惑说出自己的写法，把不同的人写成同一个样子，算不上述。所以他写李陵的犹豫、子路的急躁、纪昌的呆滞，都是从几行史料里撑开一个具体的人。</p>
+<p>第七，行动和文字哪个更实在，是书里反复出现的对照。子路看不起耍嘴皮子的同门，认定出事时能替老师卖命的只有自己。苏武什么也不写，只是活着不低头。史蒂文森伐木、调停、参政，羡慕行动，末了又回到书桌。司马迁则只剩下写。作者没有排出高下。他让写作的人羞愧于自己的无力，又让他们的文字成为唯一留下来的东西。</p>
+<p>还有一层藏在结构里。《狐凭》的诗人没有文字，故事随他一起消失。李徵有诗稿托人传抄。司马迁有一百三十卷书。史蒂文森生前就要出全集。四个写作者的处境排开，能看到同一种冲动在不同条件下的结局。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead"></p>
+<p>几处写法值得细看。</p>
+<h3 class="marker">草丛里的声音</h3>
+<p>老虎几乎始终没有露面。前面长长的独白都隔着草丛传出来，读者只听见一个有教养、爱自嘲的文人在说话。越像人，越让人难受。直到最后才让虎跃出一次，对着失去光彩的月亮叫几声。作者懂得该把最可怕的东西藏到最后。</p>
+<p>另一处妙笔是袁傪对诗的判断。好友性命交关的时刻，他仍然听出那些诗差着一点。这一句很冷，也很诚实。变成老虎并没有让诗变好，悲惨遭遇换不来才华。</p>
+<p>老虎说话的分寸也好。它请求传诗时仍讲体面，评说自己时带着读书人的尖刻，说到兔子和血才露出兽性。一个声音里两种东西在争，读者听得出哪一种正在占上风。</p>
+<h3 class="marker">认不出弓</h3>
+<p>纪昌的结局读来像笑话。射术的顶点是连弓的名字都忘了，邯郸的画家从此收笔、乐师剪弦。可以读作道家式的最高境界，也可以读作一个人把自己练空了，周围的人替他编出神话。叙述者一本正经，说不能歪曲古书，两种读法都留着。这种含混比任何一种解释都耐读。</p>
+<p>另外，作者把纪昌练功的过程写得极一本正经。虱子看成马，箭箭相接连成直线，妻子织布时睫毛上掠过锥尖也不眨。夸张一层层加上去，语气始终平稳，笑意就从这里来。</p>
+<h3 class="marker">冠和缨带</h3>
+<p>《弟子》前面写子路种种莽撞，连正冠这样的礼，他本来最不耐烦。临死他却坚持把冠戴正。几十年跟随老师，形式终于进到身体里。同时这又是他自己的刚烈，孔子早就料到他不会平常地死。一个动作收住了整个人物。</p>
+<h3 class="marker">三条线的对照</h3>
+<p>《李陵》让李陵、苏武、司马迁互为镜子。李陵的理由很充分，全家被杀，任谁都会原谅他。作者偏让一个连原谅自己都不肯的苏武站在旁边。苏武并没有指责他，只是存在着，就足以让他不安。</p>
+<p>最好的一笔在苏武的痛哭。李陵一直把他的坚持看成倔强，看到他为武帝恸哭到呕血，才发现底下是对故国土地本能的热爱。那是李陵已经失去的东西。</p>
+<p>开头的写法同样利落。几百字交代天寒地远、孤军深入，读者已经知道这支队伍凶多吉少。随后的战事按日推进，箭一点点射完，人一点点减少。到李陵独自出帐又默默回来，只说了一句罢了，绝境全在这两个字里。</p>
+<h3 class="marker">蚕和蛾</h3>
+<p>史蒂文森的手记里，他说自己是蚕，茧已经织完，还有什么理由活下去。想象中的朋友回答，要变成蛾子咬破茧。后面他开始怀疑作品和人生哪个更要紧，想到歌德的作品是人的副产品，自己却好像只是作品煮剩的汤渣。九篇里对写作的追问，到这里说得最直白。</p>
+<h3 class="marker">修路</h3>
+<p>玛塔法失败后，史蒂文森深感自己无用。获释的酋长们却扛着工具来了。他明知最后还得自己贴饭钱和工具钱，仍然高兴得不得了。宴请时许多白人拒绝出席，来的大多是当地人，他劝他们开路、种树、守住土地。一个总在怀疑文字有何用的人，在这里看到自己做过的事确实留下了东西。</p>
+<h3 class="marker">父与子</h3>
+<p>手记和回忆里，父亲争不过儿子，只好跪下责备自己没有教好。儿子则恼火地发现，一到父亲面前自己就只会说幼稚话。多年冷战后，听说儿子在外挨饿，父亲先伸了手。这几页没有一句煽情，却是全书最近人情的地方。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead"></p>
+<p>这本书最好的地方是它对执念既不歌颂也不嘲笑。现在谈热爱和专注，多半只讲回报。中岛敦把账算得更全，你放不下的那件事会给你什么，也会拿走什么。</p>
+<p>李徵的自我剖析尤其戳人。怕自己不是明珠所以不敢打磨，又有几分相信自己是明珠所以不肯混在瓦砾里，这种两头卡住的状态，很多人都认得。出路他自己也说了，才华不如他的人靠专心磨砺成了大家。想做的事，拿出来给人看，比藏着保全自尊要紧。</p>
+<p>弱处也有。几篇取材古书的故事依赖读者对原典的记忆，《弟子》中段像人物评传，推进较慢。《光·风·梦》里手记很长，内容时有重复。帕劳和湖上部落两篇，带着旧时代外来观察者的眼光，今天读要留意。</p>
+<p>还有一处要分辨。书里常把极端的专心写得很美，现实里的人身体有限、家里有人。李徵的妻儿、史蒂文森的家人都在为这种专心付账。读时不妨把这些人也算进去。</p>
+<p>中国读者读它另有一层趣味。子路、李陵、司马迁本来都熟，可经一个日本作家重写，焦点从忠奸是非挪到一个人心里过不过得去。熟故事变得陌生，这正是改写的价值。</p>
+<p>和常见的励志读法相比，我更看重书里对自欺的提醒。李徵说才能不足是怕被人看破，刻苦太累是不愿承认的懒。这种话由一只老虎说出来，有点荒唐，也就更容易听进去。子路那边又是另一面，认准了就去做，代价自己扛，并不需要谁证明值得。</p>
+<p>译文总体干净，保留了汉语古书的腔调，引文部分读起来很顺。九篇的分量并不均衡，好在每篇都能单独读。时间少的人读《山月记》只要几页，想看作者全部本领的人应当读完《李陵》。</p>
+<p>读完可以问自己一句，有没有一件事，我因为怕做不好而一直只在心里做着。</p>
+<p class="closing-quote">人人心里养着一头兽，要紧的是认得它。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据中华书局版中译本写成，韩冰、孙志勇译。引号内文字照录该译本。</p><p>2. 故事情节依小说本身叙述，与《左传》《史记》《汉书》等史籍不尽相同，不宜当作史实。</p><p>3. 作者生平据书末韩冰的评介，未另行核实。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《山月记》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%B1%B1%E6%9C%88%E8%AE%B0#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
