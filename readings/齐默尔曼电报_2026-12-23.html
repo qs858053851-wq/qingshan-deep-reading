@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>齐默尔曼电报 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   齐默尔曼电报";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E9%BD%90%E9%BB%98%E5%B0%94%E6%9B%BC%E7%94%B5%E6%8A%A5#catalogue" title="把《齐默尔曼电报》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">齐默尔曼电报</div><p class="cover-sub">一封密电怎样把不肯参战的美国推过了那道线</p></div>
+<div class="cover-meta"><p><strong>著者</strong>巴巴拉·塔奇曼</p><p><strong>译本</strong>英文原版 The Zimmermann Telegram 扫描本</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从破译室到国会大厦</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">一个国家要到什么时候才肯相信有人要打它</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">破译室、古堡和记者会</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">追问塔奇曼</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">这本书只追一封电报。1917年1月德国外交大臣发出它，英国人截下它，六个星期后它登上美国各大报纸头版。塔奇曼从破译它的那个早晨写起，再退回去讲它是怎么长出来的，最后讲它在美国引爆了什么。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　1917年初，德国决定放手用潜艇击沉商船，又怕美国参战，便密电驻墨西哥公使，拉墨西哥和日本一起对付美国，许诺墨西哥收回失地。英国破译了电报，藏住自己的本事，把它交给美国。德国外长当众认账。一个月后美国对德宣战。</p></div>
+<div class="primer"><p><strong>读法</strong>　想先看故事，读第一章，再跳到第九至十二章。想明白德国为什么会打墨西哥和日本的主意，回头读第二至第六章。</p></div>
+<table class="cast"><tr><th>人物</th><th>身份</th><th>在书里做了什么</th></tr><tr><td>齐默尔曼</td><td>德国外交大臣</td><td>发出电报，事后当众承认</td></tr><tr><td>霍尔</td><td>英国海军情报处长</td><td>扣住电报，设法在公开时不暴露破译能力</td></tr><tr><td>威尔逊</td><td>美国总统</td><td>一心调停，最后请求国会宣战</td></tr><tr><td>伯恩斯托夫</td><td>德国驻美大使</td><td>一直劝本国不要激怒美国</td></tr><tr><td>卡兰萨</td><td>墨西哥总统</td><td>亲近德国，最后选择中立</td></tr><tr><td>埃克哈特</td><td>德国驻墨西哥公使</td><td>电报的最终收件人</td></tr><tr><td>佩奇</td><td>美国驻英大使</td><td>盼望美国参战，把电报发回华盛顿</td></tr></table>
+<h3 class="marker">1917年1月17日的早晨</h3>
+<p>这一天，欧战已经打了三十个月。上一年的索姆河战役，双方伤亡超过一百万，战线几乎没动。英国快没钱了，盼着美国下场。威尔逊总统偏偏只想当调停人，哪一边也不帮。</p>
+<p>英国海军情报处有个极少人知道的房间，代号40室。当班的是两个文职人员，一位牧师出身的学者，一位从出版社借来的年轻人。他们收到一份德国电文，有一千多个数字组，认出它用的是德国外交密码的一个变体。</p>
+<p>两个钟头后，电文里浮出了墨西哥、同盟，还有日本。内容分两部分。一是德国将在2月1日重开无限制潜艇战，驶进战区的商船，不管属于敌国还是中立国，一律不打招呼就击沉。二是让驻墨公使在美国参战时向墨西哥提议结盟，落款是齐默尔曼。</p>
+<p>提议的条件是一起作战、一起议和，德国出钱资助，墨西哥可以收回得克萨斯、新墨西哥和亚利桑那。最后这一层藏在当时解不开的三十组数字里，要再花几周才补全。</p>
+<p>情报处长霍尔上将看完就知道，这张纸也许能把美国拉进战争。难处是一公开，德国人就会知道密码被破，马上换掉。他把电报锁进保险柜，不声张。</p>
+<p>40室有这份本事，要从开战那天说起。英国的一艘电缆船把德国通往海外的海底电缆捞起来切断，德国从此只能靠无线电和别人的线路。空中的电波谁都能收。密码本则来自沉没的德国军舰，以及一个德国特工丢在波斯的行李。</p>
+<h3 class="marker">墨西哥和日本这两根刺</h3>
+<p>书接着退回二十年。德皇威廉二世早在1895年就画过黄祸图，此后一直相信日本是白人世界的大患，1907年还声称有一万名日本人潜伏在墨西哥，准备夺取巴拿马运河。美国这边也不断传出日本同墨西哥订了密约的消息。</p>
+<p>塔奇曼认为这些传言大多站不住，作用却很实在。她写道，就历史而言，“实际发生了什么，对后来事情的决定作用，还不如人们以为发生了什么”。德国让美国人也让自己相信，日本和墨西哥可能联手。</p>
+<p>墨西哥从1911年起革命不断。1913年韦尔塔将军政变上台，威尔逊拒绝承认，放话说“我要教拉丁美洲的共和国选出好人！”。1914年4月，一艘德国船载着军火驶向韦拉克鲁斯，威尔逊下令占领港口。</p>
+<p>这一仗死了19个美国人和126个墨西哥人，军火后来还是从别处上了岸。两国从此积怨很深。德国驻美大使伯恩斯托夫看得很清楚，说“墨西哥是上天送给我们的礼物”。</p>
+<p>日本是协约国一方，德国却一直想把它挖过来。德国原驻墨公使绕道去北京向日本人示好，日本故意把消息漏给盟友，好抬高自己的价码。</p>
+<p>美国人的神经本来就紧。1915年4月，日本军舰浅间号在下加利福尼亚的一处海湾搁浅，报纸立刻渲染成日本要在墨西哥登陆。</p>
+<h3 class="marker">在美国背后点火</h3>
+<p>欧战打响后，德国想让美国腾不出手。1915年，海军军官林特伦带着大笔经费到纽约，打算扶流亡的韦尔塔复辟，挑起美墨战争，同时破坏运给协约国的军火。美国特工早就盯上了他。韦尔塔在边境被捕，1916年1月死在美国。</p>
+<p>威尔逊这时换了路线，承认另一派首领卡兰萨的政府，为的是让墨西哥安定下来，不给德国可乘之机。被抛弃的军阀比利亚恨上了美国，1916年3月带四百骑兵越境，袭击新墨西哥州的哥伦布镇。威尔逊不得不派兵进墨西哥追剿，追了近一年也没抓到人。</p>
+<p>美军越深入，卡兰萨越恼火，两国军队还在卡里萨尔交了火。德国人趁机渗透，贿赂官员，资助报纸，公使埃克哈特成了总统府的常客。1916年10月他回报柏林，说卡兰萨愿意在必要时尽力支持德国潜艇。</p>
+<p>美国的正规军这时有五分之四钉在墨西哥边境内外。在柏林看来，这正是让美国无暇顾及欧洲的好局面。</p>
+<h3 class="marker">要和平，还是要潜艇</h3>
+<p>1916年8月，前线两位名将兴登堡和鲁登道夫接掌总参谋部，军人的话越来越算数。潜艇也造得差不多了。海军保证能在下一次收成前逼英国投降，美国就算参战也来不及运兵。首相贝特曼反对放开打，认为那等于把美国请进敌营。11月，齐默尔曼接任外交大臣。</p>
+<p>美国人很欢迎他。他是平民出身，高大和气，爱说笑，报纸把他的上台看作自由派抬头。实情相反，军方要的就是一个肯附和潜艇战的人。齐默尔曼原先也说过德国得罪不起美国，后来跟着喊得最响的一派走了。</p>
+<p>威尔逊连任后全力调停，1917年1月发表演说，主张“没有胜利的和平”。协约国不肯放过德国，德国只肯接受保得住战果的和平。总统的亲信豪斯上校还替德国大使安排了便利，让柏林借美国国务院的电报线、用德国自己的密码通信，名义上只谈和平。</p>
+<p>1月9日，德皇和军政首脑在普莱斯城堡开会，确定2月1日开打。贝特曼说了一个钟头反对的理由，最后还是屈服了。</p>
+<h3 class="marker">电报上路</h3>
+<p>齐默尔曼随即着手对付那个即将到来的敌人。他盘算，墨西哥从南面动手，再把日本拉进来，美国就顾不上欧洲。他并不相信墨西哥真能收回三个州，只认为这个诱饵卡兰萨拒绝不了。</p>
+<p>这封信原打算托一艘德国商用潜艇带到美洲，航班临时取消，只好改发电报。1月16日电报发出。按塔奇曼的说法，它走了三条路，德国的无线电台、瑞典外交部代转，还有美国国务院那条线。最后一条尤其讽刺，美国人行方便是为了谈和。40室在三条路上都截到了它。</p>
+<p>美国国务卿兰辛本来就反对替德国人传密码电报，碍于总统命令才照办。电报经过他手里十天后，他在日记里写道，“我希望那些冒失的德国人快点冒失一回。”他不知道那一回刚从自己手上过去。</p>
+<p>1月31日，德国通知美国，潜艇战次日开始。2月3日威尔逊宣布断交，同时说他仍不愿相信德国真会那样做，要看到实际行动。2月5日齐默尔曼又发一电，让埃克哈特不必等美国参战，现在就向墨西哥摊牌。</p>
+<h3 class="marker">霍尔把自己藏起来</h3>
+<p>美国断交并没有让霍尔松一口气。眼看威尔逊还抱着中立不放，潜艇在英国周围的海面上不断得手，2月5日他把电报从保险柜里取出来，交给外交部。</p>
+<p>可他还需要一个掩护。电报从华盛顿转往墨西哥时，伯恩斯托夫改过编号和抬头。只要公开的是墨西哥那一份，德国人就会以为泄密出在美洲。</p>
+<p>英国在墨西哥的一名特工，代号H，曾救过一个被误判死刑的英国印刷商。印刷商的朋友恰好在电报局做事。2月10日，霍尔拿到了他要的抄件。</p>
+<p>几天之后，美国驻英大使佩奇还在日记里认定美国根本不会参战。2月23日，英国外交大臣贝尔福把译文正式交给了他。贝尔福后来说，那是“我一生中最富戏剧性的时刻”。佩奇熬了一夜写说明，第二天发回国内。</p>
+<p>还有一道手续。为了让美国政府能说电报是自己解出来的，美国使馆的一名官员在40室人员带来密码本的帮助下，在伦敦使馆里把密文重解了一遍。</p>
+<h3 class="marker">一夜之间</h3>
+<p>威尔逊看到电报十分愤慨，尤其气德国竟用他给的方便图谋美国。他当时正要向国会请求给商船装炮。3月1日，电报内容见报。</p>
+<p>不少人怀疑这是英国人的伪造。参议员洛奇抓住机会，提案要求总统说明，把威尔逊和电报的真伪绑在一起。墨西哥、日本和埃克哈特都矢口否认。美国答应过英国不说来路，拿得出手的证明很有限。</p>
+<p>3月3日，齐默尔曼自己在记者面前承认了。伪造说当场瓦解。原先觉得欧战与己无关的中西部，一下子明白德国打的是美国本土的主意。</p>
+<p>3月18日，又有三艘美国商船被潜艇击沉。4月2日威尔逊到国会请求宣战，演说里专门提到这封截获的电报。4月6日美国对德宣战。</p>
+<p>卡兰萨在4月中旬决定中立。德国人始终没想到密码被破，还用同一套密码往返追查是谁泄了密。齐默尔曼四个月后下台。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">塔奇曼在卷首手记里引了一篇书评的话，说人们至今仍不真正知道威尔逊为什么决定让美国参战。她说自己想跟这位评论者打个招呼。全书可以当作她的回答来读。</p>
+<p>问题是这样摆着的。潜艇战已经宣布，美国商船不敢出港，威尔逊仍只肯断交。他说美国人不会相信德国怀着敌意，“除非到了我们不得不相信的时候”。这本书追问的，就是这个不得不相信是怎样来的。</p>
+<p>第一层，各方都活在自己的想象里。德皇念叨了二十年黄祸，把日本要从墨西哥进攻美国的故事越传越真。美国人听得多了，也心里发毛。齐默尔曼拿这套话吓唬过美国大使，讲久了自己也当真，于是押上了墨西哥和日本。</p>
+<p>他的电报偏偏戳中了美国人最怕的地方。一个凭想象设计的计划没能召来盟友，却召来了敌人。</p>
+<p>可是相信并不会自动发生。电报公开后，纽约一个亲英的上层聚餐会里，前驻英大使当场说它是伪造的，在座的人几乎全都附和。连最盼望参战的圈子都要先问一句证据。</p>
+<p>第二层是德国当政者的自负。用美国人提供的线路发图谋美国的电文，沿用开战以来没换过的密码，出事后认定只能是有人失职。塔奇曼把它叫作德国人“致命的自以为优越”，认为齐默尔曼正是被它一步步领进去的。</p>
+<p>军方同样如此。海军大臣断言，从军事上看，美国参战带来的帮助“等于零”。德皇和将军们拿这个判断做了决定，他们相信的是算得出的吨位，对算不出的人心没有兴趣。</p>
+<p>普莱斯城堡里的贝特曼则是另一种情形。他清楚后果，说得出全部理由，可是皇帝和将军一坚持，他就点头，也没有辞职。清醒的人并不缺，缺的是肯为清醒付代价的人。</p>
+<p>第三层是威尔逊。他认定只有不分胜负的和平才能持久，塔奇曼承认这是使他伟大的见识。可他听不进相反的意见，驻英大使的长信他干脆不看，欧洲人打红了眼的心情他也不肯正视。她的评语是，他的悲剧在于“手伸得太高”。</p>
+<p>她并没有把他写成糊涂人。宣战演说前夜，威尔逊对一位报人朋友说，美国一旦参战，宽容和清醒都会被忘掉，胜者强加的和平也将无人能制衡。他冲口而出，“如果还有别的办法，看在上帝分上，让我们抓住它！”</p>
+<p>在塔奇曼看来，威尔逊怕的东西很具体。战争会掐断他的国内改革，也会毁掉他做调停人、建国际联盟的机会。他守住中立，守的是自己对世界的全部打算。</p>
+<p>到这里，问题就从总统一个人转到了全体国民。华盛顿的官员早在1915年就见识过德国人的阴谋，多数美国人对此却没有切身感觉。船被击沉是残忍，可出事的是愿意上交战国船只的人，离内陆很远。1915年卢西塔尼亚号的惨案让人震惊，那是同情别人的震惊。</p>
+<p>电报不一样。它说的是有人要同邻国合伙割走美国的州，还要引一个东方强国从背后扑上来。内布拉斯加的人离两边海岸和墨西哥都有上千英里，也一听就懂。塔奇曼写全国坐直了身子，惊呼“<span class="anchor">They mean us!</span>”，意思是他们冲着我们来了。</p>
+<p>所以她看重这封电报，看重的是它改变了人们对自己处境的感觉。潜艇问题牵涉中立国权利和海洋自由，要靠法律家解释。割地的提议谁都看得懂，不需要解释。</p>
+<p>国务卿兰辛的估计是，它“一天之内完成了原本要几个月才能完成的转变”。威尔逊本人从没说过这封电报对他有多大分量。他指定的传记作者贝克认为，在瓦解他抵制参战的决心上，没有哪一击比它更重。</p>
+<p>这样一来威尔逊也失去了最后的依托。此前他可以不理会主战派的催促，因为国内多数人不跟他们走。电报公开后，舆论掉了头，他要说的话有人接得住了。</p>
+<p>塔奇曼也没有把话说满。俄国二月革命推翻了沙皇，三月又有商船被沉，这些都在起作用。电报只是“<span class="anchor">the last drop that emptied his cup of neutrality</span>”，让他那杯中立见底的最后一滴。</p>
+<p>她还说，就算电报从未被截获，德国迟早也会做出别的事把美国拖进来。只是时间已经很紧，再拖下去，协约国可能被迫议和。电报改变历史的地方在时机。</p>
+<p>全书末尾她说，这封电报在世界大事里只是一颗石子，但石子能打倒巨人。它打掉的是美国人的一个念头，以为自己可以关起门来过日子，与别国的事两不相干。她称之为天真时代的结束。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三个场面分别发生在伦敦的破译室、波兰边上的古堡和柏林的记者会。一处写秘密怎样露头，一处写决定怎样做出，一处写它怎样被坐实。</p>
+<h3 class="marker">第一处　数字里冒出墨西哥</h3>
+<p>值班军官从气动管道里取出电报，看了一眼不是海军密码，就送进里屋，没当回事。里屋当班的蒙哥马利和德格雷摊开纸，只见一组组数字。德格雷最先留意到的不过是它特别长。</p>
+<p>认出密码编号后，蒙哥马利打开保险柜取出密码本。塔奇曼写他拿那本书的样子，像拿着一只贴了毒药标签的瓶子。她还交代，为了凑齐这本书，有人刮过海底，有人丢了性命。一个小动作就带出了整场暗战。</p>
+<p>他们先解末尾的署名，97556这组数字应声变成齐默尔曼。再回到开头，出来的是绝密、阁下亲启，一切如常。接着墨西哥这个词突然冒出来，然后是同盟，然后是日本。两人“面面相觑，心里冒出一个疯狂的猜想”，以为日本要倒戈了。</p>
+<p>读者早知道电报里写了什么，这一段仍然紧张，因为塔奇曼让我们只能跟着译电员一个词一个词地看。没解出的空白留在那里，最要命的那句话正藏在里面，当事人自己也还不知道。</p>
+<p>霍尔进门后，她换了写法，盯住他的脸。他有眨眼的毛病，绰号“Blinker Hall”。读着电文，眼皮眨得越来越快，蓝眼睛发亮，秃顶四周的白发像竖了起来。一张纸的分量，是从一个老情报官的身体反应上看出来的。</p>
+<p>这一场已经埋下全书的难题。最有力的证据偏偏最不能拿出手，拿出来就要赔上两年多苦心经营的耳朵。</p>
+<h3 class="marker">第二处　古堡里的一句话</h3>
+<p>普莱斯城堡有三百个房间，穿制服的仆役来往伺候。海军司令部带来一份两百页的备忘录，从进出英国港口的吨位，算到奶酪价格、英国人早餐的热量、女人裙子用了多少进口羊毛。结论精确到月份，英国会在下一次收成前投降。</p>
+<p>贝特曼一路抽着烟赶来，起身讲了一个钟头。美国参战会给敌人钱、船和信心，了解美国的德国使节没有一个不这么看。皇帝不耐烦地哼哼。贝特曼停了一下，他明白事情早已定了。</p>
+<p>接下来塔奇曼让他的话一点点塌下去。去年敌人收成不好，这是事实；潜艇多了，胜算大些；总的看来前景也许有利，当然无法证明。海军司令跳起来担保没有一个美国人踏得上欧洲大陆。贝特曼望着窗外结冰的池塘，摸了摸灰白的头发。</p>
+<p>他说出口的是，“当然，如果胜利在招手，我们就得跟上。”</p>
+<p>众人去吃午饭。一位老侍臣进屋，看见他瘫在一把镀金椅子上，问是不是打了败仗。他答没有，只说了拉丁文“<span class="anchor">finis Germaniae</span>”，德意志完了。老人劝他辞职，他摇头，说辞职会让天下知道他认为德国要输。他说军官明知不对也要执行命令，首相也一样。</p>
+<p>这一段几乎全靠对话和动作。塔奇曼没有替他辩解，也没有骂他。一个人每一步都说得通，连不辞职都有顾全大局的理由，合起来就是亲手签下自己眼中的亡国书。齐默尔曼的电报，要应付的正是这间屋子里那个决定的后果。</p>
+<h3 class="marker">第三处　齐默尔曼认账</h3>
+<p>电报见报后，华盛顿的内阁愁得很。德国只要说一声假的，美国就得拿证据，而证据碰不得。柏林沉默了两天。</p>
+<p>否认已经接二连三。墨西哥外长公开说从没收到过德国的结盟提议，可他早就为这事同日本公使谈过一个半钟头。日本使馆说一无所知，埃克哈特也推说不知道。</p>
+<p>齐默尔曼开记者会时，美国记者黑尔抢在前头给他递话。这人做过威尔逊的朋友和特使，当时替赫斯特报系驻柏林，暗地里每年拿德国政府一万五千美元。他说“阁下当然会否认这件事”。</p>
+<p>齐默尔曼没有接。他回答说，“<span class="anchor">I cannot deny it</span>”，接着说这是真的。</p>
+<p>短短两句话，解决了伦敦和华盛顿绞尽脑汁也解决不了的问题。兰辛又惊又喜，认为他既平息了美国人的怀疑，又丢掉了追查电报来路的机会。</p>
+<p>他为什么认，塔奇曼说没人知道。她排除了慌乱，因为德国有两天时间考虑，推测多半是傲慢，认定美国敌不敌对已经无关紧要。这是推测，她也是当推测写的。</p>
+<p>这一场好在反差。前面几章写英国人如何小心翼翼，改版本、编来路、借密码本重解，机关算到极处。最后让一切落定的，是对方自己的一句实话。如果塔奇曼的推测成立，那股认定自己高人一等的劲头，在这里又帮了对手一次。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这本书把一件外交史上的大事写得像侦探故事，每个环节都扣得住。好看之处很清楚，需要留神的地方也有。</p>
+<h3 class="marker">美国参战，真的是因为这封电报吗</h3>
+<p>我的看法是，它明显降低了参战的阻力，但不能读成唯一的原因。书里的时间线本身就说明了这点。断交在电报公开之前，电报公开之后还隔了一个月，中间又发生了沉船和俄国革命。</p>
+<p>后来的研究更保守。历史学者博格哈特2012年出过专著，据中情局《情报研究》上的书评，他认为报界的轰动没有持续多久，改变的看法很少，1917年3月压倒一切的仍是潜艇战。</p>
+<p>两边争的是分量。塔奇曼的主要证据是各地报纸社论，而她自己也提醒过，社论从来反映不全私下里五花八门的意见。电报让主战变得容易开口，这一层我信；让多数人改了主意，证据还不够硬。</p>
+<h3 class="marker">读这么好看的历史，要提防什么</h3>
+<p>提防她下笔太快的地方。人物常被一两个比喻定住，贝特曼像张伯伦，前任外长像一只焦虑的兔子。墨西哥人在她笔下也带着写作年代的偏见。书写于上世纪五十年代，这些腔调今天读着刺眼。</p>
+<p>更要提防的是用民族性格解释事情。德国人的傲慢在书里几乎能说明一切。具体到用错线路、不换密码，这个说法有细节撑着；推到整个民族，就超出了书里的证据。</p>
+<h3 class="marker">我最看重哪一点</h3>
+<p>我最看重霍尔的克制，以及塔奇曼没有把它写得太干净。他拿到好牌，先想的是怎样打出去而不赔掉下一手。为此英国给盟友的说法也有所保留，她直说佩奇发给总统的解释不完全符合事实。</p>
+<p>所以这本书不只是敌我斗法。朋友之间也在隐瞒，美国总统被德国人利用，也被英国人有选择地告知。看懂这一层，比记住破译过程更有用。</p>
+<p>读起来，第一章和第九至十二章最值得细读。第四、五章关于日本和德国特工的部分头绪多，可以快读。适合想看一件大事怎样由许多人的算盘凑成的读者。想要大战外交的全貌，还得另找书，法国和俄国在这里多半只是背景。</p>
+<p class="closing-quote">一封电报能推动历史，是因为那时许多人和许多事已经挤到了边上。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本篇依据英文原版扫描本，引语的中文都是我译的，人名按通行译法，未对照任何中译本。</p><p>2. 扫描本有少量识别错误；书末注释和资料目录没有逐条核对。</p><p>3. 电报走三条路线、人物的动机与性格，按塔奇曼的叙述转述，后来研究可能有不同结论。</p><p>4. 4月6日宣战一事参照美国国家档案馆《Prologue》杂志；博格哈特的观点转述自中情局《情报研究》的书评，我没有读他的原书。</p></div></div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《齐默尔曼电报》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E9%BD%90%E9%BB%98%E5%B0%94%E6%9B%BC%E7%94%B5%E6%8A%A5#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>

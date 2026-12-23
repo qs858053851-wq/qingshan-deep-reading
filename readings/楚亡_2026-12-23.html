@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>楚亡 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   楚亡";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%A5%9A%E4%BA%A1#catalogue" title="把《楚亡》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">楚亡</div><p class="cover-sub">项羽那么能打，怎么会死在乌江边</p></div>
+<div class="cover-meta"><p><strong>著者</strong>李开元</p><p><strong>版本</strong>生活·读书·新知三联书店 2015年5月第1版</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从韩信投汉讲到乌江之后</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">项羽到底丢掉了什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">一个被吓跑的人、一句玩笑和一场问卜</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">追问李开元</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">全书从韩信决定跟谁走写起，写到刘邦称帝，再用一章回头追问项羽死在谁手里。主线是一场强弱倒转。项羽最能打，盟友和地盘却越打越少；刘邦常打败仗，后方和帮手却越来越多。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　公元前206年到前202年，项羽从天下霸主走到乌江自刎。李开元跟着韩信、刘邦、项羽重走这几年，结合史书和实地踏查讲楚汉战争。末了他查出分到项羽遗体的五个人全是旧秦军，由此追问项羽怎样丢掉了秦人。</p></div>
+<div class="primer"><p><strong>读法</strong>　想看打仗，读第一、二、三、五章。想看李开元最有自己东西的地方，读第二章末节和第六章。</p></div>
+<table class="cast"><tr><th>人物</th><th>身份</th><th>在书里做了什么</th></tr><tr><td>项羽</td><td>西楚霸王</td><td>硬仗几乎全胜，最后众叛亲离</td></tr><tr><td>刘邦</td><td>汉王，后来的汉高祖</td><td>屡败屡起，肯把利益分给能用的人</td></tr><tr><td>韩信</td><td>汉军大将</td><td>打下北方，在垓下指挥决战</td></tr><tr><td>张良</td><td>刘邦的谋士</td><td>几次在要紧关口出主意</td></tr><tr><td>陈平</td><td>从楚营投来的情报首脑</td><td>离间项羽君臣</td></tr><tr><td>范增</td><td>项羽的军师</td><td>主张除掉刘邦，后来被猜忌出走</td></tr><tr><td>萧何</td><td>汉丞相</td><td>追回韩信，经营关中</td></tr></table>
+<h3 class="marker">一个吃白饭的人被拜为大将</h3>
+<p>公元前206年4月，韩信在咸阳要做一个决定，跟项羽回楚国，还是跟刘邦去偏僻的汉中。他是淮阴人，年轻时家贫，不种地也不经商，带着剑到处吃别人的饭。亭长的妻子嫌他，提早把饭吃了。河边洗丝绵的老妇人分饭给他，他说将来要报答，反挨了一顿训。</p>
+<p>街上一个少年拦住他，要他要么捅自己一刀，要么从胯下钻过去。韩信盯着他看了很久，趴下钻了过去。李开元认为这份忍耐来自兵书。《孙子兵法》讲“合于利而动，不合于利而止”，韩信拿它当做人的道理。</p>
+<p>他投了项梁的楚军，后来给项梁的侄子项羽当郎中，也就是贴身侍卫。他多次献策，项羽不用。鸿门宴以后，他认定此人托付不得，跟着刘邦进了汉中。</p>
+<p>在汉中他仍然出不了头，还犯法判了死刑。同案十三人已经斩首，轮到他时，他抬头问监斩官夏侯婴，“汉王难道不是想要夺取天下吗，为什么反而要处死壮士？”夏侯婴放了他，丞相萧何也看中了他。</p>
+<p>韩信等不到刘邦召见，走了。萧何来不及打招呼就骑马去追，回来告诉刘邦，别的将领走了还能再找，韩信是<span class="anchor">国士无双</span>。刘邦答应拜他为大将。</p>
+<p>史书写刘邦没见过韩信就点了头。李开元觉得不合常理，把两人的面谈提到任命之前。这场谈话叫汉中对。韩信先让刘邦承认勇、仁、实力都比不过项羽，再数项羽的四处失误，最后说关中百姓恨透了替项羽守关中的三个秦军降将，汉军东进可以很快拿下。</p>
+<h3 class="marker">从汉中打回关中</h3>
+<p>刘邦能到汉中，本身费了一番周折。范增本想把他封进四面环山的巴蜀。张良得到消息，把刘邦送给自己的黄金珍珠全转送给项羽的叔父项伯，替刘邦多求来一个汉中。汉中和关中只隔一道秦岭。</p>
+<p>项羽分封天下时，随他打硬仗、跟他入关的人得好地，没有跟随的人吃亏。几个月后齐国的田荣起兵反楚，项羽带主力去打齐国。韩信抓住这个空当，当年八月出兵。</p>
+<p>守关中的是旧秦将章邯。他料定汉军会走最近的子午道。韩信果然派灌婴带一支兵在子午道虚张声势，主力却从西面的陈仓道出来，章邯带兵东去才发现上当。</p>
+<p>后人常说的明修栈道，李开元指出是元代戏曲唱出来的。史书只写汉军从旧道回来。他考证出的打法是<span class="anchor">明出子午，暗度陈仓</span>。韩信还按秦军的法度整训汉军，秦人从此大批进入这支队伍。</p>
+<h3 class="marker">六十万人败给三万人</h3>
+<p>刘邦占了关中，项羽并没有马上回头打他。张良给他转去两封信，一封是齐王约赵国一起灭楚，一封是刘邦声明拿到关中就止步。项羽未必信刘邦，但认定齐国更急，决定先齐后汉。这才有了后来彭城的空虚。</p>
+<p>汉二年四月，刘邦联合诸侯，带将近六十万人攻下项羽的都城彭城。出兵的名义是为义帝报仇。义帝原是楚怀王，项羽分封时给他一个空头衔，赶往南方，又暗中叫人杀了。联军进城后忙着收美人财宝，摆酒庆功。</p>
+<p>项羽在齐国听到消息，亲自带三万车骑回救。联军重兵摆在彭城东北等他，他绕进鲁中山地，从西边插进来，先断退路。半天工夫联军就垮了，两次被压到河边，被杀和淹死的将近二十万。</p>
+<p>刘邦靠一场突起的大风逃出去。追兵逼近时，他几次要把一儿一女踹下车，驾车的夏侯婴拦住了，把两个孩子抱在怀里赶车。</p>
+<p>项羽走哪条路回来，是李开元下功夫考的一段。旧说让项羽从今菏泽一带出发绕个大圈，既不合常理，也谈不上突然。他依据秦代设有城阳郡，认定出发地在今山东莒县一带，又沿浚河河谷实地走了一遍。</p>
+<h3 class="marker">正面守住，南北两头打开</h3>
+<p>败退到下邑，刘邦下马靠着马鞍就问，拿出关东做酬劳，谁能同他成事。张良提了三个人，九江王英布、游击将领彭越，还有韩信。</p>
+<p>刘邦能缓过气，还靠后方。萧何把关中能当兵的人和粮食一起送到荥阳，韩信也赶来，在荥阳以南挡住了楚军西进。</p>
+<p>南面靠口才。使者随何带二十人去见英布，被晾了三天。见面后他一层层追问，你向项羽称臣，为什么他打齐国你只派四千人，彭城出事你一兵不发。英布听到最后只说三个字，<span class="anchor">请奉命</span>。随何又当着楚国使者的面把事挑明，逼得英布杀使起兵。英布后来兵败，但把楚军拖住了几个月。</p>
+<p>彭城的亏也逼出了骑兵。军中会骑射的几乎都是旧秦军，两名秦人军官怕不受信任，不肯当主将。刘邦便派老部下灌婴统领，让他们做副手。这支队伍后来一直追项羽到乌江。</p>
+<p>北面靠韩信。他灭魏破代，又去打赵。在井陉口，他让前军背水列阵，赵军看了大笑。赵军倾巢出击时，埋伏的两千汉军骑兵冲进空营换上红旗。赵军回头一看，全军溃散。韩信接着向一位被俘的赵国谋士请教，不动刀兵就说降了燕国。</p>
+<h3 class="marker">荥阳城下的苦熬</h3>
+<p>正面最难熬。项羽夺粮道，围荥阳。有人劝刘邦重封六国后人，给项羽树敌，印都刻好了。张良拿起饭桌上的筷子一条条数给他听。最要紧的一条是，天下游士离家跟着你，图的是一块封地，地都给了六国后人，他们就回家了。刘邦吐出嘴里的饭大骂，叫人销印。</p>
+<p>刘邦又给陈平四万斤黄金，随他使用，去离间楚国君臣。范增受到猜忌，辞职走了。</p>
+<p>《史记》说陈平靠给使者换一桌酒席就让项羽起了疑心。李开元觉得这像哄小孩，推断陈平真正下手的地方是收买项伯，让项伯和范增两派互相拆台。</p>
+<p>荥阳快守不住时，部将纪信扮成刘邦出城投降，真刘邦从西门脱身，纪信被项羽烧死。</p>
+<p>逃出来的刘邦缺兵。一天清早，他自称汉王使者闯进韩信大营，趁韩信和赵王张耳还没起床，收了他们的印，接管大军，再叫韩信到赵国另征新兵去打齐国。</p>
+<p>辩士郦食其这时已经说动齐国归汉，齐军撤了防备。另一位辩士蒯通劝韩信照打不误，韩信便渡河偷袭。齐王认定受了骗，把郦食其煮死。</p>
+<p>两军后来在广武涧隔沟对峙。项羽把刘邦的父亲放到肉案上，威胁要煮。刘邦高声回答，“我与你项羽一道受命于怀王，结拜为兄弟，我的父亲就是你的老子”，要煮就别忘了分他一碗。他又当众数项羽十条罪状，项羽一箭射中他胸口，为了稳住军心，他按着脚喊伤了脚趾。</p>
+<h3 class="marker">和约撕了，垓下合围</h3>
+<p>韩信在潍水先用沙袋堵住上游，引敌过河再放水，楚将龙且战死。项羽这时第一次低头，派人劝韩信中立，三分天下。蒯通也劝韩信自立。韩信想了很久，还是说汉王给过他车坐、衣穿、饭吃，他不能见利忘义。</p>
+<p>项羽军粮不足，同意以鸿沟为界讲和，送回刘邦的父亲和妻子。汉军随即毁约追击。韩信和彭越没有如期来会合，刘邦在固陵又败一场。张良说原因很简单，地盘没有许给他们。刘邦划出土地，两人立刻出兵。</p>
+<p>汉五年十二月，垓下决战，刘邦把联军指挥权交给韩信。史书只说韩信前军先退，两翼包上来。李开元参照背水之战，推想后面还藏着一支列好阵的后备军。这是项羽一生唯一的败仗，十万楚军战死八万。</p>
+<h3 class="marker">乌江，以及乌江之后</h3>
+<p>项羽夜里听见四面楚歌，带八百骑突围。渡过淮河只剩百余人，问路时被农夫指进沼泽，到东城只剩二十八骑。他把这些人分成四队冲下山去，斩将突围，要证明<span class="anchor">此天之亡我，非战之罪也</span>。</p>
+<p>到了乌江，亭长备好船请他过江。他说没有脸面见江东父老，把乌骓马送给亭长，下马步战。身受十几处伤后，他认出一名汉军骑将是旧友吕马童，说要成全他领赏，随即自刎，年三十一岁。</p>
+<p>刘邦用鲁公的礼节葬了项羽，亲自哭祭。接着赶到定陶，冲进韩信营中收了兵权，改封他做楚王。二月，韩信领头联名劝进，刘邦即皇帝位。</p>
+<p>第六章回头问，分到项羽遗体的五个人是谁。汉代功臣表显示，五人都来自关中，原是秦军骑兵。李开元顺着这条线查秦军的去向，又查项家和秦人的往来，一直查到项羽祖父项燕拥立的末代楚王昌平君。这人母亲是秦国公主，自己做过秦国丞相。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">项羽打仗几乎没输过，却只输一次就完了。李开元的回答落在人心上，而且首先是秦人的心。</p>
+<p>司马迁总结项羽，提到丢掉关中、赶走旧主、自负不学古人、迷信武力。李开元逐条认可，再收成一句话，失人心者失天下。书里的人心并不玄，“体现在臣，就是臣心，体现在军，就是军心，体现在民，就是民心”。它在楚汉之间有很具体的内容。</p>
+<p>第一个时刻在汉中对。那时项羽分封天下，兵强位尊，正在顶点。韩信却说，“项王名义上是天下的霸主，实际上已经失去了天下的人心”。他指的是新安那一夜。二十万投降的秦军被坑杀，只有三个降将活下来，项羽偏让这三个人统治关中。韩信说秦人对他们“痛入骨髓”。</p>
+<p>李开元由此看出后面一串连锁。关中人恨他，项羽没法在那里立足，只好东归彭城。定都彭城就要赶走已经住在那里的楚怀王，楚国旧臣寒了心。彭城离关中太远，他又去侵夺魏、韩两国，逼出更多对手。</p>
+<p>分封本身也在丢人心。项羽按军功和自己的好恶划地，田荣、陈馀、彭越这些有实力的人或者没分到，或者分得太薄，几个月里先后反了。李开元提醒，韩信讲项羽违约分封，是站在刘邦一边替出兵找理由。不过按好恶划地惹出的乱子是实在的，汉中对说的“诸侯心中不服”很快应验。</p>
+<p>第二个时刻在关中。刘邦进咸阳时接受秦王投降，与百姓约法三章。打回关中后，他废秦社稷、立汉社稷，开放皇家园林给百姓耕种，让萧何经营这块地方。汉军的兵员从此主要是秦人。</p>
+<p>刘邦接过来的还有制度。韩信在汉中推行秦军法，汉王国后来废掉楚国制度，改用秦制。李开元认为这是刘邦取胜的根本保证。一群楚国人带头，靠秦人的兵、秦国的地和秦国的法打赢了楚国。</p>
+<p>所以彭城大败没有要刘邦的命。关中能接着送兵送粮，他在荥阳重新站住。书里引军事史家的话，说他虽然惨败，却“夺得了关中及关东部分极为重要的战略地区”。项羽赢了这一仗，关中和河南却再也夺不回去。</p>
+<p>第三个时刻在乌江。斩项羽的是灌婴的骑兵，分到遗体的五人全是秦人。李开元说五个人都出自关中，“这就绝非偶然了”。在他笔下，新安埋下的仇，四年多以后由秦人一路追到了江边。</p>
+<p>第六章把这条线拉得更长。秦朝亡了，秦军并没有全部消失。留守京城的那支部队随秦王投降归了刘邦，又交给项羽，分属关中三王，最后回到汉军。项羽把秦当仇敌清算，刘邦把秦当家底接手。在李开元看来，秦、楚、汉之间有厮杀，也有接续，两人的结局从对待秦人的态度上就分开了。</p>
+<p>项羽也并非无人归心。垓下败后楚地纷纷投降，只有他早年的封地鲁县闭城替他守节，直到刘邦把项羽的头给父老看过才开门。忠于他的人还在，只是已经太少。</p>
+<p>读下来我觉得，书里的人心很实在，落在谁分到土地、谁得到信任、谁的乡亲被活埋上面。刘邦并不比项羽厚道。他踹过儿女，毁过和约，夺过部下的兵。他做对的是让跟着他的人看得见好处。这是我的读法，李开元自己没有说得这样直白。</p>
+<p>陈平早就把两人的分别说透了。项羽待人恭敬，论功行赏却舍不得；刘邦傲慢无礼，封地赏爵却肯给。张良借筷子劝阻分封，固陵败后又劝划地，算的都是同一笔账。</p>
+<p>李开元还往更远处读。张良出身韩国贵族，早年一心复国，这时却亲手拦下重封六国。书里说他已经看清“灭国不可再兴，绝世不可重继”，旧贵族的世界回不去了，“而刘邦就是这个新社会的旗手”。</p>
+<p>照这个读法，项羽的难处不只在性格。他灭了秦，又按军功和私情把天下分成许多王国，自己做霸王。刘邦接手秦的土地和法度，也沿用分地封王去收买盟友。两人都在分地，差别在谁能让分出去的东西最后收得回来。</p>
+<p>韩信是这个问题的另一面。他离开项羽，因为项羽不用他。他不肯离开刘邦，因为刘邦给过他车马衣食。刘邦给得及时，收回时也快，两次闯营夺军就是例子。李开元认为韩信回绝项羽、不肯中立，多出于感恩，少了政治上的判断。</p>
+<p>书里还藏着第二个追问，史书没写的地方怎么办。序言的回答很大胆，“一切历史都是推想。有时候，文学比史学更真实。”所以他既钻功臣表，也去井陉看地形，还敢把后人补写的文章搬进正文。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">下面三处，原始史料都只有几行。好看的地方在李开元从几行里读出了什么。</p>
+<h3 class="marker">一个被吓跑的人</h3>
+<p>东城山上，项羽只剩二十八骑，几千汉军层层围住。他说要为部下斩一员敌将，冲下去果然做到了。《史记》在这场漂亮仗里插进一句，“赤泉侯为骑将，追项王，项羽瞋目而叱之，赤泉侯人马俱惊，辟易数里。”辟易数里就是倒退了几里地。</p>
+<p>字面上这是写项羽的声威，瞪眼一喝，连人带马都吓跑了。奇怪的是，几千追兵里，这一段偏偏记下一个出丑者的封号。后面乌江抢遗体的人里又有他。</p>
+<p>李开元追查下去。赤泉侯叫杨喜，原是秦军骑将，靠项羽的一部分遗体封了侯。他的第五代孙杨敞做到丞相，杨敞的夫人是司马迁的女儿。</p>
+<p>于是这句怪话有了来路。杨家世代要讲祖上怎么发迹，讲到乌江，也讲自己当年怎样被项王吓退。司马迁同女婿家往来二十多年，很可能就是这样听来的。李开元说，不管掺进多少添油加醋，“杨喜的口述都是当事人的证言”。</p>
+<p>司马迁自己也交代过写法，书里把那句话译成“我不过是叙述故事，整理世间的不同流传而已，并非有意去创作”。</p>
+<p>我喜欢他的查法。先让你觉得这一笔放错了地方，再一层层查封号、查籍贯、查婚姻。一个丢脸的细节，牵出了秦军骑兵的下落，也让人听见《史记》背后有谁在说话。传话的这条链子没有直接记载，是他接起来的。</p>
+<h3 class="marker">一句玩笑里的彭城</h3>
+<p>刘邦得天下后，把韩信软禁在长安，有时召他来聊诸将的本事。刘邦问，“比如像我，能够统领多少兵马？”韩信答，“陛下不过能够统领十万人而已。”刘邦再问，“那你如何呢？”韩信说，“对于臣下来说是多多益善。”</p>
+<p>这段话流传两千年，多半被当作韩信自夸。李开元拿它解彭城之败。刘邦带兵进关中时不过三四万人，收了秦军才号称十万。反攻关中的大兵团由韩信指挥。到了彭城，六十万人突然归他一人调度。书里数秦汉之间能从容指挥这么多人的将领，只有灭楚的王翦和韩信。</p>
+<p>结果各路拥在一起，彼此隔断，项羽插到背后，竟没有人发觉。会战时二十倍的兵力挡不住三万车骑。韩信那句话的言外之意，在李开元看来是过了十万，你就玩不转了。</p>
+<p>他还听出两个人的语气。刘邦问得自负，心里没底，最想从韩信嘴里讨一句肯定。韩信答得自负，又留着分寸。书里说韩信这样评价，依据就是彭城的表现，这一点史书没有明说，是他读出来的。</p>
+<p>这段接回全书的地方在垓下。刘邦知道自己指挥不了大军，决战前交出全部指挥权，自己退到第二线。李开元写项羽时用过一句相反的话，“他自负军事天才，不能放权于他人”。</p>
+<h3 class="marker">范增答不上来的那一问</h3>
+<p>范增离开军营回到彭城，病中睡不着，半夜叫卜师来。他先替楚国问战事何时能停，再问自己的病有没有危险，两次兆象都是坏的。卜师这才请他回头想一想，一件件问他这辈子的大事。为什么不阻止项羽杀主将宋义、坑杀降卒、杀秦王子婴、违背先入关中者为王的约定。范增都有说法，一件件替项羽辩过去。</p>
+<p>最后卜师问，“请问义帝死于江上之事，真的是侍卫们的暴行，抑或是谁支使所为？君侯知道这件事情呢，抑或是不知道？”书里接着写，“范增不能回答。当晚，背上痈肿生疮，七天后病逝”。</p>
+<p>字面是一个病人问卜，底下是一场自我审问。当初建议拥立怀王的正是范增。别的事他能用时势解释，杀掉自己主张立起来的君主，他说不出口。前面长篇的辩解，都是为最后这一下沉默蓄力。</p>
+<p>李开元借此解释范增为什么出局。《史记》说项羽中了换酒席的反间计，他觉得太像儿戏，改认苏轼的看法，两人的裂痕从义帝被杀开始。苏轼的原话是“不用其言而杀其所立，羽之疑增，必自是始矣”。</p>
+<p>要记住，这场问答出自明代王世贞的《短长说》。王世贞假托是地里挖出的竹简，李开元说明了它是伪书。《史记》那边只说范增没走到彭城就背上生疮死了，连地点都和这个版本不同。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<h3 class="marker">五个秦人能证明复仇吗</h3>
+<p>能证明追杀项羽的骑兵是秦人的队伍，证明复仇还差一步。第三章自己说，这支骑兵几乎全由旧秦军组成。从里面任取五个人，本来就该是秦人。</p>
+<p>李开元拿垓下七十万将士做分母，算出五人留名的机会极小，偏又全是秦人，因此断定绝非偶然。可该问的是从追兵里取出五个人全是秦人有多难，分母应当换成灌婴那几千骑兵。这样一换，比例就平常了。秦人恨项羽，有新安和关中长期支持汉军撑着，这一层我信，乌江五人不能单独当证据。</p>
+<h3 class="marker">失人心解释得了全部吗</h3>
+<p>解释得了一大半，打仗那一半要另算。依书里的叙述，项羽到广武对峙时仍压得刘邦不敢出战。扭转局面靠韩信在北方连胜、彭越一再袭扰粮道，这里面有战略、地形和将才。</p>
+<p>尾声用一句格言收束，收得太齐。同在尾声里他也承认，鸿门宴没杀刘邦，分封时又多给了汉中，同样是败因。这两条同民心没有多大关系。</p>
+<h3 class="marker">补出来的情节能信多少</h3>
+<p>大部分地方他交代了来路，读者要自己分层记住。史书明文是一层。他考证和踏查得出的是一层，例如彭城回师路线、背水之战的战场在威州古城一带。想象和借用后人文章是一层，例如范增问卜、说客侯公劝项羽讲和的长篇说辞、垓下的后备军。</p>
+<p>序言说有时候文学比史学更真实，我只接受一半。合情理的推想能帮人看懂处境，它当不了证据。读到人物心里怎么想、屋里说了什么，最好翻一下章末注释。</p>
+<h3 class="marker">怎么读</h3>
+<p>第一章写韩信，第二章写彭城，第六章追项羽之死，这三章最有味道。第四章头绪最多，先读开头的概观再往下走。书里常夹着作者的寻访记，赶时间可以跳过，但井陉和彭城两处值得看。</p>
+<p>适合听过一些楚汉故事、想知道史家怎样从几行字里找东西的人。完全没接触过的读者会被地名人名绊住，最好对着地图读。</p>
+<p class="closing-quote">项羽说是天要亡他，李开元沿着他败退的路走了一遍，找到的多是人的缘故。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本篇依据三联书店2015年5月第1版的电子文本，书中照片和地图没有看到。</p><p>2. 史事按李开元的叙述转述，引文出自本书，没有另外对照《史记》《汉书》原书。</p><p>3. 范增问卜出自王世贞《短长说》；垓下后备军、杨喜故事的流传路线是作者推想。</p><p>4. 第四部分对五名骑将的质疑是我根据书中内容作的推断。</p></div></div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《楚亡》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%A5%9A%E4%BA%A1#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
