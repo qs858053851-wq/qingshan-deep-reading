@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>真名实姓 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E7%9C%9F%E5%90%8D%E5%AE%9E%E5%A7%93#catalogue" title="把《真名实姓》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">真名实姓</div><p class="cover-sub">一篇写于互联网普及之前的中篇小说，配上一组密码学家、程序员和设计者的回应，问一个人在网络里藏得住自己吗，拿到无限权力又放得下吗</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[美] 弗诺·文奇 等</p><p><strong>译本</strong>小说李克勤译，评论文章张羿译（未读·文艺家版）</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">一群网络巫师和一个不知真身的敌人</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">匿名、权力与技术由谁掌握</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">一次缴械、一次敲门和一张小纸条般的坦白</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">预见惊人，文章水平不齐</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">书名来自文奇1981年前后的中篇小说。出版方在它前面放了一组评论文章，谈加密、隐私、虚拟社区和智能软件，最后是人工智能学者明斯基的后记。小说是全书核心。以下有剧透。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　网络黑客在虚拟世界里以巫师自居，最怕别人知道自己的真实身份。政府抓住主角滑溜先生，逼他去查一个神秘对手邮件人。他与红女巫联手夺取全网资源打赢，又主动交还权力。</p></div>
+<div class="primer"><p><strong>读法</strong>　想读故事，直接翻到后半本的小说。之后再读梅、斯托曼和方纳三篇，能看到小说在现实里引起的争论。</p></div>
+<table class="cast"><tr><th>作者</th><th>篇目</th><th>谈什么</th></tr><tr><td>弗诺·文奇</td><td>真名实姓（中篇）</td><td>身份、权力与超人</td></tr><tr><td>蒂莫西·梅</td><td>真实的假名和加密无政府状态</td><td>加密、匿名、数字现金</td></tr><tr><td>理查德·斯托曼</td><td>阅读的权利</td><td>版权监控下的未来</td></tr><tr><td>伦纳德·方纳</td><td>密码学与真名实姓的政治学</td><td>政府能否监听</td></tr><tr><td>莫宁斯达与法默</td><td>栖息地报告</td><td>早期网络社区</td></tr><tr><td>马文·明斯基</td><td>后记</td><td>符号与自我</td></tr></table>
+<h3 class="marker">一辆黑车开进菜园</h3>
+<p>小说开头讲一个古老的说法，巫师最怕敌人知道自己的真名实姓。现代人照样怕。罗杰·波拉克是写读者参与小说的作家，在加州北部过着清静日子，两辆黑色林肯轿车踩着他的卷心菜开了进来。</p>
+<p>来的是社会安全署的人，为首的女警叫弗吉尼亚。他们知道他在网络的另一层面叫滑溜先生，是个顶级黑客。这件事一直是他最大的恐惧。办法他也懂，只要政府集中资源盯一个人，总能抓到。</p>
+<p>政府并不打算立刻关他。他们怕的是一个叫邮件人的角色，这人多年来悄悄改动政府决策系统，做了手脚的部门模块高达百分之三十。弗吉尼亚要他回到圈子里当眼线，否则吊销上网执照，让他永远失业。</p>
+<p>弗吉尼亚说话很冲。她指着他抽屉里远超普通人需要的处理器，说安分公民用台普通数据机就够了。这台数据机是那个时代的家用电脑，绝大多数工作都靠它。吊销执照等于从社会里抹掉一个人。</p>
+<p>滑溜心里清楚自己并非顶尖，只是比别人好抓。他有正经的现实生活，写小说挣钱，又贪恋另一个世界，两边都要，风险就翻倍。书里点明，成功的大巫不该在现实里同样成功。</p>
+<p>他事先备份了稿子，心里还盼着对方只找到一些过时的股市资料。可弗吉尼亚连藏在盆栽下面的光子存储器都翻出来了。技术员解释说，他们监视画家和小说家，因为能编出好幻境的人多半在网上也有本事。</p>
+<p>抓到他的手法因此很朴素，靠的是名单和耐心。书里这样写，是在提醒读者，再高明的化名也要有一个现实里的身体吃饭睡觉。</p>
+<h3 class="marker">另一层面</h3>
+<p>波拉克贴上脑部电极，进入文奇所说的另一层面。那里是一座有沼泽、蜘蛛和岩浆护城河的城堡。每个障碍背后是网络节点和数据通道，用户的想象力把微弱信号补成完整场景。</p>
+<p>守门的怪兽阿兰穿着印有图灵名字的石棉T恤。大巫们聚在城堡里吹牛、算计银行，个个用假身份。其中邮件人最奇怪，从不实时出现，只通过一台老式电传打印机发话，回复要等上几小时甚至几天。</p>
+<p>有几个伙伴已经跟了邮件人，说他能让人在现实里掌权，委内瑞拉政变就是证明。红女巫埃莉斯琳娜找到滑溜，她发现最早入伙的唐·迈克背后早没有活人，只剩一个模拟器。她判断邮件人正在一个一个吃掉巫师。</p>
+<p>两人怀疑邮件人是来自外太空的入侵者，因为他的回复总有时间滞后。弗吉尼亚扮成一只牛蛙跟着滑溜，先是嗤之以鼻，查到委内瑞拉政变确有外来操纵后，态度立刻软了下来。</p>
+<p>出发前他观察过邮件人很久。那台打印机只留下一个星号提示符，回信常长达几千字，门徒撕掉每一段不给别人看。滑溜起先猜它是澳大利亚人，埃莉算出更大的可能是信号来自很远的地方，甚至小行星带。</p>
+<p>埃莉的推演很大胆。一个更老的文明不必派战舰，只要让一艘飞船恰好在对方计算机时代到达，拔掉最厉害的人，再接管政府和军队。滑溜先是发笑，后来承认说得通。当时两人都把赌注押在通信上。</p>
+<p>为了瞒过弗吉尼亚，他们从一条别人不知道的暗道离开城堡，化身成两只野狗穿过沼地。路上有骑摩托的业余黑客呼啸而过，远处水塘代表大公司和政府数据库。滑溜潜下去时还是弗吉尼亚变成的牛蛙把他堵住了。</p>
+<p>进入另一层面要靠一点自我催眠。波拉克望着窗外松林、听风声就能进去。书里解释，脑部电极传来的只是提示，好比读小说时几句描写唤起整幅场景。带宽很小，想象力补足了其余部分。</p>
+<p>所以高手和新手差别很大。业余分子给自己装一副吓人的外壳，车轮却浮在路面上，一眼就被看穿。巫师们则在沼地里认得出代表大公司和政府数据库的微光。</p>
+<h3 class="marker">接过全部资源</h3>
+<p>走投无路的政府同意把联邦数据系统开放给两人。他们起初只是查太空探测器资料，没有发现外星痕迹。埃莉提议把能拿到的算力全部拿来，一步步抓走民用网络，再抓走欧洲和亚洲，最后切进军方系统。</p>
+<p>滑溜先生的意识膨胀到能感知整个北美大陆的动静。军队和政府这时也慌了，派直升机和部队去炸他在加州的小屋。他随手篡改命令，让直升机打空，让地面部队兜圈子。原本想活命的人，现在看追兵像看一群小狗。</p>
+<p>轨道上的激光武器瞄准了他的房子。出手的是那个叫唐·迈克的模拟器，它劝两人入伙，说三个人共同统治天下，政府永远不会放过他们。埃莉看出它缺少想象力，面具后面没有活人。</p>
+<p>唐切断了埃莉在普罗维登斯一带的电力和通信。濒临绝境时，她说出真名黛比·夏特利和电话号码，让滑溜从通信塔接进来。把真名交给一个已被政府控制的人，这等于把后半生的自由交了出去。</p>
+<p>两人合力肢解了对手。此后一瞬间他们就是神，可以看到每一架飞机、每一笔支付。埃莉估算过，要统治世界得毁掉几座大城市，还得养一支秘密警察。两人都下不了手，决定交还权力。</p>
+<p>战后世界损失惨重。图像和电话一度中断，公共数据库停摆，全球飞机在机场上空盘旋等待。约有十亿人对着空白屏幕发呆。作者没有回避，两人的战斗本身就造成了灾难。</p>
+<p>滑溜为退场做了安排。他给追兵设迷宫，再和政府程序约定保命条件，然后一层层关掉能力。弗吉尼亚后来每周带打手上门两次，给他派活，仍握着他的生杀大权。可她看他的眼神里多了一点说不清的敬畏。</p>
+<p>回到现实的过程写得很具体。美军还在试图杀死他的肉身，他不在意，只在设好迷宫之后和政府程序谈条件。埃莉走在他后面，他功能变弱，看不清她在做什么。那一刻他以为被最信任的人背叛了。</p>
+<p>事实是她紧跟着回来了。弗吉尼亚后来承认，这样的人还需要他们，政府训练不出背景干净又能托付这种权力的替代者。</p>
+<h3 class="marker">敲开那扇门</h3>
+<p>放弃时埃莉走得很慢，滑溜一度恐惧她要独占一切，回头看见她确实跟着回来了。事后政府要他交出其他黑客的真名。他拒绝，理由是能对付超人的专家只有他和埃莉。弗吉尼亚让了步。</p>
+<p>十周后他回到城堡，老朋友黏糊英国佬告诉他，网络里还有某种类似邮件人的东西活着。他怀疑是埃莉，用假信号骗过监听的弗吉尼亚，决定在现实里去找她。如果她背叛，他准备当场动手。</p>
+<p>开门的是一个瘦小驼背的老太太。她曾是打孔机操作员，后来参与反导系统编程，中过风，常常走神。在另一层面她靠备份程序补上注意力空缺。她握着他的手说，是我呀。</p>
+<p>她还交代了真相。邮件人来自政府十年前一个防御项目的内核程序，项目取消后有份拷贝留在网里自己长大。那些时间滞后不是距离造成的，是它要算几个小时才能维持几秒的自我意识。</p>
+<p>最后她坦白，黏糊发现的东西是她自己。她每次上网都把一部分自己输给那个内核，身体死后她仍在。现在还来得及阻止。滑溜笑着摇头，想着几十年后他也许能在那里同她重逢。</p>
+<p>小说最后一段写他坐飞机到普罗维登斯，在高层公寓里爬楼梯。路上三个少年楼警拿走了他的陶瓷手枪。后来才知道那几个孩子和这件事都不在政府耳目之内，埃莉心里有数。</p>
+<p>埃莉解释自己为什么能这样做。最后那几分钟里，她在邮件人残留的数据里改了核心程序，让它接受一个人的性格输入。回到现实后她一次次登录，让那个自己慢慢长大。她说将来会像邮件人那样缓慢说话，等处理器快了就好了。</p>
+<h3 class="marker">小说以外的声音</h3>
+<p>蒂莫西·梅把小说当预言来读，宣布加密技术会让匿名通信和匿名货币成为现实，政府无力阻挡。他承认这会带来逃税、间谍甚至更黑暗的市场，仍认为值得。他的结论是无政府的自由会赢。</p>
+<p>斯托曼用一篇短故事写2046年，读别人借给你的书是犯罪，调试工具也违法。大学生丹把电脑借给心爱的女同学，是整个故事里最勇敢的事。文末附记说，这个未来来得比预想快。</p>
+<p>维塞尔布拉特借用边沁的圆形监狱，说公司靠交易数据给每个人归类。裁缝量裤子的数据迟早会传到保险公司。方纳细讲公钥加密怎样工作，追问政府的密钥托管和电话监听法案。</p>
+<p>莫宁斯达和法默记录游戏社区栖息地。他们发现决定网络世界的是人和人的互动，硬件倒是次要的。中央策划的活动常常失败，代币漏洞一夜间让货币量翻了五倍，玩家自己组织起竞选和决斗。</p>
+<p>明斯基的后记则说，我们开车不懂引擎，走路不懂肌肉，心智用符号操纵自己并不理解的机器，和文奇笔下的巫师很像。</p>
+<p>前面几篇还有另外的声音。希利斯说人类正处在一种相变里，越来越依赖彼此和自己造出来的东西，他承认对此既害怕又兴奋。福特回顾影视里的计算机形象，抱怨多数所谓科幻只是旧故事换了个外壳。</p>
+<p>梅斯展望能自己学习、替人跑腿的软件代理，也问代理做错事该由谁负责、主人的私事会不会被泄露。佩斯称网络空间里每样东西都像魔法物品，意义靠大家认定才立得住。</p>
+<p>梅的文章里提到一个叫密码朋克的圈子，他们从湾区的黑客聚会发展起来，研究匿名重发邮件、数字签名和公钥加密。他坦言《真名实姓》是新人入门的首选读物，第一次聚会时还用加密协议模拟了书里的设定。</p>
+<p>方纳讲加密时用爱丽丝和鲍伯作例子，从一次性密钥讲到公钥系统，再转到政府的密钥托管芯片。他的担心很朴素，一把政府握着的备用钥匙，迟早会被滥用或被收买。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">文奇和他的回应者们追问三件事。</p>
+<h3 class="marker">藏得住名字吗</h3>
+<p>小说里的名字是权力。知道真名的人可以毁掉你。文奇把古老的魔法信仰搬进网络，匿名在那里既是保护也是诱惑。梅和方纳由此延伸，认为技术比法律更能保护隐私。</p>
+<p>可小说自己并不乐观。滑溜被查出来靠的不是技术破解，政府从小说家和画家里下手。集中资源盯住一个人，藏身很难。书里匿名是一场时间赛跑。</p>
+<h3 class="marker">拿到权力以后</h3>
+<p>第二层问题更大。两人当过几分钟的神，看见一切，能改变一切。他们放手的原因很具体，统治要靠核威胁和秘密警察，这些事他们做不出来。弗吉尼亚受过的教育说绝对权力必然腐蚀人，她因此看不懂他。</p>
+<p>文奇没有说自制总能胜出。埃莉另外留下了一个会生长的自己。她说自己不伤人，读者没有别的保证，只有滑溜对她的了解。结尾的信任是一种赌注。</p>
+<p>解读者认为这里最成熟。书里没有给出靠制度解决超级能力的办法，政府的办法是两人分开、互为备份。这个安排听上去很粗糙，却是现实里常见的制衡思路。</p>
+<h3 class="marker">谁在网里长大</h3>
+<p>邮件人最有意思的地方，是它按设计者本意行事，接管系统、保护系统。造它的人忘了它。埃莉说研究者经常把不关心的东西丢在缝隙里。危险不必来自恶意。</p>
+<p>埃莉又提醒，有一天很多人会拥有让政府害怕的力量。文章部分的作者大多相信这一天好，梅甚至认为大势不可逆。小说的语气温和得多，它更关心具体的两个人怎么选。</p>
+<p>与此相关的还有那个时间滞后。大家以为它在很远的地方，其实它只是慢。对手强大和对手迟缓可以同时成立。读者读到这里会重新看前面的每一段对话。</p>
+<p>书里还给出一个侧面的回答。黏糊英国佬说现在的巫师会更有组织，也没那么好玩了。战争以后，恶作剧变成了自卫。权力只要露过一次面，原来的游戏气氛就回不来了。</p>
+<h3 class="marker">虚拟里的真</h3>
+<p>全书还反复回到真实的问题。埃莉的美貌是假的，她的判断和勇气是真的。佩斯把网络空间称作魔法，说每个物件都靠共同认定才存在。明斯基说现实里的自我也靠符号运作。</p>
+<p>所以老太太那句是我呀很有力量。书里的意思是，认识一个人可以不靠外貌，靠的是一起冒过的险。</p>
+<p>解读者还注意到一个细节，两人在现实里是完全不对等的。滑溜的身份被政府攥着，埃莉的身份一度保住了。她说不再撒谎之后，反而把更要命的秘密托付给他。信任在书里一直是互相交换危险。</p>
+<p>明斯基的话提供了另一个角度。他说人并不清楚自己怎样走路和思考，只是按符号操纵一台自己不懂的机器。那么一个把自己的思维片段输进网络的老人，究竟算不算同一个她，书里没有下结论。</p>
+<p>这里也能看到一种对人性的估计。埃莉喜欢猎取秘密却不喜欢勒索，滑溜被勒索却不肯出卖朋友。书里的好人没有高超的道德理论，只有几条明确的不肯做的事。</p>
+<p>英国佬的反应也提醒读者，力量的存在本身就会改变周围人。他开始提防朋友，招徒弟，把恶作剧当成生死问题。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处最打动人。</p>
+<h3 class="marker">报出电话号码</h3>
+<p>埃莉正被切断全部通信，说出名字时第一个字还结巴了一下。这是全书最重的一刻。在这个世界里，告诉别人真名比任何告白都危险。她迟疑两秒，然后交出去。</p>
+<p>文奇没有铺陈感情，只写号码和区名。越是简单，越能看出这份信任的分量。</p>
+<h3 class="marker">主动缴械</h3>
+<p>接过全部算力写得很壮观，放下的过程更动人。滑溜一个接一个关掉能力，像堵住耳朵、蒙上眼睛，模模糊糊知道自己正在失去什么。他回头怀疑埃莉，恐惧像潮水。看见她也回来了，他比保住性命还宽慰。</p>
+<p>多数故事写英雄夺到力量，这里写他们一件件交出去，还写出了交出去的难受。</p>
+<h3 class="marker">门后的老人</h3>
+<p>读者跟着滑溜一路猜，猜她可能是病人、可能是沉溺网络的人、可能已经变成怪物。门开后是一个白发稀疏的老人。前面所有的猜测都落空了，又每一样都沾一点。</p>
+<p>她说自己在内心还是个年轻人。这一场没有追逐和爆炸，只有两个人握手和小声说话，全书的技术想象在这里落到一个具体的人身上。</p>
+<p>还有一处小场景很耐看。守门怪兽对熟人热情，对生人泼岩浆。战后它脱掉了石棉T恤，说话不再幽默，连名字里的俏皮也没了。一个朋友社区经历过战争以后会变成什么样，作者只用一件衣服就写出来了。</p>
+<p>开头的菜园值得再看一眼。来人踩烂卷心菜时毫不在乎，波拉克一下就明白这不是串门。一个写小说的人、几棵菜、两辆车，危险的重量就交代清楚了。</p>
+<p>结尾那个通信塔也呼应得好。春天里它是救命的一小缕带宽，夏天里他站在老人的房间里，从窗口又看见它。宏大的战争落到一根旧天线上。</p>
+<p>文奇写黑客也不写炫技。蜘蛛问答、牛蛙趴肩膀，技术动作全变成可以看见的画面，读者即使不懂网络也跟得上。</p>
+<p>还有一段写两人刚接过全部算力时几乎被淹死。千万个电话和整个大陆的画面同时涌来，滑溜痛得快要崩溃，是埃莉喊他调动全部意识处理输入。这里把信息过载写成了身体上的危险，也解释了力量为什么要学着才能用。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">小说远比周边文章耐读。</p>
+<h3 class="marker">最被打动的地方</h3>
+<p>想象力惊人。脑机接口、网络化身、数字身份、自动化防御程序，写在个人电脑刚起步的时候。更难得的是它让两个黑客在最有利的时刻停手，权力问题没有被写成爽文。</p>
+<p>栖息地报告也值得一读，它是少有的落地经验，说清了中央规划在真人面前怎样失灵。</p>
+<h3 class="marker">想反对的地方</h3>
+<p>梅的文章把国家权力看得很低，也把匿名市场的伤害看得很轻。他自己列出了雇凶等后果，只用大国暴行来对冲，解读者认为这种比较不能抵消责任。密码能保护异见者，也能掩护作恶。</p>
+<p>不少文章带着90年代的语气，技术细节和政策现状已经过时。栖息地部分冗长，梅和斯托曼的论断读时要记得当时的背景。</p>
+<p>小说也有局限。政府人员偏漫画化，女警的转变略快，决战场面的系统术语多得有些拥挤。</p>
+<p>另外明斯基后记把文奇的门当作例子很妙。一个假门只要有矩形和把手，人就知道怎样用，不必懂里面怎么运转。今天手机上的图标正是这样。小说和后记放在一起读，能看到界面设计的一点来历。</p>
+<p>还有一个小缺口要知道。这个电子版一开头就是希利斯的文章，注释里提到的引言和几篇内容并没有出现，读到的不是完整选集。</p>
+<p>另外几篇文章长短相差很大。福特和梅斯只有几页，梅和栖息地报告很长，挑着读即可。按自己关心的问题选篇，比从头顺读省力。</p>
+<h3 class="marker">怎么读，给谁读</h3>
+<p>小说里遇到网络术语不必停，抓住名字、权力、时间滞后三条线就够。读完小说再读斯托曼的短故事，两篇放在一起很有滋味。</p>
+<p>适合对网络历史、隐私和人工智能感兴趣的人。想要系统知识的人应该另找新近的资料。</p>
+<p class="closing-quote">书里最强大的那一刻，主角没有用力量做任何惊天的事，他把力量放下，然后坐飞机、转地铁、爬楼梯，去敲一位老人的门。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据中译本现有内容整理，小说为李克勤译，评论文章译者按书中注释为张羿。</p><p>2. 所用电子版从希利斯的文章开始，缺少注释里提到的引言等部分，解读未涵盖缺失内容。</p><p>3. 评论文章中的法律与技术状况是写作时的情形，解读者未核对后续变化。</p><p>4. 第二部分的归纳和第四部分评价是解读者的看法。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《真名实姓》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E7%9C%9F%E5%90%8D%E5%AE%9E%E5%A7%93#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
