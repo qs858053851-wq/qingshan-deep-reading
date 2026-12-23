@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>论中国 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E8%AE%BA%E4%B8%AD%E5%9B%BD#catalogue" title="把《论中国》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">论中国</div><p class="cover-sub">一个亲历者讲中国怎样看战略，以及中美怎样从敌手走到一张桌上</p></div>
+<div class="cover-meta"><p><strong>著者</strong>（美）亨利·基辛格</p><p><strong>译本</strong>胡利平等译 · 原著2011年</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从天朝秩序到中美两强，两百年与四代领导人</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">战略传统、共同利益与共同进化</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">叩头之争、空城计、深夜长谈与二十四字</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">这本书的分量和它的偏向</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">全书十八章加一篇后记。前几章讲历史传统和清朝的困局，主体是1949年以后中美领导人的交往。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　基辛格认为中国有一套独特的战略传统，重长势、重心理、不求一战定胜负。中美1971年靠共同对付苏联的需要走到一起。苏联消失后两国要另找相处的理由，他给的方案叫共同进化。</p></div>
+<div class="primer"><p><strong>读法</strong>　作者既是史书的写作者，又是书中当事人。他亲历的部分有大量谈话记录，评价部分要记得他有自己的立场。</p></div>
+<h3 class="marker">从一场高原战事说起</h3>
+<p>前言从1962年讲起。毛泽东决定对印度用兵前，向高级将领提起一千三百年前唐朝出兵印度的旧事，在座的人没有谁觉得离题。随后中国军队进攻得手，又退回战前实际控制线。基辛格用这个场面说明，中国领导人做现实决定时，手边常放着很长的历史。</p>
+<p>他接着讲这份历史意识的来源。传说里的黄帝是在重建一个早已存在的国家，历代分裂之后总有人出来再统一。帝国长期自视为天下中心，对外分出亲疏高下，愿给邻国好处，却不承认对等。儒家的等级与和谐，礼部与理藩院办理的对外事务，都在维持这套秩序。</p>
+<p>现实中的中国并不总是强大。北方和西方的游牧力量常比它能打，于是有了以通商和封赐笼络、挑动对手互斗的办法。基辛格拿围棋和国际象棋作比。象棋求把对方将死，围棋在全局慢慢占地、防被包围。他说：“下国际象棋练就目标专一，下围棋则培养战略灵活性。”</p>
+<p>他再引《孙子兵法》的“不战而屈人之兵”，并特别看重一个“势”字，指局面正朝哪里走、里面积着多少力量。好的统帅看势而动，先在政治和心理上占住位置。这条线索后来一直贯穿到朝鲜、台海、中印和中越的几次出兵。</p>
+<p>作者提醒读者，这套传统并不意味着中国只讲和气。改朝换代和内乱的惨烈不下于欧洲大战。他要说的是一种思维习惯。局势永远在变，问题很少一次解决，绝对安全得不到，只能不断调整强弱对比。敌人最好被拆开，被消耗，被吸收，硬拼放在后面。</p>
+<p>他也写到中国的另一面特点，即自足。郑和船队远达非洲之角，技术远超同时代欧洲，朝廷却没有拿来开拓殖民地，后来干脆停航。直到1820年，中国经济总量仍居世界首位。富足和长期优势让统治者相信没有什么要向外面学，这正是十九世纪危机的伏笔。</p>
+<h3 class="marker">叩头与炮舰</h3>
+<p>1793年英国派马嘎尔尼来华，想常驻使节、扩大通商。双方先为要不要行叩头礼僵持数周。乾隆以厚礼相待，逐条回绝要求，认为天朝什么都不缺。马嘎尔尼在日记里判断，两艘英国军舰就能对付中国全部海军。</p>
+<p>半个世纪后鸦片战争爆发。书里写清了导火线是鸦片贸易，也写清了清廷对对手实力的无知。钦差耆英试图靠结交私谊、送礼和认义子来安抚英国代表，沿用对付边疆部族的老法子。结果是赔款、割香港、开口岸和治外法权，此后各国照样索取。</p>
+<p>第三章讲衰落中的应对。魏源主张利用列强矛盾、学对方的长处。恭亲王把威胁按缓急排队。李鸿章主持外交近四十年，办洋务、买军械，在屈辱的条约上签字，也挑动各国彼此牵制。基辛格对他评价颇高，认为中国在那个时代保住主权的基本框架很不容易。</p>
+<p>日本走了另一条路，明治维新后迅速强大。1894年甲午战败，台湾割让。随后是列强争夺势力范围、义和团与八国联军、清朝覆亡、军阀混战、日本全面侵华和内战，直到1949年。</p>
+<p>这几章的一条暗线是外交上的自我认识。清廷设立总理衙门时还把它看成临时机构，迟迟不愿承认各国平等。能办事的人手里缺少军力和授权，朝廷又常把妥协的官员当罪人。基辛格笔下的李鸿章，是在这种夹缝里一次次被派去收拾残局的人。</p>
+<p>辛丑和约之后，中国的问题从怎样对付外人变成了国家能否存在。基辛格写得比较简略，几十年的革命与战争很快带过。他关心的是结果，一个长期居于中心的国家经历了百年受辱，新政权把恢复独立和尊严放在首位，任何外部压力都会被放在这段记忆里理解。</p>
+<h3 class="marker">毛泽东与两个超级大国</h3>
+<p>基辛格笔下的毛泽东怀着继续革命的信念，要打破旧传统，做决策时又大量借用传统典籍和兵法。面对美国的核武器，他公开表示不怕，作者把这比作空城计，用心理力量遮住实力不足。</p>
+<p>朝鲜战争是关键一章。斯大林改变态度，同意金日成进攻，又把风险推给中国。美国参战并派第七舰队进入台湾海峡，北京看到两个方向同时受压。书里依据后来公开的材料指出，中国在美军越过三八线之前两个多月已经在边境集结，出兵出于对长期态势的判断。</p>
+<p>战争打成平局，中国赢得了军事上的威望，也同美国敌对了二十年。作者认为最大的输家是斯大林。苏联的援助要中国还债，中苏猜疑从此加深。1954年和1958年两次炮击金门，既试探美国，也让苏联左右为难。毛泽东对赫鲁晓夫的和平共处越来越反感。</p>
+<p>接下来是危机不断的十年。大跃进造成严重饥荒，1962年同印度开战，1966年起的文化大革命让外交几乎停摆，北京只剩很少几位大使在外。同一时期中苏从争论走到陈兵对峙。到1969年乌苏里江冲突，中国面对苏联大举进攻的现实可能。</p>
+<p>中苏同盟从一开始就不顺。1949年底毛泽东到莫斯科，斯大林冷落他很久，谈判拖了两个月。苏联保留了旅顺、大连和铁路等权益，条约里的援助大多要偿还。美国国务卿艾奇逊当时公开表示中美利益未必对立，双方却都没有条件接住这个信号。</p>
+<p>赫鲁晓夫批判斯大林以后，分歧从利益扩大到路线。苏联想在中国设长波电台、合组舰队，毛泽东视为侵犯主权。中国的炮击和激烈言辞让苏联担心被拖进核战争，苏方后来撤走专家、终止援助。基辛格认为这场决裂为日后中美接近准备了条件，当时美国却长期没有看清。</p>
+<p>第七章的中印战争是另一个样本。印度在争议地区推进哨所，中国长时间克制后突然出击，打完主动后撤。作者把它同台海和朝鲜并列，认为中国常在自觉处于劣势时先下手，目标是改变对手的心理和判断，达到之后就停。西方的威慑理论很难解释这种做法。</p>
+<h3 class="marker">一步一步走向对方</h3>
+<p>毛泽东请四位受冲击的元帅研究形势，结论是苏联才是主要危险，可以考虑打开同美国的渠道。尼克松在上任前已撰文说不能让中国长期孤立于国际社会。两边都想接触，又都怕被对方拒绝，试探通过巴基斯坦、罗马尼亚和记者斯诺传递。</p>
+<p>有些信号根本没被读懂。毛泽东让斯诺在天安门城楼上站在身边，华盛顿没有领会。美方外交官在华沙按旧议程谈判，在服装表演会上追着中国外交官喊话，把对方吓走。1971年美国乒乓球队受邀访华，局面才公开打开。</p>
+<p>同年7月基辛格从巴基斯坦秘密飞往北京。他写周恩来的接待从容周到，先谈两国对世界秩序的看法，台湾和越南两个难题暂时放开。1972年2月尼克松访华，抵达几小时后就被请去见病中的毛泽东。毛泽东对具体问题点到即止，说自己愿意同右派打交道。</p>
+<p>《上海公报》的写法出人意料。双方各写各的立场，分歧照实摆出，再写共同点，其中一条是任何一方都不在亚太谋求霸权。台湾部分用了美方认识到两岸中国人都认为只有一个中国的表述，留下了双方都能解释的空间。</p>
+<p>谈判本身也有细节。美方担心国内和盟友的反应，访问全程保密，基辛格在巴基斯坦装病脱身。周恩来亲自到住处看望，会谈以广泛的国际形势开场。第二次访华起草公报时，中方拒绝了那种掩盖分歧的套话文本，提出各写各的，美方起初吃惊，随后接受。</p>
+<p>尼克松访华的意义，作者放在三角关系里解释。美国同时与苏联和中国保持比它们彼此之间更近的关系，回旋余地最大。中国借此解除北面最危险的压力。越南战争中的美国也借这步棋让国内看到，外交还有别的天地。</p>
+<h3 class="marker">准联盟的起落</h3>
+<p>1973年前后，毛泽东提出联合美国、日本、欧洲等形成一条线对付苏联。中国要协调行动，却不要盟约和核保护伞。他担心美国借中国的肩膀同苏联做交易。水门事件削弱了美国总统，周恩来在党内受批判并患重病，这段合作随之降温。</p>
+<p>基辛格最后几次见毛泽东时，毛已需要护士搀扶，说话要靠翻译辨认。1976年周恩来、毛泽东先后去世，华国锋接班后逮捕四人帮。书里写邓小平两落三起，重新掌权后推动改革开放，把判断政策的标准放到是否有效、百姓是否受益上。</p>
+<p>1978年邓小平访问日本和东南亚，1979年初访问美国，随后对越南开战。越南此前同苏联结约并出兵柬埔寨。苏联没有直接军事回应，中国虽伤亡很大，仍达到了让对手看清苏联保护有限的目的。作者承认，这段合作里美国间接帮到了红色高棉的残余力量。</p>
+<p>里根曾强烈同情台湾，上任后却在对华关系上两头兼顾。1982年第三个联合公报就对台军售给出措辞含糊的约定，同时私下向台湾作出保证。到八十年代后期，苏联压力减轻，中国开始同两个超级大国都拉开距离，经济改革全面铺开。</p>
+<p>邓小平同美国打交道的风格与毛泽东不同。他直率、讲实际，公开承认中国落后，参观工厂和航天中心，戴上牛仔帽看骑术表演。作者认为这次访问同时是给苏联看的。邓小平事先向卡特说明要惩戒越南，美方没有表示赞成，只提供了有限的情报和劝告，外界却以为两国有默契。</p>
+<p>台湾问题贯穿始终。1979年建交时美国接受一个中国的框架并撤除官方关系，国会随即通过《与台湾关系法》。北京要主权和减少军售，华盛顿要和平解决和继续防卫能力。三个联合公报没有消除矛盾，作者认为它们的作用是让矛盾可以被管理。</p>
+<h3 class="marker">1989年以后</h3>
+<p>改革带来物价上涨、腐败和对政治改革的争论。胡耀邦去世引发的悼念活动扩大为广场抗议，1989年6月当局动用军队结束抗议，造成重大伤亡。中译本这一段只写政治局平息了抗议，措辞很淡。美国随即制裁，两国关系跌到恢复接触以来的低点。</p>
+<p>老布什私下给邓小平写信，又两次派特使赴京。邓小平坚持不受外来压力，双方围绕方励之避居美国使馆僵持一年多。邓小平退下前留下“冷静观察，稳住阵脚，沉着应付，韬光养晦，善于守拙，决不当头。”1992年他南方视察，重新推动改革。</p>
+<p>江泽民时期，克林顿起初把贸易最惠国待遇同人权改善挂钩，一年后放弃。1995年李登辉访问康奈尔，引出第三次台海危机，美国派两个航母战斗群。1999年中国驻南联盟使馆被炸，2001年又发生撞机事件。其间中国加入世界贸易组织的进程完成，经济高速增长。</p>
+<p>最后两章写胡锦涛时期。中国提出和平崛起与和谐世界，2008年金融危机后，国内出现西方衰落、中国应争第一的声音，戴秉国撰文重申和平发展。后记借1907年英国外交官克劳的备忘录发问，中美会不会重演英德对抗。</p>
+<p>对1997年以后的几年，书里写得更像当事人的见闻。江泽民健谈，引诗、说英语，愿意同来访者辩论。基辛格称许他和朱镕基带领中国走出孤立。2001年两人长谈时，江泽民担心领导人即便不愿冲突，也可能被民意和事件推着走。</p>
+<p>到胡锦涛时期，中美已经在贸易和债务上深度交织，朝鲜核问题也把两国拉到一张桌上。朝鲜是作者的老话题，六十年前两国在那里交战，今天又要商量怎样防止它拥核和崩溃。经济上的汇率争议背后，是美国看就业、中国看社会稳定。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">作者要说服的主要是美国读者。理解对方怎样想，才谈得上避免最坏的结局。</p>
+<h3 class="marker">两种例外主义</h3>
+<p>序言就把两国的自我认识摆在一起。美国认为自己的价值适用于所有人，有义务传播。中国认为自己独特，吸引别人来学，不热衷改变别人的信仰。前者容易把外交变成改造对方，后者容易把别人的批评看成干涉和羞辱。后来的许多僵局，书里都追到这一层。</p>
+<p>谈判方式也不同。美国人习惯把问题拆开逐个解决，重视当下的进展。中国领导人先定大框架和原则，看长期走势，把个人交情和礼遇也当作工具。基辛格写得很直白，说中方的好客本身就是战略。读懂这一点，才不会把热情当让步，把沉默当拒绝。</p>
+<p>例外主义的差别还影响对时间的感受。美国政府几年一换，新总统常要证明前任错了，卡特、里根、克林顿上台时中国都要重新摸底。中国领导人习惯以十年、百年计算。基辛格提到台湾时多次引出这种时间观，毛泽东说可以等一百年，江泽民则纠正说只剩七十七年。</p>
+<h3 class="marker">关系靠什么维持</h3>
+<p>1972年能走到一起，是因为两边都有急迫的安全需要。尼克松对周恩来讲得很清楚，双方除非认为一件事符合自身利益，否则不会去做。作者认为这比友谊宣言可靠。台湾问题无法解决，就用双方都能接受的含糊措辞放在一边，先做能做的事。</p>
+<p>同一逻辑也解释了为什么关系会倒退。苏联衰落后，共同敌人没有了，国内政治和价值分歧浮到上面。国会、舆论、人权议题和台湾选举都能打乱领导人的安排。作者主张价值不能丢，但把它设为一切合作的前提，僵局就难避免。他支持老布什和后来克林顿转向接触的做法。</p>
+<h3 class="marker">改革者的难题</h3>
+<p>写邓小平时，作者指出改革和革命的困难正好相反。放开选择越多，界线越难划。经济放开后有人要求政治多元，邓小平的回答是坚持一党执政以保稳定。基辛格理解中国领导人对内乱的恐惧，并用十九世纪的战乱和文化大革命作解释。</p>
+<p>他也承认美国不能对流血事件视而不见。可他更强调，从外部改变中国内部制度能力有限，代价难料。这是全书争议最大的判断。他的立场是现实主义的，主张先保住两国之间的框架，变化主要靠中国社会自己。</p>
+<h3 class="marker">领导人的位置</h3>
+<p>这本书相信人能起决定作用。同样的苏联威胁摆在那里，没有毛泽东肯改变二十年的敌对口号，没有尼克松肯冒国内风险，接近未必在那时发生。邓小平两次顶住压力保住框架，老布什在制裁声中保持渠道，作者都给了很高评价。</p>
+<p>与这一点相连的是对信任的看法。他并不指望两国价值一致，也不相信一次首脑访问能建立永久友谊。他要的是一套习惯，经常磋商、提前说明底线、遇事不把对方逼到没有退路。关系好坏要看危机来时这些习惯是否还在运转。</p>
+<h3 class="marker">冲突并非注定</h3>
+<p>后记里的克劳认为，只要德国造出大舰队，不论本意如何，对英国都是威胁。照这种看法，中国只要变强，美国就该遏制。作者不接受。他认为经济相互依赖、核武器和中国沉重的国内任务，都让今天不同于1914年以前。</p>
+<p>他的方案是两国各办好国内的事，能合作处合作，冲突处设法缩小，即“共同进化”。再往外一步，是包括日本、印度、东南亚和澳大利亚在内的太平洋共同体。用意是让中国不觉得被围，让美国不担心被赶出亚洲。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">书里最生动的部分，多半是作者在场，或者记录详细的那些时刻。</p>
+<h3 class="marker">一场谈不起来的出使</h3>
+<p>马嘎尔尼带来钟表、马车、望远镜和热气球，想展示工业的好处。中国官员把它们当贡品，船上挂着贡使的旗。双方为下跪的方式谈了几周，实质问题一句没能展开。回信措辞客气而坚决，说两国制度不同，不必仿效。</p>
+<p>基辛格没有只嘲笑清廷。他提醒读者，当时中国的经济总量仍远超英国，那套秩序运转了很多世纪，清廷有自信的理由。问题出在世界已经变了，它却没有感知变化的渠道。这一节读起来很有现实意味，强者最容易用过去的成功判断眼前的对手。</p>
+<h3 class="marker">泳池边的赫鲁晓夫</h3>
+<p>1958年赫鲁晓夫来北京谈潜艇电台和基地，毛泽东认为这伤及主权，当面发作。第二天他把会见安排在游泳池。赫鲁晓夫不会游泳，套着救生圈，翻译沿着池边走。赫鲁晓夫事后抱怨受够了，爬上岸坐在池沿，这才觉得自己在上面。</p>
+<p>这段场面比许多理论分析更有力。同盟条约还在，意识形态相同，一方却处处要让另一方难堪。接着的台海危机里，毛泽东事先不向苏联透露意图，让外界以为炮击得到了苏联首肯。作者由此解释，相同的旗帜挡不住国家利益的分歧。</p>
+<h3 class="marker">书房里的试探</h3>
+<p>1972年尼克松见毛泽东，书房里堆满书，屋角一张木床。尼克松列出苏联、日本等问题，毛泽东不接话，让他去和总理谈。台湾只用几句玩笑带过。作者却从这几句漫谈里读出几层意思，台湾不急，中国军队不出国，来访者受欢迎。</p>
+<p>几年后的最后几次谈话更让人难忘。毛泽东气力衰竭，仍质问基辛格，既然彼此无所求何必来北京。他说台湾事小，世界事大，又说：“风雨的到来可以推迟，要完全阻挡可就难了。”一个病重的人还在盘算全局，也仍放不下对美国的怀疑。</p>
+<h3 class="marker">深夜的那句反问</h3>
+<p>1971年基辛格第一次秘密访华，用很郑重的开场白称中国是神秘的国度。周恩来打断他，说熟悉之后就不神秘了。这个小插曲点出了二十年隔绝的后果，一方把对方想象成谜，另一方并不接受这种想象。后面几天的谈话能进行下去，靠的就是逐步拆掉这层想象。</p>
+<p>作者写自己时常带一点得意，这里却是他被对方纠正。全书反复要美国读者放下两种简单看法，一种把中国当成永远的敌人，一种以为打开大门后中国就会变得和自己一样。两种看法都省掉了认真听对方说话的功夫。</p>
+<h3 class="marker">天安门城楼上的信号</h3>
+<p>斯诺那一节值得单独看。毛泽东让一个美国记者在国庆时站到自己身边，又对他说欢迎尼克松来。中方认为意思已经非常清楚，美国政府却把斯诺看作同情中国的宣传者，没有当回事。发信号的人和收信号的人用着两套读法。</p>
+<p>这类错位在书里不止一次。朝鲜战争前美国没有读懂中国的警告，中国也高估了美国扩大战争的意图。台海危机里苏联不知道自己被当作了筹码。把这些放在一起看，误判常常来自双方都以为自己的意思不言自明。</p>
+<h3 class="marker">在风雨前后收缩</h3>
+<p>邓小平的二十四字是全书后段的支点。基辛格把它同三国以来的历史经验连起来，读成一种困境中的耐心。他接着追问，这是应急的办法，还是强大以后仍然遵守的原则。戴秉国的文章给了官方回答，说并非权宜之计。</p>
+<p>作者表示不怀疑戴秉国的诚意，但马上补上一句顾虑，说下一代领导人怎么看，仍要时间检验。这种写法在全书少见。前面解释中国时他多半顺着领导人的逻辑走，到结尾处他把问号留给了读者。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">我认为这本书最适合用来理解决策者眼中的中美关系，不宜当作完整的中国史。</p>
+<h3 class="marker">长处在现场</h3>
+<p>长处很清楚。作者四十年间来华五十多次，同四代领导人谈过话，能写出语气、停顿、座次和没说出口的话。他讲战略时把地理、国内政治和领导人性格放在一起，读者能看到一个决定是怎样在压力下做出的。历史部分写得流畅，适合入门。</p>
+<p>他也示范了一种读对手的方法，先弄清对方以为自己面对什么，再评对错。朝鲜、台海、越南几章，两边彼此误判的过程写得很细。这个方法放到商业谈判和日常分歧里同样管用。</p>
+<p>它还有一个优点，是把犹豫和偶然写了进去。关系正常化几次差点中断，有国内斗争、有军售争议、有突发事件。读者会看到，今天被当作理所当然的框架，当年是靠许多具体的人一次次补起来的，任何一环放手都可能是另一种结局。</p>
+<p>读法上我建议把第一、二章和后记连着先看，抓住作者的两个判断，再按兴趣读中间的历史。涉及1958年台海、1979年对越这些事，最好再找一本从对方或第三方视角写的书对照，看同一步棋在别人眼里是什么样子。</p>
+<h3 class="marker">偏向也很清楚</h3>
+<p>视角集中在最高层。饥荒、政治运动和1989年的伤亡都提到了，分量远小于领导人的战略考虑，普通人基本没有声音。用围棋和孙子解释当代决策很吸引人，可也容易把中国写成几千年一以贯之，忽略内部的争论和偶然。书评界对此早有批评。</p>
+<p>作者是关系正常化的设计者之一，对这段成果和打过交道的领导人抱有明显的珍惜。他又长期经营对华咨询生意，书中没有谈这层利益。读到为稳定辩护的段落时，应当自己补上另一面的事实。</p>
+<p>2011年以后的走向，贸易战、科技限制、台海紧张，都比后记的期望更接近他担心的那一种。这不能证明共同进化的设想错了，但说明只靠领导人的远见和磋商机制很难撑住。书里最经得起时间的提醒，是两边都要分清对方做了什么和自己害怕它会做什么。</p>
+<p class="closing-quote">合上书，记住的是一个提问：当一方变强，另一方怎样判断它。答案不会自己出现。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本文依据胡利平等译的中译本电子版写成，未核对英文原版。中译本对1989年事件等敏感内容的措辞和分量可能与原版不同。</p><p>2. 书中的谈话和内部决策细节，来自作者本人记录及他引用的档案和著作，本文未另行核对这些一手材料。</p><p>3. 成书于2011年。文末关于此后中美关系走向和书评意见的说法是本文作者的补充，不在原书之内。</p><p>4. 关于作者经营咨询公司一事，属书外公开信息，见当年英文书评。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《论中国》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E8%AE%BA%E4%B8%AD%E5%9B%BD#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
