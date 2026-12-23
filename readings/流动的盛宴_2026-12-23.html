@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>流动的盛宴 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%B5%81%E5%8A%A8%E7%9A%84%E7%9B%9B%E5%AE%B4#catalogue" title="把《流动的盛宴》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">流动的盛宴</div><p class="cover-sub">一个快六十岁的作家回头写二十几岁时的巴黎</p></div>
+<div class="cover-meta"><p><strong>著者</strong>欧内斯特·海明威</p><p><strong>译本</strong>汤永宽 译 · 上海译文出版社2012年版</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">一九二一年到一九二六年</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">写给谁看的青春</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">读完以后的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">这本回忆录由二十篇长短不一的速写组成。写咖啡馆、写作、饥饿、赛马、朋友，也写一段婚姻怎样结束。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　年轻的海明威和妻子哈德莉在巴黎过穷日子，学写小说，结识斯泰因、庞德、菲茨杰拉德等人。多年以后他把这段生活写下来，温情和刻薄都很重。</p></div>
+<div class="primer"><p><strong>读法</strong>　各篇可以单独读。读的时候记住两件事，写作者已经知道后来发生的一切，书是他去世后由别人整理出版的。</p></div>
+<h3 class="marker">咖啡馆里的一篇小说</h3>
+<p>全书从坏天气开始。冬雨把街道弄得阴冷，工作室生火要花钱，他走到圣米歇尔广场一家暖和的咖啡馆，要一杯牛奶咖啡，写一篇密歇根的故事。</p>
+<p>一个俊俏的姑娘进来坐在窗边等人。他看了又看，接着沉进小说里，写完抬头她已经走了。他叫了牡蛎和白葡萄酒，和妻子商量去瑞士看雪。</p>
+<p>这一篇把全书的要素都摆出来了。写作是实在的体力活，钱要一分一分算，快乐来自一顿饭、一个决定和身边的人。</p>
+<p>那杯朗姆酒也写得很细。天冷，故事里的小伙子在喝酒，他跟着口渴，叫了一杯马提尼克朗姆酒，身子暖起来。写完一篇，他说空落落的，又悲伤又快活，好坏要到第二天重读才知道。</p>
+<p>他想离开巴黎一段时间。也许离开了才能写巴黎，就像在巴黎能写密歇根。这个念头放在开头，很像是在解释整本书的由来。</p>
+<p>姑娘那一段还有个小细节。他在心里说她现在属于他，整个巴黎属于他，他属于笔记簿和铅笔。写得顺的时候，眼前的人和城市都可以拿来用。</p>
+<p>等小说自己往前走，他又不再看她。回过神时人已经离开，他盼着她是跟一个好男人走的，可还是难过。占有和失去都只发生在桌边这几页纸之间。</p>
+<h3 class="marker">写作的规矩</h3>
+<p>写不下去时，他对自己说，以前一直能写，现在也能，只要“写出你心目中最最真实的句子”。开了头，后面就容易。</p>
+<p>他每天停在知道下一步要发生什么的地方，停笔以后不再想它，让脑子自己工作。读书、散步、锻炼，都是为了第二天能接着写。</p>
+<p>下午他去卢森堡博物馆看塞尚。他说从画里学到，简单而真实的句子还不够让小说有深度。</p>
+<p>另一些规矩更琐碎。工作时只带笔记簿和铅笔，好运靠口袋里一条兔子腿。橘子和烤栗子装在纸袋里带上顶楼，饿了就吃，剩下的要带走，否则夜里会冻住。</p>
+<p>他还决定把自己知道的每件事都写成一篇小说。这个目标很大，做法很小，每天一句接一句。</p>
+<h3 class="marker">斯泰因的客厅</h3>
+<p>斯泰因的工作室挂着名画，有甜酒和炉火。她看他的稿子，说有一篇没法发表。她教他怎样买画，省下买衣服的钱，买同龄画家的作品。</p>
+<p>两人谈过一次性的问题。她对男女同性关系各有一套武断的说法，海明威多半只是听着。全书写那个年代的偏见很直白，今天读着刺耳。</p>
+<p>迷惘的一代这个说法也在这里出现。斯泰因的汽车出了毛病，修车行老板训斥年轻技工，她借来扣在打过仗的一代头上。海明威不服，想着每一代人都会迷失在什么里。</p>
+<p>后来两人疏远。他某天上门，听见楼上有人用他从没听过的口气对她说话，她在苦苦哀求。他马上走了。</p>
+<p>她谈画家和朋友很动人，谈同行则看对方怎样对待她的作品。提两次乔伊斯就别想再受邀请。她也不爱修改，那部很长的书开头精彩，后面反复个没完，是他替她张罗连载和校样。</p>
+<p>舍伍德·安德森是她喜欢的人，她只谈他的眼睛和脾气。海明威欣赏他的短篇，觉得长篇很糟，后来写了一部戏拟之作，惹得她大为生气。</p>
+<p>他到花园路还为读什么书和她争论。她说只该读真正好的书或者明摆着的坏书，看不上赫胥黎和劳伦斯，借给他两本写凶杀案的小说，说工作之余读正好。</p>
+<p>他由此学到一个习惯，收工以后读别人的书，把自己的故事从脑子里挪开，让给水的泉源夜里把井重新灌满。全书讲写作时，这个井的比喻很要紧。</p>
+<h3 class="marker">穷和饿</h3>
+<p>辞掉记者工作以后，稿子一篇篇退回来。他常常对妻子说有人请吃饭，其实去公园走两个钟头。他说空腹看塞尚的画，看得更清楚。</p>
+<p>西尔维亚·比奇的莎士比亚图书公司是他最温暖的去处。没钱交押金，她让他先借书，还问他吃得够不够。屠格涅夫、托尔斯泰、劳伦斯，一批一批抱回家。</p>
+<p>收到德国刊物寄来的稿费，他进啤酒馆要土豆色拉和香肠，一边吃一边想起一件事。妻子带着他的手稿坐火车来找他，手提箱在车站被偷，多年习作几乎全丢了。</p>
+<p>他嘴上说也许是好事，心里并不好受。那之后他决定删掉一篇小说里的结局，相信省略得当，读者能感到更多。</p>
+<p>吃饭和看画在他那里是连着的。他从卢森堡公园走，避开所有面包房，到书店时饥饿已经压下去，感觉反倒锐利。西尔维亚说他太瘦，他撒谎说正要回家吃。</p>
+<p>河边书摊和钓鱼人也给他安慰。书摊女主人分不清英文书的好坏，只看有没有插图、装订如何。他看钓鱼的人收竿，觉得知道城里有人在认真钓鱼，就很快活。</p>
+<p>钱的账他也一笔笔记。德国寄来六百法郎，一页稿子在别处只值三十法郎，一年在那份评论上算下来也不过六百。西尔维亚让他别为稿费心烦，重要的是能写出来。</p>
+<p>埋怨完他又骂自己，本可以买个面包吃掉，却跳过一顿饭装可怜。放弃新闻工作是自愿的，这一点他当时就看得明白。</p>
+<h3 class="marker">赛马和自行车</h3>
+<p>有一段时间他们常去看赛马，赢过钱，也在最后一道栏输掉过半年积蓄。他渐渐发现这件事吃掉全部时间，把它比作一个虚伪又漂亮的朋友，最后戒掉了。</p>
+<p>换来的是自行车赛。他写赛道的呼呼声、领骑摩托的喧闹，又承认自己一直没写出比现场更好的车赛小说。</p>
+<p>春天那篇最温柔。两人赢了钱，走过卢浮宫，在桥上回忆旅行，吃了一顿好饭。夜里他醒着，还是饿，想不清那是哪一种饿。</p>
+<p>春天来了也有别的乐趣。楼下有赶羊的人吹笛子，一只大乳房的黑羊当场挤奶给楼上的女人。他下楼买赛马报，清晨的空气使他想跟着羊群走。</p>
+<p>自行车赛那几页几乎像一份清单。短程赛里两人停在车上比耐心，六天赛、山地越野、摩托领骑的中距离赛，他一样样数过去。</p>
+<p>他说写车赛只有法语合适，术语全是法语，用英文写很难。他肯承认一件自己没写成的事，这在这本自信的书里不多见。</p>
+<h3 class="marker">一串肖像</h3>
+<p>庞德慷慨热心，办了一个募款组织，想让艾略特离开银行专心写诗。他托海明威在必要时给一个抽鸦片的诗人送药瓶，结果瓶子和牛奶瓶一起砸了回来。</p>
+<p>福特·马多克斯·福特爱摆架子，谈怎样对无赖装作没看见。他指认的路人后来被朋友说成是另一个人。刘易斯第一面就让海明威厌恶。</p>
+<p>诗人沃尔什带着一副将死的神色许诺给他大奖，乔伊斯后来告诉他，自己也听过同样的许诺。一个年轻人闯进咖啡馆打断他写作，被他劝去当评论家。</p>
+<p>也有温暖的人。埃文·希普曼穷得衬衫领子破了，仍和老侍者一起种花。画家帕散喝醉了还很清醒，多年后自杀，海明威愿意记住那个傍晚的他。</p>
+<p>丁香园是他的书房。顾客多是佩着勋章绶带的老人和伤残军人，不爱出风头。他在那里写大双心河，写到水潭里的鱼和冰冷的河，停下时还不想离开那条河。</p>
+<p>打扰也在那里发生。年轻人坐到邻桌不停抱怨，他骂得很凶，劝对方别写了，又指给他一条评论家的路。那人很快学会了评论家的腔调，叫他海姆时放在句首。</p>
+<p>埃兹拉学拳那段也好笑。海明威赤着上身让他打，刘易斯在一旁似乎盼着庞德被打倒。什么也没发生，海明威记下了他的帽子和脸。</p>
+<h3 class="marker">和菲茨杰拉德去里昂</h3>
+<p>篇幅最长的是菲茨杰拉德。初见时他话多，喝几杯脸就变得像死人。两人约好坐火车去里昂开回一辆汽车，他没赶上车。</p>
+<p>回程的敞篷车没有顶篷，一路躲雨。菲茨杰拉德认定自己肺部充血，要体温表，旅馆只弄来一支量洗澡水的。海明威照样给他量，读数下来，病人好了。</p>
+<p>这一段写得很滑稽。回到巴黎，海明威读到了《了不起的盖茨比》，认定能写出这样的书的人值得帮。</p>
+<p>接下来两篇写姗尔达。她嫉妒丈夫写作，拉他喝酒。菲茨杰拉德还问过一个关于身体尺寸的问题，海明威领他去卢浮宫看雕像。</p>
+<p>姗尔达有一双鹰一样的眼睛。她笑一笑，丈夫就知道这天写不成了。她对海明威说最大的秘密，问他是否觉得一个歌星比基督还伟大。书里认为那时已经不正常。</p>
+<p>菲茨杰拉德把发表过的短篇和稿费一笔笔记在账簿上给客人看。他说为杂志把好小说改得容易出手，海明威说这等于出卖自己，两人谈不拢。</p>
+<p>两人开车途中就着瓶子喝马空白葡萄酒，菲茨杰拉德兴奋得像去贫民区游玩。到了晚上他要给妻子打电话，说结婚以来第一次没睡在一起。</p>
+<p>电话里他讲了妻子爱上一个法国海军飞行员的事，后来又换了几种说法。海明威相信最初那种。回巴黎路上天放晴，菲茨杰拉德精神好极了，给他讲别人小说的情节。</p>
+<p>姗尔达头一回在书里出场时宿醉未消，午饭很糟，小女儿说着保姆的口音。她抱怨丈夫和别人出去快活，自己也该找点乐子，话说得像开玩笑，嫉妒已经在里面。</p>
+<p>后来她喜欢的朋友让丈夫嫉妒，丈夫怕她昏倒，只好跟着去。他们从前喝一点就睡着，像有一道保护，后来这道保护没有了。</p>
+<h3 class="marker">最后一章</h3>
+<p>末篇回到奥地利的施伦斯。冬天滑雪没有缆车，背着背包往上爬。村里人一起打牌，雪崩死过人。邦比在雪地里长得结实。</p>
+<p>有钱人由一个引路的朋友带来。海明威高声朗读自己的小说，像受训的小狗。接着一个未婚姑娘成了妻子的好友，丈夫同时爱上了两个人。</p>
+<p>他去纽约办出版的事，回巴黎时没有赶第一班车去妻子身边，因为那个姑娘在巴黎。重新见到哈德莉时，他写自己宁愿死也不想爱别人。</p>
+<p>可事情还是继续了。巴黎的第一阶段到此结束。全书最后说，巴黎永远没有个完。</p>
+<h3 class="marker">这群人是谁</h3>
+<p>二十年代的巴黎住着一批英美作家和艺术家。斯泰因的沙龙、比奇的书店、庞德的工作室是三个聚点。乔伊斯在那里出版了尤利西斯，艾略特在伦敦的银行里写诗。</p>
+<p>海明威刚进这个圈子时二十出头，是加拿大报社的驻欧记者。书里他渐渐辞掉新闻工作，靠小说吃饭，到最后写成第一部长篇。回忆因此也是一份出道记录。</p>
+<h3 class="marker">画和写作</h3>
+<p>书里反复出现画家。塞尚、斯泰因墙上的藏画、帕散、庞德喜欢的那些朋友的作品。他学着用画家的办法看东西，也借此评判人。</p>
+<p>他承认自己对不喜欢的画不开口，怕伤朋友。评论作家时他显然没有这样客气。这个差别读的时候可以记着。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">书里写的是一个年轻人学会写作，也写一个老人怎样记住和怎样评判。</p>
+<h3 class="marker">干净句子从哪里来</h3>
+<p>反复出现的是纪律。停在有话可说的地方，删掉明明知道的部分，不让华丽的开头留下。饥饿、戒赌、躲开闲聊，全都服务于工作。</p>
+<p>他把这套做法写得像手艺。下午看画，晚上读书，第二天早起。才能需要被照看，这一点在菲茨杰拉德身上从反面再讲一遍。</p>
+<p>他对自己的要求和对别人的评价用同一套尺子。作家要诚实，要能写出句子，不能靠姿态。沃尔什靠病容，福特靠派头，年轻人靠抱怨，都不合格。</p>
+<p>这把尺子锋利，也有点窄。他看人常先看外貌和气味，再决定这个人值不值得。刘易斯那段就是明证。</p>
+<p>工作和身体放在一起讲，也是这本书的特点。打网球、练拳、滑雪、走长路，酒要配饭，节制有自己的规矩，饭后和写作前不喝。</p>
+<p>菲茨杰拉德恰好相反，喝一点就倒，写一点就被打断。书里两个作家并排走，一个在练，一个在耗。</p>
+<h3 class="marker">穷日子为什么看起来那么好</h3>
+<p>那时他们并不真的一无所有。有稿费、有旅行、有保姆，汇率对拿美元的人有利。苦是真的，也有选择的成分。</p>
+<p>回忆里的穷和爱绑在一起。喝最便宜的酒，睡在地板上的弹簧垫，两个人说决不爱别人。写的人知道这句话后来没守住，所以笔下越暖，读者越难过。</p>
+<p>序里他自己说，这本书也可以当作虚构小说看。这句话值得放在心上。</p>
+<p>哈德莉在书里话不多，多半温和、明白、愿意跟着走。她丢了手稿哭得说不出话，想买羊皮短上衣，为摔倒的马掉眼泪。读者看到的是他记忆里想保住的那个她。</p>
+<p>两人的对话里常有一种孩子气的默契，说我们运气多好。每次说完，他都要敲敲木头。写到后来，读者知道运气并没有保住。</p>
+<h3 class="marker">过错放在谁那里</h3>
+<p>末章把婚姻破裂归给带路的朋友、有钱人和一个怀着打算的女子。他也说撒谎把自己毁了。两种说法并排放着，前一种占的篇幅多得多。</p>
+<p>写朋友也类似。别人的虚荣、软弱和病态写得细，自己的部分常常是忍耐和好意。读者可以欣赏他的观察，同时给被写的人留一份余地。</p>
+<h3 class="marker">朋友和竞争</h3>
+<p>书里几乎每个朋友都同时是教他东西的人和被他评判的人。斯泰因教他看画，他写她懒得改稿。菲茨杰拉德替他荐稿，他写对方的酒量和身体。</p>
+<p>他承认菲茨杰拉德是很忠诚的朋友，也说读完那部小说决定尽力帮他。好话和刻薄话常在同一页，两样都像是真的。</p>
+<h3 class="marker">记忆的口气</h3>
+<p>老年的叙述者时常插进一句后话，这是几年以后的事，这要待之来日，那晚我们不知道。二十几岁的人在现场，快六十岁的人在旁边批注。</p>
+<p>这种双重视角是全书最耐读的地方。快乐的场面写得越实，那几句后话越让人停住。</p>
+<h3 class="marker">快乐也要守住</h3>
+<p>几段最快乐的日子都很朴素，早上女佣生火，热面包和大碗咖啡，狗睡在床脚。他把这些写成一个适合工作的地方。</p>
+<p>失去它的原因里有别人，也有他自己。书没有把这笔账算清，读者大概也不必替他算，看清两边都写了什么就够了。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">有几处看过以后忘不掉。</p>
+<h3 class="marker">虚假的春天</h3>
+<p>那年春天下注赢了，他们以为需要的一切都有了。夜里妻子睡得正香，月光照在她脸上，他睁着眼。</p>
+<p>他说那时以为生活很简单，接着写巴黎古老而他们年轻，钱、月光、是非和身边人的呼吸，没有一样简单。这几行把甜和不安放在一起，后面的事不用说也能感到。</p>
+<h3 class="marker">利普饭店那一餐</h3>
+<p>土豆色拉、橄榄油、黑胡椒、一大杯冰啤酒，面包把盘子擦净。他边吃边给自己打气，想起丢掉的稿子，想到长篇小说迟早得写。</p>
+<p>吃和想交错着走。身体暖起来，心事才敢一件件拿出来。吃完他回到咖啡馆，写成了一篇关于战后还乡而全篇不提战争的故事。</p>
+<h3 class="marker">丁香园的侍者</h3>
+<p>咖啡馆换了老板，要改成美国式酒吧，命令侍者剃掉小胡子。让在龙骑兵团服过役，还是得剃。他给两位常客倒了两大杯威士忌，当作抗议。</p>
+<p>几页文字里有一个时代的变化。没有议论，只有两撇胡子和超出杯线的酒。后来在里昂的旅馆里，海明威看着病号也想起这个人。</p>
+<h3 class="marker">敲木头</h3>
+<p>全书好几处提到敲木头保住运气。第一次他忘了敲。到里昂回来那晚，两人在咖啡馆认真敲了桌边，桌面偏偏是大理石的。</p>
+<p>他紧接着说，那晚他们不知道，需要的东西谁也带不来。一个小习俗担起了整本书的回望。</p>
+<h3 class="marker">浴缸温度计</h3>
+<p>体温表换成一支带木板和金属底座的大家伙。海明威一本正经解释它的读法，病人认真发问，读数下来皆大欢喜。</p>
+<p>喜剧底下是照看一个酒量极浅、恐惧很深的人有多累。他写自己开始厌倦文学生涯，又写茶房、阿司匹林和两杯柠檬汁，耐心和不耐烦一起在场。</p>
+<h3 class="marker">雪崩里的一个人</h3>
+<p>施伦斯那章里有个被最后挖出的滑雪者，照学来的办法用手臂围出呼吸空间，还是死了。本地神父因为无法证明他是天主教徒，不肯让他葬进教堂墓地。</p>
+<p>紧挨着的是教堂戏剧、打扑克、狗和女佣生火。危险和日常毫无过渡。他说那年很多作品就是在雪崩期间写成的。</p>
+<h3 class="marker">猫看着婴儿</h3>
+<p>末章开头，家里雇不起人看孩子，那只叫猫咪的大猫趴在高栏杆床上守着邦比。邻居说猫会害死婴儿，他们不信。</p>
+<p>这几句轻松的话，把穷、冬天和年轻父母的大胆写全了。书里最好的段落常常这样，先给物件和动作，感情让读者自己补。</p>
+<h3 class="marker">司机和酒吧领班</h3>
+<p>菲茨杰拉德死去多年后，里茨酒吧的领班问海明威，人人打听的那位先生是谁。当年他只是个跑腿的孩子，什么也记不得，打算回忆录里编些有趣的事。</p>
+<p>这一幕很安静。名声来了，记得真人的人却少了。海明威答应照实写给他，让他想起来。他说我们走着瞧吧，全篇就停在这里。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一本好看的书，看的时候最好多一分清醒。</p>
+<p>文字确实漂亮。街道、天气、食物和动作写得准，人物几笔就立住。想知道一种朴素的叙述能做到什么程度，这本书是很好的样本。</p>
+<p>作为史料要打折扣。它写于事情过去三十年以后，对话记得这样细，显然经过再造。斯泰因、福特、菲茨杰拉德夫妇都已无法替自己辩解。</p>
+<p>版本也要知道。中译本依据1964年初版。据公开资料，初版由遗孀玛丽和出版社编辑整理，书名是她定的，末章经过拼合。2009年作者的孙子另出过修订版。</p>
+<p>关于姗尔达和尺寸问题的几页，只是一方的讲述。把一个女人概括成毁掉丈夫写作的人，省掉了她自己的病和她自己的才能。读到这里要停一停。</p>
+<p>书里对同性恋者、对一些外国人的说法带着明显偏见，译注也提示过他对刘易斯的初次印象并不公道。照录是历史，照信就不必了。</p>
+<p>和他的小说比起来，这本书里他直接下判断的地方多得多。喜欢他含蓄风格的读者会发现，老年的海明威解释得并不少。两种写法放在一起看很有意思。</p>
+<p>译文平实顺口，个别词语带着旧译习惯。注释详细，人名关系一查便知，第一次读可以先跳过，读完一章再回头看。</p>
+<p>认识这个时期的巴黎，还可以对照其他人的回忆。只凭一本书很难判断谁更公道。海明威笔下的自己通常清醒、能干、讲义气，这一点最该留个问号。</p>
+<p>对今天做事的人，有两条能直接用。停工时给明天留一个接头。大事做不动时，先做出一句自己相信是真的。</p>
+<p>还有一条来自书的背面。他当时把最亲近的人当作理所当然，几十年后仍在写她晒黑的脸。手边正有的好日子，值得在当时就看一眼。</p>
+<p>可以挑圣米歇尔广场、饥饿是很好的锻炼、里昂之行和最后一章先读。四篇读完，全书的味道大致就有了。</p>
+<p class="closing-quote">盛宴写成文字时已经散了很久，留下的是一个人愿意记住的那一份。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据汤永宽中译本电子版写成，引文照该版本。电子版所附图片和代编后记未作为解读依据。</p><p>2. 版本整理情况据公开网页资料，未比对英文手稿与两种英文版本。</p><p>3. 书中对同时代人的描写是作者一方的记述。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《流动的盛宴》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%B5%81%E5%8A%A8%E7%9A%84%E7%9B%9B%E5%AE%B4#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
