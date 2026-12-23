@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>日常生活中的自我呈现 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%97%A5%E5%B8%B8%E7%94%9F%E6%B4%BB%E4%B8%AD%E7%9A%84%E8%87%AA%E6%88%91%E5%91%88%E7%8E%B0#catalogue" title="把《日常生活中的自我呈现》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">日常生活中的自我呈现</div><p class="cover-sub">一本把日常见面当作演出来分析的社会学著作</p></div>
+<div class="cover-meta"><p><strong>著者</strong>欧文·戈夫曼</p><p><strong>译本</strong>冯钢译，北京大学出版社 2008</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">一个人走进别人的视线，就开始给人留下印象。戈夫曼用剧场的词汇，一层层拆开这件事怎么做成、又怎么会垮掉。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　人在他人面前总在呈现某种自己。这种呈现要靠布景、外表和举止，常常要靠同伴配合，要把不合适的东西藏到后台，还随时可能穿帮。自我就是在这一套安排里被做出来、被别人认下来的。</p></div>
+<div class="primer"><p><strong>读法</strong>　全书像一本分类手册，先给概念，再堆例子。记住表演、前台、剧班、后台这几个词，例子可以挑着看。</p></div>
+<h3 class="marker">从一个问题开始</h3>
+<p>当一个人来到别人面前，在场的人通常想弄清他是谁、经济状况如何、对大家什么态度、能不能信任。这些信息决定了接下来该怎么对待他，也决定了自己能指望什么。可是很多事实当场查不到，只能靠他的言行去推断。</p>
+<p>戈夫曼把人传达信息的方式分成两种。一种是嘴上说出来的，译本叫给予；另一种是动作、神态、语气里漏出来的，叫流露。观察的人知道说出来的话容易修饰，就去留意漏出来的那一层。被观察的人知道这一点，也会连流露一起经营。</p>
+<p>书里有个小说人物普里迪，在西班牙海滩上度假，拿书、伸懒腰、下水游泳，每个动作都算好了给旁人看。还有设得兰岛上的主妇，看客人吃她做的饭，客人嘴上说好吃，她却看对方下叉有多快、嚼得有多香。</p>
+<p>互动开场时，各人先把自己的感受压一压，拿出一个大家都能暂时接受的说法。戈夫曼称之为运作一致。它算一种临时停火，谁有权在什么事上说话，先这样认下来。后面出现的事实如果和它冲突，场面就会僵住，人会窘迫。</p>
+<p>为了不出这种事，每个人既要守住自己的说法，也要替别人打圆场。戈夫曼说的表演，指一个人在某个场合持续出现在一批观察者面前、并对他们产生影响的全部活动。这个定义很宽，不要求他存心演戏。</p>
+<h3 class="marker">演的人信不信自己</h3>
+<p>表演者对自己的戏可以完全相信，也可以毫不相信。相信的一端，他真觉得自己呈现的就是现实；另一端，他心里清楚是在应付观众，甚至以此为乐。戈夫曼分别称为虔信和玩世不恭。</p>
+<p>玩世不恭不等于坏。医生给病人开安慰剂，鞋店店员把大一号的鞋说成合脚，往往是因为对方要求他这样。反过来，一个人开始时半信半疑，演久了会变成真信。新兵起初守纪律是怕受罚，后来是怕丢队伍的脸。</p>
+<p>身份变了，态度也会跟着变。书里提到，医学院学生刚入学时常怀着理想，之后几年忙着应付考试和学会像个医生，理想暂时搁下，等课业结束才可能捡回来。表演里的信与不信会来回移动，同一个人在职业的不同阶段，可以站在两端的任何一处。</p>
+<h3 class="marker">前台由什么组成</h3>
+<p>一场表演总要借助一些固定的表达装备，戈夫曼叫它前台。其中有舞台设置，比如家具、摆设、场地；还有随身的个人前台，比如制服、年龄、性别、口音、表情、姿态。</p>
+<p>个人前台又可以分成外表和举止。外表告诉别人他此刻处在什么身份，在上班还是在消遣。举止预告他打算怎么互动，是要主导还是要顺从。人们期待两者对得上，一个地位很高的人态度格外谦卑，就会让人一时不知所措。</p>
+<p>前台往往是现成的。白大褂可以穿在清扫烟囱的人身上，也可以穿在香水店员身上，借来的都是干净、专业的意味。一个人接手一个角色时，多半发现那套前台早就在那里，他能做的是挑选，很少能凭空造。</p>
+<h3 class="marker">让人看见，和让人看好</h3>
+<p>许多工作做得好不好，外人看不出来。外科护士换绷带，病人一看就懂；内科护士站在邻床边聊两句，实际是在观察呼吸和肤色，病人和家属却以为她在闲聊。</p>
+<p>于是做事和让人看见自己在做事，常常会打架。书里引萨特的例子，一个学生拼命摆出专心听讲的样子，精力全用在样子上，结果什么也没听见。有些机构干脆请专人负责把工作的意义展示出来。</p>
+<p>表演还倾向于理想化，朝社会公认的价值靠拢。苏格兰的地主平时吃得很省，宴客时却摆出丰盛的场面。理想化也可以朝下走。设得兰佃农过去不修房子外墙，怕地主看出宽裕了要加租。</p>
+<p>美国一些女大学生在约会时故意拼错单词，让男友有机会纠正。大萧条时期，有的家庭在救济调查员上门前让孩子换上破鞋。抬高自己和压低自己，用的是同一种手法，都是挑出合适的事实给人看。</p>
+<p>与理想标准不合的东西就得藏起来。私下的享受、偷偷省下的钱、做成之前犯过的错、见不得人的脏活、为了保速度而放松的质量，以及拿到这个位置时受过的委屈，通常都不出现在成品里。</p>
+<p>表演者还喜欢让观众觉得，眼前这一出是专为他准备的，这层关系很特别。医生要装作记得病人上次说过的每件事。为了让不同的观众不撞在一起，人们把他们隔开，在父母面前一个样，在伙伴面前另一个样。</p>
+<h3 class="marker">一个音走调</h3>
+<p>观众能从细节里读意思，这对表演者方便，也危险。打个呵欠、叫错名字、绊一跤、布景没收拾好，都可能被解读成他不当回事，或者整场都是装的。戈夫曼打了个比方，“只要有一个音走调”，整场演出的效果就坏了。</p>
+<p>所以人前的自己要比人后的自己稳定得多。情绪和精力忽高忽低，角色却不能跟着忽高忽低。书里引桑塔耶纳和波伏娃，说明社会训练怎样在人脸上固定下一副面具。</p>
+<p>既然符号能被读，也就能被伪造。戈夫曼讨论了冒充、公开撒谎，也讨论了含糊其辞、避重就轻这些不落把柄的做法。他指出人们追问一个骗子时，常常关心他有没有资格演这个角色，胜过关心他演得像不像。</p>
+<p>几乎任何日常职业里都有不便公开的部分，连恩爱夫妻也会彼此瞒一些事。一处伪装被拆穿，别处原本没什么可瞒的事也会跟着受怀疑。</p>
+<h3 class="marker">距离与真诚</h3>
+<p>限制别人靠近，可以让人保持敬畏。书里引庞森比劝挪威国王的话，国王应当待在让人敬仰的位置上，偶尔走下来无妨，天天和百姓挤电车就不行。观众自己也配合，不去窥探对方周围那一圈尊严。</p>
+<p>常识把表演分成两类，真诚的是自然流露，虚假的是刻意装配。戈夫曼认为这个分法太粗。没受过训练的人也能很快演出一个像样的角色，因为日常交往本来就按一来一往的戏剧结构组织着。</p>
+<p>他举摔跤手和附身仪式的例子，说明大量表情动作并没有剧本，人却做得恰如其分。一个人学会某种身份，靠的是早已见过别人怎么做。“我们所有人做的都比我们知道的要更好”。</p>
+<h3 class="marker">剧班</h3>
+<p>很多场面靠几个人一起撑。两位主治医生事先分头看过病历，当着实习医生的面轮流发问，显得对什么都熟。丈夫和妻子在新朋友面前互相托着。这种合作演出同一套路的一组人，书里叫剧班。</p>
+<p>同一个剧班的人彼此依赖，因为任何一个人都能让戏垮掉；他们之间又很难再装，因为大家都知情。由此生出一种不带多少感情的熟络。剧班和朋友圈子是两回事，不合群的人只要能砸场子，就仍在剧班里。</p>
+<p>剧班需要统一口径，还要藏住事先商量过这件事。有分歧要等观众走了再说。军官不在士兵面前互相拆台，父母不在孩子面前争执，会诊医生不当着病人说主治医生的不是。</p>
+<p>有的剧班有导演，负责纠正演砸的人、分派角色。棒球裁判要压住球员的火气，婚礼上的牧师皱着眉指挥新郎。剧班的秘密需要大家守着，戈夫曼说它带有几分秘密会社的性质。</p>
+<h3 class="marker">前台与后台</h3>
+<p>演给人看的地方叫前台，准备和放松的地方叫后台。在后台，人把道具收好，排练，抱怨，脱掉角色。殡仪员不让家属进工作间，修理铺让顾客把东西留下就走，都是在守后台。</p>
+<p>书里最详细的例子是设得兰岛的旅馆。前厅里，经营者是体面的中产阶级老板，女仆恭恭敬敬。厨房里，大家直呼其名，按佃农的习惯用手拿土豆，锅台上烘着湿袜子，客人剩下的汤添点料又端出去。</p>
+<p>厨房通客人区域的那扇门成了长期麻烦。女仆想开着，方便端菜；经营者想关上，怕客人看见厨房里的样子。于是这扇门一天到晚被推开又被关上，砰砰地响。</p>
+<p>前后台随表演而定。经理办公室接待客人时是前台，脱了外衣和同事喝酒时是后台。服务员跨过餐厅门口那一步，从骂骂咧咧变成步态优雅，戈夫曼借奥威尔的描述记下了这个瞬间。</p>
+<p>后台也有后台的规矩。在后台，剧班成员仍要向同伴表明自己忠诚可靠，仍要互相打气，男女之间也仍要留一些体面。彻底不演的地方很难找到。</p>
+<p>观众也要隔开。药剂师对拿处方的人像店员，对只买一张邮票的人摆出专业架势。梅尔维尔当水兵时，舰长在甲板上从不理他，退役后在华盛顿的宴会上却和他谈个没完。</p>
+<p>观众那一边往往也自成一个剧班。顾客和店员、客人和主人、病人和医护，通常是两队人相互演给对方看。控制场地的一方占便宜。书里引卡夫卡《审判》里的场面，主人公在自己住处的公寓里接受盘问，屋子却被对方布置成了办公室，连坐下都要别人点头。</p>
+<h3 class="marker">知道得太多的人</h3>
+<p>表演靠控制信息，戈夫曼因此给秘密分了类，有见不得人的隐秘，有暂时不能让对手知道的战略秘密，有标志圈内身份的内部秘密，还有受人托付必须保守的秘密。</p>
+<p>有些人的身份和他知道的事、能去的地方对不上。告密者混进后台再出卖；托儿装作普通观众带节奏；秘密监督人扮成顾客来检查；中间人在两边都表现得更向着对方；仆人、司机在场却被当作不在场。</p>
+<p>还有一类人不参与演出却看得见底细。服务专家，比如看门人、女仆、私家侦探；密友，比如下班后听你倒苦水的人；同行，他们演着同样的戏，彼此不必装。</p>
+<h3 class="marker">台下漏出来的话</h3>
+<p>剧班正式说的话之外，还有大量角色外的交流。观众一走，服务员给客人起绰号、模仿他们的口气。女售货员轮流扮顾客和店员取乐。当面叫先生，背后叫一个代号。</p>
+<p>当着观众也能传话。鞋店店员说某种楦头，意思是别撑，原样放一会儿再拿出来。丈夫语调一变，妻子就知道该告辞了。对不喜欢的顾客，两个店员交换一个眼色就够了。</p>
+<p>对立双方之间还会试探。一句模棱两可的话，对方接住了就再进一步，接不住就当没说过。下级想给上级出主意，也常用这种不点破的方式，让对方既能采纳，又不必承认谁在指挥谁。</p>
+<h3 class="marker">怎样不穿帮</h3>
+<p>第六章归纳了三类办法。表演者自己要忠诚、有纪律、考虑周全，不泄密，不感情用事，挑可靠的同伴和好对付的观众，控制演出时长。</p>
+<p>观众和局外人也在帮忙。进门前咳一声，邻桌装作没听见，听过的笑话照样笑，新手出错就当没看见。表演者则要听得懂观众给的暗示，撒谎时也要给自己和对方留下台阶。</p>
+<p>最后一章把全书收拢。作者把这套戏剧视角和技术、政治、结构、文化几种看机构的角度并列起来，又指出一次演砸会同时震动三层东西，即眼前的互动、背后的机构名声、当事人对自己的看法。</p>
+<p>保护和防卫常常配成一对。表演者小心，观众体谅，表演者再让观众的体谅容易实行。比如有人可能被旁边的人听见谈话，就自觉略去让对方为难的内容，同时透露一点半私密的话，表示没有防着人家。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书关心的问题很具体，人们面对面时靠什么维持住一个大家认可的场面。</p>
+<h3 class="marker">要紧的是场面，不问心里</h3>
+<p>戈夫曼反复把一个问题放到一边，就是谁的表演更真。他要问的是一个印象靠什么立住，又靠什么变得不可信。诚实的人和骗子在这一点上处境相同，都得排除一切可能推翻印象的东西，所以研究骗术能帮着看懂老实人。</p>
+<p>这样一来，道德判断被暂时挂起。护士装忙、服务员背后骂人、妻子假装没听过那个笑话，在书里都算维持场面的技术。作者的兴趣在结构，在这些做法到处重复的样子。</p>
+<p>书名里的日常生活因此有了新的分量。谈判、手术、葬礼这些大场面固然要演，买鞋、串门、接电话也一样。事情越小，规则越是不用说出口，只有出了岔子，人们才发现自己一直在遵守它。戈夫曼挑那些尴尬、穿帮、闯入的瞬间来写，原因就在这里。</p>
+<h3 class="marker">自我是演出的结果</h3>
+<p>全书最重的主张在结尾。我们习惯认为先有一个自我，住在身体里，然后决定对外怎么表现。戈夫曼倒过来看，一场布置得当的演出让观众把一个自我归到某人身上，这个自我“是产生效果的场景的产物，而不是它的原因”。</p>
+<p>按这个说法，身体只是“挂衣架”，挂着大家合作做出来的东西。一个人能被看作医生、绅士、好母亲，离不开布景、同伴和肯买账的观众。撤掉这些，那个形象就难以维持。</p>
+<p>他同时保留了另一半。作为角色的自我是做出来的，作为表演者的个人却是实在的，会幻想成功，害怕出丑，懂得羞耻，也体谅同伴。书里并没有说人是空的。</p>
+<h3 class="marker">道德和它的买卖</h3>
+<p>表演者总要让人觉得他达到了许多标准，于是生活里到处是道德要求。可他手头操心的往往是怎样让人相信自己达到了，达到本身倒在其次。戈夫曼因此把人叫作“道德商”。</p>
+<p>这话听着刻薄，他给出的理由却很平实。别人只能凭表面推断看不见的东西，一旦接受了某个印象，就把它当成一种许诺。既然要对许诺负责，人就得学会舞台手法。</p>
+<h3 class="marker">这套框架能走多远</h3>
+<p>作者很克制。他说例子主要取自英美社会，那是一种室内生活的社会，讲究隔墙和关门。别的文化里前后台的划法可能很不一样。书里举到旅行者笔下的中国，那些材料出自很早的外国观察，今天读要打折扣。</p>
+<p>他也交代，舞台语言只是脚手架，建完是要拆的。剧院里的人物和生活里的身份有根本区别，戏里出事没有实际后果，生活里演砸了，名声和饭碗可能跟着丢。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">下面几处最能看出戈夫曼的眼力。</p>
+<h3 class="marker">旅馆厨房的门</h3>
+<p>整本书的概念，在那扇砰砰响的门上全用得着。门两边是两套举止，两种阶级身份，两群观众。女仆和经营者为开门关门生气，争的其实是各自怕在谁面前丢脸。女仆不在乎客人看见厨房，经营者在乎。</p>
+<p>戈夫曼在岛上做过田野，这些细节是看出来的。他没有嘲笑谁，湿袜子和剩汤照直写，同时也写明按岛上的标准这些并没什么不妥。读者能看到，体面的标准随房间而换。</p>
+<h3 class="marker">咖啡馆侍者在演侍者</h3>
+<p>书里长段引用萨特笔下的侍者，脚步过于灵活，鞠躬过于殷勤，像在玩一个游戏。他本来就是侍者，却还要扮演侍者。杂货店主整天打瞌睡会冒犯顾客，因为他不像个店主了。</p>
+<p>这个例子把真假二分拆开了。一个人做自己的本职，也要按公认的样子做出来。戈夫曼说身份不像一件东西，可以先拥有再展示，它是一套连贯的行为方式，要不断修饰。做得熟了，人就忘了自己在做。</p>
+<p>它还说明，维持场面很费人手。管理者盯着那扇门，女仆要记住门两边两套动作，客人一踏进厨房，就得有人用特别的声调喊一声同事的名字，大家摘帽子、放下脚、整理衣服。体面是一屋子人随时合力赶制出来的。</p>
+<h3 class="marker">敬畏背后没有秘密</h3>
+<p>讲神秘化时，作者顺着里茨勒的比喻说，硬币一面是观众的敬畏，一面是表演者的羞愧。观众以为帷幕后有了不起的东西，演的人知道那不过是些小把戏，最怕被人看见。于是“实际上根本就没有什么秘密；真正的问题是如何防止观众知道这事”。</p>
+<p>这句话解释了很多排场为什么怕近看。它也提醒读者别走到另一头，把一切庄重都当骗局。教堂、法庭、手术室里确实有真本事，只是本事之外还有一层距离在帮忙。</p>
+<h3 class="marker">替人着想的默契</h3>
+<p>第六章写观众的体谅，是全书最暖的部分。精神病院的病人不想参加护士办的节日聚会，还是去了，玩着幼稚的游戏，因为不愿伤害实习护士的感情。散场后大家松一口气，回去做自己的事。</p>
+<p>更妙的是层层叠叠的知情。观众在装没看见，表演者知道他们在装，观众又知道他知道。这一刻两边的界限忽然透明，让人脸红或者发笑，然后大家赶紧回到各自的位置。</p>
+<h3 class="marker">那副孤独的神情</h3>
+<p>在大量热闹的例子之后，戈夫曼写道，许多面具和角色背后，表演者常常是一个忧心忡忡、独自扛着任务的人。紧接着引波伏娃笔下舞会上的女子，酒洒在衣服上，香烟烧了洞，雍容的笑容立刻变成管家婆似的认真。</p>
+<p>全书冷静分类的笔调到这里松了一下。观众撞见后台，本可以得意，得到的教训却是大家都一样，都在费力撑着。这种看见带有一点平等的意味。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这本书好在让人重新看见熟得不能再熟的事，读的时候也要留几分心。</p>
+<p>我认为它最有用的地方，是把许多道德上的难受变成了可以分析的问题。开会前先对口径，见客户前收拾办公室，亲戚来了夫妻立刻停嘴，这些事常让人怀疑自己虚伪。戈夫曼让人看到，场面本来就要靠人撑，撑场面里有自私，也有照顾。</p>
+<p>它的短处也明显。材料来源很杂，有小说、回忆录、礼仪手册、他人的学位论文和自己的观察，放在一起证明同一个概念，分量并不相等。例子是挑来配合框架的，很难说有什么情况能推翻它。书出得早，对性别和种族的不少描述带着当时的眼光。</p>
+<p>更大的争议在于人有没有后台以外的自己。社会学家古尔德纳在 1970 年批评过这套戏剧学，认为它看重外表，不问里面的实质，描绘出忙着制造自我幻象的人，和大规模营销的经济很相配。这个批评抓到了一点，书里确实很少谈权力和利益从哪里来。</p>
+<p>也有研究者认为，把戈夫曼整个归到戏剧两个字下面是一种误读。他在开头就承认舞台比喻有明显不足，结尾又说脚手架要拆。把这本书读成教人如何包装自己，正好读反了方向，它描述的东西人人早就在做。</p>
+<p>按戈夫曼自己的划分，有技术、政治、结构、文化几种角度，戏剧只是第五种。一个医生的手术做得好不好，最终要看病人的结果，不能只看他像不像医生。用这本书看人时，最好记着印象和实情是两件要分开查的事。</p>
+<p>放到今天，手机和社交媒体让观众很难隔开，发一条消息，父母、同事、老同学可能同时看到。这是书里没有预见的情形，用它的概念却说得清楚，就是几批观众挤进了同一个前台。人们分组可见、删帖、开小号，做的仍是戈夫曼说的观众隔离。</p>
+<p>我愿意带走的一个习惯，是看到别人失态时晚一点下结论。那可能只是他在某个后台，被不该看的人看见了。自己能做的是敲门，咳一声，或者装作没听见。</p>
+<p class="closing-quote">closing 人在人前的样子靠许多双手一起托着，托的时候轻一点，对谁都好。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据冯钢译、北京大学出版社 2008 年版中译本写成。引文为译本原句，书中转引的他人材料按戈夫曼的引述转述，未逐一核对原始出处。</p><p>2. 书中事例多出自二十世纪中叶及更早的英美社会，反映当时的观念与制度。古尔德纳的批评见其 1970 年《西方社会学即将来临的危机》，本文据公开摘录概述。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《日常生活中的自我呈现》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%97%A5%E5%B8%B8%E7%94%9F%E6%B4%BB%E4%B8%AD%E7%9A%84%E8%87%AA%E6%88%91%E5%91%88%E7%8E%B0#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
