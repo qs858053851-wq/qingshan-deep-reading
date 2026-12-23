@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>二手时间 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E4%BA%8C%E6%89%8B%E6%97%B6%E9%97%B4#catalogue" title="把《二手时间》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">二手时间</div><p class="cover-sub">苏联没了，在它里面长大的人怎样活下去</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[白俄]S. A. 阿列克谢耶维奇</p><p><strong>译本</strong>吕宁思 译 · 中信出版社 · 原著2013年</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">二十年间普通人的讲述</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">历史也由感情组成</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">读完以后的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">几十个人对着录音机说话，说的是爱情、厨房、香肠、劳改营和一个消失的国家。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　苏联解体前后的二十年里，作者到各地倾听普通人。有人为自由上过街垒，后来觉得受了骗。有人一生忠于共产主义，晚年发现世界容不下他。下一代在怀旧、赚钱和新的抗争之间重新选择。</p></div>
+<div class="primer"><p><strong>读法</strong>　全书分上下两部，分别记录1991到2001年和2002到2012年。每部先是嘈杂的街谈，再是十个长故事。一次读一两个人就好，连着读会很沉。书中有不少自杀和暴力经历，心情低落时可以放一放。</p></div>
+<h3 class="marker">她要找什么</h3>
+<p>开篇的参与者笔记交代了对象。苏联用七十多年试图造出新人，作者把这种人叫作苏维埃人，并且说“他们就是我自己，是我的亲人、我的朋友、我的父母。”她写的是自己人。</p>
+<p>她采访的方式很特别。她很少追问大政方针，问的是爱情、嫉妒、童年、老年，是音乐、舞蹈和发型。她认为历史只关心事实，感情被排除在外，而她用人道主义者的眼睛看世界。</p>
+<p>几乎对每个人她都问自由是什么。父辈的回答是去除恐惧，是战胜政变，是商店里有许多种香肠可选。子辈的回答是爱，是内心的绝对价值，是有钱，是根本不用去想它。</p>
+<p>九十年代初大家陶醉在自由里，可是谁也没有准备好面对它。过去读一份《真理报》就知道一切，现在几份报纸各说各的真相。作者写道，人们期盼的自由来了，开始的却是买房、买车、过小日子的生活。</p>
+<p>二十年后风向又变了。年轻人穿上印着列宁和切·格瓦拉的红T恤，苏联餐厅、苏联香肠成为时尚，斯大林重新受到崇拜。她说未来又一次没有到位，“出现了一个二手时代。”</p>
+<p>全书的排列方式也值得先说一下。每一部开头是“街上的噪声和厨房里的谈话”，几十个无名的声音互相打断、反驳、接话，没有主持人。后面十个故事则放慢下来，一次只听一两个人，常有作者对见面场景的简短交代。</p>
+<p>这种结构让读者先泡在喧哗里，再走进某一扇门。前面一句粗话背后可能是什么经历，到后面往往能找到一个相似的人。</p>
+<h3 class="marker">厨房和街头</h3>
+<p>第一部从厨房说起。赫鲁晓夫时代许多人搬进私人小厨房，几平方米的地方成了饭厅、客厅和演讲台。人们在那里读禁书、听外国广播、讲政治笑话，一边喝茶一边担心有人窃听。</p>
+<p>一位讲述者回忆，当年他宁可做锅炉工，少挣四十卢布，换时间读书和交谈。改革一来，九十卢布只值十美元，他和妻子批发冰激凌到市场去卖。他自嘲说，原来多年来只是在夸夸其谈。</p>
+<p>关于戈尔巴乔夫，声音完全对立。有人怀念那段呼吸自由空气的日子。有人骂他出卖祖国，宁可排队领瘦鸡也要原来的国家。还有人说，大多数人当时并没有反苏情绪，只想要牛仔裤、录像机和汽车。</p>
+<p>1991年8月坦克开进莫斯科。一个正在热恋的姑娘戴上像章赶往白宫，看见坦克上的士兵是些面带愧色的男孩。她强调自己要捍卫的是另一种社会主义，绝非资本主义。</p>
+<p>十年后朋友们聚在厨房里纪念这一天，意见照样分裂。有人说是节日，有人说人民输了，有人当时只忙着冲进商店抢购。有个共青团干部把团员证和团徽藏进地下室，后来连放土豆的地方都没有。</p>
+<p>童话也被人拿来解释性格。一位讲述者说，俄罗斯童话里最招人喜欢的是傻小子和金鱼，躺在炉灶边等奇迹，要什么有什么。他说自己这代人天生爱做梦，主要职业是读者和观众。</p>
+<p>改革最初几年，报纸热销，人们到处开会，第一次读到古拉格的真相。一位母亲看到儿子把《古拉格群岛》带回家，吓得要把他赶出门。外婆则说，只有让她的经历和她一起咽气，晚辈才不会受害。沉默在很多家庭里是一种保护。</p>
+<p>街头的声音同样值得听。有人要求埋掉列宁，有人举着斯大林像游行，有人只想住到一个没有核武器的小国。啤酒馆里争的是要伟大的国家还是正常的国家，双方都觉得对方不可理喻。</p>
+<h3 class="marker">刽子手和受害者住在一起</h3>
+<p>一位讲述者说，“我们是在刽子手和受害者中间长大的”。他的父亲1937年进了劳改营，十年后回来。告密的是常带他骑马钓鱼的邻居叔叔，还有一位唱歌很好听的表姑。</p>
+<p>他后来问表姑为什么写检举信，表姑反问，在斯大林时代哪里见过一个诚实的人。他由此解释为什么没有审判斯大林，真要审判，就得审判自己的亲戚朋友。刽子手多半是普通人，甚至是好邻居。</p>
+<p>这一层在书里反复出现。告密、窃听、沉默，和节日、野餐、爱情混在同一段生活里。很少有人能把自己完全摘出去，也很少有人认为自己是参与者，大家都说自己是受害者。</p>
+<p>还有一点容易忽略。许多讲述者并不只讲政治，说着说着就转到母亲、初恋和孩子。作者没有把这些当作跑题剪掉。对当事人来说，时代就是从这些事情上经过的。</p>
+<p>比如有人回忆花圃里的天竺牡丹。战争胜利后小镇到处是花，冬天要像包婴儿一样护住茎秆，经历过恐惧的人特别想过好日子。后来那种花不见了，讲述者却一直记得。</p>
+<h3 class="marker">一个地区党委书记</h3>
+<p>十个故事里的第一个是叶莲娜，苏联时期的地区党委第三书记。她说自己手上从没沾过血，现在却被叫作匪帮。她至今喜欢苏联这几个字母，觉得如今是住在别人的国家里。</p>
+<p>她也讲了父亲。苏芬战争中父亲落水，被芬兰人救起做了俘虏。交换回国后，连审判都没有就按叛国罪判六年劳改。回家后他心变得很软，鸡都不肯杀，家里却长期挂着斯大林的大画像。</p>
+<p>女儿同样忠诚。父亲的遭遇就在眼前，她仍然认为那个时代建设了强大国家、打败了希特勒，这也是父亲本人的说法。苦难和信仰在一家人身上同时存在，作者照样记下，不加评点。</p>
+<p>叶莲娜还讲到九十年代的工厂。她说外省的人原以为是在改善社会主义，没人告诉他们要搞资本主义，等明白过来，工厂已经分完了。她看着昨天的党员一夜之间变成激进民主派和虔诚信徒，觉得变脸之快令人吃惊。</p>
+<p>她家做客的朋友安娜从莫斯科来，两个女人对同样几个名字有完全不同的记忆。作者特意把她们放进同一章。一段历史经过两个人，会变成两部历史。</p>
+<p>有个细节很能说明苏联时期的心理。通话时有人把铅笔插进拨号盘，以为能挡住窃听；讲知心话要离话筒两三米。连区委干部之间也互相猜谁是告密者，最后发现其中有她和气的女清洁工。</p>
+<h3 class="marker">一个老邻居的告别</h3>
+<p>另一个故事来自布列斯特郊外的一位女邻居。她讲的是退休工人萨沙，手艺很好，村里人家的桌子书架多出自他手。他一辈子忍耐，最后结束了自己的生命。</p>
+<p>他留下的积蓄在改革前能买一辆伏尔加轿车，这时只够买一双鞋和花圈。邻居说他们这代人先等共产主义，再等好日子，一生都在等待和忍耐。她参加过投票，发现只有投票那天官员才想起他们。</p>
+<h3 class="marker">一位元帅</h3>
+<p>阿赫罗梅耶夫是苏联元帅、前总参谋长。1991年政变失败后他自杀了。作者把报刊材料、遗下的文字和红场上路人的话拼在一起，让一个人的结局被许多张嘴评说。</p>
+<p>路人里有人视他为狂热的敌人，也承认他的选择令人生出敬意。有人说他本可以成为俄罗斯的铁腕人物。下葬后，他的墓被盗，元帅礼服和勋章被偷走，调查认为纯为倒卖赚钱。</p>
+<p>作者还请到一位不愿透露姓名的克里姆林宫工作人员，书里称他为N。N认为元帅是理想主义的共产党员，国家没有了，他再也找不到自己的位置。在总统的助手里，只有元帅公开支持那场政变。</p>
+<p>N同时替旧体制辩护。他说军人掌握着最好的人才和技术，苏联本来还能延续很久，崩溃是从顶层开始的。他又提醒作者不要太相信证人，说各人都有利益，关于元帅死因的传闻也很多。</p>
+<p>这一章的价值在这里。它没有把元帅写成烈士或反动派，只让读者看见，一个人把全部生命押在一个国家上，国家消失时，旁人的嘲笑和敬意会同时落在他身上。</p>
+<h3 class="marker">要塞里的老兵</h3>
+<p>前线老兵吉纳托夫是布列斯特要塞的保卫者。他打过仗，逃过两次纳粹集中营，晚年靠微薄的钱生活。1992年他回到要塞，以自杀抗议屈辱和贫困。</p>
+<p>他留下的话很硬，宁可站着死，也不愿跪着乞求补贴。他请求人们不要忘记把保卫者证书放进他的衣袋，“我们是英雄，但我们在贫困中死去！”</p>
+<p>同一篇还引了另一位老兵给《真理报》的信。两位戴满勋章的老人在车站想找个座位，走进空着的商务贵宾厅，被赶了出来。新主人的气焰和旧英雄的落魄，就这样面对面。</p>
+<h3 class="marker">一个老布尔什维克</h3>
+<p>八十七岁的瓦西里1922年入党，当过厂长和工地总指挥。他说党证就是他的圣经。看到白军将领重新被立纪念碑，他感觉自己像博物馆仓库里被遗忘的碎瓷片。</p>
+<p>他回忆当年每天只睡三小时，坚信能赶上先进国家。有人说他是斯大林的奴隶，他很气愤。他说帝国没有被轰炸就败了，打败它的是香肠和奔驰汽车。</p>
+<p>他上九年级的孙子说厌恶斯大林。老人答，你们什么都不知道就已经厌恶了。可他自己也承认，想在地上建天国的梦想没能完成，人类还没有准备好。</p>
+<p>战争年代的记忆也插了进来。一个父亲是犹太人、母亲是俄罗斯人的男孩，十二岁进了隔离区。枪杀时母亲本来可以走开，她却第一个跳进坑里。他从死人堆里被掘衣物的人发现，逃进森林。</p>
+<p>游击队起初并不接纳他，还打他耳光怀疑他是间谍。救他的是一个熟识的鞋匠。苏联的胜利记忆里有英雄，也有这样的经历，书里让它们并排放着。</p>
+<h3 class="marker">被塑造的孩子</h3>
+<p>有个母亲讲她十四岁自杀的儿子。她是中学语文老师，从小给孩子读歌颂英雄和战争的诗，买坦克和狙击枪玩具。外婆早就提醒过，这孩子喜欢演中枪倒下，让人害怕。</p>
+<p>母亲后来对自己的妈妈大喊，责怪那套为高尚目标去死的教育。这个故事没有给出确定原因，读者只能看到一个家庭怎样追问自己，追问整整一代人熟悉的英雄话语。</p>
+<p>劳改营里长大的建筑师安娜讲另一种童年。她几个月大就随母亲入营，三岁后被分开，隔着铁丝网看妈妈。母亲扔来一块糖，她竟不知道糖是什么。孤儿院里有人告诉她，妈妈是敌人。</p>
+<p>书里还有几种旧生活的尾声。音乐家奥尔加爱上一个在斯大林劳改营度过十二年的男人，他十六岁被带走，父亲被枪决，母亲死在严寒里。他看见面包就忍不住要吃完，她起初不理解。</p>
+<p>她说痛苦随时间变成知识，知识也是痛苦。这段爱情里年龄、身体和记忆都不对等，她仍然说，没有爱她活不下去。劳改营在这里不是历史名词，它坐在餐桌边，决定一个人怎样对待面包。</p>
+<p>同一章里还有一位建筑师的母女故事。营地里长大的安娜说，她与往事的关系像与一个活人的关系。街上商店换成了外国招牌，到处在说强者生存，她觉得这不是她要的生活。</p>
+<p>波兰流放者后代玛丽亚讲的是另一种童年。她生在地窖里，不知道自己的出生日期，和两只小山羊睡在一起，学会说的第一个词像羊叫。邻家大人看见她拿碎布片，叫女儿别和小乞丐来往。</p>
+<p>另一位女儿在五十岁时回到卡拉干达寻找童年的营地。老人告诉她，营房拆了，砖拿去盖鸡舍和澡堂，种土豆时常挖出骨头。她多年做梦想去的地方，几乎什么标记都没有了。</p>
+<p>同车的乌克兰教师带着父亲从营里寄出的唯一一封信。两个女人谈了一夜，旁边的年轻人听得震惊。她感叹这些苦难没人去讲述，只能互相倾诉。这正是作者要接住的声音。</p>
+<h3 class="marker">帝国碎裂以后</h3>
+<p>第二部时间进入二十一世纪。人们回头看九十年代，有人说那是民主的十年，有人说是灾难的十年。1993年10月白宫被炮击，两年前并肩的人分站两边，邻居的儿子倒在街垒另一面。</p>
+<p>亚美尼亚难民玛格丽塔生长在巴库。大院里各族邻居合桌过节，没人在意谁是亚美尼亚人、谁是阿塞拜疆人。她爱上了阿塞拜疆青年阿布尔法兹。大屠杀开始后，她躲在朋友家阁楼上才活下来。</p>
+<p>抢走她家电器的，是从前开玩笑要结亲家的阿姨和那家的儿子。她祖母早年经历过另一场屠杀，当时下手的也是邻居。历史在一个家庭里重来了一遍。</p>
+<p>来自阿布哈兹的姑娘奥尔加说得同样沉痛。过去坐同一辆公交车、上同一所学校的人，忽然互相残杀。她从小喜欢战争书籍，亲眼见过以后，认为那些书都在欺骗人。</p>
+<p>玛格丽塔的回忆从大海、夜晚的蝙蝠和春节的长桌写起。各族的点心拼在院子里，任何人推门进来都是客人。正因为前面这样亲密，后面的背叛才让人难以承受。</p>
+<p>她和阿布尔法兹相识很可笑，他当门卫时硬要她出示通行证，让她挨了批评。后来他带着果酱蛋糕和玫瑰出现。大屠杀期间，他因为和亚美尼亚人在一起被打，被叫作叛徒。</p>
+<p>祖母曾告诉她，当年杀害全家的是邻居，在那之前大家都是一起过节的好人。她听时以为是很久以前的事。苏联时代人们说大家同属一个国家，这个外壳一裂开，旧的界线就回来了。</p>
+<h3 class="marker">新一代和新难题</h3>
+<p>阿丽莎三十五岁，做广告。她十三岁就宣布以后要用佣人，为此在全校挨批。她喜欢莫斯科的竞争节奏，明确说资本主义是自己的选择。她父亲却是当年奔赴首都支持改革的浪漫主义者。</p>
+<p>女大学生喀秋莎在2004年莫斯科地铁爆炸中受伤。母亲说自己有时想杀死所有那些人，又被这个念头吓坏。女儿觉得别人只想听故事，并不真的需要她们。</p>
+<p>塔吉克民工的故事由一位基金会负责人讲述。工人被欠薪、殴打，甚至死在工地上。苏联时代莫斯科是大家的首都，现在他们成了外人。她靠一句一句好话，从警察手里救回过姑娘。</p>
+<p>一位母亲讲女儿奥列西雅。女儿是警察，被派往车臣，遗体回来时通知书写着自杀，年龄和弹孔位置都对不上。母亲不相信，当官的只催着快下葬。一滴油一滴血，是她对这场战争的概括。</p>
+<p>第二部还写到另一种成长。一个军官的儿子从小被要求读战争英雄的书，读不好就挨皮带，父亲盼着儿子像断了腿的飞行员那样活出意义。儿子不喜欢打仗，想学芭蕾，长大后离开了。</p>
+<p>老父亲坐在电视机前支持共产党，吃饭时念叨伟大的时代，好让儿子接招。儿子回忆这些时又气又怜。两代人吵的是国家，底下是一个孩子从来没有被当作他自己。</p>
+<p>女服务员塔玛拉的生活几乎没有政治口号。村里人从十二岁开始喝酒，爷爷是战斗英雄，回家打奶奶。母亲酗酒，丈夫施暴，经理欺负她。她说生活里从没见过美好的东西。</p>
+<p>叶莲娜的故事更难归类。她为一个少女时梦见过的人等了二十年，后来在一名终身监禁犯的照片上认出了他，离开了爱她的丈夫和三个孩子。导演不愿轻易下判断，作者也只让双方说话。</p>
+<p>这几篇提醒读者，苏联解体解释不了所有痛苦。酒精、家庭暴力和孤独在旧时代就有，新时代又添上欠薪和失业。把一切归给某种制度，会漏掉很多人真正的处境。</p>
+<p>还有一段故事讲两家人的婚约。一个年轻中尉要娶一位受人尊敬的老战士的孙女，老人给他看猎枪和鹿角，领特供食品，也谈起开枪杀人的经历。体面生活和可怕往事住在同一套公寓里。</p>
+<p>另一位讲述者说起伯父。伯父从北方矿山回来，还在原来的办公室上班，对面坐着当年告发他的人。两人照样开会游行，过节同桌喝酒。他问，集中营的刽子手和受害者能这样领同一份薪水吗。</p>
+<h3 class="marker">明斯克广场</h3>
+<p>最后的长故事在白俄罗斯。2010年12月总统选举后，数万人到广场抗议舞弊，遭到暴力镇压。二十一岁的大学生塔尼亚被关押，随后被学院开除。她用的是外婆的姓，因为害怕。</p>
+<p>男朋友答应去广场却没有去，事后说她天真，自己要赚钱、要房子。宿舍同学举手赞成开除她，因为系主任威胁赶她们走。深夜送她回家的出租车司机说，他1991年也游行过。</p>
+<p>她回到村里，母亲说了一句“那是你们的革命，我们还是苏维埃政权。”村里又有人深夜被便衣带走。书快结束时，历史看上去绕了一个圈。</p>
+<p>全书以一位六十岁农村妇女的短话收尾。苏共没了，她的房子照样没有自来水。对她来说白军红军都一样，反正要等春天才能种土豆。她请客人看看自己的丁香花。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书要保存的是历史书装不下的那部分人。</p>
+<h3 class="marker">苏维埃人是一种内在经历</h3>
+<p>作者没有给苏联下定义。她让人说自己怎样爱过、怕过、信过。听多了会发现，制度消失得很快，语言、习惯和对伟大的渴望消失得很慢。</p>
+<p>同一个人身上常常装着相反的东西。恨过劳改营的家庭挂斯大林像，上过街垒的人怀念便宜香肠，骂民主派的人自己做起生意。作者在开篇说过，一个人身上会发生所有的事。</p>
+<h3 class="marker">自由没有自带使用说明</h3>
+<p>书里有一句话点中许多人的困境：“我们觉得自由是非常简单的；但一段时间过后，我们亲自感受到了它的沉重”。他们学过怎样为自由牺牲，没学过怎样过自由的日子。</p>
+<p>这种落空既是经济的，也是尊严的。工资没了，积蓄贬值，工程师去摆摊。原来看重读书和理想的人，突然被告知有钱才算个人。很多愤怒从这里来。</p>
+<p>我理解作者的意思是，评价那场巨变不能只算政治账。多出来的选择是真的，失去的饭碗和脸面也是真的。只承认一边，就听不懂另一边的人在说什么。</p>
+<h3 class="marker">恶常常很近</h3>
+<p>父亲被邻居告发，亚美尼亚人被邻居抢劫，同学对同学开枪。书里的暴力很少来自陌生的怪物。它来自认识的人，在某种气候下做了那种事。</p>
+<p>所以清算格外困难。指向远处的暴君容易，指向自家表姑很难。讲述者宁愿说时代残酷，这句话既是实情，也让具体的人悄悄退出责任。</p>
+<p>钱也改变了感情的语言。书里有女人宁可找成功男人，明说不喜欢穷人。她讲起富人花钱买监狱体验、扮乞丐取乐，这些是她的传闻和见闻，听起来荒唐，也说明有人把苦难当成了消费品。</p>
+<p>学校里也变了。一位老师讲索尔仁尼琴，学生没有反应。他们读《死魂灵》，问为什么乞乞科夫是坏蛋，白手起家不是很好的商业点子吗。同一本书，两代人读出两种道德。</p>
+<h3 class="marker">孩子接过了什么</h3>
+<p>下一代并没有照单全收，也没有彻底干净。有人问父亲为什么九十年代没发财，有人穿格瓦拉T恤，有人走上广场又缩回来。他们拿到的记忆是二手的。</p>
+<p>没有亲历的怀旧格外容易美化。商品化的苏联只剩糖果、歌曲和帝国的气派，恐惧被去掉了。书名里的二手，我读出的就是这种转手以后的历史。</p>
+<h3 class="marker">普通生活也是一种愿望</h3>
+<p>为新生活辩护的声音并不少。有人说，俄罗斯人现在急着学习自由、学会生活，想看棕榈树和骆驼，不想总举着火把和斧头奔跑。他要的只是做一个平常的人。</p>
+<p>同一个人也记得旧日子的窘迫。有最好的坦克，没有洗衣粉和卫生纸，塑料袋洗净了晾在阳台上。他明白普通生活是有代价的，代价是伟大国家的光荣。</p>
+<p>我觉得作者没有嘲笑这种愿望。想要过小日子和想要活得有意义，在书里经常是同一批人的两个阶段。九十年代的问题在于，许多人连小日子也没能过上。</p>
+<h3 class="marker">俄式笑话和伟大</h3>
+<p>全书的笑话很多。有共产主义者读马克思、反共产主义者读懂马克思的段子，也有牢房里两个老布尔什维克替孩子发愁的段子。笑声常常出现在话说不下去的地方。</p>
+<p>另一个反复出现的词是伟大。伟大国家、伟大胜利、伟大时代，老人用它撑住一生，年轻人有时嫌它沉重。讲述者常把洗衣粉和飞船放在一句话里比较。</p>
+<p>作者让这个词被不同的嘴说出来。有人说起它两眼发光，有人想到的是付出的命。读者会发现，争论国家强弱的时候，很多人是在问自己受过的苦算不算数。</p>
+<h3 class="marker">父辈的话为什么传不下去</h3>
+<p>第二部里不少父母想把1991年和1993年讲给孩子，孩子没有兴趣，只问为什么当年没发财。他们觉得前辈只会在厨房里空谈。前辈觉得下一代眼里只有钱。</p>
+<p>可书里的年轻人并不都一样。有人做广告挣钱，有人穿格瓦拉T恤，有人在广场上挨警棍。他们从父母那里接来的是零碎的故事和情绪，再用自己的处境重新拼装。</p>
+<p>作者不断把两代人放在一起，是想让读者看到记忆怎样断开。父亲的爱国对儿子可能是皮带，母亲的英雄诗对孩子可能是沉重的要求。传下去的东西和本来想传的东西常常不同。</p>
+<h3 class="marker">受害者也会参与</h3>
+<p>明斯克一章里有人说，恐惧和警棍不能解释一切，受害者和刽子手可能达成默契。大家明白发生了什么，但保持沉默，换一份过得去的收入。</p>
+<p>审讯塔尼亚同伴的人，和被审者读过同样的书。他说不情愿做这个活，还是做了。官员、审讯员、法官各做一小段，国家机器照样运转。</p>
+<p>这和书开头邻居告密的故事首尾相应。制度换了名称，普通人怎样在压力下配合，仍然是问题。作者写的勇气也因此有分量，它常常只是一次不肯举手。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">最打动人的，往往是大事件旁边的小东西。</p>
+<h3 class="marker">厨房里的少校同志</h3>
+<p>人们聊到兴头上，会对着吊灯问一声少校同志还在听吗。笑话里有胆量，也有恐惧。那时的思想自由挤在几平方米里，门一关才算数。</p>
+<p>等到不必压低声音，这种亲密反而散了。讲述者怀念的未必是监控下的生活，是当年一群人真把书和观念当回事。</p>
+<h3 class="marker">一粒糖</h3>
+<p>安娜对劳改营的记忆全是感官的。妈妈的铁床有妈妈的气味，猫从外面带进来，孩子们不知道那是什么动物。母亲冒险扔来一块糖，被看守抓着头发拖走。</p>
+<p>这几页没有任何议论。一个孩子不认识糖和猫，已经把那个制度说完了。她成年后仍习惯挤在别人身边，四十岁才有自己的房子。</p>
+<h3 class="marker">回不了家的父亲</h3>
+<p>叶莲娜的父亲从劳改营回来，母亲在篱笆外问当兵的找谁。他开口叫妈妈，对方当场晕倒。后来他对着一棵白菜能看半天。</p>
+<p>别的男人笑他像女人。其实是苦难让他变得不忍伤害活物。这个细节推翻了劳改营只会让人变凶的预想，也让他对那个时代的宽恕更难解释。</p>
+<h3 class="marker">父亲墓前的话</h3>
+<p>建筑师安娜说，母亲在世时两人一直有隔阂，从没说过亲热话。母亲穿着旧靴子躺进棺材，她才抱住冰冷的身体，一遍遍说自己爱她。</p>
+<p>制度把母女分开过两次，一次在她幼年，一次是长大后两个陌生人重新相认。政治伤害最后落成这样一件私事，一句话迟到了几十年。</p>
+<h3 class="marker">香肠</h3>
+<p>香肠大概是全书出现次数很多的物件。它有时代表自由的实惠，有时代表出卖理想的价钱。一个人说有上百种香肠更自由，另一个人说超级市场代替了祖国。</p>
+<p>两种说法都认真。排过长队的人知道食物意味着尊严，失去工作的人知道货架满了并不等于买得起。抽象的制度之争，落到盘子里就具体了。</p>
+<h3 class="marker">地里的骨头</h3>
+<p>回到卡拉干达的女人走到草原上，在一个只露出尖头的小铁十字旁倒下大哭，头顶只有鸟。她要找的童年地点已经变成菜园、别墅和澡堂。</p>
+<p>遗忘在这里很具体。没有人下命令抹掉历史，只是土地要用，砖头能盖房，挖到骨头踩碎就行。读到这里，我明白作者为什么要一个一个地录音。</p>
+<h3 class="marker">衣帽间里的老师</h3>
+<p>那位老师宁愿去当衣帽间服务员，仍给孩子讲书，讲得自己两眼放光。台下的学生说不想那样生活，只想过正常日子。</p>
+<p>双方都没有错得离谱。她守着让自己成为自己的东西，孩子守着他们可能过上的生活。全书许多家庭争吵，都能缩成这间教室。</p>
+<h3 class="marker">阁楼和白发</h3>
+<p>玛格丽塔白天躲在阁楼，夜里下来吃饭，上去后把门钉死。离开时额头长出了白发。她年轻时以为爱情会让人飞起来，后来说自己像猫和蝙蝠一样生活。</p>
+<p>这里没有婚礼和蜜月。她却反复说还想再爱一次，靠这个念头活下来。讲述者常在最黑的地方抓住很小的愿望，这比任何宏大的希望都可信。</p>
+<h3 class="marker">宿舍里的争论</h3>
+<p>集会前几个大学生在宿舍争要不要去。有人怕被开除后让父亲嫁掉，有人只想读书，有人引达尔文为中庸辩护，有人半开玩笑说自己是革命者。</p>
+<p>这段对话没有胜负。它让我看到大事件前夜的真实样子，多数人心里同时有害怕、好奇、讲面子和一点正义感。后来谁去了、谁没去，并不能完全由事先的话推出来。</p>
+<h3 class="marker">只有投票那天</h3>
+<p>萨沙的邻居生病没去投票站，工作人员开车带着红色票箱找上门。她说自己从人民的敌人变成兄弟姐妹，又变成选民，每个称呼都在有人需要她时才出现。</p>
+<p>这几句话比许多政治评论尖锐。换了称呼，她的木板房和院子没有变。她最喜欢看的仍是麦穗一天天变黄。</p>
+<h3 class="marker">那个没去广场的男朋友</h3>
+<p>塔尼亚的故事没有英雄气。恋人爽约，室友举手，她自己也承认害怕。出租车司机没收她车钱，教她装傻。</p>
+<p>这些不勇敢的细节很可贵。高压下的社会靠许多小小的退让维持，可同一个社会里也有老教授进了医院，有司机在夜里载一个陌生姑娘回家。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一部让人难以站队的书，它的力量和限度都在声音里。</p>
+<p>最大的长处是耐心。胜利者和失败者都能把话说完，老布尔什维克没有被写成笑料，广告经理也没有被写成反派。读完以后很难再用一句话概括俄罗斯人怎么想。</p>
+<p>第二个长处是让政治回到身体和日子里。工资、厨房、坦克、糖、墓地，都比口号有分量。想理解一场巨变为什么既被欢呼又被怨恨，这本书比年表有用。</p>
+<p>限度也要看清。这些独白经过挑选、剪裁和排列，读者看不到原始录音和全部提问。有评论者质疑删改的程度，认为它在文学和史学两边都难以检验。把它当文学化的见证来读更稳妥。</p>
+<p>选材偏向强烈的经历。自杀、屠杀、背叛和失去占很大篇幅，安稳过完这二十年、生活确有改善的人声音较少。书里也有人说生活变好了，可是很快就淹没在其他话里。</p>
+<p>书里常说俄罗斯人如何、苏联人如何。这是讲述者对自己的概括，带着情绪，不能当作民族性的结论。不同阶层、地区和民族的经历差别，书中本身就给了很多反例。</p>
+<p>译本按文学语言译得通顺，人名、政治事件多有注释。没读过苏联史的人，最好先记住几个节点，即1937年的大清洗，1991年的政变和解体，1993年的炮打白宫。</p>
+<p>我读后记住的是一种提醒。一个时代结束，人不会跟着自动换掉。替别人高兴或惋惜之前，先听听他丢了什么、得到什么，晚上回到厨房里又怎么说。</p>
+<p>作者的立场需要自己判断。她说不评价苏联和任何人，但采访什么人、保留哪句话、把谁放在谁后面，都是选择。比如怀旧者的声音旁边常跟着清算的记忆，这种排列本身就在表达。</p>
+<p>有多少人受益、多少人受损，还要靠数字和档案回答。这本书适合愿意慢慢读、能忍受没有结论的人。想要一条清楚的解体原因链，应当另读政治史和经济史，再回头看这些声音。两类书互相补充，单读哪一类都会偏。</p>
+<p>读的时候还可以做一件小事。遇到一段让自己生气的话，先记下说话人的年龄、职业和丢过什么，再决定怎么评价。很多刺耳的话会变得好懂一些，但好懂不等于赞同。</p>
+<p>拿斯大林崇拜来说，我理解有人为何怀念秩序和尊严，也清楚书里那些告密、劳改和枪毙不能被这种怀念抹掉。两件事都该记住。</p>
+<p>对身边经历过巨大转轨的长辈也可以这样听。少问他们赞成还是反对，多问那时一个月挣多少、怕什么、盼什么。答案常常比立场复杂得多，也有用得多。</p>
+<p class="closing-quote">大事写进历史以后，还有人要靠那段日子留给他的记忆过一辈子。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据中信出版社吕宁思中译本电子版写成。引文照原书摘录；部分故事只读了主要段落。</p><p>2. 书中是受访者的个人讲述，经作者编选，涉及的数字、事件细节和对人物的判断没有逐项核实。</p><p>3. 书中多处自杀情节，本文只提事实，不转述经过。</p><p>4. 对编选方式的批评参考了网上的书评检索结果，只作一般性提及。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《二手时间》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E4%BA%8C%E6%89%8B%E6%97%B6%E9%97%B4#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
