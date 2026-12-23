@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>火的记忆 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E7%81%AB%E7%9A%84%E8%AE%B0%E5%BF%86#catalogue" title="把《火的记忆》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">火的记忆</div><p class="cover-sub">用一千多个短章重讲美洲，从造物神话到1984年</p></div>
+<div class="cover-meta"><p><strong>著者</strong>（乌拉圭）爱德华多·加莱亚诺</p><p><strong>译本</strong>Cedric Belfrage英译本　三部曲合订</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">三卷书各写一段时间</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">把被拿走的记忆要回来</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">哈土依、胡安娜修女、阿连德的客厅</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">一部明说自己有立场的历史</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">三部曲依次是《创世纪》《面孔与面具》《风的世纪》。全书由一千多个很短的片段组成，每段标着年份和地点，按时间排列。读法近似翻一面贴满碎瓷片的墙。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　第一卷写美洲的原住民神话和1492年到1700年的征服。第二卷写18、19世纪的奴隶反抗和独立战争。第三卷写20世纪，写到1984年。主角是整个美洲，重心在拉丁美洲。</p></div>
+<div class="primer"><p><strong>读法</strong>　不必从头硬读。每个短章独立成立，可以一天读几页。想追线索时，留意反复出现的主题，即土地、黄金和白银、记忆、反抗。</p></div>
+<h3 class="marker">作者先把话说明</h3>
+<p>前言里加莱亚诺说自己从前是个很差的历史学生。课堂上的历史像蜡像馆，目的是让人接受现状。他要让历史重新呼吸。</p>
+<p>他声明自己不是历史学家，写出来的东西也说不清算小说、散文、史诗还是编年史。他公开站队，不打算客观。同时他说每个片段都有文献根据，页末的编号指向书后的资料目录。</p>
+<p>形式上有几个固定规矩。每段前面写年份和地点，像新闻电头。直接抄录的史料用斜体排出。作者还把古书里的拼写改成现代写法，读起来没有隔阂。</p>
+<p>短章多数只有半页到一页。作者很少出面议论，常常写一个动作、一句对话就停笔。民间诗句、歌谣和咒语穿插其间，使全书听上去像许多人在轮流说话。</p>
+<h3 class="marker">神话开场</h3>
+<p>第一卷从原住民的创世故事开始。马基里塔雷人讲，一男一女梦见神在做梦，神在梦里唱着歌把他们造出来，并说死亡是个谎言。接下来是太阳、雨、玉米、烟草、火和死亡的来历。</p>
+<p>这一部分的用意很清楚。欧洲人到达之前，这片大陆已经有自己解释世界的方式。后面的一切毁坏，都是对一个已经有意义的世界下手。</p>
+<h3 class="marker">1492年之后</h3>
+<p>哥伦布上岸后宣布一切归西班牙国王和女王所有。随行翻译先用希伯来语发问，再试迦勒底语和阿拉伯语，问大汗的王国在哪里、黄金从哪里来。当地人张着嘴看着他们。</p>
+<p>第二次航行时，作者写一个被哥伦布当礼物送给部下的女孩遭到殴打和强暴。征服从第一页起就同对身体的占有连在一起。</p>
+<p>1511年，修士蒙特西诺斯在圣多明各布道，质问殖民者凭什么奴役印第安人，听众怒不可遏。几年后，一支队伍在出发抢金子之前，由律师向原住民宣读通牒，要求他们交出土地和贡赋。</p>
+<p>征服者之间也不是铁板一块。蒙特西诺斯的听众里有一个拥有印第安人、金矿和种植园的人，在众人喊着要把修士赶走时一言不发。作者用这个沉默的人暗示，良心的问题从一开始就在殖民者内部。</p>
+<p>被征服一方同样有自己的声音。古巴、墨西哥、秘鲁的头领各有选择，有人逃，有人打，有人在刑架上回话。书里让他们开口，这些话多半在官方叙述里找不到位置。</p>
+<p>殖民秩序很快有了自己的文书和法律。通牒要念给听不懂的人，念完就算告知过了，拒绝便成为开战的理由。作者写士兵在盔甲里热得发烫，律师慢条斯理地宣读，荒唐感不必另加说明。</p>
+<h3 class="marker">帝国崩塌</h3>
+<p>阿兹特克人回忆起一连串凶兆。特诺奇蒂特兰陷落后，金器被称重，俘虏被标价，皇帝的脚掌被火灼烤，天下着雨。</p>
+<p>在卡哈马卡，神父举起圣经和十字架，阿塔瓦尔帕问是谁告诉你的。作者随后并没有把这位印加君主写成无辜者。他写阿塔瓦尔帕如何残害兄长一家，又如何在交出满屋金银之后仍被处死。</p>
+<h3 class="marker">白银、书籍和信仰</h3>
+<p>波托西发现白银后，一座山养活了半个世界的奢侈品贸易。印第安人被赶进不见光的矿道，周末靠酒麻醉自己。书里说，当地什么都贵，只有玉米酒和古柯叶便宜。</p>
+<p>1562年，宗教裁判官在马尼焚烧玛雅抄本。八百年的文字化为灰烬。作者接着写那些早已死去的书写者在树荫下喝可可，很安心，因为知道记忆烧不掉。</p>
+<p>瓜达卢佩圣母的故事写得很巧。亲手毁掉大量神像的主教，决定承认一个印第安人在女神旧圣地见到了圣母。征服者的宗教和被征服者的信仰从此缠在一起。</p>
+<p>第一卷结尾处，各种势力已经混在一起。葡萄牙人在巴西追捕逃奴，西班牙人在安第斯开矿，英法荷的船在加勒比走私和劫掠。新大陆被接进了一张世界性的贸易网。</p>
+<p>混血、克里奥尔人和从非洲运来的人口也在改变社会的面貌。第二卷的书名说的正是这个阶段，人们戴着不同的面具生活，同时慢慢长出自己的面孔。</p>
+<h3 class="marker">第二卷：面孔与面具</h3>
+<p>18世纪开头，瓜拉尼人的一支第一次见到纸，给它取名叫神的皮肤，因为纸能把话送给远方的朋友。这个小章节同焚书那一章遥遥相对。</p>
+<p>黄金在巴西内陆出现，饥饿也跟着来了，营地里一只猫狗值一百多克黄金。苏里南的种植园里奴隶不断逃进丛林。两个叫弗洛拉和塞丽的女人受尽刑罚也不说出逃亡者的藏身处，最后被砍头。</p>
+<p>牙买加的南妮、巴西帕尔马雷斯的祖比，都是逃奴社会的领袖。帕尔马雷斯存在了一个世纪，抵挡过四十多次进攻。祖比被叛徒刺死，头颅被插在广场上示众。</p>
+<p>欧洲的启蒙时代也被写进来。洪堡在墨西哥赞叹矿业学校和银产量，同时记下土地耕作粗糙、贸易被宗主国垄断、贫富悬殊。新贵们在马车上画刚买来的纹章，穷人过着另一种生活。</p>
+<p>作者常用这种并置。巴黎和马德里讨论理性与进步的同一年份，种植园里的人在挨鞭子。读者不需要提示，就会把两件事连起来。</p>
+<p>逃奴社会在书里占了不小的分量。苏里南沿海有四百个种植园，逃亡从未停止。南妮在牙买加东部山区比男性首领更有号召力，传说她能用身体接住子弹。作者把传说和军官的和约写在一起。</p>
+<h3 class="marker">起义与独立</h3>
+<p>1780年图帕克·阿马鲁二世起兵。作者写一个曾当过刽子手的奴隶在两场战斗之间为他画像，画板靠在玉米袋上，这位起义领袖下令解放了秘鲁的奴隶。第二年，他和妻子米卡埃拉在库斯科广场被处决。</p>
+<p>海地的黑人打败了拿破仑的军队，代价是人口减半。墨西哥的伊达尔哥神父把瓜达卢佩圣母像绑在长矛上起义，总督一方则让另一尊圣母穿上将军服。</p>
+<p>独立的结局并不圆满。1830年玻利瓦尔沿马格达莱纳河顺流而下，昔日送他宝剑的人正在烧他的宪法。黑人仍是奴隶，保护印第安人的法律被用来剥夺他们。</p>
+<p>独立后的几十年充满内战和强人。玻利维亚的贝尔苏关上大门保护本地手工业者，外国商人恨他，矿主谋划推翻他。作者引了他向人民发表的演说，里面把私有财产说成许多罪恶的来源。</p>
+<p>在墨西哥，法国扶植的皇帝马西米连诺两头不讨好，教皇嫌他，保守派嫌他。最后胡亚雷斯站到没有鲜花的棺木前。作者写这位皇帝生前爱戴宽边帽在林荫道上散步，一笔就够了。</p>
+<h3 class="marker">北方的阴影</h3>
+<p>19世纪末，美国进入画面。1890年伤膝河，跳着鬼舞等待新大地的苏族人被军队扫射。第二年，古巴诗人马蒂在华盛顿提醒，西语美洲与北方利益并不一致。</p>
+<p>1895年，马蒂和几个同伴在风浪中划船登陆古巴。第二卷到此，接力棒交给20世纪。</p>
+<h3 class="marker">第三卷：风的世纪</h3>
+<p>开篇是墨西哥小村圣何塞德格拉西亚。居民相信世纪之交就是末日，花光积蓄，抢着忏悔。钟敲完十二下，什么都没有发生，虔诚者失望，罪人松了口气。</p>
+<p>随后是爱迪生、运河和革命。美国派舰队让巴拿马从哥伦比亚分出来。莫雷洛斯的农民把总督时代的地契交给萨帕塔保管，证明自己并非闯入者。</p>
+<p>1928年哥伦比亚香蕉工人在广场上遭机枪扫射，尸体被抛进海里，官方说什么都没发生。1934年尼加拉瓜的桑地诺同总统吃完晚饭后走向死亡，作者把这一夜写成两条交叉推进的电影脚本。</p>
+<p>大事件同流行文化排在一起。广岛和长崎的原子弹之后，作者写美国报纸如何把敌人贬成猴子。拉美的足球、舞曲和漫画人物也有自己的短章。</p>
+<p>乌拉圭和阿根廷的作家同样入书。奥内蒂因为给一篇当局不喜欢的小说评奖而坐牢，流亡到马德里。瓦尔什的直白文字在一片恐惧中显得刺耳。这些人是作者的同行，也是他的处境。</p>
+<p>1967年的圣胡安节，玻利维亚矿工从井下出来唱歌跳舞，军队趁夜埋伏在山上，天亮前向矿镇开枪。将军认定每个矿工心里都藏着一个危险分子。节日和屠杀只隔几个小时。</p>
+<p>1970年阿连德当选后，拒绝政变的陆军司令遇刺，除军方以外的贷款中断，铜价下跌。作者引基辛格的话点出华盛顿的态度，再往后三年，军舰出现在智利海面。</p>
+<h3 class="marker">政变、流亡与收束</h3>
+<p>1954年危地马拉政府在中情局的广播和雇佣军面前瓦解，一个二十出头的阿根廷医生格瓦拉在街上徒劳地组织抵抗。1959年哈瓦那在伦巴鼓点里迎来游击队。</p>
+<p>1970年阿连德当选，1973年智利军队发动政变。作者写政变后的总统住宅，画被刺刀划破，家具被斧头砸碎，一只母狗在破沙发上生小狗。</p>
+<p>书的末尾是作者给英译者贝尔弗雷奇的一封信。他说写到1984年为止，也许因为那是他流亡的最后一年。最后一页同时也是第一页。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">加莱亚诺的主张可以归成一句话，拉丁美洲被抢走的除了金银铜油，还有记忆。没有记忆的人只能接受别人给的身份。</p>
+<h3 class="marker">官方历史的毛病</h3>
+<p>前言说，官方的拉美史成了穿着刚干洗过的制服的大人物列队游行。这样的历史让普通人以为事情与自己无关。</p>
+<p>所以本书把镜头不停地移开。总督和将军旁边，是女奴、矿工、刽子手、修女、球员和一只母狗。大事件常常只用侧面的一个细节来呈现。</p>
+<p>遗忘是有人安排的。书被焚烧，神像被砸毁，原住民语言和服装被禁止，库斯科起义后当局下令不准再穿印加服饰，还要让印第安人说西班牙语。抹掉记忆是统治手段。</p>
+<p>反过来，保存记忆就带有政治性。萨帕塔藏好的地契是村庄存在过的凭证。加莱亚诺写这套书，做的是同一类事情。</p>
+<h3 class="marker">掠夺是一条连续的线</h3>
+<p>从哥伦布问黄金开始，到波托西的白银、种植园的糖、香蕉公司、铜价和贷款，经济掠夺在三卷里换着名字出现。作者认为独立换掉了主人，结构留了下来。</p>
+<p>玻利瓦尔的结局和萨帕塔的地契，都指向同一点。政治上的胜利如果没有改变土地和财富的归属，旧秩序很快回来。</p>
+<p>书名里的火有两层。一层是焚书和焚村的火，一层是人们围着讲故事的火。记忆能被烧毁，也能在灰里留着火种。马尼那一章里书写者的安心，说的就是后一层。</p>
+<p>宗教在书中有两副面孔。它为征服背书，也被弱者拿来护身。瓜达卢佩的旗帜、伏都教的神、1890年苏族人的鬼舞，都让人在绝望处境里相信另一个世界可能到来。</p>
+<p>1984年梵蒂冈审查美洲的解放神学那一章，作者仍旧站在穷人一边。在他笔下，同一本经书能通向宗教裁判所，也能通向渔民中间。</p>
+<h3 class="marker">反抗有很多种形式</h3>
+<p>起义只是一部分。沉默的女人、逃进丛林的奴隶、把旧女神藏进圣母像的信徒、记得抄本内容的后人，都在抵抗。</p>
+<p>克里奥尔语和伏都教那一章写得很清楚。被从非洲撕开的人靠一种共同的语言和一群共同的神认出彼此，才可能合谋起事。文化在这里直接是行动的条件。</p>
+<h3 class="marker">整个美洲是一个故事</h3>
+<p>作者写的是美洲，北方也在内。纸的传入、西非海岸的奴隶贩子、费城和蒙蒂塞洛的建国者、伤膝河的枪声，同秘鲁和海地的章节排在一个年表里。</p>
+<p>这样排列本身就是观点。各地的命运被同一套贸易、战争和观念连着，单讲一国看不出来。马蒂所说的两个美洲，要放在一起才能看清关系。</p>
+<h3 class="marker">小人物也占一章</h3>
+<p>将军和总统在书里常常只露一个侧面，无名者却能得到完整的一幕。那个被铐着押进广场的妻子、那个画像的前奴隶、那两个不肯开口的女人，都有自己的时间和地点。</p>
+<p>给他们标上年份和城镇，等于承认他们的经历也算历史。这是全书最朴素也最坚持的一个做法。</p>
+<h3 class="marker">立场和证据的关系</h3>
+<p>作者把偏向亮在明处，又把资料来源列在身后。他的意思是，任何历史叙述都在选择，区别在于是否承认。</p>
+<p>读者可以不同意他的取舍，但很难说他在编造事实。当然，对话、心理和场景经过了文学处理。前言已经提醒，事情发生过，讲法是他自己的。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<h3 class="marker">哈土依选地狱</h3>
+<p>古巴的酋长哈土依指着一篮黄金对族人说，这就是基督徒的神。三个月后他被抓住，绑上火刑柱。神父劝他受洗，好进天堂。</p>
+<p>他问天堂里有没有基督徒。答案是有。他于是选了地狱。全章很短，没有一句评论。征服者带来的两样东西，黄金和救赎，在一问一答里被一起拒绝了。</p>
+<h3 class="marker">画像里的刽子手</h3>
+<p>图帕克·阿马鲁那一章从一只手写起。这只手现在在作画，从前执行过绞刑。画它的人叫奥布利塔斯，曾奉命吊死自己的主人，此后不再是奴隶。</p>
+<p>起义领袖骑在马上摆姿势，戴着祖先的羽冠，胸前是金色的太阳。画面四周冒出小兵和硝烟。几页之后，他和妻子、儿子就要在广场上被处死。先看到画像的庄严，结局才格外沉重。</p>
+<h3 class="marker">胡安娜修女放下笔</h3>
+<p>第一卷后段几次写到墨西哥的胡安娜修女。她求知若渴，会写诗。四十岁那一章像一场审判戏，主教化名修女、告解神父手举木十字，指责她忘恩负义。</p>
+<p>两年后，她用自己的血写悔罪书，放弃文学，求上帝赐她遗忘。作者说美洲就这样失去了最好的诗人。焚书是从外面烧，这一次是让作者自己熄火。</p>
+<h3 class="marker">堂吉诃德要去新大陆</h3>
+<p>1616年，塞万提斯将死。作者让堂吉诃德和桑丘得到消息，两人向这位文学之王致敬。然后骑士决定去塞万提斯想去而没去成的地方。</p>
+<p>桑丘嘀咕那地方容易让人散架，又说也有一阵子没挨打了。在一本充满屠杀和焚烧的书里，这一章忽然好笑又温柔。虚构人物替作者上了船，去纠正不公。</p>
+<h3 class="marker">纸叫作神的皮肤</h3>
+<p>瓜拉尼人向往一片没有罪恶和死亡的土地，走到安第斯山脚下停了下来。很久以后，方济各会修士背着经书到来，他们第一次看见纸和印刷的字。</p>
+<p>他们原先没有这个词，就叫它神的皮肤。英译本作“skin of God”。同样是书，在马尼被当作魔鬼的东西烧掉，在这里被当作神圣之物迎接。</p>
+<h3 class="marker">一座山说的话</h3>
+<p>波托西那一章只有几行。征服之前，印加君主时代，矿工的燧石镐刚刨进银脉，一声巨响震动世界，山对印第安人说，这些财富另有主人。</p>
+<p>传说很短，放在账本般的历史里却刺人。前面的印第安人不能动它，后面的人果然来了。几页之后读到矿道里的劳工和满城的奢侈品，这句话一直在耳边。</p>
+<h3 class="marker">通牒和圣经</h3>
+<p>1514年的锡努河边，一篇通牒从上帝造世讲起，经过圣彼得和教皇，最后得出这片土地归卡斯蒂利亚国王。原住民要么离开，要么纳金称臣。翻译磕磕绊绊地跟着念。</p>
+<p>十几页之后，卡哈马卡又出现同样的场面，一本书被举到一位君主面前。两处并读，能看出征服需要一套自己相信的说法，哪怕对面一个字也听不懂。</p>
+<h3 class="marker">世纪末没有来</h3>
+<p>圣何塞德格拉西亚那一夜很有喜剧感。有人花掉几代人的积蓄狂欢一场，有人趁机骂了平时不敢骂的人。神父连着听了三天三夜告解，最后因为灌了太多罪过而晕倒。</p>
+<p>钟声过后，村子照旧在原来的山间过日子。作者用这个笑话打开最血腥的一卷，提醒读者，历史的转折很少按人们约定的时刻发生。</p>
+<h3 class="marker">阿连德家里的母狗</h3>
+<p>政变后一周，总统住宅成了垃圾场。盔甲的手脚散落在楼梯上，一个士兵宿醉未醒。客厅里传来呻吟和喘气。</p>
+<p>在那张被撕破的黄色大沙发上，阿连德家的母狗正在生产。小狗还睁不开眼，找着奶。它舔着它们。作者写到这里就停了。暴力刚刚过去，生命照常进行，读者自己会感到分量。</p>
+<h3 class="marker">贝利和钟声</h3>
+<p>书里并非只有流血。1958年的贝利瘦得像耙子，不久前还在码头擦鞋，踢球的样子让作者说上帝认真踢球大概就是如此。</p>
+<p>开头等末日的小村、伦巴里的哈瓦那也有同样的气质。加莱亚诺把笑、足球、音乐和节日都当作记忆的一部分。一个只记苦难的民族记忆，也是残缺的。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p>读这套书要接受一种节奏。前几十页会觉得零碎，读到第二卷，人名和地点开始回响，之前看似无关的小故事彼此接上了。耐心在这里会得到回报。</p>
+<p>这套书最大的长处是形式。一千多个短章，让庞大的历史变得可以随时翻开。每一章留下一个画面，画面之间的联系由读者自己接上。记忆本来就是这样运作的。</p>
+<p>它的局限同样来自形式和立场。碎片之间缺少因果分析，经济结构和政治过程常常一笔带过。好人与坏人有时分得过于清楚。需要弄明白某个事件为何发生，还得去读专门的史书。</p>
+<p>还有译介上的距离。作者用西班牙语写作，歌谣、口语和双关经过英译已经走样一层，本文再转述一层。喜欢这种文体的读者，值得去找西班牙语原本或完整中译本。</p>
+<p>对二手处理也要留个心眼。一些场面带有强烈的文学加工，引用它当史实之前，应该顺着书后的编号查原始材料。</p>
+<p>对中国读者来说，它提供了一种少见的视角，从被命名、被开采、被宣读通牒的一方看近代世界的开端。读过欧洲航海史的人，翻一翻第一卷会有不同的感受。</p>
+<p>它还提示一件很个人的事。一个人或一个群体怎样讲自己的过去，决定了认为自己能做什么。把零碎的经历一条条记下来，注明时间地点，本身就是在拿回主动权。</p>
+<p>和常见的通史相比，它少了框架，多了体温。两种书可以对照着读，一本告诉你事情的来龙去脉，一本让你记住当时的人长什么样子。</p>
+<p>还有一点提醒。书写到1984年为止，之后拉美的许多政权和经济格局已经改变。把它当作一位流亡作家在那个时刻的回望来读，会更准确。</p>
+<p class="closing-quote">记忆被烧过、删过、改写过，仍然可以一小块一小块拼回来。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本文依据Cedric Belfrage的英译本三部曲合订电子版写成，未使用中译本。文中人名、地名与书名由本文自行汉译，可能与中译本不同。</p><p>2. 除标明的英文短语外，文中叙述均为本文转述，不是原文引语。</p><p>3. 阅读范围方面，三卷前言与结尾的信已读，正文一千多个短章中按时间线挑读了数十章，多数只读了每章的前半部分，未通读全书。书后资料来源目录未核查。</p><p>4. 第三部分所述章节细节以读到的段落为限，个别短章末尾若有转折，本文可能未能反映。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《火的记忆》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E7%81%AB%E7%9A%84%E8%AE%B0%E5%BF%86#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
