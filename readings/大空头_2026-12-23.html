@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>大空头 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%A4%A7%E7%A9%BA%E5%A4%B4#catalogue" title="把《大空头》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">大空头</div><p class="cover-sub">2008年金融危机之前，少数几个局外人看出美国次级房贷要垮，并且拿出真钱对赌</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[美] 迈克尔·刘易斯（Michael Lewis）</p><p><strong>译本</strong>何正云译，中信出版社，2011年</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">几路空头各自看见了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">风险怎样被包装到看不见，激励怎样让聪明人做蠢事</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">赵文的晚餐、李普曼的推销、许布勒的90亿美元</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">好在哪里，哪里要打折扣</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">2005年前后，美国把大量住房贷款发给还不起钱的人，华尔街再把这些贷款打包成债券卖掉。几乎所有人都认为房价不会全国下跌。刘易斯写了另一小群人：他们认定这套东西会塌，买了相当于保险的合约，等它塌。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　烂贷款经过两层打包，大部分拿到了最高信用评级。几个局外人花很小的保费对赌这些债券，熬过漫长的亏损，2007年起大赚。华尔街自己却持有了大量同样的东西。</p></div>
+<div class="primer"><p><strong>读法</strong>　记住三路人马和一个推销员就能读下去。金融术语第一次出现时书里多有解释，看不懂的段落抓住谁在付钱、谁在赔钱即可。</p></div>
+<table class="cast"><tr><th>人物</th><th>身份</th><th>在书里做了什么</th></tr><tr><td>史蒂夫·艾斯曼</td><td>股票分析师出身的对冲基金经理</td><td>带着文尼、丹尼等人做空次级债和相关公司</td></tr><tr><td>迈克尔·巴里</td><td>学医出身的基金经理</td><td>最早动手，逐份读债券说明书</td></tr><tr><td>查理·莱德利、加米·麦、本·霍克特</td><td>车库里起家的小基金康沃尔资本</td><td>对赌被评为很安全的那一层</td></tr><tr><td>格雷格·李普曼</td><td>德意志银行债券交易员</td><td>到处推销做空次级债的主意</td></tr><tr><td>赵文</td><td>担保债务权证经理</td><td>替投资人挑债券，实为机器上的一环</td></tr><tr><td>豪伊·许布勒</td><td>摩根士丹利明星交易员</td><td>做空了最差的部分，却买进更大一笔看似安全的部分</td></tr></table>
+<h3 class="marker">从《说谎者的扑克牌》接着写</h3>
+<p>刘易斯1985年进所罗门兄弟公司，24岁，后来辞职写了《说谎者的扑克牌》。他原以为那个疯狂年代很快会遭到清算，结果俄亥俄州立大学的许多学生把那本书当成进华尔街的操作指南来读。清算迟到了二十年。</p>
+<p>序里先出场的是分析师惠特尼。2007年10月31日她发布对花旗集团的看法，股价当天下跌8%。她认为那些银行家与其说坏，不如说蠢，又说自己这套眼光得自艾斯曼。刘易斯顺着这条线，找到了几个更早看出问题的人。</p>
+<h3 class="marker">先弄懂两层打包</h3>
+<p>几千笔住房贷款放进一个池子，还款按顺序分给不同层级的债券。顶层先拿钱，评级最高。底层先承担亏损，利息也高。书里反复提到的三B级，是投资级里最低的一层，贷款池亏掉大约7%就可能归零。</p>
+<p>问题出在第二层。三B级不好卖，高盛等公司把上百只三B级债券再汇在一起，说它们互不相同、分散了风险，让评级机构把其中80%评成三A。这就是担保债务权证。用来做空的工具叫信用违约掉期，像一份保单：每年交保费，债券违约时拿到赔付，买家并不需要持有那只债券。</p>
+<h3 class="marker">艾斯曼怎样变成怀疑者</h3>
+<p>艾斯曼当过律师，后来进父母所在的奥本海默公司做分析员。1997年他和数学好的文尼发表报告，指出一批次级贷款公司靠会计手法制造利润，之后这些公司成批倒下。幼子意外夭折改变了他看世界的方式，任何坏事都可能发生在任何人身上。</p>
+<p>2002年他盯上消费贷款巨头家庭金融公司。这家公司让借款人以为利率是7%，实际是12.5%。结果公司花钱和解，又以155亿美元卖给汇丰，首席执行官赚到上亿美元。一个原本的右翼共和党人，从此认定整个消费金融是在剥削穷人。</p>
+<p>他身边的人各有分工。文尼出身会计，审计过所罗门，知道大银行的账像黑箱。丹尼管交易，对任何卖东西给他的人都先怀疑。艾斯曼自己说话刻薄，看见虚伪就当面戳穿。2004年他有了自己管理的基金，当时还在找股票下手，对债券市场几乎是外行。</p>
+<p>次级贷款也在变。1990年代中期一年放出约300亿美元，2005年是6250亿美元，其中5070亿打包成了债券。固定利率贷款的比重大降，头两年低息、之后猛涨的浮动利率贷款成了主流。放款公司把贷款立刻卖掉，风险不留在手里，于是越放越松。</p>
+<h3 class="marker">巴里一个人读说明书</h3>
+<p>巴里幼年因癌症失去左眼，不擅长与人面对面交往。他在医院实习的深夜写投资博客，吸引来资金，辞医开了子孙资本公司。到2005年年中，大盘下跌6.84%的同一时期，他的基金涨了242%。</p>
+<p>他读那些130页的债券说明书，看到贷款标准一路下滑，出现了可以不付利息、把利息滚进本金的贷款。债券借不到，无法卖空，他想到让华尔街为次级房贷债券开发保单。2005年5月他从德意志银行买下第一批6000万美元，针对六只他亲手挑出的最差债券。保费按评级定价，没有人看里面装了什么。到7月底他已持有7.5亿美元。</p>
+<p>他有自己的一套规矩。一般基金经理先收资产的2%做管理费，子孙资本只向投资人收实际开支，要自己赚钱就得先让客户的钱增值。他开业第一年标准普尔下跌11.88%，他的基金涨了55%。后来的保单官司打得那么凶，投资人忘掉的正是这份记录。</p>
+<p>这笔对赌的要害在时间。贷款头两年利率很低，问题要等利率跳升才爆发，所以必须趁市场还没醒就下注，然后每年付保费干等。合同里还写着，基金资产缩水到一定程度，对手有权取消交易。</p>
+<h3 class="marker">消息怎样传开</h3>
+<p>德意志银行的李普曼发现，房价根本不用下跌，只要涨得慢下来，借款人就无法靠再融资还债。他做了一份“做空住房权益的中间层”的演示材料，逢人就讲。2006年2月他走进艾斯曼的会议室。艾斯曼的团队怀疑这个卖方推销员要坑自己，反复盘问了几个月，最后还是下了单。他们飞到佛罗里达看空置街区，专挑无收入证明贷款多、放款最松的债券。</p>
+<p>用11万美元起家的康沃尔资本也看到了这份材料。三个人一贯买便宜的长期期权，赌市场低估的剧烈变化。他们想到一个别人没做的办法：既然担保债务权证的双A级里装的还是三B级，保费又只要0.5%左右，不如直接对赌它。</p>
+<h3 class="marker">机器的另一端是谁</h3>
+<p>卖给巴里保单的高盛并不想自己承担风险。站在最后面的是美国国际集团的金融产品部。这家公司信用评级最高，不像银行那样要为此留存准备金。它原来承保的是企业债和各种消费贷款的组合，到后来组合里的次级房贷从2%变成95%。内部有个叫帕克的员工查清了这件事，部门负责人卡萨诺起初对他大发雷霆。2006年初公司停止接新单，已经卖出的约500亿美元却没有处理。</p>
+<p>机器并没有停。接手的是一批担保债务权证经理。高盛还发现，只要找人买保单，就能凭这些保单拼出新的合成产品，不必再发放一笔真的贷款。空头越多，可卖的东西越多。</p>
+<h3 class="marker">熬</h3>
+<p>2006年房价开始下跌，违约上升，债券价格和保费却纹丝不动。巴里的投资人认为他不务正业，要求撤资。他援引合同条款冻结了这部分头寸，创始支持者威胁起诉。他写给投资人的信里照样寸步不让。2006年他亏损18.4%，裁掉半数以上员工。卖给他保单的大银行每月给他的头寸标价，标得总是对他不利。</p>
+<p>2007年1月，艾斯曼和康沃尔的人分头去拉斯韦加斯参加行业大会。他们本想找人解释自己错在哪里，结果发现对面的人没有想过这个问题。回来后艾斯曼把空头头寸从不到3亿美元提高到5.5亿美元。</p>
+<p>拉斯韦加斯是全书的转折。约7000人挤在威尼斯酒店，几乎人人靠次级贷款吃饭。艾斯曼见到了评级机构的人，问他们对房价怎么假设，对方期望房价上涨，亏损按5%左右算。文尼的结论很直接，这是一场虚构出来的庞氏骗局。查理跟着贝尔斯登的人去射击场打乌兹冲锋枪，到处找人解释自己错在哪里，一个像样的理由也没听到。</p>
+<p>接下来几个月最怪。指数跌了，大银行却继续发行新的担保债务权证，研究报告照样说市场稳健。查理和加米去找报社记者，没人感兴趣；找到证交会，对方客气地听完，听不懂。</p>
+<h3 class="marker">康沃尔怎样找到对手</h3>
+<p>这三个人原本连入场券都没有。高盛、雷曼嫌他们钱少，要做这种交易得有国际互换与衍生品协会的标准协议。在德意志银行做过衍生品的本想办法让德意志银行接纳了他们。2006年10月16日他们从李普曼手里买下第一笔750万美元，四天后又从贝尔斯登买了5000万美元。到2007年1月，3000万美元的本钱撑起了1.1亿美元的保单。卖的人私下拿他们的公司名开玩笑。</p>
+<h3 class="marker">塌下来</h3>
+<p>2007年2月指数开始下滑，6月贝尔斯登旗下两只次级债基金破产。大银行的推销员忽然纷纷失联，声称系统故障，随后掉头来买保单。巴里在不到5.5亿美元的组合上赚了超过7.2亿美元。康沃尔三人从约3000万美元增到1.35亿美元，本在英国一家小酒吧里蹭着无线网把保单卖掉，一批2.05亿美元面值、成本约100万美元的合约忽然值6000多万。</p>
+<p>2008年3月14日，艾斯曼上台演讲解释华尔街为什么要垮，台下的人从手机里看着贝尔斯登股价一路下跌。9月雷曼破产，美国国际集团接受救助。丹尼在交易台前以为自己心脏病发作。三个人坐在圣帕特里克大教堂的台阶上，看着还不知道发生了什么的路人。巴里在2008年11月关闭了基金，他为投资人赚了近5倍，没听到几句感谢。</p>
+<p>钱赚到手并不轻松。康沃尔的保单多数买自贝尔斯登，如果贝尔斯登倒了，赢来的钱也拿不到，他们只好另买一份赌贝尔斯登倒闭的保险，再赶在8月把手里的合约卖掉。艾斯曼的团队后来把空头对准了美林等大投行，理由是这些公司自己也吞下了大量垃圾。2007年7月他在公开电话会上说评级模型全都只会向后看，几百人在线听。</p>
+<p>到2007年底，艾斯曼团队的基金从7亿美元出头变成15亿美元。丹尼和文尼想落袋为安，艾斯曼坚持继续持有，在他看来这些赌注是对上层金融人士的一场讨伐。此后他们改做股票空头，盯住每一家和那部机器有牵连的金融公司。亏损落到哪里，市场花了很久才弄清。这一次他们发现，连一些大银行的首席执行官也说不清自己账上放着什么。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">刘易斯很少直接下结论，观点藏在人物的遭遇里，到尾声才说破。</p>
+<h3 class="marker">复杂是用来藏东西的</h3>
+<p>抵押债券最初是为了让风险分散、利率降低。书里的后来版本正好相反，风险经过层层打包，连卖的人都看不清。术语也帮忙：次级贷款支撑的东西不叫这个名字，底层叫夹层。查理琢磨很久才明白，弄不懂是因为它本来就没有道理。担保债务权证还能彼此装着彼此，连标准普尔也说不清里面有什么。</p>
+<p>更狠的一层是合成产品。真正借不起钱的人数量有限，空头买的每一份保单却可以复制出一份风险。赌注被放大许多倍，金融体系的亏损因此远远超过次级贷款本身。空头以为自己在拆台，实际也在给机器提供原料。</p>
+<p>市场的不透明帮了卖方。股票价格人人看得见，债券和衍生品的价格很大程度上由交易员说了算。巴里的合约没有别人买卖，高盛和摩根士丹利说值多少就是多少，月底结算总对他不利。等这些银行自己也持有了同样的头寸，标价才忽然变得准确。刘易斯让读者看到，所谓市场价格有时只是强势一方的意见。</p>
+<h3 class="marker">评级给了所有人一个不看的理由</h3>
+<p>养老基金、保险公司只看三A。评级机构的模型只看贷款池的平均数，于是一个信用很差的人可以和一个信用记录很短却分数高的移民“配平”。模型里房价不会下跌。评级机构向发行人收费，不敢要详细数据，怕生意跑到对手那里。穆迪的首席执行官当面对艾斯曼说评级是准的，艾斯曼看着他笑。</p>
+<p>评级机构里的人也值得一看。书里写他们收入不高，出色的分析员都跳槽去了华尔街，再回头对付老东家。标准普尔一位负责跟踪旧债券的分析员承认，发行方不给单笔贷款的资料。文尼追问她为什么不要，她说不能那样做。把关的人手里的材料，并不比他们打算监督的交易员多。</p>
+<h3 class="marker">激励决定眼睛往哪看</h3>
+<p>巴里很认同芒格的说法：想知道人会怎么做，看他因什么拿钱。赵文按管理规模收费，一年能拿2600万美元，挑得越松生意越多。债券交易员拿当年的红利，几年后爆掉与自己无关。一个贝尔斯登的人说得干脆：“7年？我对7年后的事情不关心。我只需要它再持续两年。”</p>
+<h3 class="marker">看得清的多是圈外人</h3>
+<p>这几路人有一个共同处境：不在那套奖励里。巴里独自坐在办公室读公开文件；艾斯曼做股票出身，对债券圈的客套毫无耐心；康沃尔三人连行话都要从头学。圈内人离得越近，越难看出荒唐。一位贝尔斯登分析师把下跌归因于市场情绪，评级机构的分析员拿不到单笔贷款的数据，却不敢开口要。刘易斯的意思很清楚，问题不在信息藏得多深，说明书花约100美元一年就能下载，问题在没有人有理由去看。</p>
+<h3 class="marker">根子在合伙制变上市公司</h3>
+<p>尾声里刘易斯回到自己1980年代待过的所罗门兄弟公司。合伙人拿自己的钱冒险，不会把杠杆放到35倍。公司上市以后，赢了员工分红，输了股东承担，再大些就由纳税人承担。他请当年的首席执行官古特弗罗因德吃饭，对方也承认风险转给了股东。刘易斯认为2008年的根源在1985年就开始孵化。</p>
+<h3 class="marker">这不是一场信心危机</h3>
+<p>官方和银行家事后把它说成一场恐慌。刘易斯不同意：老式恐慌是大家误以为剧场着火而踩踏，这一次剧场是真的烧塌了。政府按面值替银行兜底，决策的还是那批没看见危机的人。这是他批评最重的地方。</p>
+<h3 class="marker">正确并不自动换来信任</h3>
+<p>书里反复出现一个难堪的事实。巴里替投资人赚了几倍，得到的是沉默和怨气；艾斯曼越对，身边人越怕他当众发作。刘易斯没有把市场写成会奖励诚实的地方。价格可以长时间背离现实，看清的人要靠合同条款、耐心的出资人和自己的神经撑过去。少了任何一样，看得再准也会出局。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处最能看出刘易斯的本事。</p>
+<h3 class="marker">和赵文吃的那顿铁板烧</h3>
+<p>李普曼故意把艾斯曼安排在赵文旁边，想让他相信自己交易的对面是傻瓜。艾斯曼问担保债务权证经理到底管什么。赵文管着大约150亿美元，专买装着三B级债券的产品，可贷款一到手他就转给了投资人。艾斯曼说那些贷款会出大事，赵文答已经全卖了。</p>
+<p>接着赵文说出了整本书最关键的一句：“你越觉得你是对的，你做的交易就越多，而你做的交易越多，提供给我的产品也就越多。”艾斯曼这才明白自己的赌注被用来复制新的债券。晚饭结束，他抓住李普曼说：“那个家伙买什么，我都想做空。”李普曼当他开玩笑，他是认真的。几千亿美元的机制，在一盘毛豆和一碟酱油旁边讲清楚了。</p>
+<h3 class="marker">不讨人喜欢的推销员</h3>
+<p>李普曼自夸、刻薄、张口就谈自己的奖金。艾斯曼的手下对他毫无信任。文尼的问题一个接一个：既然这么好，为什么不自己开基金；为什么你的银行允许你拆它的市场。李普曼的回答半真半假，故事却是对的。</p>
+<p>这段好看，是因为它写出了判断的难处。正确的信息从一个你完全有理由不信的人嘴里说出来，你怎么办？他们的办法是不信人、自己查数据。另一位大基金经理则直接相信李普曼下了10亿美元。两种人后来都赚了钱。</p>
+<h3 class="marker">巴里发现书里写的是自己</h3>
+<p>在赌局最难熬的时候，巴里4岁的儿子被诊断为阿斯伯格综合征。妻子递给他几本书，他本来想了解儿子，读着读着，发现每一条说的都是自己：回避目光接触，难以读懂别人，兴趣偏执到占据全部时间。三十多年里他一直用那只义眼解释自己的与众不同，现在这个解释不够用了。</p>
+<p>他没有告诉投资人，认为这不是需要披露的变化。他想明白的是另一层，只有这样的人才会去读次级债说明书。刘易斯没有把它写成励志故事。同一种专注让他看见了别人看不见的东西，也让他无法安抚那些被吓坏的客户，赢了以后仍然孤身一人，最后把基金关掉。</p>
+<h3 class="marker">许布勒的90亿美元</h3>
+<p>摩根士丹利的许布勒很早就看空，他定制的保单只要贷款池亏4%就全赔。为了付保费，他卖出大约160亿美元三A级担保债务权证的保险，等于买进了这些东西。公司的风险报表把它标作三A，几乎当成国债。风险部门要求按10%亏损测算，结果从预计赚10亿变成亏27亿，他的团队回答说那种情况不会发生。</p>
+<p>德意志银行打电话来要12亿美元，说这东西只值70美分。摩根士丹利坚持模型算出95美分。李普曼回答：“兄弟，去你的模型。”最后这个头寸亏了约90亿美元。首席执行官在电话会上被分析师追问，答得前言不搭后语。许布勒离职时仍拿走了几百万美元。看空次级债的人，栽在自己相信评级上。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">它是一流的故事，但要记得它选了谁来讲。</p>
+<p>刘易斯最强的地方是让抽象的东西长在人身上。读者跟着几个怪人一步步发现问题，术语就记住了。他有债券交易员的经历，写赌场式的对话很准。幽默也用得好，艾斯曼在高尔夫球场从沙坑里把球捡起来扔出去，一个动作就交代了性格。</p>
+<h3 class="marker">要打折扣的地方</h3>
+<p>主角是事后被证明对了的人。看空而爆仓、看得太早而撑不下去的人几乎不出现。书把“少数清醒者”写得很鲜明，容易让人以为跟大众反着来就是本事。刘易斯自己提到巴里和投资人的撕扯，时间只要再长一点，结局可能完全不同。</p>
+<p>对监管、货币政策、房利美房地美、借款人自己的行为着墨很少。艾斯曼说借款人撒谎是因为有人要他们撒谎，书基本接受这个立场，读者可以当作一种有力的看法，而非定论。人物的内心和对话主要来自事后访谈，记忆难免修饰。</p>
+<p>另外这个中译本个别数字和句子读着别扭，例如后文把转给纳税人的风险金额写作超过1亿美元，和前后文的量级对不上，引用时最好核对英文原版。</p>
+<p>还有一处值得留意。书名让人觉得空头是英雄，作者其实留了余地。空头的赌注让机器得到了更多可复制的材料，文尼自己就承认他们在喂养怪兽，只是他们并不喜欢这样想。赚钱的人没有阻止任何事，记者和监管者那里也没有结果。把他们当作预言家可以，当作救火的人就过了。书末列出的账更刺眼：看对的人发了财，看错的赵文、许布勒和各大公司首席执行官，也大多带着钱离场。</p>
+<h3 class="marker">值得带走的东西</h3>
+<p>读完可以带走几条很实用的习惯。一是问清楚对面是谁、他靠什么赚钱。二是看到一个评级或结论时，问给出它的人有没有看过底层。三是正确和赚钱之间隔着时间和资金，巴里几乎死在这段路上。四是赢了也未必快乐，丹尼和本在胜利时刻想的是银行里的钱还安不安全。</p>
+<p>只想读故事，前四章加第六章就很精彩；想理解危机机制，第六章和第九章不能跳。</p>
+<p class="closing-quote">最值钱的那个问题很朴素：这只债券里面到底装着什么。书里肯去看的人，少得出奇。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据何正云中译本（中信出版社，2011年）正文整理。书前推荐语和推荐序未纳入内容概述。</p><p>2. 书中数字照录中译本，个别处译文与前后文不一致，未与英文原版对勘。</p><p>3. 人物对话与内心来自作者的事后采访，解读者未另行核实。第四部分是解读者的判断。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《大空头》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%A4%A7%E7%A9%BA%E5%A4%B4#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
