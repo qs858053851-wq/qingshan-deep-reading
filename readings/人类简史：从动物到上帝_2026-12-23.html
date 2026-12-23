@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人类简史 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   人类简史：从动物到上帝";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E4%BA%BA%E7%B1%BB%E7%AE%80%E5%8F%B2%EF%BC%9A%E4%BB%8E%E5%8A%A8%E7%89%A9%E5%88%B0%E4%B8%8A%E5%B8%9D#catalogue" title="把《人类简史：从动物到上帝》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+
+<div class="cover">
+  <div>
+    <div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div>
+    <div class="cover-title">人类简史</div>
+    <p class="cover-sub">从动物到上帝。智人靠共同相信的故事走出非洲，又靠农业、金钱、帝国、宗教和科学资本主义把世界连成一体。力量越来越大之后，作者把问题转向幸福，也转向智人会不会被自己改造掉。</p>
+  </div>
+  <div class="cover-meta">
+    <p><strong>著者</strong>[以色列]尤瓦尔·赫拉利</p>
+    <p><strong>译者与版本</strong>林俊宏译，中信出版社，2014年11月第1版，ISBN 978-7-5086-4735-7</p>
+    <p><strong>坐标</strong>从约7万年前的认知革命写到21世纪的生物工程与人工智能</p>
+    <p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23 修订</p>
+  </div>
+</div>
+
+<div class="toc">
+  <h2>目 录</h2>
+  <div class="toc-list">
+    <a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">沿着认知革命、农业革命、全球融合、科学革命和工业革命，把全书二十章的主线讲顺。</span></a>
+    <a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者真正追问的是力量从哪里来，以及力量增长为什么没有自动带来幸福。</span></a>
+    <a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">标致公司、农业陷阱和金钱信任，三处最能看出“共同想象”怎样变成现实力量。</span></a>
+    <a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 追问这本书</span><span class="toc-desc">五个追问，分别落到制度、农业、科学、幸福和智人未来。</span></a>
+  </div>
+</div>
+
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<div class="lead">全书用三次革命搭起主线。认知革命让智人学会共同想象，农业革命把人群锁进更大的秩序，科学革命再把无知、帝国和资本接在一起。最后两章把问题从力量转向幸福，再转向智人会不会被自己改造掉。</div>
+<div class="primer">
+<p>三十秒版本。智人原本只是非洲的一种普通动物。七万年前，智人开始相信共同的虚构故事，于是能和大量陌生人合作。农业、金钱、帝国、宗教和科学资本主义把这种合作推向全球。作者最后追问，力量增长是否等于幸福增长，拥有造神能力的智人又会把自己带向何处。</p>
+<p>读法。先顺着三次革命读，再放慢读第十九章和第二十章。书中不少史前史与人类学判断是作者的综合，适合带着问题读，不宜当作单一学科的定论。</p>
+</div>
+<table class="cast">
+<tr><th>概念</th><th>白话解释</th></tr>
+<tr><td>认知革命</td><td>约七万年前，智人开始用语言编织共同相信的故事。</td></tr>
+<tr><td>互为主体性</td><td>许多人共同相信，某样东西便能在现实中生效。</td></tr>
+<tr><td>农业革命</td><td>约一万二千年前，人类开始大规模驯化动植物。</td></tr>
+<tr><td>奢侈生活的陷阱</td><td>为省力做出的改变，最后把生活锁得更紧。</td></tr>
+<tr><td>科学革命</td><td>约五百年前，承认无知并系统观察、计算、改造世界。</td></tr>
+<tr><td>资本主义</td><td>把未来增长预期变成今天的信贷与投资。</td></tr>
+</table>
+<h3 class="marker">认知革命：陌生人为什么能一起做事</h3>
+<p>七万年前以前，智人并不比其他人属动物强多少。大约十万年前，智人曾经向北进入地中海东部，撞上尼安德特人的地盘，最后又退了出去。到大约七万年前，智人第二次走出非洲，情况才发生变化。考古学家在这段时间里看到了船、油灯、弓箭、缝衣针，也看到了珠宝、宗教和商业的痕迹。</p>
+<p>作者把这次变化叫作认知革命。关键在语言。黑猩猩也能发出警报，但只能告诉同伴附近有狮子。智人的语言还能谈论祖先、神灵、部落守护神，甚至谈论完全不存在的东西。更重要的是，许多人可以一起相信同一个故事。书里用<span class="anchor">编织出种种共同的虚构故事</span>来形容这种能力。故事一旦被共同承认，陌生人就有了合作的理由。</p>
+<p>标致公司是全书最清楚的例子。20万名员工多半互不相识，却能在同一年制造150多万辆汽车。作者追问，标致公司究竟在哪里。工厂、机器、员工和股东加起来，都不等于公司本身。它存在于法律、账本和人们的共同承认之中。远古部落的狮人雕像和现代公司的狮子商标，在这里接上了同一条线。</p>
+<p>采集社会也常被浪漫化。作者提醒读者，狩猎采集者并不是每天都在草原上悠闲散步。他们要面对猛兽、疾病、意外和部落冲突，婴儿死亡率也不低。但他们的食物来源更杂，活动范围更大，社会等级更少。考古证据只能看到骨骼、工具和遗址，无法直接告诉后人采集者是否更快乐。作者把这个疑问留到第十九章，避免把史前生活写成简单的黄金时代。</p>
+<h3 class="marker">农业革命：小麦怎样驯化人</h3>
+<p>大约公元前9500年到公元前8500年，人类开始在土耳其东南部、伊朗西部和地中海东部驯化植物和动物。小麦、山羊、豌豆、小扁豆、橄榄、马和葡萄先后进入人的生活。到了今天，人类食物热量仍有九成以上来自祖先在这一时期驯化的少数作物。农业让人口增加，也让定居、村落和更大的合作网络成为可能。</p>
+<p>作者却把这场变化称为“史上最大骗局”。采集者每天面对多种食物，农民却把大部分时间压在一小块土地上。除草、浇水、防虫、储粮，每一项都需要持续劳动。人口增加以后，退回采集生活更难。书里说，农业革命让更多的人以更糟的状况活下去。这里的“骗局”没有幕后的设局者，它指的是无数小选择累积出来的结果。</p>
+<p>作者把这种结果叫作<span class="anchor">奢侈生活的陷阱</span>。最初只是想让日子轻松一点，后来却发现新的生活方式已经变成唯一能维持人口的选择。农业社会还会造出更大的想象秩序。公元前18世纪的《汉谟拉比法典》把人分成上等人、平民和奴隶，1776年的《独立宣言》一边说人人生而平等，一边保留奴隶制和性别等级。秩序一旦写成文字、配上官吏和军队，就会显得像自然规律。</p>
+<h3 class="marker">金钱、帝国与宗教：陌生人怎样合成一个世界</h3>
+<p>农业社会扩大以后，人类需要更细的规则，也需要能把陌生人连起来的力量。作者挑了三种。金钱让互不相识的人可以交易，帝国用征服、法律和道路把不同族群放进一个政治框架，宗教则把脆弱的社会秩序说成来自超人类的权威。</p>
+<p>金钱的力量来自信任。贝壳、金币、纸币和今天的电子数字，本身都不能吃、不能穿。人们接受它们，是因为相信别人也会接受。书里有一句很准确的话，<span class="anchor">金钱正是有史以来最普遍也最有效的互信系统</span>。这背后有国王的税收、商人的网络、法律的强制，也有无数普通人的日常使用。金钱把不同宗教、语言和族群的人放进了同一张交易网。</p>
+<p>帝国的手段更硬。它用战争、税赋和官僚制度把许多地方并在一起，也在客观上留下道路、文字、法律和跨地域的精英文化。宗教解决的是另一个问题。社会秩序越庞大，越需要让人相信它不是某个人的临时安排。作者说，宗教给这些脆弱架构提供了超人类的合法性。金钱、帝国和宗教就这样把局部小世界一步步缝成更大的世界。</p>
+<h3 class="marker">科学革命：承认无知之后</h3>
+<p>大约五百年前，欧洲出现了一种新的知识态度。作者把它概括成三个变化。现代科学愿意承认自己的无知，愿意用观察和数学来获得新知，还希望把知识变成改造世界的能力。拉丁文里的“ignoramus”意思是“我们不知道”，它成了现代科学的一个起点。</p>
+<p>科学很快和帝国、资本走到一起。英国皇家学会为了观测金星凌日，派人前往塔希提岛。天文学家、植物学家、画家和水手同船出发，船长是库克。这样的远征既测量天体，也绘制海岸、采集标本、记录当地人和土地。科学给帝国提供地图和知识，帝国给科学提供船只、资金和保护。两者一起把未知地区变成了可测量、可占领、可开发的对象。</p>
+<p>资本补上了钱这一环。过去的经济增长很慢，人们多半相信财富总量有限。现代资本主义开始相信未来会增长，于是银行愿意把今天的钱借给明天的生产。书里用面包店和建筑承包商的故事解释信贷怎样创造购买力。信贷带来投资，投资带来增长，增长又让更多人愿意相信未来。科学、帝国和资本主义由此形成一条互相供血的链条。</p>
+<h3 class="marker">工业革命：能源、市场与不断革命</h3>
+<p>工业革命解决了能量转换的问题。人类过去会用火、风和水，却很难把一种能量稳定地变成另一种能量。蒸汽机、煤炭、电力和石油让生产不再完全依赖人力、畜力和天气。工厂、铁路、轮船和城市把原料、商品和人口拉到一起，经济开始持续增长。</p>
+<p>工业革命也改造了日常生活。作者用“一场永远的革命”来形容现代社会。家庭、国家、市场、消费主义和民族主义都在不断调整。市场鼓励人把更多时间投入工作，再把挣来的钱花在消费上。民族主义让人把素不相识的同国人当成共同体。两者都在用共同想象组织陌生人。</p>
+<p>这里的“永远”不是指每天都发生剧变。它说的是现代社会不再给秩序留下一个稳定的终点。农业社会的许多人以为祖辈怎样生活，自己就该怎样生活。工业社会以后，技术、职业、家庭形式和价值观念不断变化。人必须不断学习新规则，也不断被新的故事重新定义。</p>
+<p>代价落在生态上。书里给出一组对比。全球大约有70亿人，家禽家畜总重量约7亿吨，大型野生动物总重量不到1亿吨。人类已经占据地球的大部分资源。作者认为，生态危机比资源枯竭更确定。能源和原料可以通过技术找到替代，物种和栖息地一旦消失，却很难恢复。</p>
+<h3 class="marker">幸福与智人末日：力量之后的问题</h3>
+<p>书写到最后，作者突然把问题转回来。人类在过去五百年里积累了前所未有的财富、能源和力量，可是我们真的更快乐了吗。历史学家很少认真研究这个问题，政治纲领却都声称自己能带来幸福。作者提醒读者，财富、寿命、健康和战争减少都是真实变化，但幸福并不只由这些指标决定。</p>
+<p>幸福研究给出的结果并不整齐。收入和健康会影响幸福感，但影响会递减。人的期待会随着条件提高，社会比较也会改变满足感。作者还提出，人的意义感常常来自共同相信的故事。民族、宗教、家庭和事业都能给生命提供方向，也可能把人绑进更大的冲突。</p>
+<p>书里还谈到佛教对幸福的看法。佛教认为，人追逐感受，感受又带来新的渴望，渴望得不到满足就产生痛苦。作者没有要求读者接受宗教答案。他借这个例子说明，幸福问题不只是“拥有多少”，还涉及人怎样看待欲望本身。</p>
+<p>最后一章把目光转向未来。作者列出三条改造生命的路径，生物工程、仿生工程和无机生命工程。基因编辑可以改变身体，机器可以接入身体，人工智能可以在非有机载体上运行。作者把追求长生和改造人类比作“吉尔伽美什计划”和“弗兰肯斯坦博士”的结合。如果智人真的被改造成另一种存在，那么被终结的将是智人这个物种，而未必是世界末日。</p>
+</div>
+
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">作者表面在讲十万年历史，实际反复追问两个问题。智人凭什么从普通动物变成地球主人，力量增长又为什么没有自动带来幸福。</div>
+<h3 class="marker">力量从哪里来</h3>
+<p>作者的答案从共同想象开始。单个智人的体力并不占优，智力也不是一开始就遥遥领先。智人真正的优势在于能把大量陌生人组织起来。语言让人类可以谈论不存在的事物，共同相信的故事则让陌生人拥有同一套规则、目标和身份。国家、金钱、公司、宗教和法律都建立在这种共同承认之上。</p>
+<p>这种能力在农业革命以后被放大了。农业让人口变多，定居让人和土地绑在一起，文字和官僚制度让大规模管理成为可能。帝国用征服把不同族群放进同一个政治框架，金钱用交易把不同信仰的人放进同一个市场，宗教用神圣叙事给秩序提供合法性。每一次扩张都让合作规模变大，也让个人更难退出。</p>
+<h3 class="marker">科学为什么改变了速度</h3>
+<p>作者认为，现代科学和古代知识体系最大的差别在态度。古代知识往往宣称自己已经掌握终极答案，现代科学却愿意承认无知，并把观察、数学和实验变成持续修正的方法。承认无知以后，未知地区、未知物种和未知能源都变成了可以研究、投资和占领的对象。</p>
+<p>科学革命还需要两个伙伴。帝国提供船、军队、地图和远方土地，资本主义提供信贷、公司和利润预期。科学给帝国和资本提供新知识，帝国和资本把知识变成航线、种植园、工厂和武器。作者用库克的航行说明这一点。一次天文观测变成了跨洋考察，也变成了帝国扩张的一部分。</p>
+<p>作者也没有把历史写成一条必然通向今天的直线。第十三章提醒读者，历史充满岔路。罗马帝国曾经有多种宗教选择，最后走向基督教并不是唯一可能。历史一旦发生，回头看总觉得顺理成章，这就是“马后炮的谬误”。理解这一点，才能明白作者为什么既讲大趋势，又拒绝给历史安上一个固定目的。</p>
+<h3 class="marker">力量为什么不等于幸福</h3>
+<p>作者没有否认现代生活的改善。过去五百年里，人口增加，人均产值提高，能源消耗增加，传染病和暴力的致死率下降。问题在于，这些变化能不能直接换算成幸福。作者引用心理学和幸福研究，提醒读者，人的期待会随着条件提高，社会比较会不断重置“够了”的标准。</p>
+<p>共同想象还会塑造欲望。消费主义告诉人，买更多东西会更快乐。民族主义告诉人，为共同体牺牲是光荣的。浪漫主义告诉人，跟着内心的感觉走。作者说，人以为自己在听从内心，其实内心早已被外部故事训练过。历史发展的方向也未必有深意。历史是二级混沌系统，人的预测会改变人的行动，所以历史无法像天气那样被准确预测。</p>
+<p>作者明说，历史学不负责预言未来。市场和政治都会因为人的预测而改变，谁也无法把明天的价格和政权安排算准。这个限制也说明，书中对未来的判断更像风险提示，并非先知式预言。读者可以把作者对过去的解释和他对未来的猜测分开看。</p>
+<h3 class="marker">作者真正担心的事</h3>
+<p>书写到未来，作者的担心从人怎样获得力量，转向人有没有能力控制力量。生物工程、仿生工程和无机生命工程正在把自然选择改造成智慧设计。人类可能延长寿命，也可能制造出比人更强的智能。作者把这种冲动比作吉尔伽美什计划和弗兰肯斯坦博士的结合，因为它同时包含长生和越界的愿望。</p>
+<p>这里有一个读出来的判断。作者并不认为技术本身必然带来灾难。他担心的是，技术改变了人的身体和欲望以后，人还能不能回答<span class="anchor">我们人类究竟想要什么</span>。如果答案仍然由市场、国家和旧故事代替，那么力量越大，方向越可能失控。这个判断比单纯的反技术警告更深，也更接近全书最后留下的问题。</p>
+</div>
+
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">三处细节最能看出作者的办法。他先给出一个看似日常的例子，再把读者带到制度、历史和未来。</div>
+<h3 class="marker">标致公司究竟在哪里</h3>
+<p>书里最值得反复看的，是标致公司的例子。作者先摆出一家真实企业。它有20万名员工，工厂分布在许多国家，一年能制造150多万辆汽车。接着他问，标致公司究竟存在于哪里。把全世界的标致汽车都压成废铁，公司不会消失。把工厂和办公室全部毁掉，公司仍能借钱、雇人、重新生产。把股东和经理全部换掉，公司也还在。</p>
+<p>作者写道，“就算全世界所有的标致汽车同时被回收打成废铁，标致公司也不会消失。”这句话看起来像脑筋急转弯，实际在拆解一个很深的制度事实。公司不等于工厂、机器、员工或股东的总和。它是一套由法律承认、由账本记录、由人们共同相信的虚构身份。只要法院、银行和足够多的人继续承认它，它就能拥有财产、签合同、借债和起诉。</p>
+<p>这个例子把全书的核心概念落到了地上。人类能共同相信一样并不存在于物理世界的东西，然后让它在现实中发挥作用。国家、货币、法律、人权和宗教都采用同一种办法。它们的力量来自共同承认，也来自维护承认的暴力、教育和日常习惯。作者用标致公司说明，虚构并不等于无用，虚构可以创造真实后果。</p>
+<h3 class="marker">农业为什么成了陷阱</h3>
+<p>第二个细节是“奢侈生活的陷阱”。作者不把农业写成某个统治者强迫农民种地的故事。他说，转变是缓慢发生的。采集者可能只是在营地旁边种了一点小麦，收成不错，就多留了一段时间。人口增加以后，孩子更多，需要更多粮食，于是又得开垦更多地。几百年过去，人们发现自己已经离不开农田。</p>
+<p>作者用一句很短的话下判断，“农业革命就是一个陷阱。”这句话容易被误读。书里没有说某个人设计了骗局，也没有说农业让所有人都比采集者更痛苦。作者比较的是两种尺度。从物种繁衍看，农业让智人的数量大幅增加。从个体生活看，农民要承担更单调的劳动、更差的饮食和更多的疾病。两种尺度经常互相冲突。</p>
+<p>陷阱的意思在这里。每一步改变都能带来眼前的好处，所有小选择加在一起，却把人锁进一个更难退出的系统。人口已经增加，土地已经开垦，社会已经分层，想回到采集生活几乎不可能。作者把这个逻辑一路推到现代。新技术最初让人省力，后来却变成新的竞争底线。人为了不被淘汰，只能继续加速。</p>
+<h3 class="marker">金钱为什么能跨越敌意</h3>
+<p>第三个细节是金钱。作者先问，为什么一张纸、一枚金币或一串银行数字能换来粮食、土地和劳动。答案不在金属或纸张本身，而在共同相信。一个人愿意收下贝壳，是因为相信别人也会收。别人愿意收，是因为国王收税、商人交易、邻居也在用。信任一层层接起来，货币才有了购买力。</p>
+<p>书里写道，“金钱正是有史以来最普遍也最有效的互信系统。”这句话把金钱从经济学概念拉回了人类合作。不同宗教、语言和族群的人可能互相敌视，却常常愿意接受同一种货币。货币不需要所有人喜欢对方，只需要所有人相信对方会继续收钱。它是陌生人之间最容易建立的共同规则。</p>
+<p>作者也写出金钱的冷酷。货币会把价值从人和关系里抽出来，让一切都可以交换。它扩大了交易范围，也削弱了共同体内部的约束。金钱能够跨越宗教和国界，因为它不要求人共享信仰，只要求人共享一种计算方式。这个细节解释了智人为什么能建立如此庞大的市场，也解释了市场为什么总在改写人的生活。</p>
+</div>
+
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>追问这本书</h1>
+<div class="lead">把书合上以后，五个问题仍然值得追问。它们分别落在制度、农业、科学、幸福和智人的未来。</div>
+<h3 class="marker">如果国家和公司都是虚构的，为什么它们能逼着人服从</h3>
+<p>因为它们并非某一个人的幻觉，它们依赖许多人共同承认的秩序。一个人不相信美元，美元仍然能买东西。一个人拒绝交税，国家仍然能派出税务人员、法院和警察。虚构故事一旦和文字、官僚、财产权、军队和学校绑在一起，就会拥有现实力量。推翻它也很难，必须让足够多的人同时改信另一套秩序。这里的脆弱和强大是一体两面。共同承认可以在一夕之间改变，维持承认却需要持续的教育、暴力和利益分配。</p>
+<h3 class="marker">农业革命让更多人活下来，作者为什么还把它叫作骗局</h3>
+<p>因为他把物种繁衍和个体幸福分开算。农业让智人的数量从几百万增加到几亿，也让农民承担更单调的劳动、更差的营养和更多的疾病。作者用“骗局”强调结果和初衷的落差。人最初只是想多一点食物，最后却被人口和土地锁住。这个判断有边界。它不能证明每一个农民都比每一个采集者更痛苦，也不能证明农业没有带来文字、城市和技术。它只提醒读者，群体成功不等于个人过得好。</p>
+<h3 class="marker">科学革命为什么和帝国、资本主义走得这么近</h3>
+<p>因为三者能互相供给。科学需要资金、船只、仪器和远方材料，帝国需要地图、测量、医学和武器，资本主义需要新技术、新市场和新的利润来源。库克船队既观测金星凌日，也绘制海岸、采集标本、记录土地。科学知识让帝国更容易进入未知地区，帝国的扩张又把新发现带回欧洲。资本主义则把未来的收益变成今天的投资。作者举的是欧洲的案例，读者不能把它推成科学必然服务于帝国。科学也能批判帝国，只是现代早期的主要航线确实由三者共同铺成。</p>
+<h3 class="marker">财富和寿命都提高了，为什么作者说幸福没有同步提高</h3>
+<p>因为幸福不只由绝对条件决定。收入增加会提高生活安全感，却会很快变成新的比较起点。邻居换了车，朋友买了房，人的“够了”就会移动。作者还指出，人的欲望会被共同故事塑造。消费主义教人把购物当成满足，民族主义教人把共同体当成骄傲，浪漫主义教人把感觉当成真心。人以为自己在追求内心的想要，实际上常常在追求外部故事教给我们的想要。这个判断有测量上的困难，幸福调查依赖自我报告，跨文化比较也不稳定。但作者的提醒仍然有力，GDP和寿命不能代替对生活的感受。</p>
+<h3 class="marker">基因编辑和人工智能真会让智人终结吗</h3>
+<p>作者写的是警告，不是确定的时间表。他列出三条路径，生物工程改变身体，仿生工程把机器接入身体，无机生命工程让智能脱离有机身体。三者都可能延长生命、增强能力，也可能改变人的欲望和身份。作者把这种冲动叫作“吉尔伽美什计划”，因为它想让人摆脱死亡。他担心的是，技术能力增长得很快，政治和伦理判断却跟不上。这个判断的边界在工程不确定性。基因编辑、脑机接口和通用人工智能都还有很长的路，不能把书里的设想当成已经发生的事实。它真正提出的问题是，如果人真的能改造自己，谁来决定改成什么样。</p>
+<div class="closing-quote"><p>能把陌生人组织起来的故事，也能决定我们想要什么。</p></div>
+<div class="facts-boundary">
+<p>版本依据。尤瓦尔·赫拉利著，林俊宏译，中信出版社2014年11月第1版，ISBN 978-7-5086-4735-7；所用电子文本正文约23.3万汉字。</p>
+<p>引文与概念。正文中的引语、数字和原书锚点均对照该书电子全文核验；认知革命、农业革命、科学革命、金钱、帝国、宗教和吉尔伽美什计划均按原书语境解释。</p>
+<p>史实边界。书中的史前年代、古人类学判断和幸福研究属于作者的综合叙述，学界存在不同意见；本篇没有把作者的历史概括改写成新的定论。</p>
+<p>解读边界。农业革命是骗局这一说法，是作者的评价性判断，不是阴谋论；对技术未来的讨论属于作者提出的风险判断，不能当作已经兑现的预言。</p>
+</div>
+</div>
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《人类简史：从动物到上帝》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E4%BA%BA%E7%B1%BB%E7%AE%80%E5%8F%B2%EF%BC%9A%E4%BB%8E%E5%8A%A8%E7%89%A9%E5%88%B0%E4%B8%8A%E5%B8%9D#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>
