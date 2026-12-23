@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>漫漫自由路 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%BC%AB%E6%BC%AB%E8%87%AA%E7%94%B1%E8%B7%AF%20%E6%9B%BC%E5%BE%B7%E6%8B%89%E8%87%AA%E4%BC%A0#catalogue" title="把《漫漫自由路 曼德拉自传》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">漫漫自由路</div><p class="cover-sub">一个乡村少年怎样走成一个国家的谈判者和总统</p></div>
+<div class="cover-meta"><p><strong>著者</strong>（南非）纳尔逊·曼德拉</p><p><strong>译本</strong>谭振学译　广西师范大学出版社2014年版</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从特兰斯凯的村庄到比勒陀利亚的就职典礼</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">自由是一种要替别人也争到的东西</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">割礼之后、罗本岛、谈判、投票日</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">一部由当事人写的历史</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">这是曼德拉的自传，从1918年出生写到1994年就任总统。全书十一部，前半讲一个人怎样被推进政治，中段是二十七年的牢狱，后段是谈判和大选。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　一个酋长之子逃婚到约翰内斯堡，当上律师，加入非洲人国民大会。非暴力抗争被镇压后，他组建武装，转入地下，被捕并判终身监禁。在狱中他坚持斗争，也主动打开同政府对话的门。出狱四年后，南非举行首次不分种族的大选。</p></div>
+<div class="primer"><p><strong>读法</strong>　第八、九部的监狱生活最好读。第十部的谈判最值得细看。前面的组织沿革人名很多，可以抓住曼德拉的每一次选择来读。</p></div>
+<h3 class="marker">乡村与王宫</h3>
+<p>曼德拉1918年出生在特兰斯凯的姆卫佐。父亲是酋长，因为拒绝应地方行政长官的召唤而被罢免，一家人搬到库努村。他在那里放牛、游泳、烤玉米，有一个他后来回望时称为自由的童年。</p>
+<p>父亲去世后，泰姆布摄政王收养了他。在王宫里，他看摄政王主持部落会议，让每个人把话说完，自己最后才总结。老酋长们讲白人到来之前的故事，这是他最早接触的另一种历史。</p>
+<p>他受了割礼，进教会学校，又进了福特黑尔大学。摄政王替他和自己的儿子安排了婚事，两个年轻人卖掉摄政王的两头牛当路费，逃往约翰内斯堡。</p>
+<p>童年并非与政治无关，只是那时他认不出来。村里的成年男人大多在矿上做工，土地不归自己。在福特黑尔，老师避开种族压迫不谈，教会学校教学生感恩政府。他原来的理想是做王室参事，或者在土著事务部门当个翻译。</p>
+<p>路上的经历很快改变了他的设想。黑人出远门要带通行证和许可文件，搭白人老太太的车只能坐后排。进城第一夜，他睡在佣人房的地板上，仍然兴奋得觉得像躺在羽毛褥子上。</p>
+<h3 class="marker">在约翰内斯堡变成另一个人</h3>
+<p>他先在金矿当保安，很快因为撒谎被赶走。后来进了一家白人律师事务所做见习职员。喝茶要用另备的杯子，白人秘书当着客人的面支使他去买洗发水。黑人在这座城市里的处境，他是一件一件经历的。</p>
+<p>瓦尔特·西苏陆、高尔·瑞德贝这些人带他走进政治。他自己说得很清楚，没有某个顿悟的时刻，是无数次轻慢和愤怒一点点把他推过去的。</p>
+<p>1944年，他和莱彼德、塔博等人成立非国大青年团，主张黑人自立的非洲民族主义。那时他对白人充满不满，对共产党人也很警惕。</p>
+<p>城市同时给了他知识和刺痛。他住过亚历山大的贫民区，没有电，几户人共用一个水龙头。一位来访的王后笑他听不懂塞索托语，问他将来怎么当领导人。他由此认定各族非洲人首先是同一种人。</p>
+<p>在威特沃特斯兰德大学读法律时，他是法律系唯一的非洲学生。有同学见他坐到身边就挪走，教授认为非洲人不适合当律师。同一所学校里，他又结识了斯洛沃、弗斯特、费希尔等终身朋友。</p>
+<h3 class="marker">种族隔离与反抗运动</h3>
+<p>1948年国民党上台，把种族隔离变成一整套法律，从通婚、居住到身份登记无所不包。塔博当时说，“现在我们明确了谁是我们的敌人和我们将采取什么立场。”</p>
+<p>非国大从请愿转向群众行动。1952年的反抗运动里，志愿者故意进入白人专用区域，排队坐牢。曼德拉任志愿者统帅。运动没有废除任何一条恶法，会员却增至十万，坐牢成了一种光荣。</p>
+<p>随后是一连串禁令。他不能开会，不能同时和两个以上的人谈话，连儿子的生日聚会也参加不了。同一时期，他开办了自己的律师事务所，又和塔博合伙。白天替穷人打官司，晚上秘密开会。</p>
+<p>反抗运动也让他认识到组织的弱点。行动没能深入农村，拖得太久，势头一落就难以收场。他受命起草一套地下组织方案，以街道为最小单位，万一非国大被取缔还能运转。方案设计得细，真正落实的地方很少。</p>
+<p>索菲亚顿的强制搬迁是另一场教训。台上喊着要从尸体上跨过去，政府照样推平了社区。他逐渐怀疑，在一个不让你合法说话的国家里，只靠抗议能走多远。</p>
+<p>那些年他的生活分成两条线，一条是组织工作，一条是养家。非国大几乎没有专职干部，他要在律师业务的缝隙里开会、写文件。当地律师协会想把他除名，法官驳回了申请，认为他有权为政治信念抗争。他还每周几个晚上带儿子去练拳击。</p>
+<h3 class="marker">叛国审判</h3>
+<p>1956年12月，警察在清晨敲门，一百五十六人以叛国罪被捕。审判拖了四年多。其间他和第一任妻子艾韦琳离婚，娶了温妮。温妮很快也走上街头，因为抗议妇女通行证法而入狱。</p>
+<p>1960年沙佩维尔惨案，警察向示威人群开枪。政府宣布紧急状态，取缔非国大和泛非主义者大会。1961年3月，法庭判全部被告无罪。曼德拉没有回家，当天就开始了地下生活。</p>
+<p>审判期间，法庭成了难得的聚会场所。一百多名各族被告被关在一起，白天讲课唱歌，各省领导人第一次长时间相处。政府本想一网打尽，结果帮他们开了一次大会。</p>
+<p>宣判无罪之后，他对法律的看法并没有变乐观。他写道，法官在这一次超越了偏见，可政府吸取的教训是以后只用靠得住的法官。后来的隔离关押和刑讯果然成了常事。</p>
+<h3 class="marker">拿起武器</h3>
+<p>罢工遭到大军压境，他认为非暴力这一章该翻过去了。非国大默许他组建民族长矛军。他们在几种暴力方式里选了破坏设施，理由是尽量不伤人，给日后的种族和解留余地。</p>
+<p>他化装成司机和仆人四处活动，得了黑色海绿花的绰号。1962年他秘密出国，走访非洲多国和伦敦，在埃塞俄比亚接受军事训练。回国不久，1962年8月就在纳塔尔的公路上被捕，判刑五年。</p>
+<p>1963年警方突袭利沃尼亚农场，搜出一份游击战计划。曼德拉和同志们一起受审，面对的是死刑。他们决定即使判死刑也不上诉。1964年6月，法官判处终身监禁。</p>
+<p>被捕后，他起初被单独关押。没有书，没有纸，灯整天亮着，他说宁愿挨打。为了有人做伴，他甚至准备放弃先前争来的长裤。这一段是全书里少见的示弱。</p>
+<p>利沃尼亚审判上，对手手里的文件很多，指认他的是一名倒戈的地区指挥。他承认有过武装计划，坚持那份游击战方案尚未批准。律师告诉他死刑很可能下来，他准备好了在法庭上说，他愿意为这项事业去死。</p>
+<p>转入地下时，他住过利沃尼亚农场，化名扮作看房子的佣人，给装修工人端茶。工人嫌他动作慢，呼来喝去。出国期间他发现许多非洲领导人对非国大同白人、印度人和共产党人的联合心存疑虑，回国后主张让非国大显得更独立。有些同志并不同意。</p>
+<h3 class="marker">罗本岛</h3>
+<p>四十六岁的曼德拉成了466号囚犯。牢房三步走到头，黑人只发短裤，每天砸石子，后来到石灰石料场挖石头。石灰反射的强光伤眼睛，他们争取墨镜用了差不多三年。</p>
+<p>斗争缩小到裤子、饭食、眼镜、读书和称呼上。曼德拉认为这些同样是反对种族歧视。囚犯们偷传报纸，在料场里讲课辩论，让监狱变成一所学校。</p>
+<p>代价同样具体。1968年母亲去世，他不被允许送葬。第二年长子泰姆比死于车祸，请求又被拒绝。温妮被单独关押，后来又被流放到偏远小镇。女儿津泽从三岁后多年见不到他。</p>
+<p>岛上并非只有团结。非国大、泛非主义者大会和其他组织在同一道墙里竞争新来的人。有人批评他只和科萨人说话，这句话让他难受很久，之后特意去同别的族群的人多交往。最高组织机关里也专门留了轮换的位置。</p>
+<p>他坚持读书和锻炼，还争取到菜园和一些体育活动。圣诞节排演希腊悲剧，他扮演国王克瑞翁。这些细节让人看到，长期囚禁里保住心智靠的是日复一日的小安排。</p>
+<h3 class="marker">与敌人对话</h3>
+<p>1976年索韦托学生暴动之后，新一代政治犯来到岛上，外面的斗争重新升温。1982年，曼德拉等人被转到开普敦的波尔斯穆尔监狱。政府提出有条件释放，他拒绝拿原则换自由。</p>
+<p>1985年以后，他做了一个冒险的决定，瞒着同志先同司法部长接触。他认为武装斗争和镇压僵持下去，只会双方血流成河。总要有人先走一步。</p>
+<p>此后几年是漫长的秘密会谈。他见了总统博塔，1989年底又见了继任的德克勒克。1990年2月2日，德克勒克宣布解除对非国大等组织的禁令。2月11日，曼德拉走出监狱。</p>
+<p>在波尔斯穆尔，他同几位老同志被和其他人隔开，条件好了许多，他在楼顶用油桶种菜。后来又单独搬进维克多·维尔斯特监狱的一座小别墅，部长送来葡萄酒。他清楚这仍是一个镀了金的笼子。</p>
+<p>德克勒克起初宣布第二天就放人，曼德拉要求推迟一周，好让组织做准备，并坚持自己从监狱大门走出去。一个囚犯要求多待几天，当局催他快走，他自己也觉出其中的讽刺。</p>
+<p>1986年政府宣布全国紧急状态，局面看上去最不适合谈判。他偏在这时给监狱管理局长写信要求见面，理由是最让人灰心的时候常常也是转机。最早的提问集中在三件事上，何时停止武装斗争，他能否代表组织，少数族群的权利怎样保障。</p>
+<p>在给博塔的备忘录里，他拒绝把放弃暴力、同共产党决裂、放弃多数统治当作谈判的前提。见到德克勒克后，他当面反对所谓团体权利，认为那是把隔离从后门请回来。对方表示可以修改。</p>
+<h3 class="marker">从出狱到总统</h3>
+<p>出狱并不是终点。暴力冲突加剧，博伊帕通发生屠杀，谈判几度中断。1992年4月，他宣布与温妮分手。1993年4月，民族长矛军参谋长克里斯·哈尼遇刺，国家走到内战边缘。</p>
+<p>那一晚出面在电台安抚全国的，是还没有任何官职的曼德拉。双方最终同意先组成五年联合政府，定下选举日。1993年他和德克勒克一同获得诺贝尔和平奖。</p>
+<p>投票前几个月最难的是让各方都进场。白人右翼要另立国家，因卡塔自由党抵制，班图斯坦政府各有打算。非国大在纳塔尔的工作人员被杀，约翰内斯堡市中心枪战造成几十人死亡。他在让步的同时坚持投票日期不能动。</p>
+<p>1994年4月27日，他在纳塔尔投下平生第一张选票。非国大得票62.6%。5月10日他宣誓就任总统。书写到这里，他说前面还有更多的山要爬。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">曼德拉想说的话并不复杂。自由要连同责任一起接过来，而且必须是所有人的自由，包括压迫过你的人。</p>
+<h3 class="marker">自由是慢慢长出来的</h3>
+<p>书的结尾回望了这条线。小时候他要的是在外面过夜、读想读的书这类自由。长大后要的是谋生和成家的尊严。后来发现身边每个人都没有自由，自己的那点自由也就不算数。</p>
+<p>进了监狱，范围再扩一层。他说自己渐渐想通，剥夺别人自由的人同样关在偏见的铁窗后面，“被压迫者和压迫者同样都被剥夺了人性”。和解在他那里因此有逻辑基础，并非只是宽宏大量。</p>
+<h3 class="marker">原则和策略分开</h3>
+<p>书里反复出现一个区分。非种族主义、多数统治、人的尊严是原则，不能换。非暴力还是武装、抵制还是参加、要不要谈判，是策略，看哪样能让事业更强。</p>
+<p>他年轻时主张排除共产党人，后来成了联盟的辩护者。主张非暴力，后来组建军队。领导军队，后来又第一个敲谈判的门。每次转弯他都讲出当时的理由，也承认反抗运动拖得太久、一些判断错了。</p>
+<h3 class="marker">尊严要在小事上守</h3>
+<p>被禁止时他写过，法规本身就是监狱，压迫者会潜进人心里。所以他对付的办法是不让对方划定自己的边界。第三次禁令下来，他的态度是“我决不会画地为牢”。</p>
+<p>岛上的长裤之争、称呼之争，外人看来琐碎。他认为人在最小的事上退让，就会习惯被当作仆人。坚持这些，也是让看守学会把囚犯当人。</p>
+<h3 class="marker">领导是走在后面，也要敢走在前面</h3>
+<p>摄政王把领导比作牧羊人，让灵活的羊走在前头，自己在后面照看。曼德拉一生记着这个比喻，开会时先听后说。</p>
+<p>可在最关键的时候他恰好反过来。同政府接触时，他没有先征得同志同意，因为一旦提出来就会被否决。做成之后他再去解释和说服。书里没有把这说成可以随便套用的办法，它的前提是他从未用接触换个人好处。</p>
+<h3 class="marker">敌人是制度，人可以改变</h3>
+<p>书里的看守并不一律凶恶。格雷戈里说话和气，司沃特为他做饭并和他互练语言。叛国案的法官虽然是国民党一系，最终判了无罪。他从这些人身上得出信心，仇恨是学来的，善意也能被唤出来。</p>
+<p>这个信念支撑了谈判。对面的人如果永远不可能改变，坐下来就毫无意义。他要做的是给对方留一条能走下来的路，同时一步不让地守住一人一票。</p>
+<h3 class="marker">监狱里也能继续斗争</h3>
+<p>他不接受一种看法，认为坐牢期间只能等外面的形势变化。同样被关押的索布克韦认为国家变了监狱才会变。曼德拉认为眼前唯一能斗的地方就是这里。</p>
+<p>岛上多年的请愿、怠工、绝食和打官司，改善了条件，也让组织保持了活力。新来的年轻人发现，老一代并没有认输。</p>
+<h3 class="marker">宽容要有对象，也要有条件</h3>
+<p>和解在书中从来不是单方面示好。民族长矛军的存在、国内的群众行动和国际制裁，是对方愿意坐下来的原因。曼德拉伸手的同时，没有解散自己的力量，也没有放弃一人一票。</p>
+<p>大选前他对支持者说得很直白，别指望投完票就开上奔驰，要自己干活。他对白人说国家需要他们留下。两边都不讨好的话，他照样说。</p>
+<h3 class="marker">代价没有被美化</h3>
+<p>最后几页，他坦白家庭为他的事业付出了可怕的代价，或许太高了。母亲不理解他的选择，孩子问他为什么不能在家，他答不上来。</p>
+<p>作者把这笔账留在书里，读者由此看到，所谓献身从来是替别人也做了决定。这让全书的自由二字多了一层重量。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<h3 class="marker">两头牛换一张车票</h3>
+<p>逃婚这一段像小说。两个青年卖掉摄政王的牛，车站经理早被打过招呼不卖票。换一个站上车，到昆斯敦办旅行文件，行政长官一个电话打过去，摄政王恰好就在对面办公室里。</p>
+<p>曼德拉还用刚学的一点法律替自己辩解，逃过了逮捕。最后搭一位白人老太太的车进城，夜里第一次看见成片的灯光。</p>
+<p>好看之处在于它一点也不英雄。他撒谎、卖别人的牛、骗熟人。后来那个讲原则的人，起点是一个任性又紧张的年轻人。书没有替他遮掩。</p>
+<h3 class="marker">石料场上的半车石子</h3>
+<p>刚上岛时，狱警让他们一周装半车碎石，做到了又加到四分之三车，再加到一整车。囚犯们悄悄商量，下一周把速度放慢一半。</p>
+<p>这是他们在岛上的第一次怠工。没有口号，没有对抗的场面，只是一起慢下来。另一处，身体单薄的凯西推不动独轮车，狱警等着看笑话，曼德拉起身教他保持平衡。</p>
+<p>两件小事把监狱里的政治写透了。压迫靠的是让人一个个出丑、一点点加码。抵抗靠的是彼此看顾和步调一致。</p>
+<h3 class="marker">和看守学语言</h3>
+<p>在小别墅里，看守司沃特每天给他做饭。两人约定一个讲英语，一个用南非荷兰语回答，各练自己最差的那门。司沃特还笑他只认一种很便宜的甜酒，坚持买两瓶让客人挑，客人果然选了干的那瓶。</p>
+<p>全书写到这里忽然轻松起来。坐了二十多年牢的人和曾在石料场故意颠簸开车的看守，在厨房里争谁该洗盘子。和解在签协议之前，先以这样的方式发生过。</p>
+<h3 class="marker">不肯脱口袋里的手</h3>
+<p>紧急状态下重新被捕时，警察局长训斥他双手插兜站着。他偏不拿出来，回敬说给饭吃也许会屈尊放下。那时所有人已经饿了大半天。</p>
+<p>下午三点送来一桶半干的玉米饭，没有餐具，大家没洗手就捞着吃。前一刻的傲气和后一刻的狼吞虎咽放在一起，写得诚实。</p>
+<h3 class="marker">温妮上火车的早晨</h3>
+<p>温妮决定参加妇女抗议通行证的行动。曼德拉告诉她被捕会丢掉工作，家里靠她的收入，她还怀着身孕。说完之后第二天一早，他为她做早饭，开车送她去车站。</p>
+<p>近两千名妇女被捕，监狱装不下。丈夫们和非国大想尽快保释，妇女组织的领导人回答这是女人们的事。他只好折中，两周后把人全部保出来。</p>
+<h3 class="marker">泰姆比的死讯</h3>
+<p>1969年7月，一封只有一句话的电报告诉他，长子车祸身亡。他回牢房躺下，没有去吃晚饭。瓦尔特进来，跪在床前握住他的手。</p>
+<p>书里写道，“在这种情况下，一个人无法对另一个人说什么。”全书很少抒情，这一段尤其克制。紧接着他回忆儿子小时候穿着父亲的旧衣服，说父亲不在时他会照顾家里。</p>
+<h3 class="marker">一百八十米外的人群</h3>
+<p>出狱那天，他以为门口最多几十个人，结果是成千上万。一个电视台话筒伸过来，他吓得退一步，以为是坐牢期间发明的新武器。</p>
+<p>到了开普敦，汽车陷在人海里一个多小时，司机吓得开车就跑。上了阳台要念讲稿，又发现眼镜忘在监狱里，只好借温妮的戴。一个历史时刻被写得手忙脚乱，反而可信。</p>
+<h3 class="marker">电视辩论后的握手</h3>
+<p>大选前十天，他同德克勒克在电视上辩论。他攻得很猛，指责国民党煽动种族仇恨。到快结束时，他觉得自己对未来的联合政府伙伴过于无情，于是当场伸手握住对方。</p>
+<p>这个动作既真诚也精明。选战要赢，赢了之后还要一起治国，对手的支持者也要安心。他几乎在同一分钟里完成了两件事。</p>
+<h3 class="marker">排队的那一天</h3>
+<p>投票日的描写很朴素。乡镇尘土路上排起长队，等了半辈子的老年妇女说第一次觉得自己像人。曼德拉在非国大第一任主席杜比的墓旁投票，媒体记者问他选谁，他说为这事苦恼了一上午。</p>
+<p>他还说松了一口气，因为非国大没有拿到三分之二。否则别人会说宪法是一个党的宪法。一个胜利者为自己赢得不够多而高兴，这是全书里很见分量的一笔。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p>这本书值得读，首先因为它让人看到一个人怎样改变主意。很多传记把主人公写成一开始就正确。这里的曼德拉有过排外情绪，低估过对手，也高估过自己人。他的可贵在于每次都回到事实上重新判断。</p>
+<p>它也是一本关于领导方法的书。听完所有人再说话，必要时一个人先走到前面，走出去之后回来说服大家。这几件事看似矛盾，书里给出了各自适用的场合。</p>
+<p>读的时候要记得，这是当事人写的历史。泛非主义者大会、因卡塔等对手的形象出自非国大领袖之笔。长矛军的爆炸造成平民死伤，作者表达了震惊，同时认为这是武装斗争的必然结果，这个说法可以争论。</p>
+<p>温妮的部分也要留心。书里把她写成坚强的伴侣，对她后来卷入的绑架致死案，作者表示相信她无辜，而法庭认定她有罪。丈夫的情感和事实判断在这里分不太开。</p>
+<p>对今天的普通读者，最实用的一点也许是那种长期主义。处境完全不由自己时，仍然有可以做主的事，比如锻炼身体、读书、把话说清楚、不把对手当成一块铁板。二十七年就是这样一天天过下来的。</p>
+<p>如果和其他政治人物回忆录比较，这本书少见的地方在于文字平实。大段是起床时间、牢房尺寸、伙食和谈话经过。正因为细节具体，结尾那几页关于自由的话才立得住，不像口号。</p>
+<p>篇幅长，组织沿革的章节读起来偏慢。时间不够的话，可以先读第一、二部，再读第八至十一部，足够看清这个人怎样长成、怎样被考验、怎样收场。中间几部留到想弄明白非国大为何走向武装时再补。</p>
+<p class="closing-quote">走出监狱的那个人，带出来的是一套可以和昔日敌人一起生活的办法。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本文依据谭振学译、广西师范大学出版社2014年9月第3版改写，引文均按该版原文核对。</p><p>2. 阅读范围方面，原书约四十五万字，本文对十一部逐部做了分段选读（各部开头、若干中段、结尾），并检索读了利沃尼亚判决、与德克勒克会谈、大选与就职等关键段落，未逐页通读。</p><p>3. 书中事件为作者本人视角的回忆，涉及其他党派和个人的评价，本文未用第三方资料逐一查证。</p><p>4. 个别译名与数字按中译本照录。关于温妮案件的叙述仅依书中所写。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《漫漫自由路 曼德拉自传》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%BC%AB%E6%BC%AB%E8%87%AA%E7%94%B1%E8%B7%AF%20%E6%9B%BC%E5%BE%B7%E6%8B%89%E8%87%AA%E4%BC%A0#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
