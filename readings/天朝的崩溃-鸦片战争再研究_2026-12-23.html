@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>天朝的崩溃 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   天朝的崩溃";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%A4%A9%E6%9C%9D%E7%9A%84%E5%B4%A9%E6%BA%83-%E9%B8%A6%E7%89%87%E6%88%98%E4%BA%89%E5%86%8D%E7%A0%94%E7%A9%B6#catalogue" title="把《天朝的崩溃-鸦片战争再研究》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">天朝的崩溃</div><p class="cover-sub">鸦片战争为什么败，败了以后为什么没有醒</p></div>
+<div class="cover-meta"><p><strong>著者</strong>茅海建</p><p><strong>版本</strong>生活·读书·新知三联书店</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从琦善是不是卖国贼问起</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">一场必败的仗和一个不肯醒的朝廷</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">一段捷报、一份照会和一个黄昏</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">被哪里说服，对哪里存疑</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">作者从一个流传很久的问题入手，琦善到底是不是卖国贼。由这一问，他把清朝的军队、决策、将帅和条约一样样查过去，讲完从禁烟到订约这场战争，最后问战败之后中国学到了什么。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　清军的武器和调兵落后一个时代，朝廷连英国在哪里都说不清。道光帝忽剿忽抚，前线大臣靠谎报过关。打了两年签下南京条约，又在不知利害中送出关税权和司法权。战后朝野照旧过日子。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合想知道这场战争究竟怎么打、又愿意放下忠奸成见的人。先读绪论和第一章，再读第八章，回头按兴趣读各场战役。</p></div>
+<table class="cast"><tr><th>人物</th><th>身份</th><th>在书里做了什么</th></tr><tr><td>道光帝</td><td>清朝皇帝</td><td>一切决定出自他手，忽剿忽抚</td></tr><tr><td>林则徐</td><td>钦差大臣、两广总督</td><td>主持禁烟，后来被奉为神话</td></tr><tr><td>琦善</td><td>直隶总督、钦差大臣</td><td>主持广东谈判，被定为卖国贼</td></tr><tr><td>伊里布</td><td>两江总督</td><td>在浙江停战，后来参与议和</td></tr><tr><td>奕山</td><td>靖逆将军、道光帝的侄辈</td><td>广州战败，向皇帝报胜仗</td></tr><tr><td>裕谦</td><td>两江总督</td><td>最坚决的主战大臣，镇海兵败自杀</td></tr><tr><td>耆英</td><td>钦差大臣、宗室</td><td>签南京条约和以后几个条约</td></tr><tr><td>义律、璞鼎查</td><td>英国前后两任全权代表</td><td>一个边打边谈，一个打到南京</td></tr></table>
+<h3 class="marker">从一个卖国贼问起</h3>
+<p>书里的绪论叫作由琦善卖国而想到的。流传的说法里，琦善是头号奸臣，罪名有四条，带头主张弛禁鸦片，趁机打击林则徐，广东开战时不派援兵，私自割让香港。作者查清宫档案，对照英方文件，一条条核下来，结论是“有关琦善卖国的四项罪名，无一可以成立。”琦善主张妥协是真的，可妥协本来出自道光帝的决定。</p>
+<p>几条罪名里，弛禁一说查不到琦善的言论，他赞成严禁，在天津查烟缴获之多，只排在广东后面。说他打击林则徐，查下来惩办林则徐本是道光帝的决定，官修史料把一份照会放错了位置，后人才以为是琦善先提的。</p>
+<p>作者对琦善并无好感，认为他只是天朝中一个不懂世界的官员。他要问的是，卖国这顶帽子为什么戴得这么牢。忠奸分明的写法让皇帝不必担责任，也让旧制度不必担责任。只要罢掉奸臣、重用忠臣，仗就能打赢，别的什么都不用改。</p>
+<p>全书要回答的问题在这里摆出来，“在当时的情况下，中国能否取得鸦片战争的胜利？”如果必败，许多人的功过就得重新估量。</p>
+<h3 class="marker">两支不在一个时代的军队</h3>
+<p>清军的火器仿自明代引进的西洋样式，型制上落后两百多年。清军鸟枪射程约一百米，每分钟放一两发，英军的新式步枪能打三百米。作者折算说，“<span class="anchor">一支布伦士威克枪，可顶五支兵丁鸟枪</span>。”有的鸟枪用了一百六十六年还没换。火炮铁质差，容易炸裂，许多连瞄准器具都没有。打了两年，清军没有击沉过英军一艘军舰或轮船。</p>
+<p>人数看上去是清军的长处。全国八旗和绿营约八十万，英国远征军起初七千，最多两万。可绿营分散在数不清的关卡哨所里，吴淞一营的兵分驻几十处。军队平时干的是抓贼、押解、看仓库，作者说它的基本职责是“防民为主，内卫为主”。</p>
+<p>调兵靠两条腿和车船，邻省援军要走三四十天，隔三省要两个多月。英军的蒸汽船从孟买到澳门只用二十五天，打哪里、什么时候打都由他们定。军官吃空额、收陋规，林则徐私下对人说，广东水师的收入几乎全来自鸦片走私的陋规。</p>
+<p>军官和士兵也撑不起一场硬仗。兵饷低，许多士兵另找营生，打仗前军营里常常缺人。军官靠武科举和行伍出身，考的是拉硬弓、舞大刀，同火器作战没什么关系。曾国藩后来痛骂各级军官丧尽天良。作者给清军的总评是两个字，腐败。</p>
+<h3 class="marker">一场谁也没料到的仗</h3>
+<p>1838年，鸿胪寺卿黄爵滋建议把吸鸦片的人处死。各地督抚复奏，多数主张从海口查禁。接着天津查获大批烟土，皇室里也发现有人吸食，道光帝派林则徐去广东。林则徐封锁外国商馆，逼英国人交出鸦片，在虎门销毁两百三十多万斤。</p>
+<p>虎门的烟还没销完，战争已经在路上。缴烟时，英国代表义律让鸦片商把货交给他，再由他交给中国。这样一来，销掉的东西成了英国政府的财产，反走私变成两国官员之间的事。林则徐没有看出来，作者说这是他犯下的第一个错误。当年秋天，英国内阁就决定出兵。</p>
+<p>道光帝给林则徐的要求，是断绝鸦片来源，同时不许惹出战端。作者认为这两件事不能两全，“道光帝的这一训令本来就是一个悖论，任何人都无法执行。”林则徐后来的悲剧，根子在这里。</p>
+<p>林则徐认定英国人“内实惟怯”，零星开来的军舰是义律私下请的。1840年6月远征军开到，没打广州，直扑舟山。他那份报平安的奏折到北京时，定海已经丢了十二天。作者在这里连写几个短句，“战争到来了！”“前方主帅没有发出战争警报！”</p>
+<p>林则徐比当时任何官员都肯找外国书报看，可他仍在天朝的框子里理解对手，还相信英军腿脚裹得紧，“屈伸皆所不便”，上了岸不会打仗。他在广东的布置靠岸上炮台，背后几乎不设防。作者说“<span class="anchor">林则徐不是神</span>。”</p>
+<h3 class="marker">剿了又抚，抚了又剿</h3>
+<p>定海开战那天，英舰的炮只用九分钟就打掉了港里的战船和岸炮。知县姚怀祥投水自尽。消息传到北京的次序却是颠倒的，道光帝先看到广东的捷报，后看到舟山失守，忙了二十天调兵，并不知道对方为何而来。</p>
+<p>开战前姚怀祥登上英舰交涉，对英军司令说，“你们把战争施加于民众身上，而不是我们这些从未伤害过你们的人。”这句话只留在英方记录里。英国人带来给清朝宰相的信，福建和浙江的官员也不敢收，因为照规矩地方官不许接外国文书。</p>
+<p>8月，英国外相的照会在天津递交。原文要求赔偿和纠正，中文译本写成了“<span class="anchor">求讨皇帝昭雪伸冤</span>”。道光帝当作外藩上门告状，两天之内由剿转抚，派琦善去广东查办，林则徐成了替罪的人。浙江那边，伊里布原要渡海收复定海，看出打不过，同英方谈成停战，拖着不打。</p>
+<p>广州谈判里，琦善手里没有什么可让的权。英方的要求远超他的想象，他一点点加赔款，从五百万元加到六百万元，割地却不敢答应。1841年1月英军打下虎门口的沙角、大角，道光帝下旨“朕志已定，断无游移。”琦善明知打不赢，仍抗旨继续谈。义律单方面宣布谈成了初步协定，其中有割让香港。广东巡抚参琦善私许香港，他被革职锁拿。</p>
+<h3 class="marker">虎门的两道门</h3>
+<p>水师提督关天培花几年工夫在虎门修出三重门户，最外面的沙角、大角只管发信号，中间的横档一线才是火力所在。整套设计防的是军舰硬闯。1月7日，英军战舰轰正面，陆军从背后抄上山，副将陈连升战死。关天培就在三四公里外，看着这支部队被吃掉。</p>
+<p>2月下旬英军攻横档。清军在这一线有八千多兵勇、三百多门炮，却没有守下横档岛。英军先占小岛架起野战炮，居高轰击。上横档岛乱起来，一些将领驾小船逃走，“愤怒的士兵们不是向英军，而是向逃将们开了第一炮。”关天培带二十几个人死在炮台上。仗打完了，军事上的教训没有人总结，道光帝把失守归到琦善的品行上。</p>
+<h3 class="marker">广州的胜仗是写出来的</h3>
+<p>道光帝认定琦善是吓破了胆，新派去的将帅只能胜，连败也不许说。老将杨芳赶到广州，发现无计可施，私下同意恢复通商，又把一次打退英军小船的事报成大胜。道光帝批得热烈，说“客兵不满三千，危城立保无虞”，称功劳全在杨芳。私家记载说他购置马桶来对付英军大炮，作者认为这法子用没用上还不能证实。</p>
+<p>道光帝的侄辈奕山接着到任。他一路走得很慢，随从浩荡，五十七天才到广东。林则徐给他出了六条主意，也扭转不了局面。1841年5月他夜里放火船偷袭，没有成效。几天后英军占了城北高地，广州挂起白旗，奕山答应撤兵出城、交六百万元赎城费。</p>
+<p>奏到北京，这笔钱说成垫还行商欠款，英军成了向城上脱帽行礼、乞求通商的一方。道光帝回话“朕谅汝等不得已之苦衷”。奕山还保举了五百多人升官领赏。</p>
+<p>同一时候，城北三元里的乡民因英军开棺掠物起来围攻。作者核对英方记录，英军死亡五到七人，斩杀敌军主帅的传说都不可靠。他肯定乡民的勇气，也指出这是保卫自家的战斗，当时多数百姓并没有卫国的意识。</p>
+<h3 class="marker">厦门、定海、镇海、浙东</h3>
+<p>1841年8月，新任全权代表璞鼎查带兵北上。闽浙总督颜伯焘花半年在厦门筑起一道花岗岩石壁，长约1.6公里，自认固若金汤。开战当天下午，英军从石壁侧后登陆，阵地就丢了。颜伯焘同属下“同声一哭”，当夜撤走。道光帝见对方有陆路提督的名号，才知道英军也会在陆地打仗。</p>
+<p>颜伯焘为布防向朝廷要到一百五十万两军费。他的炮安在固定的炮洞里，不能左右转动，敌舰绕开正面就打不着。</p>
+<p>定海三位总兵战死，流传的说法是血战六昼夜、敌军几万。作者比对中英记录，英军不过四五千人，同守军相差不多，真正的仗只打了一天。九天后镇海陷落，钦差大臣裕谦跳进水池，抢救出城后死在路上。浙江提督余步云后来被斩。裕谦生前剥下俘虏的皮筋做马缰，摆出有进无退的架势，想断掉部下的退路，照样挡不住。</p>
+<p>1842年3月，扬威将军奕经反攻浙东。他在苏州停留两个月，手下人四处索要钱财。他求签问吉凶，挑了年月日时都带寅字的时辰开战，战前还让幕僚比赛写告捷文书。真正投入进攻的不过几千人，对外号称十几万。反攻不到四个小时就垮了，奕经连夜退到杭州。</p>
+<h3 class="marker">打到南京</h3>
+<p>浙江巡抚刘韵珂是第一个把打不下去说透的人。1842年3月他上奏列出十件可虑的事，清军锐气丧尽，援兵赶不到，英军并非不善陆战，军费撑不住，内地还怕民变。道光帝看后派宗室耆英和获过罪的伊里布南下。作者估算清廷的军费约两千五百万两，远超英国远征军的花费。</p>
+<p>和谈不成，英军转入长江。5月乍浦陷落，许多旗人全家自尽。吴淞一战老提督陈化成战死，两江总督牛鉴逃走。镇江守城的是副都统海龄和一千六百名八旗兵，家眷祖坟都在城里，抵抗最激烈，英军在这里死了三十九人。作者由此认为，士兵意识到家和国的利益一致时，才肯在民族战争里拼命。</p>
+<p>英舰开到南京江面。清方代表拖延搪塞，到英军扬言天亮开炮的前夜，一口气答应了全部条件。8月29日，条约在英舰上签字。道光帝随后批道“朕惟自恨自愧，何至事机一至如此？”这道认可的谕旨到南京时，约已经签了九天。</p>
+<h3 class="marker">条约签完，事情才开始</h3>
+<p>南京条约割香港、赔两千一百万元、开五口通商。作者认为它是苛刻的不平等条约，其中的通商条款则很难只用平等与否来衡量。当时官员最受不了的，是英国女王同大清皇帝并列书写。</p>
+<p>更大的损失在后面。签约后第三天，耆英主动发照会要求补充约定，其中一项请英方自己处置英国人的案子。道光帝同时在催他“永绝后患”，上下都没看出利害。一年后的虎门条约和附件里，清朝丢掉了自定关税、审判英国人、限制军舰进港几项权利，还给了英国最惠国待遇。</p>
+<p>美国和法国接着来。美国使节扬言进京，耆英用签约换他不去。法国使节带着八艘军舰，耆英又奏请对天主教弛禁。两国同样拿到好处，后来比利时、瑞典这些没开一炮的国家也一一分到。</p>
+<h3 class="marker">战后什么也没有发生</h3>
+<p>第八章逐个点当事人的名，看他们战后做了什么。琦善几起几落，官复原职。林则徐从新疆回来，做到云贵总督，没有提出军事改革。道光帝只认一个错，“用人不明”。北京的茶馆酒肆贴出“免谈时事”。</p>
+<p>知识界里魏源编成《海国图志》，提出“师夷长技以制夷”，徐继畲写了《瀛环志略》，他们在当时很孤单，书传到日本倒受重视。1845年俄国政府回赠清廷八百多册书和地图，理藩院译出书名就收了起来。作者在全书末尾发问，中国同西方的差距，比一百五十年前大了还是小了。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书重讲一场战争，追问的是一个难堪的问题。败局早已注定，为什么败了还醒不过来。</p>
+<h3 class="marker">先把忠奸放下</h3>
+<p>过去讲鸦片战争，最好懂的版本是好人抵抗、坏人投降。这个版本让人痛快，也让人放心。既然输在几个奸臣手里，换上忠臣就行，朝廷的制度、军队和看世界的眼光都不用动。作者一开头就拆这个版本，因为它挡住了最该问的话。</p>
+<p>他拆得很彻底。虎门失守与琦善撤防无关，琦善其实在增兵。三元里的战果被放大了许多倍。林则徐事后说自己早就料到英军要打，同他战前的奏折对不上。镇海之败也不能全记在余步云头上，他被斩是按军律该有的处分。</p>
+<p>作者对抵抗的一方同样不留情面。他敬重关天培的死，也指出后人只顾称颂，他战法上的错误就没人肯说，别的将领照样再犯一遍。</p>
+<h3 class="marker">这一仗打不赢</h3>
+<p>第一章是全书的地基。武器、兵力、调兵、军官怎么选、军队平时干什么，一样样摆出来，胜负在开战前已经分清。后面各章等于逐场验证。关天培修炮台修得勤，颜伯焘舍得花钱，裕谦不怕死，镇江的八旗兵肯拼到底，结果都一样。</p>
+<p>作者在厦门一节写道，“<span class="anchor">问题的症结，在于近代化</span>。”这句话把责任从个人身上移开。换一个更忠更勇的人，撤几个坏官，整顿一番风纪，都对付不了工业和科学造出来的军队。他说得很直，对近代化的敌人，只能用近代化的手段取胜。</p>
+<h3 class="marker">决定出自一人，消息全靠奏折</h3>
+<p>打不赢是一回事，打得这样乱又是另一回事。清朝的决定全出自皇帝，军机大臣靠“多磕头，少说话”自保。道光帝资质平常，勤勉节俭，军机大臣遇事先揣摩他的心思。广州的公文到北京，平常要走三十多天，加急也要半个月以上，决定总比战场慢一两拍。</p>
+<p>他对敌人的无知，打到第三年才自己暴露出来。1842年5月，他下旨审问英国俘虏，问英国到中国要经过几国，问“该女主年甫二十二岁，何以推为一国之主？有无匹配？”又问俄罗斯是否同英国接壤。传教士为他高祖父康熙绘制的世界地图，当时就收在紫禁城的库房里。仗打了快两年，清朝的最高决策者才开始打听对手是谁。</p>
+<p>前线大臣因此学会两套话，对英国人让步，对皇帝报胜仗。杨芳、奕山、奕经都这样做，起初还算老实的伊里布，奏折也越写越虚。作者没有只责备他们，他认为容不得不同意见的体制和君主同样在催生谎言，也应当受批判。皇帝的权威越大，送到他眼前的真话越少。</p>
+<p>所谓主战派和主和派，书里也打破了。琦善、伊里布、杨芳、奕山、刘韵珂起先都喊过进剿。在战区负实际责任的人后来大多倾向议和，离战区远的人继续唱高调。改变他们的是亲眼见过的炮火。</p>
+<p>消息在路上也会走样。外国照会要经翻译和督抚的手，译成藩属告状的口气。按规矩，带冒犯字样的文书不能呈给皇帝，送到他眼前的东西已经被挑过、磨过。定海失守前，京城收到的是太平无事。开战以后，各地奏报到达的先后同事情发生的先后对不上，道光帝常常在为已经过时的局面下旨。</p>
+<p>更难办的是，没有人把了解敌人当正事。清朝把军事技术当机密收着，却很少去研究，以前造过的开花炮弹后来没人记得。林则徐组织翻译外国书报，这些内容当时没有多少人看重，他自己也不张扬。他受拥戴，靠的是同敌人势不两立的姿态。</p>
+<h3 class="marker">天朝这副眼镜</h3>
+<p>比军备更深的一层是观念。清朝认定自己居天下中央，对外只有藩属和蛮夷，没有平起平坐的国家。作者概括说，这套体制“使中国成为一个世界，而不是世界的一部分。”于是英国的照会被读成告状，停战被叫作抚，许多官员以为洋人离了茶叶和大黄就活不下去。</p>
+<p>这副眼镜战后也没摘下来。官员为女王同皇帝并列愤愤不平，对关税和司法权的丧失毫无感觉。耆英怕洋人同百姓闹出案子再引来战事，就把英国人的案子交给英国人自己管。他图的是省事，这项特权在中国延续了整整一百年。</p>
+<p>虎门条约、美国条约、法国条约一个接一个签下来，经手的人大多觉得办得很妥当。军机大臣复议美国条约，还特别称赞领事裁判权可以“杜民夷争端”。北欧小国照抄条约拿走同样的权利，道光帝朱批“所办甚是”。损害国家的文件是在皆大欢喜的气氛里写成的，这一层比战场上的失败更让人难受。</p>
+<h3 class="marker">道德上该打，政治上可以另选</h3>
+<p>到第八章，作者把自己逼到墙角。既然必败，清朝是否一开始就该投降，战场上死的人是否白死了。他的回答分两层，“对于列强的入侵，武力抵抗无疑是正确的；但这种抵抗注定要失败，另作选择也是明智的。”前一层讲道德，后一层讲政治，两层不能混用。</p>
+<p>他随即承认，当时自信是天朝的清朝不可能不打。血有没有白流，要看战后。日本在美国军舰面前没有抵抗就订了约，十几年后走上明治维新。清朝打了两年，死了许多人，战后一切照旧。作者认为最大的失败在这里。</p>
+<h3 class="marker">失败要拿来做什么</h3>
+<p>作者在开头说，历史学最基本的价值“就在于提供错误，即失败的教训。”他写这本书，是嫌过去对这场战争的讲法太让人兴奋，太少让人想事情。“一个沉思着的民族往往要比兴奋中的民族更有力量。”</p>
+<p>忠奸的讲法当时就有了。战后的私家记载把每一次败仗都归给某个奸臣，先是琦善，后来是伊里布、余步云、牛鉴、耆英，同时把希望放在林则徐、关天培身上。作者说，这些人看不出问题正出在他们津津乐道的天朝制度上。</p>
+<p>这套讲法在后来一百多年里反复出现。它的害处在于，每一代人都可以骂上一代的奸臣，却不必检查自己身上同样的东西。书里逼读者问的，是一个制度怎样让勇敢的人白白死去，让撒谎的人升官。</p>
+<h3 class="marker">常见的误读</h3>
+<p>有人读完以为这本书在替投降翻案。书里对琦善、伊里布、耆英都不客气。琦善的避战只是苟安，伊里布不肯把实情一次说透是为保全自己，耆英那份照会，作者称是他见过的中国近代史上最要命的外交文件。辨清事实，是为了让批评落在该落的地方。</p>
+<p>落点有两个。一个在制度和观念上，皇帝、军机大臣和督抚大体害着同一种病。一个在战后，有责任也有能力推动改变的人几乎都没有动。作者对林则徐也这样要求，认为一个有思想的政治家应当把民间的抗英情绪引向自强，林则徐没有做到。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处分别看一份捷报怎样编成，一份照会怎样送掉权利，还有作者在档案馆里的一个黄昏。</p>
+<h3 class="marker">城下的一出戏</h3>
+<p>1841年5月26日，广州城升起白旗。几天后奕山出奏，讲了这样一个场面，“城外夷人向城内招手，似有所言，当即差参将熊瑞升埤看视，见有夷目数人<span class="anchor">以手指天指心</span>。”翻译问明来意，说是要向大将军诉苦情。总兵喝斥对方，天朝大将军只知有战，接着“该夷目即免冠作礼，屏其左右，尽将兵仗投地，向城作礼。”</p>
+<p>这段话有动作，有对白，有转折。指天指心让皇帝看见对方的诚恳，总兵那一喝让皇帝看见自己人的威风。脱帽、弃械、行礼，把兵临城下的胜方写成了求情的人。求的又只是照旧通商、追还商欠，一点也不过分。作者评道，“如此丰富的想像力，真正愧煞戏剧家、小说家。”</p>
+<p>这份奏折的高明之处还在借口。英军明明占了城北高地，奕山说两边炮火太响，传话听不见，对方只好绕到城这边来求情。一个军事失利，被改写成通话不便。原先杨芳小心藏着的通商一事，这里大大方方端了出来，因为它已经包装成天朝的恩典。</p>
+<p>时间上也有安排。白旗升起那天，奕山先上了一道报捷的折子，道光帝连批“好极”“可喜”。到第二道折子才说英军占了城北，归咎于汉奸泅水登岸。两份接起来，皇帝看到的是先打了胜仗，后来怜悯对方苦情，开恩收场。</p>
+<p>把奏折和实情并排放，差别一眼可见。实情是城被围住、白旗升起、清军退到城外、官府付钱。奏折里是敌人脱帽求情，大将军代为转奏，皇帝开恩。作者说奕山“完全颠倒了历史舞台上的正反角色”。杨芳只敢瞒着答应通商，奕山连赎城的钱也改了名目。</p>
+<p>奕山敢这样编，是因为他写的正是道光帝想看的东西，恭顺、认错、只求做生意。广州的官员几乎人人从保举里得到好处，谁也不会去戳穿。皇帝要什么样的真相，下面就交什么样的真相。</p>
+<p>道光帝6月读到奏折，没有识破。他此前几个月一直催着大兵兜剿、活捉敌酋，到这时总算有了台阶，说对方既然脱帽行礼，也就不值得再计较。通商和垫还商欠两件事都批准了。一篇假话结束了一场真仗，写的人受赏，读的人安心，只有战场上的实情无处可去。</p>
+<h3 class="marker">照会里的第八项</h3>
+<p>南京条约签字后第三天，耆英给璞鼎查送去照会，提出十二项补充交涉。第八项讲英国人同中国百姓打官司怎么办。他引了乾隆、道光年间让外国人自行处置的旧例，接着写道，“应即明定章程，<span class="anchor">英商归英国自理</span>，内人由内地惩办，俾免衅端。”</p>
+<p>字面上这是公平分工，各管各的人。仔细看少了对应的一半。英国人在中国犯事归英国管，中国人在香港或英船上犯事，耆英并没有要求归中国审，只要求逃过去的罪犯交回来。作者拿更早的中俄条约对照，那里各审各的人是双向对等的。</p>
+<p>耆英的用意在最后四个字。开战之前就有英国水手打死村民、英方不肯交人的纠纷，他想把这类麻烦推给对方，从此少一个开战的由头。这是一个被打怕了的人的考虑。</p>
+<p>复照回来得很快。英方对无关紧要的几项表示同意，对治外法权一项表示欢迎，又顺势提出另订一份附约，由他起草。耆英主动发出的这份照会，给了对方再开一轮谈判的入口。后来到广州接着谈通商细则的伊里布，传给部下的心得是“洋务只可粗枝大叶去画，不必细针密缕去缝。”</p>
+<p>同一份照会的第九项，要求逃进英国船和兵营的中国罪犯交还官府。耆英以为这是在追讨权力，可这样一写，官府自己上英国船搜捕的权力也跟着放弃了。英国旗成了不法之徒的保护伞，十四年后的亚罗号事件就从这里来。作者的总评很重，说这份照会是“我所见到的中国近代史上最要命的外交文件。”</p>
+<p>刘韵珂同一时间在杭州也为通商口岸的华洋纠纷发愁，写信提出一串问题。可见耆英并非一时糊涂，当时用心办事的官员想的是同一件事，怎样不再惹出战端。没有人想到的是，一项权利让出去之后，要费多大的力气才收得回来。</p>
+<p>到虎门条约的附件里，这层意思写得更足，“其英人如何科罪，由英国议定章程、法律，发给管事官照办。”定什么罪、用什么法都交了出去。读这一处，天朝观念四个字就有了实感。官府管不了的人，交给他们自己的官去管，想来顺理成章。司法权属于国家主权，这个观念当时从皇帝到办事官员都没有。</p>
+<h3 class="marker">档案馆里天黑了</h3>
+<p>第五章末尾，作者本人忽然走了出来。他说研究这场战争，最困难的是清方史料几乎都盯着上层，身边的下层活动记得太少，“仅仅凭着上层的活动就能写出真实的历史？”后来他在第一历史档案馆找到两份奏折，整整抄了一天，讲的是一个叫鄂云的候补官员。</p>
+<p>鄂云穷得要靠旧同事接济路费。靠堂弟引见投到奕经手下以后，他招雇乡勇五百名，答应每人先给一千五百文，出发时只给了五百。向两处粮台领钱时他多报天数、虚报留用人数，作者按最宽的假设算，他至少吞下五千六百多两银子。随后他又声称自己捐出一万二千串钱，照章可以加衔补缺。</p>
+<p>那些雇来的勇没有像样的训练和编制，多数冲着定钱和口粮钱来，到军营二十多天就被派去攻宁波西门，反攻一败各自逃散。作者写道，“他们若不逃跑，又岂不白白送死？”这一问把一个常见的指责翻了过来。官方文书里的临阵脱逃者，算过鄂云的账以后，是一批被克扣、被驱赶的百姓。</p>
+<p>作者顺手记下一层意思，“越是如同鄂云这类人，调子唱得比谁都高，话说得比谁都好听。”他又交代，这事能露出来纯属偶然，是刘韵珂正好同奕经不和，才肯追查。如果两位大员相处融洽，多半就查无实据了。</p>
+<p>接着是这样几句，“天黑了，灯亮了，人们纷纷离去。我才发现已坐了很久，很久，也想了许多，许多……”</p>
+<p>全书考证密、语气硬，到这里忽然软下来。他没有发议论，只交代自己在想吏治同国运的关系。前面写的多是皇帝和将军，鄂云让人看见同一种风气在底层怎样运转，有人拿国难发财，有人为几百文钱送命。读到这里会跟着想，一架从上到下都说假话的机器，只换掉最上面几个人有多大用处。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">我的判断，和三个追问。</p>
+<p>这本书最让人信服的地方，是拿清廷档案和英方记录一条条对着读。定海血战六昼夜、三元里斩杀敌帅、林则徐早有预见，这些流传很久的说法经不起这样一对。第一章对清军的解剖尤其扎实，读过以后再看任何一场败仗，都很难只怪某个人胆小。</p>
+<p>我有两处保留。其一，书里提醒读者不能用今天的标准去判断当时的情势，到第八章又拿近代化这把尺子给当事人逐个打分。这把尺子本身有道理，可量在生于乾隆年间的人身上，有些要求超出了他们能知道的范围。</p>
+<p>其二，英国一方和民间一方写得薄。作者交代过重点在清王朝，所以英国为什么出兵、鸦片贸易怎样运转、沿海百姓怎样过这两年，都只点到为止。读完容易以为事情全由清廷的昏聩决定。想看另外半边，得另找书。</p>
+<h3 class="marker">说清朝必败，是替投降开脱吗</h3>
+<p>书里分得开。打不打得赢是事实判断，该不该抵抗是道德判断，怎样打、何时停是政治判断。承认第一条，并不取消对侵略者的指责，作者明说这些条约是列强强加给中国的。他反对的是把失败全推给几个人，好让大家不必改变。</p>
+<p>可也要看到，这个结论容易被拿去乱用。先认定打不赢，再说让步是明智的，这样的话放到任何时候都能讲。作者的论证靠的是一章章具体比较，炮能打多远，兵要走几天，消息几时到北京。离开这些比较，只剩一句必败，就成了另一种口号。</p>
+<p>读法上还有一层好处。作者常把自己拿不准的地方写明，道光帝对军机大臣说过什么无从查考，鄂云后来如何发落没有找到材料。读历史书时，看作者肯不肯写不知道，是判断他可不可信的一个办法。</p>
+<h3 class="marker">读完还敬不敬林则徐</h3>
+<p>照样可以敬，理由要换一换。他清廉，办事认真，肯搜集外国资料，这些书里都承认。他对敌情判断错了，战后也没有推动改革，书里同样照实写。一个人被奉成神话，他犯过的错后人就学不到了。我认为这本书把他还原成了一个人。</p>
+<h3 class="marker">它今天还能回答什么</h3>
+<p>下一场冲突该打还是该和，书里没有公式。它教人查三件事。自己对对方到底知道多少。坏消息能不能原样送到做决定的人面前。吃了亏以后，换掉的是几个人，还是让人一再犯错的那套东西。</p>
+<p>读法上，绪论、第一章、第二章谈林则徐敌情判断的一节和第八章最要紧。各场战役细节多、注释极密，第一次读可以只挑虎门和镇江。第七章讲条约，要慢读。适合对史料考证有耐心的人，想看英雄故事的人会难受。书成于1990年代中期，末尾说到香港回归时，那件事还没有发生。</p>
+<p class="closing-quote">前线的人知道打不过，做决定的人听不到，这场战争的许多难堪出在两者之间。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本篇依据生活·读书·新知三联书店2005年7月第二版的电子书，引文出自这个版本，脚注序号略去。</p><p>2. 电子书为扫描制作，个别字有误。战役数字和日期以书中文字为准，没有另查档案。</p><p>3. 书中所引奏折和英方材料，本篇依作者的引述。</p><p>4. 第四部分是解读者的判断。</p></div></div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《天朝的崩溃-鸦片战争再研究》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%A4%A9%E6%9C%9D%E7%9A%84%E5%B4%A9%E6%BA%83-%E9%B8%A6%E7%89%87%E6%88%98%E4%BA%89%E5%86%8D%E7%A0%94%E7%A9%B6#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>

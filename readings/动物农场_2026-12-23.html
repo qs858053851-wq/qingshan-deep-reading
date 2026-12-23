@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>动物农场 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   动物农场";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%8A%A8%E7%89%A9%E5%86%9C%E5%9C%BA#catalogue" title="把《动物农场》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">动物农场</div><p class="cover-sub">一场为了平等的造反，怎样养出新的主人</p></div>
+<div class="cover-meta"><p><strong>著者</strong>乔治·奥威尔</p><p><strong>译本</strong>上海译文出版社 荣如德译</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从老少校的梦到窗外的脸</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">反抗为什么会造出新的主人</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">梯子、山坡、大篷车和那扇窗</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">追问与判断</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">一群动物赶走了农场主，想过人人平等的日子。几年以后，管事的猪活成了人的样子。全书十章，讲的就是这条路怎样一步步走过来。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　老公猪老少校临终前号召动物反抗人类。动物们赶走农场主琼斯，写下七条戒律。两头领头的猪争权，拿破仑放狗赶走雪球，从此一人说了算。戒律被一条条改写，干活最卖力的老马拳击手被卖给屠马商，最后猪和人坐在一张牌桌上，旁观的动物已经分不清谁是谁。</p></div>
+<div class="primer"><p><strong>读法</strong>　这本书很薄，从头读就好。读的时候留意墙上那几条戒律和每次分到的口粮，它们的变化就是全书的骨架。</p></div>
+<table class="cast"><tr><th>角色</th><th>身份</th><th>在书里做了什么</th></tr><tr><td>老少校</td><td>老公猪</td><td>提出反抗的理想，起义前就死了</td></tr><tr><td>拿破仑</td><td>公猪</td><td>靠一群狗夺权，成为农场唯一的首领</td></tr><tr><td>雪球</td><td>公猪</td><td>能说会想，主张造风车，被赶走后成了一切坏事的替罪羊</td></tr><tr><td>吱嘎</td><td>小肥猪</td><td>拿破仑的传话人，专门把坏事说成好事</td></tr><tr><td>拳击手</td><td>拉车的公马</td><td>力气最大、最肯干，也最信任领导</td></tr><tr><td>紫苜蓿</td><td>母马</td><td>拳击手的同伴，隐约觉得不对，却说不清</td></tr><tr><td>本杰明</td><td>老驴</td><td>识字，看得明白，很少开口</td></tr></table>
+<h3 class="marker">一场深夜集会</h3>
+<p>庄园农场的主人琼斯喝多了酒，忘了把鸡舍边的小门关上。他屋里的灯一灭，牲口们便聚进大谷仓。召集大家的是老少校，一头很受敬重的老公猪。他做了一个奇怪的梦，又觉得自己活不了多久，想把一辈子想明白的事说给大家听。</p>
+<p>他的话很直接。动物一生劳累、挨饿，老了就被宰掉，原因在人。人不产奶，也不下蛋，却拿走了动物干出来的一切。他还点名告诉拳击手，等你的肌肉没了力气，琼斯就会把你卖给收老弱病马的贩子。这句话在当时像一个例子，读到第九章才知道分量。</p>
+<p>老少校同时立下告诫。赶走人以后，动物不能学人的样子，不住房子，不睡床，不穿衣服，不喝酒，不碰钱和买卖，更不能杀害同类。他又教大家唱一支叫《英格兰的生灵》的歌。大家一连唱了五遍，吵醒了琼斯。他朝黑暗里放了一枪，集会散了。</p>
+<h3 class="marker">起义与七条戒律</h3>
+<p>几天后老少校死了。三头猪把他的话整理成一套叫<span class="anchor">动物主义</span>的主张，夜里悄悄宣讲。听众的疑问很实在。爱打扮的白母马莫丽只关心以后还有没有方糖和缎带。乌鸦摩西则到处讲天上有座糖果山，动物死后可以去享福。</p>
+<p>起义来得比谁预想的都早。琼斯喝得烂醉回来倒头就睡，雇工们打野兔去了，到傍晚还没人喂牲口。饿急了的母牛用角顶开饲料棚的门，动物们一拥而上抢食。琼斯带人挥着鞭子赶来，本来怕事的牲口一齐反扑，把人全赶出了大门。</p>
+<p>胜利当天，它们烧掉鞭子和缰绳。第二天一早，它们进农场主的住宅看了一圈，决定把房子留作纪念馆，任何动物不得住进去。农场改名叫动物农场。猪已经学会了读写，把主张浓缩成<span class="anchor">七诫</span>，用白漆刷在谷仓的黑墙上。</p>
+<p>七条说的是，两条腿的是敌人，四条腿或长翅膀的是朋友，动物不可穿衣，不可睡床铺，不可饮酒，不可杀别的动物，一切动物平等。最后一条写作<span class="anchor">凡动物一律平等</span>。刷完墙，几头母牛等着挤奶。挤出的五桶奶，到傍晚就不见了。</p>
+<h3 class="marker">好日子和第一次例外</h3>
+<p>头一个夏天确实好。收割比琼斯在时快了两天，收成也是农场有过最多的。谁也不偷嘴，因为粮食是自己的。拳击手一个顶几个，还请公鸡每天提早叫醒他。遇到难处，他的回答永远是一句“我会更加努力工作”。</p>
+<p>猪不下地，只管指挥。识字班办起来了，可多数动物学不会几个字母，拳击手认到第四个就记不住了。绵羊连七诫都背不下来，雪球替它们压成一句“四条腿好，两条腿坏”，绵羊一叫起来就没完。拿破仑则把两条母狗刚生的九只小狗抱走，藏在阁楼上亲自管教。</p>
+<p>很快大家发现，牛奶每天掺进了猪食，苹果也归猪享用。吱嘎出来解释，说好多猪其实讨厌这些东西，可猪是脑力劳动者，不补一补就管不好农场，农场管不好，琼斯就要回来。没有谁希望琼斯回来，这件事就过去了。特权从这几桶奶开始。</p>
+<h3 class="marker">风车之争</h3>
+<p>十月，琼斯带着人打回来。雪球早研究过一本讲恺撒战役的旧书，指挥动物打赢了这场<span class="anchor">牛棚战役</span>，自己也受了伤。动物们给他授了勋章。这件事要记住，因为后来它会被整个倒过来讲。莫丽过不惯没有缎带的日子，跑去给人拉车，从此没人再提她。</p>
+<p>雪球和拿破仑处处不合。最大的分歧是风车。雪球画出图纸，说风车能发电，牲口棚会有电灯和电热器，每周只用干三天活。拿破仑对图纸撒了一泡尿，主张先抓粮食生产和防卫。</p>
+<p>表决那天，拿破仑只讲了三十秒。雪球讲得动听，眼看要赢。拿破仑突然发出一声高叫，九条已经长大的猛狗冲进谷仓，直扑雪球。雪球拼命钻过树篱的豁口，再也没有回来。原来当年抱走的小狗，等的就是这一天。</p>
+<p>拿破仑随即宣布取消星期天的辩论大会，以后大事由猪组成的小组决定，他本人主持。有几头年轻的猪想抗议，狗一低吼就闭了嘴。三个星期后，拿破仑又说风车要造。吱嘎解释说那本来就是拿破仑的主意，雪球偷了去，之前反对只是一种策略。</p>
+<h3 class="marker">墙上的字开始变</h3>
+<p>造风车要采石头，全靠牲口拖拽。春夏两季每周干六十个小时，星期天的活说是自愿，不来就扣一半口粮。拳击手起得更早，又给自己加了一句话，“拿破仑永远正确”。</p>
+<p>农场缺的东西多了，拿破仑开始同人做买卖，请了一个叫温珀的律师当中间人。接着猪搬进了农场主的屋子，睡到了床上。紫苜蓿记得戒律里不许睡床，请山羊慕莉尔念墙上的字，念出来的是“凡动物都不可睡床铺<span class="anchor">被单</span>”。紫苜蓿想不起原先有没有后半句，只好认了。</p>
+<p>十一月的一场大风把造到一半的风车吹倒了。拿破仑看了看废墟，宣布是雪球夜里潜进来毁的，判他死刑。从这时起，农场里丢了钥匙、堵了水沟，都算在雪球头上。</p>
+<h3 class="marker">清洗</h3>
+<p>冬天缺粮。拿破仑让人用沙子把快空的饲料箱填满，面上盖一层粮食，让温珀看见，好叫外面以为农场富足。为了换粮，他要母鸡交出鸡蛋。母鸡飞上椽子下蛋，蛋掉在地上摔碎。拿破仑停了她们的口粮，五天后母鸡投降，死了九只。</p>
+<p>开春，拿破仑把全场召到院子里。猛犬把抗议过的四头猪拖到他脚下，另有三条狗扑向拳击手，被拳击手踩住一条，拿破仑喝令放开。四头猪招认同雪球勾结，当场被咬断喉咙。领头护蛋的母鸡、一只鹅和几只羊接着认罪处死。脚边的尸体堆成一堆，这在起义以后从没有过。</p>
+<p>幸存的动物挤在小山坡上。紫苜蓿望着春天的田野，想起当初盼的是一个没有鞭子、强者护着弱者的农场。她说不出哪里出了错，只能唱那支《英格兰的生灵》。吱嘎赶来宣布，这首歌从今禁唱，理由是起义已经成功。几天后大家再看墙上第六条，发现后面写着“如果没有理由的话”。</p>
+<h3 class="marker">领袖、伪钞和威士忌</h3>
+<p>拿破仑有了一长串头衔，两星期才露一次面，出门时一只黑色小公鸡在前面开道。谷仓墙上对着七诫的地方，漆上了颂扬他的诗和他的画像。</p>
+<p>他在邻近两家农场主之间摇摆，要卖一批木材。今天说弗雷德里克残忍，明天又和他成交。对方付的五镑钞票是假的，紧接着带人打上门来，炸掉了刚造好的风车。动物们死伤很多才把人赶走，吱嘎把它叫作大胜。</p>
+<p>猪在宅子的酒窖里找到一箱威士忌。拿破仑喝得大醉，第二天以为自己要死了，下令饮酒者处死。酒醒之后，猪自己酿起酒来。某天夜里，吱嘎连同梯子和油漆桶摔倒在墙根下。过后大家发现，戒律写的是“凡动物都不可饮酒过量”。</p>
+<h3 class="marker">拳击手的下场</h3>
+<p>拳击手在那一仗里受了伤，仍盼着在退休前看见风车建成。农场早说过马到十二岁可以养老。他快满十二岁那年夏天，一个傍晚独自去拉石头时倒下，说是肺出了毛病。拿破仑说要送他去镇上的医院。</p>
+<p>来接他的是一辆大篷车。本杰明头一次失了常态，狂奔着喊大家看车身上的字，那上面写的是“屠马兼熬胶”的生意。紫苜蓿朝车里大喊，让拳击手快逃。车里传出蹄子踢板壁的声音，可他已经没有力气了，响声越来越弱。</p>
+<p>三天后，吱嘎宣布拳击手死在医院，临终还在称颂拿破仑。至于车上的字，他说兽医买了屠户的旧车，还没来得及重新刷漆。动物们听了松一口气。到了预定纪念他的那天，一辆送货马车给猪送来一个大板条箱。当晚屋里又唱又吵，传出话来，猪们不知从哪里弄到钱，又买了一箱威士忌。</p>
+<h3 class="marker">猪站起来了</h3>
+<p>许多年过去，亲历过起义的动物没剩几个。农场富了些，风车建起来磨面挣钱，当初说的电灯和暖气没人再提。猪和狗吃得很好，别的动物照旧挨饿，却仍为自己是动物农场的一员自豪。</p>
+<p>有一天，紫苜蓿惊叫起来。吱嘎用两条后腿走过院子，接着拿破仑也直立着走出来，手里拿着鞭子。绵羊早被训练好，齐声叫“四条腿好，两条腿更好”。紫苜蓿请本杰明去看墙，七诫全没了，只剩一条，“凡动物一律平等”，下面添着“<span class="anchor">但是有些动物比别的动物更加平等</span>”。</p>
+<p>人类邻居来做客。皮尔金顿举杯称赞这里干活多、吃得少，又打趣说你们有低等动物要对付，我们有下层阶级要摆平。拿破仑宣布农场恢复庄园农场的旧名。随后两边打起牌来，因为同时打出黑桃A吵翻了。窗外的动物从猪看到人，又从人看到猪，分不出来了。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书追问一件事。为了平等发起的反抗，怎么会造出新的主人，而受苦的那一方为什么一直没有拦住。</p>
+<h3 class="marker">敌人赶走以后</h3>
+<p>老少校把苦难的来源指给了人。这个判断有道理，琼斯确实懒、狠、贪。可它留下一个空当，好像人一走，问题就解决了。七诫防的是动物变得像人，却没有说谁来盯着守诫的情况，违反了又怎么办。</p>
+<p>起义第一天，农场就需要有人分料、排工、记账。识字的猪自然接过了这些事。奥威尔让权力从一件很正当的分工里长出来，猪起初确实在出力想办法。正因为开头合情合理，后面每一步才不容易叫停。</p>
+<h3 class="marker">第一个关口是那几桶奶</h3>
+<p>奥威尔在1946年给友人德怀特·麦克唐纳的信里说过，如果别的动物在猪扣下牛奶和苹果时就坚决不答应，事情本来不会坏下去。这提醒读者，转折发生得很早，远在恶狗出场以前。那时反对的代价最低，理由也最清楚。</p>
+<p>动物们放过了它，因为吱嘎把两个问题绑在一起。猪该不该多吃，被换成了你想不想让琼斯回来。前一个可以商量，后一个没人敢答想。这个换法在书里反复使用，每用一次，能讨论的事情就少一件。</p>
+<h3 class="marker">记忆靠不住</h3>
+<p>第二道防线本该是记忆。七诫写在墙上，原意是让谁都能对照。可多数动物不识字，对照要靠别人念。改动又总是很小，只添几个字。紫苜蓿每次都觉得哪里不对，每次又发现墙上写得清清楚楚，于是怀疑自己记错了。</p>
+<p>数字也一样。口粮少了，吱嘎念出一串产量，证明日子比琼斯时代好。动物们对旧日子的印象已经模糊，肚子虽饿，却拿不出可以比较的东西。没有自己能核对的记录，感受就敌不过别人报出的数字。</p>
+<h3 class="marker">老实人的忠诚</h3>
+<p>拳击手是全书最让人心疼的角色。他诚实、肯干、护着弱小，风车离了他根本建不起来。他也怀疑过，听说雪球从一开始就是内奸时，他说自己记得雪球在牛棚战役里打得很勇敢。可一听这是拿破仑的话，他立刻改口。</p>
+<p>他的两句口号，一句让他把所有困难都归到自己不够卖力，一句让他不再判断对错。两句合在一起，制度出了什么毛病，他都会用多干活来补。书让他死在自己最信任的人手里，是在说美德本身护不住人。</p>
+<h3 class="marker">话是怎样被掏空的</h3>
+<p>老少校教的歌曾经让全场激动得一遍遍重唱。清洗以后它被取缔，换上一支新歌，开头是“动物农场，动物农场”，唱的是护卫农场，不再提将来没有人压迫的那一天。动物们唱着觉得少了什么，但说不上来。能表达不满的那首歌没有了。</p>
+<p>口号走的是另一条路。绵羊最早喊的那句，把七条戒律缩成了八个字，好记，也省得动脑。后来每到有人想开口，羊群就齐声叫起来，讨论只好散掉。等到猪要直立走路，只需把末尾的“坏”换成“更好”，全场现成的嗓门就归了新主张。</p>
+<p>乌鸦摩西的归来也是一处暗笔。起义前猪费力驳斥他的糖果山，说那是骗人的。到了第九章，日子苦了，猪却容他住下，每天还给他啤酒。当初要打破的安慰，现在对管事者有用了，它能让挨饿的动物把指望放到死后。</p>
+<h3 class="marker">看得懂的人不说话</h3>
+<p>本杰明和拳击手正好相反。他识字，记性好，什么都不信。别人为风车争吵时，他认为有没有风车，日子都一样苦。这种看法听上去清醒，结果是他手里的本事从来没派上用场。</p>
+<p>直到老朋友被装上车，他才喊出车上的字，已经晚了。一种常见读法只把这本书当作对某个坏首领的控诉。书里其实把账分得更开，猪的贪婪、狗的暴力、羊的起哄、马的轻信、驴的旁观，缺了哪一样，结局都可能不同。</p>
+<h3 class="marker">它写的是什么时候的事</h3>
+<p>这是一部寓言，1944年初写成，1945年8月出版。老少校的影子里有马克思和列宁，雪球对应托洛茨基，拿破仑对应斯大林，清洗对应三十年代的大审判。当时苏联是英国的盟友，这本书先后被五家出版社拒绝。</p>
+<p>奥威尔本人是社会主义者，在西班牙参加过内战，逃出来时许多朋友或被枪决、或下落不明。他在乌克兰文版序里说，回国后就想“用一个故事来揭露苏联神话”，理由是要振兴社会主义运动。把它读成反对一切变革，同他的立场对不上。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">四处场面。动静大小不一，读过以后都很难忘。</p>
+<h3 class="marker">墙根下的梯子</h3>
+<p>场面很简单。夜里十二点左右一声响，动物们跑到院子里，看见墙下横着一把断成两截的梯子，旁边趴着摔昏的吱嘎，手边是一盏提灯、一把漆刷和一罐翻倒的白漆。狗立刻围上来，护送他回屋。谁也看不懂这是怎么回事，只有本杰明像是明白了，却不肯说。</p>
+<p>几天后慕莉尔念<span class="anchor">七诫</span>，发现又有一条同大家记的不一样。作者始终没有写一句吱嘎在改字。他把证据全摆在地上，让读者自己拼起来。读者明白了，书里的动物还不明白，这个落差让人着急。</p>
+<p>这一处好在用喜剧写恐怖。一头胖猪从梯子上摔下来很可笑，可他手里的刷子能改掉全场的过去。前面几次改动都发生在暗处，只有这一次露了馅。露了馅也没有后果，说明到这时，看见真相已经不够了。</p>
+<h3 class="marker">山坡上的紫苜蓿</h3>
+<p>清洗刚过，几个活下来的动物挤到风车旁的小山上。那是一个晴朗的春天傍晚，从高处能看见整个农场，长形牧草地、麦田、饮水池、红屋顶和炊烟。它们从没觉得这地方这么好，也从没这样清楚地记起这里归它们自己。</p>
+<p>紫苜蓿含着泪往下看。她心里想的是起义那夜盼望的样子，没有饥饿和鞭子，各尽所能，强的护着弱的。眼前的结果是没有人敢说心里话，猛狗到处转。作者替她把念头理出来，同时点明她自己没有话语能讲出这些。</p>
+<p>接着她仍然想，自己会忠心干活、服从领导，再怎么样也比琼斯回来强。这一笔最让人难受。她已经感到全错了，推出来的行动却同昨天一样。缺的是把感受变成判断的那一步，而能帮她走这一步的动物，要么死了，要么不开口。</p>
+<p>景色越好，这个场面越苦。作者没有让任何一只猪出场，只让受苦的一方自己坐着。它接上全书的问题，拦不住新主人，有时是因为连哪里错了都还说不出口。</p>
+<h3 class="marker">装车</h3>
+<p>大篷车是大白天来的，动物们正由一头猪工头看着在地里锄草。本杰明狂奔过来报信。动物们围住车，起初齐声向车里道别，直到他念出车身上的字，欢送一下子变成追赶。</p>
+<p>紫苜蓿追着车喊。拳击手鼻梁带白的脸在车后小窗上露了一下，然后是一阵猛踢。作者接着写到，换在从前，他几蹄子就能把车踢成碎片。声音一点点弱下去，车跑远了。</p>
+<p>力气去了哪里，读者很清楚。它变成了石头、风车和猪的酒。这一段几乎没有评论，只写声音由响到无。前面八章积下的每一次多干一小时，都在这阵踢打里算了总账。</p>
+<p>书还没有停在这里。吱嘎随后抹着眼泪讲临终场面，把追车时看见的事重新解释一遍，动物们竟然信了。亲眼所见也能在三天后被改掉，这比装车本身更叫人发冷。</p>
+<h3 class="marker">窗外的脸</h3>
+<p>结尾时，动物们本来是被屋里的笑声吸引过去的。它们踮着脚凑到窗前，看见长桌两边坐着猪和人。紫苜蓿老眼昏花，觉得那些脸像在融化、变化。它们正要走开，屋里又吵起来。</p>
+<p>翻脸的缘起好像是拿破仑和皮尔金顿同时打出了一张黑桃A。一副牌里本该只有一张，有人在作弊。作者让新旧两种主人在最不体面的时刻显出一模一样。这里没有屠杀，没有演说，只有拍桌子和叫骂。</p>
+<p>视线的方向很要紧。正文的最后一眼，是挨饿的动物站在屋外往里看。起义那天它们进过这间屋子，决定谁也不住。现在它们又回到了窗子外面。奥威尔在乌克兰文版序里说，他本意不是让猪和人完全修好，要结束在一个很不协和的高音上。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">我的判断，加几个值得追问的问题。</p>
+<p>我认为这本书最大的本事，是把一套复杂的政治过程写成孩子也能跟上的几件小事。牛奶不见了，墙上多了几个字，老马被车拉走，每一件都看得见。我存疑的地方是，除了三个主要的猪和几匹牲口，多数动物面目模糊，羊尤其像一件道具。</p>
+<h3 class="marker">坏结局是注定的吗</h3>
+<p>我认为书里没有写成注定。猪扣下牛奶时，狗还没长大，全场开一次会就能否决。边界在于，书里从没让这样的会开成，读者看不到拦住以后会怎样。</p>
+<h3 class="marker">换雪球掌权会好吗</h3>
+<p>书里给不出肯定回答。雪球打仗勇敢，想法也多，可扣牛奶和苹果时，他同样站在猪这一边。反过来说，他愿意公开辩论、让大家表决，这一点拿破仑从来没给过。</p>
+<h3 class="marker">本杰明算不算有责任</h3>
+<p>算一部分。他能识字，能记事，偏偏在七诫被改时不肯念。为他辩护的理由也在书里，开口的猪和母鸡都死了。沉默保住了命，代价是朋友出事时他已经拦不住。</p>
+<h3 class="marker">为什么要让动物来演</h3>
+<p>换成人，读者会忙着判断谁有苦衷。换成马、羊和驴，各自的弱点一眼可见，改字、赶狗、装车这些事也就没法用大道理遮过去。代价是每只动物从头到尾只有一种性情，读者很难看到一个人怎样由信到疑、再到行动。</p>
+<h3 class="marker">今天读它还有什么用</h3>
+<p>它给出几个可以照着查的信号。特权以工作需要的名义出现，质疑被换成你站哪一边，旧规则悄悄多出几个字。它回答不了的是，发现信号以后，没有投票权的一方具体能做什么。</p>
+<p>读法上，先完整读一遍故事，再去对照苏联历史。顺序反过来，容易只顾着认人，错过墙上那些字是怎样一点点变的。</p>
+<p class="closing-quote">第一桶牛奶不见的时候，最容易开口。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本篇依据上海译文出版社荣如德译本的电子书，引文出自这个版本。</p><p>2. 出版经过和作者自述取自书中译本序与乌克兰文版序；人物的历史对应是通行解读。给麦克唐纳的信为转述，见《纽约书评》2013年刊文。第四部分是解读者的判断。</p></div></div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《动物农场》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%8A%A8%E7%89%A9%E5%86%9C%E5%9C%BA#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
