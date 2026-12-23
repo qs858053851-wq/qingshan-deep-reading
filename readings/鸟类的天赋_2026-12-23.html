@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>鸟类的天赋 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E9%B8%9F%E7%B1%BB%E7%9A%84%E5%A4%A9%E8%B5%8B#catalogue" title="把《鸟类的天赋》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">鸟类的天赋</div><p class="cover-sub">一位观鸟多年的科学作家走访实验室和荒岛，追问脑袋只有坚果大的鸟凭什么会造工具、学唱歌、认回几千里外的家</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[美] 珍妮弗·阿克曼</p><p><strong>译本</strong>沈汉忠、李思琪译，译林出版社</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从一道八步谜题到一座雾里的山顶</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">聪明有许多种样子，都是被日子逼出来的</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">三个让人停下来的场面</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">好看、扎实，也有要打折的地方</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">书从一句骂人话说起。英语里管蠢人叫“鸟脑袋”，阿克曼认为这顶帽子戴错了。二十多年来的野外观察和实验显示，一些鸟在某些本事上不输灵长类。全书八章，带读者走访多处研究现场。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　鸟脑很小，神经元却排得很密。新喀鸦会做钩子，松鸦会藏粮防贼，鸣禽像孩子学话一样学唱，园丁鸟搭亭子求偶，鸽子和带鹀能在陌生地点找到回家的方向。人类改变环境以后，脑子灵活的鸟较能活下来。</p></div>
+<div class="primer"><p><strong>读法</strong>　想看故事，挑第三、五、七章。想弄清聪明从哪里来，读第一、二章和这里的第二部分。</p></div>
+<table class="cast"><tr><th>主角</th><th>本事</th><th>在书里回答什么</th></tr><tr><td>新喀鸦</td><td>做钩子，按次序用工具</td><td>工具和智力谁先谁后</td></tr><tr><td>黑顶山雀</td><td>警报叫声复杂，记得藏食地点</td><td>小脑袋装得下什么</td></tr><tr><td>西丛鸦</td><td>藏粮、防偷、为将来存食</td><td>鸟能否揣测同伴</td></tr><tr><td>嘲鸫与斑胸草雀</td><td>模仿和学唱</td><td>鸟鸣同人类语言像在哪里</td></tr><tr><td>缎蓝园丁鸟</td><td>搭亭、布景、跳舞</td><td>聪明能否被异性挑选</td></tr><tr><td>信鸽与白冠带鹀</td><td>远距离认路</td><td>心里有没有地图</td></tr><tr><td>家麻雀</td><td>跟着人类满世界住下</td><td>谁能熬过环境剧变</td></tr></table>
+<h3 class="marker">先把偏见摆出来</h3>
+<p>阿克曼七八岁起跟着父亲在华盛顿附近摸黑观鸟。她写道，自己一向欣赏这些小东西的机警和顽强，却从没想过它们的心智能和猿猴相比。后来冒出来的研究逼她改了看法。</p>
+<p>她举了几个开场的例子。非洲灰鹦鹉亚历克斯掌握了几百个英语标签，会数数，会比较异同。新喀鸦贝蒂把一根金属丝弯成钩子，钩起管底的小桶。喜鹊认得镜中的自己。</p>
+<p>书名里的天赋，她给了一个朴素的界定，清楚自己在做什么，能理解周遭、想出办法。她也提醒，拿人类的尺子去量鸟，本身就有偏差。</p>
+<h3 class="marker">测一测鸟的聪明</h3>
+<p>第一章从新喀里多尼亚说起。一只绰号007的乌鸦面对八个步骤的谜题，先取短棍，用短棍扒石子，拿石子压跷跷板放出长棍，再用长棍掏肉，一共用了两分半钟。这只鸟此前只见过装置的零件，没见过这种组合。</p>
+<p>接着她飞到巴巴多斯，找麦吉尔大学的勒菲弗。当地牛雀会戳破糖包偷糖吃，近亲黑脸草雀见了稀奇东西就躲。两种鸟长得像、住得近，对新食物的态度天差地别。</p>
+<p>实验室里的认知测验很难排除胆量和心情的干扰。勒菲弗换了思路，翻查几十年的鸟类期刊，收集到两千三百多条野外的新奇觅食记录，按科统计。乌鸦和鹦鹉名列前茅，鹌鹑和鸵鸟垫底。</p>
+<p>记录里有用昆虫当诱饵钓鱼的鹭，有蹲在雷区铁丝网上等野兽踩雷的秃鹫。创新多的鸟，脑子相对身体往往更大。勒菲弗本人也说，关键多半在神经元怎么活动。</p>
+<p>勒菲弗也提醒，同一种解题本事，胆大的鸟和聪明的鸟很难分开。辉拟八哥会把硬狗粮泡进水里软化，可泡得越久，被同伴抢走的风险越大。多数个体都会这一手，只在划算时才用。</p>
+<p>牛雀看着像顿悟的开瓶盖、开盒子，录像回放后更像边啄边看反馈。作者让读者记住这层分别，看起来高明的动作，背后可能只是一条简单的规则。</p>
+<h3 class="marker">鸟脑被看错了一百年</h3>
+<p>第二章写黑顶山雀。它十来克重，大脑零点六七克上下，警报叫声里末尾的音重复得越多，表示来敌越小越灵活，危险越大。它把种子藏在几千个地方，半年后还记得。</p>
+<p>人们长期认为鸟为了飞行缩小了脑子。书里指出，鸟的骨骼、内脏和基因组都精简过，不少鸟的脑子相对体重却很大。新喀鸦体重半磅多一点，脑子有七克半，同小型猿猴差不多。</p>
+<p>早年的解剖学家埃丁格认为鸟脑几乎全是古老的基底结构，只配做本能反应。二十世纪末以来的研究推翻了这个看法，鸟脑里有相当于哺乳动物皮层的区域，只是神经元一簇一簇地排，没有分层。</p>
+<p>有学者数过神经元，发现鹦鹉和鸣禽前脑的神经元密得惊人。阿克曼的结论是，问题早已从鸟聪不聪明，换成了它们为什么这么聪明。</p>
+<p>山雀的脑子里还有另一件事。它们海马体里会定期长出新的神经元，替换旧的。住在阿拉斯加、缅因这类寒冷地区的山雀，藏食压力大，这个部位更大，解题也更快。</p>
+<p>章末她提出两派解释。一派说大脑袋是为了应付找食和过冬，一派说是为了应付同伴、配偶和敌手。性选择是第三条路。后面几章就沿着这几条线索走下去。</p>
+<h3 class="marker">会做钩子的乌鸦</h3>
+<p>第三章专写工具。新喀鸦用树枝掰钩，用露兜树带刺的叶缘裁出宽、窄、阶梯三种探具，不同地区的款式不同。书里说，已知能造复杂工具的物种只有人、黑猩猩、红毛猩猩和它。</p>
+<p>岛上虫子多藏在木头里，没有啄木鸟和猴子来抢，天敌也少，幼鸟可以在父母身边慢慢练。一只叫黄黄的小乌鸦练了将近十八个月，做出的叶片工具才赶上成鸟。刚开始它还常把刺的方向做反。</p>
+<p>研究者给新喀鸦做伊索寓言里的投石取水，它们知道挑会沉的东西。可换成看着盒子出声、自己照做的任务，它们就不行。领头的泰勒坦率地说，做实验是想弄清它们怎么想，好坏两面都值得知道。</p>
+<p>这一章还谈玩耍。啄羊鹦鹉拆雨刷、偷钱包，渡鸦在雪坡上打滚下滑。新喀鸦倒像工作狂，泰勒给它们滑板，没有一只肯玩。</p>
+<p>新喀鸦和工具之间谁先谁后，是研究者公认的难题。可能是聪明的乌鸦先发现棍子能掏虫，也可能是用工具的日子长了，脑子跟着变好。它们笔直的喙和重叠较大的双眼视野，正适合叼着棍子瞄准。</p>
+<p>他们还做过一个隐身推手的实验。有人走进帘子后，棍子从洞里伸出来。看到人离开后，乌鸦安心取食。没见人进出、棍子却自己动时，它们紧张地盯着帘子，有的干脆不吃了。</p>
+<h3 class="marker">过日子靠脑子</h3>
+<p>第四章转向社交。大山雀有类似朋友圈的网络，胆大的个体多串几个群体，消息更灵。实验员只教几只鸟把喂食器拉门往一侧推，这个做法就传遍当地，一年后下一代还照着做。</p>
+<p>乌鸦认得抓过它们的人。研究者戴特定面具捕鸟，九年后那一带的乌鸦，连当年没出生的，仍会冲着这张脸叫骂。</p>
+<p>南非的斑鸫鹛会教雏鸟。成鸟边喂食边发一种呼噜声，等雏鸟记住了，再用这声音引它离巢、躲开危险。叉尾卷尾则专门学假警报，骗走别人嘴里的虫子。</p>
+<p>雄松鸦送食物时会照顾配偶的口味，她刚吃腻的那种就不送。西丛鸦藏粮时若被同类看见，事后会换地方。最有意思的是，只有自己偷过东西的鸟才会这样防人。</p>
+<p>书里还写到感情。渡鸦打架之后，旁观的伴侣或盟友会去梳理受害者的羽毛。西丛鸦见到同类尸体会聚集鸣叫。阿克曼把证据和争议都摆出来，是否算哀悼，她认为还没有定论。</p>
+<p>这一章还写配偶。大约八成鸟类实行社会性单配，可基因检测显示多数物种都有婚外后代。一些科学家认为，既要守住伴侣又想找机会，这种两头应付也在催大脑袋。</p>
+<p>类似催产素的分子在鸟身上也起作用。把斑胸草雀脑中的这类受体阻断，它们就不大愿意同伴侣待在一起。作者提醒，这类激素在不同情境下也可能引发争斗，别把它当万能的爱情药。</p>
+<h3 class="marker">学唱的鸟</h3>
+<p>第五章从杰斐逊的宠物嘲鸫讲起，它会学林中鸟叫和流行小曲。鸟的发声器叫鸣管，两侧能分别振动，一个嗓子唱两个声部。</p>
+<p>斑胸草雀的雏鸟先听父亲唱，记在脑子里，再从含糊的试唱练起，几十万遍后定型。错过窗口期，一辈子只唱得出怪调。人学语言也有类似的早期优势。</p>
+<p>科学家比较四十八种鸟的基因组，发现鸣禽和人在发声相关脑区有一批相似的基因活动。神经生物学家贾维斯猜想，这套回路是从控制动作的回路复制改造来的。</p>
+<p>唱歌要冒被猛禽盯上的风险。雌鸟偏爱唱得准、唱得稳的雄鸟，因为幼年挨过饿、生过病，学出来的歌会走样。歌声能不能代表整体智力，现有实验结果互相打架。</p>
+<p>方言是另一层惊喜。许多鸣禽各地唱法不同，隔几公里甚至几米就有差别，幼鸟学到哪套便唱哪套。靛彩鹀的地方曲调里不断混进个体的新花样，有些在它死后还流传下去。</p>
+<p>嘲鸫尤其能装下别家的歌。它能模仿几十种鸟和青蛙、蟋蟀，有记录说一只能唱出多达两百种曲调。作者在寒冷的十一月听见一只嘲鸫躲在雪松里小声自唱，推想它是在唱给自己听。</p>
+<h3 class="marker">艺术家</h3>
+<p>第六章的主角是缎蓝园丁鸟。雄鸟用细枝搭两面对称的墙，在前面铺黄草，摆满蓝色物件，从鹦鹉羽毛到瓶盖、吸管都有。它厌恶红色，会把红东西叼得远远的。</p>
+<p>研究生基吉把红瓦片钉死在亭子里，聪明的雄鸟想到用落叶盖住。解题快的雄鸟，交配次数也多。另一项机器雌鸟实验发现，懂得看对方脸色、适时收敛的雄鸟更受欢迎。</p>
+<p>作者由此追问动物有没有审美。日本研究者让鸽子分辨毕加索和莫奈，鸽子学得会。阿克曼认为这说明鸟能分辨风格和图样，是否觉得美，她没有下结论。</p>
+<p>雌鸟挑选像招聘。它要记得几座相隔很远的亭子在哪里，看做工、数装饰、尝涂在墙内的东西，再看舞和听模仿。过一个繁殖季它还记得各家亭址。雄鸟要在几年里练手艺，幼鸟搭的亭子松松垮垮。</p>
+<h3 class="marker">认路</h3>
+<p>第七章开头让读者想象自己被蒙眼运过大陆。研究者正是这样把一批白冠带鹀从西雅图运到新泽西，几小时内成鸟就朝原定的过冬地飞去，连只迁徙过一次的也行。</p>
+<p>书里逐一检查工具箱。太阳、星空、地磁、地标，还有争议很大的气味和次声波。北美星鸦一个夏天藏三万多颗松子，九个月后大多找得回来。蜂鸟记得哪朵花刚采过。</p>
+<p>一九九七年一场大型赛鸽，几万只鸽子飞越英吉利海峡后大批失踪。有地质学家认为超音速客机的声爆扰乱了次声线索，也有学者认为证据太弱。阿克曼把两边都写给读者。</p>
+<p>认路本事里，经验很重要。成年候鸟被吹偏几千里还能修正航向，头一次迁徙的幼鸟则按遗传带来的方向和天数飞。地图要靠一次次飞行补上，科学家用磁脉冲干扰成鸟，它们飞错了，幼鸟反而照旧。</p>
+<p>气味那一派做过更狠的实验。猛鹱被弄掉嗅觉后在大洋上绕了几个星期，带磁条的同伴照样回到了岛上。作者并不认为某一种线索是答案，鸟很可能手头有什么用什么，个体之间偏好还不一样。</p>
+<h3 class="marker">适应</h3>
+<p>第八章写家麻雀。它跟着人类住进屋檐、矿井和停车场，新西兰的麻雀会在自动门感应器前扑腾开门。一项针对引进鸟种的统计发现，成功落脚的往往脑子较大、行为灵活。</p>
+<p>可灵活也有账要算。新西兰的啄羊鹦鹉什么都敢尝，有的死于巧克力中毒。气候变暖把新几内亚的山鸟逼向越来越窄的山顶。连麻雀的数量在许多地方也在下降。</p>
+<p>全书结束在一座起雾的小山上。作者想象没有鸟叫的山野，担心女儿这一代会看着鸟类一点点少下去。她引一位科学家的比方，一个只剩麻雀那类鸟的生态，像把全部本钱押在一种股票上。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">阿克曼讲了许多奇闻，底下连着几个一贯的主张。</p>
+<h3 class="marker">聪明长在具体的难题里</h3>
+<p>书里没有一把通用的智力尺子。要过冬藏粮的鸟练出了记性，虫子藏在木头深处的地方出了工具高手，歌声要被雌鸟打分的鸟长出了鸣唱回路。本事跟着难题走。</p>
+<p>山雀在气候严酷的地区海马体更大，经常认路的鸽子海马体也比圈养的大。环境和练习都在改变脑子。所以她很少说哪种鸟笨，连呆头呆脑的鹭鹤，也只是适应了一个没有天敌的旧世界。</p>
+<p>这个看法也解释了反差。黑脸草雀在认新食物上很迟钝，反转学习时却犯错较少。勒菲弗说，如果一种鸟项项都不行，毛病可能在实验设计上。</p>
+<p>社交这一路也一样。需要掌握伙伴脾气的鸟，练出了辨认脸和记住旧交的本事，渡鸦分别三年还认得重要的老朋友。作者发现，在鸟里脑子大不大同群体人数关系不明显，同伴侣关系深不深更有关。</p>
+<h3 class="marker">脑子看结构和用法</h3>
+<p>反对“鸟脑原始”的论证是全书的脊梁。大小要看相对体重，更要看神经元的数量、位置和连接。鸟脑的组织像蒜瓣一样成簇，工作起来同分层的皮层有相似之处。</p>
+<p>鸟和人的祖先三亿年前就分开了，却各自走到了工作记忆、发声学习这些地方。作者借这种趋同说明，通向复杂行为的路不止一条。</p>
+<p>她对脑子大小这件事尤其细。牛脑比鼠脑大得多，牛却不见得更聪明；蜜蜂只有一毫克脑子，照样会认路。大小是线索，神经元怎么连才是正题。</p>
+<h3 class="marker">对拟人保持两面警惕</h3>
+<p>她反复做同一个动作，先讲一个动人的现象，再摆出最扫兴的解释。椋鸟群整齐转向，靠的是每只鸟盯住邻近几只。所谓乌鸦的顿悟，可能只是看着反馈一步步试。</p>
+<p>她也引灵长类学家的话，提醒另一头的错误，硬说动物和人毫无相通。读者能看到一种平衡，现象可以惊叹，解释要收着。书里多处直接写目前尚无定论。</p>
+<p>勒菲弗对用词的态度很能代表这一面，他宁可说认知，少说智力。实验员为了一只黑脸草雀肯不肯靠近圆筒，要等上几天。这些细节让结论有了分量，也让人知道它们有多难得。</p>
+<p>这种写法的好处是读者学到了方法。看到动物做了件像人的事，先问有没有更简单的解释，再问什么实验能分开两种解释，例如看不见肉还拉不拉绳、没偷过东西的鸟防不防人。</p>
+<h3 class="marker">被别人挑选也能造就大脑</h3>
+<p>在鸣唱、亭子和配偶关系上，作者一再引入择偶。雌鸟挑歌准的、挑亭子好的，几代下来雄鸟的脑子被推着变精细。长期相守又偶尔出轨的鸟，两边都得多花心思。</p>
+<p>这条线把智力从觅食扩展到了生活的另一半。书里也交代了反面的结果，会解题的大山雀产蛋多，可受惊时也更容易弃巢。聪明有收益，也有代价。</p>
+<p>第八章把这个主张推到了现实处境。入侵成功的鸟往往敢试新东西、成群行动，六只麻雀解开食盒比两只快得多。可同样的冒险习惯，在熟悉的地方站稳后又会收起来，因为乱吃有风险。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三个场面最能让人改变看法。</p>
+<h3 class="marker">一只学了一年半的小乌鸦</h3>
+<p>黄黄的故事写得像育儿记录。两三个月大时它盯着母亲看，借母亲的工具横着往洞里塞。五个月时做出了形状，却用了没有刺的部位。再后来步骤全对了，因为下刀位置错了，成品上下颠倒。</p>
+<p>它挨得起这么长的学徒期，靠的是父母肯让它跟着、肯把工具借它、肯往它嘴里塞虫子。看到这里，会做钩子这件事就不再像天生的戏法。它背后有漫长童年、安全环境和一对耐心的亲鸟。</p>
+<p>作者顺手把它同人类的孩子放在一起。童年拖得长，父母养得久，手艺才学得会。这是一个假说，她也照实称它为假说。</p>
+<p>这个故事还撞上了本书的另一条线。工具样式按地区不同，一代代传下来，有学者称之为乌鸦的文化，也有学者认为证据还不够。小乌鸦照着心里的样子做叶片探具，和雏鸟照着记忆里的歌练唱，走的可能是类似的路。</p>
+<h3 class="marker">把同一句话说一百遍</h3>
+<p>研究者请一位口齿极清楚的博士生把一个短句重复一百遍，再让一只斑胸草雀反复唱它那一小段，两张声谱图摆在一起。学生怎么努力也有出入，鸟几乎每次都一样。</p>
+<p>这个对比比任何形容词都有力。人耳听着差不多的两遍歌，雌鸟能听出高下。书接着解释代价，营养不足的幼鸟学得走样，长大后在求偶时吃亏。一首歌里带着它小时候过得好不好。</p>
+<p>科学家还发现，雄鸟单独练唱和对着雌鸟唱时，大脑活动不同。对着雌鸟时它会收紧到最稳的版本。知道有人在打分，鸟也会认真起来。</p>
+<h3 class="marker">只有贼才防贼</h3>
+<p>西丛鸦实验里，藏食的鸟知道有谁在看，会挑阴暗处、隔着障碍藏，事后搬家，甚至假装埋一处。伴侣在场时它不大设防。</p>
+<p>关键的一组发现是，从没偷过别人的鸟，几乎从不搬家。研究者的说法是“唯贼识贼”。鸟似乎能拿自己的经历去推别人会做什么。</p>
+<p>这是书里最接近读心的证据之一。作者仍旧留着余地，说藏食行为催生了这种能力，还是先有能力，目前分不清。</p>
+<p>这个实验动人的地方还在设计。要分清是记性好还是会揣测，研究者必须控制谁看见了、谁没看见，再比较当过贼和没当过贼的鸟。一个问题拆成几个可检验的小问题，故事就站得住了。</p>
+<p>作者一路带读者看的就是这种功夫。亭子里塞进一只机器雌鸟，给乌鸦看一根自己动的棍子，往新西兰的自动门前数麻雀开了几次门。每个场面都好看，也都在回答一个具体问题。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一本材料很足的科普书，读起来像长途游记。</p>
+<h3 class="marker">最被打动的地方</h3>
+<p>它让人重新看窗外的麻雀和鸽子。作者没有只追稀罕鸟种，停车场、后院和广场上的常见鸟撑起了大半本书。读完很难再用蠢来形容一只在电线上发呆的鸽子。</p>
+<p>另一处好是诚实。哪个结论扎实，哪个还在吵，她多半交代清楚，还让研究者自己说实验失败的事。滑板没人玩、陷阱抓不到鸟，这些细节让知识显得是人一点点做出来的。</p>
+<p>结尾也好。作者没有用灭绝数字吓人了事，她承认自己不知道鹭鹤和嘲鸫谁更高明，只说每种鸟都在解决自己那一套问题。这让保护鸟类有了具体的理由。</p>
+<p>书的气质也讨喜。作者一直带着自己观鸟的经历进场，花生酱三明治引来的山雀、网络摄像头前长大的苍鹭，都让研究结论有了体温。</p>
+<h3 class="marker">想反对的地方</h3>
+<p>章节内部常常一个例子接一个例子，主线容易散。第四章从单配制写到葬礼，第七章的认路假说一个叠一个，读者得自己归拢。</p>
+<p>所谓天赋的定义很宽，工具、唱歌、装饰、认路都装得进去，什么鸟都能分到一份。这样读着愉快，可“聪明”一词的边界也就模糊了。脑子大小和本事的关系，书里既当证据用，又说它很粗糙，两处的分寸值得细看。</p>
+<p>书里许多研究样本很小，几只乌鸦、十几只松鸦就撑起一个有趣的结论。这类发现后来能否重复，需要读者另外查证。</p>
+<h3 class="marker">怎么读，给谁读</h3>
+<p>每章独立，可以隔几天读一章。人名和鸟名很密，认住上面表里那几种鸟就够。中译本里不少外国人名显示残缺，引述时最好回到原书核对。</p>
+<p>适合喜欢动物、对脑和学习好奇的人，家里有孩子的也可以拿其中的故事聊天。想要系统认知科学教材的读者，可能嫌它松。</p>
+<p class="closing-quote">好的科普会改变人看日常事物的方式。合上书以后再听见楼下的鸟叫，会想到它可能正在传消息、练曲子，或者提防一个偷过东西的邻居。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据沈汉忠、李思琪中译本整理，正文八章及引言、序言。</p><p>2. 所读电子版中部分外国人名字符缺失，本文涉及人名时用可辨认的部分或不写名。</p><p>3. 实验结果和数字按书中叙述转述，未逐一查对原始论文。书中写作时点约在2016年以前，之后的进展未纳入。</p><p>4. 第二部分的归纳和第四部分评价是解读者的看法。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《鸟类的天赋》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E9%B8%9F%E7%B1%BB%E7%9A%84%E5%A4%A9%E8%B5%8B#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
