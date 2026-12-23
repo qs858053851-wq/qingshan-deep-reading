@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>江城 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   江城";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%B1%9F%E5%9F%8E#catalogue" title="把《江城》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">江城</div><p class="cover-sub">一个美国年轻人在长江边的小城教了两年书，学会了中文，也看见了自己</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[美] 彼得·海斯勒（何伟）</p><p><strong>译本</strong>网络中译本，博客连载整理，译者未署名，部分由网友补译</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">一九九六到一九九八年的涪陵，课堂、街道、夏天的远行和离别</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">要看懂一个地方和那里的人，需要花多少时间，付出什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">十四行诗之后的沉默、神甫桌上的字、年夜饭上的一个问题</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">写得好在哪里，哪些地方要打折扣，怎么读</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">一九九六年八月，二十七岁的何伟和二十二岁的亚当被和平队派到四川涪陵的师范学院教英国文学和美国文学。书按时间写他在那里的两年，章与章之间插进一些短篇，单写本地的山水、历史和人物。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　何伟到一座不通铁路的长江小城教书，起初处处被围观，连中文也听不懂。两年里他学会了说话，交到了朋友，也和人当街对骂过。离开时他明白，自己看见的只是一部分。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合想知道九十年代中国小城怎样生活的人。第一次读可以先看第2章的莎士比亚课、第7.1节的神甫和第10章的春节。</p></div>
+<table class="cast"><tr><th>人物</th><th>身份</th><th>在书里做了什么</th></tr><tr><td>何伟</td><td>叙述者，和平队英语教师</td><td>从外国老师变成能在茶馆里闲聊的熟人</td></tr><tr><td>亚当</td><td>同来的美国教师</td><td>两年里的搭档，一起上课，一起惹麻烦</td></tr><tr><td>廖老师</td><td>现代汉语家教</td><td>总说“不对”，后来成了最信任的人之一</td></tr><tr><td>孔老师</td><td>古汉语家教，党员</td><td>从农村孤儿讲起自己和这个国家的变化</td></tr><tr><td>李神父</td><td>涪陵天主堂八十多岁的神甫</td><td>经历下放和游街，仍在做弥撒</td></tr><tr><td>黄小强和冯小芹</td><td>校门对面“学生之家”面馆的夫妻</td><td>给了他在涪陵的饭桌和家</td></tr></table>
+<h3 class="marker">到涪陵</h3>
+<p>涪陵当时有二十万人，不通铁路，出门靠船。作者写道，“去哪儿你都得搭船，而多数时候，你哪儿也不会去。”师范学院建在江对岸，学生大多是农家子弟，毕业后要回乡下当老师。</p>
+<p>开学不久，学校纪念长征的步行队回来，两个穿短裤的美国人被临时拉上主席台。领导对他们热情得过头，甚至决定给亚当弄一个网球场。两个人怕阳台下老人打槌球的那块好地被铲掉，到处推辞，球场最后没有动。</p>
+<p>学生都有自己取的英文名，上课时很安静，下课后在日志里认真观察这两个外国人。他们的作文里常有饿死的祖父母和辛苦种田的父母。作者渐渐明白，这些年轻人离严重的贫穷只隔一代。</p>
+<p>城里到处是台阶，骑不了车，货物全靠挑夫肩上的竹棒搬运，当地叫棒棒军，走一趟挣一两块钱。两个外国教师月薪一千元，比当地一个城市家庭的平均月收入高出一倍多。两个外国人住在校园里俯瞰乌江的公寓，看得见全城，城里人也看得见他们。</p>
+<h3 class="marker">课堂上的外国文学</h3>
+<p>他教的书从《贝奥武夫》一直到美国短篇小说。学生读出来的意思常让他意外。有个女生把怪物格兰德尔看成反抗不公平世界的革命者。讨论罗宾汉时，全班很快分成两派，有人把他比作长征英雄，有人说他是破坏经济的捣乱分子。</p>
+<p>作者写道，“十分钟内，他们讨论的就不是罗宾汉了。”学生证上印着守则，课本里的美国被裁剪过，课堂上每一篇外国故事都可能绕回中国。可学生对诗歌的喜爱是真的，他们排演《哈姆雷特》，班长把王子演得很投入。</p>
+<p>做学生时，他受够了把文学当政治标本解剖的风气。在涪陵，学生为一个比喻、一句台词动心，他又找回了读书的乐趣。</p>
+<p>系里对外国老师也有戒备。圣诞节让学生排狄更斯的戏，系主任把他叫去，说不许唱跟圣诞有关的歌，戏里的合唱换成了《东方红》。另一方面，上什么课、讲哪篇作品几乎没人过问，连带着政治意味的文学课和美国文化课也放手让他们开。松和紧毫无章法，两年里一直如此。</p>
+<h3 class="marker">学说话，上街</h3>
+<p>刚到时他只认得四十来个汉字。在城里吃饭买东西总被人围住，有人冲他怪声喊“哈喽”，他戴上耳机听说唱乐挡一挡。他请了两位家教。孔老师教古文，温和耐心。教现代汉语的廖老师最爱说“不对！”，一点不像美国老师那样先夸几句。</p>
+<p>他靠认街上的标语量自己的进步。等到终于读懂那几行关于育人的大字，他并没有高兴，因为那只是口号。耳边响起的是廖老师的声音，让他读下一个。</p>
+<p>冬天他参加城里两千多人的迎春长跑，得了冠军。路边的人一路喊“外国人”，第二天有学生对记者说，让外国人拿第一他感到羞愧。作者却说，跑完这四公里，他“彻底找到了家的感觉”。</p>
+<p>和本地人打交道的另一课是喝酒。宴席上大家轮番逼一位不愿喝的老师干杯，满桌读书人一晚上的精力都花在这上面。也有一位编文学刊物的干部，藏书上万册，认真向他打听索尔·贝娄和欧茨。同一张桌子上，让他厌烦和让他意外的事常常挨着。</p>
+<h3 class="marker">三峡、鸦片战争和低下的头</h3>
+<p>第一学年里，大坝和香港回归是绕不开的两件事。城里到处刷着一百七十七米的红字，那是将来的水位线。学生的作文照着范文说利大于弊，多数市民耸耸肩。插在章后的短篇写了江里的石梁<span class="anchor">白鹤梁</span>，上面刻着一千多年的水位记录，以后要永远沉在水下。</p>
+<p>一九九七年二月邓小平去世，三月里学校组织的追悼和普通人的反应混在一起。一位中年女老师含着泪回忆从前粮食和肉的定量。对学生来说，鸦片战争像昨天的事，香港回归是他们个人的喜事。</p>
+<p>作者提到中国也有种族偏见和排外时，全班四十五个人一齐低下头。他把这叫作<span class="anchor">伟大的低头</span>。那一刻他觉得面对的是一个群体。学生丽贝卡事后来办公室，说中国没有足够的自由，“我经常害怕我不能说出我所想的”。</p>
+<p>大约同时，他发现信件被拆过，软盘里的字被抹掉，还听说当地警察会记下外国教师课上的话。到学期末，他发烧，鼓膜穿孔，香港回归那一夜，邻居家八岁的男孩来办公室玩。问他中国的敌人是谁，他马上说英国和日本。问朋友是谁，他皱着眉说不知道。</p>
+<h3 class="marker">夏天往北往西</h3>
+<p>第二部从夏天开始。他独自去陕北，在延安的故居里找不到一张江青的照片。在榆林他发现，只要说是北京改了规定，中国旅店就肯收外国人。他沿着破败的长城走了一个钟头，想到电视上歌颂民族团结的节目，在心里说这墙当年正是为了把外人挡在外面。</p>
+<p>榆林有一家世代信基督的罗姓人家，儿子因此坐过牢。他每天去他们家喝茶吃瓜，第一次觉得可以随便说话。随后他坐硬卧去新疆，听汉族移民谈工作和结婚，听维吾尔人抱怨。他发现自己学中文学出了汉人的习惯，在那里反倒被当成外来者。回程站了两天。</p>
+<p>那个暑假他到处和陌生人聊天，发现许多话题的答案事先就能猜到。人人问他挣多少钱，许多人问起电视上说中文的加拿大人大山，听说德国就夸希特勒，听说犹太人就夸聪明。他回来后拿希特勒的事问廖老师，她说大家看过太多遍卓别林的《大独裁者》。</p>
+<h3 class="marker">第二年，何伟出现了</h3>
+<p>回到涪陵，他的日子有了固定的钟点。周日上午去天主堂，听李神父做弥撒，喝他递来的很难喝的咖啡。然后去看江边的铁匠，去茶馆找老朋友。跛了一条腿的张小龙是其中一个，车祸落下的残疾反倒让他保住了铁饭碗，又得了双胞胎儿子，自认是全涪陵最幸运的人。</p>
+<p>校门对面的面馆叫<span class="anchor">学生之家</span>，老板黄小强一天开十七个小时，想要影碟机、手机和小汽车。他说“江泽民很大”，自己很小。作者用一整章写钱，写工资和罚款，写超生要交多少，写股市一跌，廖老师和黄家都赔了进去。</p>
+<p>钱把许多人的路照得很清楚。他的学生毕业后多分到乡下，月薪四百元左右，想自己找工作要先退还几千元奖学金。住在他楼里的女孩安妮去了深圳当秘书，工资很快涨到一千。有个毕业生到西藏教书，每月寄一半给乡下的父母和弟弟，说那是他的责任。</p>
+<p>作者认为钱和面子的世界更向男人敞开。有钱的男人别着手机、抽着烟、比着喝酒，女人承受着结婚、生育和找工作的多重压力。一位四十多岁的售货员欧小姐不断给他写信，最后塞来五百元和一张改过年龄的健康证。他托熟人把钱退回去，健康证上那张年轻时的照片却一直没扔。</p>
+<p>涪陵人只认识何伟。这个何伟说话带口音，爱犯傻，爱和人聊天。公寓里另一张书桌属于彼得·海斯勒，他把何伟记在本子上的东西敲进电脑。“何伟与彼得哈斯勒从不碰面。”</p>
+<h3 class="marker">过年和春天</h3>
+<p>第二个春节他留在涪陵，在黄家吃年夜饭。几天后他去丰都看孔老师一家，岳父拿出一扎台湾弟弟的来信，两兄弟从没见过面。节日将尽时，他在高笋塘的烧烤摊上和一个擦鞋的男人吵到几乎动手。</p>
+<p>春天父亲来探望，先是吵得睡不着，后来和李神父用拉丁文对起了弥撒。学生们给自己加上英文姓氏，跟他学重庆话里的骂人话。他第二次沿乌江远足，在一个很美的山谷里听老妇人说，一个小女孩是家里第三个孩子，“他们的房子给推了”。</p>
+<h3 class="marker">离开</h3>
+<p>最后两个月麻烦接连。西班牙语班排了一出《唐吉珂德》，让主人公当米粉店老板，迷上学雷锋，还许诺让仆人做台湾总督，演完就被禁了，学生头一回公开抗议。他和亚当在码头边拍录像，被几十人围住推搡，只能护着机器逃走。</p>
+<p>考试那几天，最出色的学生琳达的父亲去世。另一个女生因堕胎被开除，回不了家。作者监考时还觉得教室安静美好，这时才知道安静下面有什么。</p>
+<p>临走前他去天主堂，把给报纸写稿挣的钱捐给教堂画壁画，请李神父为自己的外祖父做一台弥撒。外祖父年轻时在罗马做过修士，日记里天天写着想去中国，最后没有去成。孙子替他在长江边上补了这一笔。廖老师挺着大肚子爬上六楼，中途吐了一次，回来坚持把两小时的课上完。</p>
+<p>六月末，他和亚当坐快船离开。学生站在雨里的码头上，尽力忍着不让脸上露出表情。他说自己和长江的关系一直简单，有时顺流，有时逆流，“那就真的是全部了”。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书反复在问，一个外来人要花多久，才能看见一张笑脸后面的东西。</p>
+<p>何伟刚到时看见的中国很整齐。学生守纪律，领导很客气，街上是标语，人群是一张张盯着他的脸。他听不懂方言，只能凭这些外表下判断。第一学期那个低头的场面最典型。四十五个人同时沉默，他看不见任何一个单独的人。</p>
+<p>标语是这层外表的代表。作者先是一个字一个字地认它们，认全以后发现里面没有他要找的东西。学生的作文起初也像标语，有学生把还没到来的香港回归写成人生最幸福的一天，印第安人应该跟上现代生活。他给学生讲草原部落的自由，学生看到的是贫穷和愚昧。这时他才明白两边看同一件事的起点不同。</p>
+<p>变化从语言开始。课后改说中文以后，学生松弛下来，敢谈政治和男女的事。作者起初以为他们怕被人听见，后来发觉英语是学校教的语言，一开口就想起课堂和规矩。用本国话说话时，心里的那道警戒放低了。这是书里很有说服力的一个发现。</p>
+<p>语言打开的是一个个具体的人。孔老师说起自己五岁丧母、十岁丧父，挨饿时吃过野草，也说起村里被批斗的老人头从此歪向一边。他接着说，今天看文革荒唐，“也许在未来，人们回头看今天，他们会说一样的话”。一个党员家教，看历史看得这样清醒。</p>
+<p>还有两样东西，一样是时间，一样是肯当傻子。作者在中国没有电话可打，也少有熟人要应酬，可以整个下午坐在茶馆里等人来搭话。“其中的一个关键乃是时间，而我在中国有的是时间。”他还发现，“何伟也很蠢，这也是我最喜欢他的部分。”一个说话常错、自己先笑的外国人，别人才敢对他放松。</p>
+<p>乡下的路上也是这样。老妇人们抱怨家乡穷，笑得很开心。一个教小学的男人周末光着泥腿种田，问美国是不是用飞机播种。几乎每个打谷场上都有孩子在做功课。作者对学校里的政治宣传一直反感，看到这些孩子后，他觉得自己教过的学生回去教他们，这件事比墙上的话长久。</p>
+<p>类似的事接连发生。面馆里没读过多少书的冯小芹，看出了他受过的委屈。廖老师在告别宴上替他顶撞干部。丰都的徐先生一句不提从前受的苦，只把信小心解开给他看。这些事单独看都很小，合起来就把那张整齐的画面拆开了。</p>
+<p>历史在书里总从这种小处露出来。面馆老板的祖父是地主，一九五八年被枪毙，他比划着说完，笑了一下，接着夸现在能做生意。过年时老板的父亲剪着上坟用的纸条，只说自己的父亲是解放后死的。书里的人很少停下来控诉，他们说一两句就转到别的事上。作者把这种短也记了下来。</p>
+<p>书的诚实在于，作者没有把这条路写成一直向上。他学会了本地人的话，也染上了自己讨厌的东西。在新疆，他像汉人一样拿中国味当优越感。在涪陵，他因为受骚扰而提防所有年轻男人。高笋塘那一架，他用的正是最伤人的本地话。</p>
+<p>他对当地人的解释也在变。初来时他看到的多是口号和从众。后来他写到单位、户口、罚款和房改怎样捏住一个人，写到女人在新旧要求之间受的挤压。同样一张笑脸，背后有工资、有家里的旧事、有说错话的代价。知道这些以后，沉默就不再只是顺从。</p>
+<p>他事后写道，也许涪陵人不需要这种外国人，“但在某个程度上，这个外国人也是他们帮着造出来的”。了解一个地方，人自己也在被改变，变好的和变坏的分不开。</p>
+<p>到第二年春天，他以为自己很自在了，码头边的一次拍摄又把他打回原形。围观的笑脸在几分钟里变成怒脸。他把录像看了十几遍，找不出转变发生在哪一秒。录像里有亚当扔过街的包子，有他自己冲口而出的重话，却没有两年的背景。</p>
+<p>临走前的期末考试把这个问题推到底。他看着满教室低着的黑发，和一年前让他害怕的场面相像，这次他觉得单纯美好。随后他知道，考场里有一个学生的父亲正在死去，另一个刚做完手术。那种美好是假象。他说，这像看着一个空白的笑容，忽然发现“一生的苦难悲伤都堆积在那笑容四角”。</p>
+<p>常见的读法有两种，一种当它是西方人揭中国的短，一种当它是温情的小城怀旧。书里两样材料都有，可作者花最多力气写的是自己看得有多慢。他对宣传、监视和强制计划生育写得很直接，对普通人的慷慨和韧性也写得很直接，两边都不拿来抵消对方。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处分别在课堂、神甫的桌边和一家人的沙发上。</p>
+<h3 class="marker">四百年前的那个女人</h3>
+<p>第一学期讲莎士比亚第十八首十四行诗。诗里说要让所爱的人借诗句长存。学生对这个承诺半信半疑，何伟就问他们那个女人现在活在哪里。</p>
+<p>“四百年前，莎士比亚爱过一个女人，为她写了首诗。”他接着说，今天我们在四川长江边上，“莎士比亚从没来过涪陵。你们没人去过英国，你们没见过他描绘的四百年前的女人。但现在，你们每个人都在想着她。”</p>
+<p>教室里彻底安静。何伟说这首诗他读过无数遍，听着学生的沉默，才真正听到它。随后学生描写各自想到的美人，皮肤像冰雪，手指像青葱，全是中国诗里的眉眼。英国女人到了他们心里换了一副模样，诗的承诺照样兑现了。</p>
+<p>这种反应有来由。这些农家子弟对生词和古英语有极好的耐心。作者说美国学生很难从朗读里听出音韵，涪陵的学生还会对着课桌轻轻念给自己听，这个本事连文化大革命也没有冲掉。一个美国老师想让他们明白英国诗的承诺，结果发现他们早就相信文字能把人留住。</p>
+<p>这一课好在老师和学生互相给了对方东西。他给了一个问法，他们让他重新相信诗能打动人。书里后来写过许多种沉默，低头的、戒备的、尴尬的，这是最好的一种。</p>
+<h3 class="marker">桌上的字</h3>
+<p>李神父回忆文革。他被戴上高帽游街，胸前背后挂着大字牌。说到牌子上的话，他用手指蘸着茶水，在桌面上一笔一画写出来，是说他给帝国主义当走狗的十个字。</p>
+<p>作者先解释中国人说话时为什么爱写字，同音字太多，写出来才明白。然后只写了一句，“他只是在桌上写着那十个字，然后热水蒸发了，文字消失了。”</p>
+<p>这个动作之前，作者还写了房间里的东西。一只空鱼缸，一只塑料唐老鸭，一尊小小的玛丽像，一台用普通话报时的电子钟。神甫花两百块钱装了一口白牙，肾和膝盖常疼。一个人活到八十多岁，屋里摆的、身上带的都很平常。</p>
+<p>这几行没有一句评论。曾经挂在老人身上示众的字，现在由他自己写出来，几秒钟就干了。可他记得每一笔。办公室墙上还挂着毛泽东和邓小平的合影，他说起往事时一次次看过去，最后指着毛说，那一切都是他的主意，“因为那个，我们不尊敬他”。</p>
+<p>作者在写字这件事上多说了半句，中国字有形状，可以碰，可以摆弄，那时候“文字甚至被穿戴在了公众场合”。同样几个字，挂在胸前时能压弯一个人，写在桌上时只是一摊水。</p>
+<p>全书写历史大多用这个办法。先让人坐在面前做一件小事，历史从手指和眼神里露出来。读者看见的是一个爱用拉丁文念经止膝盖疼的老人，然后才知道他经历过什么。</p>
+<h3 class="marker">年夜饭上的一问</h3>
+<p>除夕，黄家请何伟吃饭。两岁的黄凯正怕外国人，听说他要来，哭了一个钟头。饭后大家看电视，冯小芹忽然问他，“你会不会有时对中国人感到恶心？”</p>
+<p>他想绕开，说这儿的人很友善。她不肯，提起一个月前有个歌厅小姐在店里嘲笑他和亚当。何伟这才承认那人没礼貌。冯小芹说她没文化，涪陵很多人都那样。</p>
+<p>她天天在店里看着他怎样应付别人，看他比多数人仔细，还带着同情。何伟由孩子的哭想到涪陵人对陌生事物的不安，说应付它需要时间和耐心，“现在我才发觉，在对方的一面，也做了多少的工作。”</p>
+<p>饭桌上的另一种热闹也值得看。黄小强的母亲不识字，只说方言，和他讲什么都用喊的。她一边往他碗里添菜，一边嚷着菜不好吃，逼他再夸一遍。全家人里，他最喜欢的就是这位老太太。那一晚的郑重问话，就夹在喊叫声和电视节目中间。</p>
+<p>这段对话的难处在于两边都在让。主人怕客人受了气不说，客人怕说了实话伤了主人的国家。黄凯在旁边从害怕到把玩具车推过来，和大人们的试探走的是同一条路。</p>
+<p>全书大部分时候在写他怎样努力适应涪陵。这一晚视线掉转过来，涪陵也在适应他。这家人明知孩子会哭，还是请了他，只因为他一个人过节。他说，这是他在中国吃过的最好一顿饭。</p>
+<p>过了几个星期，他就在高笋塘和人对骂。两件事隔得很近，作者把它们放在同一章里，谁也没有盖过谁。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一本靠细节站得住的书，读时要记得它出自一个二十多岁的外来者。</p>
+<h3 class="marker">好在哪里</h3>
+<p>我最信服的是作者把自己放进观察里。他写别人的防备，也写自己的火气；写学生被宣传塑造，也写自己成了汉语里另一个人。大事件都落在具体的人身上，面馆几点开门，一瓶水壶怎样流行，一个孩子为什么冲着水壶喊股票。快三十年后回头看，这些是很难补记的生活材料。</p>
+<p>插在章与章之间的短篇很值得读。清明上坟的一家人，插旗山上两个月的农事，夜航船上一对新婚夫妻，写得比正章更安静。没有它们，涪陵只剩作者的遭遇。</p>
+<h3 class="marker">要打折扣的地方</h3>
+<p>作者喜欢从身边几个人推到中国人如何。说人们缺少内在的罗盘，说观点高度一致、可以预测，依据主要是一座小城和一所师范学校。这类概括要当作他当时的印象读。</p>
+<p>他对一些人下判断很快，例如认定丽贝卡是个失败者。和他亲近的多是愿意和外国人来往的人，学校里说英语的同事被打过招呼要保持距离，他几乎写不到。城里有钱的男人，他自己承认有偏见。</p>
+<p>书里的涪陵停在一九九八年。大坝、下岗、户口和师范分配后来都变了，拿它推断今天会出错。作者写这些时也并不装作能预言。</p>
+<h3 class="marker">怎么读</h3>
+<p>手头这个电子版是网友连载整理的译本，错字和拗口处很多，个别日期和人名前后不一，正文里还夹着译者大段的议论，有时和作者争辩。想认真读，建议找上海译文出版社的李雪顺译本。</p>
+<p>时间有限就读第2章、第5章、第7.1节、第10章和第12章。喜欢风土的读插章，关心教育的读第1、2、12章。想找系统的历史分析或政策讨论，这本书给不了。</p>
+<p class="closing-quote">他两年里没有给涪陵建成什么，只是希望学生能记住一首诗。这本书替他记住了那些学生。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 情节、人物和引文据网络中译本《消失中的江城》；引文照录原样，明显错字处改为转述。</p><p>2. 原书英文名 River Town，二〇〇一年出版；上海译文出版社有李雪顺译本。这两项为公开出版信息，本篇未对照这两个版本。</p><p>3. 电子版内的译者注不属于作者原文，本篇未当作书中内容使用。</p></div></div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《江城》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%B1%9F%E5%9F%8E#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>

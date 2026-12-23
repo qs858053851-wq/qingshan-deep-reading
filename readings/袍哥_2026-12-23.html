@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>袍哥 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   袍哥";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E8%A2%8D%E5%93%A5#catalogue" title="把《袍哥》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">袍哥</div><p class="cover-sub">一个女大学生七十年前记下的一户人家，带我们走进川西乡村的暴力和秩序</p></div>
+<div class="cover-meta"><p><strong>著者</strong>王笛</p><p><strong>版本</strong>中文版，作者据本人英文著作改写增补，北京大学出版社</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">一九三九年的一桩杀女案，到雷家失佃、败落，再到袍哥的终结</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">谁给了一个佃户生杀之权，这权力又是怎样漏掉的</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">河滩上的几句话、一个败落的年、七十年后的一通电话</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">一本靠一份毕业论文撑起来的微观史，强在哪里，弱在哪里</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">本书的主角雷明远是成都近郊一个小乡场上的袍哥首领。王笛以一九四五年一位燕京大学女生的田野调查为底本，先讲一桩命案，再一层层铺开这个地方、这个组织和这户人家，最后追问他们后来怎样了。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　一九三九年，佃户兼袍哥副首领雷明远在河滩上处死亲生女儿，无人追究。六年后，一个女大学生走进他家，记下了这个男人失去田地、沉迷鸦片、威风散尽的过程。几年后，袍哥也整个消失了。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合想知道民国乡村实际怎样运转的人。第一次读可以先看第一章，再跳到第四、五章和第十至十二章，把雷家的故事连起来。</p></div>
+<table class="cast"><tr><th>人物</th><th>身份</th><th>在书里做了什么</th></tr><tr><td>雷明远</td><td>佃户，当过副乡长，当地袍哥副舵把子</td><td>处死女儿，后来失佃、抽鸦片、败落</td></tr><tr><td>雷大娘</td><td>雷明远的二房妻子</td><td>泼辣能闹，撑着这个家，也向调查者讲了许多事</td></tr><tr><td>淑清</td><td>雷明远与原配所生的女儿</td><td>因流言被父亲处死</td></tr><tr><td>淑英</td><td>雷大娘带来的女儿</td><td>读书用功，是调查者的学生</td></tr><tr><td>俊芳</td><td>雷家没有工钱的丫头</td><td>挨打多年，最后出逃</td></tr><tr><td>佟念生</td><td>当地袍哥正舵把子</td><td>与雷明远早有嫌隙</td></tr><tr><td>沈宝媛</td><td>燕京大学社会学系学生</td><td>一九四五年进入雷家，写成毕业论文</td></tr></table>
+<h3 class="marker">河滩上的两枪</h3>
+<p>故事从一九三九年的望镇讲起。雷明远的女儿淑清在家做女红，和请来做衣服的年轻裁缝日渐亲近，镇上起了流言。雷的二房妻子放两人逃到成都，雷带着袍哥小兄弟追进城里，把人押了回来。</p>
+<p>随后是一场公开的行刑。有好心人赶来阻拦，他掏出手枪喝退。有人躲在家里哭。父亲当众打死了裁缝，又向女儿开枪。好心人出钱求人下水救命，跳下去的两个袍哥弟兄却把女孩往水里按。</p>
+<p>按当时的刑法，杀人最轻也是十年徒刑。可雷明远连官司都没有吃。袍哥里的人也认为处置得当。王笛由此写道，“人们默认家族和袍哥的首领有生杀大权。”</p>
+<p>六个月后，当地小学校长的妻子因为始终放不下没能救人，投河自尽。议论了几天，一切又归于平静。全书要解释的，就是这样的事为什么能发生。</p>
+<p>王笛没有把它当作一桩离奇旧闻。他引了作家秦牧在一九四三年的观察，“中国民间的私刑真多”。通奸沉河、偷菜断脚筋之类的事，在旁人眼里常常并不算过分。家法、帮规同国法并存，父亲、族长和首领手里都握着惩罚人的权力。</p>
+<h3 class="marker">一块地方和一个组织</h3>
+<p>王笛先写川西平原。这里靠都江堰自流灌溉，土地肥沃，农家不聚成村庄，而是一户户散在竹林里。居民多是清初移民的后代，宗族势力弱。人要靠赶场和茶馆彼此往来，这就给跨姓氏的结社留下了很大的空间。</p>
+<p>袍哥就是四川的哥老会。它起于反清的秘密结社，辛亥革命后越来越公开，码头常常就设在茶馆里。到一九四〇年代，一位社会学家估计四川成年男子七成以上是其成员，地方官办事也离不开它。</p>
+<p>内部等级分明，首领叫舵把子，下面依次是军师、管账的、管事的和跑腿的小兄弟。各个码头互不统属。有正经职业、守规矩的叫清水，靠抢劫走私为生的叫浑水。雷明远属于清水。</p>
+<p>名义上政府一直禁止，实际上很少认真打击。清末到民国战乱不断，军阀各占防区，收税和治安都要借地方势力。有人包下屠宰税再转手获利，有人兼任乡长、团总，也有人开烟馆、开赌场。同一个名号下面，人和事相差极大。</p>
+<h3 class="marker">女大学生走进雷家</h3>
+<p>一九四五年夏天，二十一岁的沈宝媛随燕京大学的下乡服务队来到望镇。雷明远为女儿报名补习班，两人由此认识。她看见的雷戴墨镜，拿折扇，穿黑绸短衫，在乡场上匆匆走过。</p>
+<p>雷家是一院草房，堂屋里供着神位，挂着驱邪的小旗。客人上门，先泡盖碗茶。雷喜欢跟年轻学生谈枪，有一把用了近二十年的手枪，每天擦拭，还教学生射击。</p>
+<p>这个家并不简单。雷的原配黄氏同二房大吵过一场，父亲站在黄氏一边，雷赌气带着雷大娘和孩子搬来望镇，黄氏独自留在老家伺候公公。死去的淑清和雷身边的几个孩子，都是黄氏所生。雷大娘自己带来的女儿叫淑英，正在补习班读书。</p>
+<p>沈宝媛从雷大娘那里听到的最多。这位妻子是铁匠的女儿，念过一点小学，爱看小说，早年被做裁缝的前夫抛弃，经历过一段很惨的日子，后来跟了雷。她嗓门大，敢在地上打滚，敢同袍哥弟兄扭打着掉进河里，人称“疯婆”。</p>
+<p>沈宝媛起初不敢直接盘问，怕对方起疑，只能借下厨房学做菜、打听偏方，一点点地聊。王笛在书里反复交代资料的来历。沈在望镇只住了一个多月，后来雷大娘和淑英常到成都找她，雷家败落的经过多半是这样续记下来的。</p>
+<h3 class="marker">佃户当舵把子</h3>
+<p>雷明远威风的底子意外地薄。他当过保安队长和副乡长，是望镇的<span class="anchor">副舵把子</span>，可经济上只是一个佃户，租着成都一户尤姓地主的四十亩田。照沈宝媛的记录，他靠“一个佃户的职业养活家小”，又以“大爷的身份在店上闲耍”。</p>
+<p>田里的活不用他动手。家里雇着一个长工，农忙请短工，小兄弟们也会跑来白帮忙。他整天坐在茶馆里喝茶、打牌，跟人用暗语交谈。</p>
+<p>长工辛苦一年，工钱是两石米外加两万块钱。王笛按四川农家的口粮推算，这点收入养活一个人勉强够用。插秧季节雇短工要好酒好饭招待，来帮忙的袍哥兄弟却都不肯收钱，这是舵把子身份带来的实惠。</p>
+<p>他爱讲二十年前带兵捉匪的事。抗战爆发那年他同一伙浑水袍哥结仇，独自喝茶时被一二十人围攻，跳过一道宽沟脱身，随后带人反扑，打死对方好几个。这一仗让他的名声到了顶点。</p>
+<p>可是收成大头要交给地主。沈宝媛指出，“地主剥削农民的情形即使是在一个袍哥的家庭也依然没有例外。”王笛算过细账，连杂粮副业在内，佃农交出的约占一半。雷要养家，还要管一帮弟兄的酒饭，余地很小。</p>
+<h3 class="marker">袍哥怎样管地方</h3>
+<p>书的第二部分离开雷家，讲袍哥的精神世界和办事方式。五月十三是关羽的日子，望镇弟兄聚在土地庙开单刀会，请关公、罚犯规、收新人。入会要有人引荐担保，还要身家清白。</p>
+<p>他们有一套外人听不懂的话，也用手势和茶碗传递意思。一把茶壶对一只茶杯叫<span class="anchor">单鞭阵</span>，是来客在求援。出门在外的人到一个新地方先拜码头，对得上暗号，就有饭吃、有处躲。</p>
+<p>地方上有了纠纷，人们多半不上法庭，而是请有声望的人到茶馆评理，叫吃讲茶。调解人常常就是袍哥大爷。王笛借沙汀的小说《在其香居茶馆里》演示这种场面，一个退休的老袍头一进门，满堂茶客抢着替他付茶钱。</p>
+<p>他们在地方上还同官面混在一起。望镇所在乡的乡长本人就是舵把子，雷当过副乡长，却更愿意强调自己的袍哥身份。政府征税、抽壮丁要靠这些人去办，这些人也借官职扩充势力。沈宝媛批评他们借双重身份压人，甚至贩卖鸦片。</p>
+<p>帮规写着孝敬父母、不欺幼小，对调戏弟兄妻女的处罚尤其重，可以要人性命。义气和私刑出自同一套规矩。</p>
+<h3 class="marker">雷家的女人</h3>
+<p>第十章回到家里。雷明远对儿子和女儿是两种态度，愿意出钱供儿子读书做生意，却绝不肯为淑英花钱。淑英是雷大娘带来的孩子，母亲靠当耳环、卖首饰凑学费。</p>
+<p>他见淑英同两个作风活泼的女孩来往，竟“要推她下河去”。一九四二年，有人传雷大娘那位守寡开茶铺的姐姐留客过夜，他提枪赶去，把铺子砸得稀烂，扬言见到她就要杀死。寡妇从此不敢回镇。</p>
+<p>雷大娘处处护着淑英。她督促继子具龙读书，有一层用意是从男孩的学费里匀出一份给女儿。具龙常逃学，淑英聪明用功，回家还以小先生的姿态给哥哥讲功课。母亲高兴得向旁人炫耀，雷明远却觉得丢脸。</p>
+<p>丫头俊芳原是别家的童养媳，不堪虐待逃出来，到雷家做饭洗衣，没有工钱。叫得慢了要挨骂，顶嘴要挨毒打。她在厨房里同长工们大声说笑，背地里咒主人早死。</p>
+<h3 class="marker">失佃以后</h3>
+<p>雷好面子，一九四三年出门游历各地码头，出手像阔人，回来只能卖谷子填窟窿。终于有一年租子交不上，地主在一九四五年腊月把田和房子转给了姓蔡的新佃户。</p>
+<p>儿子去成都学修汽车。过年照例要招待百余位弟兄，雷只好提前放话不待客。他又重新抽上鸦片，一个月花掉两百多斤米的钱，蔡家补偿的米又被他三石五石地卖出去。</p>
+<p>正月十九，俊芳半夜跑了。弟兄们三天就查到下落，可带走她的人也是袍哥，背后有势力，正舵把子佟念生不愿为雷出头，事情只能“在一种无可奈何的状态之下不了了之”。</p>
+<p>接着雷打算纳妾，雷大娘大闹，从管事那里要钱给女儿交了学费，还准备上法院告他。弟兄们来调解，雷起先不理，听说他们要替妻子撑腰才软下来。最后一家人搬进两间小屋，同推车的苦力做邻居。沈宝媛的记录到一九四六年二月为止。</p>
+<h3 class="marker">寻找和结局</h3>
+<p>二〇一四年王笛开始找沈宝媛和她笔下的地方。沈已记不起往事。望镇是化名，王笛先怀疑是金堂的姚家渡，后来从出城的一条北巷子和燕大的农村服务站推出，应是成都西北的崇义桥。</p>
+<p>雷明远后来怎样，没有任何记载。王笛转而追查邻近新繁县的档案和文史资料。一九四九年底解放军进川，一九五〇年初征粮引发武装对抗，新繁有三十名征粮人员遇难。随后的镇压涉及六百余人，袍哥作为组织就此消失。</p>
+<p>最后两章回头讨论史料。官方档案、小说、袍哥回忆和后来的文史资料各有立场，都只能部分相信。王笛说自己写的其实是两个人，一个是被记录的雷明远，一个是记录他的沈宝媛。</p>
+<p>书的后半还交代了沈宝媛这项调查的来历。燕京大学抗战时迁到成都，社会学系的师生讲究下乡做实地研究，左翼学生也在号召知识分子到农村去。一个城里长大的女学生能在袍哥家里坐上一个多月，背后是一整代学人的风气。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">一个佃户可以当众杀死女儿而无人过问。全书反复在问，这种权力从哪里来，靠什么维持，又是怎样从他手里漏掉的。</p>
+<p>开头的命案逼出一个很具体的问题。民国有刑法，有法院，望镇离省城不远，为什么一个种田人杀了两个人，什么事也没有。王笛的回答是，在乡村日常生活里，国家的法律只是一层很薄的外壳，实际管事的是另一套秩序。</p>
+<p>这套秩序先是靠得住的。散居的农家缺少宗族依靠，政府软弱多变，打官司费时费钱。袍哥提供饭食、庇护和裁断，出门的人凭暗号能找到落脚处，吵架的人在茶馆里能讨到一个说法。一个组织能吸引这么多人，是因为它确实解决问题。</p>
+<p>书里拿别的首领做过对照。开县的蔡兴华吸收船工、小贩和手艺人，回忆中俨然下层人的靠山。金堂的贺松在文史资料里霸占税费、强拉壮丁、买凶杀人。王笛认为雷明远处在两者之间，可能更接近多数首领，既为自己捞好处，也替地方办些事。</p>
+<p>同一套东西也保护着暴力。吃讲茶靠调解人的声望，声望靠面子和武力；帮规严禁奸淫，对女人的贞操因此看得极重。淑清之死正发生在这里。父亲要保住的是一个大爷的脸面，周围的人即使心里不忍，也承认他有处置的权力。</p>
+<p>沈宝媛把这叫作社会制约，意思是规矩、舆论、信仰合在一起压在人身上。王笛接着她往下看，指出这张网的中心就是袍哥，连政府的命令也要经过它才走得通。</p>
+<p>官府同这张网是互相需要的关系。新繁县有位县长感叹，自己的法令抵不上一个袍哥首领“何载之走一趟”。靠他清匪，土匪几天绝迹；可匪案里有许多本来就同这些码头有关。秩序的维护者和扰乱者常是同一伙人。</p>
+<p>可这权力并不像看上去那么硬。书的后半部让人吃惊的地方是，雷明远能开枪打人，却不能让地主继续把田租给他。契约在川西乡村很受尊重，欠租就要退佃，副舵把子也不例外。</p>
+<p>沈宝媛发现望镇的首领大致有两种，一种有钱有地，一种靠武艺打出天下，雷属于后一种。打出来的名声能让人怕他、敬他，却变不成田产。和平日子一长，冲锋陷阵的本事用处越来越小，每天要花的钱一样不少。</p>
+<p>他的地位要用钱来续。请茶请酒、过年开席、接济跑路的弟兄，停一次就少一层人情。收入一断，弟兄们渐渐走远，正舵把子也懒得替他追一个丫头。沈宝媛写他是被众兄弟捧上舞台的，后来也被他们“遗弃在大众的鄙视里”。</p>
+<p>鸦片让这个过程快了许多。他开烟馆挣钱，自己又陷在烟里；靠勾结缉查得来的方便还能让铺子开下去，却挡不住人一天天垮掉。外部的打击、花钱的习惯和身体的衰败叠在一起，没有哪一件能单独解释他的下场。</p>
+<p>权力缩到最后，只剩家门以内。王笛的判断很直接，“雷明远不过是外强中干的人。”“实际上，他所谓的权威，也就是在家庭内部而已。”回头看书里那几次暴力，挨打挨杀的多是女儿、丫头和女性亲戚。</p>
+<p>就连家里这点权威，后来也守不住。丫头跑了，妻子闹到要上法院，反倒是管事的掏钱让继女上学。书里最弱的几个人，各自找到了一点办法。</p>
+<p>更大的一层在结尾。袍哥能在清朝和民国的禁令下活下来，靠的是地方政权管不到底。新政权来到乡场，征粮直接碰到各家的粮食，袍哥照老办法对抗，这一次遇上的国家完全不同。</p>
+<p>晚清以来的现代化拆掉了许多旧的民间组织，新建的政府又补不上那块空缺，袍哥正是在空缺里长大的。王笛写它，也是在问一个基层社会离开国家时靠什么过日子。答案有两面，乡民能自己裁断纠纷、互相接济，也会默许一个父亲在河滩上执行死刑。</p>
+<p>容易读偏的地方有两处。一是把袍哥当成水浒式的好汉，书里确实有施米舍药、保境安民的例子，可开篇那两具尸体始终摆在那里。二是把他们当成清一色的土匪恶霸，雷明远帮学生借桌椅、热心张罗补习班，同时手上有人命。王笛说，“我们很难用简单的好坏来判定这样一个复杂个体。”</p>
+<p>这是一本拒绝给袍哥定成分的书。它更愿意让读者看到，同一个组织怎样一面给人活路，一面要人性命，两件事常常由同一批人来做。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处分别在河滩、雷家的堂屋和七十年后的电话线上。</p>
+<h3 class="marker">行刑前的几句话</h3>
+<p>两个年轻人已经被绑到河边。开枪之前，父亲对女儿说话。书里记下的第一句是“大女，没事就不要回来啊！”女儿应了一声是。第二句是“不要回来把屋头弄得乒乒乓乓的呵！”她又应了一声。</p>
+<p>第三句是“你要报仇就去找那个害你的，不要找我！”她仍埋着头，硬声答应。</p>
+<p>乍一听像寻常人家嘱咐出门的女儿，叫她少回来、别吵闹。其实父亲在同未来的鬼魂谈条件。他相信死人的魂会回家，所以要先把话讲明白。他敢动手杀人，却怕女儿回来找他。</p>
+<p>最冷的是这几句话里的次序。他没有问她做过什么，也没有给她申辩的机会，关心的是自己以后的安宁和账该算在谁头上。流言里的事是真是假，在这里已经无关紧要。</p>
+<p>女儿的回答短到只剩一个字。王笛推测她清楚父亲不会改口，沉默是她仅有的抵抗。雷大娘跟在后面，手里拿着蜡烛和纸钱，一边走一边哭。一个平日能把丈夫压下去的女人，此刻只能预备祭奠。</p>
+<p>开枪的场面里还有一层让人不安。水边有人呼喊愿意出钱救人，两个袍哥弟兄跃进河里，大家以为是去救，结果他们把女孩的头往水底按。这件事雷明远一个人做不成，有人替他跟着、守着、补上最后一下。</p>
+<p>沈宝媛事后写道，河水冲走了一对<span class="anchor">旧礼教所淹埋的可怜虫</span>。这份记录成于事发六年之后，出自旁人转述。即便每个字未必无差，它让人看见一种秩序执行起来的样子，有程序，有观众，有帮手。</p>
+<p>命案还有一个几乎被忘掉的受害者。小学校长的妻子没能救下淑清，精神渐渐失常，半年后投了河。她与雷家没有亲缘，却是书里少数不肯接受这件事的人。满镇的人很快恢复原样，只有她过不去。</p>
+<h3 class="marker">一个败落的年</h3>
+<p>失佃的腊月，雷家退出正屋，挤进偏房。梁上挂着一块新佃户送来的腊肉。雷大娘边吃边想到这个家要垮了，给它起名叫<span class="anchor">垮杆肉</span>。蔡家的织机在隔壁响个不停，这边靠泡菜下饭。</p>
+<p>这个名字有点自嘲的意思。雷大娘经历过比这更坏的日子，天塌不到哪里去。可她也清楚这块肉是顶替他们的人送来的，收下它，等于承认房子和田已经归了别家。新佃户态度越客气，老佃户越没有地方发火。</p>
+<p>大年初一，雷破例没有出门，却把烟具搬到床上抽。两个孩子轮番劝他。淑英说，“你看你身体多坏了，这都是烟害的，设若把烟戒了，身体恢复了原状，又有了气力，大家过得高高兴兴的，多好呢？”</p>
+<p>开口的偏偏是淑英。他嫌她是继女，舍不得为她交学费，还曾经要把她推下河。她的话里没有一句怨，只说身体、力气和一家人高兴。这个读过书的女孩，用最平常的道理同他讲话。</p>
+<p>雷居然软了下来，笑着说以后一定戒。雷大娘高兴极了，一家人吃了一顿愉快的年饭。书读到这里，很难不跟着盼一下。</p>
+<p>正月初五刚过，他又整天耗在烟馆里，吸得比以前更多。过去横行一方的大爷，对手已经换成自己的瘾。沈宝媛笔下的他脸形枯槁，皮包着骨头，旧日的体格和气概都没有了。</p>
+<p>河滩上那个不容任何人劝的父亲，和这个点头答应又转身忘掉的烟鬼是同一个人。书的力量就在这种并置里，不需要谁出来宣判。</p>
+<h3 class="marker">电话那一头</h3>
+<p>王笛在二〇一四年夏天辗转找到沈宝媛的电话。她已经九十岁。通话只有两三分钟，老人说，“我现在年老体弱，记忆力急剧衰退，已经完全记不得过去的事情了，就不要耽误你的时间了，好吧？”</p>
+<p>一个历史学家花了许多周折，离能回答所有问题的人只差一根电话线，得到的是一句客气的回绝。望镇的真名、雷明远的真名和下场，都再无从问起。</p>
+<p>王笛承认深深的遗憾，转念又想到，即使她记得，说出来的也会是经过几十年政治风浪改造过的记忆。一九四六年写下的那两万多字，反而更接近现场。</p>
+<p>清样读完不久，老人去世。后记里写道，“讲故事的人走了，她的故事留了下来。”这句话让读者意识到，雷明远能被我们知道，只因为一个二十一岁的学生肯一趟趟到他家里坐着。那份论文此后几乎无人翻看。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一本很好读的微观史，好处和短处都来自同一个地方，它几乎全靠一份本科毕业论文撑起来。</p>
+<h3 class="marker">好在哪里</h3>
+<p>关于袍哥的书常写码头、大爷和江湖传奇，这本书写的是一个大爷交不起租、买不起菜、被妻子追着吵。把权力放进柴米账里看，它的虚实一下就清楚了。雷家失佃一节尤其有分量，它纠正了首领必定有钱有势的想象。</p>
+<p>王笛的另一个长处是交代来路。哪句出自沈宝媛，哪处是自己推测，多数地方看得出来。他对贺松那类文史资料的政治腔调也保持戒心，没有照单全收。</p>
+<h3 class="marker">有保留的地方</h3>
+<p>雷家的材料其实有限，全书正文却铺到十几万字。作者用川西地理、租佃制度、隐语仪式、各地旧事和学术史来补足。单看都有意思，连着读会几次把雷家忘掉。部分议论前后重复，丫头、学徒几节旁引得尤其远。</p>
+<p>许多推测带着可能二字，比如雷大娘被抛弃后的经历，望镇的确切位置。推理讲得通，仍不是定论。开篇行刑时众人的心理，也有文学笔法的补充，读时要分开记录和想象。</p>
+<p>还有一个书里没有充分解决的问题。沈宝媛受左翼思想影响，对雷家又有私交，她的取舍怎样左右了雷的形象，王笛讲了她的背景，细加盘问的地方不多。一个佃户首领能代表多少袍哥，单凭一例也难下结论。</p>
+<p>全书说袍哥最终走到了民众对立面。这个总结放在雷明远身上站得住，可书里同时写到，一九五〇年的反抗起因于征粮，牵涉许多普通人。结尾的定调比正文的细节来得简单，我更相信那些细节。</p>
+<h3 class="marker">怎么读</h3>
+<p>想读故事，看第一、四、五章和第十至十三章。关心结局，加读第十六章。对暗语和仪式有兴趣读第六至九章。第十四章讲燕京大学和早期社会学，非专业读者可以略过。</p>
+<p>适合对中国乡村、秘密社会和日常史有好奇心的人。期待一部情节紧凑的江湖传记会失望，想找袍哥全史的通论，它也只给一个切面。</p>
+<p class="closing-quote">一个父亲以为自己的话就是法，几年之后，连一个丫头的去留他也做不了主。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 情节、引文和数字据王笛《袍哥》中文版电子本；沈宝媛的话按王笛书中引用照录。</p><p>2. 读了序言、正文十八章和后记，未逐条读注释、征引资料和附录，附录所收沈宝媛原文未与正文对校。</p><p>3. 中文版与英文原版章节不同，系作者在序言中说明；本篇只依据中文版。</p><p>4. 望镇即崇义桥是作者的考证结论；雷明远一九四六年二月以后的经历没有记载。</p></div></div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《袍哥》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E8%A2%8D%E5%93%A5#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>

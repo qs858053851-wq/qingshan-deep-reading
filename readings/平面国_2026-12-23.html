@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>平面国 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   平面国";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%B9%B3%E9%9D%A2%E5%9B%BD#catalogue" title="把《平面国》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">平面国</div><p class="cover-sub">一个正方形见过了立体世界，回到纸面上再也说不清</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[英] 埃德温·A·艾勃特</p><p><strong>译本</strong>邝计嘉、陈老巨 译　译言古登堡计划电子版</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">一个二维国家的等级、恐惧和禁令，以及一个正方形走出去又回来的经历</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">人怎样相信自己看不见的东西，掌权的人又为什么不许他说</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">直线国里的嘲笑、对第四维的追问、牢房里的最后一段</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">一本小书的锋利处和吃力处</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">叙述者是一个正方形，生活在一张无限大的平面上。他先向三维世界的读者介绍自己的国家，再讲自己怎样被带出这个平面，回来以后落得什么下场。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　平面国按边数分等级。一个正方形梦见只有一条线的直线国，随后被来访的球带到立体世界。他回来传讲第三维，被判永久监禁，连自己也渐渐记不清见过的东西。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合对空间、等级和偏见感兴趣的人。第一次读可以从第13节直线国读起，读完再回头看前面的风俗志。</p></div>
+<table class="cast"><tr><th>人物</th><th>身份</th><th>在书里做了什么</th></tr><tr><td>正方形</td><td>叙述者，受过教育的中层专业人士</td><td>被球带进空间，回来传道入狱</td></tr><tr><td>六边形孙子</td><td>正方形最小的孙子</td><td>最早猜到“3的立方”该有几何意义</td></tr><tr><td>直线国国王</td><td>一条线上最长的那条线</td><td>坚持世界只有前后</td></tr><tr><td>球</td><td>来自三维世界的访客</td><td>每一千年向平面国传一次消息</td></tr><tr><td>单点国的点</td><td>没有任何维度的生物</td><td>以为自己就是全部存在</td></tr></table>
+<h3 class="marker">一个压扁了的国家</h3>
+<p>平面国的居民像贴在纸上的影子，可以在纸面上来回移动，却升不起来也沉不下去。他们彼此看见的永远只是一条线。正方形请读者把硬币放在桌上，再把眼睛慢慢降到桌沿，圆会变扁，最后成为一条直线。</p>
+<p>身份由形状决定。士兵和最底层的工人是顶角很尖的等腰三角形，中产是等边三角形，专业人士是正方形和五边形，往上是贵族多边形，边多到近似圆的就是祭司。自然法则规定“儿子比父亲多一条边”，规则图形的家族可以一代代往上走。</p>
+<p>尖角的穷人每代只能把角度加大半度。偶然有一对等腰父母生出等边三角形，全国庆贺，孩子随即被抱走，交给别的人家收养，从此不许回生父母家。正方形看得很清楚，这条细细的上升通道让下层有了盼头，也就少了造反的念头。书里记着至少一百二十次叛乱，都没能成事。</p>
+<h3 class="marker">认人靠摸，靠雾</h3>
+<p>女人在平面国是直线，两头尖得像针，转个身就几乎看不见，撞上去能要人命。法律因此规定她们走专门的门，在公共场所要不停发出“和平叫喊”。她们被认定没有记忆和判断力，正方形说得很干脆，“一旦为女人，终身为女人”。</p>
+<p>认出对方是什么身份，下层靠声音和触摸，摸一个角就知道阶层。上层靠视觉。平面国常年有雾，近处亮远处暗，受过训练的眼睛能从明暗变化里推断出角度。这门本事学费很高，穷人学不起，读不下来的多边形子弟会被两边嫌弃。</p>
+<p>全部秩序都压在“规则”两个字上。边长不等的图形从外面认不准，屋门和街道也容不下，国家于是认定“容忍不规则图形与国家安全格格不入”。角度偏差可以送医院矫正，治不好的关起来或处死。正方形完全赞成，还主张让死刑做得无痛一些。</p>
+<h3 class="marker">颜色起义</h3>
+<p>几个世纪前，一个五边形发现了颜料，先涂自己的房子，再涂家人和自己。涂了颜色，老远就能认出前后左右，视觉辨认、几何学和触摸课一下子没人要了。那是平面国艺术最热闹的年代，两万士兵转身时能翻出橙色和紫色。</p>
+<p>下层接着要求人人平等，提出一项《<span class="anchor">通用颜色法案</span>》，女人和祭司也要上色，前半红，后半绿。这样一来，从某个角度看，女人和祭司一模一样。女人们因此支持法案，祭司阶层眼看要垮。</p>
+<p>起草这个办法的是一个侥幸活下来的不规则圆。转折来自一桩骗局，一个尖角等腰三角形把自己涂成十二边形，骗娶了一位多边形姑娘，姑娘发现后自杀。女人们的态度当场翻转。首席圆克劳斯召开大会，假意让步，随后煽动女人和工人同时动手，半小时内把起事的三角形杀光。从此颜色和谈颜色的词一起被禁。</p>
+<h3 class="marker">圆的统治</h3>
+<p>圆什么活都不干，一切事务由他们支配。他们的教条只有一句，“注意您的外形”。小偷偷东西怪他两腰不等，好人办好事归功于他角度端正。贵族父母为了让儿子多长几百条边，把婴儿送进手术医院，成活的不到十分之一。</p>
+<p>正方形在这里提了唯一一条异议。女人不许读书，男人只好说两套话，当着她们讲爱和责任，背地里把爱叫作“利益预期”。他担心这样下去连男孩的头脑也会跟着退化，恳请当局重新考虑女子教育。</p>
+<h3 class="marker">梦见直线国</h3>
+<p>纪元第二个千年快结束时，正方形梦见一个只有一条直线的国家。男人是短线，女人是亮点，谁也不能从旁边绕过去，左邻右舍一辈子不换。结婚靠声音，一个男人用两张嘴唱出两个声部，和两个妻子的声音合成和声。</p>
+<p>国王很快乐，也很笃定。正方形把身体横穿过这条线，国王只听见声音从自己肚子里冒出来。正方形解释左和右，国王问一个人怎么能朝着自己的内部走。两人越说越僵，国王带着臣民冲杀过来，早饭铃把正方形叫醒。</p>
+<h3 class="marker">球来了</h3>
+<p>当天聪明的六边形孙子问他，三的平方是一个正方形，三的立方是不是也有个图形。正方形骂他胡说，打发他去睡。千年交替的时刻，屋里忽然出现一个会变大变小的圆。那是球，他从“上面”进来，平面只能切出他的一个截面。</p>
+<p>球先讲道理，再做类比，又当场从锁着的柜子里取走账簿，还轻轻碰了一下正方形的胃。正方形认定他是魔术师，用自己最硬的角去撞他。球没有办法，抓住他往上一提，离开了平面。</p>
+<h3 class="marker">从上面看下来</h3>
+<p>正方形在空间里第一次睁眼，看见了全家人在各个房间里的样子，连壁橱里的金币都清清楚楚。他又看见首都的议事大厅，圆们正宣读每千年一次的禁令，凡自称得到异界启示的人一律严惩。球闯进会场宣告三维世界，目击的警察随即被处置，担任秘书长的正方形哥哥被判监禁。</p>
+<p>学会了立方体以后，正方形请求再往上走，去看四维。球大怒，把他扔回了书房。</p>
+<h3 class="marker">回到纸面</h3>
+<p>球又在梦里带他去看单点国，那里只有一个点，自己和自己说话，快活极了。醒来后正方形先教孙子，孩子听见街上正在宣读禁令，立刻改口。他写了一本小册子，画不出任何示意图。回来大约十一个月后，他闭上眼已经想不出正方体。</p>
+<p>终于有一天，他在本地学会的会议上忍不住把经历全说了出来。议会问他能否指出那个方向，能否画出那个图形，他两样都做不到，被判永久监禁。他写下这些回忆时，已经关了七年。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书反复追问，一个人凭什么相信自己看不见的东西，相信了以后又能拿它怎么办。</p>
+<p>平面国人看不见角，却靠雾里的明暗把角推断得很准。他们早就在用推理补足感官，可推到平面之外，这套本事就停住了。限住他们的首先是经验，一辈子没有抬起过眼睛的人，听到“向上”只能理解成向北。</p>
+<p>艾勃特让正方形先站在明白人一边。直线国国王不懂左右，正方形又是示范又是数人头，对方越不信他越生气。几节之后，球对他示范，他的反应和国王一模一样，骂对方是骗子和巫师，扑上去要扎。读者刚跟着正方形笑过国王，转眼就看见他变成了国王。</p>
+<p>被提到空间以后，他总算服了，也很快露出新的问题。他以为自己现在能看见一切，已经近乎上帝。球反问他，看得见别人的肚肠会让人更慈悲、更无私吗。站得高只多给了一个方向的见识，人品并没有跟着长。</p>
+<p>接下来是全书最漂亮的一步。正方形拿球教他的类比往下推，点、线、正方形、正方体，端点从一、二、四到八，那么应当有一个十六个端点的东西。教他类比的老师这时说，那样的国度不存在。球讥笑过平面国人的固执，轮到自己头上，同样听不得。</p>
+<p>单点国把这条线推到底。那个点没有任何外面，别人对它喊话，它当成自己想出来的妙句，越听越得意。国王、正方形、球、点，窄处各不相同，毛病相通，都把自己够得着的范围当成了全部。书里唯一能打破它的办法是类比，也就是承认更低一层的人犯过的错，自己很可能正在犯。</p>
+<p>孙子的经历说得更冷。六边形小孩没见过任何异象，只凭算术就猜到该有一种向新方向移动的图形。第二天他听见街上的禁令，马上说那是瞎说，自己只是闹着玩。看见看不见的东西，对孩子原本不难，难的是在大人的惩罚面前继续承认。</p>
+<p>认识问题在书里始终连着权力问题。圆按外形给人定性，不规则的要矫正，女人不许读书，谈颜色要受罚，见过异界的人要关起来。一个按外形分配地位的社会，最怕有人说形状之外还有东西。议会早就知道球每千年来一次，处理办法写在档案里。</p>
+<p>结局也没有给传道者胜利。亲历过、听懂了、愿意牺牲，都不够让别人相信，甚至不够让他自己一直记得。他在经验里得到的真理，离开经验以后只剩一句口诀，“<span class="anchor">向上，不是向北</span>”。信念怎样在孤立中一点点磨薄，是这本小书比数学游戏深的地方。</p>
+<p>常见的读法把它当作维度入门读物，跳过前半部。前半部其实在交代后半部的赌注，那些等级、禁令和屠杀说明了为什么讲一个几何事实会掉脑袋。另一种误会是把叙述者对女人和下层的轻蔑当成作者本人的话。书的写法是让一个自以为开明的人照实复述本国偏见，让读者自己听出刺耳。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处都在全书的下半部，分别是正方形最得意的时刻、最大胆的时刻和最虚弱的时刻。</p>
+<h3 class="marker">在直线国骂人</h3>
+<p>直线国国王听了半天，仍然认为这个看不见的家伙是个雌性怪物。正方形火了，当面训他。</p>
+<p>“蠢货！你以为你自己是完美的存在，实际上你才是最愚蠢的、最不完美的。你声称自己有眼睛，实际上却只能看见一个点！”</p>
+<p>他接着宣布“我就是理想的、完美的你！你是一条直线，我是无数的直线！”话里的道理并没有错，正方形确实看得见国王看不见的东西。好笑的是语气。他把多出来的一个维度当成了高人一等的资格，连介绍自己都要按平面国的规矩排出身份。</p>
+<p>艾勃特在这里不加一句评语。他只是让几节之后的球用几乎相同的话对付正方形，让正方形用国王那样的怒气回敬。两场戏对着看，读者会发现启蒙者和蒙昧者随时换位，位置取决于这一刻谁多看到一个方向。</p>
+<h3 class="marker">追到第四维</h3>
+<p>正方形刚刚学会看立体，马上请求看老师的内部，理由完全照搬老师的教法。他一项项摆出数列，越说越快。</p>
+<p>“在那神圣的四维之地，难道我们会仅仅徘徊在五维世界的大门前而不推门进去吗？当然不会！”</p>
+<p>这段话有两层味道。一层是学生青出于蓝，他抓住了方法本身，不再满足于老师给的结论。另一层是狂热，他不久前还要拿角刺人，现在一口气要打开六维、七维、八维的大门，还是那个说话不留余地的正方形。</p>
+<p>球的回答很泄气，“这样的国家不存在，这个念头完全不可理喻。”他被问得招架不住，最后只能动手把人扔下去。传授类比的人拒绝类比，用的正是平面国议会对付异见的办法，让对方闭嘴。后来球在梦里认了错，又教他超立方体，可那时正方形已经回不去了。</p>
+<p>值得留意的是两人的推理同样严整。正方形摆出的二、四、八、十六和球先前摆的一、二、四是一套算法，他没有多走半步。分歧只在一点，球亲眼见过第三维，没见过第四维，于是把没见过当成了没有。</p>
+<h3 class="marker">牢房里的最后一段</h3>
+<p>全书收尾时，正方形坐在监狱里，哥哥就关在附近，亲眼见过球，却不肯相信。正方形说自己心情好时还盼着回忆能被后人接受，心情不好时，连见过的正方体都抓不住。</p>
+<p>“有时空间国好像和直线国，单点国一样虚无，甚至这堵限制我自由的墙，这本我正在写的小册子，以及平面国内所有的实体，以及平面国自身，对我来说都好像是发病时的幻想，或是一个虚无缥缈的梦。”</p>
+<p>前面各节语气很自信，连荒唐的风俗都讲得头头是道。到这里，怀疑从空间国一路蔓延到墙和手里的书稿。他没有翻供，也没有得救，只是说不准了。</p>
+<p>这一段让前面的喜剧有了重量。一个人单独守着别人无法验证的经历，时间久了，他分不清那是发现还是病。书里开头那个耐心向读者解释硬币的叙述者，原来是在这样的处境里写字。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">一本很薄的书，构思极巧，读起来前紧后快。</p>
+<h3 class="marker">它好在哪里</h3>
+<p>我最服气它的结构。降一维给你看别人的盲区，再升一维打你自己的盲区，不用一句说教，读者就明白类比是怎么回事。今天讲高维的科普，很多仍在沿用它的办法。把几何和社会等级拧在一起也很高明，认知的限制和制度的限制在同一个世界里互相撑着。</p>
+<p>它今天仍然有用的地方，是让人对自己的常识留一点余地。遇到一个听着荒唐的说法，可以先问它是否在现有框架里根本无法画出来。书也提醒读者，这样的余地不能替代证据，正方形本人就拿不出一样能让议会验看的东西。</p>
+<h3 class="marker">哪里吃力</h3>
+<p>前半部像一篇风俗志，几乎没有情节，论女人的几节尤其不舒服。讽刺对象是维多利亚时代的偏见，这一点读得出来，可叙述者讲得太长太顺，有时分寸很难辨。颜色起义写得热闹，屠杀却处理得轻飘。球的来历和每千年传一次消息的使命交代很少，只当寓言接受。</p>
+<h3 class="marker">怎么读</h3>
+<p>时间少就读第13节到第22节，故事完整。时间够再读第8节到第10节的颜色起义和第12节的女子教育。这个电子版是合作翻译，错字和拗口句子不少，细节要靠耐心辨认。想认真读，可以找一个带全图和作者序言的纸本。</p>
+<p>它适合中学以上的读者，也适合常常纳闷别人为什么这么简单的事都看不懂的人。期待人物和情节的读者会失望。</p>
+<p class="closing-quote">听不懂别人的时候，不妨先想一下，自己是不是正站在那条直线上。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 情节、引文和人名译法依据邝计嘉、陈老巨合译的译言古登堡计划电子版（青苹果数据中心发行），1884年初版这一信息见该版作品简介。</p><p>2. 作者艾勃特当过伦敦城市学校校长、支持女子教育，以及第二版序言回应过厌女指责，属公开史实；本版未收那篇序言。</p><p>3. 译本把梦见直线国和球来访两处都写作1999年最后一天，本篇按千年将尽处理。</p></div></div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《平面国》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%B9%B3%E9%9D%A2%E5%9B%BD#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
