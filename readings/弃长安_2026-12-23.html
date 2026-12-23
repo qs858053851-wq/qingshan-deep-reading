@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>弃长安 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%BC%83%E9%95%BF%E5%AE%89#catalogue" title="把《弃长安》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">弃长安</div><p class="cover-sub">一个皇帝的出逃和一群人的困局</p></div>
+<div class="cover-meta"><p><strong>著者</strong>张明扬</p><p><strong>译本</strong>天地出版社 2022</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead"></p>
+<p>张明扬从公元756年一个下雨的清晨写起，唐玄宗李隆基丢下长安逃走。书里用八章分写李林甫、杨国忠、安禄山、颜杲卿、哥舒翰、杨玉环、李亨和张巡，回答盛世为什么会突然垮掉。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　盛世后期皇帝倦政又好战，军队的精锐全在边境，宰相、太子和边将互相提防。安禄山起兵以后，朝廷里的猜忌接连压过军事判断，长安失守。此后父子争权、将士死守、诗人流离，一代人再没有回到从前。</p></div>
+<div class="primer"><p><strong>读法</strong>　每章以一个人和一样东西为题，舌头、膝盖、香囊、牙齿。书里穿插大量唐诗，也常引今人研究，对史料里靠不住的传说会明白指出。</p></div>
+<h3 class="marker">那个早晨</h3>
+<p>天宝十五载六月十三日天刚亮，李隆基带着贵妃姐妹、皇子皇孙、杨国忠和少数亲信，从禁苑西门悄悄离开。没接到通知的宗室和大臣照常上朝，宫门一开，才知道皇帝走了。</p>
+<p>几天前他还没打算走。潼关一失，报平安的烽火没有亮起，半年多的乐观当场破灭。高适主张招募敢死之士守城，百官反对，杨国忠一口否决。皇帝前一天还到勤政楼宣布亲征，当天下午就悄悄移到北边的宫苑准备脱身。作者认为长安当时未必守不住，叛军兵力有限，各地唐军还在抵抗，缺的是时间、勇气和运气。</p>
+<p>逃亡第一天就十分狼狈。到咸阳没有官员接驾，皇帝靠杨国忠在市集买的胡饼充饥。一个叫郭从谨的老人当面说，陛下多年只听奉承话，才有今天。</p>
+<p>长安在当时是什么分量，书里花了不少笔墨。城中一百零八坊，坊门按时开闭，夜里宵禁，权贵、胡商、举子和伎人各有聚居的地方。它是盛唐的脸面，皇帝一走，很多人的世界就塌了。</p>
+<p>叛军几天后进城，宗室遭屠杀，府库和民宅被抢。留下的官员有的主动投靠，有的被迫受职。杜甫后来被困在城里，对着月亮想家人。王维服药装哑，仍被逼着做了伪官，他写的《凝碧池》日后帮他减了罪。</p>
+<p>书里还提醒，长安陷落不只是一座城换了主人。此后几年里，皇帝、储君、宰相、将领和诗人都被这一天改了命运。以下八章各抓一个人，从二十年前的朝局一直写到众人的结局。</p>
+<h3 class="marker">李林甫的十六年</h3>
+<p>故事要倒回二十年。开元二十四年，张九龄罢相，李林甫接手。作者不同意把张九龄下台简单看成忠臣败给奸臣。那一年在东北边事、废太子、回长安的时间和任用牛仙客四件事上，皇帝和张九龄处处顶着。</p>
+<p>李隆基已经五十多岁，不想再有人推着他往前走。李林甫行政能力很强，又肯顺着皇帝，还肯替他干不便开口的事，尤其是压制太子。三起大案接连冲着太子李亨去，李亨两次被迫同妻妾分开，头发早早白了。</p>
+<p>可每到要动太子本人时，皇帝总会叫停。他要的是一个没有势力的弱太子，并不想换人。</p>
+<p>李林甫怕边将回朝抢相位，力主多用胡人和寒门出身的武将。安禄山由此坐大，而唯一镇得住他的人又正是李林甫。</p>
+<p>皇帝倦政也是慢慢显出来的。开元后期他已多年不离长安，一度想把政事全交给李林甫，高力士当场劝阻。贵妃入宫以后，歌舞和华清宫占去更多时间。作者提醒，不想管事和肯放权是两回事，兵权和人事他始终攥着。</p>
+<p>宰相大权独揽的另一面是堵塞言路。天宝六载，朝廷征召有一技之长的人，李林甫层层把关，最后一个不取，还向皇帝道贺民间已经没有遗漏的人才。杜甫就在落榜的人里。</p>
+<p>李林甫晚年也看得出结局。儿子指着拉车的苦力哭着说，怕将来想做这样的人都不行。他只能叹气。杨国忠趁王鉷案扳倒他的盟友，又借南诏战事同他缠斗。李林甫死后不久遭清算，棺木被劈开，家人流放。</p>
+<h3 class="marker">杨国忠的预言</h3>
+<p>李林甫一死，杨国忠接班。他靠理财得宠，把各地的钱帛堆满长安府库，皇帝越发觉得花不完。开边的仗一场接一场，单是751年就打了三场败仗，打南诏、征契丹和怛罗斯之战。</p>
+<p>杨国忠反复说安禄山必反。他怕的主要是安禄山回朝当宰相。安禄山的相位被他搅黄，长安的宅子又遭他派人搜查。作者的判断是，安禄山原本更可能等老皇帝去世后再动手，是皇帝和宰相一起把他往前推。</p>
+<p>与此同时，安禄山手握边军里最强的十八万多人，换掉汉将，收养亲兵，暗中调走好马。皇帝直到起兵前几个月才起一点疑心，十月照旧去华清宫泡温泉。</p>
+<p>皇帝对安禄山的信任近乎偏执。安禄山胖得出名，见了太子不肯下拜，说自己只知有陛下。他认贵妃做干娘，跳起胡旋舞来很快。在多疑的皇帝眼里，这样一个胡人在朝中没有根基，比太子身边的人安全得多。</p>
+<p>杨国忠派人查过、告过，皇帝都不当回事。高力士也提醒过边将兵太重。到起兵那年，安禄山要求用三十二个胡将换掉汉将，皇帝随口就准了。后来他称病不肯进京观儿子的婚礼，朝廷仍然没有动作。</p>
+<p>盛唐诗人也卷在开边的热潮里。高适、岑参先后投到西北军幕下写军功，李白一面歌颂出征，一面写下痛切的反战诗，杜甫的《兵车行》直指开边无度。作者认为他们并不是一概反战，想建功和看见苦难同时存在于一个人身上。</p>
+<h3 class="marker">三十三天丢掉洛阳</h3>
+<p>天宝十四载十一月初九，安禄山带十五万人从范阳南下。作者解释他为何势如破竹，一是突然，二是骑兵强，三是唐朝精兵全在边境，内地空虚，新募的市井子弟连盔甲都穿不好。</p>
+<p>封常清夸口短期取下安禄山首级，在洛阳募了六万新兵，五战五败，三十三天洛阳就没了。他退到陕郡，和高仙芝合兵退守潼关。这个决定是稳妥的。</p>
+<p>可监军宦官边令诚回长安告了一状，皇帝一怒之下把两人都处死。封常清的遗表劝皇帝不要轻敌。高仙芝临刑时，全军高喊冤枉。</p>
+<p>开战之初的朝廷有一种奇怪的乐观。杨国忠说十天半月就能见到安禄山的首级，封常清也拍了胸脯。皇帝宣布亲征，太子监国的消息让杨家惊恐，贵妃以死相请，这件事就搁下了。作者认为这一次干政埋下了她后来的结局。</p>
+<p>洛阳陷落时，不少官员转身投降，也有人穿好朝服坐在衙门里等死。安禄山随后忙着称帝，国号大燕，进攻势头反而停了下来。这给了唐军半年喘息。</p>
+<h3 class="marker">河北有人站出来</h3>
+<p>平原太守颜真卿早做了准备。他堂兄颜杲卿起初假意投降，随后夺下土门关，河北十七郡一时反正。仅八天后史思明兵临常山，友军见死不救，城破后颜杲卿骂贼而死，颜氏一门遇害三十多人。</p>
+<p>接着郭子仪、李光弼出兵河北，在嘉山大败史思明，叛军后路几乎断绝。安禄山甚至考虑放弃洛阳。到这时，形势对唐朝很有利。</p>
+<p>河北的战事还牵动着普通守军。史思明后来反扑时，有的郡守开城迎降，有的守到最后一人。饶阳坚持了近一年，猛将张兴被俘后还反过来劝史思明回头，受酷刑而死。忠和降常常在同一座城里相邻发生。</p>
+<h3 class="marker">潼关一战</h3>
+<p>中风未愈的哥舒翰被起用守潼关。他同杨国忠原是对付安禄山的盟友，后来倒向太子。两人你来我往，哥舒翰诱杀了杨国忠派来掌兵的亲信。</p>
+<p>这时情报说陕郡叛军不满四千。皇帝急着反攻，杨国忠想解除身边的威胁，接连催战。哥舒翰、郭子仪、李光弼都主张坚守。哥舒翰恸哭出关，在灵宝西原中伏，近二十万人只回来八千多。他被部下绑去洛阳，对着安禄山跪下求生，一年后仍被杀。</p>
+<p>为什么明知危险还要出关，书里分得很细。皇帝要赶快平叛，好挽回威望。杨国忠怕这支大军回头对付自己。军中确实有人劝哥舒翰带兵回长安除掉他，哥舒翰没答应。可宰相并不知道他不会，只看见刀在那里。</p>
+<h3 class="marker">马嵬驿</h3>
+<p>逃亡第二天，饥疲的禁军在马嵬驿停下。杨国忠被乱兵杀死，接着禁军要求处死贵妃。李隆基说她深居宫中，不知道杨国忠的事。高力士一句话点破处境，“将士安，则陛下安矣”。杨玉环死在佛堂，三十八岁。</p>
+<p>幕后是谁，作者比较了高力士和太子两种猜想，认为太子主谋的可能性更大，同时承认两边都有说不通的地方。随后百姓拦路挽留太子，李亨就此同父亲分道，北上灵武。</p>
+<p>分道之后两边都不好过。太子北行途中同一支溃军误打一场，到新平时人马折损过半，沿途太守弃城逃跑。直到朔方官员主动来迎，他才算有了根基。在皇帝这一边，入蜀的队伍一路散漫，到成都只剩一千三百人。</p>
+<h3 class="marker">灵武和凤翔</h3>
+<p>李亨在灵武即位，李隆基一个月后才知道，只好认账。新皇帝急于收复长安，把朔方军从河北调回，河北重新沦陷。宰相房琯用牛车布阵，几天里死伤数万。弟弟永王李璘在江南起兵，一个月就溃败，入幕的李白因此下狱流放。</p>
+<p>谋士李泌主张先取范阳端掉叛军老巢，两京自然可下。李亨不听，因为收复长安才能让父亲交权、让自己坐稳。757年唐军借回纥骑兵在香积寺大胜，收回长安和洛阳。代价之一是答应把城中财物和人口交给回纥。</p>
+<p>李白的遭遇是其中一段插曲。安禄山起兵时他正在南方，辗转接回妻儿。早几年他曾北上幽州，想在安禄山军中找出路。永王招他入幕，他兴冲冲写诗歌颂东巡，兵败后被关进浔阳狱，又判长流夜郎，半路遇赦。</p>
+<h3 class="marker">睢阳</h3>
+<p>安禄山在757年初被儿子和近臣合谋杀死。新政权派十三万人攻睢阳。张巡和许远只有六千八百人，用草人借箭、削蒿射敌、见招拆招守了九个月，保住江淮的钱粮。</p>
+<p>后来城中粮尽，发生了吃人的惨事。援军近在邻郡，坐视不救。南霁云突围求援，当场断指，仍搬不来兵。城破时只差几天就有救，张巡等三十六人遇害。</p>
+<p>张巡的本事不止于死守。他让射手认出敌将尹子奇，一箭射中左眼。叛军用云梯、钩车、木驴、土坡轮番攻城，他一样样拆掉。许远自认不善用兵，把指挥权整个交给他，自己管粮草。这种让贤同样难得。</p>
+<h3 class="marker">回到长安</h3>
+<p>李隆基回到长安，父子当众演了一场谦让。两年多后，宦官李辅国带刀拦路，把太上皇迁到太极宫，高力士等身边人被赶走。762年父子两人相隔十三天去世。王维在自责中过完余年，李白病死当涂，杜甫漂泊到死，再没回过长安。</p>
+<p>收复长安后，朝廷清算做过伪官的人。有人主张一律处死，李岘劝皇帝区别对待，理由是河北未平，杀尽了就没人肯回头。最后分六等治罪。王维靠弟弟请求削官赎兄和那首诗免于重罚。</p>
+<p>后面的仗并没有结束。郭子仪等九节度围攻安庆绪，朝廷不设统帅，只派宦官监军，几十万人在邺城溃散。史思明再次称帝，又被儿子所杀。763年史朝义自缢，叛乱才算平定，河北却从此落在降将手里。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead"></p>
+<p>作者在后记里说得清楚，他想同时回答盛世何以出现、变乱何以爆发。答案藏在这群人各自的困境里。把全书归拢起来，大致有这几层。</p>
+<p>第一，盛世的毛病长在它最得意的地方。开边带来威名，也把兵力抽到边境，养出强藩。府库充盈鼓励挥霍，又鼓励开战。</p>
+<p>第二，皇权的猜忌是一条贯穿线。玄宗防太子，肃宗防太上皇和兄弟，李林甫、李辅国替人出手。同样的事过十几年换了位置重演。</p>
+<p>第三，朝廷里的争斗会改写战场。杀高仙芝、催哥舒翰、弃河北、急取长安，每一步都有军事之外的算计。</p>
+<p>第四，人很难按忠奸两栏归类。达奚珣曾揭穿安禄山，城破后投降。哥舒翰战前苦劝，战败后拒降，见到安禄山又跪下。逼反安禄山的杨国忠，也办过几件像宰相的事。</p>
+<p>第五，安禄山也有自己的困境。信任他的皇帝老了，太子和宰相都要除掉他。作者认为他起兵多半是被推到这一步，不像传统说法里那样蓄谋多年。</p>
+<p>第六，要对乱世中的人留一点同理心。王维受伪职，杜甫替人鸣冤，张巡守城而越过底线，作者不肯简单判决。</p>
+<p>第七，秩序并不会自动存在。后记借熵的说法提醒读者，安稳很奢侈，要像呵护所爱的人那样呵护它。</p>
+<p>这些意思能站住，靠的是作者让人物互相对照。高适和李白同处一场内斗，一个升官，一个下狱。颜杲卿先降后起，达奚珣先忠后降。开头和结局都不能单独说明一个人。</p>
+<p>他也反对几种省事的解释。胡旋舞、贵妃和胡人常被当作祸根，作者认为这是牵强附会。异象和预兆也一样，是人厌恶不确定，事后总想找个能讲得通的缘由。</p>
+<p>把眼光放远，影响不止于一朝。回援的西北边军撤出西域，唐朝的经营从此收缩。河北三镇成形，中央的号令长期过不去。用作者引述的学者看法，这场乱事虽然平了，它留下的格局一直拖到唐亡。</p>
+<p>书名本身也是一层意思。表面上是皇帝抛弃一座城，往深处看，每个人都失去了自己心里的长安。诗人求仕不得，储君得了皇位却失了父子之情，太上皇回到城里也回不到从前。</p>
+<p>写法上，作者让政治、战场和诗歌交错推进。每到紧要处，就停下来看看此刻李白、杜甫、高适在哪里。大事由帝王将相决定，代价却落到每一个在路上的人身上。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead"></p>
+<p>最值得细读的几处。</p>
+<h3 class="marker">一座冰山</h3>
+<p>杨国忠刚上台，有人劝进士张彖去投靠。张彖回答说，别人当他是泰山，“吾以为冰山耳”。三年半后，冰山在马嵬驿塌了。作者用这个小故事开场，整章的结局先亮在读者面前。</p>
+<h3 class="marker">预言怎样成真</h3>
+<p>杨国忠那一章最有分析力。一个人反复喊别人要反，皇帝半信半疑，被喊的人只好做准备，准备又让指控更像真的。作者借反身性的说法解释这个圈。读到这里，会想起许多组织里互相提防最后坐实的事。</p>
+<h3 class="marker">高仙芝的最后一问</h3>
+<p>边令诚诬他克扣军粮。高仙芝说退兵有罪他认，贪粮绝无此事，转身问士兵。全军喊冤，声音震地，刑仍然照行。他看着裹封常清尸身的破席，说起两人几十年的提携。这一段写得很克制，分量却最重。</p>
+<h3 class="marker">雍丘的天子画像</h3>
+<p>长安失守的消息传到雍丘，六个将领劝张巡投降，理由是皇帝死活都不知道。张巡当面应下，第二天挂起天子画像领众人朝拜，趁大家流泪时把六人推出斩首。军心就此稳住。他的决断和狠劲在这里已经露出来，后来睢阳城里的事并非凭空出现。</p>
+<h3 class="marker">二十万人出关</h3>
+<p>哥舒翰上奏说四千弱兵必是诱饵，郭子仪、李光弼也说守住潼关、直取范阳才稳妥。道理讲得明明白白。信使仍一道接一道来，他只能哭着出关。四天后唐军在狭道里前后受敌，连逃回关前的人也有许多掉进护城的深沟。</p>
+<h3 class="marker">军粮与军心</h3>
+<p>逃到扶风时，禁军又要闹事。恰好蜀地的十几万匹彩帛运到，李隆基全摆在院中，说自己用人失当，愿意让大家带着这些回家。士兵哭着表示追随到底。七十二岁的皇帝在绝境里，手腕还在。</p>
+<h3 class="marker">李泌的两次判断</h3>
+<p>一次是平叛方略，先打范阳。另一次是李亨要请太上皇回来、自己退回东宫，李泌断言太上皇不敢回。皇帝问缘由，他只答“理势自然”。改用百官名义、只叙孝思的奏表一到，太上皇果然高兴动身。懂权力的人，看得出漂亮话底下的压力。</p>
+<h3 class="marker">紫袍迎父</h3>
+<p>李隆基回京途中，李亨脱下黄袍换上太子时穿的紫袍，下马快步行礼。父亲亲手给他披上黄袍，他再三推辞才接受。两人都哭了，也都清楚这是做给天下看的。在此之前几天，太上皇的护卫刚被缴了械。作者把这两件事放在一起，温情和防备同时成立。</p>
+<h3 class="marker">断指的人</h3>
+<p>南霁云突围到临淮求援，贺兰进明不肯发兵，反而设宴想把这员猛将留下。南霁云说城里断粮已久，自己一个人吃不下去，随后斩下一指作证，连夜回城。作者让这一幕和城内的惨状前后相接，忠勇和见死不救摆在同一张桌上。</p>
+<h3 class="marker">诗人在场</h3>
+<p>李白、杜甫、高适早年同游梁园。乱起之后，高适领兵讨永王，李白正在永王军中。李白托人寄诗，高适没有回应。几年后高适在蜀地接济杜甫。三个人的交情，被一场皇室内斗分出了远近。</p>
+<h3 class="marker">香囊</h3>
+<p>贵妃草草葬在路边。一年多后太上皇暗中派人改葬，发现肌肤已坏，香囊还在。他看着香囊流泪。全书写权谋很多，写到这里只用几句话，读者反而停得最久。</p>
+<h3 class="marker">颜真卿的祭稿</h3>
+<p>书里讲《祭侄文稿》，把涂改和潦草处同常山城破对应起来。一件今天当书法看的东西，原来是一个叔叔写给侄儿的哭声。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead"></p>
+<p>读这本书最大的感受是，安史之乱不像一场突然的天灾。每一步单看都有当事人的理由，连起来却把一个盛世推下去。</p>
+<p>作者用诗串起全书也很有用。史书里的军数和日期记不住，杜甫写征夫、写潼关、写曲江，读者一下就知道那些数字落在谁身上。诗不能当史料逐字用，但能补上史书不写的心情。</p>
+<p>全书对制度讲得相对简略。府兵怎样瓦解、节度使怎样坐大、财政怎样支撑开边，都点到了，但篇幅让给了人物。想弄清结构性的原因，还需要配一本制度史。</p>
+<p>这本书的长处是把复杂的政局讲得顺。每个人想要什么、怕什么，一步步摆开，读者自然明白为什么明知危险还是要那样走。对史料里的猪龙、金鸡障、脱靴之类传说，作者也会提醒存疑。</p>
+<p>它的风险也在顺。动机写得越清楚，越容易忘记那是后人的推断。逼反、表演、主谋这些判断，书里有时说是可能，有时讲得很肯定。读的时候值得分开记，哪些是史书记下的事，哪些是今人的解释。</p>
+<p>现代比方用得多，现实扭曲力场、垃圾时间、索罗斯，读来轻快，偶尔也把唐人说得像今天的人。诗人的段落很好看，不过有几处离主线较远。</p>
+<p>我自己最受触动的是那些本可以停下的时刻。守潼关的方案清清楚楚摆在那里，三位将领都说了。决定的人听得懂，只是另有更要紧的顾虑。一个错误的决定常常不缺正确的意见。</p>
+<p>张巡那一章最难下判断。守住江淮的功劳很大，城里人的命也是命。作者说知他罪他都交给历史，我理解这种克制，但读者不该因为结果有利就把那些死者略过去。</p>
+<p>他对王维的宽容也值得想一想。没有身处刀口的人，很容易替别人要求一死。可宽容也要分清对象，被迫受职的人和主动带路的人并不一样。</p>
+<p>李泌也让人喜欢。他看清了利害，说了该说的话，对方不听就不再纠缠，功成之后坚决离开。能进言，也知道什么时候退，比只会直谏更难。</p>
+<p>所以可以拿它问自己一句。当我坚持某个判断时，里面有多少是在看事情本身，有多少是在保面子、防别人、急着证明自己。</p>
+<p class="closing-quote">好意见摆在桌上，还要有人肯放下私虑去听。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据张明扬《弃长安》天地出版社版写成。书中对动机和幕后主使的判断是作者观点，马嵬驿之变的主谋史学界并无定论。</p><p>2. 本文未逐项核对《旧唐书》《新唐书》《资治通鉴》原文。人数和兵力沿用书中数字，古代史料的数字常有水分。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《弃长安》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%BC%83%E9%95%BF%E5%AE%89#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
