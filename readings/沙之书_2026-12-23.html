@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>沙之书 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   沙之书";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%B2%99%E4%B9%8B%E4%B9%A6#catalogue" title="把《沙之书》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">沙之书</div><p class="cover-sub">十三篇晚年小说，让装不下的东西闯进普通人的一个晚上</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[阿根廷] 豪尔赫·路易斯·博尔赫斯</p><p><strong>译本</strong>王永年 译，上海译文出版社</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">十三个故事各讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">一个有限的人碰上无限的东西，会怎样</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">一张钞票、一场大火、三件礼物</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">短、平、老练，也有几篇站不太稳</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">这是博尔赫斯晚年的短篇集，书末后记写于一九七五年。十三篇大多很短，叙述者常是个上了年纪的读书人，口气平常，讲的事情却不合常理。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　一个人在河边遇见年轻时的自己，一个庄园主想召开代表全世界的大会，一个诗人写出只有一行的诗，一个退休馆员买到一本没有首页和末页的书。每个人都短暂碰到了整体，然后为此付出点什么。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合喜欢想问题、不求情节热闹的人。第一次读先看《另一个人》《沙之书》《圆盘》，再啃最长的《代表大会》。</p></div>
+<table class="cast"><tr><th>篇目</th><th>谁在讲</th><th>发生了什么</th></tr><tr><td>另一个人</td><td>老年的博尔赫斯</td><td>在河边长椅上遇见不满二十岁的自己</td></tr><tr><td>乌尔里卡</td><td>哥伦比亚教授</td><td>在约克同一个挪威女子过了一夜</td></tr><tr><td>代表大会</td><td>最后一位大会代表</td><td>一个庄园主筹办世界代表大会</td></tr><tr><td>事犹未了</td><td>回国的侄子</td><td>叔父的红房子住进了看不懂的东西</td></tr><tr><td>三十教派</td><td>一份残稿的作者</td><td>记下一个同敬耶稣和犹大的教派</td></tr><tr><td>奇遇之夜</td><td>咖啡馆里的老人</td><td>十三岁那晚同时见到爱和死</td></tr><tr><td>镜子与面具</td><td>旁述者</td><td>爱尔兰国王三次命诗人颂胜</td></tr><tr><td>翁德尔</td><td>冰岛诗人</td><td>寻找一个能代替全部诗歌的词</td></tr><tr><td>一个厌倦的人的乌托邦</td><td>七十岁的教授</td><td>走进几千年后的一户人家</td></tr><tr><td>贿赂</td><td>作者转述</td><td>一个学者用攻击换来推荐</td></tr><tr><td>阿韦利诺·阿雷东多</td><td>旁述者</td><td>一个青年闭门两个月后刺杀总统</td></tr><tr><td>圆盘</td><td>一个樵夫</td><td>为只有一个面的圆盘杀了人</td></tr><tr><td>沙之书</td><td>退休的图书馆员</td><td>换来一本页数无穷的书</td></tr></table>
+<h3 class="marker">两次相遇</h3>
+<p>《另一个人》里，一九六九年的博尔赫斯坐在剑桥的河边，长椅那头的青年说自己住在日内瓦。两人报得出同一个书柜，却话不投机。青年要写歌颂全人类博爱的诗集，老人说广大群众是个抽象概念。</p>
+<p>老人为了证明身份，报出家里的马黛茶罐和书架上的书，对方说这什么也证明不了，做梦的人当然知道梦里人知道的事。两人约好第二天再见，谁都明白对方在撒谎。临别老人告诉青年，他将来几乎失明，那像夏天的天黑得很慢。</p>
+<p>《乌尔里卡》是集子里少见的爱情故事。哥伦比亚教授在约克认识了挪威女子，两人踩着新雪走向客栈。他听见英国早已绝迹的狼嗥；她预言一声鸟叫，笑说自己是快死的人。他们借北欧传说里的一对名字互相称呼，一夜之后各走各的路。</p>
+<h3 class="marker">一个要装下全世界的大会</h3>
+<p>《代表大会》最长。外省来的穷青年费里，跟着同事走进一个聚会。乌拉圭庄园主格伦科埃进议会被拒，便要办一个代表所有人的大会。问题马上来了，一位女秘书代表秘书、挪威女人，还是代表所有美丽的女人。</p>
+<p>组织越铺越大。庄园里盖会场，图书室先收百科全书，后来连账册和节目单的合订本也整包买进。费里被派去伦敦研究大会用语，爱上一个女学生。四年后，格伦科埃卖光了土地，下令把书全部烧掉。</p>
+<p>费里在伦敦翻查世界语、沃拉普克和威尔金斯的分析语言。同去的费尔明在巴黎大肆挥霍。副主席特威尔处处怂恿扩充，事后嘀咕自己原想干坏事，却干了好事。叙述这一切时费里七十多岁，当年的代表只剩他一个知道内情的人。</p>
+<h3 class="marker">看不懂的房子和一个教派</h3>
+<p>《事犹未了》是向洛夫克拉夫特致敬。叔父死后，房子被一个叫普里托里乌斯的人买走。侄子暴雨夜闯进去，看到的家具同人体毫无对应。他正要下梯子，主人回来了，故事停在那一刻。</p>
+<p>《三十教派》伪装成一份拉丁文残稿。教徒认为十字架悲剧里只有两个自觉的演员，耶稣和犹大。其余人不知不觉参加了演出。教名来自三十枚银币，成员到了年龄，自愿被钉上十字架。</p>
+<h3 class="marker">一夜、一行诗、一个词</h3>
+<p>《奇遇之夜》的老人回忆十三岁时跟雇工进镇。一个被称作女俘的女子反复讲印第安人突袭的旧事，当晚他和她躺在一起，下楼又看见逃犯莫雷拉被刺刀捅死。爱和死，几小时里都碰上了。</p>
+<p>《镜子与面具》里，国王三次给诗人一年期限，要他颂扬胜仗，最后一首只有一行，两个人都为它付了代价。《翁德尔》里，一个冰岛人听说某个民族的诗只有一个词，为此流浪多年，做过奴隶和苦工。临终的歌手问他第一个女人给了他什么，他答一切，歌手才唱出那个词。</p>
+<h3 class="marker">未来、手腕和一声枪</h3>
+<p>《一个厌倦的人的乌托邦》里，几千年后的人活几个世纪只读五六本书，没有历史、博物馆和政府，活够了就自己走进死亡室。《贿赂》里，年轻学者故意撰文抨击评审人的教学法，算准对方为了显得公正会支持自己。</p>
+<p>客人是七十岁的文学教授。主人听他说起印刷、报纸和政客，一一告诉他这些都取消了。临走送他一幅画，颜色是他的眼睛看不出的。教授回到墨西哥街的办公室，画还留着。</p>
+<p>《阿韦利诺·阿雷东多》写一八九七年的乌拉圭。青年卖掉书，撇下女友和朋友，把自己关在后院，每晚撕一张日历。八月二十五日，他打听清楚哪一个是总统，开了枪，然后自首，声明与别人无关。</p>
+<p>动手前两个月最见笔力。他背《圣经》章节，自己同自己下棋，缺一个车就拿子弹顶上。士兵在杂货铺逼他喊总统万岁，他照办了，被人笑作胆小鬼。他忍下来，因为要等的只有那一天。</p>
+<h3 class="marker">两件不可能的东西</h3>
+<p>《圆盘》里，流亡的老国王摊开手掌，上面是奥丁的圆盘，只有一个面。樵夫从背后给了他一斧子。圆盘落地不见，樵夫找了许多年。</p>
+<p>《沙之书》里，一个卖《圣经》的苏格兰人带来一本怪书。页码乱跳，插图翻过就再找不到，封面和手指之间总会冒出新的书页。叙述者拿退休金和祖传《圣经》换下它，从此不大出门，最后把它塞进国家图书馆地下室。</p>
+<p>书脊印着“圣书”和“孟买”，苏格兰人说是在比卡内尔一带用几个卢比和一部《圣经》换来的，原主不识字。一页印着40.514，接下去却是999。刚看过的一幅铁锚插图，合上再开就找不到了。叙述者拿出认真讨价的架势，对方钱数也不数就收下走了。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这些故事反复在问，一个活在有限时间里的人，能不能拿住一个完整的东西。大会、词、书和圆盘，是它的几种样子。</p>
+<p>《代表大会》把问题摆得最大。想代表全人类，先得决定谁代表谁，这一步就走不完。图书馆要收一切见证，结果堆成没有目录的大包小包。越追求周全，事情越像笑话。</p>
+<p>格伦科埃烧书那天给出另一种答案。大会早就开着，从有世界以来就开着，那些书、那些牛、挥霍家产的浪子都在里面。整体不用建造，人本来就是它的一部分。领悟这一点的代价是他的全部土地。</p>
+<p>《镜子与面具》从语言这头走同一条路。第一首颂歌样样合乎古法，谁也没有被打动。第二首打破规矩，只有学者能懂。第三首只有一行，写的人和听的人面色惨白。越接近整体，能说的越少，付的越多。</p>
+<p>未来人的画和竖琴也可以放在这里看。画布几乎空白，琴声几乎听不见，主人说用老眼光看不出颜色。艺术走到极简，旁人已经接收不到。那个时代的人各自创造所需的一切，也就很少有什么能被两个人一起看见。</p>
+<p>《翁德尔》补上一个条件。那个词没有人能教。寻找者得先挨过苦工、背叛和爱情，再听一次，才听得懂。他最后用完全不同的词唱出来，歌手说他明白了。整体要经过一个人自己的经历，才成为他的。</p>
+<p>到了《沙之书》，无限变成一件可以买卖的东西。占有它的幸福很快变成怕偷，又怕它并不真正无限。叙述者把自己也看成怪物。有限的人想把无限放在书架上，放进来以后，生活里别的东西都被挤出去。</p>
+<p>卖书人脱手时也一样急。他是长老会派，强调自己问心无愧，没有蒙骗那个印度人，这番表白本身就透着不安。书从一个人手里换到另一个人手里，每一任主人都先想要，后想甩掉。叙述者不敢烧它，怕一本无限的书烧起来没有完。</p>
+<p>《圆盘》是它的缩影。樵夫想拿圆盘换金条做国王，为此杀了人，东西却再没找到。老国王攥紧拳头时它在，一松手倒地就没了踪影。想占有的念头一起，整体就从手里漏掉。</p>
+<p>另一条线是遗忘。河边的老人猜年轻的自己会忘掉这次相遇。未来人靠遗忘生活。阿雷东多拨停了钟。叙述者藏书时尽力不记住是哪一层。记得太多和包下一切，在这本书里是同一种负担。</p>
+<p>时间也在里面打转。河水让叙述者想起赫拉克利特。阿雷东多在后院熬到分不出日夜，反而想起放过风筝的田野、赶牲口扬起的尘土和河滩。卖书人说，如果时间无限，人就处在时间的任何一点。这些老人回望的那些夜晚，也像沙之书里翻过就找不回的页。</p>
+<p>人常把博尔赫斯读成冷冰冰的智力游戏。这一集里，老人对另一个自己生出怜惜，费里半个世纪后仍记着贝雅特丽齐，格伦科埃的马车载着大家闹到天亮。据此我读作，奇想总要落在一个会老、会想念的人身上才有分量。</p>
+<p>后记里作者说《乌托邦》那一篇最认真、最忧郁。这话提醒读者别只当它是设计未来。一个什么都舍掉的世界，清静是清静了，末尾那座火葬场的发明者名叫阿道夫·希特勒。遗忘过头，连这个名字也能被当成慈善家。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处最见功力的地方。</p>
+<h3 class="marker">一张钞票</h3>
+<p>两个博尔赫斯争论谁在做梦。老人掏出美元，青年一看年份就嚷起来，撕了钞票。在青年嚷起来的地方，叙述者插了一句括号里的话，几个月后有人告诉他美元上不印年份。</p>
+<p>结尾由此推出解释。青年是在梦里同老人说话，所以会忘；老人是醒着的。他写道，“<span class="anchor">另一个人梦见了我，但是梦见得不真切。现在我明白他梦见了美元上不可能出现的年份。</span>”</p>
+<p>妙处在证据倒过来用。本来用钞票证明这事是真的，钞票上的破绽却成了青年在做梦的证据。一个细小的错，让老人能把这桩怪事安放下来。读者仍会发现，递出钞票的正是那个自称清醒的人。</p>
+<p>后记交代了设计时的考虑，两个人的区别要足以显出是两个，相似又要像是一个。书里的做法是让他们记得同样的书柜和藏书，却对同样的问题给出不同回答。年轻人信博爱和新比喻，老人只信具体的个人。隔开他们的是几十年的经历。</p>
+<p>这一篇开头还有一层安排。事情发生在一九六九年，作者隔了三年才写，说写下来别人会当故事，时间久了自己也当故事。写作本身成了忘掉它的办法，正好和结尾那个忘了邂逅的青年对上。</p>
+<h3 class="marker">大火和马车</h3>
+<p>堂亚历山大冲下来，声音像换了个人。书搬了近一小时，堆在泥地院子里点着。那个采购书的人几乎说不出话。一个文绉绉的代表接了一句，每隔几个世纪就得烧掉亚历山大城的图书馆。</p>
+<p>然后他说，大会就是烧掉的书，就是粪土堆里的约伯和十字架上的基督，也是那个把家产花在女人身上的没出息小子。费里在这时认错，说自己为了爱情赖在英国。庄园主说早料到了，连他也算在内。</p>
+<p>接着是一辆敞篷马车，随车夫走到哪里算哪里。所见只有监狱的黄墙、街角跳舞的两个男人、一个市场。费里写道，“<span class="anchor">重要的是我们感觉到我们的计划</span>（我们不止一次地拿它当取笑的话题）确实秘密地存在过，那计划就是全宇宙，就是我们。”</p>
+<p>几页抽象议论之后，落点是一个通宵的散步。那种情趣后来再没回来。作者让领悟有时限，天一亮，众人发誓不提，各自散去。</p>
+<p>这一段还有两个小人物值得看。头一次开会时那个穿水手服、很快睡着的男孩再没有下文，黑人代表坐在马车脚踏板上一直微笑，叙述者说不知道他是否明白。代表所有人的大会，里面的人各懂各的。费里没有替他们补上想法。</p>
+<h3 class="marker">三件礼物</h3>
+<p>国王的赏赐自己会说话。第一首诗换来一面银镜，它照出的是已有的东西。第二首换来黄金面具，好诗成了另一张脸。第三首之后是一把匕首。</p>
+<p>这篇只有几页，三次重复像民间故事，国王也明说寓言喜欢三。第三次的不同全在细节里，诗人空着手来，脸被什么东西改过，起初不敢念。那一行写的是什么，全篇一个字也不给。</p>
+<p>据说诗人出了王宫就自杀，国王成了乞丐。国王把这叫作<span class="anchor">了解到美的罪孽</span>。赢得胜仗的王和写得出一切的诗人，都承受不起自己要到的东西。</p>
+<p>同《翁德尔》并读很有意思。两篇都在找一个能装下一切的最短的词句，一个人因此丧命，另一个人唱出来以后得到认可。区别在前者是奉命去写，后者为它过了半辈子。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一本读得快、放不下的小书，水准并不齐。</p>
+<p>最好的地方是省。长句和炫学少了，不可能的事用记账一样的口气说出来。《圆盘》两页写完贪念、杀人和终生寻找。《沙之书》从敲门到藏书，没有一处解释那本书怎么来的，读者却信了。</p>
+<p>开头的手法也很稳。叙述者总先交代自己记性不好、不善描写，或者声明这事千真万确，然后把时间地点钉得很细。剑桥的长椅、贝尔格拉诺街的五楼、刚领到的退休金，实在的东西铺好了，怪事落下来才有重量。</p>
+<p>收尾同样克制。《圆盘》停在一句还在寻找，《沙之书》停在叙述者连图书馆那条街都不想去，《阿雷东多》结尾只说事情经过就是这样。没有人出来总结寓意，读者手里剩下的是一个具体的人和他甩不掉的东西。</p>
+<p>译本的注释照顾到了普通读者，乌拉圭和阿根廷的人名典故大多有交代。仍建议读《代表大会》和《阿雷东多》时知道一点背景，红党和白党是乌拉圭对立的两派，不知道这点，那声枪响的分量会轻。</p>
+<p>我觉得弱的有两篇。《事犹未了》气氛做足，停在怪物上楼，手法是借来的，作者后记也说结果不尽如人意。《贿赂》道理清楚，两个人最后把动机全说了出来，像一则附了答案的轶事。</p>
+<p>《代表大会》分量最重，前半人名密、枝节多，烧书之后才豁然开朗，值得读两遍。几个女性人物多半停在男人记忆里的一个夜晚，乌尔里卡神秘动人，却很少有自己的来路。</p>
+<p>读法上建议后记留到最后。作者在那里逐篇交代来源和得失，先看会减掉惊奇。王永年的译文干净耐读，脚注够用。要跌宕情节的人会嫌它淡，喜欢读完一篇在屋里走几步的人会很受用。</p>
+<p class="closing-quote">无限的东西可以藏进九十万册书里，藏它的人从此绕开那条街走。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 情节和引文据《沙之书》上海译文出版社版电子本，译者王永年。</p><p>2. 读了十三篇正文、后记和随文脚注。</p><p>3. 后记日期为一九七五年二月三日；各篇史事与人物有虚有实，本篇按小说叙述转述；红党、白党对立为一般史实背景。</p><p>4. 第二部分关于奇想须落在具体的人身上、遗忘与包罗同为负担，是本篇的读法。</p></div></div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《沙之书》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%B2%99%E4%B9%8B%E4%B9%A6#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>

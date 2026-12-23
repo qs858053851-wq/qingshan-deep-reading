@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>有限与无限的游戏 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   有限与无限的游戏";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%9C%89%E9%99%90%E4%B8%8E%E6%97%A0%E9%99%90%E7%9A%84%E6%B8%B8%E6%88%8F#catalogue" title="把《有限与无限的游戏》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">有限与无限的游戏</div><p class="cover-sub">用一个区分，把胜负、社会、性、自然和神话重新看一遍</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[美] 詹姆斯·卡斯</p><p><strong>译本</strong>马小悟、余倩 译，东西文库授权字节社电子版</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">一〇一则短章怎样从两种游戏一路走到只有一种无限游戏</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">人是自愿进场的，这件事为什么总被忘掉</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">演员、汽车和那最后一句话</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">一个好用的透镜，和它说得太满的地方</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">卡斯是宗教研究学者。全书七章，一〇一则编号短章，开头先分出两种游戏，然后拿这对区分去量人间的各种事情。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　有限游戏为了赢，赢了就结束。无限游戏为了让大家一直玩下去。人常把前者当成不得不做的正事，忘了自己是自愿进场的。卡斯要读者想起这一点，在各种比赛里照样出力，同时不被它们关住。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合愿意慢慢读格言体的人。第一次读先看第一章和第二章，它们定下全部词汇，后面几章可以按兴趣挑。</p></div>
+<table class="cast"><tr><th>概念</th><th>白话意思</th><th>书里的例子</th></tr><tr><td>有限游戏</td><td>有起止、有边界、有规则，为分出胜负</td><td>球赛、选举、争总裁</td></tr><tr><td>无限游戏</td><td>为了让游戏继续，规则可以改，边界拿来玩</td><td>活语言的语法</td></tr><tr><td>头衔</td><td>赢家得到、要别人承认的身份</td><td>红衣主教的帽子、退役的球衣号</td></tr><tr><td>社会与文化</td><td>社会是人以为非做不可的事，文化是自由的彼此创造</td><td>官方艺术与文艺复兴</td></tr><tr><td>剧本性与传奇性</td><td>照写好的结局演，或者向意外敞开</td><td>扮演母亲与选择做母亲</td></tr><tr><td>机器与花园</td><td>靠外力驱动去支配，或者照料自己会长的东西</td><td>汽车旅行与园丁</td></tr></table>
+<h3 class="marker">先分出两种游戏</h3>
+<p>开篇只有两句话，<span class="anchor">有限游戏以取胜为目的，而无限游戏以延续游戏为目的。</span>有限游戏要有开头和终点，有场地，有限定的参与者。规则事先讲好，中途不能换，换了就成了另一个游戏。</p>
+<p>无限游戏说不清何时开始，也不限谁能加入。当大家看出有人快要赢定、另一些人快要出局，规则就要改。卡斯打的比方是语言和辩论。语法不断变化，好让话能说下去；辩论规则固定，好让一方闭嘴。</p>
+<p>两种游戏有一处相同，都得自愿参加。可是有限游戏的人常常觉得自己别无选择。律师、母亲、瑜伽修行者，都在角色里忘了当初是自己答应的。卡斯叫它自我遮蔽，并说没有这点遗忘，比赛根本打不起来。</p>
+<p>赢家拿到头衔。头衔指向已经结束的比赛，要靠观众记得。名字在人出生时就给了，指向还没发生的事。人靠头衔有了权力，权力是别人对那场胜负的敬重。卡斯另用力量一词，指能让别人也自由行动的本事。</p>
+<p>有限游戏里最好的选手，会让一切按自己预想的走。他要让对手意外，自己不被意外撞上，所以靠训练和掩饰。无限游戏的人盼着意外，因为没有意外就玩不下去。卡斯把前者的准备叫训练，后者叫教育。训练让人在未来重复过去，教育让过去接着往下长。</p>
+<h3 class="marker">社会是忘了自己身份的文化</h3>
+<p>第二章说没有人能独自玩游戏。社会是大的有限游戏，里面套着学校、职业、家庭的小游戏。它要记住赢家，保护他们的财产，还要说服输家接受。财产得让人看见，还得拿去消费，好证明主人当年确实赢过。</p>
+<p>文化是另一回事。它没有边界，谁都能加入。一个传统被传下去，同时就被改了一点。社会喜欢把艺术收起来当财产，或者给艺术家划一块地方。卡斯认为社会最深的斗争在内部，对手是那些记得规矩本来可以另定的人。</p>
+<p>他对政治也照这个分法。政客谈可能性，指固定边界里的可能性。无限游戏的人仍然关心恶劣处境，也会卷入冲突，但他们先问大家为什么觉得非这么做不可。卡斯举越战为例，说美国在那里失掉了观众，士兵等不到预想中的最后一幕。</p>
+<p>爱国主义在这里受到重评。社会要靠敌人划出清楚的边界，战争因此摆出迫不得已的样子。与它相对，卡斯写道，<span class="anchor">一群人民是没有敌人的。</span>他说的人民，指彼此自愿结成、不靠排斥别人来确认自己的一群人，例子是文艺复兴。</p>
+<h3 class="marker">天才、触动和性</h3>
+<p>第三章的起点是“<span class="anchor">我是自己的天才</span>”。照卡斯的用法，天才指一个人是自己言行的源头，与智力高低无关。照别人的样子重复一句话，等于没有真正说它。能认出自己是源头的人，也能认出对面那人同样是。</p>
+<p>由此分出推动和触动。演说、煽情的报道能把人推得流泪，推的人自己纹丝不动。触动是双向的，两个人都从心里回应，也都被改变。他又区分治疗和痊愈。治疗修复机能，让人回去比赛；痊愈是带着缺损仍做完整的人。</p>
+<p>性占了很长篇幅。有限的性游戏里，赢家的奖品是输掉的那个人。无限的性把性当作两个具体的人共同创造的东西，没有固定标准，也没有达成的终点。家庭在卡斯看来只能出于选择，他因此说卢梭错了。</p>
+<h3 class="marker">观众、时间和自然</h3>
+<p>第四章讲有限游戏需要一个观看的世界。赢家要有观众，输过的记忆推着人一再上场。时间在比赛里越用越少。无限游戏的人反过来，他产生时间，只说一个小时的爱、一天的悲伤，时间由所做的事来定性。</p>
+<p>第五章说自然不开口，对人完全无动于衷。科学代它发言，说出的是人提问之后看到的样子。语言因此只能是隐喻。卡斯又分开解释和叙事。解释告诉人事情非如此不可，叙事告诉人它就是这样发生了，本来还有别的可能。</p>
+<p>卡斯还顺手说了一件知识界的事。把解释说给别人听，要对方先怀疑自己错了，对方接受就等于认输。知识于是很像财产，要发表，要让人绕不过去。赢得头衔的人得到发言权，输的人安静下来。他说的神，也是靠聆听才能造出一个世界。</p>
+<p>第六章写人怎样为了控制彼此去控制自然。核弹是例子。机器让人更有力，也让操作的人变得像机器。花园则改变照料它的人，一次收获并不结束。垃圾让社会现形，社会也照样生产被丢掉的人，隔离区和集中营里的人。</p>
+<h3 class="marker">神话不接受解释</h3>
+<p>末章说神话能激起一代代解释，自己不被任何一种用完。哥白尼赶走的是别的解释，他敢于重看熟悉事物的那段旅程，本身就是故事。意识形态把神话放大成单一的声音，像把钟熔了铸炮。</p>
+<p>他还写到俄狄浦斯。主人公以为自己每一步都能了结一件事，结果每一步都开出新的局面，连刺瞎双眼也没有结束什么。俄狄浦斯后来看清的是自己做过什么。卡斯由此说，受限制的是人的视域，看的对象并没有边界。</p>
+<p>亚伯拉罕、佛陀、耶稣的故事被当作例子。卡斯把耶稣读成一位放弃发号施令、前来聆听的神。他随即说世上没有必须讲的故事，无限游戏的人不可能严格地做任何一种信徒。全书停在一句话上，<span class="anchor">世上有且只有一种无限游戏。</span></p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书一直在问，既然每场比赛都是自愿参加的，人为什么活得像被逼着上场，想起这一点以后又能怎样。</p>
+<p>卡斯先把话说得很硬。没人能被迫玩游戏。最弱的被压迫者也得配合，压迫才成立，威胁和代价的存在正说明压迫者需要他点头。这个说法听着刺耳，用意在于指出所有角色里都藏着一个同意。</p>
+<p>同意为什么会被忘掉？他给的原因在比赛内部。想赢就得认真，认真就得相信非赢不可。演员演奥菲利娅，心里知道自己在演。日常里的人演经理、演父亲，演得久了，连自己也信了台词。</p>
+<p>忘掉之后，问题一层层放大。个人身上，是拼命争头衔，因为总觉得有一群观众认定自己是失败者。赢了也停不下来，头衔要靠下一场保住。卡斯说，人越把自己看成赢家，就越知道自己是失败者。</p>
+<p>到了社会这一层，同一种遗忘变成制度、财产和爱国。规矩看上去像天生就有。边界外要有敌人，边界内要有服从。对自然也是如此，把它当对手，结果造出的机器和垃圾回头管住了人。</p>
+<p>这套推论里有个转折值得留意。卡斯谈邪恶，说它是游戏在听不见的静默里结束，有一方被弄得再没人听他说话。更意外的是，他说邪恶常常起于想消灭邪恶。认定历史该有一个圆满结局的人，会把挡在路上的人清掉。无限游戏的人因此先提防自己心里的这股冲动。</p>
+<p>所以解药并非退出。卡斯明确说，无限游戏的人照样进入有限游戏，该出力就出力，该戴面具就戴面具。区别在于他记得那是面具，看见对面是一个人。书里的说法是他们不那么严肃，游戏似的。</p>
+<p>这也解释了全书为什么反复讲名字、传统和故事。头衔把人钉在赢过的那一天，名字留着没写完的部分。传统每传一次就改一点，故事每讲一次就多一个参与讲的人。凡是能让下一个人接着开口的东西，卡斯都归在无限一边。</p>
+<p>这里常见一种误读，把这本书当成取胜术，认为眼光放长就能赢得更久。书里的无限游戏没有赢家，长期领先仍是有限游戏。另一种误读是把游戏似的当成随便玩玩。卡斯说那种无所谓的玩闹另是一回事，真正的游戏里发生的一切都有后果。</p>
+<p>界限怎么处理，是全书最要紧的一句话，<span class="anchor">有限游戏参与者在界限内游戏；无限游戏参与者与界限游戏。</span>连死亡也被收进来。无限游戏的人知道自己会死，让自己的生和死都成为别人继续下去的条件。</p>
+<p>他把这层意思和视界连起来。边界是两股力量顶在一起的地方，过去就要冲突。视界只是此刻能看到的尽头，人往前走，它跟着退。有限游戏的人守边界，越守越需要对手。无限游戏的人走向视界，每走一步看到的东西都不同，也就用不着有人输。</p>
+<p>宗教研究的底色到末章显出来。卡斯最看重聆听，认为沉默能让别人开口。前面所有的区分，到这里都可以换成一个问题，一段关系里的人还能不能说出事先没人写好的话。</p>
+<p>故事的例子最能说明他要的那种关系。听到一个好故事，人忍不住想讲给别人。讲的时候不是在背诵原话，听的人和讲的人都被带动，两人之间发生了新的事。卡斯把这叫共鸣，反面是扩音喇叭。喇叭越响，对话越没有可能，说话的人最后也没有了交谈对象。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">这本书的好处多在单则短章里。挑三处看。</p>
+<h3 class="marker">演员和她自己</h3>
+<p>第十三则谈自我遮蔽，拿演员做例子。台上的女人成了奥菲利娅，观众为她难过。她知道自己在演，观众也知道在看戏，大家合力暂时不提。卡斯接着把问题推到台下，下了戏，她会不会只是换演一个叫演员的角色。</p>
+<p>他写道，“我们过着一种人生而表演着另一种或几种，并试图让自己一时的遗忘成真并一直遗忘下去，这个事实我们何时才会去面对呢？”读到这里，被审问的已经是读者。</p>
+<p>接下来一句引了萨特，相信就是知道自己相信，而知道自己相信就是不相信。卡斯借此说，自我欺骗总有一道缝。人无法忘掉自己已经忘了，再投入的角色也盖不住当初的那个决定。</p>
+<p>这一段的高明在于不劝人摘面具。同一则里他刚说过，比赛离不开遮蔽。他只要求对自己承认面具是自己戴上的。承认了这一点，角色还照演，人却多了一个可以放下它的位置。</p>
+<h3 class="marker">汽车和花园</h3>
+<p>第六章写坐车旅行。软座椅、候机厅、目的地的旅馆，都像家里，人一路带着自己的起居室移动。卡斯写道，“我们并不是在汽车里去往某地，而是在汽车里抵达某地。”看得到沿途的人，不被他们看到，也不被他们触动。</p>
+<p>几页之后是园丁。园丁盯着土和虫子的细小变化，足不出院，却一直遇到新东西。卡斯引梭罗的话，“我在康科德城神游千里。”两段并在一起，远近的意思换了。距离由差异决定，千篇一律的机场旅馆之间等于没有距离。</p>
+<p>这里能看出他的写法。他很少论证，常靠一个词的翻转让熟悉的事变陌生。说得好时读者会停下来想自己的通勤和出差。说得过猛时，他把机器带来的实际好处全略过了。</p>
+<p>同一章里还有一个更冷的例子。开飞机投弹的人面对按钮和雷达光点，从头到尾看不见人。卡斯认为这样的操作员在文化上并不比挥棍子的原始人高。前面对汽车的玩味，到这里露出分量，不被触动的移动和不被触动的杀戮用的是同一种距离。</p>
+<h3 class="marker">第一句和最后一句</h3>
+<p>第一句是世上至少有两种游戏，最后一句是世上有且只有一种无限游戏。一头说至少两种，一头收成一种。中间的道理在第七则已经埋下，无限游戏里可以装任意多的有限游戏，反过来装不下。</p>
+<p>凯撒的例子可以放在旁边。书里说他爱玩共和国那套危险的政治，玩得太好，对手消灭光了，话一出口就是命令，从此没法同任何人交谈。赢到头的结果是没有游戏可玩。开篇那两句简单的话，到这里已经带着人的下场。</p>
+<p>读完整本书再看末句，人们各自的比赛仍然存在，可它们都发生在同一场没人能宣布结束的游戏里。别国、别教、别的家庭里的人，也在这一场里。卡斯没有解释这句话，单列一则就合上了书，和他对神话的看法一致。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一本很好用的小书，也是一本不肯替自己辩护的书。</p>
+<p>最有价值的是那个提问的习惯。遇到一件让人非赢不可的事，问一问它的起止是谁定的，观众是谁，自己什么时候同意进场。这几问落到工作、比较、家里的争执上都见效。关于冠军被人抬着走、头衔要靠下一场保住的几则，观察很准。</p>
+<p>短章的体裁也帮了忙。每则几百字，可以单独读，读完放下想一天。前后章节靠几对词串起来，读到后面会发现，论语法、论园子、论钟声的几段，说的是同一件事。</p>
+<p>我不接受的是自愿说得太满。被迫劳动的人、看不起病的人，名义上总能拒绝，代价是性命。卡斯承认代价高昂，仍把接受叫作选择。这样讲能保住理论的整齐，却容易让处境好的人以为别人的困境只是一时忘了自己自由。</p>
+<p>第二处是只给两分。社会与文化、解释与叙事、机器与花园，一边总是封闭，一边总是开放。现实里一条交通规则、一种疫苗，既是有限的技术，也让更多人能继续玩下去。书里承认机器可以待在花园里，却几乎没有展开怎样待。</p>
+<p>第三处是断言多。性、家庭、宗教几节结论下得很快，反例很少被请进来。译后记也说这本书不搭建体系，没有严密的论证。当格言读很享受，当社会理论用就得自己补证据。</p>
+<p>这个译本好读，偶有错字和拗口处，遇到意思不通的句子，多半是排印问题。最值得读的是第一、二章和第六章。第三章论性的部分和第四章可以快读。想要可照着做的方法的人会失望，喜欢一句话想半天的人适合它。</p>
+<p class="closing-quote">规则可以是自己答应过的东西，想起这一点的人，下场时手里会松一些。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 概念、引文和例子据《有限与无限的游戏》中文电子版，译者马小悟、余倩。</p><p>2. 读了正文一〇一则和译后记，未对照英文原版。</p><p>3. 书中所引卢梭、黑格尔、梭罗等人的话照此版转引，未核对原著。</p><p>4. 电子版有若干错字，本篇引文照录原样，转述部分按文意理解。</p></div></div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《有限与无限的游戏》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%9C%89%E9%99%90%E4%B8%8E%E6%97%A0%E9%99%90%E7%9A%84%E6%B8%B8%E6%88%8F#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>

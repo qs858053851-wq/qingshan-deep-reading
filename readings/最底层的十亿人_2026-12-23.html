@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>最底层的十亿人 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   最底层的十亿人";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%9C%80%E5%BA%95%E5%B1%82%E7%9A%84%E5%8D%81%E4%BA%BF%E4%BA%BA#catalogue" title="把《最底层的十亿人》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">最底层的十亿人</div><p class="cover-sub">穷国为什么追不上来，外人又能做什么</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[英] 保罗·科利尔</p><p><strong>译本</strong>张羽 译，上海三联书店（理想国译丛）2022年</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">四个陷阱、一场全球化的逆风、四样工具</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">问题出在哪里，为什么单靠好心和给钱解决不了</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">俄罗斯轮盘、两个班达、一份派往安哥拉的考察</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">一张清楚的地图，和几处需要打问号的地方</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">科利尔是牛津大学经济学教授，做过世界银行研究部主管。他把三十多年研究非洲的结果写给普通读者，不加脚注，论据来自他和合作者的一批统计研究。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　世界上大约五十八个小国、近十亿人掉了队。它们被内战、资源、内陆处境和治理失败困住，脱身后又撞上亚洲的竞争。援助有用但远远不够，还要动用军事保障、法律与国际章程、贸易政策。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合想弄懂贫穷国家为什么长期停滞的人。第一次读看第一、二、三章和第十一章，再按兴趣补第四部分的对策。</p></div>
+<table class="cast"><tr><th>概念</th><th>书里的意思</th><th>典型例子</th></tr><tr><td>最底层的十亿人</td><td>陷在陷阱里、停滞或倒退的国家的人口</td><td>非洲和中亚一些小国</td></tr><tr><td>冲突陷阱</td><td>穷和停滞引来内战与政变，战乱又加深穷</td><td>刚果民主共和国</td></tr><tr><td>自然资源陷阱</td><td>资源收入拖垮增长和问责</td><td>尼日利亚</td></tr><tr><td>内陆恶邻</td><td>没有资源又没有出海口，邻国还不争气</td><td>乌干达、中非共和国</td></tr><tr><td>小国不良治理</td><td>坏政策长期顽固，转型很难开始</td><td>乍得</td></tr><tr><td>荷兰病</td><td>外汇流入让本国货币升值，别的出口垮掉</td><td>石油收入与花生可可</td></tr></table>
+<h3 class="marker">先把问题缩小</h3>
+<p>第一章说，过去总把发展看成十亿富人面对五十亿穷人。如今那五十亿里多数国家正在快速增长。真正的难题是剩下的约十亿人，七成在非洲。他们平均预期寿命五十岁，其他发展中国家是六十七岁。</p>
+<p>这群国家共有五十八个，多数很小，作者怕贴标签反而害了它们，没有公布名单。他把它们叫作非洲加，因为里面还有海地、玻利维亚、老挝和中亚的一些国家。五岁以下儿童死亡率是百分之十四，别处是百分之四。</p>
+<p>他还点名批评两类人。办发展事务的机构把五十亿人都算作对象，员工愿意去巴西和中国，不愿去乍得。做发展呼吁的明星和团体带来了关注，可口号装不下复杂的办法。</p>
+<p>差距在拉开。二十世纪八十年代他们的人均收入每年下降百分之零点四，九十年代下降百分之零点五。到新世纪初，比一九七零年还穷。科利尔说贫穷本身不是陷阱，否则人类至今都出不来，让它们走不掉的另有四样东西。</p>
+<h3 class="marker">冲突陷阱</h3>
+<p>所有社会都有冲突，特殊的是这里反复变成内战和政变。统计结果里，风险同低收入、低增长、依赖初级产品出口关系很大。同政治压迫、收入不平等、殖民历史，他找不到明显关联。族群多元本身也不是主因。</p>
+<p>叛军要钱要人。穷地方招兵便宜，钻石和石油能换来经费。扎伊尔的叛军首领对记者说，有一万美元和一部卫星电话就能起事。叛军起初也许有理想，有资源可抢，投机者便混进来。</p>
+<p>贫穷和停滞让年轻人便宜。一个典型低收入国家任意五年里爆发内战的风险约百分之十四，增长率每高一个百分点，风险降一个百分点。为了排除倒果为因，他拿降雨量做检验。旱涝打击经济，却不会直接叫人造反，结果风险照样上升。</p>
+<p>他引一项对尼日尔河三角洲一千五百人的调查。觉得委屈的人并不比别人更常参加暴力，参加的人多半年轻、没受教育、无依无靠。科利尔承认那里的抗议起于环境污染，但认为十年下来性质变了。</p>
+<p>一场典型内战让本国和邻国损失约六百四十亿美元。打完也不算完，大约一半会在十年内复发。政变的诱因和内战很像，而且发生过一次更容易发生下一次。</p>
+<p>仗一打起来就很难停。内战平均时长是国际战争的十倍以上。和平以后政治斗争停了，杀人案却大增，政府为防再打仗又把军费维持在高位。</p>
+<p>政变的账同样清楚。非洲政变多，原因还是穷和不增长，并没有另一种非洲特性。一位因政变坐过牢的加纳前副总统对他说，政府原以为自己安全，因为国家已经穷到没有什么可偷。</p>
+<h3 class="marker">资源和内陆</h3>
+<p>第三章问石油为什么成了祸。一层是荷兰病和价格大起大落。更要紧的一层在政治。没有资源时民主国家增长得比独裁好，资源收入一多，情形倒过来。政府不靠纳税人，可以拿公款买选票，挪用公款又没人拦。</p>
+<p>尼日利亚是他的长例子。石油繁荣时政府大借大花，一九八六年油价暴跌，生活水平大约降了一半。随后的改革其实带来了增长，普通人却认定苦日子是改革造成的。连移民官看到他的世界银行字样，都收起了笑容。</p>
+<p>他开出的区分是选举和制衡。选举决定谁上台，制衡决定权力怎么用。资源富国偏偏最缺后者。新闻自由、公共工程竞标这类约束能明显提高投资回报。博茨瓦纳靠守程序从钻石里受了益。</p>
+<p>尼日利亚一座大坝原合同一亿两千万美元，文官政府上台后重批，涨到六亿美元。多年后奥巴桑乔政府要求公共工程竞争招标，一批项目重招，成本平均降了四成。挪威没有受害，是因为约束早在发现石油之前就立好了。</p>
+<p>第四章讲没有资源的内陆国。瑞士的邻居是市场，乌干达的邻居有内战和坏公路。非洲以外，内陆国从邻国增长里分到不少好处，非洲内陆几乎分不到。它们的出路有限，只能靠改善通道、服务邻国、争取援助。</p>
+<p>这一章开头是一段见闻。他问中非共和国的部长们，二十年后想像哪个国家，商量一阵后答案是布基纳法索，而后者自己仍然很穷。邻国每多增长一个百分点，非洲以外的内陆国平均能跟着多长零点七个百分点，非洲内陆国只有零点二。</p>
+<p>他列了九种办法，都不大。改善出海通道，推动邻国改政策，把自己做成地区的服务中心，放开领空和电信，让侨民汇款回来，发展乡村。多数办法要看别人脸色，他没见过哪个这样的国家能靠自己进入中等收入。</p>
+<h3 class="marker">坏政府为什么改不动</h3>
+<p>第五章说好政策能帮忙，坏政策毁起来快得多。他比较了两个在二零零五年腐败评级中并列垫底的国家。孟加拉国靠服装一类出口增长，只要政府不添乱就行。乍得有石油和援助，却没有出口门路，只能靠政府把钱花成服务。</p>
+<p>腐败正好堵死了乍得这条路。二零零四年一项调查追踪财政部拨给农村诊所的钱，真正到诊所手里的不到百分之一。</p>
+<p>他把长期治理极差的国家叫作失败国家，算出任一年开始持续转型的机会只有百分之一点六，平均要等五十九年。人口多、受过中等教育的人多、刚结束内战，转型较可能开始。民主和政治权利在统计里看不出作用。</p>
+<h3 class="marker">脱身以后撞上的墙</h3>
+<p>第六章转向全球化。亚洲已经形成制造业聚集区，厂子扎堆，成本低过别处。最底层国家在八十年代自己错过了窗口，现在劳动力再便宜也挤不进去。资本也不来，因为信誉要很多年才建得起。</p>
+<p>马达加斯加是一个教训。它的出口加工区一度有三十万个岗位，一场政治危机之后只剩四万个。订单走了，不会因为秩序恢复就自己回来。</p>
+<p>更糟的是钱和人往外走。到一九九零年，非洲百分之三十八的私人财富放在国外。受过教育的人移民比没受过教育的快得多。即使爬出陷阱，也可能停在边缘，慢慢掉回去。</p>
+<h3 class="marker">四样工具</h3>
+<p>第四部分逐一讲对策。援助过去三十年让这些国家年均增长多了约百分之一，没有它会更差。但它有收益递减，时机和方式都要改。改革刚起步时，派技术人员比直接给钱有效。</p>
+<p>军事上，他以英国出兵塞拉利昂为成功例子，主张冲突后驻军约十年，并为守规矩的民选政府提供防政变保障。同时索马里和卢旺达说明，撤走和不管也有代价。</p>
+<p>援助有两个时机最值钱，一是改革刚开始，一是冲突刚结束。改革初期急着塞钱反而坏事。冲突后的援助应当持续约十年，而现实常是最初蜂拥而入，几年后撤走。</p>
+<p>法律与章程方面，要堵西方银行收赃和公司行贿，并订立资源收入、民主、预算透明、冲突后治理、投资五项章程。贸易方面，他要求富国对最底层国家暂时给出比亚洲更低的关税，原产地规则要放宽。</p>
+<p>章程不靠强制。他举乌干达的例子，政府把拨给学校的款项公之于众后，实际到账比例从两成升到九成。东帝汶为管石油收入找榜样，条件定成产油又讲葡萄牙语，只剩安哥拉，他说这像派人去妓院学习保持贞洁，好在后来改学了挪威。</p>
+<p>末章把四样工具对到四个陷阱上。冲突后靠驻军、援助和章程，资源国主要靠法律和章程，内陆国靠长期援助和运输通道，走出陷阱的沿海国靠贸易优惠和出口基础设施。</p>
+<p>他对执行也不乐观。援助机构怕失败，不敢去最难的地方；军事干预被伊拉克和索马里的画面左右；贸易上的临时保护不合任何一句现成口号，上不了议程。因此他说改变的起点在富国选民。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书要回答的是，有些国家为什么在别人都往前走时原地不动，外面的人除了掏钱还能做什么。</p>
+<p>科利尔先做的一步是缩小问题。把五十亿人都叫发展中国家，援助机构哪里都能去，最难的地方反而没人常驻。他举中非共和国，世界银行在那里没有一位常驻人员。问题界定得越宽，资源越往容易的地方流。</p>
+<p>第二步是反对单一原因。有人只说历史压迫，有人只说政策不好。他给出四种陷阱，彼此可以叠加。同样是石油，挪威受益，尼日利亚受困，差别在发现石油之前有没有约束权力的规矩。</p>
+<p>他尤其不肯顺着人们的同情走。内战研究里，左翼爱找压迫和不平等，别人爱找族群仇恨，他用数据一项项查，发现这些都解释不了风险高低。反叛者会拿不满作旗号，书里说得很直，<span class="anchor">反叛者通常都有怨恨的对象，如果没有，他们就会编造一个。</span>不满应当处理，可它常常不是打仗的钥匙。</p>
+<p>第三步最有他的特色，把道德叙事拆开。反叛者未必为正义，民主选举未必带来好政策，援助喊得响未必到得了诊所。书里反复出现一个说法，有良心没头脑。他要读者把同情接到证据上。</p>
+<p>他并不因此主张放手。书里的主线是，每个这样的社会内部都有想改革的人和阻挠改革的势力在角力。外人无法替他们做决定，可以改变双方的力量对比。章程给改革者一个可以对照的标准，银行规则让赃款没处放。</p>
+<p>末章讲了三位改革者。尼日利亚央行行长索鲁杜顶着反对派凑起的资金清理银行业；加纳一位财政部长争来援助，回国却遭同僚猜忌。作者说其中两人正在流亡。外部政策的用处，是让这样的人赢面大一点、处境安全一点。</p>
+<p>这一层意思在对策里一再出现。援助要在改革者上台时赶到。驻军是给和平争十年时间。贸易优惠是给企业开一个短暂窗口。几样工具都在争时间，让经济增长有机会发生，增长起来，风险自己会降。</p>
+<p>因此他把增长放在中心，明说<span class="anchor">增长不是万能的，但是缺乏增长会毁了一切</span>这样的话。这是说给两边听的。偏左的人不爱谈增长，偏右的人以为增长会自动惠及所有国家。</p>
+<p>他说的增长指让普通人看见盼头。书里设想一个社会像古巴那样平等却停滞，认为多数人仍会把这看作失败，有本事的人会设法离开。发展对他意味着子女能活在一个追上了别处的地方。</p>
+<p>他给两派各开了要求。左派要学会热爱增长，别把贫穷想得浪漫。右派要承认援助有用，这些国家不会自己水到渠成地发展。萨克斯高估援助，伊斯特利低估外部行动，他自认站在两人之间。</p>
+<p>书里还有一层时间上的紧迫感。穷国和其他发展中国家的差距按复利累积。亚洲站稳以后，后来者的门缝越来越窄。他担心的未来是一个富足世界里留着一块长期动荡的地方，疾病、毒品和难民不会停在边界上。</p>
+<p>这也解释了他为什么把八国集团当读者。援助机构在各国政府里地位低，管不了国防、贸易和司法，而他的四样工具分属这几个部门。只有政府首脑出面，才可能让它们一起用。写给普通读者，是为了让选民给首脑压力。</p>
+<p>末章的口气忽然变得私人。他说自己有一个六岁的孩子，不希望孩子在一个少数人深陷绝望、多数人空前繁荣的世界里长大。他又拿二十世纪三十年代作比，那时欧美选民懒得思考，代价由下一代承担。前面十章的回归分析，落点是公民责任。</p>
+<p>常见一种误读，把它当成替西方干预辩护。书里对伊拉克并不以此为例，反说它让人形成了永远不要干预的反应。他要的干预有条件，受邀、低成本、有持续性、有章程可依。这些条件能否在现实中守住，是另一个问题。</p>
+<p>另一种误读把四个陷阱当宿命。他说陷阱只是概率，安哥拉可能守住和平，尼日利亚有改革者上台。小于百分之二的年度机会累积起来，总有国家走出来。要做的是把这个机会提高一点。</p>
+<p>据此我读作，这本书最深的主张是，贫穷国家的问题很大部分是公共品问题。和平、约束、信誉、规则都对大家有利，却没人有足够动力独自提供。无论国内还是国际，缺的都是肯出头并能坚持的人。</p>
+<p>这也回应了开头的问题。穷国长期停滞，外人能做的主要是替那里补上缺位的东西，一支不会很快撤走的维和部队，一套可以对照的规则，一段挤得进市场的时间。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处能看出科利尔怎样把统计讲成故事。</p>
+<h3 class="marker">俄罗斯轮盘</h3>
+<p>第二章算风险时，他打了一个比方。一个最底层国家在任意五年里陷入内战的机会约六分之一，同玩俄罗斯轮盘一样。书里写道，“这个比喻可不是随便说说”。</p>
+<p>妙处在比喻之后的推理。空枪打过几次，增长把收入抬起来，子弹就少了。书里的说法是“经济增长会直接降低风险；它能逐渐提高收入水平，从而降低发生内战的风险”。经济停滞，扣扳机的次数一多，早晚碰上。一个国家和平多年又垮掉，比如科特迪瓦，也就不奇怪。</p>
+<p>这个推理改变了问题的问法。报纸问的是这一次谁开了枪，他问的是为什么这个地方年年在开。前者要找责任人，后者要找能拿掉子弹的办法，也就是收入、增长和出口结构。</p>
+<p>他还给出两条出路上的数字。内战会降低收入，低收入又抬高开战风险，两头互相喂养。刚果民主共和国按当时的速度，光恢复到一九六零年的收入就要约半个世纪的和平，而它连续五十年不打仗的机会很小。</p>
+<p>他接着说，经济好的国家里执政者的毛病可以被忽略过去，脆弱的国家里同样的毛病就会酿成叛乱。人们爱讲某个领袖的过错是战争原因，他承认那是导火索，但更想问枪里为什么装着子弹。</p>
+<p>这个比方也有它冷的地方。转轮里装几颗子弹，在这里由收入和增长决定，扣扳机的人是谁反倒退到后面。读者若觉得不舒服，正是他想要的效果，他要人先承认风险是结构给的。</p>
+<h3 class="marker">油井越多越太平</h3>
+<p>第二章里有一处发现很能见他的读法。尼日尔河三角洲有污染，有驻军，有被处死的活动家，看上去处处都是反抗的理由。调查却显示，社区设施好坏同暴力倾向没有关联，暴力集中在有油井的地方。</p>
+<p>照常理，这可以解释成石油公司毁了环境。接下来的数字拧了一下。一个地区有一口油井时风险急升，两口时开始下降，二十口时更低，而污染大体随油井增加。</p>
+<p>科利尔的解释是敲竹杠。书里写道，“如果有一口油井，收保护费便成了生意。但油井数量越多，石油公司花钱保平安的动力就越大（因而酿成暴力事件的概率反倒会降低）”。他先声明抗议起于正当的环境诉求，再下结论，<span class="anchor">十年来，不满已经逐渐变成了贪婪。</span></p>
+<p>这里用的是经济学家的眼光。不问谁更有理，先问谁在什么条件下能从暴力里拿到好处。同一套眼光用在石油上，也用在叛军招兵和公款流向上，结论常常让同情者不舒服。</p>
+<p>这段细读能看到全书的手法，先给出人人相信的故事，再找一个这故事解释不了的数字。也要留意，一项单一调查撑不起对整场冲突的定性，他自己也说不想夸大。</p>
+<h3 class="marker">两个班达</h3>
+<p>第五章讲改革为什么罕见，忽然放下数字讲一个人。马拉维一位经营报业控股公司的人，对独裁总统海斯廷斯·班达说政策正在失败。这个进言者也姓班达，两人没有亲属关系。</p>
+<p>这一节的开场很朴素，“启动国家转型需要勇气。我测量不了勇气的大小，所以它不会被我纳入分析中，但在变革社会的背后，总是有一些决心尝试做出改变的人”。一个靠统计说话的人，在这里先承认了统计的边界。</p>
+<p>总统没有枪毙他，把他关进监狱。书里写道，<span class="anchor">勇气为这个人换来了12年的牢狱生活。</span>故事很短，只有几句话，没有渲染，结局却把风险写足了。</p>
+<p>这位进言者经营的是一家大到像国中之国的公司。他有职位、有财产，沉默本来很容易。他选的做法是把公司正在走向毁灭的实情当证据摆给总统，想用事实推动政策改变。</p>
+<p>这一段提醒读者，百分之一点六这个数字背后是什么。统计里的一次转型，落到现实是有人冒着坐牢的风险把事实递到掌权者面前。后文讲技术援助和国际章程，都是在替这样的人添筹码。</p>
+<p>它也解释了为什么好政策常常没有下文。反对改革的一方手里有枪、钱和监狱，改革者手里主要是事实。第十一章索鲁杜清理银行那一段写的是同一种较量，只是那一次改革者似乎赢了。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一本把难题讲得清楚的书，清楚本身也带来了风险。</p>
+<p>我认同它缩小问题、区分情况的做法。四个陷阱让人不再用一个词解释所有穷国。把选举和制衡分开，把开始转型和维持转型分开，把同一笔援助在改革前后分开，这些区分读过就难忘。</p>
+<p>第一处存疑在证据。多数结论来自跨国统计，相关和因果不容易分开。作者对降雨量、援助来源这类办法有交代，可书里不放脚注，读者无从复核。几项关键研究他自己注明尚未经过同行评审。</p>
+<p>经济学家伊斯特利在《波士顿评论》上的书评说得更尖锐，认为其中有反复删掉不显著变量、事后编解释的问题，相关结果换了新数据就站不住。这是一家之言，读对策部分时值得记着。</p>
+<p>第二处是军事干预。塞拉利昂算账算出效益是成本三十倍，他也说不喜欢做这类计算。由谁认定政府守规矩，撤销防政变保障后会发生什么，外国军队久驻引起的反弹，书里处理得偏乐观。</p>
+<p>第三处是他自己的动机论。用统计否定不满的作用时，量得到的是政治权利评分、收入分配这类指标，量不到某个村子里具体的屈辱。指标无关联，不等于委屈不存在。</p>
+<p>第四处是声音。改革者多以部长、行长的面目出现，乡村里的普通人很少开口。五十八国名单没有公开，读者也就没法自己对照。</p>
+<p>时间要算进去。书中数据大多截至二零零六年前后，贸易窗口一节设想的期限是二零一五年。今天读，应当把具体数字当作当年的判断，把分析框架拿来对新情况。</p>
+<p>读法上，第一、二、三、五、六章最扎实，第四部分可挑着看。译本通顺，偶有硬译。想看一个国家细致来龙去脉的人会觉得例子太碎，想要一张总图的人会很满意。</p>
+<p class="closing-quote">同情让人注意到那十亿人，接下来要靠算得清的账和坐得住的耐心。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 概念、数字和例子据《最底层的十亿人》中文电子本，张羽译，上海三联书店2022年版。</p><p>2. 读了前言、十一章和研究基础，未核对所引论文与原始数据，未对照英文原著。</p><p>3. 伊斯特利的批评据其在《波士顿评论》发表的书评，为书外资料。</p><p>4. 第二部分末段把问题归为公共品供给，是本篇的读法。</p></div></div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《最底层的十亿人》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%9C%80%E5%BA%95%E5%B1%82%E7%9A%84%E5%8D%81%E4%BA%BF%E4%BA%BA#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
