@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>鱼翅与花椒 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E9%B1%BC%E7%BF%85%E4%B8%8E%E8%8A%B1%E6%A4%92#catalogue" title="把《鱼翅与花椒》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">鱼翅与花椒</div><p class="cover-sub">一个英国人学做川菜、吃遍中国的回忆录</p></div>
+<div class="cover-meta"><p><strong>著者</strong>扶霞·邓洛普</p><p><strong>译本</strong>何雨珈译，上海译文出版社</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">一个在香港被皮蛋吓住的英国姑娘，后来进了成都的厨师学校，什么都敢吃。十几年后她开始问自己，什么都吃到底对不对。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　扶霞在九十年代到成都留学，因为迷上川菜改行学厨，此后走过湖南、甘肃、福建、北京、扬州。书里写吃，也写一个人被另一种文化慢慢改变，又对环境、浪费和食品安全生出疑虑。</p></div>
+<div class="primer"><p><strong>读法</strong>　各章可以单独读。前六章讲成都学艺，最轻快；后面几章话题变重。章末附菜谱。</p></div>
+<h3 class="marker">从一枚皮蛋开始</h3>
+<p>一九九二年，扶霞第一次到亚洲，香港表哥请她吃饭，上了一道皮蛋。她觉得那两瓣东西像噩梦里的眼睛，出于礼貌咽下去，恶心得很。同一趟旅行里她进了广州清平市场，看见笼子里的獾和猫，晚饭吃牛蛙和蛇。</p>
+<p>她家里本来就吃得杂。母亲教外国学生英语，土耳其、伊朗、日本的学生常在厨房做菜。可中国菜还是超出了她的经验。书的开头回顾欧洲人几百年来对中国人什么都吃的惊诧，她要写的是一个英国女孩到中国什么都吃了之后会怎样。</p>
+<p>她在序言里还交代了一个背景。回伦敦后她读了夜校学普通话，替一本杂志写中国新闻摘要，也照着菜谱书试做中国菜。那时英国人知道的中餐大多是咕咾肉和蛋炒饭，她第一次在中国看到的东西，和那套外卖菜单几乎是两回事。</p>
+<p>传教士、商人和旅行者留下的记录里，蛇、狗、鹿鞭、熊掌反复出现，几百年后英国媒体还在用同样的题材招揽读者。她写这本书，一半是想把这个老话题从猎奇里拉出来。</p>
+<h3 class="marker">名义上研究少数民族</h3>
+<p>一九九四年，她拿到英国文化委员会的奖学金到四川大学，题目是中国少数民族研究。她自己承认，填表时心里想的是鱼香茄子、豆瓣鱼和花椒。此前她在一次旅行中路过成都，朋友请她在一家小馆子吃饭，那顿饭她多年后还记得每个细节。</p>
+<p>到了学校，中文不够用，研究题目又敏感，她渐渐放下功课。成都生活节奏慢，留学生们有的打麻将，有的学武术，她则泡菜市场和茶馆，一边查字典一边研究菜单。九月起的笔记本上，记的几乎都是吃的。</p>
+<p>校门口的锅魁、谢老板的担担面、叫竹园的小馆子，成了她的日常。谢老板总是一张冷脸，只问一句“啥子面？”，却把调料和臊子的做法一点点漏给她。</p>
+<p>川大给留学生的楼被中国学生叫作熊猫楼，有空调、厨房和外事办的看守，和八人一间、限时供水的中国学生宿舍差得很远。可只要走出门，就是卖活鱼、卖豆腐、卖花椒的菜市场。午后整个市场的人都趴着睡觉，这种慢劲很快感染了她。</p>
+<p>第一章里她描述川菜的性格。四大菜系各有地盘，川菜靠的是调味，不需要昂贵食材也能出奇。辣椒十六世纪才传进来，花椒却早就在了。成都的辣其实温和，要领教狠的，得去重庆吃火锅。</p>
+<p>第二章写街头。老成都的货郎挑着担子卖吃的，担担面、钟水饺、赖汤圆、夫妻肺片都出自这样的小生意。文革时摊贩被禁，之后又冒出来。她记下掏耳朵的师傅、卖风筝的、敲铁板卖麻糖的，也记下老街一片片被拆掉。</p>
+<h3 class="marker">先学会看宰杀</h3>
+<p>夜总会里认识的冯锐开过饭馆，愿意教她做菜。第一课从菜市场开始，她看着黄鳝被钉住剖开，鸡在摊上现杀现拔毛，又跟回厨房，看一只鸡连血带肠全部下锅。</p>
+<p>她起初觉得残忍，后来的看法是，中国人至少让你看见肉是怎么来的；英国超市把这一切藏在背后，吃的人照样吃。冯锐还让她知道厨师在中国传统里地位很低。冯锐父亲坐过牢，他从小在灶边找到安慰。</p>
+<p>冯锐的怨气也值得一记。他说读书人看不起做饭的。书里顺着这句话讲中国厨师的地位，孟子讲君子远庖厨，历史上留名的多是会吃会写的文人。清代袁枚给自家厨师王小馀立传，在那个年代算很少见的尊重。</p>
+<p>留学生们的日子也写得热闹。大家在河边的梧桐树下喝啤酒、啃猪耳朵，店里没有冰箱，啤酒泡在水桶里。她起初只敢点鸡肉和猪肉，后来被研究烹饪史的学者劝着吃了猪脑花，又在深夜路边摊吃下第一只兔头，从此周六晚上常点。</p>
+<h3 class="marker">进厨师学校</h3>
+<p>她和德国同学先到四川烹饪高等专科学校上私教课，学了十六道菜。奖学金到期后，校长邀她参加三个月的厨师培训班。班上近五十人，大多是四川小伙子，只有两个女生，她很可能是第一个在那里受训的西方人。</p>
+<p>课堂用四川话讲。她要记“爆炒”“小炒”“熟炒”之类的区别，认字典上查不到的字，随身带一把菜刀。同学躲她、笑她，实习时她硬挤进去掌勺，做出一盘像样的鱼香肉丝，老师吕老师说了两声不错。</p>
+<p>书里用很大篇幅讲三样功夫。刀工决定食材受热和入味，一把菜刀能切出几十种形状。调味讲复合味，鱼香、怪味、煳辣都有章法。火候最难，同一张菜谱，十个人能炒出十盘不同的菜，吕老师给的解释就是火候。</p>
+<p>味精让她为难。她本能排斥，老师和厨师却普遍使用。她查过争论，承认没有看到它有害的可靠证据，自己做菜仍然不放。</p>
+<p>学校的教学本身就是一段历史。旧时厨艺靠师父带徒弟口传，师父常常留一手，文革中这套关系又被打散。八十年代成立的烹饪学校把菜谱编成课程，承诺毫无保留。她在课桌上看到师兄们用菜刀刻下的名字，老师则用粉笔画出每道菜的流程。</p>
+<p>下午实习十人一组。炒好的菜要包起来卖给附近居民，学生自己只能尝一口。食材从活的开始处理，核桃要自己砸开剥皮，肉圆要用刀背剁。她觉得这正合她从小想要的那种什么都亲手做的生活。</p>
+<p>课余她到处求人让她进后厨。乐山一家豆腐店老板让她当场做一盘麻婆豆腐，二十个厨师围着看，过了关才收她。龙抄手的面点师傅范师教她包汤圆和蒸饺，店里人戏称她是洋徒弟。她的笔记本沾满菜籽油，中英文混着写。</p>
+<h3 class="marker">西餐也被嫌弃</h3>
+<p>她想礼尚往来，给中国朋友做西餐。买不到香草，厨房没有烤箱，好不容易做出烤牛肉和苹果奶酥，客人嫌味淡，问有没有米饭。朋友们把苹果派切成小块，和凉拌猪耳朵一起端上桌。</p>
+<p>她由此发现偏见是双向的。她的同胞觉得中国人什么都吃、不开化，中国朋友觉得西餐单调、半生不熟，也是不开化。</p>
+<p>她对中国人吃饭的另一层观察是食药不分。上火要吃黄瓜，体寒要吃姜，朋友见她没精神就塞给她一个核桃。她自己后来长了痘也少吃猪肉和荔枝，还承认这样到底有没有用，她并不知道。</p>
+<h3 class="marker">甘肃的春节</h3>
+<p>同学刘复兴带她回甘肃农村过年。土房、热炕、面食，全村人第一次见到活的外国人，排队请她拍全家福。她记下姐妹们站在院子边上，不进照片，也就像不在家谱里；除夕全家到果园里请祖先回来吃饭。</p>
+<p>热情让她喘不过气。一场喜宴上她被围在炕上答了许多问题，回家路上哭了。刘复兴担心邻居以为他家招待不周，两人吵了一架。她也看到村里女性被催婚的压力，二十五岁的自己在那里已经算大龄。</p>
+<p>第七章的年节细节很密。刘复兴写春联，父亲在院里杀鸡，女人们和面、烧炕、最后吃剩菜，她作为女客人却被当成男贵宾伺候，帮忙也被拒绝。夜里舞狮队挨家挨户驱邪，病弱的女人跪着让狮子绕行一圈。</p>
+<p>她由祖先祭祀想到饿鬼的说法，没有后代的人死后无人供饭。村里人一见面就问她结婚没有，这些鬼魂仿佛也在背后催她。过完年回到潮湿温暖的四川，她松了一大口气。</p>
+<h3 class="marker">学会吃口感</h3>
+<p>回英国后她读硕士、做广播节目，川菜食谱被六家出版社拒绝，再改计划书才拿到合同。第八章写她请来访的父母吃鹅肠火锅，看见父亲嚼得很辛苦，才发觉自己早已越过了那条线。</p>
+<p>她认为西方人学吃中国菜的最后一关是口感。脆、嫩、滑、爽、弹，这些在中国受推崇的感觉，用英语说出来多半像在形容难吃的东西。香港一位大厨请她单吃一只鲍鱼，她第一次领会到那种柔韧的好处。</p>
+<p>成都厨师喻波的宴席代表另一端。他自称没文化，却钻研旧食谱，用很普通的食材做出一套十六个素凉碟，又用毛笔形状的酥点逗客人开心。</p>
+<h3 class="marker">非典中的湖南</h3>
+<p>二零零三年她去湖南做第二本书，正赶上非典。当地方言听不懂，有人把她当偷菜谱的间谍，餐馆陆续关门，进小区要健康证。她在长沙靠一对朋友夫妇撑下来，丈夫刘伟之是设计师，吃素，喜欢喝茶听琴。</p>
+<p>她到韶山考察所谓毛家菜，吃到村支书夫人做的红烧肉，也听到当地人对毛泽东的崇敬。书里接着回顾大跃进的饥荒和文革对饮食的破坏，写到朋友家几代人经历的苦难。过年时那家麻将桌上方仍然贴着毛泽东像。</p>
+<p>在香港她吸口气、换换脑子。早上的莲香楼里老主顾一坐几十年，伙计推着点心车穿行；朋友玫瑰带她爬进一间进出口公司的办公室吃私房菜。她把香港叫作减压舱，进内地和回英国之间要在这里过渡一下。</p>
+<h3 class="marker">北京的旧膳房和清溪的花椒</h3>
+<p>在北京，她溜进故宫寻找御膳房，读溥仪自传，发现皇帝面前几十道菜大多早已做好放冷，真正吃的是太后小厨房的菜。她又跑去尝卤煮火烧，被内脏气味逼得逃进对面饺子馆。</p>
+<p>在汉源清溪，她终于从树上摘到新鲜花椒。第一次去被警察盘问；五年后再去，镇里干部热情设宴，还为买不到真正的贡椒发火。饭后朋友告诉她，村民很不高兴，认为她吃的是公款。</p>
+<p>清溪的另一处见闻是杀年猪。几个壮劳力把猪抬上案板，血流满院，猪肉抹盐装进瓦罐，肥膘熬成油，够一家人吃一年。她照实记下，没有回避叫声和气味。城里人花钱去农家乐寻找的乡土，在这里是一年的口粮。</p>
+<h3 class="marker">胃口出了问题</h3>
+<p>福建山里的餐馆给她喝蛇血蛇胆，老板娘坦白冰箱里有保护动物。第二天她在土楼看到屠夫挑着一根没什么肉的排骨，老人买回去，想起前一晚剩下的大碗扣肉，心里很难受。</p>
+<p>此后食品掺假、污染的新闻越来越多，她对盘中餐不再放心。宴席上的浪费、鱼翅和濒危动物也让她失去胃口。日记里满是乡愁，她想回家种菜，做牛肉腰子饼。</p>
+<p>这一章夹在她对工作的怀疑里。她参加过一场场公款宴请，点了一桌虾蟹鸡鸭，大家其实不饿，剩下的都倒掉。她理解这里有饿怕了的记忆和请客要挣面子的规矩，仍然觉得难以下咽。</p>
+<p>写阳澄湖大闸蟹时也是如此。蟹肉蟹黄写得让人流口水，走到湖边却看见水面漂着油污泡沫。不久又有蟹查出违禁抗生素的报道，她此后在上海尽量避开它。</p>
+<p>也是在这段时间，她对中国菜的喜爱蒙上阴影。报纸上接连出现瘦肉精、假鸭蛋、假奶粉，她自己见过垃圾堆旁的皮蛋作坊，喝过带化学味的白开水。能完全放心入口的，只剩偏僻山里的野笋野菜和农家自产。</p>
+<h3 class="marker">扬州和一只菜虫</h3>
+<p>二零零七年她带着倦意去扬州，发现老街还在，人很温和，菜讲究本味。烹饪协会的人陪她吃肴肉、狮子头、早茶包子。她正在读《红楼梦》，觉得这座城让她重新有了写下去的兴致。</p>
+<p>后记里，她在牛津吃母亲花园的蔬菜，发现盘里蒸熟了一只菜虫。在中国她大可以吃掉，在自己家里吃就没有入乡随俗的借口了。她还是吃了，并把这看成认清自己已经变了的时刻。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书借吃饭写一个人的身份怎样被改写，也写中国在十几年里的剧变。</p>
+<h3 class="marker">吃进去的是归属</h3>
+<p>书的前面有一句话很重，“吃别国的菜，是很危险的”。她解释说，当年在上海的英国人靠罐头过日子，就是怕一筷子下去丢了自己的归属。她偏偏一口一口吃下去，学了方言，学了思考方式。</p>
+<p>代价也写得诚实。从成都到香港要缓一缓，回牛津像水手上岸。在湖南最深的时候，她一度想不起自己原来的颜色。后记里的结论很平静，朋友觉得她没变，她知道自己已经到了另一边。</p>
+<p>这种变化有过一个很具体的起点。成都头两年她虽然敢吃，心里仍像个人类学家在旁观部落仪式。到中国朋友越来越多，往她碗里夹肥肠和软骨，拒绝就辜负了好意，她才一点点从礼貌地吞下变成真的想吃。</p>
+<p>语言是改变的另一条线。四川话里没得、啥子、晓得，是她在课堂和菜市场学来的，到了北京上海反而被问为什么说四川话。去扬州时她和人聊天，脱口就是我们四川怎样怎样，说完自己才发觉。</p>
+<h3 class="marker">偏见两头都有</h3>
+<p>书里反复让双方互相照镜子。英国报纸说中国菜欺骗人，中国客人说西餐单调；西方人骂吃鱼翅，自己吃濒危的蓝鳍金枪鱼。她的办法是先吃、先学、先问清楚理由，再下判断。</p>
+<p>她也没有因此替一切辩护。濒危动物、公款吃喝、污染和掺假，她都直说，同时提醒读者，这些问题里有贫穷的记忆、面子的制度和追赶式的发展，欧美人的消耗按人均算更高。</p>
+<p>中国一侧同样如此。书记把清溪花椒当作家乡的骄傲，警察却觉得外国人看农村是在看落后；长沙的记者用本地话笑她写湘菜是白费劲。同一件事在不同的人眼里意思完全不同，她常常是事后才明白。</p>
+<h3 class="marker">好吃与节制</h3>
+<p>走到最后，她推重的饮食很朴素，一碗饭，应季蔬菜，豆腐，一点肉和鱼。这是老一辈、穷人家和刘伟之那样的人的吃法。她这个遍尝山珍的人，反而在清粥里找到标准。</p>
+<p>节制在书里还有思想上的来处。她引墨子说吃饭能补气强身就够了，引孔子说肉不超过饭，又想起袁枚赴过一场四十道菜的豪宴，回家还得煮粥。爱吃的传统里本来就有管住嘴的一支。</p>
+<p>她也提醒西方读者，别把这看成中国一家的事。物种在减少，耕地和水在紧张，牧场占掉雨林，粮食拿去做燃料，人人都有份。中国只是来得快、规模大，让问题一下子看得很清楚。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">下面几处最能看出她观察的细和笔下的活。</p>
+<h3 class="marker">那一碗担担面</h3>
+<p>第二章写谢老板。面摊在校后门，老板满脸不悦，面却极好。作者多年软磨硬泡，一步步拼出配方。二零零一年周围老房拆成瓦砾，他忽然变得和气，她再去时店已不见。</p>
+<p>一个人、一碗面、一条街的消失写在一起，没有长篇感叹。成都当年的拆迁在别处要用很多统计来说明，这里只要一张冷脸忽然变暖，读者就懂了。</p>
+<p>谢老板这个人物本身也立得住。学生们猜他住哪里、和谁过、有没有快乐过，多年后从欧洲回来吃面，他照旧装作不认识。作者没有去打听他的身世，让他一直留在那把竹椅上。这种分寸使回忆显得可信。</p>
+<p>担担面的做法她最终凑齐了，还写进书里发表。一碗街头面从扁担上来，进了餐馆菜单和超市料包，又传到外国人的厨房。她想回去告诉老板这件事，面店的位置只剩碎砖和打破的泡菜坛子。</p>
+<h3 class="marker">从刀到语言</h3>
+<p>她写菜刀写得像写一位朋友，知道它的分量和手柄形状。又写学调味时顺带学会了吃醋、吃苦这些说法，得出的话是“在中国学习烹饪的语言，原来也是在学习人生的语言”。</p>
+<p>这几章的好处在具体。她告诉你腰花怎么下刀，油温几成放豆瓣，也告诉你同学抢第一口时的吆喝。外来者学一门手艺，融入是靠手上的活一点点换来的。</p>
+<p>吕老师评菜的场面同样精彩。他拿起盘子闻一闻就知道油温高低，看一眼就说刀工混了。学生互相起哄，她夹在中间挨批，也挨夸。一个外国人的位置在灶台前变得简单，菜炒得好不好，一尝便知。</p>
+<h3 class="marker">清溪那顿饭</h3>
+<p>书记为假贡椒生气，席上腊肠、土鸡、天麻汤，她吃得很高兴。回头朋友说村民看在眼里，觉得她在花穷人的钱。她辩解自己是外国人、是作家，随后想到村口那块记载椒农反抗苛派的免贡碑。</p>
+<p>全书最见分寸的就是这一处。她把自己的理由和心虚都写出来，没有给自己开脱到底。一个写美食的人肯承认一顿好饭可能有另一面，很难得。</p>
+<p>紧接着的第二天，车站售票员又问她是不是那位做扶贫的英国女人。喜剧和尴尬连在一起。外国人在小地方被认成另一个外国人，被款待、被监视、被议论，自己做不了主，这是整本书里反复出现的处境。</p>
+<h3 class="marker">足球场上的法官</h3>
+<p>吃素的朋友说，她死后来审判她的动物会像足球场观众一样一排排坐着。这话好笑，她却记住了。在上海喝一碗满是针尖小鱼的汤，同伴算起这一口是多少条命，两人都带着愧疚喝完。</p>
+<p>书里的幽默一直在，到后半部分，笑里多了一层不安。</p>
+<h3 class="marker">父亲的鹅肠</h3>
+<p>火锅店人声很响，她却听得见父亲嘴里的动静。她点鹅肠完全出于自己爱吃，忘了这在家人那里有多难对付。一个细小的尴尬，比任何宣言都清楚地说明她变了多少，也说明口味是慢慢养成的，别人一时学不来。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">好读、好笑，也经得起想一想。</p>
+<p>我认为这本书最可贵的地方，是作者肯让自己变。许多写异国的书，写作者从头到尾站在原地，把见闻当奇观。扶霞下厨挨笑，蹲在市场看宰杀，过年被围观到掉眼泪，她的判断是在这些事里改过几次的。</p>
+<p>读的时候也要记得它是个人回忆。成都的闲适、厨师学校的气氛、湖南人的性情，都是一个二十多岁外国学生和后来的美食作家眼中的样子。关于历史、政治和掌故的段落多是转述，有些传说她自己也说查无实据，别当定论引用。</p>
+<p>书里写的是九十年代到二零零七年前后的中国。老街、路边摊、宴席风气、食品监管，之后变化都很大。把它当一个时代的记录读更合适。</p>
+<p>还有一个问题书里提出而没有解决。什么都尝是她理解一种文化的方法，节制又是她后来认可的道理，两者常在同一张桌子上打架。她最后说自己可能会吃素，用的是有时觉得这样的口气，并不装作已经想通。</p>
+<p>译者何雨珈是四川人，后记里说自己翻译时常常馋得起身炒菜。中译本里的啥子、没得、相因惨了，让对话有了成都口音，也让一个外国人笔下的四川读起来很近。</p>
+<p>对中国读者来说，它还提供一个难得的外部视角。花椒、菜刀、火候这些日常得不能再日常的东西，被一个外人认真学过一遍之后，重新显出分量。她夸的地方具体，批评的地方也具体，都值得听一听。</p>
+<p>我愿意学她的一个办法。面对看不惯的吃法或做法，先尝一口，问清它为什么在那里，再决定要不要继续。尝过之后仍然可以说不，这个不字比没尝过时的嫌弃有分量。</p>
+<p>书的语气也帮了忙。她笑自己吃兔头上瘾，笑父亲对鹅肠的礼貌忍耐，笑那本把赤贝沙拉当英国菜的菜谱。肯先笑自己的人谈别人的习惯，读者比较听得进去。</p>
+<p>书里每章末尾附的菜谱也值得留意。有的可以照做，像回锅肉、担担面、红烧肉。有的是故意给读者看看的，像那道熊掌，她写明自己没有做过。连附录都在提醒人，有些菜只该留在纸上。</p>
+<p class="closing-quote">closing 吃别人的饭，也会慢慢认识自己。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据何雨珈中译本写成。引文为译本原句；书中历史掌故、传说和统计数字按作者叙述转述，未逐一核对。</p><p>2. 书中情况以作者经历的年代为限。涉及濒危动物与食品安全的内容反映当时见闻。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《鱼翅与花椒》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E9%B1%BC%E7%BF%85%E4%B8%8E%E8%8A%B1%E6%A4%92#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
