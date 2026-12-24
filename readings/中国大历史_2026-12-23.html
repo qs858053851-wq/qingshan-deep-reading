@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>中国大历史 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E4%B8%AD%E5%9B%BD%E5%A4%A7%E5%8E%86%E5%8F%B2#catalogue" title="把《中国大历史》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">中国大历史</div><p class="cover-sub">用一个判断串起三千年，中国为什么迟迟不能在数目字上管理</p></div>
+<div class="cover-meta"><p><strong>著者</strong>黄仁宇</p><p><strong>译本</strong>中文版自序署1993年</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">一位当过十年兵的历史学者，把从商代到二十世纪八十年代的中国压进二十一章。他的问题只有一个，这个早早统一的大国，为什么在现代转型里走得那么苦。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　中国因为黄土、季风和北方边防，很早就统一成一个官僚帝国，上面是文官，下面是亿万小农，中间缺少联系。秦汉、隋唐宋、明清三个帝国各走一程。近代以来百余年的动荡，是在重建上下两层和中间的连接。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合想先看清整条脉络的人。第一次读可从第三章地理、第五章汉代、第十一章王安石、第十七章一八〇〇年和第二十章读起，再回头补朝代经过。</p></div>
+<table class="cast"><tr><td>概念</td><td>白话意思</td></tr><tr><td>大历史</td><td>把时间和视野放宽，先看长期走向，再看一人一事</td></tr><tr><td>数目字管理</td><td>社会上的东西能计量、能交换、能由法律核查</td></tr><tr><td>潜水艇夹肉面包</td><td>上层官僚和下层农民各成一片，当中缺少结实的连接</td></tr><tr><td>第一、二、三帝国</td><td>作者的分期，大致是秦汉、隋唐宋、明清</td></tr></table>
+<h3 class="marker">黄土上长出一个中央</h3>
+<p>全书从西安的黄土讲起。黄土细如面粉，木犁木锄就能耕种，农业早早铺开。黄河泥沙重，容易决口，需要一个站得高的权力统一治水。降雨集中在夏季，饥荒常见，各国拒绝接济粮食就会打仗。再加上十五英寸等雨线外的游牧骑兵，四股压力都指向集中。</p>
+<p>作者解释为什么用西安开头。那里有半坡遗址、秦始皇陵、唐代长安和西安事变旧址，旅行者站在原地就能看到几千年。叙述从商代可考的文字记录开始，对夏朝是否存在，他把两边的理由都摆出来，不下定论。</p>
+<p>周代用井田和封建这类整齐的几何设计组织农业，作者称之为间架性设计，纸面方整，下面迁就着办。战国时小国互相吞并，孟子主张天下定于一。公元前221年秦始皇用法家手段完成统一，兵马俑那支没有两张脸相同的军队，是全民动员的实物证据。</p>
+<p>孟子在书里分量很重。他劝各国行仁政，要求让百姓丰年吃饱、荒年不死。作者认为这不是现代民主，只是对小农生存的最低保障。它被皇帝当口头禅用了两千多年，原因在于它合乎一个农业大国的需要。</p>
+<h3 class="marker">汉代的楷模与裂缝</h3>
+<p>汉朝承接秦的架子，分封和郡县交错，进三步退两步，逐渐收权。汉武帝打匈奴，独尊儒术，同时沿用盐铁专卖和严法。税率看上去轻，却直接向每户小农征收，这套办法以后两千年反复出现。王莽想用诏令管住土地、奴婢和货币，没有准备，全盘落空。</p>
+<p>匈奴问题牵出另一条线。一次典型战役出动骑兵十万，加上后勤常达几十万人，前后打了八次。为了筹钱，政府收资产税、专卖盐铁、亲自经商。军事压力推着集权走，也让外戚借军功坐大，霍光摄政就是这条线的延续。</p>
+<p>东汉刘秀以天人合一求和谐，压低税率。私人财富却不断膨胀，法律管不了借债和田产纠纷，地方豪强坐大。外戚、宦官、太学生和名士搅成一团，公元189年冲突爆发，皇帝只剩名号。</p>
+<p>读书人越来越多，太学生据说达三万人，可是除了做官没有别的出路。张衡、王充这类探索自然的学者缺少继承者，朝廷更愿意把经文刻在石碑上。知识被收拢到一条仕途上，这在以后各代反复出现。</p>
+<p>作者在这里点出一个长期病根。小自耕农是税收基础，一旦富户兼并，地归私人，税就收不上来。抑制地主因此成为历代本能。可是禁止容易，替代很难，乡间的借贷和押当没有法律处理，最后由地方强人执行。</p>
+<h3 class="marker">分裂三百多年与拓跋人的账本</h3>
+<p>魏晋南北朝在传统史书里是黑暗时代。作者说战乱确实惨，但值得看的是底层怎样重新编组。北方坞堡林立，各族混战，佛教给人精神寄托。</p>
+<p>拓跋鲜卑建立的北魏做了关键的事。他们把俘虏和归附人口变成向国家直接纳税的农户，485年颁布均田令，第二年设邻里党三级组织。有了整齐的底层，隋朝的统一在军事上就不太难。作者认为孝文帝全面汉化是锦上添花，反而丢掉了简单一致的长处。</p>
+<p>这件事让他对少数民族格外看重。汉末以来，世家大族层层盘踞，已无从下手整理。没有旧包袱的草原部落反而能从头清点人口，建立均匀的基层。杨坚篡北周、灭南陈，只用了两个多月打完决战，靠的正是这套底子。</p>
+<h3 class="marker">唐的光华和走样</h3>
+<p>唐朝沿用均田、租庸调和府兵，长安城是今天西安的几倍大，日本、高丽的留学生挤在国子监。李世民射杀兄长，武则天清洗宗室和大臣，作者把这些放在一起讲，说明专制皇权缺少制度约束，只靠当事人自持。</p>
+<p>唐朝的气象不只在宫廷。皇帝被尊为天可汗，长安住着各国使节和商人，玄奘从印度归来受到接见，佛寺、道观、景教寺院并存。开科举打破世族垄断，但官员仍靠文字训练，地方事务靠公文层层下压。</p>
+<p>唐代前期和后期像两个时代。前一百多年税轻兵足，府兵按户籍轮番服役。后来边防靠职业军队，军费高涨，长安的宫廷与边镇各过各的。安禄山起兵时打着清君侧的旗号，京城临时募来的兵根本无心打仗。</p>
+<p>制度按简单公式设计，繁荣起来后人口流动、土地兼并，账册跟不上。安禄山叛乱时西安、洛阳仓库充实，问题出在组织。780年改行两税法，三分之一的道长期不向中央交税。黄巢流窜各地，地方只顾自保，唐朝随后崩溃。</p>
+<p>安禄山一身兼三个节度使，原因在于边疆需要就地调度，中央文官管不过来。叛乱平定后，唐朝靠藩镇维持平衡，又拖了一百多年。作者提醒读者，地方分权不全是坏事，有些镇治理得比中央更贴近实情。</p>
+<h3 class="marker">宋朝的超前试验</h3>
+<p>宋代钱币流通、城市繁华、印刷和火药兴起。王安石想用青苗贷款、免役钱、市易等办法经营财政。他说过“不加税而国用足”，作者认为这话看到了信用能刺激增长。</p>
+<p>可是农村没有银行、保险和能处理纠纷的民法，县官只能把钱整笔交给村民，责成集体还本付息，市场上甚至有官员上街卖冰块和果品。北宋亡于金，南宋偏安杭州，岳飞之死、和战反复、纸币贬值，最后亡于蒙古。《清明上河图》的热闹底下，看不到信用机构。</p>
+<p>新法起落半个世纪，朝臣分成两派，皇帝换一次政策就翻一次案。司马光代表反对一方，作者不在两人之间判输赢。他认为争论的语言全是道德，真正的问题是技术条件不具备。</p>
+<h3 class="marker">蒙古插曲和明朝收缩</h3>
+<p>元朝武功到了极点，治理上拼凑旧制度，两次征日本失败，财政靠滥印钞。朱元璋从乞食僧做到皇帝，反过来走。军户、里甲、无偿差役，把全国办成一座大村庄，严刑和清洗维持中央集权。</p>
+<p>蒙古人的长处是简单。壮丁生来就在马背上，作战条件就是生活条件，这一点作者讲匈奴时已经说过。可是一旦要管理成千上万的农民，简单就成了短处。色目人理财官员接连被处死，忽必烈也只能在道德名义下收场。</p>
+<p>忽必烈并非只会打仗，他研究治理，颁行农书，修大运河。可是他缺少能同时让征服者和农民受益的制度。他的继承人靠滥发纸钞补窟窿，元朝不到百年就退回草原。</p>
+<p>朱棣营北京、下西洋、征安南，花费超过国家能承担的程度，之后只能全面紧缩。郑和的船队运回香料珍宝，养不起自身。张居正整顿账目，存下一千二百五十万两银子，死后被清算。万历与文官长期僵持，1619年败给努尔哈赤，明朝两面受敌。</p>
+<p>明朝中期以后，皇位几乎成了仪式中心。正德皇帝给自己封将军、太师，嘉靖为生父名分同群臣对抗，万历为立太子拖了许多年。作者认为这些看似琐屑的宫廷事件，实际是没有宪法时处理权力问题的笨办法。</p>
+<p>倭寇和俺答也在这一时期来犯。戚继光从农村招兵，自己练一支军队，靠附加税供应，这支军队赢了，却没有变成常设制度。晚明白银从海外大量流入，东南得益，西北靠军饷过活，流寇由此而起。</p>
+<h3 class="marker">清朝与一八〇〇年</h3>
+<p>满洲人入关后承用明制，严格执行税收，皇帝重新掌握仲裁权。薙发令和文字狱残酷，可是汉人逐渐认它为自己的朝廷。前四个皇帝带来一个半世纪的繁荣，人口到1800年已近三亿或更多。</p>
+<p>作者对满人有一个清楚的判断。他们打破了明末的僵局，因为文化包袱轻，更愿意照章办事。白银改向内地周转，免税特权取消，地方政府喘过气来。代价是剃发令下不少人丧命，文字狱一案就可能牵连几百人。</p>
+<p>作者在这一年停下来。农具六百年没有大变，新增劳力用来养活更多人口。上层没有中央金库，下层没有可靠民法。他认为这里没有突然的堕落，问题早已长在结构里，四十年后鸦片战争把它暴露出来。</p>
+<p>他顺手对亚当斯密提出异议。斯密说中国长期停滞，他认为中国几百年里政策有过好几次大反复，停滞这个词太粗。真正的限制在于法律和组织不允许资本不断积累再投资。</p>
+<h3 class="marker">一百五十年的摸索</h3>
+<p>鸦片战争后清廷几乎没有反省。太平天国以后有自强运动，造船造炮，社会却没有配套的零件商和会计。甲午战败后有百日维新，一百零三天下了两百多道诏令，当作宣布了就等于办成了。辛亥以后军阀割据，五四运动让知识界自己出来找办法。</p>
+<p>他对李鸿章、光绪这些人并不苛责。谭嗣同赴死，袁世凯告密，这些故事他都写了，可他反复说，只盯着人品会低估结构。议会、宪法一套纸面设计，对识字率很低的农村几乎没有意义。</p>
+<p>作者对最后一段的概括很干脆。蒋介石和国民党造了一个新的高层机构，领导了抗战。毛泽东和中共通过土地改革造了一个新的低层机构。邓小平以后的任务，是在上下之间铺设法律和经济上的联系。书末章节讨论台湾、香港，认为长远走向是汇合。</p>
+<p>二十章还有一段土地革命的描写。他借韩丁的《翻身》说明，中共重分土地以后，村民大会层层往上结合，干部可以逐家清点劳力和财产。国民党的高层机构没有这样的下层支撑，内战的胜负在这里决定。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">全书的追问是，一个成熟得太早的国家，怎样补上它跳过去的东西。</p>
+<h3 class="marker">早熟的代价</h3>
+<p>黄土和边防逼出了统一，政治走在社会和技术前面。地方组织、民法、信用还没长出来，帝国已经罩在上面。中间的空当只能用道德填，父子长幼、读书人高于农民，这些等级不依赖经济计算，南北都通用。</p>
+<p>书里有一个反复出现的画面，上面一层官僚，下面一层农民，中间薄得很。官员轮换全国，靠的是经书和道德；农户分散耕作，靠的是家族。两层各自整齐，出事时没有中间环节可以调解。</p>
+<p>汉代已经看得到苗头。账目做不到各户，县官只能按抽象公式办事，遇到纠纷便靠士绅或强人。这样的国家稳得住，改起来却极难，因为任何一处改动都牵着全部。</p>
+<p>唐宋是一次松动。商业、运河和城市把资源带到前所未有的高度，组织却仍照旧。唐朝的账册追不上人口流动，宋朝的财政追不上自己的野心。作者把两代的兴衰都归到这里，繁荣越快，旧框架露出的缝越大。</p>
+<h3 class="marker">三次靠拢三次退回</h3>
+<p>作者把王安石看作最早的大尝试。失败的原因在他之外，社会没有准备好接受货币管理。元朝没能解决，明朝干脆退回实物和差役，清朝略放松而不改结构。第二帝国开放、流动，第三帝国内向、收缩，这是他解释明清的总纲。</p>
+<p>按这个看法，道德指责解释不了多少。宦官、奸臣、昏君当然存在，可换一批好人，账还是算不清。他明确说自己写的历史是从技术角度看问题。</p>
+<p>这条总纲也解释了他为什么不按皇帝和朝代平均用笔。一个事件重要与否，看它有没有改变组织。北魏的户口登记在他书里分量很重，许多有名的战役和人物反倒几句带过。</p>
+<p>他自己举的例子是明代宪法危机。万历与文官僵持几十年，双方都把对方说成小人，没有人看清财政和军事的技术难题已经超过了现有组织。道德语言越用越滥，问题就越看不见。</p>
+<h3 class="marker">把近代动荡重新读一遍</h3>
+<p>他最有争议的想法是“历史上长期的合理性”。战争、清洗、运动在当时看很荒唐，把它们前后连起来，会看到一条重建社会结构的线。蒋、毛、邓彼此为敌或相继，在他这里是同一场群众运动的三个阶段。</p>
+<p>这种史观同他的经历有关。他当过十年兵，见过组织怎样让一支军队动不起来。周雪光在纪念文章里认为，抗战时期的亲身经历在他的大历史观上打下了深深的印记。</p>
+<p>作者明白这听起来冷。全书末尾他承认这种写法会给人定命的印象，“这样无人性的立论很可能扰乱读者的心情”。他画了一张图，用实线表示既成的历史，向上的箭头表示理想主义，向下的表示人欲，说历史是两种力量合成的结果。</p>
+<h3 class="marker">资本主义作对照</h3>
+<p>第二十章他用威尼斯、荷兰、英国对照中国。要点有三条，信用能广泛展开，经营不受人身关系限制，服务性行业跟得上。英国花了几十年内战和动荡，1689年之后习惯法吸收商业惯例，土地、税收和银行才接通。</p>
+<p>放在这张对照表里，中国百余年的苦难就有了参照。这是一种读法，它让人看到国家转型需要下层配套，同时也容易让人把西欧的路径当成唯一标尺。</p>
+<p>回到中国，他认为缺的正是这些中间环节。私人财产权在法律上站得住，合同有地方执行，下层的选区能表达利益，上层的命令才落得到实处。他把这叫作让全国能在数目字上管理。</p>
+<p>他对中国前途的判断写得很乐观。他认为突破已经发生，下层可以分工合作，今后是法律和商业条理向上向下延伸。同时他提醒，耕地不足、人口过多和环境问题不会因革命成功自动消失。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处细节，都能看出他怎样从一件小事推到整个结构。</p>
+<h3 class="marker">一家五口的账</h3>
+<p>第五章他抄出战国李悝给一户农民算的账。五口人种百亩地，收一百五十石，交税十五石，口粮九十石，剩下的换钱，再扣祭祀和衣服，还差四百五十文。看病、丧葬和军事摊派还没算进去。</p>
+<p>这笔账说明小农没有余地，官府稍加催逼就崩。也说明为什么朝廷要抑制地主，多出一个分利的人，农户就交不起税。作者说这公式和长城一样长久。一张收支表解释了两千年的重农抑商、均田和土地改革。</p>
+<p>书里对数目字的要求也落在史料上。汉代耗粮运输、宋代收支报表、明代卫所缺额，他常常先说这个数字靠不靠得住，再说能推出什么。宋代那笔号称一万五千万的国家收入，他就提醒读者里面混着实物、估价和虚报。</p>
+<p>我喜欢这处写法，因为他不感叹农民苦，只把数目摆出来。读者自己能算出那个负数。</p>
+<p>这笔账还能接到汉朝和北魏。税轻，却直接压到每一户，任何加征都会超过那点余粮。均田令给每个男丁分地，土改重分田产，都是在让账上的每一户重新能交得起税。一个例子贯穿了全书。</p>
+<h3 class="marker">卖冰块的官员</h3>
+<p>王安石的市易法本意是让官府参与流通，让货物和资金活起来。实际执行中商人怕同衙门打交道，官员只好自己去卖，批发商绝迹，价格由官员定。皇帝看到官衙的人在街上卖冰块水果，出面斥责。</p>
+<p>这个场面很小，毛病全在里面。想法超前，办事的人和工具还是旧的。一个为官僚设计的组织接手生意，结果是衙门变成摊贩。作者并没有因此嘲笑王安石，他说“这是他们的试验与他们的奋斗。”</p>
+<p>同样的毛病在青苗钱上更明显。贷款本来要看申请人、要有抵押、要处理违约，实际上县官把钱整笔发下去，让村民一起背债。放款的资金来自备荒仓，有些县根本没有存粮，仍要上缴利息。</p>
+<h3 class="marker">一八〇〇年的小孩</h3>
+<p>第十七章他反对说清代已经出现资本主义。山西票号、苏州织机、盐业雇工都有，他承认这些零星现象，但认为它们连不成系统，缺法律和信用。他打了个比方，说这种说法“等于说一个小孩子不称他为小孩子”，而硬叫他预备成人。</p>
+<p>这段话好在干脆。零碎的例子越多，人越容易相信趋势已经成形。他要求先问这些东西能否互相交换、能否由法院保护、能否不断再投资。这把尺子到今天仍可用来检验各种“萌芽”说法。</p>
+<p>这个立场在当时的大陆学界有现实指向。把历史按封建、资本主义、社会主义排队，容易先定结论再找材料。他改用能不能交换、能不能核查这类问题，读者可以自己去核对。</p>
+<p>同样是在第十七章，他分析清代小说。《红楼梦》和《儒林外史》在他看来都是官僚社会的产物，视野有限。这一段争议最大，读者大可不接受。可它和前面一脉相承，他总要把作品放回养活作者的那套社会里去看。</p>
+<p>可是他自己也需要接受同样的检验。说中国迟迟没有数目字管理，需要和同一时期西欧地方的实际治理比，而不只是和英国改革后的结果比。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这本书给我的主要收获是一副望远镜，看远处很清楚，看近处会丢东西。</p>
+<p>我信服的是把地理、财政和组织连起来讲。一般通史写皇帝和将军，他写税怎么收、账怎么记、粮怎么运，这样许多看似道德问题的事就换了面貌。李悝的账和王安石的冰块，比任何议论都有力。</p>
+<p>全书另一处长处是比较。他讲匈奴时顺手拿得克萨斯打比方，讲黄巢时把流窜路线搬到美国地图上。比喻未必精确，却让读者马上感到尺度。对西方读者写书，这种办法很有用。</p>
+<p>存疑的地方也集中在这副望远镜上。台湾有书评认为他过分看重经济和技术，长期合理性的说法容易替眼前的代价开脱，并指出以三个帝国划分会抹平朝代差异。这几条我大体认同。大跃进和文革里死去的人，不能只算作结构改造中的过程。</p>
+<p>社会学者周雪光提出过一个更尖锐的问题，上下联系松散，政治秩序却很坚韧，黄仁宇没有充分解释观念一体化的作用。这正好点到书里薄弱的一环，道德在他笔下常被当作缺乏技术时的替代品，它自身怎样塑造人，写得少。</p>
+<p>女性、少数民族、普通人的生活在书里很少成为主角。武则天、杨贵妃出场时，仍多从朝廷角度看。佛教一段写得生动，可惜篇幅短。喜欢看人的读者可能觉得它像一张地图，路标清楚，街景不多。</p>
+<p>细节需要核对。书中个别年代排印有误，帖木儿出兵年份明显错了。台湾、香港章节写在香港回归前，关于两岸与法制黄金时代的预期，要按当时的处境读，不能当作事实。</p>
+<p>这个版本是网络电子书，扫描识别错字不少，引文时要对照纸本。适合想搭框架的读者，想找细节和史料争论的人还要读专门著作。读完可以接着读他的《万历十五年》，看他怎样把一年写透。</p>
+<p class="closing-quote">读这本书，最值得带走的是先问账怎么算，再问谁好谁坏，然后记得账本外面还有人。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本解读依据《中国大历史》中文版电子书全书（含作者1993年中文版自序）写成，引号内原话照录该版本。</p><p>2. 该电子版由第三方转制，缺版权页与译者信息，有识别错字，个别年代数字存在排误。</p><p>3. 书评观点据爱思想网刊冯天乐《评黄仁宇中国大历史》与周雪光纪念黄仁宇文章整理，未逐一查证其引述。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《中国大历史》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E4%B8%AD%E5%9B%BD%E5%A4%A7%E5%8E%86%E5%8F%B2#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
