@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>昨日的世界 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%98%A8%E6%97%A5%E7%9A%84%E4%B8%96%E7%95%8C#catalogue" title="把《昨日的世界》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">昨日的世界</div><p class="cover-sub">一个自认为世界公民的作家，回望他眼看着崩塌的欧洲</p></div>
+<div class="cover-meta"><p><strong>著者</strong>斯蒂芬·茨威格</p><p><strong>译本</strong>上海译文出版社电子版</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">这是茨威格流亡中写下的回忆录，从十九世纪末太平的维也纳讲起，经过两次大战之间的动荡，停在一九三九年九月英国对德宣战那天。主线是一代欧洲人怎样从深信进步，走到一无所有。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　茨威格生在富裕安稳的维也纳犹太家庭，靠写作结交了欧洲最好的人物。第一次大战打碎了他的信任，战后他重新站起、名满世界，希特勒上台后书被焚禁，家园、护照和欧洲一起失去。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合想知道一个文明怎样一步步失守的人。先读太平世界、一九一四年战争爆发初期和和平的濒死状态三章，再回头从容读别的。</p></div>
+<table class="cast"><tr><td>人物</td><td>身份</td><td>在书里的分量</td></tr><tr><td>维尔哈伦</td><td>比利时诗人</td><td>青年茨威格甘愿用两三年翻译他的作品</td></tr><tr><td>里尔克</td><td>德语诗人</td><td>安静、讲究的纯粹诗人典范</td></tr><tr><td>罗曼·罗兰</td><td>法国作家</td><td>战争中仍肯做朋友的欧洲良知</td></tr><tr><td>拉特瑙</td><td>实业家，后任德国外长</td><td>引他走出欧洲，一九二二年遇刺</td></tr><tr><td>施特劳斯</td><td>德国作曲家</td><td>与他合作歌剧，在纳粹治下左右为难</td></tr><tr><td>弗洛伊德</td><td>精神分析创始人</td><td>流亡伦敦，茨威格最后几年的精神支柱</td></tr></table>
+<h3 class="marker">太平的黄金时代</h3>
+<p>前言里茨威格交代了自己的位置，“我让自己站在前面，仅仅是作为放幻灯片时的解说员”。他要放的是一代人的经历。写作时他身在异国，手边没有藏书、笔记和朋友的信，只能靠记忆。</p>
+<p>他在前言里报出自己的几重身份，奥地利人、犹太人、作家、人道主义者与和平主义者，这几样恰好都是后来的暴力要清除的。三次天翻地覆毁掉了他的家园和生计，他说自己反倒因此没有什么偏见可守了。</p>
+<p>他出身摩拉维亚犹太工业家庭，一八八一年生在哈布斯堡帝国。那时的维也纳人人相信明天会更好，钱能保值，房子能传代，保险业兴旺。他把那段日子称为太平的黄金时代，并承认父辈对理性和进步的信任是一种高尚的幻觉。</p>
+<p>富裕的犹太家庭最看重的是精神成就。儿子们读书、写作、进剧院，维也纳十九世纪文化里有极大一部分靠犹太市民资助和参与。连厨娘听说一位名演员去世都会掉泪，这座城市对艺术的热情就到这个地步。</p>
+<p>维也纳市长卢埃格尔靠反犹口号起家，上台后对犹太人却仍留余地，日子照过。他父亲办厂只用自有资本，一生没签发过一张期票。那个社会讲究慢，男人四十岁发福是体面，年轻人想出头得先留起胡子装老成。</p>
+<p>中学却像兵营，老师和课本都死气沉沉，社会不信任年轻人。于是学生们躲进咖啡馆，争着读最新的诗和画册。比他们年长几岁的霍夫曼斯塔尔中学时代就写出成熟的诗，让他们知道天才可以就在身边。</p>
+<p>两性道德也很虚伪。女人被紧身衣和长裙裹住，男人的欲望只能暗中打发，娼妓和性病成了体面社会的另一面。茨威格写这一章没有怀旧，他认为后来的年轻人在这件事上幸运得多。</p>
+<p>政治上的暗流这时已经出现。工人戴红石竹花游行，基督教社会党和德意志民族主义者各有标志，街头开始用棍棒说话。书斋里的少年没当回事，他事后写道，“随着新世纪的开始，个人自由已在欧洲没落。”</p>
+<h3 class="marker">走出家门的学生</h3>
+<p>进大学后他选了哲学，只因功课松。他出版了诗集，又把一篇文章投给《新自由报》副刊，编辑赫茨尔收下了它。赫茨尔当时正因倡导犹太复国被同胞嘲笑，对这个年轻人却很郑重。</p>
+<p>他随后去柏林待了一个学期，专找和家里完全不同的人，穷诗人、酒鬼、冒名骗子都同桌喝酒。诗人彼得·席勒从皱纸团上辨认自己随手写下的诗，让他看到另一种活法。</p>
+<p>这段经历反而让他不敢写了。他烧掉一部长篇手稿，改做翻译，认定应该先观察、先学习。为了见比利时诗人维尔哈伦，他跑到布鲁塞尔，在雕塑家家里意外碰上，从此花两年翻译他的作品，并到处替他宣传。</p>
+<p>维尔哈伦歌颂工厂、城市和新时代的力量，相信欧洲各民族会靠近。茨威格后来回忆，这次甘当别人的译者是他最有益的一课，翻译逼着他一个字一个字地琢磨母语，也让他明白为一件比自己大的事服务是什么滋味。</p>
+<h3 class="marker">巴黎和大师们</h3>
+<p>在巴黎他住进皇家宫殿旁的旅馆。有个小偷拎走他的箱子，被抓后他坚持不起诉，房东和整条街的小市民从此对他冷脸，他只好搬走。这件小事让他看到宽恕与体面之间的缝隙。</p>
+<p>他在巴黎认识的作家多半另有一份清闲差事，住得简朴，为小圈子认真写作。里尔克连书都要包上缎面，手稿一个字也不涂改。在老雕塑家罗丹的画室里，他第一次看清创作需要怎样的专注。</p>
+<p>他爱巴黎，主要爱那里没有人打听你的民族和阶级，工人可以和将军握手。英国则让他始终隔着一层，在那里他最大的收获是在博物馆里发现了布莱克。</p>
+<p>二十六岁以前，他自认还没写出像样的作品。第一部剧本本来要在柏林首演，主演忽然病逝，后来又有演员和导演在排演他的戏前后去世。他从此对戏剧心存忌惮，却也因此没有过早成名。</p>
+<p>他租的维也纳公寓楼上，住着一位老太太，幼年在魏玛受洗时歌德在场。他由此迷上收集手稿，想从涂改处看清作品怎样生出来。岛屿出版社也在这时接纳他，一合作就是三十年。</p>
+<p>实业家拉特瑙在电话里挤出深夜的两个多小时见他，劝他走出欧洲。他去了印度，见识到种族界线的冷酷；又去了美洲，在纽约假装求职，发现那里找工作不问出身，也不查护照。</p>
+<p>在缅甸的内河船上，他认识了德国军官豪斯霍费尔，此人博学、勤奋，后来提出生存空间的说法，被希特勒拿去给侵略做理论外衣。茨威格当年只觉得他是个难得的观察者，这是他看人看走眼的一例。</p>
+<h3 class="marker">一声枪响之前</h3>
+<p>大战前那几年欧洲富得发烫，城市变美，飞机飞过国界，他相信欧洲很快会成为一个整体。他结识了正在写《约翰·克利斯朵夫》的罗曼·罗兰，两人觉得知识分子应该提前为和平做准备。</p>
+<p>不祥的事也在发生。奥军情报负责人雷德尔上校被发现长期向俄国出卖进军计划，当夜被逼自尽。一九一四年春他在法国小城看电影，银幕上出现德皇，全场突然哄起来。他当晚睡不着，朋友们却说不必当真。</p>
+<p>那几年他并非毫无察觉，和平主义者苏特纳在街上拦住他，急切地说战争机器已经开动。罗兰提醒他，动员令一下有多少人顶得住很难说。他听进去了，可当时的巴黎太美，愁绪像蛛网一样一吹就散。</p>
+<p>一九一四年六月二十八日，他正在巴登的公园里读书，乐队忽然停奏，皇储遇刺的消息传来。人们起初并不很难过，几天后报纸调门越来越高。他照常去比利时海滨度假，还对朋友担保德军绝不会穿过比利时。</p>
+<p>他搭最后一班快车回国，亲眼看见德国军列开向边境。维也纳街头彩旗和军乐齐上，素不相识的人拥抱，小职员忽然觉得自己能当英雄。他承认那股情绪有吸引人的地方，同时认定自己不能跟着走。</p>
+<h3 class="marker">在战争里做世界公民</h3>
+<p>他体检不合格，进了军事档案馆。作家同行纷纷写仇恨诗，一首《憎恨英国》传遍德国。他发表《致外国的朋友们》，说自己仍忠于他们。两周后罗兰从瑞士寄来短信，“不，我永远不离开我的朋友们。”</p>
+<p>利骚是那首仇恨诗的作者，一个心肠极好的胖诗人。诗传遍军营和课堂，他得了勋章；战争一过，人人躲着他，把集体的狂热全记在他一人账上。茨威格拿他说明，好人真诚地跟着喊，后果照样可怕。</p>
+<p>他奉命到加利西亚收集俄军告示，坐过伤员列车。车厢里缺药缺水，一位老牧师对他说，“我已经是六十七岁的人了，见的世面也不少，可是我曾经认为，人类犯下这样的罪行是不可能的。”第二天到布达佩斯，街上一派春光。</p>
+<p>回来后他写反战剧《耶利米》，让一个警告无人肯听的先知做主角。一九一七年剧本出版，厌战的读者很快买光。苏黎世要上演，他获准去瑞士，见到了每天替战俘家属处理信件、顶着骂名写文章的罗兰。</p>
+<p>瑞士挤满流亡者、密探和空谈家。他在咖啡馆认识了乔伊斯，看过反战版画，也看清许多激进人物只会争吵。德国败局已定时，他和许多人一样相信威尔逊的纲领，以为战争从此结束。</p>
+<p>出发前他在萨尔茨堡听法学家拉马施透露，年轻的皇帝想摆脱德国单独谋和。这条路后来因皇帝犹豫而作废。书里常有这样的时刻，出路确实存在过，只差一个敢承担的人。</p>
+<h3 class="marker">废墟上的重建</h3>
+<p>回国途中，他在奥地利边境车站撞见末代皇帝乘专列流亡。新生的奥地利缺煤缺粮，钞票天天贬值，房租一年抵不上一顿饭。他住在萨尔茨堡山上的旧房子里，裹着被子、用冻紫的手指写作，歌剧院却场场有人。</p>
+<p>通货膨胀把旧道德一起冲掉。守法按配给过活的人挨饿，投机的人发财，买了战时公债的爱国者成了乞丐，年轻一代从此不信父辈。他说在这场混乱里，艺术反而显得可靠。</p>
+<p>他写到意大利时，看见一小队黑衫青年在威尼斯冲散罢工人群，第一次明白法西斯是一支有组织的力量。在柏林，他和已任外长的拉特瑙同车聊了半小时。不久拉特瑙就在那条街上遇刺，马克随即崩溃。</p>
+<p>一九二三年以后有了十年相对平静的日子。他的传记和中篇畅销各国，高尔基为他的俄文全集写序。一九二八年他去苏联纪念托尔斯泰，受到热情接待，口袋里却被人塞了一封匿名信，提醒他看到的都经过安排。</p>
+<p>他总结自己畅销的原因，是他读书急躁，讨厌拖沓，所以写作时反复删削。他还从意大利一位医生妻子那里接下请求，直接写信给墨索里尼，为她判了十年的丈夫换来减刑和赦免。</p>
+<p>卡普齐纳山上的房子成了欧洲艺术家的客厅。到五十岁生日，他什么都有了，却莫名希望出点事把自己从安稳里拽出去。对面山上的贝希特斯加登，住着希特勒。</p>
+<h3 class="marker">书被焚，家被搜</h3>
+<p>希特勒起初只是慕尼黑啤酒馆里的闹事者，知识分子嫌他没读过多少书，各党各派又都以为能利用他。国会纵火案之后，逃亡者翻山进入萨尔茨堡。大学生开始焚书，他的作品也在其中。</p>
+<p>他和施特劳斯合作的歌剧《沉默的女人》让纳粹很为难，删掉他的名字要得罪德国最有名的音乐家。希特勒破例放行，演了两场，一封落到秘密警察手里的信使施特劳斯丢了官职，歌剧随即被禁。</p>
+<p>一九三四年二月，四个警察上门搜查他家是否藏有左翼民兵的武器。他从不参加党派，明白这只是走形式，却认定个人自由的底线已经破了。两天后他动身去伦敦，从此放弃了萨尔茨堡的家。</p>
+<p>同一个二月，维也纳政府用大炮轰工人住宅区。他人就在城里，却什么也没看见，喝咖啡、查资料，反而要从外国报纸上才能知道经过。他用这件事提醒读者，在场的人未必知道正在发生什么。</p>
+<h3 class="marker">流亡者眼中的和平</h3>
+<p>在伦敦他租一套小公寓，挂上跟了他三十年的布莱克素描，像又回到学生时代。他去过西班牙的港口，看见农村青年领到崭新军装开往战场；又在南美找到希望，可欧洲的消息处处追着他。</p>
+<p>一九三七年秋他在伦敦街头看晚报，从几行消息里读出奥地利要被出卖，当天买机票回去看母亲。维也纳的朋友笑他杞人忧天，忙着置办圣诞礼物。他知道这是最后一次，火车经过萨尔茨堡时没有下车。</p>
+<p>一九三八年奥地利被吞并，护照作废，他成了申请外国人身份证的无国籍者。维也纳的母亲八十四岁，每天要在长椅上歇一歇，新法令偏偏不准犹太人坐长椅。几个月后母亲去世，他感到的竟是宽慰。</p>
+<p>慕尼黑协定签订那几天，他和伦敦人一样欢欣鼓舞，很快发现那是出卖。难民越来越多，弗洛伊德也逃到伦敦，带病工作到不能工作为止。一九三九年九月，他正在巴斯办结婚登记，战争爆发的消息闯了进来。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">全书反复追问的是，一个相信理性、相信欧洲终会联合的人，为什么一次次看不见灾难逼近，灾难来了又能守住什么。</p>
+<p>开篇的回答藏在“安全”两个字里。父辈活在一个钱能存、日子能算的世界，以为野蛮只是还没清除干净的残余，再过几十年就没了。这种信任让人温和、宽厚，也让人对地底的动静失去警觉。</p>
+<p>这种安全感还决定了父辈怎样理解坏事。战争、狂热、迫害在他们看来属于上个世纪，只要教育和技术继续铺开，国界和仇恨就会自行消失。茨威格承认自己年轻时完全接过了这份信念，没有怀疑过它。</p>
+<p><span class="anchor">这是一个太平的黄金时代</span>，茨威格写这句话时带着双重口气。他眷恋那时的自由，同时清楚学校的僵硬、道德的虚伪和街头的仇恨都在其中。黄金时代的问题就出在阳光太足，人看不清阴影。</p>
+<p>到了一九一四年，问题第一次摊开。他和朋友们相信社会党国际、铁路工人、母亲们和理智本身会挡住战争，结果一样也没挡住。他自己的结论很直白，“我们过分相信理智的力量，这也是我们唯一的错误。”</p>
+<p>这次错误的代价让他改变了立场。战时他写《耶利米》，把同情交给失败者和无人肯听的告诫者。他相信胜利会使人麻木，失败里反而可能生出良知。传记里他写伊拉斯谟而不写路德，也出于同一个偏爱。</p>
+<p>他也把矛头对准写字的人。一九一四年的知识分子用诗句和论文给屠杀添柴，他认为这是对作家使命的背叛。反对这些人从此成了他自己的任务，沉默地不参与已经不够。</p>
+<p>可是经验并没有让他免疫。一九二三年以后的平静又让他信了十年，他回头笑自己当了大傻瓜。希特勒掌权之初，他告诉出版人自己的书将在德国绝版，对方还不肯信；而他本人也仍相信野蛮总有限度。</p>
+<p>他解释纳粹的手法，说它“像用药一样，先用一定的剂量，间歇一会儿再用一粒药丸”，看世界受不受得了。这一段是全书最清醒的地方。自由很少在某一天整个消失，它被分成小份拿走，每一份看着都还能忍。</p>
+<p>所以书里写了许多小事。旅馆里的登记表、搜查、长椅、十个指头的指纹、领事馆前厅的等候。他承认这些是小事，又坚持后人只有抓住它们，才能明白那个时代的精神怎样失常。</p>
+<p>这种分量也来自前后对照。他开头写父辈对个人自由的习惯，结尾写自己作为敌国人等候处置，中间四十年里自由缩小的幅度，全靠这些看得见摸得着的手续量出来。</p>
+<p>护照是这条线的终点。早年他去印度、美国都不用证件，晚年却要为一张白色身份证反复申请。一位俄国流亡者对他说过，今天的人除了躯体和灵魂还得加一个护照，当时他不以为意，轮到自己才懂。</p>
+<p>他半生以世界公民自居，想象过没有国家归属的生活。真正无国可归时，他发现<span class="anchor">一个人随着祖国的灭亡所失去的，要比那一片有限的国土大得多</span>。世界公民的理想原来需要一本被各国承认的证件托着。</p>
+<p>第二层追问关于精神能做什么。书里最有力量的人物，多半靠专注和独立站立。罗丹忘了身后站着客人，罗兰在战时独自回信写文章，弗洛伊德忍着剧痛不肯吃药，克罗齐在监视下继续办杂志。</p>
+<p>这些人没有挡住任何一场灾难。茨威格并不掩饰这一点，日内瓦那群朋友知道自己构不成威胁，罗兰也说过艺术能让个人满足，对现实却无能为力。他写他们，是要证明人在被裹挟时仍能保住判断和友谊。</p>
+<p>反过来，名声和藏书也保不住人。他的作品曾是世界上译本最多的之一，手稿收藏精心到可以传世，几年之内书被锁进毒品柜一样的地方，藏品散失。能带走的只有记忆和做事的方式。</p>
+<p>这是一种读法，全书把“欧洲”当成一种人与人之间的关系。它存在于互赠手稿、翻译彼此的诗、门房对敌国旅客说欢迎这些事里。国家机器能切断邮路和护照，切断得越彻底，这种关系的价值就越清楚。</p>
+<p>至于他自己，书里反复出现一种退避。一九一四年他回到内心保持沉默，在英国他不发表任何时局言论，巴斯的最后几页里他躲进巴尔扎克传记。他知道这是弱点，多次直说自己缺少英雄气概。</p>
+<p>结尾给出的不是答案式的宣言，只是一个影子。战争爆发那天中午，他看见自己面前的影子，想到这场战争后面还会有别的战争，又说每个影子毕竟是光明的产儿。经历过明暗两面的人，才算真正生活过。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处细读，一处是画室里忘了客人的雕塑家，一处是小城电影院里的一秒钟，一处是被战争打断的结婚登记。</p>
+<h3 class="marker">罗丹忘了身后有人</h3>
+<p>年轻的茨威格跟着维尔哈伦见到罗丹，被请去家里吃了一顿农家式的午饭。饭后进画室，老人揭开一尊女像上的湿布，看了看说肩膀还差一点，随手拿起铲子修改，接着就再也没有停下。</p>
+<p>他向前，后退，从镜子里打量，嘴里嘟囔着听不清的话，地板嘎吱作响。一个多小时过去，他脱下工作服往外走，到门口才看见那个屏息站着的年轻人，一时竟认不出是谁，随后才不好意思地道歉。</p>
+<p>茨威格想亲吻那只手。他写道，自己看到了一切创作的秘诀，“<span class="anchor">全神贯注，不仅思想集中，而且要集中全身精力</span>；每个艺术家都要忘掉自我，忘掉周围整个世界。”</p>
+<p>他同时领到两条朴素的经验，伟大的人心肠最好，日子也过得最简单。一个年轻人原本只想看看名人，带走的是一套工作伦理。</p>
+<p>这段好在把道理全交给动作。作者不解释罗丹在想什么，只写铲子、距离、镜子和地板，写到那句道歉，读者自己就明白刚才的专注有多深。被遗忘的客人反而得到了最大的礼物。</p>
+<p>它和全书的关系也很深。后来的世界不断打扰人，表格、广播、警察、战报，专注成了最难保住的东西。弗洛伊德带病伏案、茨威格战时躲进写作，都是这间画室的回声。</p>
+<h3 class="marker">银幕上的一秒钟</h3>
+<p>一九一四年春天，他和女友沿卢瓦尔河走了一天，累得去郊区电影院歇脚。里面挤着工人、士兵和女摊贩，大家抽烟闲聊。赛船和阅兵的画面放过去，谁也没怎么看。</p>
+<p>接着银幕上出现维也纳车站，老皇帝蹒跚着迎客，观众善意地笑。车门打开，德皇翘着胡子走出来，全场忽然吹口哨、跺脚，连孩子也在喊。画面一换，大家又看喜剧，笑得拍大腿。</p>
+<p>他写道，“那仅仅是一秒钟，而那一秒钟却被我看到了。”一座平静的小城，一群不关心政治的人，对一张陌生面孔有这样整齐的恨。宣传早已流进最质朴的人心里，平时完全看不出来。</p>
+<p>写法上的力量来自前后的松弛。喧哗只夹在闲聊和喜剧中间，像什么也没发生。他第二天讲给朋友听，人家说法国人从不把政治放心上，只有罗兰觉得老实人最容易轻信。</p>
+<p>他也没有把这些观众写成坏人。他们是善良的图尔人，除了报纸所知很少，正因为如此，这声哄叫才可怕。仇恨不需要仔细的理由，只需要一张被报纸反复描过的脸。</p>
+<p>这一秒钟和两个月后的枪声接在一起，也和威尼斯黑衫青年、边境小镇上跳下卡车的冲锋队接在一起。茨威格每次说自己看见了什么，都比读报时的判断更准。只是看见之后，他往往又劝自己安心。</p>
+<h3 class="marker">结婚登记处</h3>
+<p>一九三九年九月一日上午，茨威格和未婚妻在巴斯民政局办手续。官员热情客气，拿起笔用漂亮的圆体字往登记簿上写名字。大约十一点，里间的门被推开，一个年轻职员边穿大衣边喊德军入侵波兰。</p>
+<p>茨威格顺口说这未必就是战争。那位职员怒气冲冲地回答，“我们不能每六个月就受一次骗！”五年前在萨尔茨堡劝人别大意的，正是茨威格自己。如今一个普通英国青年比他更不肯再自欺。</p>
+<p>写字的官员搁下笔。新郎新娘是外国人，一旦宣战就成了敌国人，能不能登记要请示伦敦。两天后英国宣战，他从受人欢迎的客人变成敌国侨民，当晚能否睡在自己床上都说不准。</p>
+<p>宣战那个上午，窗外鸟叫、树叶轻摇，大自然对人的事一无所知。他下山走进小镇，店铺照常，行人从容，他眼前却叠出一九一八年被抢空的商店和排队的妇女。</p>
+<p>这几页把全书的主题收进一个很小的场面。战争最先打断的是一支正在写名字的笔。个人最私密的决定要等几个陌生人在首都拍板，这正是他一路控诉的处境。</p>
+<p>叙述上他用了极慢的笔法。圆体字、搁下的笔、两天等待、收进小箱子的东西，全是琐碎动作。大事只占一句广播，它落到一个人身上的样子，要靠这些动作才看得见。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一部极好看的时代见证，写安全感怎样流失尤其有力。读它时要记住，它是一个特定阶层的人凭记忆写的挽歌。</p>
+<p>我最信服的是它写自由怎样被分批拿走。书里没有高深的理论，只有一件件亲身经历，搜查时警察敷衍的神情，办身份证时坐过的长凳。今天谈签证、登记和审查，这些细节仍然照得见人。</p>
+<p>它对群众情绪的观察也很诚实。一九一四年的狂热他没有只骂愚蠢，还承认那里面有兄弟情谊和摆脱庸常的渴望。看不见这层吸引力，就解释不了为什么最温和的朋友会一夜变脸。</p>
+<p>它写成功与收藏的部分也有价值。作者清楚名字一旦值钱就会反过来支配主人，宁可坐在剧场最后一排。这份清醒和他后来失去一切的叙述放在一起，读来没有多少自怜。</p>
+<p>我存疑的是黄金时代的范围。他笔下的太平主要属于富裕的维也纳市民和受过教育的圈子，工人、农民和帝国里其他民族的处境只在远处出现。说那是所有人的好时光，需要打很大的折扣。</p>
+<p>第二处疑问是他对政治的回避。汉娜·阿伦特一九四三年发表过一篇很严厉的书评，批评他只求文化声望和个人舒适，对犹太人的政治处境长期视而不见。这个批评很重，书里他的退避也确实处处可见。</p>
+<p>我的判断是批评有一半成立。他不愿组织、不愿表态，对慕尼黑也曾欢呼。可他在仇恨最盛时公开发文、为陌生人向墨索里尼求情、拒绝写一句赞美战争的话。这些是个人能做的事，挡不住坦克。</p>
+<p>读他的人可以借此问自己一个问题。当制度还能影响、话还能公开说的时候，只守住书桌够不够。书里没有回答，一九三四年那些以为事情不会长久的维也纳人，替它给了一半答案。</p>
+<p>书里还省略很多。两任妻子几乎只是影子，内心的崩溃点到为止，自己的选择常被写成时代推着走。回忆没有资料核对，日期和细节读时宜当作作者的记忆看待，重要处可以另查史书。</p>
+<p>书稿完成后不久，一九四二年二月，茨威格与第二任妻子在巴西自杀，书当年出版。知道这件事再读结尾那句关于影子和光明的话，分量很不一样。书本身停在一九三九年，没有写这一段。</p>
+<p>读法上，想看时代的读太平世界、一九一四年、重返奥地利、希特勒的崛起和和平的濒死状态。喜欢文人轶事的读巴黎和日落两章。我的崎岖道路里收藏与剧场的部分可以略读。</p>
+<p>它适合想理解二十世纪前半叶欧洲的人，也适合任何觉得自己离政治很远的人。想要系统解释两次大战成因的读者会失望，它给的是一个敏感的人在场时的所见所感。</p>
+<p>我愿意记住书里那位门房。敌对刚过，他看到登记表上的国籍，高兴地说终于来了一个奥地利人。大历史把人分成敌我，具体的人之间常常还留着这一点余地。</p>
+<p class="closing-quote">一个人可以不过问政治，政治却会找到他的家门、护照和婚姻登记簿。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本篇依据上海译文出版社电子版通读写成，该版本文字中未见译者署名，故不标注。</p><p>2. 原书凭记忆写于流亡途中，书中事件、日期和对话本篇未逐条与史料核对。</p><p>3. 阿伦特的书评依据公开摘要和研究者评介转述，未通读原文。</p><p>4. 作者去世与出版年份属公开史实，不见于本书正文。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《昨日的世界》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%98%A8%E6%97%A5%E7%9A%84%E4%B8%96%E7%95%8C#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
