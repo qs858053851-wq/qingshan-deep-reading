@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>骄傲之塔 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E9%AA%84%E5%82%B2%E4%B9%8B%E5%A1%94#catalogue" title="把《骄傲之塔》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">骄傲之塔</div><p class="cover-sub">一战之前四分之一个世纪，西方社会里正在积蓄什么</p></div>
+<div class="cover-meta"><p><strong>著者</strong>（美国）巴巴拉·W·塔奇曼</p><p><strong>译本</strong>陈丹丹 译，中信出版社，2016年4月</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">塔奇曼选了1890年到1914年，分八章写英国贵族、无政府主义者、美国扩张、德雷福斯事件、海牙和会、德国文化、英国政争和社会主义。她要看清打仗之前那个世界自己是什么样子。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　机器带来空前的财富和力量，也带来贫困、愤怒和军备。旧贵族想守住位置，工人想要份额，国家想要海洋和荣誉。有人用炸弹，有人开和会，有人组政党。1914年，预言中团结一致的工人走进了各国军队。</p></div>
+<div class="primer"><p><strong>读法</strong>　八章各自成篇。第一次读可先看第四章德雷福斯事件和第八章饶勒斯之死，再回头读第一章的英国贵族和第三章的美国。</p></div>
+<table class="cast"><tr><td>人物</td><td>是谁，在书里做什么</td></tr><tr><td>索尔兹伯里</td><td>英国首相，不信任民主的大贵族</td></tr><tr><td>托马斯·里德</td><td>美国众议院议长，反对对外扩张</td></tr><tr><td>德雷福斯</td><td>被诬判叛国的法国犹太军官</td></tr><tr><td>理查德·施特劳斯</td><td>德国作曲家，时代情绪的晴雨表</td></tr><tr><td>让·饶勒斯</td><td>法国社会党领袖，1914年遇刺</td></tr><tr><td>概念</td><td>一句白话</td></tr><tr><td>无政府主义</td><td>认为取消政府和私有财产，人就能自由相处</td></tr><tr><td>修正主义</td><td>社会主义者放弃坐等资本主义崩溃，改走渐进改革</td></tr></table>
+<h3 class="marker">主线</h3>
+<p>作者在前言里说，<span class="anchor">本书的主题是一个时代的末年</span>。战后的人常把那段日子回忆成安稳的好时光，她认为这种印象是事后加上去的。外交条约和危机清单，在她看来<span class="anchor">只是病人的体温表</span>。要找病因，得看社会里面推着人走的力量。</p>
+<p>所以书里几乎没有按年排列的战争起因。八章换八个地方，各讲各的人，读到最后才发现他们面对的是同一批变化。机器的力量猛增，钱的分量压过土地和出身，下层人开始要求说话，国家之间的猜忌越积越深。</p>
+<h3 class="marker">第一章　坐在高处的人</h3>
+<p>1895年，索尔兹伯里第三次出任首相。他身材高大、深度近视，在家里做化学实验，不爱交际，也看不起公众意见。他相信有财富、有闲暇、受过教育的人天生适合治国。扩大投票权在他眼里，等于让穷人定法律、富人缴税。</p>
+<p>他的内阁里坐着公爵、侯爵和世代务政的乡绅。德文郡公爵拥有十几万英亩土地，开会时打瞌睡，做事却让全国信任。首相的外甥贝尔福懒散地斜躺着，头脑极好，写哲学书，也打高尔夫。塔奇曼写他们的猎场、舞会和周末聚会，笔下有欣赏，也有账目。</p>
+<p>同一章里，她算出一个富裕国家里多数人的收入。成百万家庭靠每周二十几个先令过活，仆人睡阁楼和地下室。上层人听见远处有响声，多半当作会扫兴的事。1897年女王登基六十年大游行把帝国的自信推到顶点，两年后布尔战争接连吃败仗，那份确信开始动摇。</p>
+<p>塔奇曼并不把这些人写成蠢人。索尔兹伯里推动过工伤赔偿法，德文郡公爵对虚名毫无兴趣，从政出于还债似的责任感。他们中很多人寿命远超常人，个子高，教养好，做事不为薪水。正因为确有长处，他们才有理由相信现状就是合理。</p>
+<p>贝尔福是这一群里最特别的一个。他做爱尔兰事务大臣时手腕强硬，对暗杀威胁毫不在乎，在议会辩论里无人能敌。可他看任何问题都同时看见两面，信念很淡。作者提前埋下伏笔，这样的冷静在寻常年月是本事，到了要拼命的时候会成为短处。</p>
+<p>章里还有一个小插曲。1895年美国为委内瑞拉边界向英国强硬发难，索尔兹伯里把照会搁了几个月才回。紧接着南非出事，德皇发电报给布尔人，英国人的怒火立刻转向德国。老大帝国第一次认真考虑，自己独来独往是否还行得通。</p>
+<h3 class="marker">第二章　扔炸弹的人</h3>
+<p>无政府主义者认为万恶之源是财产和政府。塔奇曼把他们分成两层。上层是克鲁泡特金这样的思想家，温和博学，相信互助是自然法则。下层是在拥挤杂院里挨饿的人，听到远处传来的号召，便独自拿起匕首和炸弹。两层人几乎没有见过面。</p>
+<p>二十年里，法国总统、西班牙首相、奥地利皇后、意大利国王和美国总统先后遇刺。在巴黎，一次处决引出一次报复。向咖啡馆投弹的青年说，<span class="anchor">没有一个资产阶级是无辜的</span>。在西班牙，爆炸换来地牢里的酷刑，酷刑又换来下一次刺杀。</p>
+<p>公众只看见疯子和炸弹。作者让读者看见另一面，有人因为丢了希望跳窗，有人一天挣三十几美分。到世纪初，许多无政府主义者发现单人行动推不动社会，转进工会，相信总罢工能办到炸弹办不到的事。</p>
+<p>运动的源头要追到十九世纪中叶的蒲鲁东和巴枯宁。前者相信理性能说服人放弃政府，后者认定非暴力革命不可。1886年芝加哥干草市场爆炸之后，几个无政府主义者在证据不足的情况下被绞死，他们的庭上演说成了最好的宣传。</p>
+<p>塔奇曼逐个写刺客的身世。拉瓦尚尔从小养家，偷盗、杀人，又给难友的孩子买衣服。刺杀麦金莱的青年因罢工丢了工作，越来越孤僻。她引用当时的医学分析，认为这类人有妄想的倾向，但要有反抗的空气和榜样，妄想才会变成行动。</p>
+<p>运动自身也有解不开的结。革命需要组织和纪律，无政府主义偏偏拒绝组织。思想家高谈天下为公，动手的人却不听任何人指挥。俄国另走一路，社会革命党有专门的恐怖小队，其首领同时为秘密警察效力，真假难辨。</p>
+<h3 class="marker">第三章　美国走出家门</h3>
+<p>众议院议长里德身躯庞大，说话慢，话很刻薄。少数派常用一种办法瘫痪国会，人坐在场内，点名时不出声，让法定人数凑不齐。里德决定把在场的沉默者照样算数，顶着五天的叫骂打赢了这一仗。</p>
+<p>美国此前的统治阶层不大愿意从政，有钱人忙着赚钱，议会里尽是白手起家的职业人物。里德正是其中最出色的一种，爱读巴尔扎克，自学法语，机锋出名，不肯同人交换好处。这种性格让他赢得议长之位，也让他后来争总统候选人时输得干脆。</p>
+<p>与此同时，海军军官马汉写书论证，谁控制海洋谁就掌握大局。年轻的西奥多·罗斯福等人拿这套道理推动造舰和兼并。1898年美西战争爆发，美国夺得菲律宾，随即同要求独立的菲律宾人开战。夏威夷也在国会通过后并入版图。</p>
+<p>转向来得很快。几年前美国人还以没有常备军和殖民地为荣，1895年的委内瑞拉风波却激起一片喊打。报纸大王赫斯特靠渲染西班牙暴行争销路，军舰缅因号在哈瓦那爆炸后，主和的声音被淹没。里德尽力拖延，终究拖不住。</p>
+<p>反对者里有老教授、哲学家、富豪和工会领袖，他们认为征服他国背叛了立国原则。1900年大选，选民仍让执政党连任。里德早在上一年辞职离开政坛。他向秘书解释，自己一直努力让公职行为对得起良心，<span class="anchor">所以现在我做不了这个</span>。</p>
+<h3 class="marker">第四章　一个军官分裂了法国</h3>
+<p>1894年，犹太军官德雷福斯被控向德国出卖军事机密。证据薄弱，军方私下向法官递交被告看不到的密件，判他终身流放魔鬼岛。后来查出笔迹属于另一个军官，反间谍处长比加向上级报告。上级要他保持沉默，他拒绝，随后被调走、被关押。</p>
+<p>军队为掩盖错误伪造了更多文件。作家左拉发表公开信点名控诉将领，被判有罪。议员饶勒斯逐件分析证据。伪造者之一承认后自杀，重审仍然判德雷福斯有罪。总统随后赦免他，1906年最高法院才还他清白。</p>
+<p>事情能拖这么久，关键在战争部长梅西耶。密件是他下令递给法官的，德雷福斯若无罪，他就是罪人。此后每出现一条新证据，军方便造一份新的来顶住。证据的漏洞没有让当事人退一步，只让他们陷得更深。</p>
+<p>整个法国为这件事撕开。沙龙分裂，朋友绝交，报纸天天煽火。一方认为质疑判决就是拆毁军队、帮助德国。另一方认为一个无辜者被牺牲，共和国便失去立身之本。教会、保皇派和反犹组织站进前一方，原本旁观的社会主义者也有一部分加入后一方。</p>
+<p>外国的反应也很激烈。雷恩宣判后，多国出现抗议，有人呼吁抵制第二年的巴黎世博会。法国内部的民族主义者反倒把外国的愤怒看成胜利。塔奇曼让读者看到，一国越觉得被围攻，越难承认自己错了。</p>
+<p>重审宣判后的几年，斗争换了题目。总理瓦尔德克组成左右兼有的内阁，赦免了当事人，又用大赦把未了的官司一笔勾销。争论转向军队要不要受共和派管束、学校要不要离开教会。一个人的冤案最终改变了整个国家的政治版图。</p>
+<p>社会党内部也为此裂开。一位社会党人米勒兰加入内阁，和曾经镇压巴黎公社的将军同席。饶勒斯认为保住共和国值得合作，盖德认为工人不该替资产阶级的家事出力。这个争论在第八章会以更大的规模重来。</p>
+<p>这一章也写文化人怎样被卷进来。普鲁斯特每天去旁听左拉的审判，画家和作家各站一边，有人多年的友谊就此断绝。知识分子第一次以签名请愿的方式集体出场，对手则嘲笑他们不配过问军国大事。</p>
+<h3 class="marker">第五章　两次和平会议</h3>
+<p>1898年，俄国沙皇忽然邀请各国商议限制军备。俄国财力跟不上新式火炮的竞赛，这是很实际的动机。和平人士欢呼，各国政府满心疑虑，却又不愿担当拒绝和平的名声。1899年，二十几国代表聚到海牙。</p>
+<p>热心人从各处涌到海牙。苏特纳男爵夫人写过反战小说，记者斯特德四处采访、办日报，还有人带着几十万人签名的请愿书。军人代表的态度大不相同。英国海军上将费希尔私下问，打仗能人性化，地狱能不能也人性化。</p>
+<p>德国最不情愿。它工业和军队正盛，动员速度快过邻国，提交仲裁等于让对手赢得准备时间。美国代表团里的马汉同样反对任何束缚海军的条款。好几项提议靠着各国彼此推诿才免于难堪，每个政府都希望由别人来说那个不字。</p>
+<p>限制军备很快被搁置。会议谈得起劲的是战争规则，哪种子弹不准用，气球能否扔炸弹。仲裁法庭最后建成，提交争端全凭自愿。德皇为了顾全沙皇的脸面同意签字，在文件边上写明自己仍要仰仗上帝和刀剑。</p>
+<p>1907年第二次会议规模更大，公约更多，裁军只谈了二十几分钟。期间英国造出威力空前的无畏号战列舰，德国加紧追赶。和平机构和军备竞赛在同一时期一起长大，代表们起草保护中立国的条款，各国参谋部在另一处准备打仗。</p>
+<p>第二次会议是在日俄战争和摩洛哥危机之后召开的。俄国吃了败仗又闹过革命，英国换了自由党政府，想谈裁军又不肯削弱海军。各国事先各留退路，会议开了四个月。仲裁法院因为成员如何分配、是否强制等问题仍然没有建成。</p>
+<h3 class="marker">第六章　音乐里的德国</h3>
+<p>这一章从作曲家施特劳斯写起。他的交响诗越写越响、越写越大胆，题目里有尼采笔下的查拉图斯特拉，也有他自己当主角的英雄生涯。德国工业、军队、大学和音乐都在高涨，国民里弥漫着要世界承认自己的渴望。</p>
+<p>德国的气氛是另一个主题。统一不过一代人，产量、人口、学术样样飞涨，军官在人行道上也要别人让路。知识阶层里的自由派退回书斋。尼采讲超人和强者的道德，原本带着对德国市侩的讥讽，传开后常被读成强国应当统治弱国。</p>
+<p>施特劳斯本人并非狂热的战士。他是会算版税的顾家男人，在家被妻子呼来喝去。他善于抓住时代想要的刺激，一会儿写哲学，一会儿写自家婴儿洗澡，一会儿写割下的头颅。塔奇曼写这些时带着笑意，也带着担心。</p>
+<p>德皇对绘画、戏剧、歌剧样样发号施令。舞台上却涌出越来越多乱伦、弑母和发狂的故事，施特劳斯的《莎乐美》和《厄勒克特拉》大获成功。法国作家罗曼·罗兰在听众席上感到不安，写下<span class="anchor">尼禄主义在蔓延</span>。</p>
+<p>章末俄国芭蕾舞团震动巴黎和伦敦，斯特拉文斯基的《春之祭》首演时剧场几乎打起来。1914年夏天，施特劳斯在伦敦指挥自己为舞团写的新作，牛津授予他名誉博士学位。一个月后，欧洲开战。</p>
+<p>这一章的脉络比别章松，写的是一种趣味的变化。从瓦格纳身后的庄严，到施特劳斯的喧闹和丑闻，听众要的刺激一年比一年大。评论界一边骂一边追着听，剧院靠争议卖座。佳吉列夫的舞团带来另一种更猛的活力，施特劳斯随即被后来者超过。</p>
+<h3 class="marker">第七章　英国的权力换手</h3>
+<p>变化先从社会底层的数字露头。调查者发现，全国约三分之一的人长期贫困，参军的身高标准一降再降。保守党为关税问题自相争吵，工会又被一项法院判决弄得罢工即要赔钱，只好自己派代表进议会。</p>
+<p>1906年自由党大胜，工党第一次作为独立政党在下议院站稳。新政府推行养老金、矿工八小时工作日和失业保险。财政大臣劳合·乔治1909年提出预算，向富人和土地多征税，又在演说里专挑公爵开刀。</p>
+<p>上议院否决预算，冲突变成贵族能否永远否决民选议会。政府提出议会法案，必要时请国王册封大批新贵族。1911年盛夏投票，一部分保守党贵族宁可投赞成票，也要避免爵位被稀释，法案以十七票之差通过。</p>
+<p>过程拖了两年，中间有两次大选和国王去世。投票前，贵族院里挤得前所未有，谁也算不准结果。主张死守到底的一派同主张让步的一派彼此痛骂，下议院里首相被吼得说不出话。最后靠一批保守党人忍着屈辱倒向政府，才没有走到大批封爵那一步。</p>
+<p>同一时期，妇女为投票权砸窗、绝食，狱中强行灌食。码头和铁路大罢工，军队开枪。自由党赢了贵族，却在失去工人。贝尔福辞去保守党领袖，接任者是出身钢铁贸易的商人。政治正在从有产的绅士手里转到职业政客手里。</p>
+<p>这一章写英国，没有革命，也几乎没有流血政变，斗的是规则。作者却让人感到同样的火气，议员当场起哄，世代相识的朋友翻脸。旧阶层最后让步，靠的是其中一些人仍把保住体制看得比赢一仗更重。</p>
+<h3 class="marker">第八章　国际歌和动员令</h3>
+<p>社会主义第二国际联合各国工人政党，相信工人没有祖国，战争来时会联合起来阻止。内部争论一直不停。德国党口头坚持革命，实际靠选票和工会。伯恩施坦指出工人生活在改善，崩溃未必会来，主张改良。</p>
+<p>分裂在几个关口反复出现。能否加入资产阶级内阁，能否同自由派合作，帝国的海外市场对工人是好是坏。1907年斯图加特大会为反战决议争了五天，最后的文本各派都能接受，却没有规定到时候具体做什么。</p>
+<p>饶勒斯既要改革，也要阻止战争。他研究以全民军队取代常备军，又把总罢工当作最后手段。德国同志担心被政府镇压，不肯承诺。1914年7月31日，饶勒斯在巴黎一家咖啡馆被一个狂热的民族主义青年开枪打死。</p>
+<p>几天之内，德国社会党议员投票支持战争公债，法国工会领袖宣布奔赴前线。后记写道，付出四年代价之后，人类主要的收获是<span class="anchor">痛苦地意识到了自身的局限</span>。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书追问的是，一个看上去空前富裕、自信、讲理的文明，里面积着多少彼此顶撞的力量，为什么那么多聪明人看见了危险，仍然走到1914年。</p>
+<p>全书几乎每章都有人预感到结局。第一章末尾索尔兹伯里夫人临终前怀疑下一代能否做得更好。布洛赫用六卷书推算下一场大战会拖垮参战国。饶勒斯在1898年就写到，战争一旦爆发会吞没各大洲。看见并不等于能够阻止。</p>
+<p>塔奇曼的回答不在某个密室。她在前言里明确不同意一种省事的想法，即战争全是政客作祟，老百姓无辜受骗。她说要从整个社会体系里找原因。这是全书最要紧的立场，八章的写法都从这里来。</p>
+<p>第一层是高处的人看不远。索尔兹伯里的阶层有教养、有责任感，也不靠政治发财。这些长处和他们的盲区长在一起。因为相信自己天生适合治理，他们很难想象治下的人另有主张。德文郡公爵问为什么有了选票他就能告诉别人怎么做，已经是少见的清醒。</p>
+<p>里德是一个对照。他同样身在高处，却看得见帝国扩张会把国家带向何方，还说出了代价要以后才知道。他输在寡不敌众。作者借他表明，清醒并不稀缺，缺的是让清醒的人在关键时刻仍有分量的办法。贝尔福晚年的退场也有类似味道。</p>
+<p>放在各章之间看，作者对改良的态度也清楚了几分。里德改议事规则，英国改上院权力，德国工人靠工会涨工资，这些都是实实在在的进展。问题在于每项进展处理的是国内事务，国家之间没有对应的机构能在危急时拦住任何一方。</p>
+<p>第二层是低处的怒气找不到通道。无政府主义者用炸弹，是因为议会和法庭在他们看来全归别人。刺杀引来镇压，镇压又证明了刺客的看法。作者同时指出，工会、选举和福利法一点点打开别的路，单人暴力便退潮。通道有没有，关系到怒气往哪里走。</p>
+<p>第三层是理想经不起利益和情绪。美国人以为自己同旧帝国不同，打完解放古巴的仗，转手接下菲律宾。沙皇倡导限军，算的是炮兵开支。各国代表真诚地修订战争法，谁也不肯让出自己的军舰。我读下来觉得，作者对理想并无嘲笑，她嘲笑的是人们以为签了字就算做到。</p>
+<p>第四层在法国章看得最清楚。德雷福斯是否有罪本来是个可以查清的问题。军队的荣誉、对德国的恐惧、对犹太人的憎恶和对共和国的不满全压上去，事实反倒成了最不要紧的东西。伪造的文件越多，支持者越坚定。</p>
+<p>同一章也写出相反的力量。比加并不喜欢犹太人，仍然不肯带着秘密进坟墓。左拉拿名声和自由去换一次公开审理。塔奇曼没有把时代写成一股推着所有人走的洪流，每个关口都有人作出不同的选择，代价也由具体的人承担。</p>
+<p>海牙章把这一层写得最具体。没有一个政府公开说要打仗，每个政府也都有不削减军备的正当理由。防卫需要、盟友义务、舆论压力，单看都讲得通，合在一起就是军备越来越多。危险由许多合理的决定累积出来。</p>
+<p>这里有一个值得想的难处。限军需要彼此信任，可能互相信任的前提又恰恰是军备已经受限。阿尔达那样的将军和马汉那样的理论家并非好战狂人，他们只是拒绝拿本国安全去赌别人的诚意。这是读法，但书中的会议记录很支持它。</p>
+<p>第五层是能量过剩。钢铁、火药、发动机让人能做的事陡然变多，文化里随之出现对猛烈刺激的渴望。尼采的读者、扔炸弹的人、盼着打一仗的青年、把音乐写得震耳欲聋的作曲家，彼此并不认识。把他们放进一本书里，读者会感到同一种不耐烦。</p>
+<p>这一层主要是作者用并置暗示出来的。她很少直说某部歌剧导致了某项政策。她让罗兰的不安、德皇的旁批和霍普特曼剧本被禁先后出场，让读者自己掂量。这是一种读法，证据的分量要由读者判断。</p>
+<p>最后是社会主义这一章。它提供了当时最明确的刹车办法，全世界工人拒绝互相开枪。书里一路写这个信念怎样被掏空。党和工会有了财产和席位，便怕失去。工人有了养老金和选票，国家对他们便不再全是敌人。动员令一到，祖国赢过了阶级。</p>
+<p>饶勒斯因此成为全书最后的人物。他相信人性可以变好，也肯在现实里讨价还价，几乎兼有书中别处分开的理想和手腕。他倒在开战前夜。作者没有说他活着就能阻止战争，前面的章节反而让人看到，他依靠的力量早已不在他手里。</p>
+<p>读这本书时最好记住作者自己的提醒，她写的是当时人知道的东西。书里的人不知道一战叫一战，也不知道结局。让他们停在各自的判断里，读者才能体会，危险在当时只是许多要紧事中的一件，旁边还有预算、首演、选举和一个热得出奇的夏天。</p>
+<p>所以书名里的塔有两面。后记说它是崇高与激情的大厦，有财富、有美，也有阴暗的地窖。作者不肯把旧世界写成天堂，也不肯写成只配被炸掉的东西。她在意的是这两样原本就住在同一座房子里。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">塔奇曼最好的本事是把一个抽象的冲突压进一个房间、一个钟点。下面三处分别在美国国会、法国一所中学和布鲁塞尔到巴黎的几天里。</p>
+<h3 class="marker">里德数人头</h3>
+<p>第五十一届国会刚开张，共和党只比法定人数多几票。民主党照老办法，点名时闭嘴。里德面无表情，叫办事员把在场不答的人记下来，然后按字母一个个念。会场拍桌、怒骂，他的鼻音不紧不慢。</p>
+<p>难处在于里德没有现成的条文可依。过去的议长都认这个漏洞，连他自己所在的党也用过。他要靠主席的裁定改掉惯例，还得让本党议员每一次表决都到齐。有两位病人是躺在床上被抬进会场的，最后一票的主人推门进来时，战斗才算结束。</p>
+<p>念到一半，一位议员吼着反对把自己算作在场。里德停下来，全场等着他。他说，<span class="anchor">议长仅就事实陈述，这位先生是在场的。他否认这一点吗？</span>说完继续念。整场争论几天几夜，这一问已经把它说完了。人就坐在那里，规则却要大家装作看不见。</p>
+<p>塔奇曼的写法很有层次。她先写里德的体重、秃顶和慢步子，再写他准备了多年的规则知识，还交代他私下决定，输了就辞职去做律师。读者于是知道那份镇定从哪里来。有退路的人，才敢不留退路。</p>
+<p>这一仗的后劲在八年之后。兼并夏威夷的决议到了众议院，里德极力反对。可他当年确立的道理是多数人的意志不能被程序卡住，而多数人要兼并。他没有坐上议长席，决议通过。一个人亲手打通的路，让自己最憎恶的东西走了过去。</p>
+<p>这一幕放在全书里，还有一层意思。议会是那个时代解决冲突的主要场所，第二、第七、第八章里的人都在问它还管不管用。里德让它能够办事，办事能力本身并不保证办的是好事。制度修得越灵，握着多数的人走得越快。</p>
+<p>值得注意的是里德本人的命运。他赢下这场仗时意气风发，几年后带着同样的镇定离开国会。场面前后相扣，作者没有让胜利停在欢呼声里，而是一直追到它的副作用。</p>
+<h3 class="marker">雷恩的那扇小门</h3>
+<p>1899年8月，重审在雷恩一所中学开庭。几百名记者和旁听者挤在屋里。五年来人人都在谈德雷福斯，除了家人、律师和原告，几乎没人见过他。他是一个名字、一面旗帜、一场内战的题目。首席法官传被告到庭，所有人盯住墙上一扇小门。</p>
+<p>作者让时间停在这里，写沉默一分钟、又一分钟。门开了，出来一个瘦小衰弱的人，头发早白，几乎不会说话了。他不知道修雷尔为他丢了副议长，不知道左拉受审，也不知道有人为此开枪、政变、决斗。</p>
+<p>接着的一笔很冷。许多等着流泪的人对他失望，因为他克制得僵硬，不肯表演受难者。有个英国观察者甚至觉得他看上去像个间谍。人们愿意为一个理念拼命，面对这个理念的肉身却不大喜欢他。</p>
+<p>法庭上的梅西耶与这个影子恰成对照。他高大整洁，声音平稳，宣誓保证判决合法，要求旁听者退场便真能让法庭照办。一个撒了多年谎的人显得像国家，一个蒙冤的人显得像嫌犯。作者只把两人的仪态并排写下来。</p>
+<p>这几页接回全书的问题。公共争论里的人常常早已脱离当事人。双方都需要他代表某样东西。法官最后判他有罪又减刑，这个自相矛盾的结果，照顾的正是两边的脸面，和他本人有没有做过那件事没有关系。</p>
+<p>塔奇曼写这场审判时手法像剧作。她先铺满在场者的位置，梅西耶坐哪里，亨利的遗孀戴什么面纱，然后只用一句传唤让全场静下。此前几十页的文件、笔迹和辩论忽然都退到后面，剩下一个连上台阶都要晃一下的人。</p>
+<h3 class="marker">最后几天</h3>
+<p>1914年7月末，社会党领导人赶到布鲁塞尔开紧急会议。奥地利已经宣战。每个人都指望邻座带来本国工人起事的消息，结果谁也没有。德国代表保证皇帝不想打仗，理由是他胆小。</p>
+<p>当晚群众大会上，饶勒斯把手臂搭在德国同志肩上，全场热血沸腾，唱着歌上街。第二天他临走时安慰比利时朋友，说这次和从前的危机一样，总会解决，还提议趁等车去博物馆看画。读者知道他只剩两天，这句家常话便格外难受。</p>
+<p>遇刺那晚，他背对开着的窗户吃饭。消息传开，内阁成员吓得不知所措，担心工人暴动。结果第二天只有寂静，接着是动员令和车站上捧花的预备役军人。卡莫的工人停了工，一个工人说，<span class="anchor">他们砍掉了一棵大橡树</span>。</p>
+<p>细节的选法值得看。作者写蒙马特的咖啡馆、打开的窗户、街上的年轻人，写救护车前要十五分钟才能挤出一条路。她也写德国总理在同一天向同僚保证，不必担心社会党。一边是社会主义者的悲痛，一边是政府早已算好他们不会反抗。</p>
+<p>回头再看那句砍树的话，它没有分析和口号，只有一个工人眼里的分量。卡莫正是饶勒斯年轻时替罢工者奔走、由此进入议会的地方。作者把开头和结尾扣在这里，读者会想起他为这些人花掉的二十多年。</p>
+<p>塔奇曼在这里几乎不评论。她前面用一整章写几十次决议和措辞之争，到末尾只按日期排事实。长篇的争论和几天的结局放在一起，落差自己说话。饶勒斯相信不停呼喊能让理想变成现实，可呼喊的背后没有一份组织好的计划。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一部值得慢慢读的历史群像。写人写场面极好，解释大战起因则需要别的书配合。</p>
+<p>最让我信服的是它拒绝单一原因。读完八章，很难再相信打仗只因为几封电报，或几个野心家。阶级、军备、民族情绪和知识风气各有各的账，任何一项都不足以单独解释。作者让读者看到它们同时存在。</p>
+<p>人物写法是第二个长处。索尔兹伯里、里德、饶勒斯立场相差很远，书里都写出了他们为什么可敬、哪里行不通。掌故很多，却大多服务于判断。德文郡公爵打哈欠、里德吃力地扮演局外人，都让制度有了体温。</p>
+<p>我的保留首先在取舍。书里主角集中在英、美、法、德，俄国只是穿插，奥匈和巴尔干着墨更少，而战火正从那里点起。亚洲、非洲多半作为被争夺的对象出现。用它理解西方社会可以，用它解释开战过程远远不够。</p>
+<p>其次是因果偏松。歌剧的狂乱、刺客的炸弹和海军预算摆在相邻的章节里，气氛很相像，联系却未必经过论证。爱音乐剧场的观众和投票支持公债的议员，中间隔着许多环节，书里常常没有补上。</p>
+<p>第三是视角偏高。穷人的处境有数字和片段，却少见他们自己成段的声音。贵族、议员和作曲家留下回忆录，工人留下的多是别人的转述。作者在参考文献里也说自己的材料多是一手个人陈述，读时要记得是谁有机会写下陈述。</p>
+<p>还有一点要替读者提防。好的场面容易让人忘记追问比例。一位公爵的趣事占的篇幅，可能超过上百万人的处境。读的时候不妨每章停一下，自己问这个细节代表多少人，作者凭什么认为它代表这个时代。</p>
+<p>1966年约尔在《纽约书评》评过此书，塔奇曼去信回应，争论涉及她在前言里舍弃汽车、飞机、弗洛伊德和爱因斯坦等题目。取舍有她的理由，读者仍应知道，这幅肖像缺了科学和日常技术的很大一块。</p>
+<p>译本整体流畅，个别地方要留神。比如第一章说1381年平定农民起义时授爵的是查理二世，按英国王位次序应为理查二世。引用史实时最好对一下原文。人名多而密，建议边读边记身份。</p>
+<p>适合想了解一战前社会气氛、又喜欢看人的读者。赶时间可读第四章和第八章。第三章对理解美国怎样走向海外很有用。第六章需要一点音乐兴趣，可以边听边读。想找战争爆发的外交经过，应当接着读她的《八月炮火》。</p>
+<p>它出版已经几十年，俄国、德国和殖民地研究后来都有大量新成果，本书没法反映。把它当入门的地图很好，遇到具体论断，例如某一方为何开战、某个政党为何转向，应当再找专门著作核对。</p>
+<p>我最喜欢的仍是那些写人怎样守住一点立场的段落，里德、比加、饶勒斯结局各不相同，都让人看到原则要付账。书里若能给没有头衔、不上台演说的人同样长的镜头，这幅肖像会完整得多。</p>
+<p>读完我会留下一个问法。一群人都说不愿出事的时候，谁手里有一份到时候真能执行的计划，谁只是在重复表态。</p>
+<p class="closing-quote">塔里的人能听见远处的响声，难的是为它改掉自己正住得舒服的地方。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据中信出版社2016年4月中译本电子版写成，引语照录该译本；插图未纳入讨论。</p><p>2. 正文里注明是读法的地方及第四部分判断属于解读；书中史实据作者叙述转述，未逐项另行核查。</p><p>3. 约尔书评及塔奇曼回应据公开页面摘要，未通读全文；查理二世一处按通行的英国王位年表判断。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《骄傲之塔》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E9%AA%84%E5%82%B2%E4%B9%8B%E5%A1%94#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
