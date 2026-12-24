@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>大转型 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%A4%A7%E8%BD%AC%E5%9E%8B#catalogue" title="把《大转型》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">大转型</div><p class="cover-sub">让市场管一切的尝试怎样开始，社会怎样反扑，一百年的和平又为什么在二十世纪塌掉</p></div>
+<div class="cover-meta"><p><strong>著者</strong>卡尔·波兰尼</p><p><strong>译本</strong>冯钢、刘阳 译，浙江人民出版社，2007</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">这本书写于第二次世界大战期间，要回答一个问题，一个看上去稳固的文明为什么突然垮了。波兰尼的答案绕回十九世纪初的英国，落在一个念头上，让市场自己调节整个经济。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　人类经济向来裹在社会关系里。十九世纪人们想让它脱身，把人、土地和货币都当商品买卖。社会本能地自我保护，两股力量越拧越紧，最后以世界大战、大萧条和法西斯收场。</p></div>
+<div class="primer"><p><strong>读法</strong>　先读第一章、第六章和第二十一章，抓住骨架。再读第三章和第四章。第七到第十章讲英国济贫法，可以读慢一点。译本里的长导言出自布洛克，读完全书再看更好。</p></div>
+<table class="cast"><tr><td>概念</td><td>白话意思</td></tr><tr><td>嵌入</td><td>经济活动裹在政治、宗教、亲属和习俗里，受它们管束</td></tr><tr><td>自我调节市场</td><td>一切价格和收入都由市场决定，不许外力干预的体系</td></tr><tr><td>虚构商品</td><td>劳动、土地、货币，本不为出售而生产，却被当商品买卖</td></tr><tr><td>双向运动</td><td>市场一边扩张，社会一边设法挡住它</td></tr><tr><td>金本位</td><td>各国货币都钉住黄金，靠它做国际买卖</td></tr><tr><td>国际金融</td><td>当时跨国的大银行家网络</td></tr><tr><td>斯品汉姆兰法令</td><td>英国按面包价格给穷人补足收入的办法</td></tr></table>
+<h3 class="marker">一百年和平和它的支柱</h3>
+<p>全书开头第一句就下结论：“19世纪的文明已经瓦解。”波兰尼认为这个文明立在四根柱子上，大国之间的势力均衡、国际金本位、自我调节的市场、自由主义国家。四根里起决定作用的是金本位，而金本位的根源是市场。</p>
+<p>他先看一个奇迹。从一八一五年到一九一四年，欧洲大国之间几乎没有长期的全面战争。光靠均势解释不了，因为均势在过去靠的是打个不停。他找到一个新角色，国际金融，代表是罗斯柴尔德家族。</p>
+<p>这一百年里当然有冲突。内战、革命、殖民征服几乎没有停过，非洲被瓜分，中国被迫开放。但这些暴力大多被限定在局部，没有演成大国间的总决战。和平得以保住，是这个世纪特有的现象。</p>
+<p>这些银行家并不爱和平，小仗照样出钱。可一旦大国全面开战，货币和债券都要遭殃，生意就完了。于是他们在各国之间递话、安排贷款、接管债务国财政。和平成了金融体系运转的条件。</p>
+<p>早半个世纪，维持和平靠的是王室血缘、教会和神圣同盟的军队。后来这些力量松了，国际金融接过了同一个位置。它独立于任何一个政府，又和每一个政府打交道，能在外交走不通的地方用信贷说话。</p>
+<p>第二章写这套体系怎样散架。一战之后，各国拼命想回到战前，尤其想恢复金本位。当时不分左右都相信它。到三十年代，英国放弃黄金，苏联推行五年计划，美国搞新政，德国出现纳粹。旧世界在几年里换了模样。</p>
+<p>战胜国让战败国单方面裁军，均势从此无法重建，国际联盟成了空架子。各国为稳住通货压工资、设配额、管汇兑。目的是恢复自由贸易，做出来的却是一层层封锁。为救金本位付出的代价，最后连金本位一起赔进去。</p>
+<p>波兰尼于是说，政治戏剧只是结果，要找原因得往回走一百多年，回到工业革命时的英国。</p>
+<h3 class="marker">磨坊开动之前</h3>
+<p>第三章从都铎王朝的圈地讲起。贵族把耕地圈成牧场，村子被拆，人口流失。后来的史家认为王权出手阻拦是徒劳。波兰尼反过来看，拦不住方向，却能拖慢速度，让人有时间找到新活路。</p>
+<p>他承认圈地本身提高了土地产量，羊毛也养活了后来的纺织业。问题不在进步要不要，在于一群人一下子没了住处和活路。几代君主和大臣前后抵制了一个半世纪，出于保护臣民，也出于自己的政治盘算。</p>
+<p>机器出现以后事情变了。昂贵的机器要连续开工才划算，商人必须随时买得到原料和人手。要满足这一点，劳动和土地就得像货物一样摆在市场上。工厂进入商业社会，逼出了自我调节市场的念头。他借诗人的说法，把这套装置叫<span class="anchor">撒旦的磨坊</span>。</p>
+<p>第四、五章用人类学和历史反驳一个常识，即人天生爱做买卖。特罗布里恩群岛的居民靠互惠和再分配过活，库拉圈里的项链和手镯绕着群岛传十年，没人讨价还价。古代王朝靠仓库收粮发粮，家庭为自己生产。</p>
+<p>书里归纳出几种组织经济的原则。互惠靠成对的关系，今天我给你鱼，改天你给我面包果。再分配靠一个中心，猎物和粮食先交给头人，再分下去。家计是一户、一村或一个庄园自己产、自己用。三者可以混在一起，逐利在其中不起眼。</p>
+<p>市场当然早就有，但多半是远途贸易的落脚点，本地集市被礼俗围得很紧。全国性的国内市场也不是小集市自然长大的结果，它是重商主义国家用行政力量硬打通的。那时的国家管得很细，从没想过放手。</p>
+<p>中世纪的城镇很清楚市场有多大的冲力。它们让市场在固定的时间地点开张，禁止外来商人零售，把乡村挡在买卖之外。波兰尼说城镇既保护市场，也关住市场，两件事一起做。</p>
+<p>这几章的用意很清楚。如果市场是人性长出来的，挡它就是违背自然。如果它是在特定时期由权力搭起来的，那它就和别的制度一样，可以讨论要不要、要到什么程度。</p>
+<p>第六章给出全书最要紧的一步。要让市场自己调节，劳动、土地、货币都得有价格，叫工资、地租、利息。可劳动就是人本身，土地就是自然，货币只是购买力的记号，都不是为出售而生产的东西。</p>
+<p>把它们当商品，是一种虚构，实际市场却照着虚构组织起来了。波兰尼断言，听任它运转，人会垮，自然会毁，企业也会被货币的涨落冲掉。社会必然起来抵挡。市场扩张和对虚构商品的限制同时发生，这就是双向运动。</p>
+<p>第五章和第六章合起来还交代了一层时间。直到十八世纪末，劳动和土地在英法两国仍受法律和习俗约束，工匠法管着学徒和工资，行会管着手艺。自发调节这个念头，在那之前几乎没人想过。</p>
+<h3 class="marker">斯品汉姆兰和穷人的命运</h3>
+<p>第七章讲一七九五年。那一年歉收，伯克郡的地方法官在斯品汉姆兰聚会，决定按面包价格给穷人补收入，干不干活、挣多挣少，家里都有个底线。这个办法很快推到许多乡村，直到一八三四年才废除。</p>
+<p>在波兰尼笔下，好心办成了坏事。雇主知道教区会补差额，就把工资压低。干活的人发现卖力和偷懒收入一样，效率和自尊一起下滑。同时法律又禁止工人结社，他们没法自己抬价。乡村大批人沦为靠救济过活的赤贫者。</p>
+<p>更别扭的是账目。纳税人出钱，雇主享受低工资，小农场主和房东各有各的算计。劳动者一旦领过救济，就很难再脱身。同一时期工业革命正需要大量自由流动的工人，这道法令却把人拴在教区里。</p>
+<p>第八章追问穷人从哪里来。当时的小册子把原因归给大绵羊、喝茶、养狗。波兰尼认为背后是贸易剧烈起伏带来的隐性失业。第九章写一连串想靠组织穷人做工来赚钱的方案，从贵格派的贝勒斯到边沁的监狱式工厂。</p>
+<p>这几章常常跳出经济数字，谈人受到的伤。他把早期工业城镇比作文化荒漠，工人从乡村被抛进去，原来的邻里、手艺和身份一起没了。他认为工资高低解释不了这种堕落，失去站立的位置才是关键。</p>
+<p>第十章是思想史上的转折。汤森讲了一个海岛故事，西班牙人放狗去吃山羊，两边数量自己达到平衡。由此推出，饥饿比官吏更能让穷人干活。马尔萨斯和李嘉图接过这个思路，经济法则从此像自然法则一样不容商量。</p>
+<p>亚当·斯密笔下的财富还从属于一个国家的政治和道德生活。汤森之后，社会被看成一套有自己规律的东西，国家反过来要服从它。波兰尼把这叫社会的发现。它带来两样后代，一支是决定论的经济学，一支是欧文式的改造愿望。</p>
+<p>第九章里那些方案多半落空了。赤贫者集中做工挤垮了私人作坊的生意，公共工厂很难赚钱。笛福早就指出过这个死结。欧文在新拉纳克办厂赚到了钱，靠的是把工人的住房、教育和休息一起安排好，工资反而不算高。</p>
+<p>一八三四年的新济贫法取消了院外救济，把求助的人赶进条件严酷的习艺所。竞争性的劳动力市场这才真正建立。波兰尼认为手段极其残忍，却也承认旧办法走不下去。欧文是他眼里少有的明白人，看出问题在整个社会关系。</p>
+<p>同一年以后，保护的要求立刻出现。工厂法、社会立法和工人运动相继兴起。宪章运动要求普选权，被议会一再拒绝；麦考利这样的自由主义者明说，让无产者投票会危及财产。欧文的合作村、合作商店和大工会则试图绕开市场另建生活。</p>
+<h3 class="marker">社会的反扑</h3>
+<p>第二卷转向保护运动。经济自由主义从一种学说变成信条，要三样东西一起到位，自由劳动力市场、金本位、自由贸易。缺一样，另两样就站不住。波兰尼指出，打开这条路靠的是大量立法和新的官僚机构。</p>
+<p>反向运动则是自己长出来的。斯宾塞气愤地开过一张清单，给煤气工程做检查、给烟囱清扫工立法、强制种痘、建公共图书馆。提这些法案的人多半信自由放任，他们只是在处理眼前的麻烦。</p>
+<p>他举工伤赔偿为例。英国原本按个人主义处理雇主责任，到一八九七年忽然要雇主为工人的伤害兜底，中间没有经过什么思想转变。连经济自由主义者自己也要靠反托拉斯法和工会法限制契约自由，好让市场运转。</p>
+<p>第十三章还回头为早期工业的受害者辩护。当时已有经济史家根据工资和人口数字，说工业革命并没有造成灾难。波兰尼回答，一场社会灾难首先是文化的，收入统计量不出一个人失去了什么。</p>
+<p>普鲁士、法国、奥地利、英国，政治和信仰相差很远，却在相近的年代推出工伤赔偿、工厂检查和关税。自由主义者说这是集体主义阴谋。波兰尼说找不到阴谋，只有相似的问题逼出相似的办法。</p>
+<p>他也不接受阶级斗争能解释一切。哪个阶级能领头，要看它保护的东西是否为整个社会所需。地主护住乡村，工人护住人身，连商人自己也要靠中央银行缓冲金本位的冲击。人们怕丢掉的常常是地位和安稳，收入还在其次。</p>
+<p>第十四到十六章分别讲人、土地和生产组织。劳动力市场要靠饥饿驱动，殖民地官员砍掉面包树来逼土人做工。土地一流动，欧洲农民被海外廉价粮食冲击。物价下跌又让企业成批倒闭，只好由中央银行出面调节。</p>
+<p>他把这件事和殖民地对照。非洲部落和印第安人的遭遇，和一个世纪前英国劳工的遭遇属于同一类，制度被毁，人跟着垮。印度在市场化之后仍有粮食，铁路也能运，饥民却买不起。他据此说，只用剥削解释远远不够。</p>
+<h3 class="marker">崩溃和法西斯</h3>
+<p>第十七、十八章写几种保护措施怎样合成硬壳。关税、工会、中央银行各护一块，市场的自动调整越来越迟钝。压力在失业、阶级对立、汇率和殖民争夺之间来回传递。国际金本位还在时，紧张被压着。</p>
+<p>美国是个对照。边疆还开放、移民还涌入时，劳动和土地几乎不受保护也没出大事。到荒地占完、金本位确立，保护措施就以最大规模一起出现，从联邦储备体系一直到新政。</p>
+<p>第十九章写二十年代的死结。要保通货就得削工资和社会开支，工人政党手里有选票，资本家手里有工厂，议会和工业互相卡住。英国工党政府在一九三一年下台。美国及时甩开黄金，才有空间搞新政。</p>
+<p>日内瓦的国际联盟花了十年帮各国稳定通货。要紧缩就要强政府压工资和价格，许多经济自由主义者为了保住稳健货币，宁可让步自由政体。他认为这削弱了本可阻挡法西斯的民主力量。</p>
+<p>第二十章把法西斯看作这个死结的一种解法，代价是废掉一切民主制度。它在许多国家出现，与民族性关系不大。同一章也写苏联转向集体农业，部分原因是世界市场崩溃，逼它自给自足。</p>
+<p>在他看来，法西斯运动的人数多少并不决定成败。关键是制度已经瘫痪，当权的人愿意放它进来。一九三〇年以后市场经济陷入普遍危机，它才从零散现象变成世界性力量。</p>
+<p>最后一章谈出路和自由。劳动、土地、货币要从市场里拿出来，市场本身可以继续存在。全书到这里从历史转向一个道德问题，在一个复杂社会里，人还能不能自由。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书反复追问的是，经济应该待在社会里面，还是社会应该照着经济的样子改造。</p>
+<h3 class="marker">一个被当成常识的怪事</h3>
+<p>我们习惯认为，人逐利、市场自发形成、政府后来插手。波兰尼把次序整个倒过来。在人类大部分历史里，一个人干活、分东西，为的是面子、义务、身份和神灵。靠逐利组织全部生计，是很晚也很特别的事。</p>
+<p>他并没有说从前的人更高尚。书里写明，人可以自私也可以慷慨，可以合群也可以反社会。区别在于这些脾气通向哪里。旧社会里好胜心指向荣誉和礼物，失去名声比少分一点东西可怕得多。</p>
+<p>他引亚里士多德做帮手。为家用而生产，和为赚钱而生产，是两回事。前者可以顺带卖点余粮，根基不动。后者没有自然的界限。波兰尼认为十九世纪做的事，就是把后者立为整个社会的原则。</p>
+<p>由此得出他最有名的一句判断，市场经济要运转，就得有一个市场社会。书里写道：“与经济嵌入社会关系相反，<span class="anchor">社会关系被嵌入经济体系之中</span>。”家庭、村庄、行会原来管着经济，现在要让路。</p>
+<p>这个判断解释了为什么他把一八三四年看得那么重。工业、机器、买卖此前早就有了。只有当一个人不出卖劳动就得挨饿，而且法律把别的出路一一撤掉，市场才真正接管了社会。</p>
+<h3 class="marker">问题怎样一层层加深</h3>
+<p>第一层是速度。圈地那一章里，方向也许挡不住，快慢却由政治决定。慢一点，人能换营生；快到一定程度，进步本身就变成毁坏。这时他还只是在谈治国的分寸。</p>
+<p>这一层常被读者忽略。它说明波兰尼并不反对变化本身，也不留恋某个黄金时代。他承认机器带来的好处，也说回到过去不可能。他要争的是改变人生活的力量归谁掌握。</p>
+<p>这一层还藏着对政府的一种期待。政府的本分是看着变化的快慢，该推就推，该拖就拖。到十九世纪，相信自发进步的人把这件事当成多余，治国的一项基本功能被主动放弃了。</p>
+<p>问题加深的办法也值得注意。波兰尼每往前一步，都先拿出一段具体历史，一道法令、一个小镇、一次歉收，再从里面抽出道理。所以读者可以不接受他的结论，却很难绕开他指给人看的那些事。</p>
+<p>第二层是性质。到虚构商品那里，问题已经超出快慢。有些东西根本不能完全交给价格，因为价格背后是活人和土地。劳动力卖不出去，卖它的人没法把自己存进仓库。</p>
+<p>货币那一支和前两支不完全一样。受害的是企业自己。物价因为黄金不够而下跌，合同里的工资和债务降得慢，好厂子也会倒。于是商人和银行家也加入保护运动，建中央银行，这等于从内部拆自己的理想。</p>
+<p>三种虚构商品合起来，就把经济和政治的分家逼到了尽头。要让它们自由定价，政府就得缩手；要保护它们背后的人、地和企业，政府又得伸手。同一批人常常一面赞成缩手，一面要求伸手。</p>
+<p>第三层是认识。斯品汉姆兰让人看到一种新的苦难，财富增长和赤贫同时出现。思想家们想解释它，解释成了自然规律。一旦饥饿被说成法则，废除救济就成了尊重科学，反对的人显得无知。</p>
+<p>第四层是政治。社会自保护住了人，却让市场调节不灵。市场不灵又引出更多干预。经济和政治被制度分开，各自都有否决对方的力量，一头是议会和选票，一头是工厂和汇率。这就是二十年代的僵局。</p>
+<p>他对两边都不抱同情的简化。自由派骂工人用选票破坏市场，马克思主义者骂资本家阴谋，在他看来两边都只看见了对方的手，没看见共同踩着的那道裂缝。裂缝是制度造的。</p>
+<p>他对反革命与法西斯的区分也出于同样的眼光。旧王朝和教会想恢复秩序，法西斯要改造人本身，两者会合作，也会互相镇压。看清是哪道制度裂缝让它们得势，比给人贴标签有用。</p>
+<p>第五层是自由。走出僵局需要规划和控制，可控制会伤到自由。自由主义者说任何控制都通向奴役，法西斯分子说那就别要自由。波兰尼两个都不接受。到这里，起点那个经济问题变成了人怎样面对自己无法摆脱社会。</p>
+<h3 class="marker">嵌入这个词的分量</h3>
+<p>导言作者布洛克提醒读者，不要把书理解成经济在十九世纪真的脱离了社会。波兰尼的意思更紧，彻底脱离是做不到的，所以叫乌托邦。书里的原话是：“这种自我调节的市场的理念，是彻头彻尾的乌托邦。”</p>
+<p>乌托邦在这里指一种永远无法完工、却能让人不断付出代价的工程。每推进一步，社会就拉回一点；每拉回一点，市场的信徒就说是干预坏了事。书里早早指出，这套说法因此很难被经验驳倒。</p>
+<p>他同时提醒，这个乌托邦有很强的生命力。失败可以永远归给执行得不够彻底。书的导言拿苏联解体后的休克疗法做例子，说同样的辩护后来又出现过。这是今天读者最容易对上号的地方。</p>
+<p>这也解释了为什么他不站在任何单一阶级一边。在他看来，地主、工人、农民、银行家都在不同时刻做过社会的防卫者，有时出于很自私的理由。判断一股力量，要看它碰巧替社会办了什么。</p>
+<p>嵌入的思想还有一个后果。评价一项经济安排，只看产出和收入不够，要看它让社会关系变成什么样。他在斯品汉姆兰、兰开夏和非洲的例子里反复用这条标准，三处的时代和肤色都不同。</p>
+<h3 class="marker">他想要什么</h3>
+<p>他自称社会主义者，定义却很宽。书里说社会主义是让市场从属于民主社会的那种倾向。市场照样指示需求、影响收入、供人记账，只是不再决定人的工作条件、土地的归属和货币的多少。</p>
+<p>他也看到了战后可能的国际格局。没有金本位的自动机制，各国就不必在经济上强求一致，可以按自己的条件组织国内生活，再由政府之间协商合作。联合与自主在旧体系里互相抵触，在新体系里他认为能够并存。</p>
+<p>他还特别守着个人自由。最后一章主张给不服从的权利立制度，给反对者留一条能活下去的次优出路，科学和艺术要受保护。强制免不了，但不能是绝对的。</p>
+<p>这里有一层读法，是我从全书结构里读出来的。他讲圈地、讲非洲部落、讲兰开夏的贫民窟，用的是同一把尺子，看人原来靠什么站住脚。收入可以上升，站脚的地方同时消失。他认为这才是那场灾难的实质。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处细读，一处关于速度，一处关于虚构，一处关于自由。</p>
+<h3 class="marker">拦不住的圈地，为什么还值得拦</h3>
+<p>第三章有一个很小的论证转折。十九世纪的史家众口一词，说都铎王朝反圈地的法令毫无用处，圈地照样赢了。有人还拿这个结局证明干预经济总是徒劳。</p>
+<p>波兰尼的反问很短：“为什么反圈地立法的意图不能通过它们所完成的任务，例如，延缓了变迁的速度而被人们清晰地看出来呢？”字面上在说一段旧法令，底下在改换评判成败的标准。</p>
+<p>通常的标准看终点。他看过程里的人。一个农户三年失去生计和三十年失去生计，终点相同，结果可以是两种人生。三十年里儿子能学别的手艺，村子能慢慢调整。速度本身就是实质内容。</p>
+<p>他的写法妙在不争大道理。他先承认方向多半由不得人，把对手最硬的那块让出去，再指出剩下的快慢恰恰是人管得了的。读者很难拒绝这一步，一旦接受，自发进步的信仰就松动了。</p>
+<p>还要看到他给王权打分时的冷静。他没有说都铎君主出于仁慈，保护行动里有财政和权力的考虑。后来他讲地主维持斯品汉姆兰、保守派推工厂法，也是同一种看法。动机不纯，效果照样可以护住一些人。</p>
+<p>这一处也有可以追问的地方。慢下来对谁好，由谁来定快慢，他没有细说。王权拖住圈地，也拖过别的该变的事。可他要证明的只是拖延本身可以有正当的理由，这个范围内论证是成立的。</p>
+<p>把这段同后文连起来看，会发现他关心的单位始终是一代人的寿命。经济学可以讲长期，一个失去住处的人只有眼前这几年。政治存在的一个理由，就是替这几年说话。</p>
+<p>他还举了西班牙。羊群能把黄沙变黄金，也能把黄金变黄沙。同一种经济变化，有没有市场把好处送回受害者手里，结局完全两样。经济学家说的长期会好，前提是一个当时并不存在的市场。</p>
+<p>这接回全书的问题。经济服从社会，在最小的意义上，就是社会有权决定变化来得多快。后来他为工厂法、谷物关税和中央银行辩护，用的都是这个思路。它们未必扭转方向，却给人留出喘息。</p>
+<h3 class="marker">一个写在定义里的破绽</h3>
+<p>第六章里他只做了一件事，拿商品的经验定义去套劳动、土地、货币。商品是为出售而生产的东西。套上去一个都不合。他于是写道：“劳动力、土地和货币的商品形象完全是虚构的。”</p>
+<p>接下来的几句把抽象的定义变成具体的人。所谓劳动力，不能随便推来操去，不能想用就用、想扔就扔，因为它长在一个活人身上。市场处置这份劳动时，也在处置这个人的身体、心理和道德。</p>
+<p>这里的写法很讲层次。先下定义，让读者点头；再指出实际的市场照样组织起来了，虚构在现实里运转；最后才说后果。虚构这个词因此不等于假话，它指一种大家照着做、却和实情对不上的安排。</p>
+<p>紧跟着他还推出一层。机器生产需要这三样东西随时可买，商业社会又只能靠买卖来组织生产，虚构于是变成了整个社会的组织原则。凡是妨碍这三个市场的做法，都会被当成违规。一个会计上的方便，最后长成了管人的法律。</p>
+<p>土地的那一半同样直白。他后面写道，设想人的生命中没有土地，<span class="anchor">就如想象他出生时没有手脚一样荒唐</span>。土地给人稳定和栖身之处，是风景和季节，经济功能只是其中一项。</p>
+<p>这段的力量在于它同时是道德判断和机制推理。即使你不认为人有什么神圣，也得承认，卖不掉的劳动力不会像卖不掉的煤一样安静地堆着。它会挨饿，会结社，会投票，会上街。</p>
+<p>所以保护运动在他那里是这个虚构必然带出的反应，用不着谁来煽动。这也让他能解释，为什么保守党人、天主教徒和社会党人会通过相似的法律。</p>
+<p>再看货币。购买力如果只由黄金数量决定，生意扩张时钱不够，价格下跌，债务变重。这部分他讲得像机械原理，几乎不带感情。同一个虚构框架里，有血肉的劳动和冰冷的记账单位被放在一起，说明他要批的是一种组织方式。</p>
+<p>薄弱处也在这里。说劳动力不完全是商品，很容易同意；说市场一碰它社会就会毁灭，是强得多的断言。现实中各国长期在两端之间调节，有时调得不错。他的定义证明了界限存在，没有告诉我们界限画在哪里。</p>
+<h3 class="marker">顺应之后的自由</h3>
+<p>全书最后几页的语气忽然变了。前面二十章是历史和经济，这里他谈起西方人意识里的三件事，知道人会死，知道人可以自由，知道人活在社会里。</p>
+<p>第三件是工业时代才学会的。市场让人以为自己只是自食其力、不欠任何人的个体，对别人的失业和挨饿没有责任。他说这是错觉。买什么、雇不雇人，都牵着权力和强制。</p>
+<p>他把欧文推为最早看清这一点的人。欧文认为基督教只讲个人对自己品格负责，漏掉了社会塑造品格的力量。波兰尼接过这个看法，说认识到社会，就是认识到自由不能在社会之外找。</p>
+<p>这三种知道排在一起，层层相接。知道会死，人承认有改不了的事；知道自由，人承认灵魂比性命要紧；知道社会，人承认自己的选择会落到别人身上。第三种来得最晚，工业时代让它再也躲不过去。</p>
+<p>那么自由是否就没了。法西斯的回答是放弃自由，自由主义的回答是假装权力不存在。波兰尼走第三条路，先承认权力和强制躲不掉，再在这个前提下争取每一份可以争到的自由。</p>
+<p>制度层面的账他算得很细。规制对一些人是限制，对另一些人是扩大。有钱有闲的人抱怨被管束，实际是不愿把自己已有的自由分给别人。他要求看自由得失的总账，同时承认旧经济留下的公民权利值得尽力保住。</p>
+<p>他用的词是顺应。人先接受会死，才给生命找到意义；如今接受社会的现实，旧的那种自由随之结束，新的力量从接受里生出来。他写道：“对社会现实毫无怨言的接受给予了人们不屈不挠的勇气和力量。”</p>
+<p>这一段不好读，宗教色彩很浓。把它和前面对照就清楚了。他反对的始终是一种幻想，以为有个自动装置能替人做决定，让谁都不必负责。市场自我调节是这样的装置，完美计划也可能是。</p>
+<p>他紧接着落到制度上，人身保护、工作权、专门的法庭、不服从的权利。书里有一句很干脆的话，“工业社会能够承受自由”。写在一九四四年前后，战争还没结束，这句话带着明显的赌注。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这本书的骨架很有力，历史细节里有些地方后人已经不认。</p>
+<h3 class="marker">最站得住的部分</h3>
+<p>我认为最站得住的是两点。第一，自由市场要靠国家造出来、维持住，这一点书里的证据很密，从圈地立法到新济贫法的官僚机构。把市场和政府想成此消彼长的两块，会看漏很多事。</p>
+<p>同时也要分清他证明了什么。市场靠国家维持，并不等于国家做的每件事都算保护社会。保护可以落到少数人头上，代价由别人付。第十九章里工会和企业各守一块、互相卡死，就是他自己给出的例子。</p>
+<p>他写作时金本位刚崩，世界还在打仗，却能把百年前的济贫争论和眼前的危机连成一条线。这种眼界本身就值得学。书里大量引用人类学和各国立法，比一般的经济史宽得多。</p>
+<p>第二，虚构商品和双向运动是一副好用的眼镜。房价、用工形式、货币政策引起的争吵，拿它一照，能看出人们在保护什么。这种保护有时进步，有时保守，有时很自私，书里没有把它一律当好事。</p>
+<h3 class="marker">需要打折扣的部分</h3>
+<p>最明显的是斯品汉姆兰。布洛克和萨默斯二〇〇三年发表过一篇专门的研究。这两位长期研究并推重波兰尼，仍然认为他对这件事的叙述在事实上大体站不住，按面包价格补贴的做法远没有那么普遍。</p>
+<p>他们还认为补贴压低工资的说法缺少支持，一八三四年的济贫法调查报告本身方法很差、立场先行，波兰尼被这类材料带偏了。他们保留了他更大的论点，即古典经济学把社会现象说成自然规律。读第七、八章时要记着这一层。</p>
+<p>第二，前工业社会被描得偏整齐。书里说十九世纪以前市场从未居于主导，证据多取自少数人类学个案。他要证明逐利并非天性，这一点有说服力，古代和中世纪的买卖究竟有多深，需要别处的经济史补。</p>
+<p>第三，因果链收得太紧。一战、大萧条、法西斯都追到金本位和市场乌托邦，民族冲突、军备竞赛、个人决定的分量就轻了。他自己在第十八章末尾承认历史没有单一原因，正文的语气常常比这句话硬。</p>
+<p>第四，他对苏联的一些描述带着写作年代的乐观和隔膜，对集体化的代价几乎没有展开。这部分今天需要和专门史对照着读。</p>
+<p>还有读起来吃力的地方。全书有意打乱时间顺序，同一事件在几章里反复出现，概念常常先用后解释。第一次读抓主线，不必每段都懂。</p>
+<h3 class="marker">怎么读</h3>
+<p>时间有限，读第一、三、四、六、十二、二十一章。第七到第十章最费力，也最受争议。对金本位生疏的读者，第十六章先读，再读第十九章，会顺很多。</p>
+<p>这个中译本要留神两处。术语上自我调节和自发调节混用，指同一个东西。电子版有一些识别错字，遇到读不通的句子，多半是转换问题。书末附的长串资料来源注释，感兴趣再翻。</p>
+<p>我从书里带走的一个实际问题是，一项改变落到人身上有多快。讨论政策时人们爱问方向对不对。波兰尼提醒再问两句，谁在这段时间里失去立脚处，有什么办法让他来得及换一个。</p>
+<p class="closing-quote">他相信市场社会的终结可以开启一个时代，让更多人得到从前只属于少数人的自由。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本篇依据浙江人民出版社二〇〇七年版中译本电子版写成，导言和正文二十一章通读，资料来源注释与索引只浏览。</p><p>2. 引文逐条与该电子版核对，个别处受电子版识别质量影响，页码不标。</p><p>3. 布洛克与萨默斯的评价依据其二〇〇三年论文的网页摘读转述，只读了该文主要部分，未另行复核其史料。</p><p>4. 罗斯柴尔德的译名用通行写法，书中电子版作罗斯查尔德；嵌入结构与速度问题的串联是解读者的读法。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《大转型》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%A4%A7%E8%BD%AC%E5%9E%8B#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
