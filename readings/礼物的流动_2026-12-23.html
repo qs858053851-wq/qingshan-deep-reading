@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>礼物的流动 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E7%A4%BC%E7%89%A9%E7%9A%84%E6%B5%81%E5%8A%A8#catalogue" title="把《礼物的流动》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">礼物的流动</div><p class="cover-sub">一个曾在下岬村当过七年农民的人类学者，回村抄礼单，问村民为什么借钱也要随礼</p></div>
+<div class="cover-meta"><p><strong>著者</strong>阎云翔</p><p><strong>译本</strong>李放春、刘瑜 译，上海人民出版社 2016</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">东北一个三百多户的村子，家家保存着红纸礼单。作者顺着这些礼单，查清谁给谁送、送多少、不送会怎样，再一步步查到关系、人情、权力和婚姻。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　下岬村人一年把一到两成现金花在随礼上。礼单记下的是一张张自己织出来的关系网。平辈之间有来有往，对上级只送不回，彩礼则从两家之间的礼变成年轻人分家产的办法。</p></div>
+<div class="primer"><p><strong>读法</strong>　对人情往来有切身烦恼的人，从第四章的随礼开支和第六章的人情读起；关心婚俗的直接读第八章。第一章的理论综述可以后读。</p></div>
+<table class="cast"><tr><td>概念</td><td>白话意思</td></tr><tr><td>随礼</td><td>仪式和惯例场合里该送的礼，维持已有的交情</td></tr><tr><td>送礼</td><td>为办成某件事而送的礼</td></tr><tr><td>关系</td><td>一个人身边那张靠往来撑着的网</td></tr><tr><td>人情</td><td>与人相处的规矩，加上其中的情分和可换的好处</td></tr><tr><td>干折</td><td>把彩礼物件折成一笔现金，直接交给新娘</td></tr></table>
+<h3 class="marker">一个插队青年的回访</h3>
+<p>作者阎云翔十二岁时随家人从北京迁到山东老家。过年时他看见村民提着篮子互送馒头，很不明白这种家常吃食怎么能算礼物。婶子收下一半，又添上自己蒸的馒头让客人带回去，告诉他不能让客人空着篮子走。</p>
+<p>十七岁他独自到了黑龙江双城县的下岬村，当了七年农民。住下以后，没钱给屯里人的婚丧随礼，会让他非常羞愧。他还听说过1962年的一场婚礼，三个姐夫当众比着出钱，在城里当工人的那位最后掏空了口袋，只好在众目睽睽下逃走。</p>
+<p>多年后他在哈佛读人类学，1989年和1991年两次回村做调查，后一次住了六个月。老朋友听说他要研究送礼，笑他书念多了。一位朋友说随礼和母鸡下蛋一样平常。可当他请大家说说规矩，几个人又争了起来。</p>
+<p>作者先回顾了人类学里的老问题。法国学者莫斯问过，收礼的人为什么非回礼不可，他用毛利人相信的礼物之灵来解释。后来的学者多改用互惠原则，认为有来有往本身就撑起了社会秩序。下岬村正好可以拿来检验这些说法。</p>
+<h3 class="marker">二十一种礼</h3>
+<p>下岬村是个年轻的社区，建村不到百年，1990年有365户、1564人。清代的旗地、土改、合作化、1959年到1961年的饥荒和1983年的分田到户，一层层改过村里的等级。村内通婚已有几代，多数人家彼此是姻亲。</p>
+<p>村民自己分得很清楚。婚礼、上梁、做寿、葬礼这类要办酒席、记礼账的叫大事，走亲戚、看病人、邻里端一碗吃食叫小情。为办事临时去巴结，叫送礼；照老规矩跟着大家出份子，叫随礼。作者按这种本地分法整理出二十一类礼物往来。</p>
+<p>大事的核心是账房。客人进正屋前先到账桌交钱，一人收钱唱名，一人用毛笔登记，一人把钱收进盒子。事后主人第一件事就是查礼单，看谁来了、谁没来、给了多少。作者说礼单像相册一样记着一家人的经历。</p>
+<p>有些礼是新添的。计划生育推行后，村里妇女做了结扎，亲友提着东西上门慰问，很快成了新仪式。生孩子时的下奶礼由妇女经手，作者的房东甚至不知道妻子另有一本自己的礼单。</p>
+<h3 class="marker">借钱也要随礼</h3>
+<p>作者的老朋友黄先生六十五岁，是个普通农民。1991年一天他正向亲戚解释为什么还不上借款，因为正月里请帖太多，一天就有三家。他过去以吝啬出名，朋友很少，如今却说随礼像救火，等不得，不守规矩就在人前没有地位。</p>
+<p>调查结果让人吃惊。1990年户均现金收入约2500元，一半以上的人家随礼超过500元，另有三成左右在300到500元之间。穷人家花得比富人少，占收入的比例反而更大。村党支书记下自己一年花了2650元。</p>
+<p>为什么不躲？刘家给老人办七十大寿，没有发帖，办公室里的几个村民一边抱怨刘家年年办寿敛财，一边商量着去。一人解释说，听到消息还装作不知，整天低头不见抬头见，心里过不去。那天来了一百二十九位客人，礼金1470元。</p>
+<p>这张网在难处显出用场。1959年村支书为了当典型，逼着村民把种子粮都交了，冬天下岬最早断粮。郭家靠嫁到外村的姐姐借来180斤粮食撑了过来。在村里只有同志、没有私交的一些积极分子，除了等救济没有别的办法。</p>
+<p>平时的春耕秋收、盖房帮工、无息借钱，也都靠这张网。一个人若花钱雇人干本该有人帮的活，等于向全村承认自己没面子。一个寡妇被警察扣罚摩托车时，搬出私人关系，带回县里官员的条子要回了钱。</p>
+<h3 class="marker">礼单上画出的网</h3>
+<p>村民把自己的关系网直接叫作社会。最里层是实在亲戚，中间是靠得住的朋友，外层是一般亲友，再往外是村子和村外。不会经营这张网的人叫<span class="anchor">死门子</span>。一个姓陆的村民借高利贷才办成儿子的婚礼，来客只有八十几人。</p>
+<p>作者抽取了43份礼单，建起5286次礼物往来的数据库。他细看的是前村支书许先生1988年给次子办婚礼的那一本，三百二十多位客人里，亲属只占三成，其中姻亲远多于本家，其余是屯亲、朋友和同事。</p>
+<p>这个结果冲击了汉学人类学里影响很大的宗族解释。那套解释以父系家族为中国乡村的骨架，下岬的礼单却显示，连村里第一大姓夏家，朋友类客人也多过亲戚。最肯出钱的往往是姐夫、内弟、连襟和好朋友。</p>
+<p>许家原先是受歧视的小户，许先生夫妇一点点把网做大。普通农民杨家十五年里客人只从82人增到94人，村支书韩家七年里从213人增到358人。网的大小既是本事的结果，也是地位的刻度。</p>
+<h3 class="marker">人情有四层意思</h3>
+<p>人情可以指人的喜怒哀乐，可以指待人接物的规矩，可以指能送能换的好处，有时又等于关系。作者从村里归出四条送礼规矩。常人有来有往；对什么人随什么礼；依照以往的交情增减；回礼要略微加一点，免得像还债。</p>
+<p>加也不能太多，村里叫<span class="anchor">礼大压死人</span>，对方下次还不起会记恨。村民引古语“礼尚往来”时，写出来的是<span class="anchor">礼上往来</span>。一字之差，原本讲礼仪讲究往来，到他们这里变成人靠礼物来往。</p>
+<p>支撑人情的还有两个词。沾光指有门路的人该让亲友分享好处，在广州当干部的杜先生就帮过不少下岬乡亲。面子和脸指声望与做人的底线，厨师赵师傅当众向镇党委副书记讨回礼，让对方丢了脸，自己也没赢得名声。</p>
+<p>情分同样要紧。村民区分往来和走动，前者是躲不开的礼数，后者是情投意合的串门。有人和姑姑性情不合，十年不登门，过年却仍派妻子带着加厚的礼去。作者认为理性计算、道德义务和情感联系这三样总是混在一起，在送礼这件事上道德义务最常占上风。</p>
+<h3 class="marker">只往上流的礼</h3>
+<p>多数人类学研究认为，送礼的一方让对方欠债，因此得到声望和权力。下岬的情形相反。干部办事，全村都去；村民办事，干部多半不回礼，村民为了不让干部为难，干脆不发请帖。普通人家的仪式客人不到一百到两百，干部家常超过三百。</p>
+<p>干部对上级也一样。村支书韩1990年随礼两千六百多元，很多是送给乡里和邻村干部的。上级家里办事从不忘通知他，他办婚事时却不敢请上级。村里流传一个笑话，县官属鼠，下属合送一只金老鼠，县官提醒他们下月夫人过生日，夫人属牛。</p>
+<p>作者的解释是资源。集体化时期口粮、工分、外出的许可都握在干部手里，村民离不开他们，回不回礼都改变不了这层依附。礼物变成贡品。等级本来就在那里，单向的礼又一次次把它确认下来。</p>
+<p>不过收礼在村里普遍是荣耀，平辈之间也是如此。一个农民拿出几张旧礼单，从45位客人、200元说到200位客人、3000元。妻子提醒他那不过是收回从前送出去的，他仍然自豪。作者由此说，村民肯送，是因为想收。</p>
+<h3 class="marker">彩礼怎样变了性质</h3>
+<p>第八章用51桩婚事的彩礼单追了四十多年。1950年代男家只给一笔订亲钱，平均200元，女家父母大多扣下，嫁妆只有镜子、脸盆之类，仅一成左右返给女儿。后来衣物钱、装烟钱、家具、大件一项项写进礼单，到1993年一场婚事要上万元。</p>
+<p>1980年代中期起出现<span class="anchor">干折</span>，各项折成现金，直接交到新娘手里。新郎常在背后撑腰。1989年有个小伙子教未婚妻咬定四千元不还价，说否则拿不到他母亲口袋里的钱。婚后几个月，小两口就搬出去单过。</p>
+<p>道理在于分家方式变了。过去要等儿子们都成了家才均分家产，如今结了婚的儿子先带着妻子另过，家产却留在父母那里。彩礼成了年轻夫妻提前拿走自己那一份的途径。一位新娘把省下的两千多元放贷生息。</p>
+<h3 class="marker">结论与附录</h3>
+<p>作者最后回到莫斯。下岬的礼物用完就用掉了，也没有神秘力量催人回礼；把两个人连住的是人情。他区分人情和关系的两种形态。村里终生为邻，往来主要是做人的方式；一旦对外办事，它们就扩展成开后门的工具。</p>
+<p>他认为以往研究多半只看见工具那一面。书末附录是一篇1991年的论文，拿中国晚辈给长辈的孝敬同印度的檀施对照。两者都有去无回，但孝敬从下往上，在自家人之间；檀施从高种姓往下给，在不同群体之间。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">全书反复在问一件事，村民一边叫苦，一边抢着送，到底是什么在推着他们。作者的回答分几层递进，先讲规矩，再讲做人，然后讲权力，最后讲时代。</p>
+<p>第一层回答最直接，欠了就得还。这是人类学里现成的互惠原则，作者承认它大体管用，下岬人自己也爱引那句老话。可是他很快发现，黄先生借钱随礼、刘家没发帖却坐满了人，单用一来一回的账解释不了。</p>
+<p>第二层是道义压力。办公室里那几个人明明可以装没听见，却觉得像偷熟人东西被当场抓住。村里没有合同和成文的章程，一个人靠不靠得住，只能从他一次次到没到场看出来。缺席一次，别人读到的意思是这份交情我不要了。</p>
+<p>作者用了道义经济这个说法。在他看来，随礼的钱一部分是买保险，风险摊到一张网上，饥荒和红白事时才有人接应。但村民并没有把它当保险单来算。李家明知得罪乡干部吃亏，仍要借回礼出一口气，账面上赔了钱又丢了门路。</p>
+<p>单身汉的处境把这层压力显得更清楚。他们没有婚丧喜庆可办，送出去的钱几乎收不回来，一位62岁的老人说自己已经尽量少去，侄子结婚、邻居添丁还是躲不开。退出随礼圈子在账面上划算，代价是在村里本就不高的地位再低一截。</p>
+<p>可见这张网并不对每个人一样温和。有儿有女、有亲有友的人越走越宽，孤身的人只能一直付出去换一个还算自己人的位置。作者没有把村庄写成人人互助的乐园，礼单上的长短里同样写着谁吃亏。</p>
+<p>第三层是做人。下岬的宗族势力在1949年后大大减弱，村民没法只靠出身站住脚，要自己挑选和维护盟友。作者借布迪厄的说法称之为实践的亲属关系，意思是亲不亲要看走动，血缘只给了一个起点。网织得多大，这个人在村里就算多大。</p>
+<p>所以他反对把关系一概看成拉门路。此前的研究多盯着城市和工厂，看到的是礼物换批条、换指标。下岬人当然也这么干，村里叫上油，对资源握在手里的人还专门找中间人递话。可那主要发生在村外，村内这样送礼会被当成侮辱。</p>
+<p>这一区分是全书的支点。同一个人情，对邻居是分寸和情分，对外面的掌权者是筹码。随着村民越来越多同外界打交道，后一种用法在扩张。这是一种读法，但我以为作者是在提醒读者，不能拿筹码那一面去概括整个中国人的往来。</p>
+<p>第四层是权力。互惠在平辈之间成立，碰到等级就失灵。干部收了不必还，村民明知不会还仍要送。作者没有把这归为传统陋习，他指向国家再分配体制让基层干部握住了村民的生计。制度造出依附，人情的旧形式被用来适应它。</p>
+<p>这里有他最锋利的一个发现。按照现成理论，多给的人应当高出一头。下岬却是收的人有面子，下面的人越送，上面的人地位越稳。礼物能造出多少权力，要看它落在什么样的社会结构里，礼物自身说了不算。</p>
+<p>第五层是时间。作者反复说，今天的随礼热不能看成老传统原样回来。土改拉平了旧等级，最穷的人家也要办体面的酒席；集体干活让同队的人都成了该去的客人；分田之后要独自对付市场和干部，网又得再织大一圈。</p>
+<p>彩礼那一章把这层意思讲得最透。名称还叫订亲的礼，仪式话也差不多，里面流动的钱却换了方向，从补偿女方父母变成补贴小两口。作者的判断是国家改造确实引发了社会转型，只是结果和当初设想的很不一样。</p>
+<p>婚姻这条线还回答了开头的问题。礼为什么越送越重？彩礼和嫁妆翻了几十倍，推手里有通货膨胀和面子，作者更看重的是年轻人想早点立起自己的小家。名目是老的，算盘是新的，老规矩给新愿望提供了说得出口的理由。</p>
+<p>连礼仪本身也在变。老人抱怨如今只看钱数，从前账房挂红布、用毛笔记账，送礼时还有一套祝词。经过政治运动，这些讲究大多没了，随礼的次数和范围却比过去大得多。形式变简陋，来往变密，两件事同时发生。</p>
+<p>常见的误读是把这本书当成一部中国人情世故指南，或者一份批判送礼风的材料。作者两样都没做。他让黄先生、李家夫妇、赵师傅和订婚桌上的姑娘各自说话，然后指出，每个人都在算，每个人也都被规矩和情分管着。</p>
+<p>中文版自序又往前走了半步。作者说自己当年忽略了女性的视角。书里妇女其实一直在场，下奶礼、结扎后的探望、日常的吃食交换都由她们撑起，礼单上却常常只写男人的名字。他承认这些人在书中仍是沉默的。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三个场面，一个是回礼，一个是讨礼，一个是作者自己买烟。三处都很小，规矩、情分和脸面却全在里面。</p>
+<h3 class="marker">十块钱和二十块钱</h3>
+<p>李先生辞掉村里职务那年心情很差，不久给二儿子办婚事，许多人特意来给他撑场面，乡干部高某没有出现，事后几天也没露面。三年后，已当上副乡长的高某托人捎来请帖。李家按旧账该回二十元左右。</p>
+<p>李先生主张不去，让对方明白自己的厌恶。妻子不同意这个办法，她说“但我们不是那种人，我们也不做那号事。如果不回礼，我会觉得十分难受的。”她还担心村里人不知内情，只当李家小气。</p>
+<p>最后的做法很巧。丈夫不出面，妻子托人给高家捎去十元。婚礼当天，她亲自去了新娘的娘家，送二十元贺礼，而那户人家就住在高家前面。全村都看见她从高家门前过，却把厚礼送进了邻院。</p>
+<p>钱数在这里成了一种语言。十元表示账还清了，没有欠你；二十元表示我懂规矩，也舍得花，只是不愿花在你身上。亲自到和托人捎，又分出亲疏。全程没有一句难听话，高家挑不出错，关系却就此了结。</p>
+<p>从得失看，李家多花了钱，还丢掉一个在乡政府的熟人。作者指出他们保住了道德上的上风，把对方放到不利的位置。妻子的方案也确实经过盘算，考虑了旁人怎么看。计算和气性同时在场，这正是作者要读者看见的东西。</p>
+<h3 class="marker">厨子进了会议室</h3>
+<p>赵师傅在乡政府掌勺多年，外号赵大面糊，意思是马虎糊涂。他靠给干部家宴掌厨、随礼攒关系，很得意。1991年给小儿子办婚事，他给送过礼的干部都发了帖，镇党委副书记林某人没来，礼也没到。</p>
+<p>他等了几天，放出闲话，对方不理。于是他闯进正在开会的办公室，当众数自己送过的礼，说“虽然我是一个普通的厨子，我也很懂礼尚往来，但你却不懂，林书记！”满屋干部说不出话。当晚，回礼由中间人送到了。</p>
+<p>赢得这样干脆，村里的评价却分成几路。多数人认定林不地道，也认定赵不该当众讨要，因为礼不是债。有人怪赵一开头就不该给干部发帖，让人家为难。年轻人替赵说话，认为连小孩都懂有来有往。赵后来羞于再提这件事。</p>
+<p>赵追求的东西很清楚，他要干部到场，让邻居看见自己认识什么人。这件事冲撞了两条默认的规矩，一条是上级可以不回，另一条是大家要替上级遮掩。他用第一层人情道理打赢了，又输在不给人留脸这一层。</p>
+<p>胡先缙等学者认为，社会脸面主要是上层人的事。赵的拼命恰好说明底层人也要争。反过来，位置高的人道德上的脸更脆，一个厨子几句话就逼得副书记当晚补礼。单向的送礼秩序很稳固，可它怕被人当众说破。</p>
+<p>值得留意的是李家那晚怎么商量。通常讨论的是送多少、谁去送，这一次头一个问题是去不去。李先生说他并不想扯平，只是厌恶再同高家维持这种往来。妻子不替高辩护，她同意这人不地道，分歧只在用什么办法让他知道。</p>
+<p>夫妻俩争的其实是两种体面。丈夫要把态度亮明，妻子要在态度亮明的同时不落人口实。结果采纳了她的意思。礼单上男人的名字写在前面，可这场分寸最难的交涉，是女人想出来、也是女人走着去办的。</p>
+<h3 class="marker">一次买烟</h3>
+<p>村里的规矩是抽烟要散烟。作者住在房东家时，来访的村民常随手抽房东桌上的烟。他过意不去，自己买了烟招待客人，以为是替房东省钱。房东夫妇很不高兴，责怪他没把这里当自己家。</p>
+<p>他们的话是“因为你念书念得太多了，有时就忘了人之常情。”按他们的道理，客人进了谁家门，散烟就归谁家管。抢着自己买，等于划清界限，拒绝沾房东的光。朋友们还笑他不会用公家的东西照应老乡，是书呆子。</p>
+<p>这一段好在作者把自己写成了犯错的人。他在村里住过七年，还是会在一包烟上失手。规矩看着琐碎，却在持续回答一个问题，你是自己人还是外人。欠着、沾着、被麻烦着，在这里是亲近的凭据；两清反而生分。</p>
+<p>同一套道理也解释了全书开头的困惑。村里老人翁大叔当了四十多年礼仪先生，作者向他请教规则，他劝作者记住一件事，“人情是基本的规则。依从人情，你就不会犯错误，这简单得像母鸡下蛋。”细则可以变通，懂不懂对方的心思不能含糊。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一本写得朴素、证据很硬的书。它最好的地方是把一个人人都嫌烦又离不开的东西，拆到了可以看清零件的程度。</p>
+<p>我被说服的首先是材料。礼单是当事人为自己记的，不是为调查者准备的，谁到场、出多少，事后很难修饰。作者再拿着单子逐个问关系，又有七年的同村生活垫底，所以能听出十元和二十元之间的话外音。</p>
+<p>其次是他对两种往来的区分。把随礼和行贿混成一团，既冤枉了邻里间的互相接应，也轻饶了向上的进贡。分开看，前者在没有保险和信贷的地方确有实际用处，后者的根子在谁掌握资源，单靠批评村民爱面子改不了。</p>
+<p>存疑的地方也有。收礼荣耀、为收而送这个解释很漂亮，但书里同时写到单身汉和没有孩子的夫妇几乎只出不进，一位62岁的单身汉三十年随了上百次礼，从没收过回礼。作者用生活扶持和归属的需要来解释，可见“想收”只是动力之一，适用于有事可办的家庭。</p>
+<p>道义与计算的分量也很难称。村民说过意不去，这里面有良心，也有怕被孤立。作者自己承认，对脸面的顾虑很难同害怕外部制裁分开。那么他说道德义务更占上风，更接近长期相处得来的判断，读者可以保留意见。</p>
+<p>视野上，这只是东北一个旗地村庄，姻亲格外重要，宗族偏弱。换到宗族强盛的南方，礼单的构成大概会很不一样。作者相信多数现象别处也能找到，这是他的估计，书里没有提供同样细致的对照。</p>
+<p>时间上也要留心。书中的数字和风俗停在1990年代初。今天大量年轻人常年在外，转账代替了账桌，办事的人家和到场的客人都换了方式。书能帮人看懂这套逻辑从哪里来，回答不了它现在还剩多少。</p>
+<p>女性视角的缺口作者已经自认。读第三章的下奶礼和第八章订婚桌上的新娘时，可以多想一层，她们另有一张自己的网，也有自己的盘算，书里只露出了一角。</p>
+<p>建议从第四章读起，黄先生借钱、刘家做寿、李家回礼都在这里，读完就知道作者在问什么。然后读第七、第八两章。第一章的学说综述和第九章的理论对话偏学术，附录适合对印度种姓有兴趣的人。</p>
+<p>适合每逢请帖就头疼、又想弄清自己为什么还是去了的人，也适合做乡村工作、要进村办事的人。想找送多少才得体的读者会失望，书里的价码早已过时。</p>
+<p>一个可以带走的动作是翻翻自家的礼账或转账记录。哪几笔是跟着规矩走的，哪几笔是因为真有情分，哪几笔是为了办事。分清这三样，再决定哪些往来值得继续花钱和花时间。</p>
+<p class="closing-quote">下岬人记礼单，记的是钱数，留下的是一家人几十年里跟谁亲、跟谁断了。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本文据上海人民出版社2016年电子版合订本中《礼物的流动》一书写成，通读了自序、九章和附录；同书合订的《私人生活的变革》未纳入。</p><p>2. 电子版中各表格与插图的具体内容没有读到，相关数字取自正文叙述；许家婚礼客人数正文有320与323两处记法。</p><p>3. 书中调查主要在1989、1991和1993年进行，村名、人名依原书；本文未做实地或第三方核对。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《礼物的流动》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E7%A4%BC%E7%89%A9%E7%9A%84%E6%B5%81%E5%8A%A8#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
