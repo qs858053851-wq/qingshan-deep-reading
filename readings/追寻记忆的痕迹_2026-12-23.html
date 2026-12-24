@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>追寻记忆的痕迹 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E8%BF%BD%E5%AF%BB%E8%AE%B0%E5%BF%86%E7%9A%84%E7%97%95%E8%BF%B9#catalogue" title="把《追寻记忆的痕迹》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">追寻记忆的痕迹</div><p class="cover-sub">一个九岁逃离维也纳的孩子，花了半个世纪去问记忆存在脑子的什么地方</p></div>
+<div class="cover-meta"><p><strong>著者</strong>埃里克·坎德尔</p><p><strong>译本</strong>喻柏雅 译，后浪出版咨询（北京）有限责任公司电子版</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">这本书把两条线编在一起。一条是坎德尔自己的一生，从维也纳的砸门声到斯德哥尔摩的领奖台。另一条是脑科学怎样从解剖和电流走到基因，一步步摸到记忆的实体。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　坎德尔幼年逃离纳粹，先学历史，再想做精神分析师，后来改用海蜗牛研究记忆。他发现学习会改变神经细胞之间连接的强弱和数量，长时记忆还需要打开基因。</p></div>
+<div class="primer"><p><strong>读法</strong>　先读第一、二章和第四章，再读第十三到十五章与第十九章。分子部分吃力时，盯住一条线索往下读，短时记忆改的是功能，长时记忆改的是结构。</p></div>
+<table class="cast"><tr><td>概念</td><td>白话意思</td></tr><tr><td>突触</td><td>一个神经细胞把信号交给另一个细胞的接头</td></tr><tr><td>动作电位</td><td>神经细胞传消息时发出的一下电脉冲</td></tr><tr><td>内隐记忆</td><td>不用有意识回想的记忆，比如骑车、条件反射</td></tr><tr><td>外显记忆</td><td>要有意识回想的记忆，关于人、地点、经历</td></tr><tr><td>还原论</td><td>把复杂问题拆到最简单的样本上去研究</td></tr><tr><td>海兔</td><td>一种大型海蜗牛，神经细胞少而大，肉眼可辨</td></tr><tr><td>CREB</td><td>细胞核里一类开关蛋白，决定相关基因开还是关</td></tr></table>
+<h3 class="marker">九岁生日和一辆蓝色小车</h3>
+<p>前言讲明全书是两个故事的交织，一个是近五十年心智研究的学术史，一个是作者自己的生涯。接着故事从一九三八年十一月开始。九岁生日那天，父母送了他一台蓝色的遥控小车。两天后有人砸门，两个自称纳粹警察的人把母子三人赶出公寓。</p>
+<p>几天后他们回到家，值钱的东西连同那台小车都不见了。父亲因为能证明自己在一战中当过兵，才从关押处放回来。后来坎德尔知道，这就是水晶之夜。此前几个月里，他已经看着父亲被逼着用牙刷清洗街上的标语，看着同学忽然不再理他。</p>
+<p>父母原本经营一家小玩具店，一家人在维也纳过着普通的日子。纳粹进城以后，普通的日子一层层被拿走。坎德尔多年后回想，最难理解的是动手的人里有邻居和熟人，这个城市一向以音乐、医学和文化自傲。</p>
+<p>一九三九年他和哥哥先到纽约，父母随后到达。大屠杀幸存者有句话叫“永志勿忘”，坎德尔说自己后来的科学工作，就是研究这句话的生物学基础。他在哈佛念历史与文学，想弄明白有教养的维也纳人为什么会那样对待邻居。</p>
+<p>大学里他认识了安娜·克里斯，她的父母都是维也纳来的精神分析学家。坎德尔被弗洛伊德迷住，转去学医，打算做精神分析师。和他走到后来的妻子是迪尼丝，一个幼年藏身法国修道院才活下来的社会学学生。</p>
+<p>到美国后他进了布鲁克林一所犹太小学，希伯来语是外祖父早就教过的，后来又考进哈佛。他的毕业论文研究纳粹时期三位德语作家的态度。那时他给自己设想的职业是思想史学家。</p>
+<h3 class="marker">每次一个细胞</h3>
+<p>一九五五年他走进哥伦比亚大学一间神经生理实验室，对导师格伦德费斯特说，他想找到自我、本我和超我在脑子里的位置。导师没有赶他走，只告诉他这远远超出脑科学的能力，要理解心智，得以<span class="anchor">每次关注一个细胞</span>的方式来研究大脑。</p>
+<p>坎德尔起初很泄气。随后几章他退后一步，把前人的家底交代清楚。卡哈尔靠染色法看出脑由一个个独立的神经细胞组成，它们在接头处按特定方式相连。后来的生理学家听清了细胞的语言，脉冲要么发出要么不发，刺激越强，发得越密。</p>
+<p>导师那时正因麦卡锡时代的政治传唤受打击，反倒腾出大量时间亲自教他。这个学生原先只把基础科学当作行医前的功课，一进实验室才发现，自己动手探究和听课读文献是两回事。</p>
+<p>脉冲怎样产生，细胞之间又怎样传话，曾经吵了很多年。有人说靠电火花，有人说靠化学物质。最后的答案偏向化学，神经末梢成批放出递质，打开对面细胞上的通道。少数突触靠电直接相通。这段历史后来成了他工作的全部工具。</p>
+<p>这几章写得像一部小型学科史。膜内外带电粒子的进出怎样造出脉冲，乌贼的粗大神经怎样让人第一次量清电压，青蛙的神经肌肉接头怎样揭出递质。每一步都靠挑对了实验动物，这给他后面的选择埋下了理由。</p>
+<p>他自己的手艺是在实验室里学的。先记录螯虾的轴突，再到美国国立精神卫生研究所，和同事斯宾塞记录猫的海马体细胞。那时米尔纳对病人 H.M. 的研究已经表明，切掉颞叶内侧，人就记不住新发生的事，海马体是关键。</p>
+<p>两个年轻人成功记下了海马细胞的电活动，还发现了一些新现象。可一年后他们看清，这些细胞的放电特性并不能解释记忆。秘密多半在细胞之间的连接怎样随经验改变。要看清这种改变，需要一个简单得多的动物。</p>
+<p>他当时还兼着精神分析的念想，想直接研究人最复杂的记忆。摸过海马以后他明白，在弄清学习改变神经细胞的什么东西之前，复杂记忆无从下手。斯宾塞继续研究哺乳动物，他决定往下退。</p>
+<h3 class="marker">押注一只海蜗牛</h3>
+<p>当时多数人认为研究记忆应该用哺乳动物。坎德尔反着走，挑了海兔。它只有大约两万个神经细胞，有的大到肉眼可见，同一个细胞在每只动物身上都认得出来。老前辈埃克尔斯认为他走错了路。</p>
+<p>起步之前他在哈佛做精神科住院医师。他向主管要一小块做实验的地方，对方指着一摞简历吼他：“你以为你是谁？”后来对方还是支持了他。夫妻之间也有冲突，迪尼丝抱着儿子冲到实验室，问他是不是再也不打算顾家。</p>
+<p>他在巴黎跟一位研究海兔的学者进修，做出第一批结果。他只刺激一条神经通路，模仿三种最简单的学习，看同一个细胞收到的信号怎样变化。突触的强度果然能减弱，能增强，还能因为两个刺激配对而增强，并且持续几十分钟。</p>
+<p>这个办法叫学习的神经性模拟。动物本身并没有学会什么，学习里那种刺激的节奏被搬到了单个细胞上。结果给了他胆量。同一个接头能往两个方向变，说明连接强度并非生来固定，后面要做的是确认活的动物学习时也这么干。</p>
+<p>回国后他做了一个更难的决定。他推掉一家医院精神科主任的职位，也放弃当精神分析师，一九六五年到纽约大学全职做研究。迪尼丝在背后推了他一把。</p>
+<p>接下来他要让突触的变化和真实行为对上号。轻碰海兔的虹吸管，它会把鳃缩回去。反复轻碰，缩得越来越弱；在尾巴上给一下电击，缩得更猛；让轻触和电击先后配对，反应增强得更厉害。练习分几天进行，记忆能保持几周。</p>
+<p>这条反射简单到可以数清参与者，几十个感觉细胞和运动细胞，外加一些中间细胞。行为上的三种变化，在环路里都找得到对应的接头变化。一九七〇年他和同事把结果接连发表在《科学》上。</p>
+<h3 class="marker">学习改变了什么</h3>
+<p>坎德尔和同事把这个反射的环路逐个细胞画出来，发现每只海兔的接线都一样。学习并没有改线路，改的是线路上各个接头传话的力度。用他的话说，遗传和发育决定谁和谁相连，经验决定连得有多紧，康德和洛克各说对了一半。</p>
+<p>短时记忆里发生的事很朴素。尾部受击后，另一组细胞放出血清素，感觉细胞里的一种信号分子增多，激活一种蛋白激酶，于是向下一个细胞多放一些谷氨酸。这些都用现成的蛋白质完成，几分钟后就消退。</p>
+<p>长时记忆完全是另一回事。同事贝利在显微镜下数突触末梢，一个感觉细胞原本约有一千三百个，长时敏感化后翻到两千七百个，长时习惯化后掉到八百五十个左右。记忆在脑子里长出了东西，也拆掉了东西。</p>
+<p>长出新末梢需要制造新蛋白质，这就得惊动细胞核里的基因。坎德尔转向分子生物学，和阿克塞尔合作学基因技术，把一个感觉细胞和一个运动细胞放进培养皿。后来反复出现的<span class="anchor">缩鳃反射</span>，就被压缩到这两个细胞身上。滴一次血清素，增强持续几分钟；分开滴五次，增强持续几天，还长出新连接。</p>
+<p>这期间他换到哥伦比亚大学。动物不好长时间记录，实验室先学会从幼体养出海兔，再把单个神经细胞取出来培养。两个细胞在皿里自己连上了，连接的脾气和在动物身上一样。整套学习过程就此缩进一只培养皿。</p>
+<p>追下去，重复的信号让那种激酶进入细胞核，打开一种叫 CREB 的调控蛋白，同时还要关掉另一个压制它的版本。记忆因此有一道门槛，大部分经历过不去。他写道，脑中的基因和细菌中的一样，“都是环境的仆人”。</p>
+<p>还剩一个难题。基因在细胞核里，蛋白质会送往各处，为什么只有受过训练的那个接头长大？他们推测被用过的突触会留下标记，实验证实了这一点。博士后考斯克·司又发现，一种像朊病毒那样能自我延续的蛋白，可能让这个标记长久保存。</p>
+<p>坎德尔还借用同行的一对说法，把科学分成日科学和夜科学。白天做的是逻辑清楚的实验，夜里做的是模糊的猜想。长时记忆为什么要开基因，在他那里先当了很久的夜科学，才变成可以动手检验的问题。</p>
+<h3 class="marker">从蜗牛回到人和小鼠</h3>
+<p>快六十岁时，坎德尔回到当年放下的海马体。此时已经有人发现，大鼠海马里有些细胞只在动物走到某个位置时放电，合起来像一张地图。也有人发现，用高频电流刺激海马通路，突触会长时间增强。</p>
+<p>他的实验室用基因改造小鼠把两件事接起来。小鼠放在开有四十个洞的亮堂圆台上，只有一个洞能逃下去。破坏掉突触增强所需的基因，它们就学不会靠墙上的标记认路。海兔里见过的那套分子，在这里大半又出现了。</p>
+<p>这些改造分两种，往小鼠体内加一个基因，或者让一个基因失效。第一批方法会影响全身，实验室后来改进到只在特定脑区、特定时间起作用。另一组研究者同一时期得出相似结果，两边在一次会议上先后报告。</p>
+<p>差别在于注意。一张空间地图在小鼠随便走动时也能形成，几小时后就散了。只有它被迫专心记路，地图才能稳定几天。在海兔那里，重要性信号由刺激自动触发；在小鼠这里，皮层主动调动多巴胺细胞去标记眼下的事要紧。</p>
+<p>他还顺着讲了感觉系统怎样拆开世界再拼回去。视觉把形状、颜色、运动和位置分开处理，空间则没有专门的感官，要靠几种感觉合起来。知觉在他笔下是大脑按自己的规则做出的推断，这一点和他开头讲的回忆会改写往事前后呼应。</p>
+<h3 class="marker">药、疯病和意识</h3>
+<p>第五部分把视野推开。他参与创办药物公司，想治老年人的健忘。一些高龄小鼠记路困难，给一种能延长细胞内信号的药，表现就追上了年轻小鼠。但从小鼠到病人还有很长的路，这家公司后来的结局，译者在注里交代是被大药厂低价收购。</p>
+<p>他又拿小鼠研究恐惧、安全感和精神分裂症的认知缺陷，然后回头批评自己的旧爱。精神分析提出想法的能力远强于检验想法的能力。他主张让认知疗法这类做过对照试验的方法和脑成像结合，看心理治疗到底改了大脑哪里。</p>
+<p>恐惧研究用的还是老办法，铃声配电击，小鼠听见铃声就僵住。反过来，让铃声和电击总是错开，铃声就变成平安的信号。精神分裂症那一部分里，让小鼠的一种多巴胺受体过量，工作记忆就受损，成年后再关掉这个基因也补不回来。</p>
+<p>最后是意识。他承认主观感受怎样从神经活动里冒出来，目前没有答案。他介绍自己参与的一项实验，恐惧面孔一闪而过、人根本没看清时，杏仁核某一区域的反应和这个人平时的焦虑程度成正比。</p>
+<h3 class="marker">回到维也纳</h3>
+<p>第六部分从二〇〇〇年赎罪日清晨的电话讲起。迪尼丝接起来捅醒他，说肯定是找他的。维也纳很快有人打来，说又一位奥地利人得了诺贝尔奖。他提醒对方，获奖者是个美国人。</p>
+<p>他趁奥地利总统来信祝贺，提议开一场研讨会，清点这个国家在纳粹时期做过什么、战后怎样自称受害者、赶走犹太学者后学术损失了什么。末章他回到实验室，谈师生之间的平等，也谈下一步该从单个分子走向整个神经网络。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书反复追问的是，一段经历凭什么能在人身上留下几十年不散的东西。</p>
+<h3 class="marker">一个历史问题变成生物学问题</h3>
+<p>问题的起点很私人。一九三八年那一年只占他生命里很短的一段，却决定了后来的一切。他记得砸门声，记得那台蓝色小车开过客厅的路线。物质在不停更换，这些画面为什么还在？</p>
+<p>他在第一章就把记忆抬得很高。回忆是一场心理时间旅行，没有记忆的黏合，经历会散成一个个瞬间。人之所以是这个人，靠的是学过并记住的东西。这个判断决定了他后面做的每个实验都带着分量。</p>
+<p>大学时他用历史来问，想知道一个有文化的城市为何变得残忍。后来他用精神分析来问，想知道记忆和动机藏在无意识的什么地方。这两种问法都很大，却都没有办法被实验推翻。</p>
+<p>第三种问法小得可怜。一只海蜗牛的鳃缩得快一点还是慢一点。全书的张力就在这里。他为了回答最大的问题，把问题缩到几乎看不出和原来有关系，然后指望它一级一级长回去。</p>
+<p>把三种问法排在一起，能看出他换掉的是什么。历史和精神分析可以把一个人的行为解释得很圆，任何结果都容得下。海兔的鳃不行，轻触之后缩多少、缩多久，量出来和预想不合，假说就得丢掉。他后来批评精神分析缺检验，根子在这次转向里。</p>
+<p>换问法也要付代价。他放弃了一份稳当的临床前程，进了一个当时被认为离行为太远或离分子太远的缝隙。有同行觉得细胞研究碰不到心理，有前辈觉得无脊椎动物不值得看。他靠的是判断和耐性，事先没有任何东西保证会成。</p>
+<p>当时的反对意见很有道理。简单反射算不算记忆，蜗牛能说明人吗。他的回应靠一条生物学信念，进化爱修修补补，有用的分子会一直沿用。后来果蝇研究独立摸到了同一条信号通路，这个信念才算有了硬证据。</p>
+<h3 class="marker">答案是怎样一层层加深的</h3>
+<p>第一层答案是连接。记忆没有存在某个专门的记忆细胞里，它分布在完成行为的那条环路上，表现为接头传话的强弱变化。同样的细胞，同样的线路，力度一改，动物的行为就改了。</p>
+<p>这个答案同时回应了两派哲学。线路由基因和发育预先铺好，像康德说的先天结构；接头的力度由经历改写，像洛克说的经验。他在海兔身上看到两者各管一段，一个古老的争论在十几个细胞上有了可以测量的形状。</p>
+<p>第二层答案是时间。短时记忆只调整已有的接头，长时记忆要开基因、造蛋白、长新末梢。记得久和记得一会儿，在物质上有质的差别。他由此写下一句很直白的话：“如果你能记得本书中的任何内容，那是因为在读过之后你的大脑变得有点不同了。”</p>
+<p>这句话把读者也放进了实验里。读这本书时发生在你身上的事，原则上和海兔尾巴受击后发生的事属于一类过程。当然，从类属相同到细节相同还有很长距离，这句话更适合当作方向来理解。</p>
+<p>第三层答案是选择。细胞里专门有压制记忆的蛋白。要让一件事留下来，既要推动，又要松开刹车。反复练习能做到，强烈的情绪冲击也可能一次做到。忘掉大部分事情是这套装置的正常工作。</p>
+<p>他举过一个反面的例子，有位俄国记忆师几乎什么都忘不了，这样的本事通常只在某些门类上出现。记忆好不好，要看该留的留没留住。老年人的健忘则是另一端，该留的也转不进长时记忆。</p>
+<p>这里也有他对回忆的另一层提醒。存下来的只是一个核心，每次提取都要重新搭建，会缝补、删改、细化和扭曲。他九岁时觉得那间公寓够小车跑上很久，成年回去一看，小得出乎意料。记忆牢固和记忆准确是两件事。</p>
+<p>第四层答案是注意。到了小鼠和人，光有刺激还不够，动物得在意。皮层主动发出信号，告诉海马哪张地图值得保存。走到这一步，记忆研究碰到了意识的边，坎德尔也在这里停住，承认再往前没有现成的理论。</p>
+<p>四层摆在一起，能看出这本书的推进方式。每解决一层，都会逼出一个原来问不出口的问题。知道接头会变，才问变化能维持多久；知道要开基因，才问为什么只长一处；知道要注意，才问注意是谁发出的。</p>
+<h3 class="marker">这些答案对人意味着什么</h3>
+<p>第一个意思是每个人的脑都独一无二。经验改变突触的数量，成长经历不同，脑的细部就不同，基因完全相同的双胞胎也一样。猴子练三根手指，对应的皮层区域会扩大；弦乐手左手手指在脑中占的地盘比常人大。</p>
+<p>第二个意思是基因和经验不对立。他从小受的训练说基因指挥行为，实验结果却显示基因也听外面的事件调遣。一次电击能沿着血清素和激酶一路走进细胞核，决定哪段基因被读出来。</p>
+<p>第三个意思指向心理治疗。如果学习能改变脑的结构，那么靠谈话让人学会换一种方式看自己，也是在改变脑。这是他把当年放弃的精神分析重新接回来的办法。这里有一步是推论，书中给出的强迫症脑成像研究只是开端。</p>
+<p>他在全书里始终没有和弗洛伊德决裂。无意识的心理过程、记忆塑造人、谈话可以改变人，这几样他都留着。他要换掉的是论证的方式。他盼望精神分析重新变成能被实验追问的学问，而这正是他当年离开它的理由。</p>
+<p>第四个意思关于老去。年纪大了记不牢新事，在他看来可以追到海马里一条信号通路的衰退。既然是一条具体的通路，就有可能用药去补。他由此走进生物技术公司，也因此要面对健康人该不该用药增强记忆的问题。他的态度是，好好学习就是最好的增强剂。</p>
+<h3 class="marker">一个容易读偏的地方</h3>
+<p>读者容易以为他主张人只是一堆分子。书里的立场要细一些。还原是研究的手段，他选海兔，是因为只有在这种动物身上，一个行为能追到具体的细胞。最后他想要的仍是解释知觉、情绪、自我这些大东西。</p>
+<p>第二十八章可以看作对这一误读的回答。他把意识的难题摊开讲，一边是能研究的部分，比如哪些脑区的活动和看见同时出现；另一边是感受本身为什么属于第一人称。他支持先啃前一部分，没有宣布后一部分已经解决。</p>
+<p>他把自己的主张概括成心智是大脑实施的一组操作。这句话让心理现象可以做实验，却没有回答红玫瑰为什么让他有那样一种感受。他引述哲学家的意见时很老实，说主观体验的问题超出了现在的能力。</p>
+<p>还有一层读法，书里没有直说，是我从结构上读出来的。一个人研究记忆，又把自己的记忆写成书，再回到维也纳要求一个国家记起它做过的事。细胞的记忆和公共的记忆在书里并排放着。前者靠重复和强调留下来，后者同样要有人一再提起。</p>
+<p>第六部里维也纳的态度提供了对照。一个国家把受害者的说法重复了几十年，另一部分经历就进不了公共的记忆。他开研讨会、批评政府、帮犹太社群争取经费，做的是让被搁置的事重新被说出来。这样读，最后两章和前面的实验就接上了。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处细读，一处是两种敲击声，一处是一个培养皿里的问题，一处是一扇打不开的帷幔。</p>
+<h3 class="marker">梆梆梆</h3>
+<p>第一章里，九岁的孩子正玩着新车。书里这样写：“两天后的傍晚，我们被梆梆梆的砸门声给吓到了。至今我仍记得那砸门声。”父亲还没回家，母亲去开门。整个童年从这几下敲击开始翻面。</p>
+<p>这一段的写法值得看。他先花整段写玩车的快乐，车从客厅开进餐厅，钻过饭桌，越开越顺手。砸门声就打在最得意的时候。纳粹上门的政治背景他放到后面才交代，读者和那个孩子一样，先听见声音，后知道发生了什么。</p>
+<p>近二十年后，这个拟声词又出现了。他把放大器接到扩音器上，第一次戳进螯虾的轴突。他写道：“我并不喜欢枪声，但却陶醉于动作电位<span class="anchor">“梆！梆！梆！”的声音</span>。”他觉得自己总算成了精神分析师，在听螯虾脑袋里的想法。</p>
+<p>再往后，在国立精神卫生研究所，示波器旁突然响起同样的声音，他立刻认出来，斯宾塞扎进了一个海马细胞。两个人高兴得很。海马正是和 H.M. 的失忆连在一起的那块组织。</p>
+<p>斯宾塞后来得了渐冻症，一九七七年去世。坎德尔说自己直到今天还常想念他。那间实验室里的敲击声因此带着另一层分量，它记下的是两个年轻人什么都不怕的一段日子。</p>
+<p>三处声音是否出自作者有意的呼应，书里没有说，中文的拟声词还经过译者一道手。所以这只是一种读法。可这三处放在一起，确实把全书的走向压缩了。第一次他是被声音闯入的人，后来他是趴在声音旁边辨认来源的人。</p>
+<p>坎德尔写实验时很少抒情，动人的地方靠的就是这类具体感觉。螯虾那一段还带着自嘲。一个想听人类无意识的人，听到的是一只虾的电脉冲，而他为此欣喜若狂。</p>
+<p>这接回了全书的问题。砸门声为什么能记六十多年？他后来给出的部件，血清素、激酶、调控蛋白、新长出的末梢，是一套可能的回答。书里还提到情绪强烈时记忆可以绕过通常的门槛。至于那一下为什么至今听来还让人害怕，细胞层面的回答到不了那里。</p>
+<p>还有一点值得注意。他回忆砸门声时，同时记得小车、陌生老夫妇的睡帽和被洗劫的家。一件事记住了，周围一圈细节跟着留下来。这和他后来讲的情绪信号放宽门槛是合得上的，不过把两者对上是我的推想。</p>
+<h3 class="marker">培养皿里的五滴血清素</h3>
+<p>第十八、十九章是全书最扎实的一段。场面很小。一个感觉细胞和一个运动细胞泡在培养液里，彼此连上了。实验者在接头旁滴一次血清素，相当于给海兔尾巴一下电击；分五次滴，相当于练习五回。</p>
+<p>滴一次，增强几分钟就退掉，不需要造任何新东西。滴五次，增强持续数天，感觉细胞长出新的连接。“熟能生巧”这句老话，在两个细胞身上现出了原形。</p>
+<p>坎德尔接着问，五次和一次差在哪里。他写了自己某天晚上的念头：“<span class="anchor">学习不就是一组来自环境的感觉信号么</span>！”细菌会按环境里有什么糖来开关基因，神经细胞也许用同一类办法处理经验。</p>
+<p>答案是信号要积累到足够高，激酶才会走进细胞核。进去以后，一个调控蛋白被打开，另一个被解除。他和同事发现，只要在细胞核里挡住前者，长时增强就整个消失，短时增强照常。一个开关管住了记忆的一整段。</p>
+<p>这段写得好，在于每一步都能被推翻。挡住它，看长时记忆还在不在；直接往细胞核里注射激活了的它，看不训练能不能开启。读者用不着懂生化，跟着先堵一下、再补一下的做法就能走完。</p>
+<p>开头那句比方也值得记。基因平时像下属，外面有信号进来，它才被调动。一个学历史出身、想过做精神分析的人，在培养皿里得到的结论是经历能伸手进细胞核。这比他年轻时想找的自我和本我小得多，也实得多。</p>
+<p>写法上他总先摆出困惑，再讲解法，最后才给分子名字。后面的突触标记也这样推进。把感觉细胞的轴突分成两叉，各接一个运动细胞，只在一叉上滴五次，结果只有这一叉长大。一个细胞上千个接头，原来可以各记各的。</p>
+<p>这正是全书的核心问题落到最实处的地方。经历留下痕迹，靠的是在特定的位置，用一道有门槛的开关，把一时的信号换成长久的结构。</p>
+<h3 class="marker">一步都迈不出去</h3>
+<p>二〇〇四年赎罪日，坎德尔夫妇去维也纳的犹太大会堂。门外站着警卫。拉比想向他致敬，请他上台拉开存放经卷的约柜帷幔。他写道：“我的眼里饱含泪水，仿佛冻结在了座位上，一步都迈不出去。”</p>
+<p>这是一个几乎什么都没发生的场面。一个做了半辈子还原论研究、站过诺贝尔领奖台的七十四岁老人，被一个简单的动作定住了。他没有解释为什么，写完这句就转到第二天的会议。</p>
+<p>紧接着的是另一种反应。午餐时一位年长的奥地利女学者对他说，当年的事情是因为犹太人控制了一切。他先以为是玩笑，明白她当真以后当场大吼。一静一动两个场面隔着几段，都是六十多年前的记忆在直接接管身体。</p>
+<p>同一次旅行里还有别的声音。一位中年秘书说看了研讨会的发言才知道水晶之夜，一个年轻商人说他回来一定很不容易。他把三段对话并排放下，猜测三代人态度的差别意味着反犹情绪在减弱，语气很谨慎。</p>
+<p>这几页的好处在于他没有拿自己的理论去解释自己。前面二十多章一直在说记忆由什么构成，到这里只呈现记忆怎样行事。读者经历过前面的分子之旅，会知道两头之间还隔着多远。</p>
+<p>全书结尾部分还有一个对照。他和妻子离开前只是站在塞弗林巷旧居门外，没有进去。他写自己出奇地平静。同一个人，在会堂里动不了，在饭桌上大吼，在旧门前安静。记忆的生物学没法预先告诉他哪一个场合会出现哪一种。</p>
+<p>更早在一九八九年，他在维也纳的演讲里讲了自己当年为什么离开，台下一片沉默。事后一位小个子老妇人对他说：“你知道，不是所有维也纳人都是坏人！”十五年后的帷幔前，这段历史对他仍然没有过去。</p>
+<p>把三处并起来读，会看到一个科学家的克制。他本可以在全书末尾宣布记忆之谜的答案，实际留给读者的是一扇门、一场争吵和一段沉默。分子机制解释了痕迹怎样留下，没有解释留下的痕迹对一个人意味着什么。那一半只能靠他把事情原样讲出来。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一本很难得的科学家自传，科学部分扎实到可以当入门课读，自传部分克制而可信。</p>
+<h3 class="marker">最让我信服的地方</h3>
+<p>信服的是选题方法。他有一个大到没法做的问题，没有停在大问题上空谈，也没有忘掉它去做零碎题目。他找到一个能做到底的小样本，一做几十年，再带着得到的工具回到大问题。做研究、做任何长期的事都可以学这一点。</p>
+<p>书里对失败和犹豫写得也实在。海马细胞那条路走不通就承认走不通；改做海蜗牛时前辈反对；去留之间要靠妻子推一把。他总结说自己喜欢长期的承诺，挑问题时先看它能不能支撑很多年。</p>
+<p>他也很坦白自己的运气和依靠。导师、合作者、博士后一个个带他进入不会的领域，细胞生物学、生物化学、分子遗传学，每一次他起步时都几乎一窍不通。这比天才独行的故事可信得多。</p>
+<p>第二处信服是短时改功能、长时改结构这条线。证据从行为、电生理、显微镜计数到阻断和注射基因产物，层层咬合，后来在果蝇和小鼠身上又得到呼应。</p>
+<h3 class="marker">我存疑的地方</h3>
+<p>第一，从海兔到人的跨度被讲得比实际顺。缩鳃反射里的分子在小鼠海马里出现，只能说明部件通用。一个人回忆九岁生日，牵涉许多脑区怎样编码和重建画面，突触增强是必需的零件之一，离解释回忆还很远。他自己在末章也承认才到山脚下。</p>
+<p>第二，长时程增强等于记忆这件事，书中证据以相关和阻断为主。阻断某个基因同时伤到两者，说明它们有共同的依赖，还不能单凭这一点断定前者就是记忆本身。记忆痕迹是否确实存在某一组细胞里，需要更直接的操控，译者注提到后来的光遗传实验往前走了一步。</p>
+<p>第三，朊病毒样蛋白维持记忆在书里写得很兴奋，在当时主要是海兔里的发现和小鼠里的初步线索。它是一个有力的假说，读时要记着它比前面的血清素通路年轻得多。</p>
+<p>第四，精神分析那一章的期待偏乐观。认知疗法有对照试验支持是一回事，脑成像能告诉治疗师该给谁用哪种疗法又是另一回事。书里把后者放在将来时，读者也应该这样读。</p>
+<h3 class="marker">这本书缺什么、怎么读</h3>
+<p>叙述的中心一直是他本人和他的实验室。同事和学生的名字给得很周到，竞争对手和走错过的路相对少。把它当作一位亲历者的科学史最合适，想看完整的争论需要别处补。</p>
+<p>科学内容写于二〇〇六年前后，药物公司和精神疾病部分时间感最强。后浪这个中译本的脚注值得看，译者补了新进展，也订正了原书若干事实错误，包括作者记混的颁奖典礼细节。</p>
+<p>时间有限就读第一、二、四、十三至十五、十九、二十九章。对生物学完全陌生的读者，第五、六章和第十七章可以读慢一点或先跳过。想找记忆术和提高记性的办法，这本书帮不上多少忙。</p>
+<p>我从书里带走的一个实在结论很朴素。想记住一样东西，要分几次练，中间隔开，练的时候得在意它。这三条在书里各有实验撑着。另一个带走的东西是耐心，一个关于心智的问题，可以从一只蜗牛的鳃开始回答。</p>
+<p class="closing-quote">离开维也纳前，他站在旧居门口，看着阳光照在油漆剥落的木门上。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本篇依据后浪电子版中译本写成，正文各章通读，术语表、注释及参考文献、致谢与译名表未逐条细读。</p><p>2. 引文逐条与该电子版核对，电子版分页与纸本不同，故不标页码。</p><p>3. 书中科学结论反映作者写作时的认识，译者注补充的后续进展依注文转述，未另行查证原论文。</p><p>4. 三处“梆梆梆”的呼应、细胞记忆与公共记忆的对照是解读者的读法，作者没有明说。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《追寻记忆的痕迹》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E8%BF%BD%E5%AF%BB%E8%AE%B0%E5%BF%86%E7%9A%84%E7%97%95%E8%BF%B9#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
