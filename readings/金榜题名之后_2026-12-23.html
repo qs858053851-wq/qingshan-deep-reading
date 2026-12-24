@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>金榜题名之后 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E9%87%91%E6%A6%9C%E9%A2%98%E5%90%8D%E4%B9%8B%E5%90%8E#catalogue" title="把《金榜题名之后》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">金榜题名之后</div><p class="cover-sub">两所名校几十个毕业生的故事，问寒门学子考上之后为什么还是吃亏</p></div>
+<div class="cover-meta"><p><strong>著者</strong>郑雅君</p><p><strong>译本</strong>上海三联书店 2023年1月 · 副题“大学生出路分化之谜”</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">作者在京沪两所顶尖大学访谈临近毕业的学生，追问一件事，同一张录取通知书，为什么到了毕业时换来的东西差这么多。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　名校像一座迷宫，出口是出国、读研和求职。熟悉规则的学生入校就找方向，用成绩和实习换出口的入场券。许多家境弱的学生照高中的办法用功，到毕业前才发现没有准备。少数人在大学里转了过来。</p></div>
+<div class="primer"><p><strong>读法</strong>　先读导论和第三章的几个故事，再读第五章的四类人。理论梳理较密的第二章可以后读。</p></div>
+<table class="cast"><tr><td>书中概念</td><td>一句白话</td></tr><tr><td>目标掌控模式</td><td>知道游戏规则，先定去向，再分配时间精力</td></tr><tr><td>直觉依赖模式</td><td>看不清规则，靠旧习惯和直觉过大学</td></tr><tr><td>文化工具箱</td><td>一个人做事时拿得出来的观念、知识和办法</td></tr><tr><td>习性</td><td>成长经历在身上养成的反应方式，自己未必察觉</td></tr><tr><td>文化障碍</td><td>大学默认人人都懂、有些学生偏偏不懂的东西</td></tr></table>
+<h3 class="marker">迷宫长什么样</h3>
+<p>书从一个念头开始怀疑，考上大学就解放了。作者认为名校录取通知只是一张游戏入场券。扩招以后毕业生多了，文凭的交换价值缩水，工作要自己找，出国和考研的竞争都在加码。</p>
+<p>大学里面又是另一套逻辑。讲座、社团、党团活动、科创比赛热闹非凡，多数和就业没有直接关系，评优看的是学业和表现。成为好学生和找到好工作，要按两套规则打。</p>
+<p>迷宫尽头有几个出口。出国要绩点、外语和推荐信，直研主要看成绩排名，求职看实习和表达，进体制看党员身份和学生干部经历。几条路要的东西不同，通常大三上学期甚至更早就得选好。</p>
+<p>作者把自己放进研究里。她来自西部单亲家庭，进名校时没坐过地铁。访谈分两个阶段，前后共六十二名毕业班学生，两所学校用化名北方大学和南方大学，人名全部化名。</p>
+<p>校园生活的丰富还会遮住出口。一个新生忙着上课、听讲座、进社团，每件事都有意义，很容易到快毕业时才想起还要找出路。书中说，对不同出身的人，这座迷宫的神秘程度并不一样。有人清楚里面的布局，有人只能靠道听途说。</p>
+<p>第二章交代研究方法。她把大学过程分成三段，家里带来的资源怎样变成优劣势，在校投入怎样积累筹码，价值观怎样影响方向。访谈是长时间的半开放交谈，平均三小时左右，出路没定的人还要追踪到定下来。</p>
+<p>大学给求职的帮助也有限。学校衡量好学生的尺子和雇主衡量人的尺子差得远，号召里讲得多的是到祖国需要的地方去。作者认为这套安排本身有道理，只是它默认学生自己知道怎样把校园里的东西换成前途。</p>
+<h3 class="marker">两种上大学的办法</h3>
+<p>数学系的经纬硕士毕业前手握多家投行和券商的邀请。他选交易员岗位，理由是这份工作能让他变成一个更有趣的人。工科的泽斌被调剂到不喜欢的专业，低年级就去企业实习，放弃保研，进了一家游戏公司做营销。</p>
+<p>泽斌的话很直接，上大学要紧的是认清自己想成为什么样的人，完全靠学校决定前途等于自找麻烦。他绩点一直靠前，却说靠的是考前突击和会选课。</p>
+<p>北方大学的禹海高考全省前二十，父亲在矿上。大一给自己定的目标是成绩排在百分之三十到四十，直到大三才发现别人早已开始准备。他说那些同学和自己不一样，<span class="anchor">他们是在认清了整个现实之后依旧选择好好学习</span>。</p>
+<p>来自湖南乡下的冰倩以为大学可以跟着兴趣走，拿到B+很开心。大三才知道绩点决定保研和出国，考研差几分落榜，只好延毕。她一遍遍说自己当时好傻。</p>
+<p>牛铭来自湖南农村，高考成绩足以任选专业。他凭名字报了社会科学实验班，后来发现那正是阅读量要求很高、自己短板全露出来的地方。同样天分出众的人，进了同一所学校，第一步就走得不一样。</p>
+<p>作者据此分出两种理想类型。前一种了解规则，能围绕目标调配精力；后一种在陌生场域里找不到位置，只能沿用高中那套勤恳办法。她强调两者是连续统的两端，现实里的人常常两样都沾。</p>
+<h3 class="marker">家境从哪里进来</h3>
+<p>差别在高中就埋下了。经纬们读的大城市名校课程丰富、节奏从容，学生有余地想自己要什么。鹏程、大成们在县城中学或市里重点从早学到晚，成绩本身就是目的，也是给辛苦陪读的母亲争气。</p>
+<p>父母的角色也不同。多数学生说父母不大替他们做决定。优势家庭的父母是有意放手，同时把各条路的后果讲清楚。没上过大学的父母放手是因为给不出建议，孩子考上重点高中已经超出他们的想象。</p>
+<p>鹏程高中三年夜里躲在宿舍厕所里刷题。牛铭拼到生过一场大病，母亲搬到市里陪读。问他为什么那么拼，他愣住了，好像好好学习本来不需要理由。城市名校的学生则爱说成绩差不多就行，晓刚在衣柜里打手电看法律书。</p>
+<p>选专业时两边就分开了。大成选金融是因为最难进，要给母亲争气。经纬听老师说数学以后好转行。建筑师彦超的父母看重专业壁垒。到了大学，熟门熟路的人很快适应，从偏远农村来的昌盛则一度整天躺在床上，不敢和人说话。</p>
+<p>不适应分两种来源。一种是钱和见识的差距，网购、选课系统、高架路都是头一回。另一种是找不到自己的位置。昌盛说感觉差距大到努力也赶不上，甚至害怕别人看他的眼神。家境好的学生也抱怨宿舍和系风，可他们把毛病归给学校，很少归给自己。</p>
+<p>梓桐刚来时小心翼翼刷绩点，牛铭则觉得看了这么多年成绩，该放一放了。两个方向都来自同一处，谁也没告诉他们绩点在哪几道门上有用。</p>
+<h3 class="marker">时间和精力花在哪里</h3>
+<p>成绩上，目标掌控者把绩点当工具。泽斌照着校园里流传的选课攻略省力气，把时间换给实习。想读博的海文则很早进课题组。直觉依赖者常常两头落空，有人进校以为成绩不重要了，有人把成绩当成全部自信。</p>
+<p>初晓读力学，亲戚告诉他大学成绩没那么要紧，他第一学期选了二十多个学分，什么都想试，大三保研时才发现绩点不够。高翔则两年只怕挂科，连参与竞争的劲头也磨没了。</p>
+<p>他们知道刷分的窍门以后，往往不肯用。禹海说那不是正经道路，宁可凭硬实力。作者把这看作两类人之间的道德边界，一边认为有目标是对自己负责，另一边觉得太功利。</p>
+<p>更大的差距在课堂外。经纬靠和不同背景的人交谈发现自己擅长说服，创业失败后转向金融。冰倩竞选班委落选、社团面试屡屡受挫，后来才知道很多技能是进去以后才有人教的，她说<span class="anchor">从来没有人告诉过我这些</span>。</p>
+<p>钦凯已有年薪超过二十五万的机会仍留校读研，想多认识有意思的人。他说面试一半看条件，一半看自我呈现，仪态和谈吐都算。这些东西课堂上没有，多半是在社交里磨出来的。</p>
+<p>也有人中途转了过来。梓桐跟着导师做古典文献项目，读博的念头从那里长出来。高程在学生会里看到优秀学长去基层，决定当选调生，放弃了年薪二十万的工作邀请，并为此转了读研方向。初晓碰壁后转向医疗器械，先做间隔年补经历，再出国读硕士。鹏程听了辅导员的话从大三开始连续实习，拿到了最想去的公司。书中说大约半数直觉依赖者在高年级或读研后至少部分完成了这种转变。</p>
+<p>作者提醒，转变靠的主要是社会性投入。学生在项目、社团和实习里接触到另一种活法，先有了想去的地方，再学怎样去。学业投入好比初赛，课外投入更接近决定胜负的那一轮。</p>
+<h3 class="marker">为什么而工作</h3>
+<p>第五章换了一个角度，问学生怎样给工作找意义，分析用了七十份访谈。第一种是养家和挣地位，最常见。第二种是家国与社会价值，主要从学校教育里来。第三种是个人趣味和自我表达，把钱换成旅行、爱好和自由。</p>
+<p>养家的图式里有父母的影子。美华母亲去世、姐姐辍学供她，她想当公务员，好照顾家里。个人趣味的图式最让长辈陌生，钦凯花在养鱼上的钱够买一辆车，他要的是既有钱又有趣的工作。</p>
+<p>三种说法常在一个人身上打架。有人回家乡当选调生，兼顾父母和理想。有人先进大公司还房贷，打算攒够钱去看世界。也有人先糊里糊涂地直博，再补一个为社会做研究的理由。</p>
+<p>作者把行动力和信念两条轴交叉，分出四类人。自主驱动者有目标也有办法。机会主义者办法很多，目标只是待遇。价值归顺者原本不懂规则，接受了学校倡导的价值，走上选调和学术。迷失无从者两样都缺，处境最被动。</p>
+<p>四类人的说法很鲜活。思同放弃父母期望的教职去创业。国凡读过新闻，实习后抛掉理想转金融，说谁给的骨头肉多就给谁干活。寒梅想出国又怕拖累家里，每个念头都有另一个念头反对，延毕后才去求职。</p>
+<p>益民从国家级贫困县考来，半夜偷偷哭过，靠扶贫调研和支教找回状态，后来当了选调生。作者看到，学校和体制给认同它的学生铺了一条路，薪水未必高，声望和前景并不差。</p>
+<h3 class="marker">余下的话</h3>
+<p>第五章末尾给寒门学子几条建议，知道困境有社会根源，不必自责；对看不惯的做法先想清楚再拒绝；走出老乡圈子，主动找老师；写下自己的成长故事，把过去和现在接起来。她同时说，消除障碍绝不是学生一个人的责任。</p>
+<p>第六章把障碍分成两层。文化脱嵌是初来时的格格不入，不会网上选课，接不住同学的玩笑，多半一两个学期缓解。文化迷失更深，不知道自己是谁、想要什么，有人到毕业也没走出来。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">全书追问的是，考试赢了的人，为什么还会输在没人考过的科目上。</p>
+<p>常见的解释有两种。一种算能力和投资，觉得学生衡量过成本收益，选了对自己最划算的路。一种讲阶层再生产，认为家庭出身早把结果定了。作者两样都觉得不够，要去听当事人怎么想、怎么过日子。</p>
+<p>她原本的假设是每个人都有意图地选择去向。访谈推翻了这个假设。很多人没有做过选择，他们在截止日期前抓住一个够得着的机会，事后再补一个理由。问题出在还没意识到这里有得选。</p>
+<p>书里还给了一个具体的对照。机会主义者泽斌把绩点控制在够用的地方，大四之初就拿到几家跨国公司的录用函。牛铭在同样的年级只能考虑保研，因为简历上没有别的东西。两人差的主要是什么时候开始想下一步。</p>
+<p>追问这件事有现实分量。重点大学这些年招进越来越多农村和贫困地区的学生，专项计划招来的人在学业和发展上仍有明显差距。门打开了，进门以后的事没人接着管。</p>
+<p>这使得勤奋不再能解释一切。禹海、牛铭都很用功。牛铭崇尚自由探索，几乎不出校门，简历空白，最后自称稀里糊涂就直博了。用功在高中是一条直路，到大学以后方向成了另一门功课，而这门课没有开设。</p>
+<p>她在第二章把这条思路交代得很清楚。教育研究常把大学当黑箱，进去时记一次家庭背景，出来时记一次收入，中间发生了什么没人看。她要打开的正是中间这四年，看一个学生怎样一天天变成毕业时的那个人。</p>
+<p>差距还会被时间放大。实习要连着做，出国要提前一两年备考，晚知道的人补不上。禹海说晚别人一两年的认识，<span class="anchor">晚一两年就差别很大</span>。</p>
+<p>作者借布迪厄说明这种无形的东西。习性是过去经历给人的手感。城市中产子女的手感和名校的规矩相合，进门就自在。农村孩子的手感来自应试环境，越忠实地照着做，越可能错过窗口。这是一种读法上的提醒，老实本身没有错，错位才让它吃亏。</p>
+<p>这套解释里有一层容易被忽略的转折。同一种习惯，在高中是优势，到大学成了负担。父母省吃俭用教给孩子的踏实、不走捷径、凡事自己扛，都是好品质。书里没有要人丢掉它们，只是让人看清它们管不到的地方。</p>
+<p>她又不肯停在宿命上。大学能改变人，梓桐、高程都在里面换了活法。书名问的是分化怎样发生，既然发生在大学过程里，过程就有插手的余地。辅导员一句话、一个项目、一次基层调研，都可能是转弯处。</p>
+<p>她引了布迪厄那句话，勿惋惜、勿嘲笑、勿憎恶，唯求理解。写机会主义者的狗和骨头之说，写迷失者的犹豫，她都照原话记下，不急着劝人。先弄懂每个人为什么觉得自己那样做是对的，才谈得上帮忙。</p>
+<p>意义在她的解释里占很重的分量。有办法而没有信念，会变成机会主义者；有信念而缺办法，仍可能靠组织的支持走出一条路。大成从金融转读社科，浩凡放弃高一倍的薪水去航天部门，只算钱就解释不了。</p>
+<p>她还提醒，理性本身也分得不匀。会为目标挑手段的本事，是在宽松的环境和有经验的父母身边练出来的。用工具人的假设去看所有学生，就会把没有条件算计的人当成算错了账的人。</p>
+<p>作者同时声明不给两种模式排高下。直觉依赖者的散漫和自由探索，也许带来别的成长，只是毕业时看不见。要责问的是大学这个场所，它看上去对所有人一样，评判标准却偏向早就熟悉它的人。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处细读，冰倩的一次面试，禹海和室友之间的话，一位学妹讲到的出息。</p>
+<h3 class="marker">那个公众号问题</h3>
+<p>冰倩大一想当小记者。学姐问她，成了这里的新人，会不会关注我们的公众号。她说应该不会，当时还觉得自己挺有个性。现在想起来，人家招记者，你说不关注人家的公众号，她笑自己傻。</p>
+<p>这个场面很小。学姐的问题听上去是闲聊，实际在考态度。熟悉面试的人知道答案不在事实上，在于让对方觉得你愿意加入。冰倩老老实实回答了字面问题，于是落选，而且很久都不知道为什么。</p>
+<p>落选之后她得出的结论是自己不行。她不会做海报、不会剪辑，听见这些词就害怕，后来干脆不去了，缩回几个老乡的圈子。一次没听懂的提问，两年里长成了对自己的判决。</p>
+<p>冰倩后来说，很多人进社团以前也不会那些软件，是进去以后有人手把手教。她把门槛想成了自己必须先具备的本事。外人看得见的是她不积极，看不见的是她以为不会就没资格进去。</p>
+<p>这就是书里说的文化障碍。没有一条规定写着要怎样回答，也没有人故意刁难她。门开着，进门的暗号却要靠别处学来。到大三她自学修图和写稿，拿到交流机会，别人已经在准备毕业了。</p>
+<p>再往前看，冰倩是留守儿童，由祖父母带大，家里第一个上大学。面试这种场合，她此前大概没有多少机会见人怎样应对。把这一层放进来，那句应该不会就很难怪她了。</p>
+<h3 class="marker">说不到一起去的寝室</h3>
+<p>禹海说大学里没和同学真正深交。本科寝室四个人，北京室友整天玩，黑龙江室友成绩和他差不多，却很知道自己要什么。聊着聊着总觉得看法不一样，话题就深不下去。</p>
+<p>问到老师，他说挺好，只是有距离。困扰从不找他们谈，先自己解决。作者问，问别人不是更快吗，他答依靠会有不安全感，不习惯对外面的人和事倾注感情。</p>
+<p>读者容易先觉得这是性格内向。作者把它和另一位同学的观察并排放，北方大学私下里老师学长人人都在劝你想清楚要什么。禹海以为身边没人准备，其实消息一直在流动，只是没有流到他这里。</p>
+<p>他自己也知道有那么一两个追求接近的人，可除了学业和事业，彼此不谈别的。大学里能给他信息的关系，需要先投入感情才建立得起来，而他恰好把投入看作风险。</p>
+<p>这一段最让人难过的是他讲得很通顺，像早已想过很多遍。独立解决问题是他从矿区一路考出来的本事。同一种本事到了这里，挡住了他本可以问到的那句话。</p>
+<h3 class="marker">到底是什么样的出息</h3>
+<p>后记里，作者记下一位大四学妹含泪的话。从小奶奶一直说要好好念书、要有出息，可是真上了好大学，一个入学前连电脑都不会玩的人，不知道这个出息到底是什么样的出息。</p>
+<p>奶奶的话在村里够用。它指了方向，念书，然后会好。到了大学门口方向用完了，后面的地图奶奶没有，学校也默认学生自带。她照着这句话走到尽头，发现前面是岔路。</p>
+<p>作者对这句话特别有体会。她自己开学第一个月常常落泪，看着同学个个从容，觉得自己不配站在他们中间。向母亲保证好好学的时候，她同样不知道要学什么、学了做什么。</p>
+<p>作者说她因此明白，这样的学生等的是支持，旁人高高在上地下结论帮不了他们。原稿那时偏向批判和再生产，她回去补做访谈，加上意义感和转变的部分。这一滴眼泪改了全书的走向。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这本书把一件人人感觉得到的事讲清楚了，它的样本和分类需要留几分余地。</p>
+<p>我最信服的是它把上大学的本事拆成了看得见的动作，何时看绩点、何时找实习、敢不敢问老师。读者能拿自己对照，老师也能从中找到插手的地方。大段访谈原话让人听得见当事人的逻辑，连用选课攻略和拒绝它的人都各有道理。</p>
+<p>样本要看清。两所学校都在最顶端，第一阶段只访男生，并限定成绩在前一半，第二阶段才补进女生和弱势学生。作者在后记承认有些个案没有跟踪，性别和学校之间的比较没做。它描出机制，不能告诉我们每类人有多少。</p>
+<p>分类也有松动处。模式是从事后回忆里归纳的，出路不顺的人容易把过去讲成懵懂，顺利的人容易讲成早有规划。用目标清楚与否解释出路，又用出路反过来认定目标，两头要小心。家里的钱和关系，在某些故事里可能比意识更要紧。</p>
+<p>价值归顺这一类最值得推敲。作者看到选调生和学术道路让寒门学生翻了身，也说不评判价值。可这条路依赖体制岗位的供给，名额和待遇一变，结论就要重估。书里的访谈做于2015到2018年，之后的就业环境已经不同。</p>
+<p>书里对优势学生的描写也偏顺。经纬挂过科、创业失败，靠家底和表达能力翻了回来，这类缓冲本身值得单独写。失败以后有几次重来的机会，可能比目标定得早晚更能分出家境。</p>
+<p>建议部分偏轻。认清处境、拓宽圈子、找老师，都要求当事人先有余力和胆量，而最需要帮助的人恰恰缺这两样。低年级就开生涯辅导、把暗规则写成明文，这类校方的做法，书里点到了，没有展开。</p>
+<p>读的时候第三、四、五章最好看，第二章的文献梳理可以跳过再回来。章节和附表有少许前后不一，例如益民的籍贯在两处说法不同。高中生家长、大学新生和辅导员读它收益最大。</p>
+<p>如果家里有孩子刚进大学，可以做一件很小的事。学期中问一句，毕业时想走哪个门，那个门现在要什么。答不上来也不要紧，一起去找一个走过那条路的人聊一次。</p>
+<p class="closing-quote">录取通知是入场券，里面的路要有人指。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 内容与引文依据郑雅君《金榜题名之后》，上海三联书店2023年1月版全书；受访者与两所学校均为作者所用化名。</p><p>2. 访谈引语按书中所载转引，属当事人回忆与自述。</p><p>3. 书中个别受访者的背景信息前后略有出入，本文按引述处原文处理。</p><p>4. 第四部分对样本和方法的评价为本文判断，作者在后记中自述的局限已注明。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《金榜题名之后》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E9%87%91%E6%A6%9C%E9%A2%98%E5%90%8D%E4%B9%8B%E5%90%8E#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
