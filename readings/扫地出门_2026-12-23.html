@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>扫地出门 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%89%AB%E5%9C%B0%E5%87%BA%E9%97%A8#catalogue" title="把《扫地出门》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">扫地出门</div><p class="cover-sub">一位社会学家住进美国城市最穷的两处街区，看房租怎样把人一次次赶出家门</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[美]马修·德斯蒙德</p><p><strong>译本</strong>胡谆、郑焕升 译，广西师范大学出版社，2017年</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">全书写的是2008年到2009年的密尔沃基，一座衰落的工业城市。作者跟着八个租房家庭和两位房东生活，记下房租怎样收上来、人怎样被赶出去、赶出去以后又掉到哪里。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　社会学家德斯蒙德住进密尔沃基的拖车营和黑人旧城区，跟踪八个家庭。他们把收入大半交了房租，一欠租就被驱逐，丢掉家当、工作和孩子的学校，搬进更差的房子。房东照常赚钱。作者的结论是驱逐会制造贫穷，出路是让所有低收入家庭拿到租房补贴。</p></div>
+<div class="primer"><p><strong>读法</strong>　先读序曲和第一章认识两头的人，想看结论直接读终曲，想知道这些故事靠不靠得住读最后的研究回顾。</p></div>
+<table class="cast"><tr><td>人物</td><td>身份</td><td>在书里的遭遇</td></tr><tr><td>阿琳</td><td>带两个儿子的单身母亲</td><td>因雪球和丧礼两度被逐，四处找房</td></tr><tr><td>谢伦娜</td><td>黑人房东，当过小学老师</td><td>在旧城区拥有几十个出租单位</td></tr><tr><td>托宾</td><td>白人房东</td><td>经营南端的拖车营</td></tr><tr><td>拉马尔</td><td>失去双腿的退伍军人</td><td>刷墙抵租，房子遭火灾</td></tr><tr><td>拉瑞恩</td><td>拖车营里的中年女人</td><td>被逐后寄住，花光食物券买龙虾</td></tr><tr><td>司科特</td><td>丢了执照的男护士</td><td>吸毒、被逐、后来重新站起</td></tr><tr><td>多琳一家</td><td>三代八口</td><td>住在堵塞漏水的公寓</td></tr><tr><td>克里斯特尔与瓦内塔</td><td>收容所里认识的两个年轻女人</td><td>合伙找房</td></tr></table>
+<h3 class="marker">一个雪球引出的搬家</h3>
+<p>序曲从2008年1月的大雪写起。阿琳十三岁的儿子乔里朝过路车扔雪球，车主追来踹坏了门，房东因此把母子三人赶走。他们住进收容所，又搬进一处没有自来水的房子，几周后房子被市政府封掉。下一处是毒贩聚集的公寓。</p>
+<p>辗转到第十三街时，房租每月550美元，阿琳的社会福利补助是628美元，光房租就占了八成八。她申请过公共住房，前面排着三千五百多个家庭，名单四年没有动过。符合租房补贴条件的家庭，每四户里有三户什么都拿不到。</p>
+<p>房东谢伦娜是另一头的人。她做过八年小学教师，后来靠房子增值贷款买进出租房，专做贫穷黑人的生意。她开着红色跑车，丈夫昆汀给她当物业经理。她会给房客送食品，也会在房客母亲打电话向市政府告状后，当晚送上五天驱逐通知。</p>
+<p>十三街的经历很能说明这种关系。阿琳自己动手刷墙，擦地下室捡来的盘子，给两个儿子铺好床垫，想把这里弄成家。谢伦娜也给过她方便，丧事之后约定分三个月补欠款。可是每月应付的650美元已经超过阿琳的全部补助，这个约定从一开始就兑现不了。</p>
+<p>作者在这里插进一段历史。大萧条时期驱逐很少见，邻居会聚起来阻拦。到了今天，有专门执行驱逐的队伍和专接驱逐业务的搬家公司。密尔沃基不到十万五千个租房家庭，每年约有一万六千人经法庭被驱逐。</p>
+<h3 class="marker">房租是怎样凑的</h3>
+<p>拉马尔五十一岁，当过海军，吸毒时在废屋里冻坏双脚，截了肢。他每月领628美元，扣掉房租只剩78美元。社会福利部门多发给他的钱又从下月扣回，房租就欠下了。他家里收拾得很整齐，附近的男孩天天来打牌，听他讲做人的道理。</p>
+<p>他为了抵租，拖着残腿清理发霉的地下室，干了一周，谢伦娜只算50美元。房东聚会上，谢伦娜和同行交换心得，讲怎样扣押欠租人的钱。她对朋友抱怨拉马尔少给的不过30美元，说自己在意的是原则。</p>
+<p>他又带着一群少年粉刷帕特里斯搬走后的空房，还自己掏材料铺了浴室地板。验收时墙上有漏补的坑，谢伦娜一分钱也不认。他拆下假肢趴在地上补刷食物储藏室，邻居家的小男孩在旁边递抹布。男孩替他抱不平，他说社会就是能压榨多少压榨多少。</p>
+<p>城市南端是贫穷白人的拖车营，业主是七十一岁的托宾。园区有一百三十一辆拖车，居民有捡废品的、兼两份工的、领救济的。2008年市议会因违规和治安问题考虑吊销他的执照。住户怕的是一件事，关了园区就得搬去黑人聚居的北区。</p>
+<p>拖车营保住了执照，条件是整顿。托宾回来第一件事就是清人。怀孕七个月的帕姆被要求交出刚到手的1200美元支票，钱收了，驱逐照办。租客排着队等空位，房东没有理由降租，也没有理由修房。</p>
+<p>拉瑞恩五十四岁，靠联邦救济金生活，房租占去收入的七成七。她挪了150美元去补燃气费，想洗一个热水澡。钱交了，燃气没有接回，房租又缺了一块。</p>
+<p>托宾经营的办法也值得看。他很少一欠租就赶人，多半当面谈，让人先付一部分，或者用打扫和修补抵账。肯找上门谈的男人往往能留下，躲着不见的女人更容易被赶。通融与否全看他的判断，欠得多的可能留下，欠得少的也可能走。</p>
+<h3 class="marker">鼠窝、病号和圣诞节</h3>
+<p>多琳一家八口挤在两居室里。下水道全堵了，孩子们用燃气炉烧水擦身，蟑螂四处爬。房东说房租没交清就不修。多琳自己掏150美元请人通管道，从房租里扣掉。她和女儿不敢叫房屋检查员，因为违约在先，检查员一来，她们反而会被赶走。</p>
+<p>作者借这一家说明，欠租的房客等于放弃了法律保护。条件最差的房子，恰恰给谢伦娜带来最高的回报。两居室在全城的月租相差很小，穷人即使愿意住得更差，也省不下多少钱。</p>
+<p>司科特原是护士，腰伤后迷上止痛药，偷用病人的贴剂，丢了执照。他搬进拖车营照顾瘫痪的泰迪，在这里第一次把海洛因打进血管。房东培训课上，讲师带着几十个房东齐声高喊“这是我的房子”。筛选房客时，有驱逐记录和前科的人一律挡在门外，他们只能挤进来者不拒的地方。</p>
+<p>在他周围，毒品和药片随处可得，止痛药瘾、吊销执照、收容所、拖车营，每一步都让下一步更难回头。作者没有把毒瘾归给贫穷，司科特染瘾时收入很高。他让读者看的是，跌下来以后住在哪里，很大程度决定了还爬不爬得起来。</p>
+<p>阿琳的好姐妹去世，她拿出一半支票帮着办丧事，房租欠到870美元。2008年圣诞节前两天，她走进密尔沃基的驱逐法庭。约七成租户根本不出庭，缺席就自动判输。出庭的人里黑人占四分之三，其中多数是女性。</p>
+<p>法院判了以后，谢伦娜开车送她回家，一路抱怨房客把屋子弄脏、蟑螂和老鼠都是房客带来的。阿琳听着，看窗外落雪的灯柱和教堂尖塔。她记得自己常去那家教会领礼物篮，一直希望有一天能当发礼物的人。</p>
+<h3 class="marker">被赶出去之后</h3>
+<p>第二部分从搬家公司写起。老鹰搬家公司的工人跟着治安官挨户敲门，把东西搬上车存进仓库，或者堆在路边。有一户里住着几个孩子，母亲两个多月前就死了，工人照样清空。存进仓库的东西，大约七成最后被处理掉。</p>
+<p>搬家工人见惯了各种场面。房客脸上会出现一种神情，是忽然明白今晚没有地方睡的神情。有个拉丁裔母亲被次级贷款拖垮，房子遭查封，她打着电话在屋里乱转，孩子们帮着往外搬东西。作者顺带交代，房市崩盘那几年，黑人和拉丁裔家庭的财富缩水远比白人严重。</p>
+<p>拉瑞恩向妹妹、教会、各种机构求助。弟弟鲁宾终于带钱赶来，托宾拒收，几小时后搬家车开进园区。她家里的东西进了仓库，她搬进哥哥又脏又乱的拖车。</p>
+<p>拉马尔刷完一整套旧房想抵260美元，谢伦娜转头就让一个酒鬼以几十美元收尾。街上有大把肯做零工的人，房客的劳力因此很不值钱。</p>
+<p>谢伦娜从牙买加度假回来，一边催租，一边买进法拍房。房市崩盘后房价很低，租金没有跟着降。她估计自己身价约两百万美元，每月净赚一万美元左右。她自己总结说“贫民窟是个好地方。那儿是我的金母鸡。”</p>
+<p>她还向持联邦租房券的房客多收钱。官方按整个都会区划定租金上限，富裕郊区把上限抬高了，房东在旧城区也能照上限开价。作者算过，仅密尔沃基一年就因此多花掉三百六十万美元税款，这笔钱本可以多帮几百户人家。</p>
+<p>阿琳被逐当天，新房客克里斯特尔来看房，让母子三人暂时留下。克里斯特尔十八岁，在寄养系统里换过二十几个地方。两个陌生人就这样合住，为食物和小事吵闹，又彼此讲起童年受过的伤害。</p>
+<p>同一时期，拉瑞恩那边的账目也在往下掉。食物券因为搬家误了面谈被停掉，弟弟、妹妹和牧师各有各的理由。仓库按月收保管费，她付进去的钱很快超过一个月房租。亲人愿意帮到哪里都有限度，这一点对黑人家庭和白人家庭一样。</p>
+<p>拖车营这边，房客并不团结。大家多半认为被赶走的人是咎由自取。托宾请来的物业公司接手后，米特斯夫人花五小时打扫一辆废拖车，拿到20美元。清出的车很快又租出去，房东几乎没花成本。</p>
+<h3 class="marker">报警、火灾和法规</h3>
+<p>楼上男人打女友时，克里斯特尔连打911。密尔沃基有条妨害行为条例，一处房产三十天内三次报警，房东就要受罚。警方要房东拿出整改办法，房东最省事的办法就是赶走报警的人。遭家暴的女人因此要在挨打和丢掉住处之间选。</p>
+<p>作者查了密尔沃基两年的妨害告发单。黑人社区里符合条件的房产，收到告发单的比例远高于白人社区。家庭暴力是主要事由之一，超过八成的案例里房东的回应是赶走房客或发出威胁。警察局接受这些方案时用的是同一句套话。</p>
+<p>谢伦娜把火气撒到阿琳身上。阿琳找了二十几处房子没有结果，最后和克里斯特尔闹翻，离开第十三街。</p>
+<p>二月的一个晚上，谢伦娜和昆汀在赌场，接到电话说房子起火。邻居卡玛拉和德文正在楼下拉马尔家打牌，八个月大的女儿死在楼上。没有人听到烟雾警报器响。</p>
+<p>第二天火场调查员告诉谢伦娜她没有责任。她随即问，当月刚收的租金要不要退，对方说不用。她打算拿保险金再买房子。</p>
+<h3 class="marker">后来的路</h3>
+<p>第三部分里阿琳在零下的天气找房。一个房东收下她，几小时后又租给了别人。她带着孩子住进收容所，再出来继续打电话，被各种理由拒绝了几十次。她学会对不同房东讲不同的身世，把孩子数目往少里说。</p>
+<p>临搬走前，她和克里斯特尔在雪地里互扔东西，两个来月的交情就此翻脸。几天后她带着两个儿子回来取鞋，发现猫还在门口抓门。贾法瑞把从克里斯特尔那里偷来的耳环递给母亲，她说这样不对，还是先戴上了。</p>
+<p>帕姆和奈德有前科、有驱逐记录、有五个女儿，可他们是白人，几周内就租到了像样的房子。奈德说自己只有单身一人，还能租得更容易。瓦内塔和克里斯特尔看了几十处房子，碰到歧视，被物业公司以记录不良拒绝。</p>
+<p>帕姆一家原本靠奈德打零工过活，拖车营被赶后借住朋友家，临产前几天还在找房。奈德当着两个混血女儿的面骂黑人，帕姆心里难受，却觉得离不开他。作者把这家人写得很不舒服，读者看到他们受苦，同时看到他们身上的偏见。</p>
+<p>拉瑞恩刚恢复食物券，就用掉整月额度买龙虾尾和蟹脚。她后来又从毕可的拖车里被赶出来，公共住房也不收她，最后是一个只点头之交的老太太贝蒂让她过冬。</p>
+<p>瓦内塔的事最重。工时被砍、电要被断、驱逐通知已到手，她跟着男友和朋友抢了两个女人的钱包。她被判刑八十一个月，其中入监十五个月。克里斯特尔的救济金复审没过，走投无路时开始卖身。</p>
+<p>司科特戒过一次又复吸，后来靠母亲给的150美元进了美沙酮门诊，坚持下来，当上收容所的住房经理，搬进一套只需付三分之一收入的公寓。阿琳在第九十次尝试后租到房，孩子生病叫了救护车，房东怕房子被算作妨害，又让她走人。</p>
+<p>娜塔莎在这期间生下一个男孩，多琳一家仍住在水管堵塞的房子里。作者写他们越来越懒得打扫，孩子成绩下滑，人也越睡越多。帕特里斯说住在这里像栽进泥坑。糟糕的住处不只伤身体，也让人对自己失去指望。</p>
+<h3 class="marker">终曲和研究方法</h3>
+<p>全书末尾，阿琳又几次搬家、被抢、断电、和孩子分开再团聚。乔里说他想当木工，给母亲盖一间房子。多琳一家搬去了田纳西的小镇，大女儿考下同等学历，读起了社区学院的课。</p>
+<p>终曲从故事转到政策。作者算了一笔账，2008年联邦直接租房补贴不到402亿美元，业主享受的税收优惠有1710亿美元。他主张给所有低收入家庭发租房券，同时管住租金，再给房屋法庭上的房客配律师。</p>
+<p>他从家的意义讲起，孩子要有家才能结交长久的朋友，大人要安顿下来才顾得上邻居和选举。房屋法庭里九成房东有律师，九成房客没有。他提议像刑事案件那样给房客配公设律师，并举纽约南布朗克斯的试点，驳回了大部分驱逐申请，省下的收容所开支超过花费。</p>
+<p>最后一篇讲研究本身。作者住进拖车营，又和一位黑人保安合租在谢伦娜的房子里。他另外组织了大约一千一百户的租户问卷和驱逐法庭访查，分析了几十万条驱逐记录。故事里的个案背后有一套数据撑着。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书反复追问的是，住房在贫穷里起什么作用。通常的说法是穷了才会被赶走，作者要证明反过来也成立，被赶走会让人更穷。</p>
+<p>这个问题之所以要紧，是因为过去谈贫穷的人多半看就业、福利、家庭结构和监狱。作者在序曲里指出，破落社区的居民未必认识社工或老板，生命里却几乎都有一位房东。房租是他们最大的一笔开销，却很少有人细看这笔钱怎么收。</p>
+<p>他的对手是两种常见解释。一种归给结构，如工厂外迁和种族歧视；一种归给个人，如不上进、不成家。作者在研究回顾里说两种都不够，因为它们只盯着穷人。他要写的是穷人和从穷人身上赚钱的人之间的关系，驱逐正是两边相遇的地方。</p>
+<p>第一步是让读者看见算术。阿琳的房租占补助的八成八，拉瑞恩占七成七，拉马尔交完房租一天只剩两块多。在这样的比例下，一次丧事、一笔燃气费、一张扣款通知，都足以造成欠租。欠租在这里是常态，驱逐只是早晚。</p>
+<p>拉瑞恩和格伦的故事、阿琳的丧事支出，看上去像是个人的选择失误。作者没有回避这些，他写拉瑞恩乱买东西，写阿琳对福利面谈爽约。可是他让读者算一算，即便她们一分钱不乱花，剩下的余地也小到几乎不存在。</p>
+<p>第二步是看驱逐之后发生什么。家当丢在路边或者仓库里，孩子换学校，大人误工被辞，驱逐记录挂在公开的法院网站上二十年。下一个房东一查就拒收，人只能去更差的房子。作者把这叫作驱逐的后遗症，终曲里说它会改变人生方向。</p>
+<p>这一步在书里是一层层叠上去的。阿琳每搬一次都丢一些东西，第十三街的旧家里留下一只猫，最后那只猫被车轧死。乔里两年级里换了五所学校。读到后面，读者已经分不清她是因为穷才没有家，还是因为没有家才越来越穷。</p>
+<p>影响还会漫到整条街。多琳原先住了七年的街区认得她，她会管邻家孩子。被迫搬走以后，她在新地方只叫得出一个邻居的名字。一个肯出力守护社区的人就这样没了。作者据此说，驱逐率高的社区，第二年暴力犯罪也跟着上升。</p>
+<p>第三步是问钱去了哪里。有人付得起租金的一半就被赶走，有人靠收这种租金过上好日子。作者用了剥削这个词，并说它从贫穷辩论里被抹掉了很久。拖车营的托宾年入约四十四万七千美元，他的房客在最底层。</p>
+<p>作者对房东的写法值得注意。他没把谢伦娜写成恶人。她给阿琳送过食物，对着拉马尔为难过，也要自己付房贷、水费和欠税。作者在终曲里反问，换作我们当房东，会不会把租金减半。他要读者看的是一套让温情付出代价的结构。</p>
+<p>第四步是看制度站在哪一边。房屋法庭九成房东有律师，九成房客没有。妨害条例逼房东赶走报警的人。筛选系统把前科和驱逐记录集中到同一批街区。终曲里有一句话讲得直接，政府派人执行驱逐、登记记录、补贴房租上涨，市场背后一直有政府。</p>
+<p>种族和性别在这套结构里叠在一起。密尔沃基黑人女性占人口不到一成，却占被驱逐租户的三成。作者写道“黑人男性照例被关，黑人女性习惯被赶。”监狱和驱逐在两性身上各做了一半的事。</p>
+<p>孩子也在这套结构里吃亏。房东嫌孩子吵、怕铅中毒要自己出钱处理，宁可不租。驱逐法庭研究发现，带着孩子的房客被判驱逐的几率是别人的三倍。法律禁止歧视有孩子的家庭，帕姆和阿琳在电话里听到的仍是同一句不收小孩。</p>
+<p>帕姆和瓦内塔的对照是书里的一个关键证据。两边都有记录、有孩子、缺钱，帕姆一家是白人，很快找到房子；瓦内塔和克里斯特尔被一处处拒绝。作者没有在这里发议论，两条线并排放着就够了。</p>
+<p>第五步回到家是什么。作者相信家是人能当好父母、好工人、好公民的起点。司科特搬进公寓后开始添地毯和蜡烛，重新做起打算。瓦内塔一心要为孩子找一间有浴缸的房子。他据此主张居住应当是基本权利。</p>
+<p>最后要分清作者明说的和可以读出的。明说的是驱逐会致贫，出路在普及租房券和法律援助。读出来的还有一层，这是一种读法，穷人最缺的常常是容错的余地。书里几乎每一次下坠，都始于一件别人能扛过去的小事。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处细读，一处在法庭上，一处在饭桌上，一处是孩子说的一句话。它们在书里都很短，却把房租这笔账落到了具体的人身上。</p>
+<h3 class="marker">法庭上的一个字</h3>
+<p>第八章，阿琳在走廊等了两个小时，终于坐到特聘法官面前。她和谢伦娜并排，看上去像两个老朋友。法官头也没抬就问是不是欠了房租。</p>
+<p>“所以你没有按时交租吗？女士。”“是。”阿琳答道。下一段只有一句，<span class="anchor">才讲一个字，她这案子就已经输了。</span></p>
+<p>这一段的力量来自前面的铺垫。读者已经知道870美元是怎么欠的，里面有姐妹的丧葬、被扣减的补助和寄错地址的面谈通知。法庭只问一件事，钱交了没有。其他理由在这张桌子上没有位置。</p>
+<p>接下来的情节更细。法官两次想让谢伦娜撤掉驱逐记录，换阿琳主动搬走。阿琳听到有人替她算账，反而插话说自己并不是要挡房东的财路。她怕被当成占便宜的人，亲手推开了对自己有利的提议。</p>
+<p>法官的提议其实对谢伦娜也不吃亏。她可以扣下押金，实际只少收三百多美元，下一位房客能按时入住。谢伦娜拍着桌子拒绝，因为她要那份记在房客名下的欠款判决。这笔钱眼下收不到，将来阿琳有了工作或想贷款时，它还在那里。</p>
+<p>她随后想起破窗户和时灵时不灵的热水，说自己也有理由责怪房东，只是不愿意提。这就是她全部的辩护。作者没有解释她为什么这样做，读者能看出，长期站在下风的人连争取都觉得难为情。</p>
+<p>章末两个女人一起坐车回家，都头痛，一个因为赔偿被砍，一个因为整天没吃饭。下车时阿琳对房东说了句圣诞快乐。这句话没有一点讽刺，读起来却让人很难受。</p>
+<p>这一章是全书的枢纽。前七章交代钱是怎么欠下的，此后的章节写被赶走以后会怎样，中间隔着的就是几分钟的聆讯。程序上每一步都合法，法官甚至尽力帮忙。合法的程序照样把一个带两个孩子的母亲在一月初送上街。</p>
+<h3 class="marker">一顿龙虾</h3>
+<p>拉瑞恩每月的食物券是80美元。领到以后她买了龙虾尾、虾和蟹脚，一个人吃光，因为那天是她和格伦的纪念日。此后二十九天只能靠食物厨房，有时挨饿。</p>
+<p>亲戚和牧师都认为这正是她穷的原因。作者先把这种看法原样摆出来，再翻过来讲，<span class="anchor">拉瑞恩花钱如流水正是因为她穷。</span>她每月付完房租剩164美元，就算每月省下50美元，一年也只够付一个月房租。</p>
+<p>领联邦救济金还有存款上限，超过两千美元资格就可能被取消。攒钱在她那里既攒不出前途，还可能惹麻烦。她说把钱换成东西，东西就没人能抢走。作者紧接着提醒一句，她忘了搬家公司。</p>
+<p>拉瑞恩自己的话更有分量。她说穷人老吃一样的东西也会腻，还说就算像她这样的人，“我们也有资格用新的东西。”这顿饭是她在一个什么都由别人决定的生活里，自己决定的一件事。</p>
+<p>她还说过为了那顿龙虾，其他二十九天吃面条也甘愿。作者在旁边解释，从在贫穷里挣扎走到在贫穷里安稳，这段距离已经大得让人不敢指望。在这种处境下，人会去买一点眼前够得着的快乐，电视、首饰和一顿好饭都是这样。</p>
+<p>这一节最见作者的诚实。他没有把拉瑞恩写得节俭可敬，也没有替她认错。他写她借洁美的钱不还，写她在停燃气的通知面前发窘，读者得同时接受她的任性和她的处境。</p>
+<p>全书的问题在这里变得很尖。如果节俭换不来任何改变，要求穷人节俭就成了一句空话。读者可以不同意她买龙虾，却很难说出省下那80美元能把她带到哪里。</p>
+<h3 class="marker">孩子的话</h3>
+<p>瓦内塔宣判那天早晨，她给四岁的儿子换上红领衬衫和新鞋。孩子叉着腰站在晨光里说，<span class="anchor">小孩子不应该去法院，他们应该去托儿所或上学。</span>他的口气像在说一件天气上的怪事。</p>
+<p>瓦内塔问他，如果妈妈受罚应该怎么做。他答要像一家人一样照顾弟弟妹妹，听阿姨的话。一个四岁的孩子已经学会了接手。</p>
+<p>这条线在书里早有伏笔。四岁的他已经不肯牵母亲的手，也不爱在学前班唱歌，他觉得妈妈要操心的事太多了。瓦内塔则一心要在判决前给他买一双参加毕业典礼的新鞋，她知道在旧城区，后面的那些日子不一定等得到。</p>
+<p>法庭上，检察官承认她受教育的程度比多数被告好，有家庭支持，却主张犯了持枪抢劫就要坐牢。法官注意到，事发以后她的经济处境没有任何改善，甚至更糟。这个观察本来是同情她的理由，结果成了不能缓刑的理由。</p>
+<p>作者在宣判前写了一大段假设。如果她的班表没被砍，她可以租一间除过铅的公寓，读护士课程，办一场小教堂的婚礼。这段话用的全是细小的家常事物，写得越具体，判决落下时越沉。</p>
+<p>这里可以看到作者的笔法。他平时只记动作和对话，极少插话，到这一处却替法官、也替读者把账算了一遍。法院能处理的只有抢劫本身，导致抢劫的工时、电费和房租都在它职权之外。</p>
+<p>铐上手以后，母亲拉着孩子到玻璃前，让他快跟妈妈挥手。孩子木然地看着她。作者没有再写一个字的评论。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">我认为这本书最站得住的部分是诊断，最值得追问的部分是药方。</p>
+<p>诊断能说服人，靠的是两样东西叠在一起。一是长时间在场，拖车营四个月，旧城区住到第二年六月。二是数据兜底，问卷里每八个租户就有一个在近两年被迫搬过家，非正式驱逐占了近一半。个案负责让人看懂，数字负责说明这不是个别。</p>
+<p>写法上的选择也值得学。正文全用第三人称，作者把自己拿掉了。到结尾他才招认两处出过手，他就是借车给阿琳的那个朋友，也是借钱给瓦内塔买炉子的朋友，平时还常开车送人找房。这些帮助改变了多少结果，读者无法估计。</p>
+<p>项飙的导读赞赏这种写法，同时提醒一点我很认同。把家说成人格的根本，在人人急着买房的社会里，可能变成另一种压力。作者要的是住得稳的权利，并没有说人人必须拥有房产。读中译本时，这两件事最好分开。</p>
+<p>药方部分薄一些。租房券全民化的道理清楚，钱从哪里来也有估算。评论者戴维·阿德勒的疑问是，在房源紧张的城市，发券能做的事有限，而且这个方案听上去让中产和业主什么代价都不用付。</p>
+<p>这个疑问有分量。作者在书里写过业主税收优惠远超租房补贴，也写过郊区和旧城的隔离，可是终曲并没有要求读者放弃什么。全书的道德批判很重，落到政策上却格外温和。怎样让房东和邻里接受持券家庭，他只用了不长的篇幅。</p>
+<p>书里自己的材料也带来疑问。房东对持券房客多收钱，手续和验房要求让不少人干脆拒租。作者主张立法禁止拒收，并把租金上限定得更细，这两条都要和房东长期角力。读者看过谢伦娜钻规则的本事，很难相信这会顺利。</p>
+<p>另一个偏弱处是供给。作者认为盖房太慢太贵，所以主张发券。密尔沃基人口减少、房子不缺，这个判断在那里说得通。换到房子本身就不够的地方，只发券可能把租金推高。他自己也承认办法要因地制宜。</p>
+<p>对中国读者，直接照搬意义不大，两边的产权结构和租房市场差别很大。可以带走的是看问题的方法，先找到钱从谁手里到谁手里，再看一条规则在最弱的人身上怎样起作用。妨害条例原本为省警力，落地后却惩罚了报警的受害者。</p>
+<p>做房屋出租或民宿经营的人也能读出东西。谢伦娜和托宾的账算得很清楚，什么时候宽限、什么时候赶人，全看收得回钱的概率。这种经营逻辑在任何收租生意里都存在，能约束它的是合同和法律，房东的善心靠不住。</p>
+<p>读法上，序曲、第一章、第八章、第二十二章和终曲不能跳。拖车营几章节奏慢一些，可以快读。人物很多，建议一边看书前的人物关系表。想要政策论证的读者可能嫌故事太长，想读故事的人别错过最后那篇研究回顾。</p>
+<p>我的判断是，这是一部很扎实的作品。它让人以后听到某某交不起房租，不会只想到这个人不够勤快，还会问一句房租占了他收入的几成、赶走之后他能去哪里。</p>
+<p class="closing-quote">家是一个人开始计划明天的地方。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本篇依据广西师范大学出版社2017年中译本（胡谆、郑焕升译，项飙导读）的电子版写成，人名与数字从该版。</p><p>2. 书中房客和房东多为化名，引语与场景是作者的记录，本篇未另行核对英文原版和法庭档案。</p><p>3. 书中数据为2008年至2013年前后的情况，不代表美国现在的租房市场。</p><p>4. 第四部分提到的批评来自公开书评，作者是否回应过未查。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《扫地出门》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%89%AB%E5%9C%B0%E5%87%BA%E9%97%A8#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
