@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>精英的傲慢 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E7%B2%BE%E8%8B%B1%E7%9A%84%E5%82%B2%E6%85%A2#catalogue" title="把《精英的傲慢》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">精英的傲慢</div><p class="cover-sub">好的社会该如何定义成功</p></div>
+<div class="cover-meta"><p><strong>著者</strong>迈克尔·桑德尔</p><p><strong>译本</strong>曾纪茂译，中信出版社 2021年8月</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">凭本事吃饭听上去无可挑剔。桑德尔要问的是，一个真的凭本事分高下的社会，会把赢的人和输的人变成什么样。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　过去四十年，美国的主流政党用靠教育往上走的办法回应日益扩大的贫富差距。赢家相信成功全靠自己，输家被告知失败要怪自己，积下的屈辱推动了2016年的民粹浪潮。作者主张看清运气的分量，改革招生，恢复工作的尊严。</p></div>
+<div class="primer"><p><strong>读法</strong>　先读引言和第一章抓住问题，再读第五章的哲学辨析，第六、七章是办法。第二章的神学史较长，可以放在最后。</p></div>
+<table class="cast"><tr><td>概念</td><td>白话意思</td></tr><tr><td>优绩至上</td><td>按才能和努力分配收入与地位，谁赢了就算谁应得</td></tr><tr><td>阶层跃升的话语</td><td>政客反复说的那套话，只要努力并守规矩，人人都能往上走</td></tr><tr><td>文凭主义</td><td>按有没有大学学位给人分高下，并且不觉得这是偏见</td></tr><tr><td>贡献正义</td><td>人应当有机会为别人出力，并因此得到承认和尊重</td></tr><tr><td>分类机器</td><td>指高等教育越来越像筛选和排名的装置</td></tr></table>
+<h3 class="marker">一桩招生丑闻</h3>
+<p>2019年3月，美国联邦检察官起诉了一批富有的父母。升学顾问威廉·辛格收钱替人改考试答卷、贿赂大学教练，把不会踢球、不会划船的孩子塞进耶鲁和南加州大学。八年里他获利2500万美元。</p>
+<p>辛格把靠自己考进去叫前门，靠巨额捐款叫后门，他卖的作弊路线叫<span class="anchor">侧门</span>。舆论几乎一致谴责侧门。桑德尔指出，前门也早已被钱撑着，补课、招生顾问、击剑和帆船这类运动都要花钱，考试分数和家庭收入紧紧挂钩。</p>
+<p>更值得追问的是这些父母想买什么。若只为孩子衣食无忧，设一笔信托基金就够了。他们要的是名校录取带来的那层光环，让孩子和别人都相信，这个位置是自己挣来的。公众争论怎样让比赛更公平，很少有人问这场比赛本身有什么毛病。</p>
+<h3 class="marker">赢家与输家</h3>
+<p>2016年英国脱欧、特朗普当选，主流精英多半解释为排外，或者工人适应不了全球化。桑德尔认为两种诊断都漏了一层。四十年里经济增长的好处大多流向顶层，同时劳动者受到的尊重在下降，不满既关乎薪水，也关乎脸面。</p>
+<p>他把责任算到中左翼头上。里根和撒切尔相信市场是办法，接替他们的克林顿、布莱尔、施罗德接受了这个前提，只是把棱角磨软。奥巴马上任后救了银行，却没让银行负责。政治越来越像专家在调参数，普通人插不上话。</p>
+<p>应对不平等的标准答案是机会平等。可美国出身最底层五分之一的人里，只有很少能升到顶层，流动性还不如丹麦和加拿大。梯子的横档越拉越开，光劝人爬梯子解决不了问题。</p>
+<p>桑德尔再推进一步，就算比赛完全公平，这种想法仍然有害。他写道，<span class="anchor">精英阶层的傲慢</span>反映了成功者沉醉于自己的成功，“而不记得有助于他们成功的时机和好运”。反过来，输的人被告知没有借口可找。</p>
+<p>他认为傲慢在竞选场上看得最清楚。希拉里·克林顿2018年在孟买说，投票给她的地区占美国经济产出的三分之二，乐观而充满活力。一个曾经代表农民和工人的政党，落败后夸耀支持自己的是发达地区。</p>
+<p>特朗普懂得这股情绪。他宣布退出《巴黎气候协定》时，理由里最能打动支持者的一句是不让别国再嘲笑美国。作者区分两种抱怨，对不公正的抗议指向作弊的赢家，对羞辱的抗议还夹着自我怀疑，也许对方真的比我配得上。后一种更容易烧起来。</p>
+<p>技术官僚式的治理也让他不满。经济学家用GDP界定公共利益，国界的意义、工作的尊严、公民相互亏欠什么，这些本该辩论的问题被当成专业事务处理掉了。空出来的地方，往往由强硬的民族主义填上。</p>
+<h3 class="marker">从约伯到清教徒</h3>
+<p>第二章往回追这种念头的来历。《约伯记》里，约伯失去儿女，朋友们认定他一定犯了大罪。好人得福、恶人遭殃的想法非常古老，上帝在旋风中回答约伯时否定了它，下雨未必为了浇灌义人的田。</p>
+<p>基督教内部围绕能否靠行善得救争了上千年。路德和加尔文主张得救全凭恩典，与个人表现无关。可是信徒太想知道自己有没有被选中，只好拼命工作来寻找迹象。马克斯·韦伯描述过这个转变，勤劳从得救的标志慢慢变成得救的原因。</p>
+<p>上帝退场以后，这套逻辑留了下来。成功神学说财富和健康是上帝对信心的奖赏，有议员说生活健康的人理应少交保费。美国政客爱说国家“因践行善德而伟大”，还爱说自己站在历史正确的一边，都是把强弱胜负读成道德判决。</p>
+<h3 class="marker">一句口号的由来和失灵</h3>
+<p>第三章讲政治语言。在哈佛教书几十年，桑德尔发现从1990年代起，越来越多学生相信自己进哈佛全凭努力。他在厦门大学讲课时，也听到学生说有钱人赚了钱就是有功劳，理应活得更久。</p>
+<p>里根最早把个人上进当作政治主轴，此后两党接力。克林顿把福利和个人责任绑在一起，奥巴马把<span class="anchor">只要你努力，你就能成功</span>一类的话说了一百多次。帮助只给那些“并非由于自己的过错”陷入困境的人，暗含的意思是其余人活该。</p>
+<p>到2016年，这套话已经让许多人听着刺耳。特朗普几乎从不谈往上走，他直接谈赢家和输家。桑德尔引了一项调查，特朗普的支持者其实比反对者更认同社会大体公平、个人为自己的地位负责。他们恨的是精英居高临下的姿态，对优胜劣汰的规则本身倒是服气的。</p>
+<p>数字同样刺眼。多数美国人相信肯努力就能成功，比例远高于德国和法国。现实是1940年代出生的人九成收入超过父母，1980年代出生的只有一半。桑德尔发现他的学生很难接受美国的流动性低于许多国家，有人主张这种事最好别告诉公众。</p>
+<p>他认为口号的问题在于从希望滑成了事实。政治家说人人能凭本事出头，本意是许一个愿，听起来却像在祝贺已经出头的人。没能出头的人若把它当抱负，还能怪制度；若把它当现状，就只能怪自己。</p>
+<h3 class="marker">学历这条线</h3>
+<p>第四章从特朗普对自己大学成绩的遮掩说起，拜登、法官卡瓦诺也都急着证明自己学业出色。学历成了政治人物的护身符，也成了攻击别人的武器。</p>
+<p>政党把大学当作万能药，结果贬低了没上大学的人，他们占美国成年人约三分之二。社会心理学调查发现，受过高等教育的人对低学历者的偏见，比对穷人、胖人等群体更重，而且毫无愧意。连低学历者自己也接受了这种评价。桑德尔称文凭主义是最后一种还被容忍的偏见。</p>
+<p>代议机构随之变成有学位者的天下。美国国会几乎人人上过大学，英国工党里体力劳动者出身的议员从1979年的37%降到2015年的7%。他举1945年艾德礼政府作对照，内阁里有七人当过矿工，却建起了国民医疗服务体系。</p>
+<p>分裂也写在选票上。2016年没有大学文凭的白人约三分之二投给特朗普，英国脱欧公投里学历差异比收入差异更明显。左翼政党原来靠低学历劳动者支撑，如今越来越像高学历者的政党，法国经济学家皮凯蒂的研究发现美英法同时出现了这种逆转。</p>
+<p>高学历也不保证会治国。肯尼迪的精英班子把美国带进越南战争，奥巴马任用常春藤出身的经济顾问，救了华尔街却丢了民心。治理需要判断力和对普通人生活的体会，这两样考试测不出来。</p>
+<p>话语也变了。政策好坏被说成聪明还是愚蠢，仿佛只要信息充分，分歧就会消失。气候问题正好相反，受教育越多、懂科学越多的人，两党分歧越大。争的是价值和信任，专家替代不了公民讨论。</p>
+<h3 class="marker">两种自由主义都没拦住</h3>
+<p>第五章是全书的理论核心。桑德尔借社会学家迈克尔·扬1958年的反乌托邦作品说明，一个完全按才能排座次的社会会让赢家自满、输家无处可躲。扬创造了优绩制这个词，本意是示警。</p>
+<p>他让读者想象两个同样不平等的社会，一个按出身分贫富，一个按本事。多数人会说后者好。可如果你注定落在底层，封建时代的农奴至少可以认为领主只是命好，在按本事排座次的社会里，穷人很难不怀疑问题出在自己身上。</p>
+<p>即使起跑线拉齐，天分也靠运气。勒布朗·詹姆斯生在重视篮球的年代，掰手腕冠军没有这份幸运。努力当然重要，可同样苦练的人里，只有少数有那样的身体条件。</p>
+<p>哈耶克和罗尔斯一右一左，都否认市场收入是道德上的应得。哈耶克说收入只反映别人愿意为你的服务付多少钱，以此反对再分配。罗尔斯说天分分配带有偶然，赢家应当同处境最差的人分享，以此支持征税。</p>
+<p>可两条路都没能压住傲慢。哈耶克仍把市场价值当作对社会的贡献，富人照样可以自豪。经济学家弗兰克·奈特早就指出，满足需求本身谈不上高尚，要看满足的是什么需求。后来的运气平等主义只补偿倒霉的人，于是领救济者得先证明自己无能为力。</p>
+<h3 class="marker">大学成了分类机器</h3>
+<p>第六章回到哈佛。20世纪40年代，校长科南特想用SAT从各地公立学校挑出聪明孩子，打破新教上层子弟对名校的垄断。这是一场有理想的改革，女生、少数族裔和犹太人后来确实多了起来。</p>
+<p>结果却长出新的世袭。常春藤联盟等名校里，来自最富1%家庭的学生比来自后一半家庭的还多，从底层升到顶层的哈佛学生只有1.8%。作者打了个比方，“美国的高等教育就像一座大楼里的电梯，大多数人都是从顶层进入的。”</p>
+<p>赢家也付出代价。孩子的高中变成军备竞赛，富裕家庭青少年的抑郁、焦虑和药物滥用比例很高。进了哈佛还停不下来，四百多个社团里不少要层层筛选，学生形容为不断<span class="anchor">跳钢圈</span>。</p>
+<p>科南特本人没有想建立无阶级的财富分配，他要的只是每代人重新洗牌。他的追随者约翰·加德纳在1961年就承认，分类越有效，落选者的痛苦越难避免。耶鲁校长布鲁斯特也看到，按成绩录取反而让富家子弟更自豪。</p>
+<p>他的办法是让合格者抽签。先淘汰明显读不下来的人，再从两三万合格申请者里抽两千个。想照顾多样性，可以多给几张签。同时要给社区学院和职业培训投钱，2014到2015学年联邦帮人上大学花了1620亿美元，职业技术教育只有约11亿美元。</p>
+<h3 class="marker">工作的尊严</h3>
+<p>第七章看失败的一端。经济学家凯斯和迪顿发现，自杀、药物过量和酒精性肝病造成的“绝望而死”急剧增加，几乎集中在没有学士学位的人身上。仅靠贫穷解释不了这个趋势。</p>
+<p>这背后是长期的失落。大学毕业生对高中毕业生的收入优势从1979年的约四成扩大到2000年的约八成。在职的工薪阶层白人男性比例从1971年的93%降到2016年的80%。社会学家霍克希尔德在路易斯安那听到的故事是，人们觉得自己老实排队，却看着别人插到前面，还被精英骂作乡巴佬。</p>
+<p>发钱补偿输家的方案既没有认真执行，方向也偏了，它只把人看作消费者。桑德尔要的是让人作为生产者被需要。马丁·路德·金遇刺前对清洁工说，他们和医生一样重要，因为没有他们疾病就会蔓延。</p>
+<p>他列出两类做法。一是保守派学者奥伦·卡斯主张的工资补贴，让低薪岗位也能养家。二是调整税负，少向工资收税，多向消费、财富和投机交易收税。金融业拿走大量利润，流向新生产性企业的钱却很少，税制应当表明社会看重哪种活动。</p>
+<p>他认为这场争论会把人们带回一个老问题，经济活动为了什么。亚当·斯密和凯恩斯把消费当目的。从亚里士多德到黑格尔、涂尔干和天主教社会训导的另一路传统认为，工作是人参与共同生活、赢得承认的场合。</p>
+<p>结语讲棒球名将亨利·亚伦。他在种族隔离的南方用棍子打瓶盖练球，后来打破全垒打纪录。这个故事常被当作英才胜过不公的证明。桑德尔认为它首先说明那个逼人靠打出本垒打才能脱身的制度应当被鄙视。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">全书追问一件事，当一个社会越来越认真地按本事论成败，人和人之间还剩下什么可以彼此亏欠的东西。</p>
+<h3 class="marker">应得这两个字</h3>
+<p>我们习惯先问比赛是否公平，不公平就去修规则。桑德尔让读者多走一步，假设规则修好了，每个孩子起点相同，赢的人是否就配得上全部回报。他的回答是否定的，因为天分来自运气，社会恰好看重这种天分也来自运气。</p>
+<p>这一步要紧，在于应得二字会改变人对旁人的感情。如果我的收入全是挣来的，向我征税就像拿走我的东西，别人的困难也与我无关。如果其中有很大一份是侥幸，帮助别人就有了理由。</p>
+<h3 class="marker">同一个念头的三次出现</h3>
+<p>这个念头在书里出现了三次，面目各不相同。第一次在神学里，约伯的朋友把苦难当作罪证，清教徒把发达当作蒙恩的迹象。人很难长久地相信好事与自己无关，恩典总会被悄悄换算成功劳。</p>
+<p>第二次在政治话语里。开放、进步、教育机会这些词本来善意十足，奥巴马说这些话时也是在鼓励人。可同一句话从事实的角度听，就成了对落后者的裁决。桑德尔抓的正是这种从希望滑向判决的过程。</p>
+<p>第三次在大学里。科南特要打倒世袭特权，手段是测试和筛选。筛选越认真，选中的人越相信自己与众不同，没选中的人越难抬头。一场反特权的改革造出了更有底气的特权。</p>
+<p>三处合起来看，桑德尔要说的是，毛病出在这个理想内部。世袭社会不公正，可是贵族知道自己靠出身，农民也知道自己吃亏在出身。按本事排座次的社会拿走了输家最后这点安慰。这是一种读法，我认为也是全书最扎实的地方。</p>
+<p>这条线索还解释了书名里的暴政二字。暴政通常指一方压另一方，这里的压迫朝两个方向走。输家背着自卑，赢家背着停不下来的焦虑和害怕掉下去的恐惧。连制度的受益者也不自由，所以作者说改革对两边都有好处。</p>
+<h3 class="marker">他想换成什么</h3>
+<p>桑德尔没有主张取消考核。找水管工、找牙医当然要找合格的。他反对的是让考核结果决定一个人值多少尊重。</p>
+<p>替换的方向有两条。一条是承认偶然，在成功面前保持谦卑，招生抽签就是把这种承认写进制度。另一条是把公共利益理解为公民一起商量该珍视什么，市场价格不能代替这场商量。清洁工、护士、管道工的工作值多少，要在政治里争出来。</p>
+<p>两条路指向同一种人际感受，他在结语里写成一句老话，“若非上帝的恩典，或出生的偶然，抑或是命运的神秘，我也会遭受如此厄运。”这句话并不要求人信教，它要求人在看见落魄者时，把那个人当作可能的自己。</p>
+<p>只改分配而不改这种感受是不够的。向赢家多收税、给输家多发钱，可以照样居高临下。桑德尔因此在分配正义旁边加上贡献正义，前者问每人分到多少，后者问每人有没有机会给出点什么。</p>
+<p>为此他要的平等是一种生活境况上的广泛平等。没发财、没出名的人也能有体面的工作，有学习的机会，能和别人一起议事。他借用詹姆斯·亚当斯笔下的国会图书馆阅览室，富人穷人、将军列兵坐在同一间屋里读书。</p>
+<p>容易误读的地方是以为他在同情民粹。他明确说特朗普的经济政策多半不利于支持他的工人，也提到仇外和种族主义确实掺在其中。他要求的是认真对待怨恨的来源，不等于认可怨恨开出的药方。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处细读，一段假想的高管独白，一段想象中的工人心声，一张没有题目的试卷。</p>
+<h3 class="marker">一番很讲道理的话</h3>
+<p>第五章里，桑德尔让一位高管按罗尔斯的原则向低薪工人解释收入差距。这套原则要求天分带来的好处必须惠及处境最差的人，听上去是最不傲慢的辩护。高管开口便说，<span class="anchor">我并不比你更有价值</span>。</p>
+<p>他接着解释，高薪只是激励，好让能干的人多出力。自己的钱有一部分要缴税帮助对方。这些规则两人在不知道各自位置时本来都会同意。末了他说，“所以请不要怨恨我。我的特权让你过得比原先更好。让你感到难堪的不平等是为了你好。”</p>
+<p>每一句单看都成立，合起来却让人难以下咽。说话的人越是强调自己没有更高的价值，越要对方承认这个安排无可挑剔，对方连抱怨的理由也被收走了。</p>
+<p>写法的高明在于作者没有替工人回一句话，让独白自己暴露问题。分配上的公平解决了钱怎样分，没有解决谁被看得起。外科医生比看门人工资高即使有正当理由，敬意也会跟着工资流过去。全书从分配转向承认，就在这里。</p>
+<p>这段独白还有一层用处。罗尔斯和哈耶克都宣布收入与道德高下无关，这在哲学上可以成立，日常生活里人们却很难把两者分开。高管越是熟悉哲学，越能心安理得。作者借此说明，傲慢不需要有人明说自己优越。</p>
+<h3 class="marker">一个工人对自己说的话</h3>
+<p>桑德尔从扬的书里引了旧阶级社会中一个工人的心声。“我在这里，是个工人。为什么我是个工人？其他事情我都不适合做吗？当然不是。”他继续想，只要有机会，当医生、当部长都行，只是机会从没来过。</p>
+<p>这段话并没有赞美旧制度。工人确实被挡在门外，潜力确实浪费了。可他心里保住了一样东西，自己的处境说明不了自己的高低。这份清醒还让他有理由组织起来，挑战那个明摆着靠出身的秩序。</p>
+<p>扬接着写，到了按才能分配的时代，所有人都知道自己有过机会，只好承认地位低下是因为自己差。书里称这是历史上第一次下层没有现成的柱子支撑自尊。</p>
+<p>扬写这本书时用的是2033年回望的历史学者口吻，讽刺藏在一本正经的叙述里。后来政治家把书名里造出的词当成赞美来用，扬在去世前撰文抗议，请布莱尔别再提它。一篇警告变成了竞选纲领。</p>
+<p>放回今天看，这两段对照解释了为什么机会越多的许诺，有时招来的怨气越大。补助和培训课程递到手里，同时递来一句话，再不成功就怪你自己。</p>
+<h3 class="marker">一张没有题目的试卷</h3>
+<p>第六章末尾，桑德尔回忆自己十几岁时在加州上学。八年级数学课按成绩排座位，每次测验后重排，他通常坐在第二到第五个座位之间。这样的细节他几十年后还记得清楚。</p>
+<p>十年级的生物老师法纳姆先生打着领结，教室里养着蛇和蝾螈。有一天他让学生写下1到15的题号，逐个填对或错，却一道题也不出。学生急着问算不算分，他答当然要算。</p>
+<p>全班十几岁的孩子没有一个交白卷。他们按老师的要求编出对错，再等着看分数。三年的分班和排名已经让人习惯，只要有记分的可能，内容是什么可以不问。</p>
+<p>这个玩笑戳中的是一种条件反射。没有题目、没有知识，学生照样紧张地要分数。法纳姆想让他们停下来，去看一眼<span class="anchor">蝾螈的奇迹</span>。</p>
+<p>桑德尔用这件小事收束关于大学的长篇论证，比数据更有分量。抽签的提议和这张试卷用意相通，都是往一套太严密的排名里放进一点偶然，让人记起学习本来还为了别的东西。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">诊断比药方有力。它让人很难再心安理得地说一句凭本事，至于怎么办，书里只开了个头。</p>
+<p>我被第五章和第六章说服。把公平比赛和美好社会分开，是一个清楚而有用的区分。精英大学招生的收入分布、成功者对低学历者的轻视，也有数据和研究支撑。读完再听只要努力就能成功，会听出另一层意思。</p>
+<p>存疑之处在因果。书把2016年的民粹浪潮很大程度归结为承认的缺失，可移民、种族、媒体环境和选举制度各占多大分量，书里没有逐一比较。作者自己引的调查显示支持者相当认同优胜劣汰，这让工人反抗优绩暴政的解释需要多绕一道弯。</p>
+<p>抽签的覆盖面很窄。按书中数字，只有约4%的美国本科生就读于录取率低于两成的学校。抽签能减一点名校赢家的自负，对大多数人帮助有限。门槛放在哪里，仍会引发新一轮争夺。波士顿大学法学院网站收录的一篇书评也认为它只在少数富裕名校行得通。</p>
+<p>译者曾纪茂在后记里提出一个尖锐的意见，精英知道自己靠运气，照样可以傲慢，世袭贵族就是例子。我同意。谦卑很难靠劝说得来，书里谈工会、行业组织和公共空间的部分太短，偏偏那些东西才能让不同的人真的打交道。</p>
+<p>反对意见也值得一听。阿德里安·伍尔德里奇在同类著作里认为优胜劣汰虽有缺陷，仍胜过人类试过的其他办法。桑德尔对替代安排出毛病的可能谈得少，例如淡化考核之后，关系和出身会不会趁机回来。</p>
+<p>书的长处还在写法。作者把政客讲话里应得、聪明这类词的次数数出来，把抽象的哲学争论放进高管、工人和学生的嘴里，读者不需要学过政治哲学也跟得上。短处是同样的意思反复出现，第三章和第四章可以快读。</p>
+<p>对中国读者，这本书的亲切感来自高考和鸡娃。作者在序里直接提到中国学生的压力。需要留神的是背景差异，书中的政党、福利和大学制度都是美国的，关于中国流动性的比较用的是2018年前后的报道和数据，不宜直接当作今天的情况。</p>
+<p>适合读它的人，是为子女升学焦虑的父母、管招聘和考核的人，以及相信自己一路全靠打拼的人。想找操作方案的读者会失望。时间有限就读引言、第一、五、六章，结语很短，可以一并读完。</p>
+<p>可以试一个小动作。回想自己最得意的一件事，列出三样不归自己控制的条件。再想想身边收入不高却离不开的那个人，这几天当面向他道一次谢。</p>
+<p class="closing-quote">本事值得尊敬，运气值得记住。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 内容与引文依据迈克尔·桑德尔《精英的傲慢》曾纪茂译本，中信出版社2021年版，书中数据和事例按原书转述，未另行核查，多为2020年以前的情况。</p><p>2. 译本第七章一处脚注把 BA 解释为低于平均水平的缩写，通常指文学士学位，应以后者理解。</p><p>3. 第三部分对写法的分析和第四部分的批评为本文判断，书评观点依据公开网页摘录。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《精英的傲慢》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E7%B2%BE%E8%8B%B1%E7%9A%84%E5%82%B2%E6%85%A2#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
