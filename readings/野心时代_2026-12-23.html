@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>野心时代 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E9%87%8E%E5%BF%83%E6%97%B6%E4%BB%A3#catalogue" title="把《野心时代》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">野心时代</div><p class="cover-sub">财富、真相与信仰，一个记者眼里的新中国</p></div>
+<div class="cover-meta"><p><strong>著者</strong>欧逸文</p><p><strong>译本</strong>原书 2014 年，中文电子版（译者未署名）</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">三部二十四章，跟着一群不肯认命的人，看中国在二〇〇五年到二〇一三年间变成什么样。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　经济起飞让个人第一次有了大量选择，人们于是追财富，追真相，再追可以相信的东西。执政者欢迎第一种追求，对后两种设了边界，全书写的就是这条边界上的摩擦。</p></div>
+<div class="primer"><p><strong>读法</strong>　欧逸文是《纽约客》记者，二〇〇五年到二〇一三年常驻北京。全书是一组长线跟踪的人物故事，同一批人会反复出现，适合按顺序读。</p></div>
+<h3 class="marker">一个游过海峡的人</h3>
+<p>开篇是一九七九年五月的金门。二十六岁的台湾陆军上尉林正谊从指挥哨下到海里，游向大陆。他抛下怀孕的妻子和三岁的儿子，军方发动全岛搜索，只找到一双印着连长字样的鞋。他后来改名林毅夫，进北京大学读经济，又赴芝加哥大学拿博士，回国后成为最坚定的中国经济模式辩护者。</p>
+<p>作者用他开场，是因为他的选择和时代同向。一个在台湾前途不错的人，相信自己的抱负只有在大陆才能实现。书的末尾，另一个人相信只有离开中国才能实现未来。两次出走，一头一尾，把全书框住。</p>
+<p>序言交代了背景。作者一九九六年到北京学中文，二〇〇五年以记者身份回来时，几乎认不出这座城市。毛时代带贬义的“野心”一词，这时出现在电视节目和励志书的封面上。</p>
+<p>林正谊到对岸后并没有立刻受到英雄式欢迎，他先被关押盘问了三个月。他给在东京的表亲写信，托人给妻儿买礼物，信里满是对家人的愧疚。台湾方面宣布他死亡，后来又以叛逃罪通缉他。多年以后父亲去世，他无法回乡，只能在北京通过网络看着葬礼磕头。</p>
+<h3 class="marker">第一部 财富</h3>
+<p>财富部分从政策讲起。小岗村农民私下分田，改革由下面冒出来。邓小平提出“一部分地区、一部分人可以先富起来”，党放开经济，同时守住政治。作者把这看成一笔交易，用繁荣换忠诚。</p>
+<p>接着是一串想改变命运的人。湖南姑娘龚海燕因车祸差点辍学，母亲天天背她上楼上课。她后来去珠海电视机组装线打工，又回头读高中，考进北京大学。她因为对网上相亲的假资料气不过，自己办了世纪佳缘，几年后公司在美国上市。</p>
+<p>她的生意照出婚恋市场的变化。过去婚事由父母、媒人和单位安排，现在人人可以挑，也人人被挑。房子成了硬门槛。一档相亲节目里，一位女嘉宾拒绝没房没车的男青年，说“我宁可在宝马车里哭，也不要在自行车上笑。”</p>
+<p>约会网站的细节很能说明这个时代怎样打量人。作者注册时要回答几十个问题，从脸型、收入到有没有房，还要在“有孝心的儿子”“勇敢的男人”之类的标签里挑一个。龚海燕告诉他，和别人合租的男人几乎一开始就不必玩了。公司也很快遇到假资料和骗子的问题，只好让会员上传工资条和证件换星级。</p>
+<p>李阳的“疯狂英语”是另一种上升通道。他让上万人跟着大声喊英语，把学语言和个人翻身、国家强大绑在一起。贫寒出身的学员张济民，英文名麦可，在床角贴着“过去不等于未来，相信你自己，大奇迹。”这个人从第一部一直出现到最后一章。</p>
+<p>澳门一章换了节奏。香港理发师萧润平在百家乐桌上连赢数月，赢走的钱让三合会起了杀心，被指派的一名打手却向警方告发。作者借这桩案子写内地资金怎样涌进澳门，写中介人怎样帮人把钱带出去，也写赌场老板和帮派之间说不清的关系。</p>
+<p>第一部最后写先富起来的人开始买文化。艺术品涨价，出国旅行团成团出发。作者跟着一个中国团十天走五个欧洲国家，导游一路叮嘱防贼、比较快慢，团员在马克思故居前只停了十一分钟。大巴上一个大学生看了外国报纸，发现许多事自己以前并不知道。</p>
+<p>这一部里还有两个小人物。裁缝王桂平为了让儿子进好学校，自学化学倒卖溶剂，掺假的原料最后进了感冒糖浆，害死了人。出口纸品的王晶斌每周赶相亲会，算着再过几年才能买车买房。作者把他们和富豪放在同一部里，野心对不同的人意味着很不一样的风险。</p>
+<h3 class="marker">第二部 真相</h3>
+<p>第二部的主角是信息。作者先写中央宣传部，这个机构不挂牌，却管着报刊、影视和教科书。编辑们靠揣摩分寸过日子，汉学家林培瑞把这种压力比作盘在吊灯上的一条蟒蛇，它不用动，下面的人自己会调整。</p>
+<p>胡舒立办的《财经》是在这种环境里把分寸用到极限的例子。她报道上市公司黑幕、非典疫情、汶川地震里倒塌的校舍。她不喊口号，讲制度哪里出了毛病。二〇〇九年她和出资方在编辑权上决裂，带走一百四十人，后来创办财新。</p>
+<p>唐杰出身农家，父母不识字，他上到四年级才有正式名字。他靠攒零花钱买书，在一本讲哲学史的小说里找到方向。作者跟他去看火炬传递，他带着一包红领巾，说自己感到中国青年有自信。几年后他创办民族主义网站，又发现自己要面对审查和房租。</p>
+<p>地震那天下午胡舒立正在主持奖学金典礼，手机收到消息后立刻派人进四川。记者发现不少政府楼没倒，学校却垮成废墟。上级禁止谈校舍质量时，她判断商业刊物可以从公款使用的角度写，三周多后刊出长篇调查。她被叫去批评，没有受罚。作者由此说明她的办法，只摆事实和制度漏洞，不给对手抓话柄。</p>
+<p>二〇〇八年奥运火炬在海外受阻，复旦大学哲学博士生唐杰做了一段六分钟的爱国视频，一周点击过百万。作者登门找他，发现他读柏拉图和海德格尔，对西方媒体失望，对中国的上升有真诚的自豪。同龄的另一名留学生问作者“你能靠民主过日子吗？”书里把他们的理由完整记了下来。</p>
+<p>另一端是刘晓波。他参与起草《零八宪章》，主张司法独立、直接选举等改革，二〇〇九年圣诞节被判刑十一年，次年获诺贝尔和平奖，颁奖台上放着一把空椅子。官方则称宪章会让中国沦为西方附庸。作者写到，当时多数中国人没有听说过他。</p>
+<p>韩寒走的是第三条路。高中退学的他靠小说成名，又当赛车手，博客读者以亿计。他用玩笑和反讽说出很多人心里的话，但不主张多党选举，也不上街。他办的杂志只出了一期就被叫停。</p>
+<p>网络让这一切加速。人们用谐音和动物造暗语绕开过滤，当局雇评论员引导话题，删得越快，人们越想知道删了什么。作者同时写到，多数网民上网主要为了娱乐，翻墙的高峰一度是因为一位日本女星开了账号。</p>
+<p>盲人维权者陈光诚的故事贯穿几章。他自学法律，帮村民告状，调查强制堕胎和绝育，后来被判刑，出狱后被看守围在家里。网友戴墨镜拍照声援他。二〇一一年阿拉伯多国发生动荡，国内对聚集的呼声严加防范。</p>
+<p>艾未未在地震后组织志愿者，一个个核实遇难学生的名字，搜集到五千二百多个。二〇一一年他在机场被带走，关押八十一天，出来时瘦了许多，随后面对巨额税案。支持者把钱折成纸飞机扔进他的院子。</p>
+<p>艾未未的父亲是诗人艾青，他童年跟着被下放的父亲在新疆生活。后来在纽约漂了十多年，回国后做艺术也做建筑。书里有一个耐心的场面，他去法院起诉一个部门不公开信息，排了几个小时，才被告知蓝墨水不行，要用黑色重写。他说自己要走完整个流程，才能证明它走不通。</p>
+<p>同一年温州两列动车追尾，四十人死亡。铁道部长刘志军此前已因腐败落马。作者细写高铁怎样赶工，回扣怎样层层分走，也引世界银行专家的话提醒读者，从死亡人数看，高铁仍比公路安全得多。</p>
+<p>动车上的曹家是在美国做清洁工多年的移民，第一次回国休假。夫妇二人遇难，儿子重伤，丢掉了脾和一个肾。作者让读者先跟这家人上车，再讲信号设备和审批链条，事故就不只是一串数字。</p>
+<p>小说家浮石原是拍卖行老板，向作者讲解怎样行贿法官，先请吃饭，至少半年不求回报。薄熙来案、官员日记、外国媒体对高层家属财富的报道接连出现。作者还写到有人托话威胁报道财富的记者。</p>
+<p>李阳家暴曝光后，麦可对偶像失望。第二部结尾用经济学家的研究说明，收入差距和阶层固化让很多年轻人觉得起跑线不平。</p>
+<p>作者在第二部多处提醒，批评和发展是缠在一起的。同一套体系修出了高铁和公路，让数亿人过上好一些的日子，也让回扣和瞒报有了地方。他引研究者的话说，日本、韩国和美国早年也有过贪腐与增长并行的阶段，至于中国会走向哪里，两派学者各有理由，他没有替读者下结论。</p>
+<h3 class="marker">第三部 信仰</h3>
+<p>第三部开头是毛像章热和文革对寺庙的摧毁，接着是今天的空缺。作者住进北京国学胡同，左边是喇嘛庙，右边是孔庙。邻居信黄鼠狼能带财，街上满是算命铺子，基督徒和佛教徒的人数都在快速增长。</p>
+<p>孔庙每小时演一场歌舞。庙里编的志书记得七百年前谁种了哪棵树，对一九五〇年到一九八一年几乎空白。一九六六年八月，作家老舍就在这里遭到批斗殴打，第二天投湖自尽。馆长承认这是历史事实，解释说“它太悲伤，只叫人们觉得悲惨，我想最好别把这件事纳入书中。”</p>
+<p>二〇一一年佛山两岁女孩小悦悦被车碾过，先后十多人经过没有施救，拾荒老人陈贤妹把她抱到路边。孩子几天后去世。作者回到现场访问店主、律师和老人，追问这能不能只归因于冷漠。他指出此前一些助人者反被判赔偿，人们怕惹上麻烦。</p>
+<p>信仰的去处很多。记者林谷进山学佛，哈佛教授桑德尔的公开课让学生挤满礼堂，传道人金明日在桑拿城五楼办起不挂靠官方的教会。一个女学生听完哲学课，开始问母亲为什么拜菩萨，也不再向黄牛买票。</p>
+<p>传道人和学生们在书里并不显得离奇。有商人信教后劝同行签道德承诺，又担心只有自己守信会吃亏。一个唱诗班姑娘祈祷中国成为基督教国家，作者紧接着说这不太可能，中国人更习惯从外来的思想里挑有用的部分。孔子也被人各取所需，有学者提醒，历史上的孔子是个到处碰壁的人。</p>
+<p>桑德尔的课在中国走红是个意外。志愿者给他的公开课配上字幕，厦门大学的演讲厅挤进了超出一倍的人。他问学生该不该允许买卖肾脏，台下争得很激烈。一个学生认为自由交易没有问题，有中年人当场反对。作者看重的是这种场面，人们找到了一套讨论公平和是非的词汇。</p>
+<p>最后几章收束人物。艾未未仍被限制离境，韩寒遭代笔质疑后转去做手机应用，唐杰的网站被关了五个月，资金用光，去重庆兼职教柏拉图。林毅夫结束世界银行首席经济学家任期回国，乐观论调在同行中已不太受欢迎。</p>
+<p>终章里陈光诚翻墙出村，进入美国大使馆，几经交涉后赴纽约。他到美国后又卷入当地政治争议，和接收他的纽约大学不欢而散。麦可进北京写教材，住进十个人的宿舍床位，做不下去又回了南方。临走前他让学生背的一段话是“我将完全接受自己生而有之的一切，而我会竭尽全力来改变世界。”</p>
+<p>全书还有几个反复出现的意象。一个是游泳和过河，从林正谊下海到“摸着石头过河”。一个是线，官方讲主旋律，记者量分寸，网民绕过滤。读的时候留意谁在线的哪一边，各章之间的联系会清楚很多。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">个人的欲望一旦放出来，就很难只停在挣钱这一格。</p>
+<h3 class="marker">三种追求是一条链</h3>
+<p>书名里的野心是中性的，指一个人想过和父辈不一样的日子。作者把它分成财富、真相、信仰三层，顺序很重要。吃饱以后要房子和尊严，有了网络要知道事情的原委，知道得多了又要问什么值得相信。龚海燕、唐杰、施仪这些人身份悬殊，走的是同一段路。</p>
+<h3 class="marker">一笔交易和它的裂缝</h3>
+<p>作者认为支撑那些年的是一个默契，经济上放手，政治上收紧。裂缝出在两处。一处是公平，当机会取决于家庭和人脉，白手起家的故事就没人信了。另一处是信息，手机和微博让事故、丑闻当天传开，事后删除反而提醒人们这里有事。温州追尾是他心目中两条裂缝合在一起的时刻。</p>
+<h3 class="marker">人不能归成两类</h3>
+<p>全书反复避开一个简单分法。批评者之间意见很不一样，艾未未嫌同行胆小，徐冰认为冷战时代的看法已不适合今天，韩寒嫌政治无聊。爱国青年也会批评腐败，也会因为网站被关而抱怨。作者还专门反省西方记者太偏爱异见人士，寻常人的日子往往不是那样。</p>
+<h3 class="marker">信仰是旧账和新账</h3>
+<p>第三部要说的是，一个社会可以很快变富，却不能同样快地长出共识。旧传统被打断过，毛时代的信念退场，市场又回答不了人为什么活着。孔庙的歌舞、教堂的唱诗、课堂上的道德辩论，都是在补这个缺。作者没有预言哪一种会胜出，他只说人们正在自己挑。</p>
+<h3 class="marker">经济解释不了全部</h3>
+<p>作者起初想从经济学里找中国变化的原因，去拜访林毅夫。另一位经济学家告诉他，看林毅夫这个人走过的路，比读一堆书更有用。这个建议成了全书的方法。增长数字只能说明国家有多快，说明不了一个人为什么游过海峡、为什么背着债也要办公司。作者想让读者看到，推动这些事的是人对自己命运的想象。</p>
+<h3 class="marker">外人能看懂多少</h3>
+<p>作者时常提醒自己的位置。他报道被羁押的人，晚餐桌上有熟人责备他让中国难堪，也有人说自己辩护了二十年这次说不过去。他回答不了的问题是该给光明和阴影各分多少篇幅。书里把这个犹豫写了出来，读者因此知道这幅画面是经过挑选的。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">最好看的地方，是作者把一个大题目落到一个人的房间里。</p>
+<h3 class="marker">麦可的宿舍</h3>
+<p>全书跟得最久的普通人是麦可。他喊过疯狂英语，办过公司，赔光过，换过偶像，从李阳换到乔布斯。在北京的宿舍里他压低声音，怕吵醒上夜班的室友，走到街上又问作者，英文里怎么称呼自己这样的人。作者想了很久，说是有志气的中产阶级，麦可把这几个字写在纸条上收进口袋。这一段没有议论，把上升和卡住都写尽了。</p>
+<p>他让人记住的还有一句话。为了多挣钱他决定每天只睡四小时，对作者说“钱，我可以赚，但是时间，我造不出来。”</p>
+<h3 class="marker">一个词的变化</h3>
+<p>序言写作者离开几年后回到北京，发现语言换了意思。“同志”成了同性恋者的自称，“小姐”有了别的含义，最惊人的是“野心”从骂人话变成励志口号。书店里摆着教二十几岁的人要有野心的书。用词的变化比统计数字更早告诉人，什么欲望可以公开说了。</p>
+<h3 class="marker">胡舒立给记者挑西装</h3>
+<p>写一位以强硬出名的总编，作者选了一个小场面。胡舒立请裁缝到会议室给编辑量衣服，揪着执行主编的腋下嫌肥。她要记者穿得像能走进国际会场的人。读者由此看见她的好胜和控制欲，也就懂了她后来为什么不肯交出编辑权。作者没有把她写成完人，记者对她独断的抱怨也照录。</p>
+<h3 class="marker">导游的七十五分钟</h3>
+<p>欧洲旅行团那一章最轻松。李导游要求对表，引用研究说讲解最好控制在七十五分钟，自己最长讲过四个小时。他让大家把欧洲的标价当人民币看，又嘲笑当地人做事慢。车上的人一边拍照一边比较谁更强，也有母亲辞了稳定工作创业，专门带孩子出来看看。民族自信和好奇心挤在同一辆大巴里。</p>
+<h3 class="marker">拾荒老人</h3>
+<p>小悦悦一章的力量在事后。陈贤妹被请去北京表彰，听不懂别人说什么。村里人以为她发了财来借钱，儿子在单位被人议论到辞职。记者追问她为什么伸手，她回家问儿媳“帮助小孩，我怕什么？”附近一位店主对作者说，将来外孙女该做好人还是恶人，要看世道。两种回答摆在一起，比任何评论都沉。</p>
+<h3 class="marker">老舍与志书</h3>
+<p>孔庙那一章写得克制。作者先读馆长送的志书，发现细到哪棵树是谁种的，独独跳过几十年。他去找老舍的儿子舒乙，听他念父亲早年写过的话，再回头问馆长。馆长没有背套话，直接说太悲伤所以不写。一个地方记得什么、略过什么，在这一来一回里看得很清楚。</p>
+<h3 class="marker">邻居和黄鼠狼</h3>
+<p>第三部开头有一段很好笑。作者书桌上方住进一只黄鼠狼，邻居、保姆和灭鼠师傅都说这是发财的兆头。师傅最后还是下了药，理由是他是外国人，不信这个。两星期后动静又回来了，作者买了台风扇，和它一起过日子。讲信仰的大题目，从天花板上的一股气味讲起，读起来一点不累。</p>
+<h3 class="marker">一个孩子的志愿</h3>
+<p>写腐败时作者引了一段视频。记者问六岁孩子长大想做什么，别人说消防员、飞行员，一个男孩说“我要当官。”问他当什么官，他说贪官，理由是“因为他们能有的东西很多。”几十页案情之后放这一段，读者会明白问题已经进到孩子的常识里。</p>
+<h3 class="marker">两次出走</h3>
+<p>把开头和结尾对照着读很有意思。林毅夫离开台湾，是相信个人抱负要同一个上升的大国连在一起。陈光诚离开中国，是因为在家乡守不住基本的人身自由。作者没有说哪个人代表全部，他说两人都拒绝接受别人替自己安排好的命。陈光诚后来在纽约并不顺遂，林毅夫回国后也显得孤单，出走并没有替任何人解决一切。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">它是一份很好的现场记录，写作者的立场和时间点要一起读进去。</p>
+<p>这本书的长处是耐心。作者对林毅夫、胡舒立、麦可、唐杰这些人跟了好几年，让他们有改变、有自相矛盾。他写自己不同意的人也给足理由，唐杰和那位留学生的话没有被剪成笑柄。原书二〇一四年获美国国家图书奖，这份好评有道理。</p>
+<p>局限也清楚。作者是常驻北京的美国记者，接触得多的是会说话、敢说话或处境戏剧化的人。工厂、县城、体制内普通干部着墨少。有书评认为陈光诚和艾未未占的篇幅偏重。作者自己也承认，每周只给读者一条中国新闻时，选谁来讲会改变读者看到的中国。</p>
+<p>他用很多事例支持一个判断，权力收紧和个人觉醒之间的张力会越来越大。这个判断写于二〇一三年前后。书里的现场可以当史料读，对走向的推断要当作当时一位观察者的看法。此后十多年变化很大，刘晓波于二〇一七年去世，书中不少人的处境和身份也早已不同。</p>
+<p>这个中文版要留个心。译文有明显错处，例如把非典写成禽流感，一些人名机构名前后不统一，个别敏感词用异体或方括号写法。引用人名、日期和数字以前，应当核对英文原版。</p>
+<p>放到自己身上，这本书最有用的是那个顺序。挣钱的目标达到一部分以后，人会想弄清事情真假，再问自己凭什么活得安心。走到哪一层，可以看看自己最近在为什么睡不着。</p>
+<p>读法上还有一个建议。把书里每个人当年的选择和他当时能看到的信息放在一起想，不要用后来的结果去打分。龚海燕不知道公司会上市，唐杰不知道网站会被关，麦可到最后仍相信自己的书会摆进书店。这样读，能看出机会打开的年代里人是怎样下决定的。</p>
+<p class="closing-quote">把一代人的经历写细，比给它下结论更耐读。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 事实边界：本文依据该书中文电子版写成，未核对英文原版；事件、数字、对话和判断均出自作者叙述，其中不少无法在此独立查证。</p><p>2. 事实边界：书中叙事止于二〇一三年前后；获奖与书评信息来自网络检索，刘晓波去世年份为书外补充。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《野心时代》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E9%87%8E%E5%BF%83%E6%97%B6%E4%BB%A3#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
