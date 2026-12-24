@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>甜与权力 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E7%94%9C%E4%B8%8E%E6%9D%83%E5%8A%9B#catalogue" title="把《甜与权力》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">甜与权力</div><p class="cover-sub">一勺糖里的帝国、工厂与日常生活</p></div>
+<div class="cover-meta"><p><strong>著者</strong>〔美〕西敏司 著</p><p><strong>译本</strong>王超、朱健刚 译　商务印书馆 2010 汉译人类学名著丛书　原书 1985 年</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">一千年前，欧洲几乎没人知道蔗糖。到了二十世纪初，它已经是英国每个工人家庭每天要吃的东西。这中间发生了什么，是谁让它发生的。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　糖起先是药、香料、摆设和身份标记，1650年以后随着加勒比海的奴隶制种植园大量生产，价格下跌，一路向社会下层扩散，最后成了工人阶级的热量来源。西敏司认为，人喜欢甜味解释不了这件事，要解释它必须把种植园里的奴工、伦敦的政策和工厂工人的餐桌放在一起看。</p></div>
+<div class="primer"><p><strong>读法</strong>　全书分五章，先讲食物和人类学，再讲生产，再讲消费，然后讨论权力，最后看现代人的吃法。下面按这个顺序介绍。</p></div>
+<h3 class="marker">从一个甘蔗村开始</h3>
+<p>西敏司是研究加勒比地区的人类学家。1948年1月他到波多黎各做第一次田野调查，住进南岸的一个甘蔗村，和一个年轻的制糖工人合住一间小屋一年多。村子四周全是甘蔗，他觉得自己像住在一座漂浮在甘蔗海洋上的孤岛。</p>
+<p>那里的人不是自耕的农民。他们没有土地和生产资料，靠出卖劳动力挣工资，衣服、鞋子、大米、橄榄油和药品都从商店里买，几乎样样来自别处。他们种出的糖主要给遥远地方的人吃。孩子们嚼捡来的甘蔗，大人往咖啡里放精制糖，可没有人谈论这么多糖究竟被谁吃掉了。</p>
+<p>后来他读加勒比历史，才回过头想欧洲。种植园是欧洲人的发明和海外实验，是资本和锁链把人运到岛上。他说种在地里的甘蔗和杯中的白糖同时出现会让人惊奇，一堆铁矿石和一副精制的手铐脚镣放在一起也应当让人惊奇。神奇的地方在于彼此不认识的人，被一种产品连在了一起。</p>
+<p>他承认自己起初很迟钝，对糖的需求为什么涨得这么快、这么久，他认为答案不言自明，谁不喜欢甜味？等他了解到种植园主、银行家和宗主国消费者之间的关系，才开始追问需求究竟是什么。他的原话是自己当时“我把需求视为想当然”。</p>
+<p>这本书就从这个问题出发。他选定英国，考察从1650年代糖开始普及，到二十世纪初它成为工人家庭日常食物这两个半世纪。他也提醒读者，糖究竟按什么比例、什么方式进入多数国民的生活，材料并不完整，有些地方只能推测。</p>
+<p>他在加勒比还看到另一种糖。牙买加乡村集市和海地的穷人吃一种用老式设备熬的粗棕糖，带着很多糖蜜，几个世纪前的做法一直留着。同一个岛上，一边是现代种植园为出口生产成千上万吨甘蔗，一边是小户用木磨铁锅熬糖卖给邻里。</p>
+<p>他由此批评自己的学科。人类学家偏爱所谓未受污染的土著，常把传教学校、种植园和世界市场从记录里抹掉。他认为加勒比这样从一开始就卷入世界贸易的地方，正好逼人类学去面对变迁和权力。</p>
+<h3 class="marker">吃什么，说明你是谁</h3>
+<p>第一章先从食物讲起。人类几乎什么都能拿来吃，可每个群体只认其中一部分是食物。书里说“人类的食物偏好位于其自我界定的核心地带”，吃得和自己不一样的人，往往被看成很不一样甚至低一等的人。</p>
+<p>他举了昆布须曼人分肉的例子。四个猎人追了十天猎到一头大羚羊，肉被一分再分，记录下来的生肉礼物有六十三份。怎么分，分给谁，恰好显出一个人的身份和他对别人的义务。食物在现代社会里也一样承载关系，只是形式变了。</p>
+<p>接着他提出一个很重要的饮食结构。农业出现以后，大多数人靠一种淀粉主食过活，米饭、面包、玉米饼、粟米粥之类，这是核心。旁边配一点味道浓烈的东西帮助下咽，酱、辣椒、鱼露、盐渍肉、炖菜，这是外围。非洲本巴人把粟米浓粥看作唯一真正的食物，没有调味炖菜又吞不下去。</p>
+<p>1650年时的英国人也是这样过日子的。主食是面包和谷物，还常常吃不饱。此后一个多世纪，这个结构开始改变，糖从几乎看不见的地方走进来，最后和脂肪一起挤占了淀粉主食的位置。西敏司说这种变化本身推动了英国社会更深的变化，并不只是其他变化的结果。</p>
+<p>关于甜味，他承认哺乳动物和婴儿普遍喜欢甜，没有发现哪个社会拒绝糖。可人群之间吃糖多少相差极大，法国人和中国人用甜的方式同英美人很不一样。甜成为和苦、酸、咸对立的一个单独口味，在他看来也是糖足够丰富以后的事。天生的喜好只能解释一小段。</p>
+<p>他还引了理查兹记录的本巴人。一个人刚吃下四五个烤玉米，转头就嚷着快饿死了，一天什么都没吃，因为没吃到粟米浓粥。浓粥是食物的代名词，调味炖菜只是帮它下咽的东西。一个社会的时历、亲属义务和谚语都围着主食转。</p>
+<p>蔗糖在这样的结构里原本连外围都算不上。它进入英国以后，先以药和香料的身份出现在极少数人那里。到1650年，贵族和富人已经嗜糖成癖；到1800年，它成了人人日常需要却仍嫌贵的东西；到1900年，最穷的人也离不开它。全书要解释的就是这三个时间点之间的变化。</p>
+<h3 class="marker">甘蔗的长途</h3>
+<p>第二章讲生产。蔗糖可以从甘蔗和甜菜里提取，甜菜到十九世纪中期才重要起来。甘蔗最早在新几内亚人工种植，约公元前六千年传到印度等地。把甘蔗汁变成结晶的糖是一套古老而复杂的工艺，公元500年前后才有确凿的制糖记载。</p>
+<p>阿拉伯人扩张以后，糖传进地中海。他们在西西里、塞浦路斯、摩洛哥和西班牙南部种甘蔗，改进灌溉和压榨。西敏司写道，阿拉伯人所到之处，“蔗糖总是伴随着《古兰经》的脚步”。欧洲北部到公元1000年时大概还对糖一无所知。</p>
+<p>十字军让西欧人亲口尝到了糖，也接手了东地中海的种植园，奴隶劳动在糖业里的分量从此加重。此后生产向西移动，到马德拉、加那利和圣多美这些大西洋岛屿。葡萄牙和西班牙在这些岛上试验出种植园制度，精炼的控制权落到安特卫普、布里斯托尔和伦敦这些城市手里。</p>
+<p>1493年哥伦布第二次远航把甘蔗带到圣多明各，用非洲奴隶劳动，大约1516年糖从新大陆运回欧洲。西班牙开了头，却没有把它做大。决定性的转折在1627年英国殖民巴巴多斯。到1655年前后，巴巴多斯的糖开始影响英国市场，同一年英国出兵牙买加。</p>
+<p>最初岛上的劳力是混合的，有小农、签了多年契约的欧洲劳工、负债者、轻罪犯、政治犯和被绑架来的人。转种甘蔗需要大量资本，荷兰人提供了钱和技术。大种植园吞掉小农庄，契约期满给地的做法消失，非洲奴隶人数猛增。</p>
+<p>数字很直接。巴巴多斯面积只有166平方英里，1701年到1810年间接收了252500名非洲奴隶。牙买加在同样长的时间里接收了662400名。奴隶制在英国属地到1838年才终结，古巴要到1884年。</p>
+<p>西敏司特别强调种植园的性质。田地和榨汁间、蒸煮房必须连轴配合，甘蔗砍下不能久放，劳力分班轮换，纪律和时间表很严，工人与生产资料分离，生产地和消费地分离。这些特点很像后来的工厂。他认为它即使算不上资本主义，“它也仍是迈向资本主义的重要一步”。</p>
+<p>这意味着欧洲以外出现了一种早熟的工业。同一时期欧洲的无产者还在形成之中，加勒比的奴工已经在按钟点协作。两类人处境不同，一类能领工资，一类靠皮鞭驱使，却在同一个体系里彼此供给。</p>
+<p>英国从中得到的东西不止糖。殖民地买英国的布料、工具和其他制成品，奴隶贸易、航运、贷款和精炼都能赚钱。早期鼓吹者多尔比·托马斯爵士就指出，蔗糖殖民地既能省下向葡萄牙买糖的钱，又能充当本国产品的买主。</p>
+<p>这套重商主义安排后来被自由贸易取代。西敏司引了一段帕默斯顿1841年的议会讽刺发言，说英国不肯吃巴西奴隶种的糖，却愿意替巴西运输和提炼，再卖给别人。发言里有一句“我们是有原则的人，但我们也是商人”。种植园主、自由贸易派和反奴隶制者各有算盘。</p>
+<p>甘蔗本身的性质也决定了这套组织。它生长期可以超过一年，要大量的水和劳力，成熟后要抢时间砍、抢时间榨，熬糖的火一刻不能乱。阿拉伯时代的地中海就要为此调整农时，埃及一季甘蔗要浇二十八次水。到了加勒比，这种紧张被压在奴工身上。</p>
+<p>书里提醒读者，这段历史常被写成黄金、传教和帝国扩张的故事，甘蔗只是背景。西敏司认为甘蔗和种植园才是长久起作用的东西。五个世纪里世界糖产量很少长时间下滑，海地革命让最大的殖民地产区突然消失，缺口也很快被别处补上。</p>
+<h3 class="marker">五种用途</h3>
+<p>第三章讲消费。糖进入英国时不只是甜味剂，它有药品、香料、装饰品、甜味剂和防腐剂几种用途，后来又成了食物。这些用途彼此重叠，又先后兴衰。</p>
+<p>先说药。阿拉伯药理学把糖带进欧洲药房，几百年里大量方子用到它。它甚至卷进宗教问题，斋戒日能不能吃加糖的香料。托马斯·阿奎那认为这类东西主要帮助消化，像吃药一样，不算破戒。咖啡、烟草和酒都受过指责，在宗教上网开一面的主要是糖。</p>
+<p>十八世纪有医生怀疑糖对身体有害。糖尿病的研究者威利斯是其中一个。斯莱尔1715年写书为糖辩护，把它说成几乎包治百病，按书里的转述，“它唯一的缺点是会使女士们变得太胖”。后来糖作药的身份渐渐淡了，因为人们已经在大量地吃它。</p>
+<p>再说装饰。糖和杏仁、油脂、植物胶混合，能捏成可塑的东西，烘过定型，既能看又能吃。十一世纪埃及哈里发的节庆宴席上就有糖做的人像和宫殿。传到欧洲后，宫廷宴会在两道菜之间端上糖雕，做成城堡、动物和骑士。</p>
+<p>这些东西渐渐用来传达政治意思。亨利六世加冕宴上的糖雕有圣爱德华、圣路易和全副盔甲的国王，下面的铭文写着“看哪，身披盔甲的完美之王”。另一座直接针对异端的罗拉德派。主人拿出别人负担不起的糖，客人把它吃下去，权力就在这个过程里得到确认。</p>
+<p>糖雕后来一级级往下传。先是贵族，再是富商和学者，连大学的学位宴也要摆上。随着糖越来越多，精巧的糖塑从王室专利变成富裕人家的讲究，最后留下的是婚礼蛋糕上那种装饰。它原先象征的权势散掉了，形式还在。</p>
+<p>香料盘和糖果匣是另一条线。前者归男性贵族，后者归贵妇，十七世纪末以前都是王室和巨富的专有物。蜜饯也是如此。当时买两磅进口水果蜜饯的钱，大约够买十四磅黄油。</p>
+<h3 class="marker">茶和糖</h3>
+<p>真正让糖进入千家万户的是加糖的热饮。十七世纪后半期，茶、咖啡和巧克力几乎同时进入英国，三样都苦，都是热带产品，都能提神。在原产地，喝它们的人多半不加糖。英国人早就有往酒里加糖的习惯，把糖加进这些苦饮料顺理成章。</p>
+<p>最后胜出的是茶。它比咖啡和巧克力省钱，多泡几次还有味道，价格长期下跌，东印度公司的垄断打破后跌得更快，英国又在自己的殖民地种茶。政府从茶税里拿到巨额收入。到十九世纪中期，禁酒运动也把茶捧为温和的饮料。</p>
+<p>书里引戴维斯的话说，“到了1750年即使最穷的英国农夫的妻子也会在自己的茶里加糖”。改革家汉韦很生气，抱怨技工和劳动者效仿贵族，连乞丐和修路工都在喝茶。营养史家伯内特回敬说，白面包和茶早已是底线，再往下就是挨饿，一杯热茶能把冷饭变成热食。</p>
+<p>消费量的变化很清楚。书中引用的估计是，英国每人每年吃糖1700年代约4磅，1720年代8磅，1780年代12磅，1800年代18磅。1850年以后自由贸易让价格急跌，到1890年代接近90磅。后来西方一些国家稳定在一百磅上下甚至更多。</p>
+<p>饮茶时间在不同阶层里形状不同。富裕人家的下午茶是闲暇和社交，女士在会客厅端出小蛋糕。工人的茶歇出现得更早，插在劳动当中，热、甜、快，让人缓一口气再接着干。西敏司引了尚德关于下午茶起源于上层习惯的说法，随即指出它解释不了劳动者。</p>
+<p>甜食作为一餐末尾固定的一道菜，也比人们以为的晚。中世纪的宴席上甜的咸的混着上，吃的人并不讲究顺序。十七世纪末上层才固定下来，工人家庭常吃布丁要到十九世纪。甜味同甜点这道菜绑得这么牢，以至于今天很难想象别的排法。</p>
+<h3 class="marker">果酱面包</h3>
+<p>十九世纪工厂城市里的日常饮食是另一幅图景。苏格兰乡下的长工原来以燕麦为主食，营养不错。到了爱丁堡、格拉斯哥和邓迪这些工业城市，面包、黄油和茶取代了麦片和牛奶，蛋白质明显不足。</p>
+<p>为什么有得选反而选得差。当时的调查者归因于懒惰。书里引坎贝尔的分析，邓迪的主妇很多进黄麻厂做工，没有时间熬粥煮汤，学校放学时间和工厂吃饭时间对不上，孩子自己回家找吃的。面包是现成的，果酱不用煮，还能存很久。一个七口之家一周吃掉56磅面包。</p>
+<p>果酱在1870年代以后大为流行。很多廉价果酱水果很少，糖占一半以上。它便宜，小孩爱吃，可以顶黄油用，穷人家的孩子三顿里两顿吃面包果酱。糖浆和后来的布丁、甜饼干、蛋糕也一起进来。西敏司写道，童工和成人“现在都以热茶替代热餐”。</p>
+<p>这里还有一层不公平。家里的肉主要给挣钱的丈夫吃，妻子和孩子星期天以外很难吃到，他们分到的是面包、糖浆和甜茶。观察者里夫斯夫人记下，妻子常常自己忍饥，好让丈夫吃饱干活。糖在统计上是全家的平均数，在饭桌上主要落进女人和孩子嘴里。</p>
+<p>从热量看，糖在十九世纪初大约占英国人摄入量的百分之二，一百年后约百分之十四或更高，第三章给出的1900年数字是人均约六分之一。穷人吃的比富人多。到这一步，1750年时的奢侈品已经成了必需品。</p>
+<p>十九世纪中期主张取消糖税的波特做过一番估算。富裕和中等家庭大约占人口五分之一，无论价格高低都买得起糖；其余五分之四每年人均吃多少，随价格大起大落。关税对富人只是小开销，对穷人是实实在在的负担。</p>
+<p>波特争取廉价糖，关心的是国内市场，对西印度的自由民并不在意。书里指出，同一场运动里，英国消费者得到便宜的糖，加勒比的人被留在没有保障的处境里，直到一个多世纪后移民到帝国中心，才重新进入英国人的视野。</p>
+<h3 class="marker">顺延和广延</h3>
+<p>西敏司用两个词描述扩散。一个是顺延，下层照着上层的样子用，婚礼蛋糕、茶会上的甜点、待客时端出的糖和饼干。另一个是广延，下层在完全不同的场合发明出自己的用法和意义，工间的那杯甜茶和给孩子涂的糖浆面包就是如此。</p>
+<p>他同时区分两种意义。一种是吃糖的人在自己生活里感受到的意义，好客、节庆、休息、体面。另一种在更大的范围，糖对帝国、国库、种植园主和商人意味着什么。后一种决定了糖能不能到手、多少钱到手，前一种只能在这个范围里生长。</p>
+<h3 class="marker">权力</h3>
+<p>第四章回答为什么。重商主义时代的主流看法是市场需求固定不变，穷人不该也不会消费富人的东西，工钱只够活命就行。后来另一派认为需求可以扩大，劳动者为了多买东西会更卖力，于是让更多人吃上糖成了对国家有利的事。</p>
+<p>他列出推动这件事的人，种植园主、银行家、奴隶贩子、船主、精炼商、杂货商，以及政府里同他们利益相连或看中税收的人。他们靠立法、关税、海军和救济院的配给施加影响。海军从1731年起每天发半品脱朗姆酒。利物浦贩奴生意的资金来源很广，连理发师和裁缝都凑份子。</p>
+<p>利益集团并不铁板一块。当保护西印度种植园的代价太高，另一批人看到降价能打开国内大市场，就转而支持取消特惠关税。废奴以后种植园主拿到赔偿，又靠输入契约工、限制自由民得到土地和投票权来维持局面。</p>
+<p>王室和国库也从中得利。糖不像茶那么容易走私，适合征税。消费者享受到越来越多的糖，政府同时从每一口里收钱。有一则带传说色彩的故事说，乔治三世看见种植园主排场不输自己，追问首相税都跑哪里去了。</p>
+<p>书里最冷静的一段在章末。他说英国人成为嗜糖者，原因不能归于天生爱甜，不能归于人会赋予事物意义，也不能归于下层模仿上层。工人的饭食热量不足又单调，早午饭常常吃不上热的，工时和家庭分工改变了，在这些条件下甜茶才如此受欢迎。</p>
+<p>他认为奴工和英国工人处在同一个体系的两端，一端得到镣铐，一端得到糖和甜酒，两边对这个体系本身都几乎没有发言权。消费者的选择自由是在别人划定的范围里的自由。</p>
+<p>他还说到时间问题上的一种转换。原来吃什么由季节、家里人和一天的节奏决定，进了工厂以后，由钟点决定。能在几分钟里备好、几分钟里吃完、马上给人热量的东西自然占上风。面包、果酱和加糖的茶恰好满足这几条。</p>
+<p>西敏司并不否认这里有实实在在的好处。热量不够的时候，糖确实顶了用；甜茶让冷面包容易下咽；果酱让主妇少做一顿饭。他同时算另一面，这些热量挤掉了本可以更有营养的东西，孩子从很小就养成了嗜甜的口味。</p>
+<h3 class="marker">现代人的吃法</h3>
+<p>第五章看向二十世纪。糖的用途越来越多地藏在不甜的东西里，裹肉的炸粉、沙拉酱、番茄酱、面包和饮料，让口感顺滑、浓稠、易吞咽、耐存放。他引研究说，美国家庭直接使用的糖大幅下降，通过食品工业吃进去的糖大幅上升。</p>
+<p>复合碳水化合物的位置被糖和脂肪挤占。高果糖玉米糖浆也开始和蔗糖抢地盘。他注意到人们自己回忆的饮食量远低于实际供应量，零碎吃下的东西很容易忘记。</p>
+<p>吃饭的形式也在瓦解。快餐、预制食品、随时可吃的零食让一家人同桌的机会减少。食品商宣传的是方便和选择自由，西敏司看到的是固定的餐次、上菜顺序和照顾同桌人的习惯一起松掉。他说这些变化使饮食“变得愈加个人化并缺少互动性”。</p>
+<p>时间是背后的关键。工厂和现代工作制度决定了人还剩多少时间，人们觉得时间不够，就同时做几件事，看电影吃爆米花，边走路边吃。权力在这里很隐蔽，像是机器和日程本来就要求如此。</p>
+<p>结尾他回到人类学。这门学科长期研究所谓初民社会，回避了身边的现代生活。他主张研究糖这样平常的东西，并认为英国工人第一次喝下一杯带甜味的热茶是一件重要的历史事件，它预示着整个社会的转型。</p>
+<p>书的最后举了一些当时的例子。图书馆里的零食吧撤掉牛奶和酸奶机，换上不用天天补货的糖果和薯条机；美国政府一度想把含糖的酱料算作学校午餐里的蔬菜。西敏司从这类小事里看到，什么东西摆在人面前，常由补货成本和预算决定。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">把书里的主张收拢起来，有下面几层。</p>
+<h3 class="marker">需求是造出来的</h3>
+<p>西敏司要反对的是最省事的解释，人爱吃甜，所以糖流行。他接受人对甜味有天生的好感，也认为这件事太普遍，解释不了差别。同样喜欢甜的人类，在不同时代、不同国家、不同阶层吃的糖相差几十倍。需要解释的是差别。</p>
+<p>他的回答分两步。第一步，东西得先到得了手，价格得降到买得起。这由种植园、奴隶贸易、航运、资本和政策决定，吃糖的人插不上手。第二步，拿到手以后，人们把它编进自己的生活，给它意义，让它显得理所当然。第二步离不开第一步。</p>
+<p>所以他说得很明确，“并不是创造象征和赋予意义的过程让英国人得到了糖”。这句话也是对同时代人类学的一个提醒。当时很流行把文化看成人编织的意义之网，他同意意义重要，同时要问这张网是谁织的、谁能改。</p>
+<h3 class="marker">生产和消费要一起看</h3>
+<p>历史书常把加勒比当生产史，把英国餐桌当生活史。西敏司要把两头接起来。甜茶进入工人家庭和非洲人被运到巴巴多斯，是同一件事的两面。殖民地产出便宜的热量和刺激品，让宗主国工人少花钱、少花时间就能干更多的活。</p>
+<p>他提出一个很有分量的看法，种植园对宗主国的贡献除了利润回流和制成品市场，还有第三条，给城市劳动者提供廉价的替代食物。糖、茶加上土豆降低了养活一个工人的成本。这一点他讲得比较谨慎，承认学者对前两条的大小还在争论。</p>
+<h3 class="marker">两种意义</h3>
+<p>他用内在意义和外在意义把文化分析和政治经济学接在一起。一个主妇端出甜茶待客，这里有她自己懂得的分寸和体面。同一杯茶还关系到殖民地的价格、议会的税率和船队的运力。只研究前者，会以为口味是自己长出来的；只研究后者，又看不到人为什么舍不得放下它。</p>
+<p>这两层的关系会随时间改变。糖稀罕的时候，对国王意味着排场，对穷人什么也不意味。糖泛滥以后，国王不再靠它显示身份，对穷人它却成了每天的必需，对国库和资本家它的分量更重了。</p>
+<h3 class="marker">历史里的意义</h3>
+<p>他坚持人类学要带上历史。一件事物此刻意味着什么，从它怎样来、怎样变里才看得清。大米和戒指在婚礼上有意义，这意义是在某个文化的某段时间里形成的，会兴起，也会消亡。糖和茶最初毫无关系，后来绑得很紧；殖民地时代的美洲人喝茶，后来改喝咖啡。</p>
+<p>所以他反对把英国人的嗜甜说成国民性。性格不会凭空冒出来，先有供应、价格、工时和家庭分工的变化，习惯养成以后，人们才觉得自己向来如此。</p>
+<h3 class="marker">权力藏在平常事里</h3>
+<p>书名里的权力指两样东西。一样看得见，关税、法律、舰队、配给、议会里的利益集团。另一样看不见，工时、工厂的节奏、家庭里谁吃肉谁吃糖，它们决定了什么东西显得方便、自然、合算。后一样更难察觉，因为它看起来像个人自己的选择。</p>
+<p>他没有把这说成一场阴谋。没有人蓄意要毁掉工人的营养和牙齿，是一群追求利润的人在长期争斗里打开了大众市场，结果如此。第五章把同一思路用到现代食品工业上，语气更急，认为人对自己吃什么的支配权正在流失。</p>
+<h3 class="marker">给人类学换一个对象</h3>
+<p>他还有一层学科上的用意。人类学者喜欢去偏远的村落，对超市和快餐店兴趣不大。他认为研究一种每天摆在桌上的东西同样是人类学，亲属、仪式、意义这些老问题都在里面，只是要加上历史。他也坦承这本书以历史材料为主，很少田野工作。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">有几处写得特别好，值得单独说。</p>
+<h3 class="marker">甘蔗村里的迟钝</h3>
+<p>开头的自述很能打动人。一个人类学家在甘蔗地里住了一年多，看着人砍蔗、嚼蔗、往咖啡里放糖，却过了很多年才问糖去了哪里。他直接承认自己迟钝。整本书的动力就来自这个补上的问题。</p>
+<p>这段还有一个小故事。他的老师罗萨里奥在美国读预科时，同学托他从波多黎各带弯刀当土产，他在岛上商店翻了无数把，发现全产自康涅狄格，离那所学校只有几小时车程。生产和使用被拉开以后，人对身边的东西可以一无所知。</p>
+<h3 class="marker">糖做的国王</h3>
+<p>糖雕那几页最有画面。甜食原本只是吃的，做成塔楼和熊，是好看；做成国王和圣徒，下面写上铭文，就成了一篇政治宣告。客人一面看一面把它吃进肚子。书里说这种东西只有极少数人摆得起，所以摆得起本身就是权力。</p>
+<p>几百年后，同样的手艺落在普通人的婚礼蛋糕上，铭文换成贺词，君权换成喜庆。一个形式从顶端往下走，意义一路改换。西敏司用它说明，象征可以传下去，撑着象征的力量传不下去。</p>
+<h3 class="marker">邓迪的主妇</h3>
+<p>第三章里邓迪的调查是全书最扎实的一处。面对穷人吃得差这件事，当时的调查者怪他们懒。换一个角度看，母亲白天在黄麻厂，孩子中午自己回家，燃料要花钱，汤要熬很久，面包涂果酱就是当时最合理的办法。</p>
+<p>这段把一个道德问题还原成时间和钱的问题。今天看人吃外卖和速食，很多议论仍然停在自律上，这几页值得拿出来对照。</p>
+<h3 class="marker">天性解释的落空</h3>
+<p>第一章对付进化解释的方式也很干脆。有学者说，人类祖先爱吃熟透的果子，所以现代人爱吃精炼糖。西敏司承认灵长类和甜味的关联有说服力，然后指出它解释不了为什么有的民族大量吃糖、有的几乎不吃，就像解剖发音器官解释不了汉语和英语的区别。</p>
+<p>这个比方很好用。凡是拿一种普遍天性去解释某时某地的特殊现象，都可以照这样问一句，别处的人也有同样的天性，为什么没有同样的事。</p>
+<h3 class="marker">阿奎那的一句裁定</h3>
+<p>斋戒能不能吃加糖的香料，这个问题本身就有意思。阿奎那给出的理由是它像药，帮助消化。一种好吃的东西只要能归到药里，就绕开了节制的要求。后来卖糖的人也一直在用类似的办法，说它养人、提神、补充快速能量。</p>
+<h3 class="marker">帕默斯顿的长篇挖苦</h3>
+<p>这段发言值得读原书。英国不许自己人吃奴隶种的糖，却肯帮巴西运糖、炼糖、转卖给德国人和殖民地的人。原则划在餐桌上，生意照做。把供应链拉长、把不光彩的环节挪到别处，这种做法今天也不陌生。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这本书出版四十年了，我觉得它最站得住的是提问方式，最需要小心的是推断的部分。</p>
+<h3 class="marker">它做成了什么</h3>
+<p>把一件最不起眼的东西写成一部跨大西洋的历史，后来讲盐、讲棉花、讲鳕鱼的书很多都走这条路。更重要的是它坚持两头都写，不让读者只记得甜茶的温暖，忘了砍蔗的人。</p>
+<p>饮食结构那套核心和外围的分析也很耐用。看任何时代的饭桌，先问主食是什么、下饭的是什么、两者比例怎么变，立刻就能看出很多东西。糖从外围一路长大，最后让核心缩小，这个图景清楚有力。</p>
+<p>顺延和广延这一对概念我也觉得有用。流行从上往下传是常见的说法，他补上了下层自己造意义的那一面。工间甜茶并不是学贵族喝下午茶，工人需要它比下午茶成为社交仪式还早。</p>
+<h3 class="marker">要留神的地方</h3>
+<p>第一，需求这一头的证据偏薄。书里关于种植园和关税的材料多出自历史学者的研究，关于普通人怎样想、怎样接受糖，直接的声音很少，作者自己也说“因此一些猜测不可避免”。《纽约书评》当年的评论也认为，把生产和消费关联起来是这本书最棘手的一环。</p>
+<p>第二，权力这个词有时伸得很宽。谁制定了关税可以查，工时和工厂节奏怎样让人偏爱甜食，多半是合理的推论，很难证明换一种条件就不会如此。读的时候最好分开记，哪些是有账可查的事，哪些是他的解释。</p>
+<p>第三，工人的选择在书里偶尔显得很被动。他承认工人也主动拿甜茶招待客人、过节、给自己一点安慰，可论证的重心始终压在供给一边。一个人明知不那么营养还是喜欢热甜茶，这里面的快乐值得更认真的对待。</p>
+<p>第四，数字要当估计看。早期人均消费量是后人推算的，全国平均又盖住了阶级、性别和年龄的差别，书里自己反复提醒这一点。第一章说1900年糖提供近五分之一热量，第三章给的是约六分之一和百分之十四，引用时宜留余地。</p>
+<p>第五，第五章写的是1980年代初的美国，有些担心后来被证实，有些说法如今需要更新的材料。糖和健康的关系，这本书点到为止，想了解要看今天的营养学研究。</p>
+<p>第六，书以英国为样本。法国、中国吃糖方式不同，作者提到了，解释得很简略。英国这条路能推广多远，需要别国的研究来回答。把英国工人爱上糖的经过直接当成所有现代人的经过，会走得太快。</p>
+<h3 class="marker">放到中国看</h3>
+<p>书里几处提到中国，说中餐里的甜多半出现在不经意处，也不固定在一餐末尾，消费量较低而差距在缩小。今天走进便利店，含糖饮料、点心、外卖里的调味，很多糖同样藏在不觉得甜的地方。他问的那几个问题可以原样拿来问。</p>
+<p>我最愿意带走的是一个习惯。看到一种大家都喜欢、好像天经地义的东西，先问它什么时候才变得到处都是，谁让它便宜，谁从中赚钱，人们是在什么处境里离不开它。问完这些，再谈喜好和选择。</p>
+<p class="closing-quote">一杯甜茶看上去是最私人的小享受，往回追，能追到巴巴多斯的甘蔗地、议会里的关税表和工厂的午休铃。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本文依据王超、朱健刚译本（商务印书馆 2010）全书写成，引号内文字出自该译本。书中的历史数据多转引自他人研究，本文未逐一核对原始文献。</p><p>2. 关于本书的评价参考了《纽约书评》1985年的评论摘录。1900年糖占热量的比例，书中第一章与第三章的说法略有出入。原书数据止于1980年代初。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《甜与权力》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E7%94%9C%E4%B8%8E%E6%9D%83%E5%8A%9B#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
