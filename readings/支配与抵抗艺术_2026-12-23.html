@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>支配与抵抗艺术 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%94%AF%E9%85%8D%E4%B8%8E%E6%8A%B5%E6%8A%97%E8%89%BA%E6%9C%AF#catalogue" title="把《支配与抵抗艺术》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">支配与抵抗艺术</div><p class="cover-sub">潜隐剧本</p></div>
+<div class="cover-meta"><p><strong>著者</strong>詹姆斯·C.斯科特</p><p><strong>译本</strong>王佳鹏 译 南京大学出版社 2021</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">弱者当着强者的面说一套，背过身去说另一套。这本书把背后那一套当作研究对象。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　支配者和被支配者在公开场合的互动是一场演出，斯科特称之为公开剧本。离开对方视线之后的言行，他称之为潜隐剧本。两者之间的差距，藏着被支配者真实的不满、尊严和反抗的念头。</p></div>
+<div class="primer"><p><strong>读法</strong>　全书八章。前四章讲演出和后台的关系，并反驳弱者已经被思想驯服的说法。后四章讲后台在哪里形成、怎样伪装着上台，以及它第一次公开说出口时发生了什么。</p></div>
+<h3 class="marker">一个厨师的话</h3>
+<p>美国内战时期，一位白人家庭女教师玛丽·利弗莫尔记下了黑人厨师阿吉的一段话。阿吉的女儿被指控偷了一件小东西，遭到主人痛打。阿吉只能在旁边看着。主人离开厨房后，她对玛丽说出了压在心里的东西。</p>
+<p>她说的是“那一天总会到来的！”接着是战车的声响、枪炮的火焰和白人的血。这样的话如果当着主人说，后果可想而知。阿吉之所以说得出口，是因为玛丽在她眼里是朋友，或者她实在忍不住了。</p>
+<p>斯科特从这类瞬间出发。阿吉平时的沉默和恭顺是真的发生过的行为，这段诅咒也是真的。只看前者，会以为她认命了。只要瞥见一次后者，任何关于她的天真解释就都站不住。</p>
+<p>阿吉的例子还说明一件事。后台话语往往比前台激烈得多。压得越久，想象中的清算越彻底。她说的不只是自己女儿这一顿打，里面还有对整个奴隶制度的控诉和对翻转那一天的期盼。</p>
+<p>斯科特提醒，这类话很少能进入历史记录。阿吉的话能留下来，靠的是一位愿意听又事后写下来的旁观者。大多数人的后台话语随着说话的人一起消失了。</p>
+<h3 class="marker">两种剧本</h3>
+<p>公开剧本指从属者与支配者当面互动的那一套言行。它常常是礼貌、顺从、体面的。支配者这一方也在演，他要显得威严、公正、有把握。双方合在一起，维持着一个大家都说得过去的画面。</p>
+<p>潜隐剧本指离开对方直接观察之后的话语和行动。它包括私下的咒骂、玩笑、梦想，也包括偷猎、怠工、藏粮这样的实际做法。它只在特定的场合、面对特定的人群才出现。</p>
+<p>斯科特提醒读者，公开剧本不能说明事情的全部。支配越严厉，权力越专横，从属者的表演就越要做足，台面上的东西离真实想法也就越远。反过来，单凭台面上的恭敬去推断人心，几乎一定会推错。</p>
+<p>他也不认为后台一定比前台更真。后台同样有观众，同样有压力，人们在同伴面前也要表现得合群、有骨气。他要研究的是两套剧本之间的差距，以及这个差距随权力状况怎样变化。</p>
+<h3 class="marker">爆发的那一刻</h3>
+<p>导论性的第一章举了一个文学例子，乔治·艾略特《亚当·贝德》里的波伊泽太太。她是老乡绅唐尼索恩的佃户，每次乡绅上门都意味着新的负担，他们一家一直忍着，表面恭敬。</p>
+<p>这一次乡绅提出一项交换土地的安排，明显对佃户不利。波伊泽太太当场发作，把多年积下的话一口气说完，把乡绅赶得狼狈离开。事后丈夫又怕又得意，她本人则感到痛快。</p>
+<p>她打了一个比方，说人如果老是“像软木塞塞住瓶子那样抑制住自己”，活着就没什么乐趣。斯科特看重这个液压式的比喻。长期压住的话语会形成压力，说出口时有一种释放感。</p>
+<h3 class="marker">主人也在演</h3>
+<p>第一章还借用了奥威尔的《射象记》。一个在缅甸当差的英国人拿着枪，面前是围观的当地人。他本不想射杀那头大象，却觉得自己不开枪就会显得软弱可笑。</p>
+<p>看上去他是主角，实际上是观众在推着他走。书中译文写道，当白人成为暴君的同时，“他们同时也毁灭了自己的自由”。支配者必须维持支配者的样子，这本身就是一种束缚。</p>
+<p>所以精英也有自己的潜隐剧本。种族主义者在外人面前不说的话，官员只在圈内谈的算计，贵族关起门来的放纵和抱怨，都不会出现在公开仪式里。两个阵营各有各的后台。</p>
+<p>斯科特举南斯拉夫异见者吉拉斯对官僚会议的批评为例。台上的会议只是露面和表态，真正的决定在别处做出。掌权者花大力气让外人看到团结一致，正说明这个画面需要经营。</p>
+<h3 class="marker">结构相似的处境</h3>
+<p>第二章交代研究范围。斯科特原本研究马来西亚一个叫塞达卡的村庄，发现穷人当面对富人说的话和背后说的话相差很大。他由此想到，处境类似的群体可能都有这种双重结构。</p>
+<p>他选取奴隶制、农奴制和种姓制作为主要材料，再旁及殖民统治和种族支配。这些制度的共同点是强制榨取劳动和物品，并且假定上下等级是天经地义的。从属者没有公开的政治权利，还常常受到侮辱。</p>
+<p>他说这些支配形式之间存在某种家族相似性，因此可以拿来比较。他也承认，要真正确认这些模式的价值，还需要把它们放回各自的历史和文化里去。</p>
+<p>在这类关系里，受伤害的不只是肚子。挨打、被呼来喝去、眼看亲人受辱而不能出声，这些经验在潜隐剧本里占很大分量。斯科特因此把尊严和自主放在很靠前的位置。</p>
+<p>他说剥削当然是支配的主要目的，“无论如何，剥削都是支配的主要目的。”不过榨取的过程总要通过羞辱人的社会关系来进行，愤恨正是从这里长出来的。</p>
+<p>种姓制里的贱民、农奴制里的农民、种植园里的奴隶，日常都要用规定的称呼、姿势和语气。错一个词可能招来惩罚。长年累月，恭敬成了熟练的技术。</p>
+<p>书中举黑人作家理查德·赖特的自传《黑孩子》，写一个少年怎样学会在白人面前控制表情和语气。控制自己本身要花很大力气，回到同类中间才能卸下来。黑人少年互相对骂的游戏，也被看作练习忍住不发作。</p>
+<p>他还拿决斗作对照。上层人受了侮辱可以向对方挑战，保住面子。从属者没有这种权利，受辱只能咽下去，于是想象中的还击就留到后台。</p>
+<p>所以当约翰逊在1910年的拳击赛里击败白人对手杰弗里斯，黑人社群的狂喜远远超出体育。那是平时只能想的事情在众目之下发生了。泰坦尼克号沉没后黑人中间流传的反讽歌曲，也带着类似的心情。</p>
+<h3 class="marker">四种政治话语</h3>
+<p>第二章把从属者的政治话语分成四种。第一种最公开，它借用支配者自己宣扬的理想，在这套说法内部提出要求。比如农民请求仁慈的领主兑现他的仁慈。</p>
+<p>第二种就是潜隐剧本本身，只在后台说。第三种处在中间地带，话在台面上讲，却用匿名、含混、玩笑和故事包裹起来，让对方抓不住把柄。民间故事、流言、双关语大多属于这一类。</p>
+<p>第四种最少见，也最有爆发力。它是后台的话第一次毫无遮掩地冲上台面。前三种长期存在，第四种往往只在某些历史关头出现。</p>
+<p>斯科特给第二、第三种加上伪装下的实际行动，起了一个总名，叫潜隐政治。它像红外线一样，处在可见光谱之外，通常的政治学看不见它。</p>
+<h3 class="marker">公开剧本做了什么</h3>
+<p>第三章分析公开剧本的功能，归纳出几项。一是肯认，通过仪式、称谓和礼节一遍遍确认谁在上谁在下。二是隐藏，把不好看的事情挡在视线之外。</p>
+<p>三是委婉化，给强制和剥夺换一个体面的名字。四是营造一致同意的样子，让上层看起来铁板一块，让下层看起来心甘情愿。</p>
+<p>书中举了欧文在新拉纳克纺织厂使用的沉默的监控器。那是一块四面涂成黑、蓝、黄、白四色的小木块，挂在每个工人的岗位上，朝外的那一面表示他前一天表现如何。评价被变成随时可见的东西。</p>
+<p>阅兵和庆典也在展示秩序。作者讲到1985年老挝的一场十周年阅兵，街上几乎没有多少观众。他由此追问，这些演出到底演给谁看。</p>
+<p>他的回答是，很大程度上演给精英自己看。整齐的队列和恭敬的致辞让统治者相信自己的力量和正当性。公开剧本既对下，也对内。</p>
+<p>反过来，支配者对未经批准的聚集格外警惕。美国南部有的法规禁止五名以上奴隶在缺少白人监督时聚在一起。台面之下的交流本身就被看作威胁。</p>
+<p>公开场合的道歉也是一种肯认仪式。从属者越轨之后当众认错，不论心里怎么想，都等于重新承认了规则。掌权者在意的是这个表态被所有人看见。</p>
+<p>伪装并不只属于最底层。书里说卢旺达的图西人在胡图人面前装作只喝牛奶和牛血、不吃牛肉，好显得更有威严，实际上私下照吃。要维持上等人的形象，同样得躲起来。</p>
+<p>第三章还讨论了语言。支配者喜欢用好听的词，把压制叫作安定，把驱赶叫作搬迁，把抢走叫作征收。用词本身就在规定什么可以看见、什么不必提起。</p>
+<p>从属者在公开场合也得用这套词。说错了词，等于承认自己另有看法。因此台面上的语言越整齐，越说明有人在维护它。</p>
+<p>公开剧本还讲究细节上的不对称。支配者可以直呼其名、随意打断、开对方玩笑，从属者却必须用敬称、等对方先开口。每天重复的这些小动作，比正式宣告更有效地提醒双方各自的位置。</p>
+<h3 class="marker">弱者真的被说服了吗</h3>
+<p>第四章处理全书最有争议的问题。一种很有影响的看法认为，被统治者之所以顺从，是因为他们接受了统治者的观念，相信现有秩序是正当的，或者至少是无法改变的。</p>
+<p>斯科特把这种看法分成厚的和薄的两个版本。厚版本说从属者积极相信那套辩护，薄版本说他们只是觉得秩序自然而然、无可逃避。前者他认为几乎站不住，后者他认为也远远不够。</p>
+<p>首先，恭敬的行为不能当作相信的证据。在危险面前，理智的人都会装出相信的样子。研究者看到的多半是公开剧本，于是把表演当成了内心。</p>
+<p>其次，即使在最严酷的制度里，被支配者照样能想象一个颠倒过来的世界。千禧年式的梦想、末日审判、最末者居首的说法，在许多文化传统里都有。想象力并没有被关住。</p>
+<p>第三，支配性的观念本身会给下层提供批评的武器。领主宣称自己保护百姓，百姓就可以拿这句话要求他。统治者为自己编的理由越漂亮，留下的把柄越多。</p>
+<p>书里也讨论了葛兰西以来的霸权说法和布迪厄对习性的分析。斯科特承认它们抓住了一些东西，比如人容易把长期存在的安排当作天经地义。可是从没见过别的活法，不等于想不出别的活法。</p>
+<p>他还指出一个经验事实。如果弱者真的被说服了，历史上一次又一次的反叛就很难解释。最需要解释的问题也许应当倒过来，为什么在力量悬殊的情况下，仍然有那么多人敢于一试。</p>
+<p>英国学者威利斯研究过一群工人家庭出身的中学生，他们嘲笑学校那套上进的说教。斯科特借此说明，看透一套说法和摆脱它带来的处境是两回事。不信的人也可能照样走进父辈的工厂。</p>
+<h3 class="marker">天真的君主主义</h3>
+<p>俄国农民相信沙皇仁慈，坏事都是下面官吏干的。这常被当作蒙昧的例子。书里换了一个角度看。</p>
+<p>1861年农奴解放之后，喀山省比兹恩地区的农民发现赎金和劳役比以前还重，有人宣称解放法令其实给了他们完全的自由，是官员扣下了真正的旨意。1875年契吉林的农民拒缴土地赎金，也是以极恭敬的措辞向沙皇请愿。</p>
+<p>相信好沙皇，可以让农民在不挑战君权的名义下抵制一切实际的负担。官员拿不出令他们满意的旨意，就可以说他是假传圣旨。这套信念给反抗提供了掩护和理由。</p>
+<p>日本德川时代的农民请愿、法国大革命前的陈情表也有类似结构。话说得越守规矩，要求就越容易摆到台面上。</p>
+<h3 class="marker">监狱里的挑剔</h3>
+<p>另一个例子来自挪威一座监狱的研究。囚犯最痛恨的是管理者随意分配特权和惩罚，让人无从预料。</p>
+<p>他们的办法是事事挑剔，要求管理者严格按照他自己公布的规则办事。表面上这是在认同监狱的规章，实际上是在拿规章捆住看守的手。权力因此变得可以预测。</p>
+<p>斯科特由此认为，从属者在行动上受到的束缚远远大于思想上的束缚。他们之所以看上去安分，主要是因为力量悬殊、组织困难和监视严密，并非因为心里服气。</p>
+<p>米尔格拉姆的服从实验也被拿来讨论。人容易被诱导去做违背良心的事，这一点他不否认，但服从行为本身仍旧不等于认同。</p>
+<p>他也承认有一种情形更接近内化。如果从属者可以指望日后自己也坐到上面的位置，比如长子熬成家长、学徒熬成师傅，就更可能接受眼下的规矩。非自愿、没有出头之日的支配则很难得到这种认可。</p>
+<p>自愿加入的团体和被强迫的关系因此要分开看。前者的成员有较大的退出余地，愿意相信的理由更多。后者靠强制维持，恭敬表现得再足，也更该存疑。</p>
+<h3 class="marker">后台在哪里</h3>
+<p>第五章问潜隐剧本从哪里来。斯科特先借心理学里的抗拒理论指出，人想要自由和自主，强加的东西会引起反弹。受强制的服务需要不停监视，一松懈，表演的劲头就下降。</p>
+<p>可是一个人单独受辱，愤怒只能闷着。要变成共同的剧本，需要能说话的场所和能说话的人。</p>
+<p>奴隶有他们的树丛秘密聚会处，书中称为静默藤架，还有奴隶自己的宗教仪式。欧洲工人有咖啡馆和小酒馆。这些地方掌权者看不清、管不全，话语在这里反复打磨。</p>
+<p>各国当局对此心知肚明，想办法取缔聚会、派密探、限制流动。争夺社会空间本身就是一场斗争。后台是一点点守住的，没有谁白白送给从属者。</p>
+<p>传递这些话语的常是流动的人，卖艺的、小贩、游方传道者。书里提到1476年一位年轻鼓手的预言，他吸引人群的那些主题早就在宗教异议的地下传统里流传。</p>
+<p>后台内部也有纪律。同伴会对告密者、讨好主人的人施加压力。越是矿工、水手、伐木工这样与外界隔开、彼此依赖的群体，这种团结越紧，潜隐剧本也越一致。</p>
+<p>空间还决定剧本的样子。分散居住、语言不通、流动频繁的从属者很难形成共同的说法。当局有时故意把不同来源的劳工混编在一起，让他们彼此难以交谈，这就是分而治之。</p>
+<p>反过来，聚居、长期共处、外人听不懂的方言，都能给后台加一道墙。书里据此解释，有的群体一遇事就能迅速一致行动，有的群体虽然同样受苦，却各自忍着。</p>
+<p>斯科特还提到女性的处境。苏联农业集体化时期，农村妇女出面哭闹抗议，男人在后面默默站着。她们利用当局对妇女的轻视作掩护，风险相对小一些。这也是一种借身份做的伪装。</p>
+<h3 class="marker">伪装着上台</h3>
+<p>第六章题词引了一句牙买加黑人谚语，“用弯曲的棍子去抗击笔直的鞭子。”意思是正面打不过，就绕着弯打。</p>
+<p>伪装有两条路。一条是把说话的人藏起来，话可以很直。匿名信、夜里的纵火、神灵附体时的斥骂、查不到源头的谣言都属于这一类。附体者骂了丈夫或主人，事后可以说那是神灵说的。</p>
+<p>闲言碎语和巫术指控能伤人，却难以追查。法国大革命时期乡村的大恐慌，说明谣言怎样把人们的恐惧和愿望一起传开。</p>
+<p>另一条是把话本身藏起来，说话的人可以在场。委婉语、双关、发牢骚、含糊的嘟囔，让听者明白其中的敌意，又没法据此定罪。</p>
+<p>昆德拉小说《玩笑》里有一场劳改营的接力赛。被罚的士兵拼命表现得过分笨拙，把比赛变成闹剧，看守知道受了嘲弄，却挑不出哪一条违规。</p>
+<p>还有1983年波兰罗兹市的例子。居民在政府新闻播出时间集体上街散步，有人反戴帽子。每个动作单看都无可指责，合在一起的意思谁都懂。当局后来调整宵禁，逼得人们换别的办法。</p>
+<h3 class="marker">故事、版画和狂欢</h3>
+<p>口头文化是最好的藏身处。民间故事没有固定作者，每讲一次都可以调整，风声紧时讲得温和，安全时讲得放肆。</p>
+<p>南方奴隶的布雷尔兔故事里，弱小的兔子靠机智一次次捉弄强者。故事可以说只是逗孩子的，听的人心里另有体会。</p>
+<p>欧洲流传的世界颠倒版画画着老鼠吃猫、鹅烤人。有人说这类东西只是出气的安全阀，有利于统治。斯科特认为，想象颠倒秩序本身并不保证有益于现状。</p>
+<p>狂欢节给了人们戴面具说话的机会。书中借拉杜里对1580年罗马城起义的重建说明，节庆可以变成动员和冲突的场合。如果狂欢只是发泄，当局就用不着那样提防它。</p>
+<p>他引了牙买加、美国南部和欧洲多地的材料，说明节假日常常让掌权者紧张。同一场节庆，上面想把它办成安抚，下面想把它办成示威，结果取决于较量。</p>
+<p>发牢骚同样有分寸。叹气、嘟囔、故意放大的抱怨天气和身体，对方听得出不满，说话的人却可以随时否认。斯科特把这类声音看作介于沉默和公开指控之间的地带。</p>
+<p>机智人物故事还兼有教育作用。孩子从中学到，面对比自己强的对手不要硬碰，要装傻、要等机会、要利用对方的自负。一代人把求生经验装在故事里传给下一代。</p>
+<p>基督教在美国南部的遭遇也类似。主人要奴隶听到的是顺从主人的教导，奴隶在自己的聚会里偏爱摩西带人出埃及的故事。同一本经书，台上台下读出两种意思。</p>
+<h3 class="marker">不说话的政治</h3>
+<p>第七章进入实际行动。偷猎、偷伐、藏匿粮食、逃税、磨洋工，单个看只是小违法，合起来可以改变资源的归属。</p>
+<p>森林是一个典型战场。1836年普鲁士的207000件起诉案里，有150000件是森林犯罪。1842年在巴登一地，平均每四个居民就至少有一人被定过罪。民众并不认为林中取柴是偷。</p>
+<p>俄国的统计材料也显示，农民少报耕地，使1917年的可耕地估算明显偏低。这类行为不发宣言，不设首领，却让上面的账永远对不上。</p>
+<p>斯科特认为，这种抵抗与公开的思想异议配套存在。偷猎者背后有一整套关于谁有权使用山林的共同看法，乡邻替他们作证和隐瞒。书中提到，有铁匠毁了新建鱼塘的水坝，起诉方在方圆几里内找不到一个证人。</p>
+<p>他用一张对应表归纳。针对物质上的榨取，有公开的请愿罢工，也有偷盗怠工。针对地位上的羞辱，有公开的反驳，也有后台的咒骂。针对意识形态，有公开的反对主张，也有异端传说和复仇幻想。</p>
+<p>台面下的部分还在不断试探界线。今天多占一点没人追究，明天就再进一步。他把这比作水流对大坝的冲压，哪里松动就往哪里涌。</p>
+<p>所以他反对安全阀理论。弗雷德里克·道格拉斯等人早已指出节假日可能被主人用来消解反抗，但斯科特认为，后台的话说得再多，压力也未必消散，它还可能在那里积蓄和组织起来。</p>
+<p>他的结论很干脆，“毫无疑问，潜隐政治就是真正的政治。”和自由民主制下的政治相比，这种政治往往风险更高，处境更严酷。</p>
+<p>斯科特特别提醒，从记录上看，成功的日常抵抗恰恰是看不见的。偷到了没被发现，拖延了没被追究，档案里什么都不会有。政治史因此容易只记下失败的起义和被抓住的人。</p>
+<p>这种政治也有它的战略考虑。无权者避免正面冲突，是因为正面冲突常常换来灭顶之灾。不署名、不设首领、不留文字，当局想镇压也找不到对象，一处被打掉，别处照旧进行。</p>
+<h3 class="marker">第一次说出口</h3>
+<p>第八章写潜隐剧本公开宣告的时刻。1989年12月21日，齐奥塞斯库在布加勒斯特召开电视直播集会，想显示局面仍在掌握中。人群里的年轻人开始发出嘘声，那套一致拥护的画面当场破裂。</p>
+<p>1988年智利公投前，政治人物里卡多·拉各斯在电视上直接指责皮诺切特。主持人几次打断，他不予理会，说“我是在为15年来的沉默而说话。”</p>
+<p>斯科特说，拉各斯讲的内容并不新鲜，成千上万的人在安全的地方想过说过很多年。新鲜的是它第一次对着当事人公开说出来。</p>
+<p>个人层面的例子是道格拉斯。他少年时与专门驯服奴隶的主人动手对抗，两人僵持不下。他后来写道，“现在，我是一个人了”。身份没有改变，他已经不再怕死。</p>
+<p>苏联公开化时期，一位叫舍明诺夫的普通人给党代会发了电报，署上真名提出批评。他说感觉移除了灵魂里的一块绊脚石。重要的是用自己的名字说话带来的轻松。</p>
+<p>这种时刻常带着狂喜和混乱。压抑多年的人一旦登上舞台，有太多话要说，太多事想做。1970年波兰沿海工人喊出打倒红色资本家，一个口号就概括了厨房餐桌上积累的无数冷话。</p>
+<p>1980年格但斯克的起因是起重机女工安娜·瓦伦第诺维茨被解雇。气氛像过节一样，工人开着经理的轿车去接她回来。一个后台早已熟悉的委屈，变成了公开的集体行动。</p>
+<p>公开宣告还需要被人看见和传开。第一个人站出来，其他人先是屏住呼吸看他会怎样。如果惩罚没有立刻降临，跟进的人就会增加。齐奥塞斯库那场集会的关键，正在于电视让全国同时看到了这一刻。</p>
+<p>宣告也可能失败。说话的人被抓走，周围的人重新低头，台面很快恢复原状。斯科特没有把决裂写成必胜的故事，他强调的是那一刻暴露出的东西，让双方都知道原来的一致是演出来的。</p>
+<h3 class="marker">克里斯玛从哪里来</h3>
+<p>人们常说某个领袖有魅力，能一下子点燃群众。斯科特认为，这种力量是一种关系。说话的人之所以打动人，是因为他说出了听众早已在后台反复讲过的东西。</p>
+<p>波伊泽太太的话痛快，是因为邻居们心里都有同样的话。可以说她的台词早由大家的潜隐剧本写好，她只是第一个念出来的人。</p>
+<p>英国内战时期掘土派的代言人温斯坦利提出土地是公共的财富，甚至主张买卖土地当处重罪。斯科特看作是用更系统的方式做了波伊泽太太做的事。</p>
+<p>时机取决于压力和约束的对比。当监视和惩罚的力量松动，或者积累的愤怒超过了恐惧，第一个开口的人就会出现，跟上来的人往往多得超出预料。</p>
+<p>全书结尾说，这种爆发之所以看起来疯狂，也许是因为无权者太缺少登台的机会。所谓突然爆发，其实有很长的史前史。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">斯科特要改变的是读证据的习惯。看见顺从，先别下结论。</p>
+<p>第一层意思是方法上的。历史档案和社会调查能记下的，绝大部分是公开剧本。官府文书、当面的访谈、仪式场面，都产生在权力在场的时候。如果只靠这些材料，研究者得到的会是支配者希望呈现的那个世界。</p>
+<p>所以要主动找后台的痕迹，匿名信、民间故事、私下的歌、偷猎案卷、出事时突然涌出的话。还要留意同一批人在不同对象面前说法的差异。差异越大，说明他们当面所说的越不能照单全收。</p>
+<p>第二层意思针对霸权理论。许多解释社会稳定的说法都假定弱者在思想上被俘获了。斯科特认为这把表演当成了信念。稳定更多靠力量对比和社会隔离维持，一旦条件改变，看似认命的人可能很快换一副面孔。</p>
+<p>这也解释了为什么剧变常让旁观者措手不及。观察者盯着台面，台面长期平静，就以为水下也平静。其实话早就在别处讲熟了，缺的只是一个能讲出来的机会。</p>
+<p>第三层意思是重新划定什么算政治。没有政党、没有宣言、没有游行，不等于没有政治。在公开组织会招来灭顶之灾的地方，偷懒、装傻、传话、藏粮就是人们能用的政治手段，并且持续改变着双方的实际边界。</p>
+<p>第四层意思关于尊严。人反抗不单为了多分一点粮食，也为了不再被当面羞辱时还要赔笑。长期吞下去的侮辱会在后台长成报复的幻想。公开说出真话的快感之所以强烈，就在于它同时找回了自己。</p>
+<p>最后，作者的态度很克制。他不认为后台话语必然通向解放，也不认为一次爆发必然成功。潜隐剧本里可以有正义感，也可以有血腥的复仇想象。他要说的是，这些东西一直存在，应当被看见。</p>
+<p>他还提醒，后台是在冲突中形成的。哪里能聚会、谁能传话、同伴之间怎样约束，这些具体条件决定一个群体能不能把个人的怨气变成共同的语言。没有空间，愤怒就只能停在每个人心里。</p>
+<p>第五层意思涉及掌权的一方。公开剧本靠威吓维持得越好，掌权者得到的真话越少。他看到的满场赞同有多少是真的，自己也无从判断，误判形势的风险随之增加。</p>
+<p>这就是书里第八章那种场面让当事人措手不及的原因。齐奥塞斯库组织集会时，想必以为人群仍会照常鼓掌。长期要求表演的人，最后也可能被表演蒙住眼睛。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">几处写法和看法，单独拿出来也值得记住。</p>
+<h3 class="marker">把射象记读成支配者的困境</h3>
+<p>读奥威尔那篇文章，常见的理解是殖民者的良心挣扎。斯科特从中读出了表演的双向性。被看的人以为自己在控场，其实每个动作都在迎合观众的期待。</p>
+<p>这一读法把支配者也放进了剧场。他需要下面的人相信他无所畏惧，为此不得不做自己不想做的事。一个人越依靠威严统治，能偏离威严形象的余地就越小。</p>
+<p>放到今天也不难看出类似情形。必须永远显得正确的人，往往最难承认错误，他身边的人也最难对他说实话。说真话的渠道一堵，后台就越说越多。</p>
+<h3 class="marker">过分的服从也能是反抗</h3>
+<p>书里写到接力赛那类做法，特别见功夫。反抗不一定表现为违命，也可以表现为把命令执行得荒唐。字面上照办，精神上掏空，让下命令的人出丑而抓不到把柄。</p>
+<p>这提醒人，单看服从率说明不了什么。同样是照章办事，有的是认真做，有的是故意只做到条文为止。挪威监狱里囚犯抠规章，用的也是这个道理。</p>
+<h3 class="marker">克里斯玛的反过来解释</h3>
+<p>第八章对个人魅力的解释很漂亮。通常的讲法把目光集中在领袖身上，研究他的口才和性格。斯科特把目光转向听众，问他们在那之前私下讲了些什么。</p>
+<p>没有那些长年的私下练习，再动听的话也落不到实处。有了那些练习，一个并不出众的人，只要敢第一个开口，就可能被推到前面。瓦伦第诺维茨原本就是一名普通的起重机操作工。</p>
+<p>这一点对判断突发事件很有用。与其追问是谁煽动了人群，不如先问这群人平时在哪里说话、说些什么。</p>
+<h3 class="marker">沉默也有内容</h3>
+<p>拉各斯那一段尤其见力量。他打破的沉默里面装着内容，这些话已经在家里、在朋友间、在地下刊物里存在了十五年。电视上那几分钟只是把它挪到了另一个位置。</p>
+<p>书里因此把沉默看成有分量的状态。一片安静可能意味着认同，也可能意味着大家在等。两种安静从外面看几乎一样，只有条件变化时才分得开。</p>
+<h3 class="marker">信好沙皇的农民</h3>
+<p>俄国农民的例子同样值得细读。表面上他们比谁都忠诚，实际上每一次忠诚的表白都在为拒绝缴纳找理由。这让人重新理解那些打着拥护旗号的诉求。</p>
+<p>当人们引用上面自己说过的话来提要求时，很难分清是真信还是策略，很多时候两者兼有。斯科特的贡献在于指出，研究者没有资格默认那只是真信。</p>
+<h3 class="marker">公开剧本自己也会绊住支配者</h3>
+<p>第四章那条线索值得单独记一下。统治者宣称自己为民做主，这话一旦说出口，就成了下面可以引用的依据。监狱公布了规章，囚犯便拿规章要求看守。</p>
+<p>支配者为了好看而做的表演，会在某些时候变成约束自己的绳子。弱者不需要另造一套道理，拿对方的道理就够用，而且更安全。这种借力的打法在今天的劳动纠纷和业主维权里也常见到。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这本书给出了一副很好用的眼镜，戴久了也要记得它的盲区。</p>
+<p>它最站得住的地方，是那条朴素的区分。人在有权者面前和背后说话不一样，几乎每个上过班、受过管束的人都有体会。斯科特把这个常识变成了一套可以分析历史的工具，并且用大量跨地区的材料撑起来。</p>
+<p>他对霸权理论的反驳也很有力。把顺从直接当作认同，是很多解释里偷偷跳过的一步。要求研究者先排除恐惧和表演，再谈信念，这个次序是对的。</p>
+<p>不过反驳得太彻底，也会漏掉一些东西。现实里确实有人真心接受了对自己不利的观念，并且在没有任何监视的场合也这样想、这样教孩子。书里对这种情况给的位置偏少。</p>
+<p>还有一个方法上的难处。潜隐剧本按定义就藏着，能留下来的多半是爆发时刻和文学描写。如果平时的沉默也能用藏得好来解释，这个说法就很难被证伪。用的时候应当先想清楚，什么样的证据会让人承认这里确实没有另一套话。</p>
+<p>材料来源也值得留意。书里不少关键场景出自小说和散文，艾略特、奥威尔、昆德拉都在其中。它们能把机制讲得很清楚，却不能代替对具体社会的调查。作者自己也说，要确认这些模式，还得放回特定的历史里检验。</p>
+<p>比较的范围也有代价。为了突出结构相似，不同制度和文化的差别被压低了。从属群体内部的高低、性别之间的压迫、同伴纪律对异议者的伤害，书里提到过，篇幅都不多。后台并不天然平等，那里同样可能有另一层支配。</p>
+<p>精英一侧的潜隐剧本也只开了个头。掌权者私下的分歧和动摇，对剧变能否发生常常很关键，这部分读者需要到别处补。</p>
+<p>即便如此，它对理解今天的组织和网络仍有启发。会议上一致通过、群里另有说法、匿名区骂得很凶，这些现象都可以用台前和台后的关系来看。管理者若只收集署名的意见，听到的大概率是公开剧本。</p>
+<p>反过来读者也可以问自己，哪些话我只敢在后台说，哪些人在我面前可能一直在演。这两个问题不舒服，却很实用。</p>
+<p>还要加一句提醒。匿名区和私下抱怨里的话也有夸张和迎合同伴的成分，把它直接当作人心，同样会看错。比较稳妥的做法是看两边差多少、什么时候在缩小或拉大。</p>
+<p>整体说来，这是一本观点鲜明、例子丰富的书。它适合用来提出问题，回答问题时还要靠手头的具体证据。</p>
+<p>读法上的建议是先读第一章和第八章，抓住开头和结尾的场面，再回头读中间几章的分析。第四章论证最密，值得慢读，也最适合拿自己的经历去检验。</p>
+<p class="closing-quote">台面上的平静是一条信息，它本身不是结论。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本文依据王佳鹏译本《支配与抵抗艺术：潜隐剧本》（南京大学出版社2021年版）全书撰写，引号内文字出自该译本。</p><p>2. 书中的历史数字和事例均按原书转述，未逐一核对原始档案。第四部分是解读者的评价。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《支配与抵抗艺术》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%94%AF%E9%85%8D%E4%B8%8E%E6%8A%B5%E6%8A%97%E8%89%BA%E6%9C%AF#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
