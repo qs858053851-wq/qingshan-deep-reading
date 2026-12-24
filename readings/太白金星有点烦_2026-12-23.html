@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>太白金星有点烦 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%A4%AA%E7%99%BD%E9%87%91%E6%98%9F%E6%9C%89%E7%82%B9%E7%83%A6#catalogue" title="把《太白金星有点烦》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">太白金星有点烦</div><p class="cover-sub">一个想升金仙的老办事员，和一只讨不回名字的猴子</p></div>
+<div class="cover-meta"><p><strong>著者</strong>马伯庸</p><p><strong>译本</strong>湖南文艺出版社，2023年6月</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">天庭的启明殿主李长庚接下一件协调工作，替取经的唐僧安排劫难。他一边同观音抢功、分锅、报销，一边无意间翻出五百年前大闹天宫的底账。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　李长庚受命给玄奘造九九八十一难，各路神佛往队伍里塞人，他忙着摆平。一只叫六耳的小妖来告状，说孙悟空顶了自己的拜师名额。老神仙查清了真相，却没能救下它。</p></div>
+<div class="primer"><p><strong>读法</strong>　按章节顺读即可。前十几章是轻快的职场喜剧，第二十一章通臂猿猴去世以后分量陡然变重，末尾几章值得放慢。</p></div>
+<table class="cast"><tr><td>人物</td><td>身份，在书里做什么</td></tr><tr><td>李长庚</td><td>即太白金星，启明殿主，修金仙卡了几百年</td></tr><tr><td>观音</td><td>灵山派来对接取经的菩萨，先算计后结盟</td></tr><tr><td>玄奘</td><td>取经正主，名义上是佛祖二弟子金蝉子转世</td></tr><tr><td>孙悟空</td><td>取经首徒，对什么都冷淡</td></tr><tr><td>六耳</td><td>小猴妖，状告孙悟空冒名顶替</td></tr></table>
+<h3 class="marker">一份推不掉的差事</h3>
+<p>开篇第一句是<span class="anchor">太白金星李长庚最近有点烦</span>。他骑着快要老死的仙鹤回殿，桌上等着一件西天的协调事务。灵山要扶持玄奘取经，天庭配合护法，护法就是按现成的锦囊方略制造可控的劫难。</p>
+<p>观音负责对接，起初只让他安排一难。等他写好揭帖，也就是向三界公布的宣传稿，才知道定额是八十一难，而他的名字已经和这事绑在一起。观音善于把一件事拆成两难三难，李长庚吃了暗亏。</p>
+<p>第一难就狼狈不堪。三只雇来的野妖看见半空站着三十九位监督的神仙，吓得现了原形。那些神仙分属天庭和灵山，互相盯着，吃住都要启明殿安排。老神仙回来先想的是这笔钱走什么名目能报。</p>
+<p>就在他下班时，一只有六个耳朵的小猴拦在南天门外。它说自己当年考过了菩提祖师的门槛，名额却给了一只灵明石猴。李长庚收下诉状，说会转给有关衙署。这句敷衍是全书的火种。</p>
+<p>观音并没有等他消气。她在去取经路的前方已经先安排好接待，又牵线让西海龙王的三太子做坐骑，经手的全是给玄奘送好处的事。吃力的护法留给启明殿。李长庚原来挑好的锦囊只适合一个人，队伍一添人就得重做。</p>
+<p>开篇几章还交代了他的处境。启明殿管迎来送往，杂事多，没空修持。五百年前一场大乱空出几个金仙名额，他资历够，只差境界。这个盼头让他明知吃亏也把差事做得很细，揭帖标题改了好几遍。</p>
+<h3 class="marker">队伍里的每一个座位</h3>
+<p>两位神仙很快斗起法来。李长庚把一难安排在观音禅院，让观音的名声受损，逼她客气。接着他打听出取经弟子名额只有三个，便想替玉帝塞一个人进去。</p>
+<p>人选是当年调戏嫦娥被贬的天蓬，如今的猪刚鬣。李长庚让他搬到取经路上，又悄悄递一篇公文给玉帝。玉帝送佛祖一条锦鲤，什么都没说，佛祖也就认了。猪八戒挤掉的原定人选黄风怪随即发难。</p>
+<p>这一手的高明在于谁都没开口下令。观音气急败坏，却无法在三十九位监督者面前承认自己没把好关，只能认下这个徒弟。玄奘不情愿，给他另起了一个别名叫八戒。李长庚则当着观音发了一个留着缝的誓。</p>
+<p>黄风怪是佛祖弟子阿傩的人。玄奘同它早就相识，假装被掳，想借机换掉观音。李长庚看穿以后，进洞请教玄奘一个佛学问题，佛祖的传承里哪来的二弟子。玄奘这才明白，自己正被正途弟子当枪使。</p>
+<p>为了掩住这场事故，李长庚拿功劳同护教伽蓝交换，请他们把黄风怪的袭击记成计划内一难。观音另造一个叫灵吉菩萨的化身把妖收走。坏事写进揭帖后，变成了取经队伍求援降妖的寻常故事。</p>
+<p>随后西王母也要安插一人。她的手下当场打碎玻璃盏，好让贬下凡间这个程序走完。这个被叫作沙悟净的红发大汉名额是从观音那里借的，李长庚答应过一阵就让他体面离开。</p>
+<p>沙悟净和猪八戒一见面就不对付。李长庚既答应观音让他走，又要向西王母交代，手里的人事越缠越紧。他因此去找白骨精外包一难，想偷个清闲。白骨精一人分扮三口，多收两份钱，账后来还拖着没结。</p>
+<h3 class="marker">审查与合作</h3>
+<p>大雷音寺接到举报，文殊和普贤亲自下凡试探取经人的定力，专冲着猪八戒去，真正的目标是观音。李长庚被关在小屋里盘问，西王母那边递来一杯茶作暗号，他便一句也不松口。观音那头同样没有出卖他。</p>
+<p>两人从此有了交情。在人参果树下，李长庚同种果子的老同学镇元子合谋，替观音设计一次救树扬名。三位神仙边吃果子边说，心思的一半都花在提防自己人上。</p>
+<p>这次突击考验最后只是把猪八戒吊了一夜。观音顺手把它算成一难，又推进了进度。黎山老母、西王母、玉帝各有盘算，事情的结果早在考场之外定了。李长庚学到的是，先看清对方到底想要什么。</p>
+<p>人参果树下那场谈话很要紧。镇元子靠虚报产量和编排交情做成了大生意，劝老同学看开些。李长庚看不上这套吹捧，却照样拿它来给观音造势。观音感叹，大家把劲使在一处不用提防，干活原来并不累。</p>
+<p>轻松日子很短。花果山的通臂猿猴忽然老死，孙悟空请假回去送别。为了补缺，李长庚叫六耳变成悟空，上场打白骨精。他让受害者替自己的仇人干活，只说案子正在查。</p>
+<p>孙悟空晚归，是因为站在他裂石而生的崖顶想起了旧事。通臂猿猴教他说话，熬夜扎竹筏送他出海寻仙。他还随口提到，花果山的猴子本该不受轮回之苦。老猴偏偏老死了，这个破绽一直拖到末尾才合上。</p>
+<h3 class="marker">百花羞那一回</h3>
+<p>取经人在宝象国遇到公主百花羞，她被黄袍怪掳去十三年。黄袍怪是天上的奎木狼，二十八宿之一。同僚昴日星官熟知天条，一口咬定这是夫妻家事，还说接他们上天是百花羞的福气。</p>
+<p>观音气得摔碎玉净瓶。李长庚起初只怕冲动坏事，听观音说若对这种事视而不见，便不配叫救苦救难，他想起了那只小猴。他设法拖住两位星官，让它们赶不上天庭的轮值点卯。</p>
+<p>李长庚的办法绕得很。他不去告发，只发一道公文请披香殿给下界装几座惩戒计时器，还批了加急。西方七宿必须提前交接，奎木狼下凡的事就瞒不住了。昴日星官这才发现，对方每一步都合乎天条。</p>
+<p>玄奘肯舍身变虎，孙悟空从花果山赶回来，奎木狼最后被罚去给太上老君烧火。处罚很轻，众人都明白。百花羞却终于不用跟它走了。</p>
+<h3 class="marker">五百年前的账</h3>
+<p>为了沙僧离队的事，李长庚去了广寒宫。嫦娥说，沙僧其实是住在蟾宫里的三足金蟾，下凡是为了盯住天蓬，也为自己挣个前程。两边的诉求摸清了，事情便能协调。</p>
+<p>他随口追问，从伐桂的吴刚劈出的裂痕里看见旧画面。二郎神、两位星官和孙悟空醉酒堵在宫门口，时间就在大闹天宫前一天。再对照兜率宫、财神殿和地府的几处破绽，故事对不上了。</p>
+<p>李长庚推演出来，闹瑶池的主角很可能是玉帝的外甥二郎神，孙悟空是替人背了罪名，条件是花果山群猴能长命。官方揭帖把几件事重新排过，看上去因果分明，人人都信。</p>
+<p>六耳在花果山找到了孙悟空藏的录音，拿去举发。三官殿如临大敌，李长庚也被带去问话。他被调离启明殿，明升实降，去管下八洞的散仙。</p>
+<p>这一段里还有平顶山。太上老君借出两个童子，又顺带塞出五件法宝，好向天庭报损耗领材料。财神殿的赵公明抱怨两家合作的账乱成一团。李长庚本想躲进报销里不管闲事，账目偏偏把线索送到他眼前。</p>
+<p>老鹤也在这时到了寿限。李长庚被三官殿的人叫走前，只来得及给它洗一次头顶。等他写完供状回来，鹤已经转生离去。他原地站了很久，发现自己没那么悲伤了，还以为是境界上去了。</p>
+<h3 class="marker">结局</h3>
+<p>通臂的残魂证实，当年是它用一船瓜果换掉了六耳的履历。李长庚写成正式文书呈上去，没有回音。不久取经揭帖传来，出现一个真假猴王，六耳一路打到灵山，被护教金刚打死，公告说它是悟空的心魔。</p>
+<p>观音带着队伍继续走。到了凌云渡，孙悟空登上无底船，一个黑影从身上撕脱出去，他从此眉目慈善。李长庚看懂了玉帝和佛祖的用意，丢掉最后一缕浊念，证得金仙。</p>
+<p>还有一层反转。玄奘让残蜕去灵山成佛，自己以凡人身份回长安译经。悟空的残蜕长出六只耳朵，下地府去找六耳的魂。李长庚甩下的那缕浊念留在观音瓶里，还惦记着投胎做诗人。</p>
+<p>末尾的通天河补上第八十一难。经书摊在石头上晒，观音和老鼋、那缕浊念在河边说话。轻快的语气回来了，可读者已经知道，这轻快里少了一只猴子，也少了一个原来的孙悟空。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">表面写神仙办公，里面追问的是，一个人为了往上走，要让自己对多少事情假装看不见。小事怎样变成别人一辈子的事，是这本书越走越沉的那条线。</p>
+<p>前半部的笑料都来自熟悉的办公室生活。报销过期，领导只画一个太极图，合作方抢功。作者让读者先认同李长庚。他圆滑、念旧、肯加班，手段多半用来自保，看着并无大恶。</p>
+<p>李长庚的本事确实让人佩服。谁要什么、哪句话能说不能做、账该挂在哪里，他一眼看得清。嫦娥要的是金蟾有前程，西王母要的是面子，观音要的是进度。摸准了，各方都能下台。</p>
+<p>可这套本事有个前提，对方手里得有东西可换。六耳没有靠山，没有人替它递话，只要一个说法。对这种人，协调的办法全部失灵，剩下的只有拖。书里最会办事的人，恰好办不了最简单的一件事。</p>
+<p>正因为认同他，南天门那一幕才扎人。老神仙每次对六耳说的话都合规矩。状子收下了，说要转办，说生死簿涂了难查。哪一句都算不上撒谎。可对一只寿命有限的小妖，拖延本身就是判决。</p>
+<p>六耳起初千恩万谢，高高兴兴离开。后来他看见揭帖里孙悟空被接出五行山，才知道自己苦等的时候，对方正得大机缘。态度从作揖变成怒吼，中间没有新的恶人插手，只是时间过去了而衙门没动。</p>
+<p>六耳第二次来时吼道，<span class="anchor">对李仙师你是小事，对我可不是！</span>这句话把全书的尺度翻过来。神仙眼里几百年前的一桩冒名，在当事者那里是整条出路。后来地府里那位仙吏果然只记得一船瓜果。</p>
+<p>同样的结构在别处反复出现。奎木狼下凡十几天，百花羞被关十三年。猪八戒换一世便能起复，嫦娥还得日日提防。李长庚后来对审问他的地官说，<span class="anchor">很多人间执念我们无法理解，但不代表那些痛苦就不存在</span>。</p>
+<p>说这话时他已经变了。可作者没有让觉悟带来胜利。他查实了旧案，文书石沉大海；他同情六耳，还让六耳去替仇人出场。善意来得断续，又总被更要紧的事打断，结果给了对方虚假的希望。</p>
+<p>百花羞那一回给了正面的例子。观音说满天神佛嘴上都认救苦救难是正理，别的只能放在台面下。揭帖本是装饰门面的东西，她偏要拿它照实写。说给人听的道理一旦有人当真，就能变成约束。</p>
+<p>书里另一条线是金仙境界。西王母教他八个字，超脱因果，太上忘情。李长庚起初理解为少管闲事，于是逼自己淡漠，体内两个小人天天打架。作者把良心与自保画成斗殴，好笑，也很直白。</p>
+<p>孙悟空给了另一种解释，超脱因果不是不沾因果，太上忘情也不是无情无欲。李长庚最后在悟空登船时想通，沾了而不被染，只顾修自己。他照这个理解升了金仙。</p>
+<p>根脚是理解这些选择的钥匙。书里的根脚指来历和靠山，有它的人闯了祸可以转世避风头，可以记作家务事。没有它的人要自己一步步熬，一笔错账便断了路。李长庚自己也是熬上来的，所以看得最清，也最怕得罪人。</p>
+<p>这里要分清作者让人物明白的道理和作者本人的态度。我读下来，这个金仙标准带着很强的讽刺。能升上去的人，是把浊念整个剔掉的人，而那缕浊念恰恰装着他的愧疚和牵挂。这是一种读法。</p>
+<p>结尾的几个分身支持这种读法。成佛成仙的是被打磨干净的那一半，记得苦、还要去找人的那一半留在人间或地府。玄奘不肯坐莲台，残蜕去寻六耳，都在说体面的圆满并不够。</p>
+<p>孙悟空是另一个尺度。他当年闹天宫，是发现讲不得道理之后的愤怒，后来为花果山认了命。六耳走的是同一条路的前半段。他自己说两人一体两心，这让揭帖里心魔的官话有了另一层苦味。</p>
+<p>作者同时也肯定办事的本事。李长庚救百花羞靠的正是熟悉流程，发一道加急公文就让对方自乱阵脚。规则能拿来敷衍，也能拿来护人，差别在经手的人肯不肯多用一点心。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">下面三处都很小，一船瓜果、一棵砍不倒的树、一阵吹散的烟。全书的分量恰好压在这些地方。</p>
+<h3 class="marker">一船瓜果</h3>
+<p>李长庚一直以为冒名背后有大阴谋。一只野猴子怎能改掉仙门履历？他传来当年经手的都管。那人如今在三官殿，刚陪着上司审过他，对六耳的事一声没吭。</p>
+<p>都管先说记不清了。李长庚把茶杯往前推一推，他便招了。问收了什么好处，回答是一船新鲜瓜果。李长庚不信，<span class="anchor">就一船瓜果？</span>对方认真夸起花果山水果汁多味甜，保存又久。</p>
+<p>笑过以后是冷的。外门弟子每年招几百个，顶替很常见，两只猴子长得像，没人细看。这里没有处心积虑的恶人，只有一个顺手办事的人和一份没人核对的名册。</p>
+<p>作者在此拆掉了读者期待的阴谋。孙悟空后来出名靠自己苦修，可起点确实是拿别人的。六耳的偏执因此有了根据。更让人难受的是那句顺带的判断，别的被顶替者连发声的机会都没有。</p>
+<p>这一段的写法值得看。作者用断案的架势铺垫，李长庚一脸严肃，读者跟着等内幕，落下来的却是水果。包袱抖得响，底下是道籍制度的漏洞。喜剧节奏在这里承担了控诉，比正面议论有力得多。</p>
+<p>追到这里也能看出通臂并非恶人。它只能点头摇头的残魂承认自己办了这事，孙悟空事先不知道。一只老猴为了大王的前程走后门，石猴后来为它闯地府续命。两份真情叠起来，代价落在第三个陌生的猴子身上。</p>
+<h3 class="marker">吴刚的树</h3>
+<p>吴刚天天砍一棵随即愈合的桂树。他告诉李长庚，每一斧的裂痕都不同，练久了能劈出任何图样。李长庚同情他，说忙到头来一丝痕迹也留不下。吴刚想了想，反问一句<span class="anchor">哪个不是如此？</span></p>
+<p>吴刚是书里最单纯的人，沉迷手艺，别的话都不理。他的反问没有恶意，也不是开导。作者把这句最冷的话交给一个毫无机心的人说，老神仙那套资历和说辞忽然都用不上。</p>
+<p>这句话让老神仙站住了。他自己的工作就是把麻烦抹平，抹得越好越看不出来。一场事故包装成计划内劫难，一次顶替归档成小案，天庭的故事永远光滑如新。</p>
+<p>奇妙的是，这棵留不住裂痕的树恰好保存了被抹掉的往事。吴刚不肯开口，斧下的纹路却把二郎神一伙在宫门前叫嚷的样子重现出来。裂缝一合，证据又没了。李长庚后来写供词，也正好把这一段略去。</p>
+<p>书末他回想这场对话，觉得毕竟还是留下了些许裂隙。这个回答很克制。改变不了整棵树，有过一道口子仍然算数。百花羞回到父母身边，就是其中一道。</p>
+<p>这棵树也照见李长庚自己。他几百年卡在金仙门外，做过的事一件接一件合拢，像树皮长好。能留下什么，要到通天河他才肯认。吴刚得意的是手艺，老神仙最后在意的是那道缝里装着谁。</p>
+<p>三斧子下去的画面还改变了李长庚对嫦娥的理解。她并非只在追究一头猪。宫门外叫嚷的那几位来头更大，她讲不得也记不下。一个看似与案情无关的场面，同时照亮了两个受欺的处境。</p>
+<h3 class="marker">南天门外的那阵烟</h3>
+<p>六耳死后，李长庚起先想说服自己，当初硬心肠赶走它反而更好。太上忘情似乎有了根据。可他心里堵得打坐不成，走到南天门外六耳站过的地方。</p>
+<p>他取出那份回应文书的副本，用三昧真火烧掉。玉简化成一团光，像个人影，想往门里飘。罡风太大，影子弓了弓就散了。作者没有让他哭，也没有让他说一句后悔。</p>
+<p>此前不久，他还刚回忆起自己怎样给过六耳虚假的希望。调查、取证、写结论、盖印、填上收状日期，他一样不缺地做完。日期停在六耳第一次递状子那天，中间耽搁的时间就明明白白留在纸上。</p>
+<p>这一笔把全书的几样东西收在一起。文书是办事员能给的最大交代，烧给死者又说明它在活人那里毫无用处。那个门是六耳生前进不去的门，死后仍进不去。</p>
+<p>紧接着体内代表浊念的小人闭上眼，被另一个掐晕过去。作者把哀悼和自我压制写在同一段里。李长庚朝金仙走近一步，读者却很难替他高兴。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">轻松好读，后劲比看上去大。笑话写得顺，真正站得住的是六耳这条线。</p>
+<p>我最喜欢它把大道理落到流程上。一张状子怎样转办，一个名额怎样借用，一份揭帖怎样改标题，权力就在这些手续里。读者不需要熟悉西游，也能认出身边的会议和表格。</p>
+<p>主角写得有分寸。他不是清官，会分锅、会钻空子、拖欠外包费用，也确实肯为百花羞冒险。好坏混在一个人身上，他的愧疚才有重量。观音从对手到朋友的转变也铺得够长。</p>
+<p>不足首先在重复。安插人选、识破动机、妥协收场的套路连用多次，职场梗到中段开始钝。许多难题靠李长庚一眼看穿解决，推理讲得多，别人反应的余地少。</p>
+<p>其次是后半部收得急。玄奘从骄纵少爷到立志留在人间，转变主要靠宝象国一事和结尾自述。孙悟空在凤背上几句话把替罪、认命讲透，也稍嫌明白。动人处留白会更好。</p>
+<p>再次，女性人物的处境写得有力，行动空间仍窄。百花羞的自述只有几段，嫦娥靠周旋和西王母求安稳，结局多由男性神仙安排。作者让人看见问题，解决办法还是体制内的交换。</p>
+<p>文本本身有连载痕迹。第八章开头作者更正了一处菩萨身份的笔误，第十三章有一处把李长庚写成李善德，那是他另一部小说主角的名字。这些不影响理解，读到时不必以为是伏笔。</p>
+<p>语言是另一处得失。造销、同步、留痕、借调这些词和仙气放在一起，时时能笑出声。偶尔堆得太满，人物说话便像同一个人。诗却写得好玩，李长庚一吟诗就没人听，这个小癖好把他写活了。</p>
+<p>读它可以当轻喜剧，也可以当一本办事人的反省录。做过协调、行政或项目管理的人会特别有感。期待重写西游神魔斗法的读者可能失望，打斗大多是排练好的演出。</p>
+<p>另有一处值得注意，书把取经整个写成提前排好的演出，连猴王的棱角也能当材料抹去。这个设定新鲜，也让中段的危险显得假。直到黄风怪掀桌、六耳死去，读者才重新感到有人会真的受伤。</p>
+<p>读完留下的问题很朴素。手里那件别人催了又催的小事，对对方意味着什么。能办就办，办不了就说清楚，至少别让人抱着一句正在研究等下去。</p>
+<p class="closing-quote">神仙的几天，可以是另一个生灵的一生。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据湖南文艺出版社电子版通读写成，引语照录原书；出版月份据公开书目信息，原电子版未标明。</p><p>2. 书中天庭与灵山均为小说虚构，本文不据此讨论《西游记》原著。</p><p>3. 标明“这是一种读法”处及第四部分判断属于解读，未引用专业书评。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《太白金星有点烦》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%A4%AA%E7%99%BD%E9%87%91%E6%98%9F%E6%9C%89%E7%82%B9%E7%83%A6#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
