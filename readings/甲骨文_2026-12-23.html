@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>甲骨文 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E7%94%B2%E9%AA%A8%E6%96%87#catalogue" title="把《甲骨文》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">甲骨文</div><p class="cover-sub">一个驻华记者追问，过去是怎样留下来又怎样丢掉的</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[美]何伟（Peter Hessler）</p><p><strong>译本</strong>卢秋莹 译（八旗文化三版）</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">一个三十岁上下的美国人在北京给报社剪报，后来成了自由撰稿人。1999年到2002年间，他一面跟着几个普通人走，一面追查一位自杀学者的生平。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　何伟从剪报员做到《纽约客》驻北京记者。三年里，他跟踪两个从前的学生和一位去美国的维吾尔朋友，又在考古工地之间寻访甲骨文学者陈梦家的下落。新闻事件一件件过去，埋在地下和人心里的过去慢慢露出来。</p></div>
+<div class="primer"><p><strong>读法</strong>　全书是两种章节交替。编号的章节写眼前的人和事，标着“古文物”的插章写地下的城、青铜器、甲骨和陈梦家。第一次读顺着读就行，记住四个人不会乱，学生威利和埃米莉，维吾尔人波拉特，学者陈梦家。这个简体版由繁体译本转换，有少数字词转错。</p></div>
+<table class="cast"><tr><td>人物</td><td>身份</td><td>在书里经历了什么</td></tr><tr><td>威利</td><td>作者在涪陵教过的学生，农家子弟</td><td>到浙江教书，靠一本本英文笔记闯出路</td></tr><tr><td>埃米莉</td><td>涪陵学生，数学教授的女儿</td><td>到深圳工厂打工，后来考上研究生</td></tr><tr><td>波拉特</td><td>维吾尔人，做过中学教师，在北京倒换外汇</td><td>1999年办假身份赴美，申请政治庇护</td></tr><tr><td>陈梦家</td><td>诗人，甲骨与青铜器学者</td><td>被打成右派，1966年自杀</td></tr></table>
+<h3 class="marker">地下的城和地上的剪报员</h3>
+<p>开篇在安阳。考古学家荆志淳带着本地农民，用盗墓贼发明的洛阳铲一管一管取土，靠土色判断脚下是墙还是废坑。他们正在勾画一座三千多年前的地下城市，地面上只看得见庄稼。他提醒作者，看这种地方要加上时间这一维。</p>
+<p>第一章跳到1999年5月。作者是《华尔街日报》北京办事处的最后一名剪报员，每天把外国报纸上的中国消息剪下来，按英文字母归档。北约炸了中国驻贝尔格莱德使馆时，他正在南京出差，被卷进高喊口号的学生队伍。</p>
+<p>回到北京，他常去雅宝路找波拉特。波拉特是换钱的黑市中间人，从前教维吾尔语言文学，坐过牢，嘴边总挂着一句“假的”。街上的货假，证件假，身份也可以假。他盘算着去美国。</p>
+<p>另一个插章写匈牙利出生的学者高奕睿。他研究古汉字的演变，提醒作者留意古人抄书时“挑选和抄写作品的那个沉默而持续的过程”。哪些字传下来，是一代代抄书人挑出来的。全书后面反复回到这个意思。</p>
+<h3 class="marker">从涪陵走出去的学生</h3>
+<p>作者在四川涪陵教过两年书，学生毕业后散向沿海。威利的父亲不识字，威利靠收听美国之音、抄单词学英语。他和女友南西放弃分配的工作，跑到浙江玉环一所所谓的“百人高中”，那地方连固定校址都没有，工资只有本地人的三分之一。后来两人转到乐清一所正经的私立学校。</p>
+<p>6月4日十周年那天，作者在广场边的餐馆问老板是什么日子，老板把两指交叉成一个十字，面无表情地说“十周年”。同一个夏天他去丹东看鸭绿江上的断桥，遇上偷窃风波和朝鲜战争老兵。公开的纪念和沉默的记忆并排放着。</p>
+<p>另一个学生埃米莉到了深圳，在台湾老板的首饰厂做事。老板苛待工人，她写了一封画着骷髅的恐吓信，署名“一个不快乐的员工”。深圳是二十年里冒出来的城市，她在那里自己挑了男朋友，后来搬去同住。老板说她变了，她回答：“我没变，”“我只是更了解你了。”</p>
+<p>她和几百个女工每晚收听电台节目“夜空不寂寞”，主持人听陌生人讲心事。一天夜里，她带着收音机和作者坐在山顶上，看工厂宿舍的灯。问到中国将来怎样，她说不知道。</p>
+<h3 class="marker">广场上与胡同里</h3>
+<p>作者改做自由撰稿人。波拉特花八千八百美元，向一家“文化交流公司”买下全套文件、签证和机票。面签不到五分钟，官员只问了两句话，盖章后说“欢迎来到美国”。到了洛杉矶，他顺利入境，随后转到华盛顿。</p>
+<p>同一时期，法轮功被取缔，信徒一次次到天安门广场抗议。作者写下便衣怎样追打中老年妇女，一个抱孩子的女人拉开横幅，立刻挨打，孩子被夺走。事情过后来了一辆洗街车，冲掉传单和血迹。</p>
+<p>插章《龟之声》回到一百年前。1899年前后，学者王懿荣认出药材里的刻字龟甲，第二年自杀；此后收藏和研究甲骨的几个人，结局多半坎坷。甲骨上一遍遍刻着占问下一旬有没有灾祸的话，三千年前的王室对明天同样没有把握。</p>
+<p>作者搬进菊儿胡同。附近一位八十二岁的赵景心正和政府打官司，要保住祖传的四合院。他不肯签字，对来人只说两个字，“不搬”。邻居拿“拆哪儿”打趣，它听着像英文里的中国。2000年10月，院子还是拆了，原地后来盖起一家银行分行。</p>
+<h3 class="marker">地下的东西改写了中国</h3>
+<p>插章里，一群农民1986年在四川三星堆挖砖土，挖出大型青铜立人像和几十颗铜头。造型同安阳出土的东西全不一样，也没发现文字。过去的说法是文明从黄河中游向外扩散，这批铜器让这个说法很难站住。</p>
+<p>作者把几种看法并排摆出。美国学者贝格利认为，先忘掉今天的“中国”版图，公元前1300年的东亚同时有好几个发达而不同的中心。四川出身的徐朝龙强调长江稻米文明，话里带着发展经济的期待。挖到玉器的农妇只关心当年给多少工钱。</p>
+<p>作者戴着薄手套把铜头一个个捧起来看。他写下两句相反的话，“考古学帮助了中国的统一”，以及“考古学帮助了中国的分裂”。挖出什么靠运气，怎样解释则看解释的人站在哪里。</p>
+<p>威利在浙江的日子另有难处。当地人认定四川人又穷又爱偷，街上少一个井盖，同事随口就说是四川人偷走的。他苦练普通话，抹掉家乡口音，常冒充江苏人。一次教学比赛，别人带着电脑和投影，他带着手剪的纸苹果和一瓶写着“有毒”的水，拿了第一名。</p>
+<h3 class="marker">一本没有作者名字的书</h3>
+<p>第三部开头，荆志淳指给作者看一本1962年的旧书，《美帝国主义劫掠的我国殷周铜器集录》，里面有八百多张青铜器照片，没有署名。编书的人叫陈梦家。他年轻时是新月派诗人，后来研究甲骨和铜器，1940年代走遍美国，一家家拍收藏者手里的中国器物。</p>
+<p>当年奉命看守他的老考古学家说，陈梦家第一次自杀被救，后来还是趁人不备上了吊。作者这才发现，他的妻子赵萝蕤就是赵景心的姐姐，那座被拆的四合院里，她住过、译过《草叶集》。胡同里的官司和考古工地上的旧书，原来是同一个家族的事。</p>
+<p>大家对死因各说一套。有人说是男女关系的指控，赵家说他反对简化汉字，台湾的老学者听说他被共产党杀了。赵景心本人只肯说几句，他说陈梦家自尊心很强，受不了那种侮辱。</p>
+<h3 class="marker">两个国家之间</h3>
+<p>波拉特在华盛顿和几个维吾尔人挤一间公寓，用法律漏洞办了驾照，夜里在公用电话旁被人持枪抢走七十美元。2001年6月他拿到庇护。作者陪他看纪念堂，发现这个外国人把路过的亚洲人认成朝鲜外交官，自己反倒认不出自己的国家。</p>
+<p>在北京，作者跟着出租车司机找奥运场馆选址，看城市为了迎接评审团把草染绿、把楼刷成粉红。他独自到长城上露营，撞上沙尘暴，下山又碰见村民选举，被请进消费者协会，再被警车送到派出所盘问了几个钟头。</p>
+<p>4月南海撞机，两国为了一句道歉磨了十一天，中文和英文各译各的。作者随后决定不再写日常新闻，当上《纽约客》的驻北京记者，外交部却坚持把杂志名译成《纽约人》。</p>
+<p>这个决定有他的理由。外国记者的报道用第三人称写，看不见翻译和助手，也看不见记者的身份怎样影响了被访者；孤零零的事件越堆越多，读者反而越不了解这个国家。他想写长一些、让自己也留在场上的故事。</p>
+<p>9月11日那天，波拉特正开车找工作，一路堵车，只听懂了新闻里几个词。几天后作者在安阳和温州看到，盗版光盘把真实的撞楼画面和好莱坞片段剪在一起出售。威利说，好些同事看得很兴奋，他自己先担心的是一位住在华盛顿的美国老师。</p>
+<h3 class="marker">骑马的人和投票的老人</h3>
+<p>作者到新疆采访姜文。姜文的《鬼子来了》得了戛纳大奖，在国内被禁，理由之一是片中村民没有抵抗日军。他转去拍一部动作片，片场马摔人，演员伤了一批。姜文对作者说，中国像一片田，种子长坏了，要改的是土壤。</p>
+<p>同一趟里，作者替波拉特带出两万美元现金，和接头人在公园里匆匆见面。在甘肃，他去找当年挖出铜奔马的农民，那人醉倒在窑洞里打鼾。文物进了旅游标志，挖它的人仍然过着原来的日子。</p>
+<p>台湾一章写九十九岁的石璋如。他1936年在安阳主持挖出大批甲骨，1949年随文物过海，此后几十年靠带来的笔记做研究。谈起出土年份他张口就来，问到哪年结婚却答不上。他儿子后来告诉作者，原配留在大陆，临别时托话让丈夫另娶。作者写道：“那就是中国的历史：你记得的事加上你试着要遗忘的事。”</p>
+<p>几个插章把文字这条线拉长。基德炜研究商代占卜，推测是哪位祖先让商王牙痛；日本学者高嶋谦一买牛骨回来烧，想听清甲骨开裂的声音；梅维恒提出一个少数派看法，汉字可能同马、战车一样受过西面传来的影响。多数学者认为汉字是独立发展出来的。</p>
+<h3 class="marker">追到一个关键的人</h3>
+<p>第四部里，波拉特给中国房东交房租，又因为带美国朋友回家，被一句“外人”挡在门外。他送外卖，记着停车位和罚单，妻子的签证迟迟没有下文。小布什在清华演讲，学生接连追问台湾，外国记者在大巴上闲聊。</p>
+<p>作者在上海看到陈梦家收藏的明式家具，又见到一位老馆员。馆员给他一封陈梦家1966年初的信，还提到一个名字，李学勤。这位后来主持夏商周断代工程的权威，年轻时做过陈梦家的助手，1957年写过批判老师的文章。作者带着那篇文章上门。</p>
+<p>顺着文字改革这条线，作者拜访了几位老语言学家。1957年“百花齐放”期间，陈梦家公开为汉字辩护，几个星期后风向一转，他成了右派。九十多岁的周有光却告诉作者，毛泽东早在访苏时就听了斯大林的意见，放弃直接改用拉丁字母。陈梦家的反对，对结果没有影响。</p>
+<p>另一位改革参与者王君是陈梦家的学生，楼下的尹斌庸还记得当年两千多份中文字母方案，有用斯拉夫字母的，有用数字的。最后通过的是给幼儿和特殊用途的拼音，加上一批简化字。一场原本要废掉汉字的运动，停在减少笔画上。</p>
+<h3 class="marker">浓缩精华与最后一封信</h3>
+<p>威利和南西攒够十万元才要孩子，取名悦灿。学校照旧为考试四处买消息。一年威利照着泄露的提示押题，班上考得最好，拿了六千元奖金。下一年拿到泄露的文件，他却用公用电话向电视台举报，理由是只有城里学生能得到消息，对乡下孩子不公平。</p>
+<p>埃米莉离开深圳，考进重庆一个培养特教老师的研究生专业。她弟弟有精神上的问题，这件事一直压在她心里。波拉特在阿灵顿公墓找不到巴顿的墓，那年8月，妻子提出离婚。</p>
+<p>高奕睿在插章里又出现了。他建网站解释中文没有字母，美国人却不停来信索要中文字母去刺青，有人解释不通就开骂。他后来干脆按个卖汉字，生意很好。文字在一些人那里是几千年的传承，在另一些人那里是一个好看的花样。</p>
+<p>陈梦家的弟弟陈梦熊终于开口。1966年8月红卫兵占了哥哥的院子，他自己被剃了半边头，用皮带扣抽得满身是血。一星期后哥哥自杀。他的妻子抄革命歌曲，把“万岁”的“万”错写成“无”，因此被拘押下放，回来后人已经垮了。</p>
+<p>最后一章，作者到弗吉尼亚的养老公寓看巫宁坤，赵萝蕤在芝加哥大学时的旧友。这位老人坐过多年牢，写下回忆录《一滴泪》，倒着白兰地说不后悔。后记回到菊儿胡同，写小贩的叫卖声，写作者把书稿按斤卖给收废品的人，得了十五美分。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">全书追问的是一件事，过去靠什么留下来，留下来的又是谁挑过的版本。</p>
+<h3 class="marker">看不见的东西要靠打孔去找</h3>
+<p>安阳的工地给全书定了调子。一座城就在脚下，地面上是一模一样的农田、道路和村庄。考古队只能一个洞一个洞地取土，从土色里推断墙在哪里。他们知道挖到了什么，不知道还有什么没挖到，贝格利提醒的正是这一点。</p>
+<p>作者对付活人也用这个办法。他问胡同里的老人，问台湾的院士，问当年看守陈梦家的人，每个人给他一小管土。答案彼此打架，他就原样摆出来，不替读者拼成一个整齐的故事。这是一种读法，但全书两类章节的交替一直在支持它。</p>
+<h3 class="marker">被保存下来的东西带着保存者的手印</h3>
+<p>甲骨上的文字只记王室占卜，古老典籍经一代代抄写筛选。加州学者基德炜读商代材料，看到的世界秩序井然。他自己也承认，这很可能是精英记下的理想版本，日常的脏乱没有进来。</p>
+<p>现代的例子更刺眼。陈梦家编的铜器图录照样出版，署名被拿掉，书名换成反美口号。上海博物馆展出他的家具，说明牌上只写由他和夫人收藏，生平一字不提。物件留下了，人被删掉了。</p>
+<p>新闻也一样经过挑选。小布什的讲话在中国播出时，从前常有句子被剪掉；撞机事件里，一句 very sorry 在美国大使馆和中国外交部手里译成了不同分量的中文。温州的盗版光盘把真实撞楼画面配上电影爆炸声。材料都是真的，拼法决定了看的人得到什么。</p>
+<p>台湾的石璋如守着安阳带来的笔记，大陆这边的年轻考古学家守着安阳的土。两边各有一半，政治使他们见不上面。后记里写到，等年轻人终于获准赴台，老人已经去世。</p>
+<h3 class="marker">文字让过去相连，也让人为它送命</h3>
+<p>汉字在书里既是研究对象，也是命运本身。三千年前的字形今天还认得出，相隔千里、方言不通的人能看懂彼此写的话。涪陵学生珍重书法，清代人把写过字的废纸收起来专门焚化。</p>
+<p>正因为分量重，改一改字形就成了政治。陈梦家说汉字是文化遗产，这话让他戴上帽子。梦熊的妻子错抄一个字，毁掉后半生。威利一本接一本记英文单词，到头来用一通电话揭了泄题。写下来的东西能救人，也能把人送进麻烦里。</p>
+<p>这里有个中文读者容易撞上的地方。书里说繁体的两个字一点不像、简体才容易混淆，可是这个版本把两个字都印成了简体。读的时候在心里把它们换回繁体的萬和無，那一段才讲得通。</p>
+<p>文字改革那一章把代价算得很冷。陈梦家冒着风险辩护汉字，可按周有光的回忆，方向早在他开口前几年就定了。一个人为过去说话，未必改得了任何结果，他付出的东西却是全部。作者没有因此说他白费，仍把他的话一段段抄了下来。</p>
+<h3 class="marker">没有历史的年轻人</h3>
+<p>后记说，作者笔下多数人“没有历史”。波拉特属于一个外界陌生的民族，埃米莉住在一座没有过去的城市，威利生在没人知道的村子，父母不识字。他们是头一批能自己决定去哪里、做什么的人。</p>
+<p>老一辈的过去太重，常常闭口不谈。年轻一代几乎没有过去可背，每天面对假证件、泄露的考题和盗版片，对错要自己临时判断。作者在威利的举报电话、埃米莉转去学特教这些小事里，看到理想主义还在。</p>
+<p>两条线在这里接上。作者不大相信新闻能把一个国家说清楚，撞机、申奥、国事访问来了又走。他更信慢的东西，一个人怎么记、怎么忘、怎么在改变里给自己找一个位置。</p>
+<p>书里还有一组对照。第二十三章写中美两国都爱讲关于自己的动听故事，一个谈历史和文化，一个谈自由和民主，出了大事都手忙脚乱。波拉特从新疆走到华盛顿，对这两套故事都不抱太大指望，他要的是一份工作、一个停车位和妻子的签证。大词到了他身上，都变成很具体的东西。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处都很小，都发生在事情似乎已经讲完的地方。</p>
+<h3 class="marker">信箱孔里的尘土</h3>
+<p>院子拆掉几个月后，赵景心对作者表现得毫不在意。他说接受赔偿那天抗争就结束了，还刚从泰国度假回来，晒黑了，照样打网球。作者追问姐姐和姐夫，他一概答得很短。</p>
+<p>然后他自己讲了一件事。一个冬天下午他走到旧址附近，外墙和红门看着照旧。他恰好带着钥匙，门打不开，就弯腰从投信口往里看。“<span class="anchor">毁坏的墙，粉碎的砖。尘土、尘土、尘土。</span>”他看了很久，转身走开，再没回头。</p>
+<p>老人讲这个故事是想说明一章已经翻过去。作者抓住的是一个小东西，房子没了，他为什么还随身带着钥匙。这里没有一句抒情，老人嘴上的话和手里的东西自己顶在一起。</p>
+<p>这段回忆放在哪里也有讲究。作者前面刚写过赵老的平静，听过他用打网球岔开话题，还看他用一句从没听过挡住了关于外遇的提问。读者已经认定从他嘴里挖不出什么，故事这时才来。克制攒够了，几个尘土的重复就足够重。</p>
+<p>这和考古的办法是一样的。挖不出证词，就看一件遗物。一把钥匙说出了主人不肯说的部分。</p>
+<h3 class="marker">一篇摊在桌上的旧文章</h3>
+<p>见李学勤之前，一位在新华社工作的朋友教作者先聊别的，出其不意再拿出旧文。作者照办，先听他讲断代工程，半个钟头后把1957年的评论放到两人中间，翻到最后一页。那里有攻击陈梦家自大的几行字。</p>
+<p>读者跟着作者等一场恼怒或者狡辩。李学勤先说不该谈这个，接着解释是研究所要他写的，他当时很年轻，又说自己把人身批判压缩在最后一段。最后他说：“<span class="anchor">我一直很后悔写了那篇文章。</span>”他请作者只写工程，作者回答除非能把事情完整讲清楚，否则不写。</p>
+<p>访问结束后，作者走到清华园里王国维的纪念碑前。他承认自己原指望对方生气，那样良心会好过些。看到的偏偏是后悔。李学勤写那篇文章时二十四岁。</p>
+<p>这次访问还改变了读者对李学勤的印象。前面的章节里，他只是一个名字，是老馆员摇头说不好讲的人。见了面，他是眼袋很重、工作很勤的老学者，说自己年轻时见到看不懂的符号就想弄明白，正是这个爱好让他跟了陈梦家。批判者和被批判者曾经为同一种东西着迷。</p>
+<p>这一段的力量在于作者把自己也放进去受审。突然袭击是记者的手段，他用了，也写了自己用得不舒服。一个追问别人怎样对待过去的人，在这里也得交代自己怎样对待一个老人。</p>
+<h3 class="marker">宽恕和一叠剪报</h3>
+<p>语言学家王君八十岁，是陈梦家的学生。作者拿出当年的批判文章，他很平和，说那些年人人身不由己，批他最凶的人他都不记得了，让作者不必计较是谁写的。</p>
+<p>几分钟后，作者提到一位反对文字改革的老太太袁晓园。王君的下颚一下收紧。他从柜里取出复印件和发黄的剪报，里面用红笔圈着她历年自报的年龄，有的地方批着“九十四”。他要作者把她的谎言公开。</p>
+<p>王君指出那位老太太早年比周有光年轻，现在自报年龄却比周有光大。连她履历里那些他认定并不存在的大学，都用红笔画了线。一个劝别人别计较旧账的人，做起考证来一丝不苟，用的正是他做学问的功夫。</p>
+<p>作者没有点破前后的矛盾，只写两个人一直微笑着。宽恕是真的，记仇大概也是真的。政治运动里的账太大，没法算，人就把力气放在一件可以查清的小事上。这样解释是我的读法。</p>
+<p>全书写记忆，最见功力的就是这种地方。老人们嘴里说过去了，身边总有一把钥匙或一个档案夹。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这本书最让我信服的是耐心，需要留神的是它下大判断的时候。</p>
+<p>何伟不急着给结论。同一件事他让几个人分头讲，讲不拢就让它不拢。他写自己偷带现金、突击采访、在派出所耍小聪明，没有把记者摆在高处。写中国普通人，他给足了笑话、算账和固执，这些人读起来不像用来证明某个观点的样本。</p>
+<p>第二个长处是结构。插章讲三千年前和几十年前，正章讲眼前，两边不硬做类比，读者自己会发现占卜、抄书、审查和盗版是同一类事，都在决定什么能被看见。学者毕苑的书评称赞它把新闻、历史和研究融在一起，她对书中一些社会判断另有看法，例如不同意首都以外小道消息空间更大的说法。</p>
+<p>存疑的是几处概括。谈中国人看体育、看远方的灾难、看历史时，他有时从几个熟人推到整个民族，和他写个人时的细致不相称。“斯大林早已拯救了汉字”这个结尾很有冲击力，依据主要是周有光的一段回忆，决定过程的档案书里没有。</p>
+<p>还有一层伦理问题。陈梦熊指责赵景心贪心，另一位经手人认为旁人无权评判。作者把双方都写了，可是当事的姐姐已经去世。李学勤请他不要写，他写了。我认为写得有道理，但读者应当知道这里有代价。</p>
+<p>它记录的是1999年到2002年。深圳要通行证、盗版光盘当道这些情形早已变了，威利和埃米莉后来的日子书里没有。把它当作一个时段的切片来读，不要当作今天的中国。</p>
+<p>建议先读第九章和几个插章《书》《批判主义》《遗失的字母》《抄错的字》，一条完整的追查线就出来了。再回头读威利、埃米莉和波拉特。奥运会和台湾两章相对松散，赶时间可以后读。喜欢一条主线到底的读者，会嫌它枝杈多。对中国近几十年变化和知识分子命运有兴趣的人会很合适；想找一部甲骨学入门的人，它给不了系统知识。</p>
+<p class="closing-quote">我读完记住的不是哪件大事，是老人手里那把开不了门的钥匙。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本解读依据卢秋莹译《甲骨文：一次占卜当代中国的旅程》八旗文化三版的电子书（简体字版，EPUB ISBN 978-626-7509-74-6）全书写成，引号内原话照录该版。</p><p>2. 该版有繁简转换造成的错误和脱漏，如“利伯维尔场”应为自由市场，部分字形图示与繁体例字已无法辨认，书中少数年代数字亦有疑似排误。</p><p>3. 书中关于陈梦家死因、文字改革决策等属受访者回忆，彼此有出入，本文照各人说法转述，未另行查档核实。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《甲骨文》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E7%94%B2%E9%AA%A8%E6%96%87#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
