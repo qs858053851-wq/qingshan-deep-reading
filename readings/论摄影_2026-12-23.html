@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>论摄影 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E8%AE%BA%E6%91%84%E5%BD%B1#catalogue" title="把《论摄影》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">论摄影</div><p class="cover-sub">一位批评家追问，当世界越来越多地以照片的形式到达我们，看见和理解变成了什么关系</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[美]苏珊·桑塔格</p><p><strong>译本</strong>黄灿然 译，上海译文出版社</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">这本书由六篇文章组成，最初发表在《纽约书评》，一九七七年结集。它很少教人怎样拍照，讨论的是照片进入生活以后，人的眼光、良心、趣味和社会发生了什么变化。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　照片像是世界本身的切片，人人可以收藏。拍照是一种占有，也让人站在事件之外。照片能唤起良心，看多了又使人麻木。它把苦难变成美，把一切变得同样有趣，却无法让人真正理解。桑塔格最后呼吁建立一种影像的生态学。</p></div>
+<div class="primer"><p><strong>读法</strong>　先读第一篇《在柏拉图的洞穴里》，它是全书的纲领。美国摄影几篇人名密集，可以配着照片慢慢看。最后一篇《影像世界》和今天最接近。</p></div>
+<table class="cast"><tr><td>概念</td><td>白话意思</td></tr><tr><td>影像世界</td><td>由照片构成、与真实世界并排并且抢它位置的另一层现实</td></tr><tr><td>超现实</td><td>把事物从原来的处境里抠出来，使熟悉的东西变得奇异</td></tr><tr><td>摄影式观看</td><td>把眼前的一切当作可能的照片来打量</td></tr><tr><td>美学消费</td><td>靠照片确认现实、享受经验，看过就换下一张</td></tr></table>
+<h3 class="marker">洞穴里的新囚徒</h3>
+<p>第一篇借柏拉图的洞穴开场。人仍旧盯着墙上的影子，只是影子换成了照片。照片轻、便宜、好保存，一个人可以积攒一大堆。作者开门见山地说“收集照片就是收集世界。”</p>
+<p>照片看上去比绘画和文字更可靠，像是现实自己留下的证据。她提醒说，这种可靠里藏着选择。美国农场安全管理局的摄影师拍一个佃农，常常连拍几十张，挑出合乎自己心目中贫困和尊严的那一张。</p>
+<p>接着她看拍照在生活里做什么。家庭靠相册维系散开的亲属，游客靠按快门缓解陌生和无事可做的不安。拍照同时是参与和回避。摄影记者面对一个自焚的僧人，选了照片就没法同时伸手，她归结为“干预就无法记录，记录就无法干预。”</p>
+<p>她还注意到相机的语言。胶卷要装入，镜头要对准，按下快门叫作射击。广告把相机当武器卖，强调自动、无需技术。她说相机并不会杀人，可拍摄一个人是把他变成可以象征性占有的东西。东非的游猎者放下步枪换成相机，她借这件事说，人害怕时开枪，怀旧时拍照。</p>
+<p>照片和良心的关系是这一篇的重心。她十二岁在书店看到纳粹集中营的照片，生命从此分成两半。可是暴行照片看多了会失去力量。一张照片要起作用，先得有能接住它的政治意识。朝鲜战争中平民的苦难少有人看见，原因也在这里。</p>
+<p>她同时强调，照片还是制度的工具。一八七一年以后警察用照片搜捕巴黎公社社员，身份证件要贴头像，气象、侦查、考古都靠它建档。世界由此变成一套可以分类管理的库存。家庭的纪念品和警察的证据是同一种东西。</p>
+<p>篇末下了一个结论。照片记录表面，理解却要知道事物怎样在时间里运作，“只有叙述的东西才能使我们理解。”</p>
+<h3 class="marker">美国的梦想变了味</h3>
+<p>第二篇从惠特曼讲起。诗人想抹掉美与丑、重要与琐碎的界线，让一切平凡事物都得到肯定。施蒂格利茨和沃克·埃文斯这一代摄影师认真继承了这个愿望，拍牛奶瓶、房屋外墙和佃农，相信镜头能抬高它们。</p>
+<p>到了战后，同样的平等变了方向。一九五五年的展览《人类一家》用五百多张照片宣布人性相通，抹掉了历史上的冲突和不公。十七年后迪安娜·阿布斯的回顾展走到另一头，展出侏儒、裸体主义者、精神病人和看上去古怪的普通人。</p>
+<p>变化在作者看来有清楚的脉络。施蒂格利茨早年站在暴风雪里等待一个合适的瞬间，想用摄影提升物质主义的文明。后来的摄影师没有他的综合能力和信心，记下来的只剩零碎、孤独和乏味。罗伯特·弗兰克的《美国人》就是这种悲伤眼光的代表。</p>
+<p>作者对这两场展览一并批评，一个用欢乐、一个用恐怖，都让历史和政治显得无关紧要。她对阿布斯下笔尤其重。阿布斯出身富裕的犹太家庭，靠拍摄陌生人的处境来刺破自己的安全感。她的照片训练观众镇静地看恐怖的东西，同情反倒显得多余。</p>
+<p>她把阿布斯放在六十年代的气氛里看。那时怪异者成为安全的、被认可的艺术题材。安迪·沃霍尔用冷淡和玩笑对待他们，阿布斯则带着严肃和紧张。她自杀以后，作品被当成真诚的证明，名声陡然升高。作者认为这种神化妨碍人看清照片本身的判断。</p>
+<h3 class="marker">时间做出的超现实</h3>
+<p>第三篇提出一个反直觉的看法。超现实主义在绘画和诗歌里成绩有限，在摄影里无处不在。用暗房技巧做出的梦幻效果很快过时，朴素的老街头照片却越放越奇异，因为时间本身让它们变得陌生。</p>
+<p>超现实的眼光偏爱收集。摄影师像拾破烂的人，捡起城市丢掉的东西。中产阶级带着相机往下层和远方看，里斯拍纽约贫民区，汤姆森拍伦敦街头和中国。德国的桑德尔想给全国人做一套社会类型图谱，纳粹没收了他的书。</p>
+<p>她指出阶级在这里起作用。中产阶级把贫民窟和上流社会都看成异域，摄影师像城市里的闲逛者，寻找官方生活背后的角落。桑德尔试图一视同仁，可是专业人士常在室内拍，劳工和流浪者常在户外拍，身份要靠背景来说明，偏见还是漏了出来。</p>
+<p>美国摄影比欧洲更相信变化，常常为改革服务。海因拍童工，推动了立法。同一台相机也参与侵占，西部开通铁路后，游客拍摄印第安人的神圣仪式，甚至付钱让他们改动仪式好拍得好看。作者认为摄影既保存又掠夺。</p>
+<p>过去经由照片变成可以消费的小物件。本雅明想用引语拼出一部著作，作者拿他和摄影师对照，两者都从整体里抠下碎片。抠下来的碎片失去原来的处境，任人重新配对。</p>
+<p>她举了两本当时的摄影书。一本给贫困县居民的肖像配上本人的话，每个人成了一种立场。另一本把十九世纪末威斯康星小镇的旧底片和自杀、纵火、疯癫的记载拼在一起，看上去像证明美国早就疯了。作者说换一批文字，可以拼出完全不同的故事。</p>
+<h3 class="marker">视域的英雄</h3>
+<p>第四篇讲美。人们拍照大多为了美的东西，拍多了，照片反过来成了美的标准。落日看起来像照片，人觉得自己好看，是因为相信自己上镜。摄影一面要美化，一面要揭露，这两种要求从修改底片的技术出现起就在打架。</p>
+<p>韦斯顿这一代相信相机能净化眼睛，拍卷心菜叶和胡椒，发现肉眼忽略的形式。几十年后这种眼光成了人人会用的套路，摄影师又转向无序和丑陋，丑陋很快也变得好看。</p>
+<p>美的标准因此一轮轮耗损。韦斯顿嫌阿特热技术不佳，后来的人反而更爱阿特热。里斯用粗糙闪光拍下的贫民窟，因题材的力量和构图的笨拙显得动人。精心安排和随手抓拍都能出好照片，技术高低渐渐分不出胜负。</p>
+<p>她把话题推到说明文字上。本雅明希望正确的文字能把照片从时髦里救出来，戈达尔和戈林拆解简·方达访越的一张照片，说照片是哑的，借文字开口。作者认为说明文字同样靠不住，换一个场合，意义就换了。</p>
+<p>照片因此很难承担道德。玻利维亚当局发布格瓦拉遗体照，构图让人想起名画。水俣村中毒女孩的照片令人悲愤，也像一幅圣母哀子图。苦难一旦进入画面，就有变成审美对象的危险。</p>
+<p>她引了本雅明的观察，相机连廉租公寓和垃圾堆也能拍得赏心悦目。海因拍的童工照片，构图的优雅比题材活得更久。人道主义者希望摄影向人解释人，她回答说照片并不解释，它只是表示知道了。卡蒂埃-布列松去中国，拍回来的东西证明中国有人。</p>
+<h3 class="marker">摄影师的自我辩护</h3>
+<p>第五篇考察摄影家们怎样解释自己。他们的说法彼此打架。有人说拍照要靠深入的认识，有人说靠直觉和瞬间。有人把它看作自我表达，有人看作对现实的忠实服从。</p>
+<p>作者不替任何一方裁决。她看到这些宣言背后有同一种焦虑，相机太容易用了，摄影师需要证明自己做的事情特别。等到美术馆全面接纳摄影，他们反而不再争论它是不是艺术。</p>
+<p>几组对立反复出现。纳达尔说最好的肖像拍的是最熟悉的人，埃夫登说他拍的多是初次见面的人。安塞尔·亚当斯坚持影像要先在心里看见，另一些人靠偶然。有人要摄影师消失在对象里，有人要在每张照片里认出自己。</p>
+<p>美术馆把广告、新闻、军事侦察照和家庭快照挂在一起，结果是评价标准越来越松，什么照片都能找到欣赏它的角度。照片只要够旧，多半会变得动人。她的结论是摄影本身像语言一样是一种媒介，“但是摄影具有把其所有拍摄对象变成艺术品的特殊能力。”</p>
+<h3 class="marker">影像世界</h3>
+<p>末篇回到柏拉图。古人把影像看作真实的虚弱副本，作者认为照片打乱了这个区分，因为它是现实直接留下的痕迹，像脚印和面模。大多数人宁愿要一张莎士比亚的模糊照片，也不要一幅精美画像。</p>
+<p>照片于是变成占有和控制的工具，进入家庭相册，也进入警察档案、天文观测和军事侦察。巴尔扎克害怕每拍一次照就被剥去一层身体，这个古怪念头在作者看来说中了一件事，影像正在消耗现实。</p>
+<p>占有有几种形式。一张亲人的照片是亲人的替代物，新闻照片让人成为事件的顾客，档案照片提供与经验脱离的信息。普鲁斯特看不起照片，认为它只给过去一层表面。作者说他误解了照片，照片很少帮人回忆，更多是在制造和替换记忆。</p>
+<p>这一篇里有一大段谈中国。一九七四年中国报刊批判安东尼奥尼的纪录片《中国》，指责他拍旧墙、毛驴和人们不经意的动作。她对照两种用影像的方式，一边只许展示被认可的画面和正面摆好的姿势，一边无限扩散、什么都可以拍。</p>
+<p>她批评中国当时的限制是压制性的，也不认为西方的自由就没有问题。资本主义社会需要源源不断的影像，用来刺激消费、麻醉阶级和种族的伤口，同时用来监视。她写道“社会变革被影像变革所取代。”</p>
+<p>她还拿自己作比较。一九七三年在上海一家医院，她在针刺麻醉的手术旁站了三个小时没有不适。后来在巴黎看电影里的手术，第一刀下去就躲开了目光。在现场她有自己的角色，在影院只能看导演替她选好的画面。</p>
+<p>全书正文结束在一句呼吁上。影像像资源一样被无节制地消费，现实反而越来越像影子，所以需要一种<span class="anchor">影像的生态学</span>。书后附一组引语，从波德莱尔、卡夫卡到宝丽来广告，不加评论地并列，像一本用碎片做成的摄影集。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">全书反复追的问题是，照片让我们看见了更多，是否也让我们明白了更多。作者的回答偏向否定，她的论证一层比一层深。</p>
+<p>这个问题在相机普及以前不存在。绘画一眼看得出经过了人手，照片却像世界自己印下来的。人们因此容易把看过当作知道。第一篇就把两者拆开，照片给的是经过挑选的一瞬和一块，理解要知道前因后果。</p>
+<p>她借柏拉图提问，却不照搬柏拉图。古老的洞穴说的是影子比真实事物低一等。照片的麻烦在于它确实带着真实事物的痕迹，人有理由相信它。它不是假货，所以更容易让人停在上面，以为已经接触到了事物。</p>
+<p>第一层在认识上。照片把世界切成互不相干的小单位，历史变成一串逸事。她举布莱希特的例子，一张兵工厂的外景照并没有告诉人这个组织怎样运作。看得越碎，越容易以为世界本来就没有联系。</p>
+<p>第一层随后在超现实一篇里加深。照片脱离时间和地点以后，可以和任何一张并排，可以配任何引语。收藏它的人得到很多稀奇的片段，却丢掉了让这些片段互相连接的东西。历史于是显得像一场怪人展览。</p>
+<p>第二层在伦理上。照片能让远处的苦难变得真实，这一点她承认，自己的经历就是证明。她接着说重复观看会让事件变得不真实。震撼依赖新鲜，新鲜用完以后，摄影师只能找更可怕的东西，观众的门槛也跟着升高。</p>
+<p>她同时给出条件。照片起作用要靠已经存在的政治理解，她说“照片不会制造道德立场，但可以强化道德立场”。越战照片有力量，是因为很多人已经认定那是一场殖民战争。没有这种理解，同样的照片只会让人沮丧。</p>
+<p>这一层在阿布斯那里又推进一步。麻木可以来自重复，也可以来自训练。观众把不退缩当成成熟，看过越多古怪和可怖，越不觉得需要回应。道德感受的门槛降低了，这种降低还被称赞为开放。</p>
+<p>第三层在审美上。相机天生倾向把拍到的东西变好看。穷人、废墟、伤口一进画面，就多了一种可以欣赏的质地。关心社会的摄影师想揭露，观众拿到手的常常是另一件美的东西。她并不怀疑摄影师的诚意，问题在媒介的脾气。</p>
+<p>说明文字、展览场合和时间都救不了这一点。文字可以暂时给照片指一个方向，换本书、换面墙就丢了。时间还帮倒忙，旧照片无论原意是什么，都会慢慢变成令人怀念的物件。愤怒被怀旧替换，往往没有人察觉。</p>
+<p>第四层在权力上。拍摄者有选择权，被拍摄者大多没有。中产阶级拿相机看穷人和异乡，游客看当地人，国家看人口。作者反复用捕猎、射击、占有这类词。她也划了界线，相机不会真的杀人，那是一种象征性的侵犯。</p>
+<p>摄影师常常否认这一点，爱说自己谦卑、清白，相机是爱的工具。作者把这些说法和他们的实际做法并排放着。她认为摄影是自我和世界之间一种暧昧的关系，有时要求摄影师消失，有时授权他闯进去。两面都是真的。</p>
+<p>第五层在社会上。影像既是给大众看的奇观，也是给管理者用的资料。人们以挑选画面和商品的自由代替政治上的选择，变化的是影像，社会结构照旧。这是全书政治色彩最浓的一步。</p>
+<p>走到最后，问题已经从一张照片扩大到整个现代生活。经验要拍下来才算数，事件要像电影才显得真实。第一篇末尾那句话把它点破，世界上的一切如今都为了进入一张照片而存在。</p>
+<p>这条推进的线索是从一个人手里的相机走到一个社会的需要。前几篇问拍的人和看的人发生了什么，末篇问什么样的社会需要无穷的影像。她给的答案同时涉及消费和监视，相机既供人娱乐，也供人管理。</p>
+<p>这里要分清她反对什么。她没有说照片是假的，也没有叫人不要拍照。她担心的是照片充当了理解的替身。一张照片可以引人发问，回答问题的工作要靠叙述、分析和行动。</p>
+<p>所以结尾的主张是节制和保护。她借生态学打比方，资源滥用要治理，影像也一样。书里没有给出办法，谁来限制、限制什么都没有说。这个缺口和她批评过的中国式限制摆在一起，显出她的为难。</p>
+<p>还有一层可以读出来，这是一种读法。这本书很像在检讨她自己。她看展览、翻画册，文中随手举出几十位摄影师，对那些影像的熟悉和迷恋很深。批评里的锋利，有一部分来自一个重度观看者对自己眼睛的不信任。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处细读，分别是一次书店里的经历、一场对阿布斯的拆解和一段中西对照。三处都能看到她怎样从具体场面走到大判断。</p>
+<h3 class="marker">十二岁那年的书店</h3>
+<p>一九四五年七月，她在圣莫尼卡一家书店偶然翻到<span class="anchor">卑尔根贝尔森集中营和达豪集中营</span>的照片。她说从没有别的东西这样锐利地切割过她，生命可以分成看到之前和之后两段。</p>
+<p>她写自己的反应用了很克制的句子。有什么东西破裂了，一部分感情开始收紧，“有些东西死去了；有些还在哭泣。”收紧和哭泣同时发生，这正是她后面全部论证的起点。第一次看见让人受伤，受伤的同时也开始长茧。</p>
+<p>句子的结构值得看。她先说悲痛和受伤，这是读者意料之中的。接着说感情收紧，这是意料之外的。震撼和自我保护在同一刻发生，不需要等到看第一百张。后面她论证重复观看使人麻木，种子在第一次就埋下了。</p>
+<p>紧接着她连问看不看有什么差别。那不过是照片，事件她几乎没听说过，也无法做任何事去影响。一个孩子被画面击中，却没有任何行动可以接上，这个落差后来变成全书对观看者处境的判断。</p>
+<p>这一段是全书少有的自述。她平时用冷静的第三人称下断语，这里让读者知道，她对照片力量的怀疑不是来自无动于衷。恰恰因为领教过那种力量，她才追问它能持续多久、能把人带到哪里。</p>
+<h3 class="marker">阿布斯的镜头</h3>
+<p>阿布斯的被拍摄者常常直视相机，摆好姿势。照相馆的正面像本来表示庄重和坦白，放在侏儒、异装者和老人舞会的舞王身上，就变得让人不安。摄影师先同他们交朋友，取得信任，才能拍到这样的合作。</p>
+<p>作者由此追问一个观众多半不问的问题，这些人知道自己看上去是什么样子吗。照片里的人似乎并不知道。观众看见了他们没看见的东西，这种不对称就是权力。</p>
+<p>她拿一张一九一二年的赛马场照片作对照，戴羽毛帽的女人没有看镜头，显得优美。阿布斯拍第五大街戴面纱的女人，让她直直望过来，立刻显得怪异。同样的服饰，姿势和目光决定观感。这种比较比任何抽象论断都清楚。</p>
+<p>她还用两个哭泣的婴儿和几对穿着相同的人说明，古怪常常是拍出来的。阿布斯能让任何对象显得异样，连郊区夫妇和游行少年也一样。作者的判断是“每一个人看上去都一样”，同惠特曼想要的那种平等正好颠倒。</p>
+<p>这一段最锋利处在她对观众的分析。肯看这些照片而不退缩，被当作见过世面的证明。她认为这样练出来的镇定要付代价，人对恐怖有了虚假的熟悉，在真实生活里反应的能力变弱。读者可以觉得她对阿布斯太苛刻，这个问题却不容易绕开。</p>
+<h3 class="marker">天安门前的拍照者</h3>
+<p>末篇讲安东尼奥尼在天安门广场拍排队照相的人。中国批判者认为，人们拍照留念包含深厚的感情，导演却专拍被风吹乱的头发、眯起的眼睛和衣袖裤腿。作者把这段批判原样引出来，让两种眼光自己对撞。</p>
+<p>她觉得批判文章值得认真读。那些指责逐条说出了摄影的手法，远近变换、冷色调、特写、仰角和俯角。西方观众早已习惯这些手法，看不见它们在做选择。一群否定这些手法的人，反而把每一项选择都指了出来。</p>
+<p>西方观众觉得剥落的门和背影有诗意，批判者认为这是丑化。她指出中国的做法要求完整、正面、居中，拍摄对象有权摆好姿势显得好看。她承认批判者说影片居高临下并没有看错。</p>
+<p>接着她把镜子转过来。中国只留一种理想的观察者，西方有无数可以互换的观点。她称中国的方式是独裁的范例，同时设想将来可能有另一种控制，以有趣为名让影像无限扩散。这个设想写在一九七七年。</p>
+<p>这段对照最能看出她的方法。她很少在两边选一边就停下，总要追问自己这一边把什么当成了理所当然。摄影式的自由看起来开放，也在悄悄规定什么值得看，规定人先把世界当作素材。</p>
+<p>材料本身有时代限制。她依据的是那场批判运动的公开文章和一次短期访华经历，对中国民间照相的描写很概括。把它当作七十年代的一张快照来读比较合适。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">我认为这本书提出的问题几乎全部还有效，有些断语下得太满。</p>
+<p>最有力的是它对拍照这个动作的分析。今天人人带着相机，演唱会上举起的手机、饭前拍的菜、事故现场围观者的镜头，都能在第一篇里找到对应。她近五十年前写的经验要靠照片确认，现在更像日常描述。</p>
+<p>最值得追问的是麻木论。她说影像看多了同情会萎缩，这话流传很广，后来成了常识。可是她在二〇〇三年的《关于他人的痛苦》里重新审视过，表示当年写时认为如此，后来不那么确定了。读者引用时最好连这次修正一起记住。</p>
+<p>另一个问题是摄影的位置。她几乎只谈看照片的人和拍照片的强者，很少写被拍的人怎样主动使用相机。苏西·林菲尔德在《残酷的光芒》里专门与她辩论，认为这种怀疑的调子让人习惯贬低照片，忽略纪实摄影带来的认识。</p>
+<p>论证方式也有偏弱处。她靠格言式的断句推进，一句压一句，很少给数据，反例常常一笔带过。读起来很痛快，回头想想，影像使人麻木这样的说法涉及心理事实，需要比个人感受更多的支持。</p>
+<p>放在手机和生成式图像的时代，有两点要补。她把照片看作现实留下的痕迹，像脚印一样，这个前提现在松动了，一张像照片的图可以与任何现实无关。她担心影像代替经验，这个担心反而更重。</p>
+<p>对拍照的人，这本书能给一个具体的练习。拍下一个陌生人或一处苦境之前，问一句他知不知道自己会被怎样观看。发出一张照片时补上时间、地点和前因，虽然说明文字不能锁定意义，总比让画面自己漂流好。</p>
+<p>读法上，第一篇和末篇必读，第二篇讲阿布斯的部分很精彩。第三、第五篇人名多、推进绕，可以跳着读。黄灿然的译文清楚，长句保留了原文的缠绕，读不顺时慢一点即可。版本里配的照片和引语编排是中文编者的加工。</p>
+<p>适合对摄影、新闻和媒体有兴趣的人，也适合每天刷很多图片的人。想学构图和器材的人会失望。期待一套完整理论的读者也要有准备，它更像一组反复折返的思考。</p>
+<p>我的判断是，这本书最好当成一个提问者来读。它未必告诉人照片到底做了什么，却让人在下一次看见惨状或美景时停一下，想想自己是看见了，还是明白了。</p>
+<p class="closing-quote">看过很多，不等于明白了什么。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本篇依据上海译文出版社黄灿然译本的电子版写成，人名与引语从该版。</p><p>2. 电子版另含代编后记（小白），正文解读未以它为依据。</p><p>3. 书中提到的摄影作品本篇未逐一查看原图，画面描述依据作者文字。</p><p>4. 第四部分关于作者后来修正看法的内容来自公开资料，本篇未通读《关于他人的痛苦》。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《论摄影》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E8%AE%BA%E6%91%84%E5%BD%B1#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
