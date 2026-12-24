@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>弱者的武器 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%BC%B1%E8%80%85%E7%9A%84%E6%AD%A6%E5%99%A8#catalogue" title="把《弱者的武器》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">弱者的武器</div><p class="cover-sub">一个马来稻村里，穷人怎样在不造反的情况下跟富人较劲</p></div>
+<div class="cover-meta"><p><strong>著者</strong>（美国）詹姆斯·C.斯科特</p><p><strong>译本</strong>郑广怀、张敏、何江穗 译，译林出版社</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">一位美国政治学者在马来西亚吉打州的一个小村子住了下来，记下绿色革命之后穷人和富人怎样争地、争工、争名声。他发现造反极少，反抗却天天都有。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　灌溉和双季稻让村子富了一些，联合收割机和新租佃又把穷人挤出生产。穷人不敢公开对抗，就用拖延、流言、偷稻、抵制筵席回击。他们嘴上顺从，心里并没有接受富人的道理。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合关心权力之下的人怎样过日子的读者。时间紧先读第一、五、七章；第三、四章数字多，可快读；第八章是理论，读完故事再看。</p></div>
+<table class="cast"><tr><td>概念</td><td>白话意思</td></tr><tr><td>日常反抗</td><td>不公开、不署名、几乎不用组织的自保和回击</td></tr><tr><td>台前与幕后</td><td>当着有权者说的一套，和背后自己人说的一套</td></tr><tr><td>霸权</td><td>统治者让被统治者从心里认可现状的说法</td></tr><tr><td>扎卡特</td><td>伊斯兰的义务施舍，村里常作收割后给雇工的稻谷</td></tr></table>
+<h3 class="marker">一个孩子的葬礼和一个吝啬的富人</h3>
+<p>作者把村子化名塞达卡，七十来户人家，种水稻。书从一桩夭折写起。村里最穷的<span class="anchor">拉扎克</span>，小女儿发烧两天后死了。他的房子塌得厉害，遗体只好停在弟弟家。他对作者说，“她不在这儿，我们把她放在哈姆扎家，那里比这好。”</p>
+<p>屋里妇女低声说话，屋外男人们讲起拉扎克的笑话，说他拿了木料钱不交货，没受邀请去吃喜酒。葬礼后两位卫生部护士上门给营养建议，临走时自问“对这样的人你能做什么呢？”</p>
+<p>葬礼本身也是一张阶级图。掀开蚊帐看孩子的人往锡盘里放钱，拉扎克家没有参加丧葬互助会，全靠这点捐助。送葬只来了十一个男人。当晚的小筵席上他照旧无人理睬，回家路上还有人向作者指出他藏了烟草。</p>
+<p>拉扎克并不认命。他承认自己入执政党是算过账的，和多数人站在一起能分到东西。他也直说富人越来越傲慢，打招呼都不搭理。作者一面记下他的小偷小摸和骗人，一面记下他为什么愤怒，两样都不删。</p>
+<p>与他对照的是已经去世的大地主<span class="anchor">哈吉·布鲁姆</span>。他有四百多英亩稻田，却穿得像乞丐，靠高利贷和抵押把别人的地扫进自己名下。村里传说他下葬时墓穴冒烟。布鲁姆是英文扫帚的意思。</p>
+<p>两个人都成了村民口中的典型。富人一提拉扎克，是在说穷人贪心、不老实；穷人一提哈吉·布鲁姆，是在说富人不顾乡亲。作者把这看成一场象征的冷战，双方争的是什么样的人才算体面。</p>
+<p>开头选这两个人有深意。一个穷到被村里当笑话，一个富到被编进鬼故事，都因为坏了大家公认的规矩。可后果并不对等。拉扎克当面挨骂、找不到活，哈吉·布鲁姆只在背后被咒，土地一寸没少。</p>
+<p>作者自己也住在其中。他租的是最富那位地主的半间屋子，出门常被孩子和路人打量。穷人因为房子寒酸不请他进屋，富人从不登穷人的门。谁拜访谁、在哪儿坐、喝不喝得起一杯咖啡，都标着各人的位置。</p>
+<h3 class="marker">为什么研究小动作</h3>
+<p>第二章把问题摆开。学界喜欢大起义，档案也只在农民威胁国家时记下他们。可起义极少，成功了往往换来更强的国家机器。多数时候，弱者手里的东西是“偷懒、装糊涂、开小差、假装顺从、偷盗、装傻卖呆、诽谤、纵火、暗中破坏”。</p>
+<p>这些做法几乎不需要协调，不打旗号，不直接顶撞权威。作者打比方说，它们像珊瑚虫堆出的礁石，国家这条船搁浅时，人们只看见沉船，看不见礁石是怎么长成的。</p>
+<p>他同时提醒别把这些手段浪漫化，它们只能在边缘上起作用，官员和地主也会用。他要研究的还包括意义，比如一个佃农嘴上怎么说，心里怎么想，只看收入数字读不出来。</p>
+<p>第二章还立下了方法。人的动作不能自己解释自己，眨眼可能是抽筋，也可能是暗号。要懂塞达卡的事，得问当事人怎么看。可当事人也会隐瞒、会为自己打算，所以作者一边听他们的说法，一边拿土地和收入数字核对。</p>
+<p>村里人也不用学者的词。他们没说过金融资本，说的是高利贷先生，因为他们碰到的就是那一个放债的人。阶级在这里总穿着亲戚、邻居、族群和宗教的外衣。作者认为要研究阶级，就得连外衣一起研究。</p>
+<h3 class="marker">绿色革命分出输赢</h3>
+<p>第三章交代大背景。马来西亚在东南亚算富裕的，执政党巫统靠补贴和水利争取马来农民。七十年代穆达灌溉工程让稻田一年两熟，产量和收入上升，婴儿死亡率下降，青壮年一度不必外出。</p>
+<p>好处按土地多少分配。大农场主拿走大头，小佃农收益最少。1974年以后米价停滞、成本上涨，实际收入又往回掉。1976年起联合收割机进田，到1980年收割了穆达绝大部分稻田，割稻打谷的工钱大片消失。</p>
+<p>马来农民同政府的关系也比邻国缓和。国家收入主要靠进出口和企业，稻农交税很少，历史上受压时常能一走了之。作者挑这样一个还算宽裕的地方，是想说明连这里都有这么多对抗，别处只会更多。</p>
+<p>反对党伊斯兰教党在当地把贫富、种族和宗教问题捆在一起讲。村里党派并不按贫富整齐划线，富户也有反对党，穷人也有人入巫统。这让任何一次冲突都同时带着亲戚、派系和阶级几层意思。</p>
+<p>第四章进入村子。最穷的一半人家只占不到百分之三的土地，最大的十户占了将近一半。地租由收获后交稻谷改成插秧前付现金，歉收风险全归佃农。长期租约要一次付清好几季，只有富户和有拖拉机的人付得起。</p>
+<p>机器带来的后果不止丢工。拾稻穗没有了，预付工钱没有了，插秧时的午饭取消了，直接撒种又省掉一半插秧。富人渐渐不需要穷邻居，原来用来笼络劳力的施舍和筵席也跟着缩水。</p>
+<p>巫统和村里的几户富人把持农会贷款、抗旱工程和各种补贴。村领导<span class="anchor">巴塞尔</span>耕地不多，却借到远超面积的农会贷款。不少“贷款”后来根本不还，因为执政党需要这些人的支持。</p>
+<p>第四章末尾说到人往外走。1978年旱灾绝收，许多当家人去吉隆坡和槟城做建筑临时工。一个小佃农说，留下的都是走不掉的人。双季稻头几年让穷人能待在家里，几年后又把他们推了出去。</p>
+<h3 class="marker">同一件事的两种说法</h3>
+<p>第五章让双方各自开口。大家都承认一件好事，村里头一回人人全年有米吃。此外就分道扬镳。富人抱怨买不到地、雇工太贵；穷人怀念双季稻头几年活多钱多的日子。对穷人来说，转折点是收割机。</p>
+<p>收割机把钱的流向倒了过来。种田人要付钱给开机器的富商，村民反复说“现在富人在挣工资”。阿明讲得更直白，“过去，你得去找穷人，然后再付给他们工资。现在，你得去找富人，再付给他们工资。”</p>
+<p>富人的解释是劳力不够、稻子会烂。插秧工罗吉娅反驳说村里找活的人有的是。穷人把账算在本村雇机器的人头上，认为“正是他们把机器叫来并使用那些机器”。对外面的商人和政府，他们反倒骂得少。</p>
+<p>富人一方并非全无感受。替联合收割机当中介的托·卡西姆知道穷邻居看不起他，反复解释自己只是听吩咐，不做也有别人做。继续雇人收割的几个大户受到称赞，村民把他们当作好人的样板，用来对照别人。</p>
+<p>道理在于，乡亲和亲戚在道德圈子之内，欠着彼此的情分，可以喊话、可以责备。外来的华裔机主本来就不欠谁什么。施舍、扎卡特和筵席一样样减少，穷人感到自己不只变穷，还快要算不上这个村的人了。</p>
+<p>穷人还重建了一个记忆中的村庄，那时地租看收成、地主求着人种田、宴席常开。作者说这记忆不假，可挑得很厉害，专挑对自己有利的部分，好拿来评判眼前。</p>
+<p>两边的说法各有真实的一面，也各有挑拣。富人举没有地却过得不错的两户，证明穷是因为懒。那两户其实一个租着大片好地，一个有稳定工作。穷人回忆从前，则很少提那时的高利贷和缺粮。</p>
+<h3 class="marker">话语怎么打仗</h3>
+<p>第六章讲意识形态的实际操作。村里骂人最重的两个词是吝啬和傲慢。富人不肯帮忙叫吝啬，看不起人叫傲慢。给穷人的好处要说成互相帮忙，这样受的人不丢脸，给的人也落名声。</p>
+<p>于是双方都在“事实”上下功夫。富人反复声明自己不过勉强糊口，村里没有真正的穷人；穷人则把富人的田产和收入往高里说。差距小，富人就没有义务；差距大，吝啬就是罪过。</p>
+<p>村口有一道拦卡车的木门，为的是让稻谷只能由村里人搬到大路上。有个富户嫌搬运费涨价，私自开门放卡车进来，引发一场风波。门最后重新装上，可这时受益的多是有摩托车的中上户，穷人早没份了。</p>
+<p>更大的风波是政府拨款的村庄改进计划。名义上按贫困调查分建材，实际几乎只给巫统家庭，富户照拿，最穷的反对党人一无所获。巴塞尔对自己人解释说，“我们必须先给自己的孩子，如果还剩下一些，我们再给继子”。</p>
+<p>事后被排除的人涂黑了计划的招牌，写信告状，抵制巴塞尔女儿的婚宴，连一户巫统人家挪房子都没几个人肯来抬。巴塞尔私下承认这是一场政治灾难。</p>
+<p>佃农加租也有固定套路。第六章记下许多例子，地主总说自己手头紧，佃农总说收成差。地主要收回地，多半借口给儿子种，因为人人认可父亲对儿子的义务。有一回前佃农告到区里，保住了一部分地，那个儿子后来根本没来种。</p>
+<h3 class="marker">不声张的反抗</h3>
+<p>第七章先问为什么没有暴动。变化是一季一季来的，每次只伤到几户；亲戚、雇佣和党派把阶级线搅乱；穷人还可以进城打工；再加上警察、拘押和一家人要吃饭的压力。</p>
+<p>反抗仍然存在。收割机刚来时，有人往机器里扔铁丝、放沙子、纵火。插秧妇女的几个小组想对雇机器的农场主罢工，谁也不明说，只是一再说忙。两个多星期后，有农场主放话要请外村人，联合抵抗就散了。</p>
+<p>打谷的男人会少敲几下，多留些稻粒给拾穗的家人；收割的妇女吃过午饭不再回来。有人夜里扛走稻袋，有人砍杀啃了自家菜地的牲畜。穷人之间还有一条默契，不抬高地租去抢别人租种的地。</p>
+<p>另一面是镇压与顺从。1980年州府农民请愿米价，当场抓了九十多人，村里伊斯兰教党成员随即人心惶惶。好名声的穷人照样去富人家里帮忙、赴宴，也有人为换补贴改投执政党。</p>
+<p>村委会握着许多绳子。工作、赊账、学生补助、移民名额，都可能给，也可能收回。穷人多数时候不必挨打就会谨慎。作者借马克思的话叫它经济关系的无声压力，再加上偶尔的逮捕和传话，公开反抗的空间很窄。</p>
+<h3 class="marker">穷人并没有被洗脑</h3>
+<p>第八章回到理论。流行的说法认为统治阶级控制了思想，被压迫者因而认命。作者说塞达卡的情形相反，穷人对富人那套话看得很透，受限制的是行动。在安全的地方，他们什么都敢说。</p>
+<p>接受一件事避免不了，和认为它公正，是两回事。村民说抗议也没有用，是在估量形势。况且穷人骂富人时用的正是富人自己宣扬过的施舍与互助。作者因此说，任何霸权意识形态内部都包含矛盾和冲突的素材。</p>
+<p>打破旧规矩的反而是富人。他们为多赚钱放弃了佃户、施舍和宴席，也丢掉了让人信服的依据，越来越靠国家撑腰。穷人要守的东西很小，土地、工作、一点体面，这种温和并不妨碍它在别处聚成大事。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">全书追问的问题是，看上去服服帖帖的人，心里是不是真服。作者的回答分几步走，越走越深。</p>
+<p>第一步是看行动。没有暴动、没有旗号，不等于没有斗争。一袋稻谷、一次装病、一场没去的婚宴，都在减少上层拿走的东西，或者守住自己应得的一份。作者把有意这样做的都算作反抗，不要求成功。</p>
+<p>第二步是看场合。哈姆扎替富户装稻袋，说好一袋五角，装了五十袋只拿到五马元。他没有争，对作者说，“如果我生病了或者需要工作，我可能还得求他。我只能在心里生气。”当面不吭声和心里认账完全是两回事。</p>
+<p>所以作者强调“部分的文本”。外人在公开场合看到的恭敬，只是台前那一半。富人知道背后有话，却听不全；穷人消息反而灵通。权力越悬殊，藏起来的部分越大。只根据公开表现下结论，就会以为穷人被说服了。</p>
+<p>流言在这套里很重要。说某人吝啬，没有作者，传的人很多，当事人抓不到人对质。每一句闲话背后都藏着一条规矩，富人该请客、该雇本村人。作者把它看成无权者的一种民主声音，既能表态，又几乎不担风险。</p>
+<p>匿名偷稻也有同样的结构。村里人两次笑着把丢稻子说成人们自己拿走的扎卡特。当面要会被回绝，夜里拿则像收回一份欠账。富户猜得到是谁，却怕报复不敢报警，这份恐惧让穷人有了一点余地。</p>
+<p>第三步是看语言。反抗不一定要新思想。穷人不谈社会主义，也很少谈土地改革，他们谈吝啬、傲慢、从前的工钱和宴席。用对方承认过的道理指责对方，安全、好懂，对方还不好否认。</p>
+<p>第七章有个细节很说明问题。哈吉·卡迪尔当面被叫哈吉伯伯，背后叫高利贷先生。朝圣本该让人受敬重，村民偏用宗教的尺子量他。信仰在这里成了穷人的工具。</p>
+<p>作者还回应了另一种看法，认为人把躲不开的事当成合理的事。他的比喻是天气，人避不开坏天气，照样会咒骂它、祈求改变它。即使没见过别的社会，人也能想象倒过来的世界，狂欢节和救世主传说就是证据。</p>
+<p>第四步是看历史方向。常见的印象是农民保守、向后看。作者解释，拆掉旧契约的是资本主义本身，被拆的人自然去守旧规矩。他们怀念的从前并不美好，只是比眼前强，而且有话可说。</p>
+<p>第五步是重估什么算政治。列宁式的看法只承认有组织、有纲领的行动。作者举俄国士兵大批开小差回家分地为例，个个为自己打算，合起来却拆掉了旧军队。自利和反抗常常是同一个动作。</p>
+<p>把这几步连起来，作者的意思是顺从和反抗常常长在同一个人身上。他们不需要先觉醒，才会还手；也不需要相信秩序公正，才会低头。决定表现的是风险和机会，两者一变，台前的样子就跟着变。</p>
+<p>照我的读法，这本书还有一层意思藏在方法里。作者住进村子，发现自己同样要对邻居说场面话、保持缄默，也有了自己不便明说的部分。他由此体会到，要听见真话，得先进到让人敢说话的地方。</p>
+<p>这个回答有分寸。他承认日常反抗极少改变制度，富人雇机器照雇，穷人照样出走。结尾对革命的许诺也很冷淡。他要人尊重这些手段，理由是它们守住了一点尊严，让事情不至于更坏。</p>
+<p>这样看，霸权理论弄错了受束缚的位置。葛兰西认为工人行动比思想激进，作者说在塞达卡正相反，手脚受限最多，脑子和私下的嘴最自由。他认为只看公开表现的研究，容易把受害者的谨慎记成同意。</p>
+<p>常见的误读是把它当成弱者终会得胜的故事。书里的塞达卡正相反，穷人节节后退，边界一季比一季窄。作者辩护的是他们没有自欺，也没有放弃，并没有说他们赢了。</p>
+<p>规范的力量也在消退。名声原来能逼富人办宴、施舍，因为富人要靠穷人干活。机器让这层需要没了，流言就越来越伤不到人。书里最冷的一点正在这里，弱者的道德武器，要靠他们在生产里还有用处才锋利。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处细读，分别是一次狂欢、一场表演和一次沉默。</p>
+<h3 class="marker">陷进泥里的收割机</h3>
+<p>1979年收割季末尾，南边村子一台联合收割机陷进稻田的黏土。塞达卡十来个人骑车去看。此后一个半星期，看热闹的人越聚越多，绞盘、拖车、推土机轮番上阵，机器只越陷越深。两个机主大喊大叫。</p>
+<p>作者说，“在我的田野调查中，我从未看到人们这么高兴，这么满足。”人们盘算机主每天赔多少钱，议论往后会不会常出这种事。本地劳力就在瘫痪的机器周围用手割稻打谷。最后机主雇一帮苦力挖出斜坡，才把它拖走。</p>
+<p>这场面里没有人动手，也没有人抗议，快乐却毫无遮掩。平时要压着的怨气，借一堆烂泥全放了出来。作者把它写得像一个节日，泥巴替人出了手。</p>
+<p>它还牵出一层更苦的反转。从前大农场主丰收，雇工跟着得利。现在庄稼倒伏、田里积水，机器开不进去，穷人才有活干。同一个村里的人，开始盼着对方倒霉。作者说连天气都变成了阶级问题。</p>
+<p>这一段也最能看出作者的笔法。前面他用大量表格证明机器让谁丢了收入，这里换成现场，有人来回奔忙，有人蹲在田边笑。读者不用看表就懂了，村里有多少人巴不得这机器永远别出来。</p>
+<h3 class="marker">加租时的一场戏</h3>
+<p>寡妇洛斯妮租种四里郎地二十多年，地主阿布·萨曼是远房亲戚，有二十五里郎田和一间赚钱的店。他想加租，先托人放话，自己不露面。洛斯妮不回应，他只好登门，喝过咖啡吃过糕，才开口。</p>
+<p>他的理由是自己日子也难过，妻子生病，还欠着债。洛斯妮一个字不信，嘴上却只讲自己的难处，收成差，女儿怀孕下不了田，孩子要校服。富人装穷，穷人诉苦，两边都不戳破。临走他提了一句还有别人想租。</p>
+<p>一周后洛斯妮让儿子送去涨过的租金，但只付一季。地主收下，不再作声。要他预付两季的要求就这样悄悄撤了。作者把这叫做双方默认的妥协。</p>
+<p>戏是假的，台词却不能随便换。地主手里有法律和土地，本可以直说不租就走，他偏要把自己扮成需要帮助的一方。这说明旧规矩还管着他的嘴。作者认为这点表面功夫正是穷人还能使上劲的地方。</p>
+<p>类似的场面书里反复出现。哈吉·丁加租时说家里十四个子孙要吃穿，还欠着果园的债，两个佃农私下说他撒谎，当面也哭穷。他最后搬出孙子想种地，佃农只好接受。礼数到头，力量还是决定结果。</p>
+<p>所以这场戏有两层。上面一层是互相体谅的旧台词，下面一层是谁能让谁走人。作者两层都不丢。只看台词会以为村里还很温情，只看结果会以为台词毫无用处，洛斯妮少付的那一季说明两种看法都不够。</p>
+<p>洛斯妮的处境也让人看清让步有多小。她是寡妇，靠插秧和收割养几个孩子，丢不起这四里郎地。她能争到的只是晚一季交钱。书里的胜利多半是这个尺寸，作者一件件记下，没有把它们说大。</p>
+<h3 class="marker">哈姆扎的账本</h3>
+<p>哈姆扎是村里公认的好穷人，勤快、恭顺，虽然心向反对党，照样给两位巫统雇主干活。他向作者一桩桩数这样做的回报，生病时有人送米，店里能赊账，别人没活时他有活。听上去像会计在报投资收益。</p>
+<p>可同一个人在母亲去世后向最富的哈吉·卡迪尔求助，对方一分钱没给，只是沉默。装稻袋的工钱又只拿到零头。他私下怒气很重，下次照旧随叫随到。作者看到的是一个清楚自己被欺负、又精确控制火气的人。</p>
+<p>插秧妇女罢工失败时，哈姆扎说过类似的话，“你抱不抱怨都没用。你什么都干不了；你根本赢不了。”单看这句，像认命。连着他背后的抱怨一起看，那是对力量对比的判断。</p>
+<p>作者引了一段关于十八世纪英国穷人顺从的话来解释这种人，恭顺是自保的一部分，是经过盘算的索取。哈姆扎的礼貌换来米和活计，他付出的代价是当面永远不能说出自己知道的事。</p>
+<p>三处放在一起，核心问题就清楚了。机器陷住时人们敢笑，亲戚上门时话要绕着说，面对雇主时干脆不说。同一种不服，随安全程度换了三副面孔。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这本书最扎实的地方在于耐心。作者不替穷人发声明，也不把富人写成恶人，让读者听双方怎样各算各的账。</p>
+<p>我被说服的是对“顺从”的拆解。任何组织里都有类似的事，会上点头，会后拖着不办。把点头当认同，管理者会一再吃惊。这本书给了一个朴素的办法，去看安全场合里人说什么、手上做什么。</p>
+<p>第一个疑问在边界。拿走一袋稻谷，算反抗还是算偷？少敲几下稻穗是阶级斗争还是顾家？作者承认两者分不开，认为模式本身足以说明意图。可这样一来，几乎任何对弱者有利的自利行为都能装进来，解释得太宽。</p>
+<p>第二个疑问在内部差别。后来的研究者吉莉恩·哈特在1991年研究同一地区，认为劳动关系和反抗方式按性别分化，妇女渐渐以工人身份争利益，男子的处境和做法不同。书里写到妇女插秧组，这条线没有追到底。</p>
+<p>人类学家奥特纳在1995年批评不少反抗研究写得太薄，看不见弱者之间的分歧与政治。用这把尺子量，本书算厚的，拉扎克被同样穷的人瞧不起就写得很细，但村庄之外的国家和华裔商人着墨很少，作者开头也交代了这个取舍。</p>
+<p>第八章对霸权理论的批评有力，但一个村子两年的观察能推多远，要打折扣。作者用农奴、种姓、俄国和墨西哥的例子补充，这些二手材料的密度远不如塞达卡。穷人多大程度上是自己看透的，反对党和宗教起了多少作用，也还可以再问。</p>
+<p>读法上，第一章单独就很好看。第五、六、七章是肉身，第三章的统计和第四章的表格可以挑着看。第八章放最后读，前面的人名会让抽象的争论有着落。这个中译本读来通顺，电子版有些错字和脚注号混进正文。</p>
+<p>书里也提醒读者别急着替弱者高兴。穷人之间会为稻穗、租地和名声互相防备，最会顺从的人会被别的穷人叫作好好先生。把他们想成一个整齐的阵营，就读错了塞达卡。</p>
+<p>适合研究组织、乡村和权力的人，也适合做乡村项目的人。一个新办法进村，除了问总收益增加多少，还要问谁的活没了、谁原来的情分断了、这些人会用什么不出声的方式回应。</p>
+<p class="closing-quote">听不见反对声的时候，先想想反对声是不是换了地方说。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据译林出版社中译本电子版的前言与正文八章写成，引语照录译本；附录、注释和参考文献未纳入解读。</p><p>2. 书中村名和部分人名为化名；村庄数字采自作者1978至1980年的调查。</p><p>3. 哈特、奥特纳的观点据论文摘要与公开介绍转述，未通读全文。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《弱者的武器》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%BC%B1%E8%80%85%E7%9A%84%E6%AD%A6%E5%99%A8#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
