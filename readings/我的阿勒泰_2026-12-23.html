@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>我的阿勒泰 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%88%91%E7%9A%84%E9%98%BF%E5%8B%92%E6%B3%B0#catalogue" title="把《我的阿勒泰》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">我的阿勒泰</div><p class="cover-sub">一个汉族裁缝家的女儿，跟着母亲在新疆最北端开小店、做衣服、转牧场，写下身边的人和荒野</p></div>
+<div class="cover-meta"><p><strong>著者</strong>李娟</p><p><strong>译本</strong>散文集，自序写于2010年1月</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">书分三辑，写作时间从1998年到2009年。一家人靠杂货铺和缝纫机跟着哈萨克牧民讨生活，苦事很多，写出来却常常让人笑。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　李娟写她和母亲、外婆在阿勒泰开店过日子，卖货、拌嘴、赶牛、参加舞会，也写外婆去世、小镇搬离和一场采木耳的热潮。书里的世界很大很静，人很小，过得认真。</p></div>
+<div class="primer"><p><strong>读法</strong>　从第一辑开头顺着读最好。时间紧先读《我所能带给你们的事物》《乡村舞会》《我们的家》《木耳》。</p></div>
+<table class="cast"><tr><td>人物</td><td>身份与书里做的事</td></tr><tr><td>我（娟）</td><td>叙述者，裁缝和小店帮手，一度外出打工和上班</td></tr><tr><td>妈妈</td><td>裁缝兼店主，胆大、点子多，一家的主心骨</td></tr><tr><td>外婆</td><td>九十多岁的四川老人，爱拌嘴，晚年随家到新疆</td></tr><tr><td>叔叔</td><td>家里的男劳力，修车、补鞋、采木耳</td></tr></table>
+<h3 class="marker">带回家的兔子和耗子</h3>
+<p>第一辑写的是作者二十多岁后期的生活，家安在戈壁上的阿克哈拉村，她在乌鲁木齐打过工。开篇说每次回家都想带点东西。她花二十块钱一只买回号称长不大的<span class="anchor">袖珍兔</span>，两个月就长成几公斤的胖兔子。买回的金丝熊，妈妈一看是没尾巴的耗子。</p>
+<p>笑话底下是一家人怎样惦记彼此。她在城里说被子薄，第二天晚上妈妈就扛着连夜赶制的驼毛被出现了。她从超市买的麦片，外婆只肯喝两口，咸烧白也不是记忆里的味道。兔子死后，妈妈只说“你能回来，我们就很高兴了。”</p>
+<p>接下来是村里日常。有人拿一匹马抵债，母女俩为要不要这匹马在电话里来回商量。蝗虫成灾。妈妈用一套自创的汉语同哈萨克乡亲做买卖，牧民要的“小鸟”香烟原来是相思鸟。公路修到村边，民工挤在她家排队打长途电话。</p>
+<p>几篇短文写出了这个家的处境。挑水要砸开两公里外的河冰，后来一家人在冬天自己挖井。阿克哈拉的电话从昂贵的卫星电话换成座机模样的无线电话，妈妈装在大包里带着满街走。民工打给母亲的话，一个说天天有肉，一个说一点肉都没有，让她听得纳闷。</p>
+<p>《通往滴水泉的路》是这一辑里另一种调子。戈壁深处一眼滴水的泉，过去是牧民的传说和土匪的补给地。一对内地夫妻在那里开饭馆，散了又聚，花整个夏天打土坯盖房。房子刚好，新公路在别处通车，再也没有车来。</p>
+<p>还有一篇写县城澡堂，水汽里有人唱歌，主妇在龙头下洗被套，一个哈萨克老太太请她帮忙拽平贴在背上的衬裙。作者写自己总忘带东西。身体、衰老和青春在热气里混在一处，笔法忽然变得很细很慢。</p>
+<p>这一辑也写走远路和过年。她坐叔叔的摩托车穿越戈壁，迷路，缺油，靠陌生人接济。除夕她从城里扛回三个烟花，阿克哈拉头一回有人放烟花。大年初一全家带着三条狗走向荒原。</p>
+<h3 class="marker">外婆和那只黄猫</h3>
+<p>外婆是这本书里最鲜活的人之一。她故意挑剔饭菜，拿玩具向孙女兜售，打碎了东西悄悄换一个，被揭穿就吐一下舌头。她年轻时嫁了个赌徒，家里卖得精光，连一只大黄猫也被卖了三次，前两次自己跑回来，第三次再没回来。</p>
+<p>作者从没去过外婆的老家，却把那只猫写得像自己养大的。她由此想到自己的来历。在新疆住得再久，也说不上三代以上的祖先；可靠着外婆和母亲的讲述，她认定“我不是一个没有来历的人”。</p>
+<p>外婆最后没能葬回故乡，埋在了戈壁上。作者晚到十个钟头。她回忆六年级时，八十岁的外婆怀里揣着热锅盔，一层层爬到六楼教室门口。悼念里没有多少哭喊，她劝外婆吐吐舌头，忘掉这一生的苦。</p>
+<p>这种忘掉和原谅的态度，外婆早有示范。她几十年后还念叨被赌鬼丈夫抢走的一只小铜磬，说起那个男人的打骂却好像事不关己。作者写道“死去的人全都是已经被原谅的人。”这句话说得很平，放在外婆身上格外重。</p>
+<h3 class="marker">喀吾图的柜台内外</h3>
+<p>第二辑时间更早，作者十八九岁，一家人在村子喀吾图开店。房东家的小儿子揪她辫子、抢她发圈、学她叫卖，两人从店里打到他家炕头。后来他穿着西装带女朋友回来买啤酒，她忽然发现自己一直不知道他的名字。</p>
+<p>村里有一群上不了汉校的汉族小孩，拖着木板鞋满街跑。孩子们攒鸡蛋卖给小店，有个男孩拿来的是妈妈煮给他吃的熟蛋。乡医院只会打吊针，退休的胖医生数药片数到让人着急。</p>
+<p>冬天长达半年，喝酒的人坐上柜台。一位体面的老教师说“喀吾图这个地方嘛，就只剩下酒了。”牧民转场经过时，裤子一天能卖空一架，有个女人为一块钱同她缠了几天。妈妈算账后认定是这里的人养活了她们。</p>
+<p>这一辑还有一条河。她每天在河边散步捡石头，和一个洗马的男孩打水仗，衣服被他扔进水里。邻家姑娘江阿古丽把小石子养在白瓷盆里，秋天出嫁，再见时已是妇人打扮。冬天雪灾过后，河滩上横着冻死的牛羊。</p>
+<p>可日子稳到再也不会更好。作者写道“喀吾图只是让你进入它的秩序而已，然后就面对你停止下来。”她们决定进山跟着牧业走，从此离开了这个地方。</p>
+<h3 class="marker">舞会、弹唱会和麦西拉</h3>
+<p>当地的宴会叫拖依，秋天几乎夜夜有舞会。作者喜欢上一个弹琴的年轻人麦西拉。为见他，她跑回家换衣服；凌晨陪她跳舞的“男朋友”库兰只有五岁。她始终没有开口，只在河岸上反复想他。</p>
+<p>弹唱会几年一次，她坐农用车去，半路翻车，衣服扯破，眼镜裂了。到了现场听不懂阿肯对唱，看姑娘追、叼羊和赛马，看一个老人架着鹰慢慢走过。她还认出一个城里女人身上的马夹，是自己当年一针针绣过花的那种。</p>
+<p>回到村里，她同结过婚的比加玛丽结伴跳舞，为了让人家丈夫放行，在他面前胡搅蛮缠一通。她说自己爱舞蹈，爱的也许正是身体里没有的东西。缝纫机前熬夜时，她会突然想起“我这样的身体里面有舞蹈”。</p>
+<h3 class="marker">帐篷里的夏天</h3>
+<p>进山以后，家是一顶塑料棚布搭在沼泽上的帐篷。第一晚下雨下雪，三个女人挤在货物中间。后来漏雨就吊塑料袋，一级级把水引出去。半夜风掀掉屋顶，全家爬起来追。牧人冒雨进来买盐和熟鸡蛋，又冒雨骑马走。</p>
+<p>生意好坏常常出人意料。熟人都搬走时，妈妈赌气在沼泽上立了两根晾衣桩，牧民拿它拴马，顺便进店买齐东西，生意一下好起来。她索性又栽了一排桩子。这类小聪明和小运气，是一家人撑下去的本钱。</p>
+<p>闲下来她就在山坡上睡觉、看云。她交了哈萨克女孩古贝做朋友，话说不通，一起坐在石头上吃花生。班车、引擎盖、晕车和湖边的炸鱼，也一样写得细。</p>
+<h3 class="marker">九篇雪和一场木耳</h3>
+<p>第三辑是作者更年轻时的旧作。语言不通的问答、拴马的桩子、赶不走的牛、掉进河里、补鞋摊前的混战。妈妈给赊账的酒鬼打欠条，因为叫不出名字，就写“丽娜的爸爸一瓶酒”。</p>
+<p>酒鬼是其中的大户。他们整箱买酒，蹲在门口喝到半夜，爬上柜台跳舞，拒绝离开。有个牧人赊账写的哈萨克文，半年后找人一译，竟是向阿姨认错，承认自己是酒鬼。妈妈追着赖账的人穿过几条街，追不动了站在路边边骂边笑。</p>
+<p>还有一些篇写亲情里的隔膜。外婆认出故乡的花脸雀，孙女怎么也分辨不出；妈妈看得见的鸟，她同样看不见。叔叔无师自通开补鞋摊，手抖得厉害，顾客急得自己抡锤子。作者起初嫌丢人，后来说那是有希望的日子。</p>
+<p>另有几篇调子沉一些。富蕴县的大树几分钟就被砍倒分光；零下四十二度的夜里，她独自推车搬家，在结冰的地上哭出声。附录是一组关于苹果的短诗。</p>
+<p>全书情节最重的一篇在第二辑末尾，叫《木耳》。深山本来不长木耳，有一年忽然出现，妈妈靠它赚了钱。第二年价格飞涨，外地人涌进来挖一切能卖的东西，结伙、争抢、闹出伤残。几年后木耳突然绝迹，聚起来的人也散了。</p>
+<p>这一篇写得像一部小长篇。起初母女俩分不清红松白松，空手进山。第一朵木耳是母亲捧着带回来的，和一把野草莓一起。六公斤干货卖了四百八十块，牧民和孩子也来卖货。接着牲畜瘟疫封山，山里发生抢劫，一家人还想买头毛驴进更深的地方。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">书里没有主张，作者只管记事。顺着三辑读下来，能看出她反复在问，人在这么大的地方怎样算是安了家。</p>
+<p>自序说得很清楚，她在阿勒泰长大，离开过，又因为母亲还在牧区做生意，始终扯不断。她称这些文字“怎么写都意犹未尽，欲罢不能。”写作对她是回头认领自己的生活。</p>
+<p>第一层意思在物件和劳动里。挖井的时候，她写土地睁开眼睛认出了这家人。种活几棵树、买下一间不太好的房子、院墙被村里粉刷过，都是被接纳的记号。一匹马却始终养不起，因为养马意味着决心永远留下来。</p>
+<p>安家也意味着有来历可认。写外婆和黄猫那一篇，她承认自己对新疆说不上是本地人，对四川老家又从没去过。两头都悬着。她最后认的故乡是长辈反复讲述的那些细节，是一口石钵、一片竹林。故乡靠人的嘴传下来，人一走就难保。</p>
+<p>第二层在人和人之间。她们是村里少数汉族人家，同乡亲隔着语言和礼俗。书里的善意多半很笨拙，靠一碗茶、一把杏干、一截拉人过河的手。妈妈发明的词、牧民拿她家晾衣架拴马，都是两边互相凑合出来的办法。</p>
+<p>误会在书里反复出现，结局多半是和解。听不懂的问话、认错的名字、冤枉人的裤子，最后都靠一方多走一步解决。房东家的孩子天天捣乱，交房租时却规规矩矩摆出点心。作者不谈民族团结这类大词，只让读者看见邻居怎样一天天处熟。</p>
+<p>劳动让这些办法站得住。她看七岁的大妮削土豆，说“能够劳动的孩子，又美又招人疼。”裁缝、补鞋、赊酒账，钱都很少。叔叔手慢得让人着急，一家人仍围着破鞋憧憬将来。希望在书里总是很小、很具体。</p>
+<p>第三层在荒野面前。风、雨、寒冷和云占了大量篇幅。她躺在草地上看云，说那种白是“魂魄的白”。可同一片荒野也让人缩手缩脚，扫地扫到一半会问扫它做什么。自由太大，人反而要靠琐事固定自己。</p>
+<p>这里有一种读法。作者的幽默是对付孤独的办法。她常常先把一件难事写得好笑，末尾轻轻放下一句伤感的话。烟花放完、摩托车开过玛瑙地、舞会散场，热闹越真，寂静越显。</p>
+<p>人多的地方也一样有寂静。婚礼的灯彻夜亮着，她却常常一个人趴在墙头外看。弹唱会人山人海，她一个熟人也碰不到，躺在山坡上睡着了。她喜欢舞会，又总觉得自己是“独自”的人。热闹对她是真的，隔着一层也是真的。</p>
+<p>第三层还牵着时间。外婆尝出味道变了，滴水泉的饭馆盖好新房却等不到车，富蕴县的树被砍光，手工褡裢让位给编织袋。作者很少直接批评，只把从前和现在摆在一起。她也承认摩托车、电话和公路无法拒绝。</p>
+<p>《木耳》把这几层收在一处。木耳没来之前，一家人拾柴够用就回家，她说“世界能给我们的就这么大。”木耳来了，“生活中开始有了飞翔与畅游的内容，也有了无数次的坠落。”哈萨克牧人古老的节制，在这篇里成了对照。</p>
+<p>可她没有把自己摘出去。垃圾、碎编织袋、抬高的价钱，都有她家一份。母亲冒着大雪进山，是因为怕老了没法生活。欲望和求生缠在一起，这让《木耳》比一般的怀旧文章诚实。</p>
+<p>连起来看，安家在书里从来没有一劳永逸。房子会漏，店会搬，外婆会死，村子也会停在原地。能留下的是过日子时的认真，和事后把它写下来的那点耐心。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处都很安静，一处在节日前夜，一处在喧闹的炕上，一处在森林里。</p>
+<h3 class="marker">雪路上跑来的男孩</h3>
+<p>节前生意最忙时少了一条童裤。妈妈记得是哈拉巴盖村一位母亲拿给儿子试过。话很快传出去，不少人都知道了。天黑关门后，那个孩子跑了十几公里雪路赶来，说着说着哭了，反复说“妈妈让我来的……裤子太小了，真的太小了……”</p>
+<p>大人们给他抓糖，回头再翻柜台，裤子果然在。故事到这里本可以结束。作者接着写第二天全家踏雪去那户人家拜年，一路商量怎么开口。她猜想当地人过节不能带着别人的误会，写下“是呀，有误会是多么不好的事情呀。”</p>
+<p>这一篇的写法也值得看。前半段站在店主一边，算一条裤子要熬多久做出来，读者跟着生气。孩子一进门，视角里只剩他通红的脸和说不清的话。作者让大人“非常坚信是自己弄错了”之后才找到裤子，信任先于证据。</p>
+<p>好处在分寸。她没有写道歉的场面，停在爬上大坂、村子就在脚下的时候。后面补一句想到那个孩子独自走过这条白路。读者自己明白亏欠有多重。被冤枉的人选择解释而不记仇，冤枉人的一方走很远的路去认错。</p>
+<h3 class="marker">嘈杂中央的琴声</h3>
+<p>舞会散了大半，她溜进一间挤满醉汉的屋子，认出麦西拉的外套，守在旁边吃葡萄干等他。他进来只认出她是“裁缝家的丫头”。她撒谎说在等别人，转头又凑上炕，从墙上取下双弦琴递给他。</p>
+<p>琴一响，写法就慢下来。四周有合唱、手风琴、争论和打牌声，作者让他坐在漩涡中心，“安静得如同在旷野一般”。曲子本身很平，循环不止，她却听出分量。爱情在这里几乎没有对话，全在她倒酒、自己喝掉大半杯、走到门口回头。</p>
+<p>这一段还藏着一个反差。她先前为了见他回家换上熨过的裙子，到了他面前却连会不会弹琴都要绕着说。他教她，她说自己笨；他说裁缝学得会。全部对话家常得很，感情都压在听琴的那段描写里，读者比麦西拉知道得多得多。</p>
+<p>后来她在水渠边看见麦西拉浑身泥浆打土坯，立刻转身走开。她不愿让他看见自己邋遢，也不愿在自己整洁时撞见他狼狈。这一篇写尽少女的骄傲，结尾庆幸“幸好，从头到尾我什么也没有说出来过”。</p>
+<h3 class="marker">最后一朵木耳</h3>
+<p>木耳绝迹后的某一天，她走进森林，看见妈妈还在找。她远远一眼看到母亲手边就有一朵，“那是整个世界上的最后一朵，静静地生长着，倾听着。但是她没有发现。”接着她又看见母亲脚下静静伏着一条蛇，不敢出声，只能站着等。</p>
+<p>这段写得像梦，和前面细账般的价格、路费、秤杆完全不同。前文说过，看到木耳就像看到蛇，一种是财路，一种是危险，最后两样出现在同一处。女儿看得见，母亲看不见，是因为母亲把后半生的指望都压在上面。</p>
+<p>把它放回全书看，分量更清楚。第一辑里母女为要不要一匹马商量半天，为几只耗子拌嘴，愿望都小得好笑。到这里愿望变大了，母女之间第一次有了喊不出口的话。作者用同一双眼睛看母亲，笑声没了，心疼还在。</p>
+<p>全篇没有一句责备。妈妈反复找不到，终于失望离开。那朵木耳留在原地。读者记住的是一个为家里拼命的人，和女儿没能喊出口的担心。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一本很耐读的生活之书，长处在眼睛和口气，弱处在后面那辑旧作。</p>
+<p>最好的地方是具体。漏雨怎么引、电话怎么打、裤子怎么讲价、药片怎么数，全有手感。苦日子没有被写成苦情，也没有被写成田园牧歌。她写澡堂、晕车、半夜起身看见的星空，都不端着。自序里她认为信笔写出的文字更真诚可靠，第一辑证明了这一点。</p>
+<p>第三辑明显青涩，写寂静、写森林时感叹和排比偏多，作者自己也说那时的文字轻率矫情。《绣满羊角图案的地方》和苹果组诗可以后读。同一类意思如寂静、世界很大，在各篇里重复得有些密，一口气读完会腻。</p>
+<p>还有一点值得称道，她肯写自己的不体面。嫌补鞋丢人，为一毛钱同顾客吵半天，收孩子的鸡蛋时拼命推销泡泡糖。有了这些，书里的温情才可信。她对母亲也是一样，写她聪明能干，也写她骗小孩、教人骂脏话、盘算着抬价。</p>
+<p>还要记得视角的边界。这是一个汉族生意人家女儿看到的哈萨克村庄。她很亲近他们，也常常听不懂他们。酒鬼、邻居、牧民多半以趣事出现，他们自己怎样想，读者知道得有限。想了解游牧生活本身，需要读别的书。</p>
+<p>这本书在2024年改编成同名电视剧。剧集为故事添了更完整的人物线，原书是一篇篇散文，没有贯穿到底的情节。看过剧再读，宜放下对爱情故事的期待，书里的麦西拉只是舞会上一个弹琴的青年。</p>
+<p>读法上可以把它当成三张不同年代的照片。第二辑最圆熟，店铺、舞会和帐篷的细节最密，《喀吾图的永远之处》《我们的家》《木耳》三篇最见功力。第一辑轻快，适合入门。第三辑留给读完还想知道她起点的人。</p>
+<p>它适合通勤和睡前一两篇地读，适合对边地生活、手艺和家庭感兴趣的人。想要强情节的读者会觉得散。读完若只记一件事，我会记住那个连夜跑来解释一条裤子的孩子。</p>
+<p class="closing-quote">阿勒泰在书里很远，里面惦记被子薄不薄的人很近。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本文据中文电子书写成，通读了自序、三辑正文和附录；电子书未见完整版权页，出版社信息从略。</p><p>2. 书中人名、地名、数字依原书，各篇写作年代按三辑标题所注；散文中的细节本文未做外部核实。</p><p>3. 电视剧改编一事为公开信息，本文未对剧集内容作详细比较。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《我的阿勒泰》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%88%91%E7%9A%84%E9%98%BF%E5%8B%92%E6%B3%B0#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
