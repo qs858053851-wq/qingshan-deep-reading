@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>饥饿的盛世 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E9%A5%A5%E9%A5%BF%E7%9A%84%E7%9B%9B%E4%B8%96#catalogue" title="把《饥饿的盛世》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">饥饿的盛世</div><p class="cover-sub">一个把传统治理做到极限的皇帝，怎样把百姓养活了，又把他们管哑了。</p></div>
+<div class="cover-meta"><p><strong>著者</strong>张宏杰</p><p><strong>译本</strong>湖南人民出版社 2012年10月第1版</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">全书从1793年英国使团眼里的贫困写起，再倒回去讲乾隆怎样接班、收权、把国家推上高峰，又怎样在晚年看着它烂掉。主线只有一条，皇帝越成功，社会里能替自己说话的力量就越少。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　乾隆靠过人的才智和手腕，消除了几乎一切威胁皇权的势力，免税赈灾养活了空前多的人口。同时他用恐怖手段压服官员、读书人和百姓。晚年贪腐蔓延，马戛尔尼来访，中国错过了打开大门的机会，盛世随即坍塌。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合对清代政治和乾隆本人有兴趣、读过一些戏说想看另一面的人。第一次读可以先看序、第六章和第八章。</p></div>
+<table class="cast"><tr><td>人物</td><td>身份</td><td>在书里做了什么</td></tr><tr><td>乾隆</td><td>清朝皇帝，名弘历</td><td>从二十五岁即位到做太上皇，全书的中心</td></tr><tr><td>孝贤皇后</td><td>乾隆的结发妻子</td><td>她在1748年病逝，皇帝的施政风格随之剧变</td></tr><tr><td>张廷玉</td><td>三朝汉族重臣</td><td>想体面退休，被皇帝反复折辱</td></tr><tr><td>和珅</td><td>乾隆晚年的宠臣</td><td>替年老的皇帝办事和理财</td></tr><tr><td>马戛尔尼</td><td>1793年英国访华使团团长</td><td>带来通商要求，带走对帝国虚实的观察</td></tr></table>
+<h3 class="marker">序与开局　天生好命的接班人</h3>
+<p>序里先摆出一个反差。1793年英国使团踏上中国土地，以为会看到遍地富庶，看到的却是为残羹剩饭千恩万谢的百姓。作者接着说，乾隆治下的中国又确实是当时世界上最强大、最富庶的国家。全书要回答的，就是这两幅图景怎么能同时成立。</p>
+<p>序里把这个时代概括为<span class="anchor">饥饿的盛世、恐怖的盛世、僵化的盛世</span>。作者的比较有两个方向，往回比中国历代是顶峰，向外看同时代的欧洲，立宪、工业、人权观念正在起来，乾隆做的事却朝着相反方向走。后面九章都在给这句判断补细节。</p>
+<p>第一章讲弘历的运气。十二岁那年，父亲雍亲王把他引见给祖父康熙，老皇帝看中这个孙子，带进宫里亲自调教。作者认为这件事很可能帮了雍正继位。二十五岁时雍正暴亡，弘历顺顺当当接过江山，清朝开国以来少有这样没有血腥的交接。</p>
+<p>他上台的第一件大事是掉头。父亲为政严苛，他赶走宫中道士，停报祥瑞，给政敌的子孙恢复身份，宽免大批因追赔亏空而破家的官员，还免掉多年拖欠的钱粮。朝野感到如沐春风。作者同时点明，这种宽厚建立在雍正十三年高压打好的底子上。</p>
+<p>作者写乾隆学生时代的文章，发现他原本是个很正统的儒家信徒，认为治天下应当靠德，宽大待人，心目中的榜样是唐太宗。这个细节很要紧。后来的严酷算不上天生如此，是一个理想主义者在掌权中一步步改了主意。</p>
+<h3 class="marker">第二、三章　一手收权，一次翻脸</h3>
+<p>乾隆的第一原则是大权独揽。太后不许过问政事，兄弟和宗室一律不进权力核心，连最要好的同学也因此断了前程。太监犯一点小错就重责。对官员，他心细到为几百两修灯钱处分整个工部，又在两位老臣鄂尔泰和张廷玉的门户之间小心维持平衡，不让任何一派坐大。</p>
+<p>几个例子能看出分寸。弟弟弘昼监考时说话随意了些，皇帝当场不发作，第二天弘昼请罪，才听到一句换作顶撞就该粉身碎骨的警告。太后不过提了一句修庙，皇帝当面答应，转身严责太后身边的太监。亲情照讲，权力一寸不让。</p>
+<p>1748年是分水岭。皇后富察氏在东巡途中病逝。作者花很大篇幅写这段夫妻感情。两个嫡子先后夭折，皇后强撑着操持后宫，病中还催丈夫按计划回京。皇帝此后几十年不断写悼亡诗，皇后的寝宫陈设保持原样四十多年。可是丧礼很快变成官场灾难，翻译用错一个词、祭桌不够干净、百日内剃了头，都能让大员降职、下狱以至赐死。两个皇子也因为哭得不够悲痛，被当众断了继位的路。</p>
+<p>作者不把它只看成丧偶后的失常。他认为这也是皇帝对懈怠的官僚积怨十三年后的总爆发。宽政之下，贪污抬头，积案如山，皇帝从此认定臣下只能当奴才使。同一年金川战事不利，前后三位统兵大臣丢了性命，其中首席军机大臣讷亲用皇帝赐的“<span class="anchor">遏必隆刀</span>”自尽。</p>
+<h3 class="marker">第四章　想要退休的老臣</h3>
+<p>张廷玉侍奉过康熙、雍正、乾隆三代，一生的本事是谨慎。雍正遗诏许他死后配享太庙，清朝汉臣里只此一人。老了以后，他提出退休，皇帝认为这说明他对自己没有感情，当场用大道理把他驳得呜咽叩头，第二天还把对话公布天下。</p>
+<p>后来皇帝准他走了。张廷玉又怕配享落空，进宫求一个保证。保证给了，他没能亲自来谢恩，第二天却提早赶到，暴露出军机处有人给他通风。接下来是削爵、取消配享、借追缴赏赐之名抄家。直到张廷玉死后，皇帝才把配享还给他。</p>
+<p>作者用这个故事写臣子的处境。张廷玉精于揣摩，知道多说不如少说，抄家的人翻遍他的文字，找不到一句怨言。谨慎到这个程度，晚年只为身后名分多走了一步，仍然落得伯爵被削、名声扫地。皇帝也借他打散了汉臣中最后一个大的门户。</p>
+<h3 class="marker">第五章　把国家推到最高处</h3>
+<p>第五章换了一副面孔。乾隆对百姓的生计相当上心，多次大规模普免钱粮，赈灾舍得花钱，鼓励垦荒，推广红薯和玉米。他当政时人口从一亿多增到近三亿。作者承认，论救灾的力度和减税的手笔，传统时代很难找出第二个人。</p>
+<p>军事上，他顶住几乎全体大臣的反对出兵准噶尔。起初让士兵沿途取粮，惹出大乱，连盟友喀尔喀蒙古也起兵反抗。第三次备足粮草后得胜，随即是有计划的屠杀。书里写赛里木湖畔的蒙古部落被清军围住，男人十人一队押去斩首。作者直接称这是种族灭绝。</p>
+<p>对西部的处理，作者写得两面都有。皇帝出兵有长远眼光，他自学蒙古语，摸清了对手内乱的时机，这是满朝大臣比不上的。同一个皇帝又下令把大批投降的人押到内地再杀。眼光和残忍出自同一种想法，要为子孙一劳永逸地除掉隐患。</p>
+<p>战后版图扩到极盛，库银充足，“全盛”二字从此挂在君臣嘴上。作者把成功归到几件事上，祖父和父亲打下的家底，皇帝几十年如一日的勤政，一批破格提拔的能干大臣，以及前期极严的惩贪。贪污满一千两就可能处斩，连皇亲也不放过。</p>
+<h3 class="marker">第六章　盛世须用重典</h3>
+<p>第六章是全书最长的一段控诉。人多地少，抗租抗税增多，皇帝对任何聚众都先当敌情处理。河南夏邑灾民拦驾告状，查明灾情属实，巡抚被撤，替百姓出主意的乡绅和秀才却因为家里藏着违禁文字，或被处死，或被赐自尽。</p>
+<p>文字狱的受害者多是下层读书人、平民和精神病人。一个穷秀才献书，只为求皇帝做主娶两个表妹，被发配黑龙江。举人王锡侯编了一部字典，在书前写出了三代皇帝的名字，本意是教人避讳，结果被斩。皇帝正嫌各省查缴禁书不力，这个案子恰好用来杀一儆百。</p>
+<p>乾隆即位头十几年对文字相当宽容，诬告的人要反坐。1751年一份假托大臣名义、指责皇帝的奏稿传遍全国，追查一年多找不到源头，随后又破获马朝柱反清案。作者认为这两件事打碎了他以仁政换人心的信念，从此他转向韩非子。</p>
+<p>随后是全国搜书、焚书、改戏。曾经讲学著书的退休官员尹嘉铨，因为替亡父讨谥号、请理学名臣陪祀孔庙惹怒皇帝，审讯时被追问怕不怕老婆、娶妾的心思，人格被当堂剥光。作者认为，皇帝要对付的已经从反清言论扩大到读书人的自尊。</p>
+<p>消灭记忆的规模很大。书里引近代学者的估算，焚书总数达十五万册，明代档案大量被毁。要清除的内容从明末野史扩大到前代一切指斥少数民族的字句。更多的损失无法统计，因为许多人家为求平安，自己先把旧书和手稿烧掉了。</p>
+<h3 class="marker">第七章　烂掉只用了十几年</h3>
+<p>转折从一道奏折看得最清楚。1790年，内阁学士尹壮图请求废除议罪银，也就是官员交钱抵过的办法。皇帝追问证据，他直说各省官场败坏、仓库亏空。皇帝派人带着他去查，每到一处先行通知地方，库银当然分毫不少。尹壮图只好一路写汇报，承认自己胡说。</p>
+<p>作者给出几层原因。皇帝老了，健忘、怕烦，处理公事能简则简，官员跟着拖延推诿。他又越来越贪图贡品，督抚借办贡向下摊派。和珅把议罪银做成皇帝的私房钱来源，交得起银子就能过关。甘肃布政使借赈灾捐粮之名分赃，全省上百名官员卷入，七年无人告发。</p>
+<p>腐败的样子也变了。早年贪污几千两就是大案，后来动辄几十万两，一查就是一串。送礼有价码，见一面、吃顿饭、一起射箭，银数各不相同。皇帝抄王亶望的家，本来惦记着几件退回去的玉器，结果发现宝物已经被查抄的总督调了包。</p>
+<h3 class="marker">第八章到尾声　英国人来了，老皇帝走了</h3>
+<p>第八章写马戛尔尼使团。英国人长期被限制在广州，受行商和海关盘剥，想借祝寿谈通商和使节。双方先在叩头礼节上僵住，乾隆对科学仪器和蒸汽时代的礼品兴趣不大，对通商要求逐条驳回。作者另用相当篇幅写来访者眼里的中国，市面繁忙热闹，百姓勤劳，可是普遍贫穷，官员动辄打下属板子，人一见官就换了神情。英国人回国后，把一个贫困、专制、军备落后的中国告诉了欧洲。</p>
+<p>第九章回到宫里。乾隆在1796年把皇位传给嘉庆，实权照握，自称古今第一全人。传位几天后白莲教起义爆发。老皇帝死于1799年，嘉庆随即除掉和珅，整顿一番后却退回“守成”，严禁开矿，不肯动财政制度。尾声的结论是清朝从此万劫不复。</p>
+<p>跋讲乾隆的长相、性格和野史传说。作者在这里把调子放平，说他孝顺、深情、节制、勤奋，也残忍、奢侈、刚愎。这些面目放在一个人身上，作者认为要从一点去解，他彻头彻尾是个政治动物。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">作者追问的是，一个按传统标准几乎挑不出毛病的盛世，为什么把中国带进了死胡同。</p>
+<p>书名里的饥饿有两层。一层在肚子上，人均粮食少，普通农户丰年勉强糊口。另一层在序里说得很直白，这个时代的人“<span class="anchor">只许有胃肠，不许有头脑</span>”。皇帝关心百姓能不能吃上饭，很少容许他们对吃饭以外的事开口。</p>
+<p>第一层意思在第五章和第六章之间显出来。减税、赈灾、推广新作物都是真的，人口也因此翻番。可人一多，佃户抢着租地，地租跟着涨，养活的人越多，人均分到的越薄。皇帝用传统办法把产量推到头，多出来的粮食全被多出来的嘴吃掉了。</p>
+<p>第二层意思要从收权看起。太后、宗室、太监、权臣、朋党，历代皇权的麻烦被他一个个解决，作者承认这是了不起的政治本领。问题在于收权没有停在宫廷和朝堂，它一路伸到乡间的抗租农民、写诗的穷书生、讲学的老儒和戏台上的唱词。</p>
+<p>作者对这条推进线有一句总说法，君权像恶性肿瘤，“它不允许任何独立的事物存在”。夏邑案里这个逻辑看得最清。灾情是真的，告状的人没有说谎，皇帝也确实撤了巡抚。可他更怕的是百姓从此知道告状有用，于是替他们出头的人必须付出性命。</p>
+<p>作者在第六章把两种对象分得很细。安分的百姓受灾，皇帝可以流泪，可以拿出国库里的钱。同样这些人聚众抗租、越级告状，立刻变成必须除掉的刁民。仁慈和严酷并不矛盾，它们都以百姓保持被动为条件，给得出恩典，给不出权利。</p>
+<p>对官员也是同一套。早年他待臣下客气，后来发现客气换来懈怠，就改用惊吓。惊吓一时很灵，决策能贯彻到底。代价是官员不再把事情当自己的事，只盯着皇帝的脸色。等皇帝的眼睛花了、心思转到贡品上，整套机器里找不到一个能自己刹车的零件。</p>
+<p>尹壮图是一个反证。他相信多年的官方说法，回乡守孝走了一趟才吃惊，说出来之后却被逼着亲口收回。一个制度到了只能听见皇帝自己声音的地步，错了也无从改正。作者借用权力幻觉和洞穴的说法，解释老皇帝为什么偏偏看不见人人都看见的事。</p>
+<p>读书人一层受的伤更深。儒家本来要求人尽忠，也要求人守住自己的是非。作者认为乾隆只留下前一半。他禁止地方为清官立碑建祠，宣称不需要名臣，用审讯羞辱道学家。士人失去了求名和守道的余地，剩下的目标就是做官发财，后期的贪腐由此少了一道内在的闸。</p>
+<p>乾隆的十年宽缓也要放在这里看。1780年以后文字狱渐渐停下，作者认为原因是目的已经达到，敢想敢说的人和书都清理过了。高压锅的比喻就用在这里。安静下来的社会看上去稳当，其实是失去了出气的孔，积下的问题只能等到爆开。</p>
+<p>把视线拉到世界上，这个盛世就更尴尬。书里反复排出一组年份，孟德斯鸠出版《论法的精神》，美国独立，法国大革命，英国开始用机器。同一段时间里，乾隆在焚书，在把外贸收拢到广州一口。作者的判断是，中国被自己最能干的统治者关得最严。</p>
+<p>所以作者把鸦片战争的种子埋在这里。他说的种子有两类，一类看得见，逆差逼出的鸦片走私、拒绝通商和过时的军备。另一类看不见，长期压服之后，官员、士人和百姓都习惯了缩手。这是一种解释历史的路子，把制度的后果一直追到人的性格上。</p>
+<p>值得注意的是，作者没有把乾隆写成昏君。书里的乾隆聪明、自律、肯吃苦，对灾民流过泪。正因如此，结论才重。换一个更好的皇帝也走不出这条路，因为好皇帝能做的，不过是把同一套办法做得更彻底。尾声之前那段对比英国黄金时代的话，说的就是有没有制度创新。</p>
+<p>尾声用嘉庆接了下去。和珅除掉了，贪官换了一批，几年后一切照旧。皇帝遇刺，盗木的人占了皇家围场。嘉庆勤奋节俭，拿祖宗成法应付从未有过的人口压力，越努力越无从下手。作者借此说明，病根在办法本身，换一个人接手并不能解开。</p>
+<p>这里可以防一个误读。书名容易让人以为作者要否认乾隆时代的成就。他在序里列了政治稳定、养活人口、奠定版图三项功绩，紧接着说精神上的创伤远大于这些成就。功过他都记，分量上他把后者看得更重。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处细节，一处写买人，一处写告状之后，一处写君臣对赌。</p>
+<h3 class="marker">两个孩子的价钱</h3>
+<p>夏邑灾民拦驾告状，当地乡绅也说灾情严重。乾隆疑心背后有人设局，派亲信观音保扮成商人去暗访。几天后观音保风尘仆仆回来，说那是百年不遇的大灾。为了让皇帝信服，他在灾区买了两个孩子，带回一张卖身契。</p>
+<p>皇帝问花了多少钱。回答是“<span class="anchor">四百八十文</span>”。皇帝没听明白似的追问，“什么？两个孩子加在一起？”对方只答了一个字，“对。”然后皇帝默然很久，挥手让他出去。</p>
+<p>这段文字很省。作者没有描写灾民的惨状，只让一个价钱和一次追问把它托出来。作者在旁边折算，这笔钱大约是一只烤鸭的价格。读者和皇帝在同一刻意识到，奏报里的太平和路边的人命差得有多远。</p>
+<p>更冷的是下文。皇帝看清了地方官欺瞒，也下决心处分，可是转念一想，如果百姓告状就能扳倒巡抚，后果更可怕。同情和算计在同一个人身上只隔了几段。这一处最能说明全书的论点，他看得见百姓挨饿，仍然要先保住百姓不能开口。</p>
+<p>皇帝随后下给河南百姓的谕旨也值得一读。里面特意声明处分地方官是自己暗访所得，“初不因彭家屏之奏，亦不因一二刁民之遮道呈诉也”。告状的事明明在先，官方的说法要把它抹掉。好处可以给，但必须看上去全部从上面来。</p>
+<h3 class="marker">尹壮图的学问</h3>
+<p>第二处是尹壮图随钦差查库。钦差坐轿子，仪仗在前，尹壮图骑一匹骡子跟在后面。第一站山西大同，粮仓银库一一打开，什么都不缺。书里写道，“老实倔强的尹壮图终于学会说谎了。”他详细汇报检查结果，请求立刻回京治罪。</p>
+<p>事情的起头同样值得看。读到复奏里说各地商民叹气时，老皇帝手抖脸红，批了一句“竟似居今之世，民不堪命矣”。他真正受不了的，是有人说他五十五年的成绩让百姓活不下去。</p>
+<p>按说皇帝赢了，可他偏不让停。他要尹壮图一省一省查下去，一路写信追问有没有看见百姓皱着眉头叹气。尹壮图只得一次次回答没有，还要描写新年时节街巷里扶老携幼、买肉打酒的欢乐景象。</p>
+<p>这一段好在荒唐写得很具体，有骡子，有差旅费由谁出，有挑奏折里的错别字。皇帝一边痛骂，一边担心这人寻短见，影响反面教材的效果。权力要的已经超过认错，它要对方亲手把自己看见的东西改写一遍。</p>
+<p>还有一层值得注意。尹壮图起初只批评一项制度，话说得很克制，是皇帝逼他举证，他才把一路听到看到的全倒了出来。皇帝追问的本意是让他收口，没想到逼出了实话。后来的查库、复奏、定罪，都是在设法让这些话看起来从未成立。</p>
+<h3 class="marker">马车上的座位</h3>
+<p>第三处很小。英国人带去两辆装了弹簧的马车，相信中国人坐过舒服的车，这东西一定有销路。宫里的人围着车研究，看到车夫的座位又高又华丽，认定那是皇帝坐的。听说是车夫的位置，一个老太监带着讥笑反问，“大皇帝会容忍有人坐得他还高、把背冲向他吗”。他接着打听能不能把驭座拆下来，挪到车厢后面去。</p>
+<p>这辆车从此闲置。英国人想的是减震和销路，太监想的是谁高谁低。作者没有发议论，两套眼光在一个驾驶座上撞开。后来书里又写到，1860年英军进入圆明园时，当年的礼品落满灰尘，原封未动。</p>
+<p>把三处连起来看，乾隆并不缺信息。灾情有亲信带回卖身契，亏空有大臣冒死上奏，外面的世界有人坐船送到门口。每一次他都先问这会动摇什么。饥饿的盛世里，最缺的是让坏消息能够留下来的地方。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一本好读、有锋芒的书，论点清楚，也因为太清楚而偶有用力过头。</p>
+<p>最让我信服的是第六章和第七章之间的因果。文字狱、压服官员、晚年腐败常被分开讲，作者把它们串成一件事，高压让人人只看皇帝，皇帝一松，下面就没有别的约束。张廷玉、尹嘉铨、尹壮图三个人身份不同，遭遇指向同一处。这个解释有细节撑着，读完很难忘。</p>
+<p>写法上也值得一说。作者很会挑细节，一个价钱、一头骡子、一个座位，都比长段议论有力。章与章之间常用前一章的成功引出后一章的代价，读者顺着走，不容易觉得在读制度史。第八章转到欧洲视角，让前面七章里的内部叙述忽然有了外部参照。</p>
+<p>我存疑的有三处。第一，开篇用英国农场雇工的食谱对比中国农民，取的是工业革命时期较好的数字，中国一侧又多是灾荒和贫民的记载，反差可能被放大。作者引的人均粮食数据能支持生活偏紧，支持不了每一处强烈的措辞。</p>
+<p>第二，第八章大量依靠马戛尔尼、巴罗等人的见闻。他们带着通商受挫的情绪回国，作者自己也写到欧洲随后妖魔化中国、为战争找理由。同一批证词，一边说明它背后有立场，一边拿来断定中国人的性格，这里需要读者自己掂量。</p>
+<p>第三，说乾隆错过了最后一个机会，是事后才看得清的话。书里把通商要求逐条列出，其中包括给一处岛屿居住，放在当时很难设想哪个朝廷会答应。说他本该从礼品里看到威胁，有道理；说答应使团就能赶上世界，书里没有给出推演。</p>
+<p>叙述上也有几处要留神。弘昼假办丧事、和珅临终题诗、老皇帝念咒对付起义首领，来源多是笔记野史，读起来精彩，分量不能等同于实录。全书常引当代史家的判断，也大段借用今天的政治语汇打比方，熟悉清史的人会觉得有些评点偏现成。</p>
+<p>缺的部分也明显。书名讲乾隆时代，实际主要讲皇帝和朝廷。商业、市场、地方社会怎样运转写得很少，金川两次用兵多半一带而过，西藏、台湾、缅甸方面更少。想知道普通人六十年里怎么过日子，这本书给的材料不够。</p>
+<p>读的顺序上，时间紧可以读序、第四章、第六章、第七章，这几部分故事完整，论点也最扎实。第八章前半段讲中英贸易很清楚，后半段礼单和赏赐清单可以跳读。跋适合放在最后，当作对前面严厉判断的一次平衡。</p>
+<p>它适合把乾隆只当风流天子或十全老人的读者，也适合想弄明白能干的管理者为什么会把组织管死的人。想看经济史计量、制度史考证的读者，需要另找专著。今天读它，最有用的提醒是看一套秩序时，顺便问一句，坏消息在里面能走多远。</p>
+<p class="closing-quote">他把能收的权都收到了手里，也就把能替他纠错的人一个个请出了门。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本文依据湖南人民出版社2012年10月第1版电子版全书（序、九章、尾声、跋）写成，书中数字与史事沿用原书，未逐条核对原始档案；英国农户与中国农户的对比等数据为作者转引。</p><p>2. 原书个别处有明显笔误，如把1774年写作1744年（乾隆三十九年），伍拉纳贪污数额的单位也有误；乾隆身高在跋中所引两位英国人的说法相差很大。</p><p>3. 弘昼、和珅、念咒等轶事原书引自笔记野史；第三部分对场面的解读和第四部分的判断是解读者的看法。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《饥饿的盛世》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E9%A5%A5%E9%A5%BF%E7%9A%84%E7%9B%9B%E4%B8%96#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
