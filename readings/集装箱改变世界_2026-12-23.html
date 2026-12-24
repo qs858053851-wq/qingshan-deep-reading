@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>集装箱改变世界 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E9%9B%86%E8%A3%85%E7%AE%B1%E6%94%B9%E5%8F%98%E4%B8%96%E7%95%8C#catalogue" title="把《集装箱改变世界》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">集装箱改变世界</div><p class="cover-sub">一只铁箱子怎样改写了港口、工会和制造业的版图</p></div>
+<div class="cover-meta"><p><strong>著者</strong>（美）马克·莱文森</p><p><strong>译本</strong>姜文波 等译，机械工业出版社2008年1月第1版</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">一个开卡车起家、对轮船一无所知的美国人，1956年把几十个大箱子装上一艘旧油轮。此后二十多年里，码头、城市、工会、政府和铁路都被卷进来，谁也没有料到结局。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　集装箱的价值不在那只铁箱，在于围着它重建的一整套运输系统。系统建成花了二十年，经过财务冒险、劳资交易、标准之争、越战和放松管制。运费和时间降下来以后，全球供应链才成为可能，赢家和输家重新排座次。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合想懂全球化从哪里来、或在任何行业里推新办法的人。时间紧可先读第1、2、5、13、14章；第7章讲标准，细节最密，可以放到后面。</p></div>
+<table class="cast"><tr><td>人物</td><td>在书里做了什么</td></tr><tr><td>马尔科姆·麦克莱恩</td><td>卡车公司老板，转做轮船，办起海陆联运公司</td></tr><tr><td>哈里·布里奇斯</td><td>美国西海岸码头工会领袖，用自动化换补偿</td></tr><tr><td>特迪·格利森</td><td>东海岸码头工会领袖，对集装箱长期抵制</td></tr><tr><td>基思·坦特林格</td><td>工程师，设计了集装箱的关键装置</td></tr></table>
+<p>全书十四章大致按时间走。前两章交代结果和旧码头，第3、4章写开创，第5至7章写城市、工会和标准怎样接招，第8至10章写起飞与扩散，最后四章写运力过剩、规模竞赛、货主议价和全球供应链。</p>
+<h3 class="marker">装船比过海还贵</h3>
+<p>第1章从1956年4月说起。一艘叫<span class="anchor">理想X号</span>的旧油轮在新泽西纽华克港装上58个铝制车厢，五天后驶进休斯敦。作者写下“一次革命就这样开始了”。当年旁观的人多半只看到一件新鲜事。</p>
+<p>第2章让读者看见此前的码头。货物一件件从工厂装车，运到码头卸下、点数、入棚，再点数，吊进船舱，由工人用铁钩拖到位。一艘船装卸要一星期甚至更久。有分析认为，货运成本的六七成发生在船停靠码头的时候。</p>
+<p>一份军方包租船“勇士号”的调查最有说服力。船上装了194,582件货，分1,156次从151个城市运到布鲁克林。海上航行只占总支出的一成出头，两头码头的货物处理占去三分之一强。最后一批货到达目的地时，离最早起运已经95天。</p>
+<p>码头也是一个社会。工人每天清早挤在工头面前抢活，塞钱、借高利贷是常事。活儿危险又没有保障，于是父子叔侄结成紧密的圈子，外人进不来。英国首相麦克米伦抱怨他们“就像上议院一样，是世袭的”。</p>
+<p>靠大箱子省事的想法早就有了。铁路公司几十年前试过，1931年州际商务委员会裁定，装箱货物的运费不得低于箱内最贵的那种商品，这条路就断了。到五十年代，各种小箱子很多，省下的钱却寥寥无几。</p>
+<p>第1章还先把结果摆出来。今天的集装箱港像一座工厂，吊机两分钟左右吊一只箱子，计算机事先排好每只箱子的去处，一艘从香港开出的巨轮运几千只箱子到德国，船上可能只有二十个人。海关和安全部门则头疼，箱里装的是什么很难一一查验。</p>
+<p>作者也交代了这本书的缺口所在。经济学里讲比较优势的经典模型常把运费当作零，研究创新的人嫌铁箱子没有引擎和轮子，运输史的人爱写轮船和飞机。集装箱于是长期落在几门学问中间，没人写过像样的历史。</p>
+<h3 class="marker">一个外行押上全部身家</h3>
+<p>第3章的主角出身北卡罗来纳小镇，靠一辆旧拖车起家，到五十年代中期拥有全美数一数二的卡车公司。他算账极细，靠低成本抢运价。高速公路越来越堵，他起初的想法是把卡车拖车直接开上船，沿海岸绕过去。</p>
+<p>管制不许卡车公司兼营轮船，他便卖掉卡车公司，借钱买下轮船公司，用被收购公司自己的现金还债。银行嫌风险大，他回答“你必须完全彻底地投入进去”。后来他又觉得带轮子运太占舱位，改为只吊车厢。</p>
+<p>第4章讲他与同行怎样把箱子变成系统。坦特林格设计了船舱里的钢格槽、角上的铸件和能把箱子锁在一起的<span class="anchor">扭锁</span>。纯集装箱船“门户之城号”首航前，他把模型黏土塞进缝里，到港一量，箱子只晃动了5/16英寸。</p>
+<p>西海岸的麦特森公司走另一条路，先请大学教授做几千次航运的数据分析，再定箱子长度、造岸上起重机。两家公司一个抢时间，一个抠计算，都发现只改一个零件没有用，港口、船、车、起重机得一起换。</p>
+<p>麦克莱恩的公司并不顺。波多黎各码头工人拒绝卸船，一拖就是四个月，集装箱业务几年累计亏了八百万美元。他换掉安于旧节奏的经理，从卡车行业招来年轻人，让推销员用一张<span class="anchor">运输总成本分析</span>表说服客户。</p>
+<p>1956年那次首航，专家算下来装船成本每吨15.8美分，同期中型货轮装散货要5.83美元。数字漂亮，铁路和卡车公司却一路告状，说他违反管制。麦克莱恩把旧油轮换成能在舱内摞箱子的货轮，装卸速度和运量一起上去。</p>
+<p>早期的做法很粗放。起重机从废弃造船厂拆来，先用起来再说。新公司搬进纽华克港边的旧仓库，他妹妹盯着考勤和办公桌，他每天在员工座位间转，查现金流。到1961年，集装箱业务做了六个年头，账上才见盈余。</p>
+<h3 class="marker">纽约输给新泽西，工会换来两种结局</h3>
+<p>第5章的纽约是最大的输家。曼哈顿和布鲁克林的码头老旧拥挤，卡车要排长队，市政府却不肯交给纽约港务局，自己砸钱重建传统码头。港务局转向对岸的新泽西，在沼泽地上建起专门的伊丽莎白港。</p>
+<p>结果很快见分晓。曼哈顿和布鲁克林的码头雇用人次从1963至1964年的140万，降到1975至1976年的十二万多。依赖码头的工厂也陆续迁走。一位工会主席说得直白，“集装箱在挖掘埋葬我们的坟墓；我们无法靠集装箱为生。”</p>
+<p>第6章对照两个工会。西海岸的布里奇斯是出了名的左派硬汉，却最早认定挡不住机器，1960年用放弃旧工作规定换来每年五百万美元的补偿基金。会员里有人骂他出卖上一代传下来的条件。</p>
+<p>事情的发展双方都没料到。头几年货量猛增，码头反而缺人，雇主靠加重吊货和裁减规定就提高了效率，工会倒过来催资方买机器。布里奇斯事后承认，“老实说，ILWU有些大意了，很多航运企业也是。”</p>
+<p>东海岸的格利森手下分会各行其是，他喊过绝不像西海岸那样出卖工作，几次罢工，联邦政府一再介入。到六十年代中期，工会接受缩小班组，雇主用集装箱特许使用费保证正式码头工人的年收入。</p>
+<p>码头之外的账也不小。纽约的工厂原本贪图离船近，装货方便。箱子让新泽西或宾夕法尼亚的单层厂房同样够得着船，地价、税和电费还更低。作者没有把工厂流失全算在箱子头上，公路、电价和人口南迁都有份，可靠船近这个理由确实消失了。</p>
+<p>补偿也有代价。纽约从1966年起给正式码头工人保证相当于1600个工时的年收入，报到就有钱拿。父子相传、干完活去钓鱼的旧生活随之结束。一位码头工人抱怨，这活儿正在变成工厂里的活儿。</p>
+<h3 class="marker">标准、重投资和越南战场</h3>
+<p>第7章讲一场枯燥却决定命运的争论。各家箱子长短高低不同，吊装的角件也不同。美国的委员会定下10、20、30、40英尺几种长度，两位开路者的35英尺和24英尺箱都被判为不标准，还牵连政府补贴。</p>
+<p>坦特林格出面，麦克莱恩放弃了自家角件的专利。国际组织1965年通过的设计测试不过关，工程师赶着改，已经造好的几千只箱子要换角件。到1970年前后，各国的箱子、船和车总算大体通用。</p>
+<p>标准的账还算到了经济学上。整数长度看起来漂亮，实际却没人爱用，30英尺箱子没有一家船公司采用。海陆和麦特森闹到国会，保住了补贴资格。一家高管说，“在运输业的经济学中没有数学对称性的魔术。”</p>
+<p>第8、9章是转折。到1965年初集装箱仍是小生意，发货人看不出省多少。此时美军在越南陷入补给混乱，船停在港外卸不下货。麦克莱恩亲自飞去考察，1967年拿下合同，在金兰湾装起重机、开集装箱航线。</p>
+<p>起飞前夜的情形在第8章。那时铁路已经用平板车驮卡车拖车，称作背负式运输，也能和海运接起来。麦克莱恩想让专编列车把箱子直接送到码头赶船，铁路公司只肯把他的车厢挂在慢货车后面。</p>
+<p>军方起初并不热心，他们手里的小型钢箱只装士兵行李一类的东西，港口工程也按散货来建。1966年下半年物资再次堵死，才放开招标。海陆按固定价格投标，装卸、拖车、堆场全包，亏了自己扛。</p>
+<p>军方的结论很干脆，“港口拥堵问题解决了”。回程的空船更让麦克莱恩动心思，他在会上问手下有谁认识三井的人，两周后日本公司代表就到了他的码头。跨太平洋的集装箱航运由此起步。</p>
+<p>这一步对公司和军队都要紧。越南相关合同最高的一年占到海陆营业额三成。一位负责军需的将军后来估算，如果增兵之初就用集装箱，三军能省下8.82亿美元。军方从怀疑者变成最积极的推广者。</p>
+<p>第10章写港口竞赛。奥克兰、西雅图这些原本不起眼的港口敢投钱，旧金山犹豫不决被甩开。英国工会阻止箱子进伦敦新港区，小港费利克斯托悄悄建起泊位，成了全国第一；鹿特丹和后来的新加坡抓住机会，成为枢纽。</p>
+<h3 class="marker">血战、巨轮和发货人的反击</h3>
+<p>第11章里麦克莱恩1969年把公司卖给雷诺兹烟草集团。各国船东一窝蜂订造新船，运力远超货量。集装箱船背着贷款和租金，停着照样要付钱，只好压价抢货。一位高管说，若没有联营协议，许多公司早就破产。</p>
+<p>价格体系随之松动。运价本来由各航线的公会按商品制定，一箱轮胎和一箱台灯收费不同，可运它们的成本一样。船位一过剩，有船公司开始不问箱里装什么，按箱收费，公会想守住旧价目，守不住。</p>
+<p>他订的高速SL-7型船赶上油价暴涨，成了油老虎。第12章写他离开后买下美国轮船公司，订造庞大而慢速的环球船，偏偏油价又跌了。1986年公司带着12亿美元债务破产。2001年他去世，出殡那天各国集装箱船鸣笛致意。</p>
+<p>行业并没有因此停步。船越造越大，越过巴拿马运河的尺寸限制；港口比拼水深和吊机，航运公司换一个停靠港，整座码头就可能空下来。英国带头把港口卖给私营企业，投资风险渐渐离开政府的账本。</p>
+<p>第13章指出，运费下降来得比人们想的晚。七十年代航运公会仍按商品种类定价，油价又把运费推高。联合国机构1975年还只敢说“已经有少数的发货人从航线运输成本的长期下降中受益了”。</p>
+<p>变化来自货主。他们结成团体、改用不入公会的船公司，马士基和长荣趁造船便宜杀入。美国在1980年和1984年放松铁路、卡车和航运管制，可以签长期优惠合同，双层集装箱列车开了起来。</p>
+<p>铁路的转身最能说明问题。过去铁路公司怕箱子抢走整车货的生意，故意把价定高。能和大客户签长约以后，它们才肯投资专用车皮。到1987年，亚洲到美国东海岸的箱子有三分之一以上先到西海岸，再坐火车横穿大陆。</p>
+<p>第14章用芭比娃娃收束。中国工人、美国模具、日本头发、台湾塑料，拼成一个玩具。丰田式的及时生产靠的是货能准时到。内陆国和基础设施差的地方却被甩得更远，把箱子从港口拖进内陆，有时比跨洋还贵几倍。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书反复追问一件事，一项看上去极简单的发明，要具备什么条件才会改变世界。作者的回答是，发明只开了个头。</p>
+<p>第1章先把箱子的光环摘掉。莱文森说，一只集装箱很像马口铁罐头盒，“它的价值不在于它是什么，而在于它被怎样使用”。大箱子装货的点子并不新，欧洲到1955年已经有十几万只箱子，运费照样很高。</p>
+<p>麦克莱恩的贡献因此要换个说法。作者认定他不是发明者，他看清的是“航运业的业务是运货而不是通航”。货主只关心货从工厂到客户手里花多少钱、走多少天，船、港口、卡车和起重机都得为这个结果重新设计。</p>
+<p>这个问题在书里一步步加深。第一层是技术。格槽、扭锁、岸吊和计算机缺一样，省下的装卸费就被别处吃掉。格雷斯公司花大钱改船造箱，遇上委内瑞拉工人拒绝装卸，只好亏本脱手。设想对了，时机和环境不对，照样输。</p>
+<p>第二层是制度。运价按商品定，铁路被管着不许低价揽箱，工会合同规定每个舱口几个人，补贴只给某种尺寸。技术早就能用，规矩不松，钱就省不下来。第7章和第13章读起来琐碎，作用正在这里。</p>
+<p>第三层是时间。1966年国际集装箱航运开张，货主真正尝到甜头要到七十年代末。中间经过价格战、油价冲击和公会崩溃。作者借电灯打比方，技术从出现到普及常要几十年，因为使用它的组织得先改自己。</p>
+<p>第四层是后果难料。工会低估就业流失，纽约低估码头外迁，经济学家以为附近的服装业对运费不敏感。连麦克莱恩也在船型和油价上连赌两错。作者写道，被这只箱子触及的一切几乎都发生了改变，“而且那些变化往往是出人意料的”。</p>
+<p>把四层叠起来看，箱子越是通用，受它牵动的人越多。开头只关系一家公司的几十只箱子，后来要谈国际标准，再后来决定哪座城市有工厂。影响范围变大，每一步要说服的对象就变多，阻力和意外也跟着增加。</p>
+<p>这也解释了他为什么不肯给出一个漂亮的单一数字。全程运费牵涉海运、陆运、仓储、保险、库存和汇率，从来没有人完整记录过。他宁可说证据有限，再用港口兴衰、货主改换路线、库存下降这些旁证去逼近。</p>
+<p>作者的写法本身也在支持这个回答。他很少停在发明家的灵感上，笔墨花在听证会、劳资谈判、融资条款和法院裁决上。一项1931年的运价裁定能让箱子在铁路上沉寂多年，1980年的两部法律又让它活过来。</p>
+<p>书里的政府也因此面目复杂。纽约港务局发债建港，军方用订单把集装箱送过太平洋，日本政府用极优惠的贷款扶持造船，这些都推了一把。州际商务委员会护着旧价格，英国当局怕工会，纽约市把钱投进过时码头，这些又拖了后腿。</p>
+<p>照我的读法，书里暗藏一条关于外行的线索。麦克莱恩不懂航运，所以敢把轮船当卡车的一段路来算账。马士基、地中海航运、长荣后来居上，靠的是筹资和信息管理。行业里的老经验在结构变化时常常帮倒忙。</p>
+<p>第13章把这层意思推到货主身上。技术由船公司买单，好处能落到谁手里，要等货主学会算总账、敢换承运人。所以作者说集装箱改变世界，时间点在企业学会利用它之后，远在第一艘船开航以后。</p>
+<p>这条线索不能推得太远。外行的胆量让他开了头，同样的直觉也让他栽了跟头。作者对他有敬意，写他算账的本事，也写他订错的船、亏掉的钱和因破产失业的几千人，没有把他写成先知。</p>
+<p>读这本书常见的一种简化，是把它归结为运费下降所以贸易增长。文本比这细。贵和慢要一起看，船期靠得住，企业才敢不囤零件。第14章算的账里，库存和时间的分量不比运价轻。</p>
+<p>规模是最后一层。箱子越多，每只越便宜，大港于是越来越大。在集装箱之前，运输对各地的人一样贵；在它之后，偏僻和管理差的地方相对更吃亏。同一项发明既压低价格，也拉开了地方之间的距离。</p>
+<p>作者对进步的态度也有分寸。消费者得到便宜货和更多选择，工人一面做消费者受益，一面在工资谈判中失势。经济学家说技术变革总让一些人变好、另一些人变差，这本书把那些变差的地方一个个点了名。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处细读，一处关于看问题的角度，一处关于做交易，一处关于无人能算准的未来。</p>
+<h3 class="marker">坦特林格的黏土</h3>
+<p>场面很小。纯集装箱船要首航了，箱子一层层摞进格槽，海上颠簸时会不会晃到出事，谁也没有经验。此前做过实物模型和几百次试验，国会议员已经在夸这是了不起的进步，设计者自己心里仍没底。</p>
+<p>坦特林格的办法是去纽华克的杂货店，把模型黏土全买下来，切成小块塞进最上层箱角和钢架的缝里。三天后船到迈阿密，他抠出黏土看压痕。一小团黏土，回答了决定整套系统能否成立的问题。</p>
+<p>作者把这个细节放在大段的财务与管制之间，读来格外醒目。革命听上去宏大，落到现场是钢板之间该留多少缝。缝大了箱子乱晃，缝小了吊车放不进去。前面经过几百次实验定下的余量，在真正的海上又验了一遍。</p>
+<p>这处细节也呼应核心问题。系统的每个接口都得有人亲手试过，缺了这一步，再好的设想只停在纸上。后来角件标准匆忙通过、重载下垮掉、几千只箱子返工，正好是反面。</p>
+<p>他写这类人物也靠这种细节。麦克莱恩和手下在造船厂的箱顶上使劲蹦，想证明坦特林格吹牛，没能压坏，随即订了两百只。外行不懂材料学，就用脚试。</p>
+<p>第2章的货一件件点数，第7章的专家为半英寸争吵，到这一小块黏土，作者一直盯着交接的地方。货从车到船、箱子从钢架到钢架，钱和风险都藏在缝里。</p>
+<h3 class="marker">布里奇斯的交易</h3>
+<p>工会领袖通常要守住每一个岗位。布里奇斯看到西海岸的码头规定多到荒唐，运到码头的货盘要拆开放地上，再重新装回货盘。他判断硬挡只会丢掉新工作的控制权，于是主张拿旧规定换钱、换保障。</p>
+<p>委员会当年的说法很坦白，过去的抵抗大多是“妄想阻档工业机械化进程的螳臂当车”（译本原字如此）。这话出自一个以好斗闻名的工会，分量很重。洛杉矶的工人以2比1否决草案，靠旧金山和西雅图的支持才通过。</p>
+<p>反对者霍弗说，“我们这一代没有权利背弃或出卖上一代传给我们的条件。”这话也有道理，协议把利益给了在册的老工人，新进来的人享受不到保障，儿子接父亲班的路窄了。</p>
+<p>结局让双方都吃惊。原以为机器很快夺走工作，头几年效率提升多靠人干得更重；原以为要靠收入保证兜底，货量增长让保证几乎用不上。到集装箱真正铺开，洛杉矶繁荣，支持协议最坚决的旧金山反而萎缩。</p>
+<p>作者的评价很克制，工会确立了一条原则，长期做这份工作的人在被新办法替代时应得到体面对待。他同时指出，这条原则从未被整个经济接受。今天谈自动化和人工智能的补偿，这一章可以直接拿来对照。</p>
+<p>读这一节还要留意他没有把谁写成傻瓜。工会担心失业，后来纽约码头工时果然大幅下降；布里奇斯相信变化不会太快，西海岸头几年也确实没那么快。双方都看到了一部分事实，错在时间和地点上。</p>
+<h3 class="marker">发货人的两张运单</h3>
+<p>第13章有两组对照。一家化工公司的前高管回忆，“在北大西洋，我们有的时候会为发送一只40英尺的集装箱支付1600美元，而有的时候则要为同一只集装箱支付8000美元。”差别出在谁填单、归到哪一类。</p>
+<p>那时的大公司，运输由各工厂各管各的，运价核算员翻着一堆分类指南，想法子把货塞进便宜的类别。和公会签了忠诚协议，船上没舱位也只能干等。运输技术已经换代，买运输服务的人还照老办法做事。</p>
+<p>等企业设立专门的物流管理、集中谈判、敢用独立船公司，公会的价目表就成了摆设。作者用这一章回答了一个容易被跳过的问题，成本下降不会自动到账，要有人有本事、有权力去要。</p>
+<p>这和开头的勇士号首尾呼应。勇士号那张账单说明钱耗在交接处，这两张运单说明交接处的钱最后归谁，还要看规矩和议价。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是我读过的经济史里，把一项技术写得最不像神话的一本。好处和代价都落在具体的人和城市身上。</p>
+<p>我被说服的地方是“系统”这个判断。作者手里有港口档案、工会记录和公司账目，能指出每一次卡住卡在哪里。小到角件半英寸的偏移，大到铁路故意刁难，读完很难再相信好发明自己会赢。</p>
+<p>需要留神的是因果的分量。集装箱铺开的年代，关税下降、高速公路通车、日本崛起、计算机普及同时发生。作者自己承认难以分离，当时的运价数据又残缺，第13章只能说证据强烈暗示成本下降了。</p>
+<p>后来的研究补了一块。伯恩霍芬等人2016年在《国际经济学杂志》发表论文，用各国首次启用集装箱设施的时间差来估算，认为它对1962至1990年的贸易有很大推动，发达国家之间尤其明显。这支持作者的大方向。</p>
+<p>还有一层值得想。书里许多受损者没有得到任何补偿，卡车、仓库和工厂的工人没有布里奇斯那样的合同。作者在第6章点到这一层，没有展开。把效率账算清楚之后，分配账仍然要单独算。</p>
+<p>偏弱的地方有两处。视角以美国为中心，亚洲港口和工人着墨很少，中国只在开头结尾露面。第7章和第10章堆了大量机构名和数字，读者容易迷路。关于码头社区消失后人们过得怎样，也只有零星几句。</p>
+<p>书里的教训可以搬到别处用。推任何新办法时，先画出从头到尾的整条链，找出钱和时间耗在哪个交接处，再问谁会因此受损、拿什么补偿、哪条旧规矩必须先改。只换一个零件，省下的多半在下一环漏掉。</p>
+<p>我的判断是值得通读。第2、5、6章写人，第13章最有启发，第9章把战争和商业的关系写得清楚。想看一夜暴富故事的读者会嫌慢；想弄明白一个行业怎样被整个掀翻的人，会觉得每章都有用。</p>
+<p>读这个中译本要有心理准备。机器识别和翻译留下的错字不少，有些数字要对照上下文。本书原版2006年出版，作者在2016年出了增补一章的第二版，这个译本依据的是第一版，读不到后来的内容。</p>
+<p class="closing-quote">箱子本身很笨，改变世界的是围着它重新安排自己的那些人。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据机械工业出版社2008年中译本电子版正文14章写成，引语照录译本文字，个别错字未改；推荐序、附录与注释未纳入解读。</p><p>2. 译本称麦克莱恩生于1931年，与书中高中毕业、创业的年份矛盾，当有误，本篇未采用。</p><p>3. 第二版信息来自普林斯顿大学出版社版本的公开书目；2016年贸易研究据论文摘要与公开介绍，未通读全文。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《集装箱改变世界》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E9%9B%86%E8%A3%85%E7%AE%B1%E6%94%B9%E5%8F%98%E4%B8%96%E7%95%8C#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
