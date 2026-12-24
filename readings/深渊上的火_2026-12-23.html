@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>深渊上的火 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%B7%B1%E6%B8%8A%E4%B8%8A%E7%9A%84%E7%81%AB#catalogue" title="把《深渊上的火》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">深渊上的火</div><p class="cover-sub">意识可以拼装的宇宙里，谁还算一个“我”</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[美]弗诺·文奇</p><p><strong>译本</strong>李克勤 译，四川科学技术出版社</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">一群人类考古程序员在银河高处唤醒了一个魔王。逃出来的一艘飞船落到一颗中世纪星球上，船上带着也许能杀死它的东西。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　瘟疫从超限界扩散，两个孩子困在爪族世界的两个敌对阵营里。资料库实习生拉芙娜、复活的蛮人范·纽文和两株植物商人飞向银河深处营救。范最后引爆反制手段，用改变物理规律的办法困住敌人，自己死去。</p></div>
+<div class="primer"><p><strong>读法</strong>　这是一部两条线交替推进的太空小说。太空线节奏快、名词多，地面线好懂。第一次读可以先记住三界的划分，再记住爪族是几只合成一个人。</p></div>
+<table class="cast"><tr><td>人物</td><td>身份</td><td>在书里做什么</td></tr><tr><td>约翰娜、杰弗里</td><td>斯特劳姆人姐弟</td><td>分别落入爪族两个阵营</td></tr><tr><td>行脚</td><td>爪族浪游者组合</td><td>救出约翰娜，不断更换成员</td></tr><tr><td>木女王</td><td>爪族古老城邦之主</td><td>收留约翰娜，领兵北上</td></tr><tr><td>铁大人、剜刀</td><td>剔割运动头目与其创造者</td><td>扣住杰弗里，设下陷阱</td></tr><tr><td>拉芙娜</td><td>人类资料库实习生</td><td>主持营救行动</td></tr><tr><td>范·纽文</td><td>天人用残骸复原的古代商人</td><td>身藏对抗瘟疫的信息</td></tr><tr><td>蓝荚、绿茎</td><td>驾小车的植物种族车行树</td><td>纵横二号的船主</td></tr></table>
+<h3 class="marker">三界和一场唤醒</h3>
+<p>文奇先给银河划了层。靠近核心是连思考都困难的零意识深渊，向外是光速无法逾越的爬行界，人类就发源于此。再往外是能超光速旅行的飞跃界，最外面是超限界，住着威力近乎神灵的天人。越往外，机器和智能能做到的事越多。</p>
+<p>开篇在超限下界。来自斯特劳姆文明圈的一队人发现一座几十亿年前的资料库，按它给出的配方建起网络。几天之内，一个魔王在里面成形。它很快让实验室落入掌控，骗过身边所有的人。</p>
+<p>库里还醒来两个幽灵，是它对头的残余。它们设法让一部分人带着孩子出逃。护卫舰在起飞瞬间被毁，一艘货运船逃了出去，上面是奥尔森多一家和冬眠的儿童。舱壁上长着一层像霉菌的东西，父亲说那是对付魔王的指望。</p>
+<p>序章写得很冷。两个幽灵原是两名人类的拷贝，只能趁魔王还年轻时偷偷交谈。它们知道本体会死，仍要把计划传出去。货运船起飞后，天人用激光点开护卫舰的传感器，植入的后门随即发作，整船人来不及叫出声就没了。</p>
+<p>这场灾难传到外面，起初只是一条喜气洋洋的公告，说发现了一座资料巨库，通讯暂时中断。斯特劳姆本是人类在飞跃上界的新兴文明圈，拉芙娜少女时代还想移居过去。父亲反对的理由是离天堂近，离地狱也近。</p>
+<h3 class="marker">降落在爪族世界</h3>
+<p>货船落在一颗生命繁茂的星球北部。这里的居民外形像长脖子的狗，单独一只只是动物，四到六只靠高频思想声连成一个整体，才是一个有名字、会思考的人。书里叫它们共生体。</p>
+<p>浪游者行脚和间谍写写画画正好看见飞船落下。当地的剔割运动头目铁大人派兵伏击，父母当场被杀。约翰娜中箭，被行脚和写写画画偷偷运走，弟弟杰弗里却落到铁大人手里。</p>
+<p>伏击的厮杀中，行脚丢了一个叫罗姆的成员，又收下一只带疤瘌的陌生单体，正是杀害约翰娜父亲的那只。于是救她的人身上带着杀父者的一部分。约翰娜很长时间不肯让那只组件靠近。</p>
+<p>铁大人对杰弗里说，杀他父母的是南方的木女王。他把一窝刚凑成的八只幼崽阿姆迪放进男孩房间。两个孩子越处越亲，阿姆迪学会了人话，铁大人借这条纽带控制杰弗里。</p>
+<p>爪族世界处在爬行界里，没有无线电，也没有火药。秘岛是剔割运动的老巢，木城在南方。剔割的意思是拿血亲繁殖、隔离和刀子来设计组合，淘汰不要的部分。行脚这样的浪游者则走到哪里，就在哪里收新成员。</p>
+<p>约翰娜醒来时在一条船上。四只动物摆弄她的数据机，学她喊妈妈。她认出其中一只杀过父亲，扑上去把它的头往船板上撞。发现这些怪物能被打伤以后，她第一次感到高兴。语言和信任都是从这样的敌意里起步的。</p>
+<p>杰弗里这边正相反。他被送错房间，撞见八只幼崽，当成一群会学舌的小狗。几天之后他明白它们是一个朋友。铁大人耐着性子扮慈父，让两个孩子修通讯机，自己躲在后面盘算怎样把太空来客引进城堡。</p>
+<p>书的结构是两条线轮流讲。一章在爪族的泥地和城堡里，一章在文明网和飞船上，中间插进格式刻板的网络帖子。读者常常比两边的人都知道得多，看着杰弗里认仇人做恩人，看着太空来客一步步走向埋了炸药的院子。</p>
+<p>爪族的身体决定了社会长什么样。两个组合靠得太近，思想声就混在一起，所以房间里挂吸音被，军队拉成一列列的小团。长到几百人挤在一处，就成了丧失理智的乱众。文奇把这些规矩一点点写进战场和会议厅。</p>
+<h3 class="marker">中转系统</h3>
+<p>同一时间，斯坚德拉凯姑娘拉芙娜正在飞跃中界的中转系统实习。这里是整个文明网最大的通信和资料枢纽。一位代号老头子的天人对人类突然有了兴趣，派来一个特使。</p>
+<p>弗林尼米集团靠这张网做生意。大老板格隆多问拉芙娜愿不愿意去给天人当门徒，她一口回绝。集团于是拿出另一个志愿者，一个从打捞船残骸里拼起来的男人。他自己开了价，要换一张去超限界的机票。</p>
+<p>特使叫范·纽文。据说他是爬行界青河舰队的商人，死于一次远航，尸体被打捞上来后复活。拉芙娜很快怀疑他的记忆是天人拼出来的，当面说他是个假货。</p>
+<p>斯特劳姆的魔王被称为瘟疫，沿着文明网吞并一个又一个星系。这时中转系统收到爪族世界传来的信号，杰弗里打字求救。两株做远途生意的车行树蓝荚和绿茎接下合同，准备下潜营救。</p>
+<p>范向她讲自己的身世。十三岁被父亲当人质交给太空商人，从城堡里的小王子变成飞船上的小听差，后来当船长，最后在追寻高级文明的远航里闯进零意识深渊。他讲得滔滔不绝，讲到某处会突然卡住。</p>
+<p>两株车行树还带来一条内部消息。从斯特劳姆逃出的两艘飞船里，至少有一艘带着瘟疫配方在融合以前缺失的一部分。拉芙娜据此说服集团，范背后的老头子起初不肯帮忙，觉得这个变种只是寻常货色。</p>
+<p>启程前夕，瘟疫突袭中转系统。老头子在临死前拼命把一堆信息塞进范的大脑。拉芙娜扛着昏迷的范，跟两位车手跳下崩塌中的坞站，乘纵横二号逃走。</p>
+<p>中转系统一夜之间毁灭。逃亡的飞船周围散着上万艘难民船，车手觉得原来的合同已经无人付钱，打算就近把拉芙娜放下。她搬出合同条款和人情两样理由，绿茎帮着劝，蓝荚才勉强答应下潜。</p>
+<p>地面线的好处是什么都看得见摸得着。约翰娜吃不惯炖菜，嫌爪族的医术像屠宰，夜里听木女王问人类的家庭是什么样。太空线讲亿万生灵的存亡，这边讲一个十四岁的女孩怎样重新肯相信别人。两种尺度互相映照。</p>
+<h3 class="marker">木城和秘岛</h3>
+<p>地面线上，行脚带约翰娜南下到木城。统治者木女王活了六百年，靠精心安排血亲繁殖保持自我，身体已经衰弱。约翰娜带来的数据机叫粉红象，里面装着从蒙昧时代到飞船时代的历史和技术。</p>
+<p>写写画画爱发明也爱吹嘘，约翰娜一度把他轰出门。他后来发现城堡里最大的内奸是安全大臣维恩戴西欧斯，因此被杀。约翰娜悔恨不已，开始试着信任爪族。</p>
+<p>铁大人通过杰弗里和超波通信，从拉芙娜那里拿到火炮和无线电的设计。木女王则靠数据机铸出大炮。两边各自以为对方是凶手，各自从天外来客手里学会打仗。</p>
+<p>剔割运动的创始人剜刀在南方遇刺，几个组件逃回来，同一个谨小慎微的女教师泰娜瑟克特拼成一个组合。她和剜刀的部分争夺身体，想暗中帮孩子，却一步步被吞没。</p>
+<p>另一边，铁大人的工程一天天推进。他用石头盖起穹隆罩住飞船，说是防备木女王，其实下面挖了陷阱，石柱里埋了炸药，等太空人一降落就动手。剜刀组合则学着使用无线电斗篷，让自己的几只组件同时出现在好几处。</p>
+<p>无线电是全书地面线的一次跃升。成员分开几十米仍能连成一个意识，泰娜瑟克特第一次从城墙上看见像神一样的视野。也正是在连续穿戴斗篷的混乱里，剜刀那部分趁机夺权，他下令的第一件事是刺杀约翰娜。</p>
+<p>拉芙娜同杰弗里的通信是全书两条线唯一的接头处。孩子用键盘打字，错别字连篇，一心想造飞机大炮救自己。她回信时要同时哄孩子、教铁大人铸炮，又拿不准对面是谁在看。范提醒她，那个王国可能是个很邪的地方。</p>
+<p>文明网帖子的格式也值得一提。每条标着发信者、语言转译路径和日期，有的还注明来历不明。同一件事经过几层翻译，意思越走越偏，有个发帖者甚至问人类是不是长着六条腿。拉芙娜得一边读一边掂量谁在说谎。</p>
+<h3 class="marker">下潜途中</h3>
+<p>纵横二号上，范醒来后认定自己只是老头子的一件工具，一度不想活。拉芙娜守着他，说他现在是个真正的人。两人成了恋人。他脑中的天人信息时隐时现，他称之为天人裂体。</p>
+<p>消灭人类的狂热组织防卫同盟摧毁了斯坚德拉凯，拉芙娜的家人全部遇难。在安眠星系修船时，绿茎的小车被人动了手脚，她转眼成了瘟疫的帮凶，设伏要杀范。</p>
+<p>范由此发现，车手的小车是瘟疫在亿万年前埋下的机关。他要杀掉两位车手。拉芙娜改了飞船程序，以同归于尽相逼，才保住他们。此后船上是一段互相戒备的日子。</p>
+<p>追击纵横二号的舰队有三支，瘟疫自己的、防卫同盟的和斯坚德拉凯护航公司的残部。文明网上每天涌出上万条帖子，猜这艘小船带着什么。拉芙娜一条条翻，发现有人把人类说成瘟疫的工具，呼吁把各处人类殖民地揪出来。</p>
+<p>界区突然发生罕见的大涌动，飞船一度陷入爬行界。脱身后，范说动斯坚德拉凯残存的护航舰队倒戈，在底层同瘟疫舰队打了一仗。舰队损失惨重，只打掉敌人里能在爬行界高速飞行的船。指挥官斯文森多带着幸存者改名为阿丽亚娜舰队，去巨涌后新露出的世界里找落脚处。临别前他看着拉芙娜，想起死去的女儿。</p>
+<p>北上路上，木女王的军队遭到狼群伏击，约翰娜和炮兵的一只残体合力开炮，打掉狼群的首脑。木女王又产下同行脚的两只幼崽。约翰娜在这群爪族里慢慢找到了家的感觉。</p>
+<p>飞船越往下走越迟钝，超能动力脊受损，自动系统一样样失灵。范改装太空服，在舰桥上造出一座带壁炉的城堡大厅，晚上四个人围坐讲故事。拉芙娜听出他的经历有裂缝，这一次选择不说破。</p>
+<p>地面上，铁大人让残体拖着斗篷分兵北上南下，准备在高地伏击木女王。木女王识破内奸，反过来逼维恩戴西欧斯交出伏兵位置，打了铁大人一个措手不及。城堡从进攻方变成被围方。</p>
+<p>拉芙娜还在资料库里翻跨越式发展的课题，找能让中世纪工匠在百日内做出的东西。范主张火炮和通信器材。爪族学得快得出奇，几个月里走完别的种族要几代人的路，这让太空来客和铁大人彼此更加起疑。</p>
+<h3 class="marker">决战与结局</h3>
+<p>纵横二号抵达时，木女王的军队正攻打铁大人的城堡。范从空中开火，先是帮错了人，看见地面上挥手的约翰娜才明白过来。内奸维恩戴西欧斯早先险些杀死她，被行脚用一番虚张声势逼退。</p>
+<p>城中泰娜瑟克特带两个孩子钻进秘道。城墙燃油起火，蓝荚开着小车冲进火场，把杰弗里和阿姆迪驮出来，自己烧死。铁大人想炸毁飞船，被剜刀组合拦下。</p>
+<p>瘟疫舰队逼近，范激活了飞船里的反制手段。界区分界线剧烈移动，爬行界向外吞掉一大片银河，瘟疫舰队陷在三十光年外，超限界的本体看来也难逃。范在过程中死去。</p>
+<p>最后，重新占上风的泰娜瑟克特带着剜刀的名字来议和，木女王接受。绿茎留在热带海岛繁衍后代。拉芙娜留在爪族世界，带着孩子们在草地上看星星，计划唤醒一百多个冬眠的同胞。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书反复追问一件事。如果意识可以拼装、拆换、改写，还有什么能让一个人是他自己，并为自己做的事负责。</p>
+<h3 class="marker">一个种族把问题摆在明面上</h3>
+<p>这是一种读法，文奇没有用议论把它说破。可是书里几乎每条线都在碰同一个问题。最直观的是爪族。人类的“我”装在一个身体里，爪族的“我”分在几只身上，换掉一只，性情和记忆就跟着变。</p>
+<p>爪族因此把人格当手艺来做。木女王研究哪只幼崽配哪个组合能长出什么脾气，她的目标是保住自我，又能改进自我。剜刀用同样的知识走向另一头，靠刀子、隔离和恐吓切掉不要的部分，造出铁大人。</p>
+<p>两个人的技术相近，分别在于怎样对待组合里的那个人。木女王培育完还让他自己活，剜刀只要一件称手的工具。文奇借他们问，塑造别人到什么程度就成了占有别人。</p>
+<p>行脚给出第三种态度。他四处漂泊，丢了成员就收新的，对变化很坦然。可他也知道自己要救约翰娜这件事是从前那个自己留下的，新组合决定接过来。连续性在这里靠一个愿意认账的决定维持。</p>
+<p>约翰娜从另一头撞上这个问题。她先恨那只带疤瘌的组件，后来学会认行脚整个人。写写画画死后只剩一个残体，爪族医生把它当作零件，她看到的仍是那个吹牛的朋友。两种看法都有道理，书没有裁定。</p>
+<p>阿姆迪和杰弗里又给出一种反例。一个人类孩子和八只幼崽整天扭在一起，爪族常把他们当成一个组合来称呼。铁大人按养工具的办法养大阿姆迪，没料到这个八位一体先爱上的是同伴。塑造者给了条件，长出什么由不得他。</p>
+<p>组合也会自己骗自己。泰娜瑟克特当初追随剜刀，是想献身给比自己大的事业，结果成了别人组件的容器。她夜里同体内两个成员搏斗，白天装作主子。这个最胆小的人始终在找一件自己肯负责的事，最后找到的是两个孩子。</p>
+<p>这里还牵出责任。木女王承认剜刀是她亲手配出来的，一个世纪前本可以杀掉或拆散，她只把他放逐。后来她带着炮北上，为的是清自己的旧账。造出一个自我的人，在书里要对他后来做的事负一份责。</p>
+<h3 class="marker">车手和范</h3>
+<p>太空线把问题推得更尖。车手靠古人给的小车获得短期记忆和智力，这份礼物里藏着开关。绿茎被触发后，一瞬间成了另一方的人，醒来后记得每一件事。两百年的忠诚挡不住一个信号。</p>
+<p>范的处境相反。他的记忆可能全是拼出来的，可他会犹豫、会害怕、会爱上别人。拉芙娜起先用这一点刺伤他，后来又用同样的事实劝他。她的意思是，来历说不清，往后的选择仍然归他。</p>
+<p>可是范对自己成立的道理，一时不肯给车手。绿茎的背叛让他要杀掉两个朋友，理由是他们随时可能变。拉芙娜拦住他。一个怀疑自己被人编了程的人，要把另一个被编程的种族当作死物处理，这是全书最难受的一段。</p>
+<p>拉芙娜的选择也带着代价。她保住两个朋友，是用范的性命作威胁换来的，还把一个可能毁掉亿万世界的秘密压了下来。后来她一个人反复想，一个人有没有权利替全网做这种决定。书让她带着这个疑问走到结局，没有替她辩护。</p>
+<h3 class="marker">蓝荚的回答</h3>
+<p>蓝荚被这种怀疑压得很久。大火前，范抓住他不许走，他反问范能不能证明自己也不是走卒。他没法用论证洗清嫌疑，只能去做一件走卒不会做的事。范松开了手。</p>
+<p>蓝荚到底凭勇气还是凭自动驾驶撞过火墙，书里故意留着。范看着烧焦的树干，也说不清。文奇没有替谁开具清白证明，只让行为发生在那里，由活着的人决定怎么看。</p>
+<h3 class="marker">剜刀组合的反转</h3>
+<p>最妙的一笔落在坏人身上。泰娜瑟克特输掉了身体里的争夺，剜刀宣布自己重新完整。铁大人却看出，眼前这个剜刀做的事，全是那个女教师才会做的事。被吞掉的人没有消失，她改了吞掉她的那个人的方向。</p>
+<p>结尾她仍叫剜刀，木女王问有多少是真的剜刀，回答是两个。于是和平只能建立在一种不完全的确信上。木女王选择相信她看得见的那部分，再配上监督。</p>
+<p>同样的处理也用在绿茎身上。她的后代可能带着被异化的隐患，木女王和行脚仍然让她下海，条件是新一代离开群岛要经当地人同意。信任在这里是算过风险以后的冒险。</p>
+<p>到了海边，绿茎自己说出另一层意思。她不再辩解车手无辜，只说记忆乱了，想找个有浪的地方慢慢理清。车行树本是靠潮水反复冲刷记事的生物，小车给了他们速度，也带来开关。回到海里，是她给自己重新定义。</p>
+<p>木女王自己的结局也绕回这里。她靠血亲繁殖把自我守了几百年，到头来身体撑不住，和行脚生下两只幼崽，决定让原来的自我结束。她说新的她更有点浪游者的成分，听上去是高兴的。守住自己和变成别人，在她这里不再对立。</p>
+<p>同一套逻辑放大到种族，就是爪族的前途。他们个体很聪明，可彼此一靠近就丧失思考，合作有上限，上万年停在原地。人类和无线电能让组合贴在一起还各自清醒，也能让组合散开数公里仍是一个人。能拼装的自我忽然有了新尺寸。</p>
+<p>好处和危险是同一件工具带来的。阿姆迪隔着斗篷和泰娜瑟克特鼻子碰鼻子，还能各想各的，高兴得大叫。几分钟以后，剜刀就盘算起用它重建帝国。文奇写技术进步时，总让两种用途在同一个场面里出现。</p>
+<p>黄昏里拉芙娜看着阿姆迪和杰弗里扮对方说话，分不清是谁开口。爪族按自己的习惯把他们叫作一个名字，两个孩子也接受了。书的最后一幕里，这个拼出来的组合已经是谁都不想拆开的朋友。</p>
+<h3 class="marker">天上的那一层</h3>
+<p>天人把这个问题放到最大。老头子造范像做一件工具，临终又把明确的记忆还给他。瘟疫则把整个文明变成自己的手指。书里区分这两者的地方很细，一个最后放开了手，一个永远不放。</p>
+<p>文明网上那些帖子是另一面镜子。亿万种族争论瘟疫，大多数自以为看清了全局，实际隔着层层转译。书里管它叫百万谎言网。读者知道真相，才看出那些斩钉截铁的话有多危险，防卫同盟就是靠这种话毁掉了一个世界。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处场面，一处在战场，一处在地道尽头的对峙，一处在火墙前。</p>
+<p>三处放在一起看，有一个共同点。当事人都来不及想清楚自己是谁，事情就到了眼前。行脚要决定接不接住那只单体，铁大人要抓住一秒的愣神，蓝荚要赶在火势合拢以前动身。</p>
+<h3 class="marker">行脚换了一个成员</h3>
+<p>伏击后的草地上全是打散的单体和残体。行脚想混过去搭救那个外星人，自己的四个组件被周围的思想声搅得四处乱走。刚走出来，扒军服时又挨了一爪，叫罗姆的成员肠子流出来，当场死去。</p>
+<p>罗姆带着他年轻时在南海驾船的记忆。只剩三只时，他连完整的念头都拼不起来。这时一个身上有大疤瘌的单体爬过来哀求收留，那单体满身血污，对自己的记忆怕得要死。三只先是后退，后来舔了舔它的脸。</p>
+<p>书里还借行脚的手记下另一层。罗姆是他的总记性所在，能把几个组件的回忆排得井井有条。失去它以后，新组合只能死死抓住刚才要办的事，连地点都要重新辨认。自我在这里是一种要费力维持的工作。</p>
+<p>写写画画吓呆了。新的行脚低下一只脑袋安慰他，说“我是个浪游者，你忘了？我们一辈子都是这么过来的。”话里带着自嘲，也有十分实在的勇气。</p>
+<p>这场面好在全部用动作写成。文奇没有解释什么是自我，只写几张嘴互相舔舐，写新组合想了半天才记起来自己到这里干什么。他把那件事认下来，评价先放一边。</p>
+<p>狠处在后头。读者早知道那只疤瘌杀过奥尔森多。救约翰娜的人和杀她父亲的爪子，从此是一个身体。约翰娜第一次打翻行脚时，撞得那只组件流血，还为此高兴了很久。等到两个人在山上共过生死，她说连那只带疤瘌的组件都让人踏实。这句话来得很晚，前面几百页都在为它铺路。</p>
+<p>后来两人和解，约翰娜还得学会在同一个朋友身上分开这两样东西。</p>
+<p>行脚后来坦然重拾罗姆的水性，跳进热带海里。失去的成员以传说和手感的形式还在。文奇让浪游者证明，一个会变的自我也能对旧事忠诚。</p>
+<p>这也让读者重新看剔割派。他们以为单凭切除就能决定组合里谁说话。伏击地上的一幕证明，重组时会带进切除者想不到的东西，记忆像血一样渗过来。</p>
+<p>文奇的手法也值得看。整场融合夹着第一人称的记忆碎片和省略号，读者跟着行脚一起迷糊。等他抻抻作战服站起来走过敌人身边，敬一个标准军礼，读者才和他一起确认，这个新人能用了。</p>
+<h3 class="marker">铁大人认出了对手</h3>
+<p>铁大人和剜刀组合在甬道里狭路相逢。铁大人是剜刀一手切出来的作品，几十年忍着对老师的仇恨，这时五只组件带着十字弩，对面三只浑身是伤。</p>
+<p>剜刀组合很得意，说那个教书的小可怜比想象的坚强，可终究被他一点点收回了。铁大人本想拔腿就逃，忽然看出对方的身体语言不对劲。</p>
+<p>他说“你眼下做的，正是泰娜瑟克特才会做出的事。头脑是你的不错，但根基却是她的灵魂。”</p>
+<p>剜刀组合愣了不到一秒，铁大人扑了上去。一秒钟的愣神就是整段的重量。一个最精通灵魂解剖的人，被自己教出来的学生解剖了一次。</p>
+<p>妙处在铁大人的动机全是恶的。他说这话只为让老师分神好下手，可说出的偏偏是全书里对剜刀最准的判断。文奇让真相从仇人嘴里出来，省掉了任何说教。</p>
+<p>铁大人的诞生在前面写得很细。剜刀从幼崽起一只只挑选、裁掉，把杀戮和恐惧刻进他的骨子里。老师以为造出了最称手的刀。刀最懂得执刀人的弱处，因为自己身上每一道缝都是被这样切出来的。</p>
+<p>它还回答了前面一个悬念。泰娜瑟克特最后那次反扑失败时，看上去她彻底没了。到这里才知道，一个人被压到看不见，仍可以决定整体朝哪边走。</p>
+<p>读到这里，再回头看他们的师生对话会发现，剜刀一直以控制别人的诀窍自居，说要理解他们又不为他们所动。他自己被一个胆小的教师改变了而不自知。铁大人怒到极点才看清，可见理解和动情并不总是敌人。</p>
+<p>融合以后，故事没有让新行脚立刻聪明起来。他一度忘了自己为什么在这里，只记得要救那个外星人，连原因都说不齐。浪游者的本事在于先抓住一件事照做，理由慢慢再补。很多人换了处境以后，也是这样活下来的。</p>
+<h3 class="marker">蓝荚冲进火场</h3>
+<p>城堡内外燃油烧成两道火墙，杰弗里和阿姆迪困在墙根。范的飞行器受损，他认定蓝荚又在搞鬼。车手解开固定索具要下船，范一把抓住他的枝条不放。</p>
+<p>蓝荚猛地凑到他脸前，合成语音变了调，说“去证明我不是哪个天人的走卒。你能证明像我一样吗？”范松了手。车手滚下舱门时，范心里冒出的话是“我也不是什么天人的程序。”</p>
+<p>这两句把两个角色扣在一起。范一直用对待车手的尺子量不到自己，蓝荚这一问把尺子塞回他手里。范随后抓起手枪下船步战，书里说他肩头卸下了重担。</p>
+<p>火场里的写法很节制。小车收起枝条、蒙上布，一路留下油迹车辙，到缺口前两根枝条伸进高温里。返程时树干成了一根火柱，仍然直直地开出来。</p>
+<p>范检查后判断他早就死了，是自动驾驶把小车开回来的。小车正是车手被人控制的根源，此刻它替主人把孩子送到了地方。同一件东西能做祸根，也能执行一个自由的决定。</p>
+<p>约翰娜、拉芙娜和行脚都在场，谁也没法替他作证。范·纽文自己刚刚还坚信车手是敌人。一株记性最差的植物，在最短的时间里把该做的事记住了。书前面讲过树族只靠反复冲刷才能记事，这里他只冲了一次。</p>
+<p>范在火停以后的反应也很节制。他在烫人的场地边来回走，欢迎天人裂体带来的狂热和冷漠，好让自己不用马上想这件事。然后他才对着那截树桩叫朋友。悔意写得很短，只占几行。</p>
+<p>这里还有一层照应。前面绿茎说过，一碰小车她追求的一切立即没了意义。蓝荚带着同样的小车、同样的隐患冲进去，随时可能变成另一个。读者看着他滚向火墙，等的就是那一刻会不会到来。它没有到来。</p>
+<p>蓝荚平时啰嗦、记性差、爱算账，全书一直拿他逗乐。正因为如此，这一冲才格外重。范想起这几个月，先是喜爱，后来是仇恨，最后在心里叫他朋友。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一部设定极强、结尾很重的小说，值得读，也有几处让我不能全信服。</p>
+<h3 class="marker">被说服的地方</h3>
+<p>界区设定很高明。它让太空歌剧里常见的超光速和神级智能有了边界，危险和机会都按远近分层，追逐战的紧张有实打实的来由。逆转也落在这套规则上，读者早就学过它。</p>
+<p>爪族是我读过最具体的外星心智之一。思想声会互相干扰，所以他们彼此要保持距离，爱意和打斗都让人神志不清，城堡要挂隔音垫。一个设定推出了建筑、军队、性和政治。</p>
+<p>网上帖子那几节读来很超前。匿名者的冷静分析、翻译出错的外星发言、煽动清洗的同盟，放在今天看毫不过时。文奇写的是信息越多，判断未必越好。</p>
+<p>范的结局我认为写得最好。他一生都在怀疑自己，最后一刻老头子把记忆还给他，他来得及想告诉拉芙娜自己是真实的，话没出口就坠下去了。这个安排没有给读者多少安慰，却很诚实。</p>
+<h3 class="marker">我存疑的地方</h3>
+<p>瘟疫本身很单薄。除了借人类之口宣讲，它几乎没有性格，恶得太整齐。反制手段又来历不明，关键时刻由范启动，书前面给的线索偏少，像从天而降的解法。</p>
+<p>范和拉芙娜的感情推进得快，拉芙娜后半段多在守候和劝说。中段在安眠星系前后节奏拖沓，舰队番号和新闻帖子重复。</p>
+<p>结尾的代价最让我停下来。大涌动让无数世界沉进爬行界，书里自己承认“从许多方面说，这次复仇带来的灾难比瘟疫更加可怕。”可这句话之后很快转向草地和星空，分量交代得轻了。</p>
+<p>还有爪族与人类互补的设想。行脚憧憬一百年造出飞船，拉芙娜认为最大受益者是爪族。书里没有细想两个种族力量悬殊时，一百多个孩子会处在什么位置。</p>
+<p>另一点是老头子的动机。书里说他造范是为了捉弄中转系统，临终又把一切托付给他，转折靠几段事后推测补上。读者很难判断天人究竟想要什么，也许作者有意如此，可这让结局少了一点重量。</p>
+<p>和常见的人机对抗故事比，这本书的好处是把问题放在许多非人身上试一遍。树、狗群、复原的水手和远古机关各有各的答案。读完可能记不住战舰番号，会记得一只带疤瘌的组件和一根烧焦的树干。</p>
+<p>读它时可以留一个问题在手边。每当有人说某一类生命天生只会怎样，看看下一章发生什么。车手、剜刀组合和阿姆迪都给过出人意料的回答，范本人也是。作者对这种断言一向不客气。</p>
+<h3 class="marker">怎么读</h3>
+<p>建议耐心读完序章和前六章，名词最密。读到伏击和行脚换成员，地面线就抓得住人。喜欢外星心智的读者可以重点看爪族各章，只爱快节奏的人中段可以略读新闻帖。</p>
+<p>这个中译本大体通顺，车手倒装啰嗦的说话方式是有意保留的。我读的电子本有一些错字和串行，人名偶有写法不一，遇到别扭处可以对照纸本。续作是否要读，看你对爪族后事有多关心。</p>
+<p>我的一句话是，文奇写了一个什么都能改写的宇宙，然后让几个说不清来历的人各自做了决定。决定之后他们是谁，书里认账。</p>
+<p class="closing-quote">来历可以被别人安排，接下来往哪儿走，还得自己迈步。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本篇依据李克勤译本的电子文本（四川科学技术出版社版，制作组校对版），正文通读；引文照电子文本抄录，个别字句可能与纸本有出入。</p><p>2. 原书英文名 A Fire Upon the Deep。第二部分把自我的拼装当主线是解读者的读法，作者并未这样明说。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《深渊上的火》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%B7%B1%E6%B8%8A%E4%B8%8A%E7%9A%84%E7%81%AB#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
