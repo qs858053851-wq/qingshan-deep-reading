@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>下沉年代 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E4%B8%8B%E6%B2%89%E5%B9%B4%E4%BB%A3#catalogue" title="把《下沉年代》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">下沉年代</div><p class="cover-sub">三十多年里，一些美国人脚下的东西是怎样一块块松掉的</p></div>
+<div class="cover-meta"><p><strong>著者</strong>（美国）乔治·帕克</p><p><strong>译本</strong>刘冉 译，文汇出版社，2021年1月</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">帕克从1978年写到2012年，让一个烟农的儿子、一个工厂女工、一个华盛顿说客和一座阳光城市轮流出场。他要看清一套曾经托住普通人的规矩和机构，怎样在许多年里松开。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　工厂外迁，小镇生意被连锁店抽空，房地产与金融吹起泡沫又破掉。政客、银行和公共机构没有接住掉下来的人。有人创业，有人组织邻居，有人搬家，有人靠一身技术和资本越飞越高。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合想从人的经历理解今日美国的读者。可先读迪恩、塔米和康诺顿三条线，各年份的标题拼贴当背景音乐翻过即可。想要数据和模型的人，需要另配书。</p></div>
+<table class="cast"><tr><td>人物</td><td>是谁，在书里做什么</td></tr><tr><td>迪恩·普莱斯</td><td>北卡烟农后代，开加油站快餐店，后来做生物柴油</td></tr><tr><td>塔米·托马斯</td><td>扬斯敦的黑人单身母亲，先当装配工，后做社区组织者</td></tr><tr><td>杰夫·康诺顿</td><td>追随拜登进华盛顿，当过白宫律师、说客和参议院幕僚长</td></tr><tr><td>彼得·蒂尔</td><td>贝宝创办人之一，硅谷投资人，信奉自由意志主义</td></tr><tr><td>迈克·凡·西克勒</td><td>坦帕地区的报社记者，追查房贷欺诈</td></tr></table>
+<h3 class="marker">序幕和第一批松动</h3>
+<p>作者在序幕里说，没人能讲清这场松开从哪天开始。他指给读者看的东西有农场、工厂、国会的规矩、交易所的禁忌。旧秩序退场后，他认为填进空位的是<span class="anchor">有组织的金钱势力</span>。全书随后放下理论，转去写人。</p>
+<p>迪恩的祖辈种烟草。父亲是大学毕业生，做过传销，在几间小教堂传道，一路失意，对儿子又打又嘲。迪恩逃出家门，读完大学，在大药企当代表，发现自己仍在给别人打卡。1997年他回到乡下，在公路边开起便利店和快餐店。</p>
+<p>迪恩的目标很具体，在美国东南部开一串自己的卡车休息站。他把祖母留下的房子从高速路边一点点挪到坡下，腾出地方，也保住家史。后来希茨连锁逼近，他发现顾客为两分钱就会换店，只能降油价硬扛。自由创业的头一课是供货商和大公司捏着他的成本。</p>
+<p>塔米在扬斯敦东区长大，母亲长期吸毒，养大她的是做女佣的曾外祖母。1977年9月，当地最大的钢厂之一突然宣布关闭，随后几年几座大厂接连停火。塔米十五岁怀孕，仍读完高中，1988年进了生产汽车线束的帕卡德电气厂。</p>
+<p>工厂给了塔米最稳的十九年。她在流水线上训练自己，挤出时间陪三个孩子，日子仍被裁员、换班和工伤打断。她周末带孩子去乡下摘果子，也在下班后做婚礼请柬补贴收入。一个体面职位的意义，在书里首先是孩子能有固定的晚饭和房子。</p>
+<p>康诺顿是亚拉巴马的商科学生，1979年听了参议员拜登一场演讲，从此想跟着这个人进白宫。他先去华尔街发行市政债券，1987年放下高薪加入拜登的总统竞选。几个月后，拜登因为抄袭别人的演讲退选。</p>
+<p>这几条线起点很近。三个年轻人都相信一条路，好好读书、进大公司或追随一个大人物，就能往上走。帕克让他们各自走很远，再回头看那条路还在不在。</p>
+<p>金里奇的小传紧挨着这些开场。他在国会把对手说成腐败和危险的敌人，教共和党候选人用同一套词。C-SPAN的镜头对着空荡荡的众议院，他仍能对全国说话。作者借他预告另一种松开，政党之间的合作和辩论规则变成长期战争。</p>
+<h3 class="marker">机器照常运转的年月</h3>
+<p>九十年代和新世纪头几年，表面上很热闹。帕卡德一步步把生产线搬到墨西哥。皮埃蒙特地区的烟草、纺织和家具差不多同时衰败。迪恩的生意却一度扩张，他靠低价油引客人进门，靠快餐赚钱。</p>
+<p>康诺顿跟着法官米克瓦进了白宫法律顾问办公室，发现总统府里也要抢位置。他曾请拜登替自己打一个电话，被拒绝。后来他转做说客，年收入超过五十万美元。他自己描述这行当是一张友情网，参议员回你电话，你替他办筹款早餐会。</p>
+<p>迪恩在这段时间对拿破仑·希尔的成功学入了迷。卡特里娜飓风切断柴油供应后，他又发现石油峰值的说法。他相信废弃农田能长燃料，家乡能摆脱远方油商。两个念头合在一起，让一个不耐烦经营快餐的小老板找到了近似宗教的使命。</p>
+<p>扬斯敦的衰落也进入下一层。工作少了，房子空着，毒品和枪击逼到邻居门口。塔米一次次搬家。帕卡德曾让她买房、养孩子，公司分拆后，原先的养老金承诺也变得不牢。她身边的问题已经超过个人努力能解决的范围。</p>
+<p>硅谷里，蒂尔从斯坦福和华尔街绕了一圈回来，1998年投资了一个年轻程序员。公司后来成为贝宝，卖给易贝。蒂尔拿钱开对冲基金，早早投了脸书，也开始琢磨怎样让技术绕开政府。</p>
+<p>坦帕代表另一种增长。开发商在农田和鱼塘上盖小区，县里免掉本应由他们出的道路水管费。人们拿着几乎零首付的贷款买几套房等涨价。记者凡·西克勒后来发现，一个文身店老板倒卖过上百栋破房子，买家有的根本找不到人。</p>
+<p>凡·西克勒的调查不从宏大理论开始。他查地图上的止赎红点，晚上开车去小区，敲门问谁还住在那里。那里有饥饿的牛和无人照管的房子。开发商许诺过游泳池和社区中心，房价一跌，留下的住户要为投机者、放贷员和县里的错误一起承受后果。</p>
+<h3 class="marker">危机把几条线接到一起</h3>
+<p>2008年房价和股市一起垮下。迪恩此时刚在石油价格高涨中找到新方向，和两个合伙人建起一座小炼油厂，向农民收油菜籽，炼成燃料卖给过路卡车。油价暴跌后，这套账立刻算不过来。他关店、破产，最后被合伙人请出公司。</p>
+<p>塔米的工厂进入破产重组，工人被劝领一笔钱走人。她在2006年底离开，2008年被一位组织者请出来，挨家挨户调查空房，教邻居向市政厅和企业提要求。她帮过的人开始上电视、去国会山发言。可她把买断款交给一位亲戚投资，最后血本无归。</p>
+<p>坦帕的止赎案件堆满法院。一位退休的洛杉矶警察局培训师自己也丢了房，每天去旁听，记下几分钟一件的审理。律师韦德纳发现银行常常拿不出完整的产权文件，替一些人拖住了房子。汽车旅馆老板乌莎和汇丰银行打了近两年官司，换来新的还款办法。</p>
+<p>迈克·罗斯是书里一段更短却很重的故事。他本想离开喷漆修船的苦活，跟着客户炒房，起初很顺利。后来房价跌，他和妻子又要抚养孙辈，积蓄耗尽，一度服药过量。他后来做家庭健康助理，靠基本工资重新照顾别人。</p>
+<p>哈兹尔一家丢了工作，女儿又得了骨癌。他们靠慈善、临时工和食品券撑着。2011年全家搬去佐治亚，想重新开始，一个月多一点就回来了，因为住处破旧、朋友翻脸、复诊太远。这个家庭几乎没有任何缓冲。</p>
+<p>迪恩同样想从失败里找出路。卡车休息站清算，家里房子差点被债主拍卖，儿子存钱买的泡泡糖机也只能搬进壁橱。他申请个人破产保住住所，继续开着没有空调的旧车拜访县官员。那台小机器是他教儿子理财的物件，现实却没有按课堂走。</p>
+<h3 class="marker">华尔街的账没有算清</h3>
+<p>拜登当上副总统后，康诺顿回到参议院，给接任拜登席位的考夫曼当幕僚长。两人追问为什么大银行高管没有被起诉，为什么银行大到没人敢让它倒。他们推动限制银行规模的修正案，以三十三票对六十一票落败。</p>
+<p>考夫曼在空荡荡的议事厅演讲。通过的金融改革法远比他们设想的弱。康诺顿看到，自己离开的游说圈对法案的影响，比参议院内部的他还大。任期结束后，他卖掉房子离开华盛顿，搬到萨凡纳写一本揭露此事的书。</p>
+<p>这条线旁边，帕克插入罗伯特·鲁宾的小传。这位前高盛掌门、财政部长支持过放松金融管制，后来在花旗当高层顾问，银行重创后只说自己没有料到。塔米、迪恩和乌莎的生活都处在这些决定的下游。</p>
+<p>佩列洛也在这一段出场。这位年轻的民主党议员把联邦刺激资金带给迪恩的炼油厂，相信小生意能让钱留在本地。他顶着茶党的怒骂投票支持医保改革，2010年落选。迪恩对政治能办成事的期待跟着落空。</p>
+<p>2008年奥巴马当选时，塔米和迪恩都看到机会。塔米把父亲带进竞选的兴奋里，迪恩以为绿色经济终于有了国家支持。可塔米的家人仍失业，迪恩的生意很快亏损。选举能让人重新抱有期待，却无法马上让房贷、货款和工厂订单到账。</p>
+<h3 class="marker">名人小传和时代噪音</h3>
+<p>书里另有一组短传，写众议员金里奇、脱口秀主持人奥普拉、小说家卡佛、沃尔玛创办人沃尔顿、将军鲍威尔、厨师沃特斯、说唱歌手Jay-Z、网络活动家布莱巴特和学者沃伦。它们和主线并行，像电台里突然切进来的几首歌。</p>
+<p>这些人里有改写政治语言的金里奇，有把个人伤痛变成巨大事业的奥普拉。沃尔顿的低价商店让小镇消费更便宜，也让本地店铺和好工作减少。沃伦则从破产研究里发现，许多申请破产的人一直想守住中产生活。</p>
+<p>每个部分之间还有年份拼贴，把广告、歌词、新闻标题和政客讲话挤在一页。读者会感到信息越来越响。重要的事和无聊的事占着同样大的位置，这也是作者给时代画的一种声音。</p>
+<h3 class="marker">占领公园和重新出发</h3>
+<p>坦帕的政治也在分裂。凯伦·贾洛赫是一位全职母亲，受脱口秀和萨拉·佩林鼓舞，投身茶党。她把反对政府扩张的愿望集中到轻轨公投，和记者凡·西克勒对城市未来的判断正相反。公投失败后，州长又拒绝高速铁路的联邦资金。</p>
+<p>迪恩眼中的茶党堵住了绿色产业，凯伦眼中的茶党让被忽视的家庭开口。帕克让两套经验放在相邻章节里。他没有把反对铁路的人一概写成冷漠，也让读者看到这种胜利使坦帕继续依赖汽车、长通勤和房地产增长。</p>
+<p>2011年，占领华尔街运动兴起。二十出头的内莉妮从公园露营者变成联络人。来自西雅图的雷失业后卖掉电脑设备，坐长途车去纽约，在公园里扫地、睡帐篷。他终于成了一个群体的一员，几周后营地被警察清空。</p>
+<p>蒂尔看到的危机在另一处。他认为智能手机和社交网络掩盖了能源、交通和医学上的缓慢，决定投资生命延长、人工智能和海上自治城市。他给年轻人发钱让他们退学创业。对他有用的出路，离那些付不起房租的人很远。</p>
+<p>公园内部很快出现分歧。内莉妮想留住工会和普通居民，想把人数变成长期组织。有人坚持任何诉求都不必提。雷起初被热闹感染，后来发现帐篷、噪声和无止境会议让公众越走越远。运动给他们归属，也暴露了怎样共同决定事情的难处。</p>
+<p>塔米在2012年回到童年住过的富人宅子，又为奥巴马连任上门动员。迪恩找到另一种办法，收餐馆废食用油卖给炼油商，利润同学校分。皮特县教育委员会通过了协议。全书没有让所有人得救，只让一些人又找到下一件能做的事。</p>
+<p>故事最后没有一个总收束。康诺顿离开首都写书，塔米继续组织，迪恩还在梦想大房子和废油生意。蒂尔的晚宴上谈着活得更久，哈兹尔一家回到坦帕，丹尼靠超市工作和弟弟的收入重租公共住房。读者只能在不相称的结局之间看见同一个国家。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书反复问一个问题。旧的承诺失效后，一个普通人靠什么站住。帕克不给一套答案，他让读者看几种站法各要付出什么。</p>
+<p>序幕说解体也带来自由。女人可以离开不好的婚姻，年轻人可以去别处重新开始，穷学生能闯进硅谷。作者承认这些自由的分量。他同时指出，支撑人的工厂、工会、教会、地方政府和稳定工作松掉后，失败常常要由个人单独承担。</p>
+<p>第一个时刻是扬斯敦。钢厂关闭时，当地没有一股力量能接手。工人买厂的设想吸引了全国的眼光，筹款远远不够，联邦政府也退出。许多年后，塔米的工厂又用慢动作重复这件事。她能再次站起来，靠自己的韧劲，也靠一个组织者主动找上门。</p>
+<p>第二个时刻是房地产泡沫。银行放贷员、房产中介、投资者和县政府都能从下一笔交易里拿钱。迈克想离开伤身的船漆工作，乌莎想靠旅馆让家人立足，塔米想让积蓄生钱。作者不把所有借款人写成受害者，但他让凡·西克勒追问制度里的人。</p>
+<p>记者听到每个人都贪心的说法很不满意。他说问题牵涉银行，也牵涉批准交易的机构，判断是<span class="anchor">这是系统性的</span>。这是书里少有的明确归因。帕克让一个追查过具体房屋和签名的人说出来，比自己下结论更有力。</p>
+<p>塔米的经历又把这个问题往前推了一步。买断款原本是她自己作出的谨慎安排，房地产亲戚许诺高回报。钱没了以后，她没有找到能保护她的机构，还先责备自己。危机不只从银行到家庭，也沿着熟人、教会和本地网络传过去。</p>
+<p>第三个时刻是危机后的华盛顿。考夫曼相信法律能改变激励，也能让犯事的人承担后果。康诺顿看见许多负责清理废墟的人，曾与造成废墟的机构一起工作、一起赚钱。所谓体制失灵在这里有了人名，也有了旋转门和捐款晚宴。</p>
+<p>第四个时刻是占领运动和蒂尔的技术计划。公园里的人拒绝提出单一诉求，蒂尔绕过政治寻找突破。两边都觉得旧路堵住了。一个靠聚在一起，一个靠离开公共规则。这是我读出来的对照，作者没有替任何一边宣布胜利。</p>
+<p>比较这些站法，会发现身边的人很要紧。塔米有曾外祖母的榜样，后来有诺登和邻居。迪恩有合伙人，也一次次把关系用坏。雷在公园靠陌生人拿到睡袋。哈兹尔一家感情很紧，外面的支持却太少。这是从几条故事里读出来的共同点。</p>
+<p>蒂尔同样依靠一群关系密切的朋友，只是这张网带着学历、技术和资本。两边都在离开靠不住的旧机构，跌倒时能接住他们的东西差别很大。书里的自由因而需要分开看，一个人有没有选择，和选错以后能否重来，是两件事。</p>
+<p>迪恩是最能说明问题的人。他相信土地、独立和自己创业，也相信拿破仑·希尔那种意念能带来财富。他发现废油商机时的清醒和自我催眠常常混在一起。美国式乐观能让他爬起来，也能让他忽略账目、合伙关系和法律责任。</p>
+<p>丹尼则站在另一端。他找工作时总在想，为什么别人把自己当坏人。哈兹尔一家没有现金、没有车，身体也有病，一次解雇就能让搬家、教育和健康问题一起恶化。书里所谓站住，在这里首先是下周有房住、孩子能复查。</p>
+<p>书名里的下沉，因此不只是收入下降。它还发生在信任上。人们不知道银行的文件真不真，政客为谁工作，记者是否站在自己这边。韦德纳、茶党、占领者和凯伦都说体制坏了，可他们开出的方向完全不同。</p>
+<p>帕克的写法本身就在回答。他没有把这些人合成一个平均美国人。轮流切换让读者发现，一个家庭的止赎、一座工厂的账和华盛顿一条法案的措辞，原来可以接成一条长链。链条上的每一环都有人有选择，选择大小却相差很远。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">最动人的地方很少靠宏大判断。帕克让一个人站在旧房子里，让一个将死的客户坐在律师办公室里，读者自己听见时间怎样过去。</p>
+<p>下面两处都在很小的房间和院子里发生。一次写人回到过去，一次写人面对已经不长的未来。它们没有重新讲一遍危机，只让危机落在身体、家具和谈话上。</p>
+<h3 class="marker">塔米敲开那扇门</h3>
+<p>塔米小时候曾在珀内尔家的豪宅住过。曾外祖母替这家做工，女主人去世后，她们短暂看守房子。四十年后，塔米走到门前，不确定记忆里的玫瑰、舞厅和金色浴室是真是假。她敲门，里面走出一位独自装修的老太太。</p>
+<p>塔米声音越来越沉，说自己一直想知道<span class="anchor">它们究竟只是回忆，还是真的？</span>老太太让她进门。楼梯铺着破地毯，房间比孩子眼中小得多，地板划痕处处，蜂鸣器不见了。房子仍在，曾经的气派已经走了。</p>
+<p>两位老人和中年人的对话并不顺着怀旧走。特珀太太谈起自己被父母丢下、在孤儿院长大，也谈到附近高中消失、少年在她家门口死去。她最后想到，回到过去的地方是什么滋味，她也明白。两个素不相识的人忽然有了可接的话头。</p>
+<p>这里的力量在尺度。钢铁城市衰败是大事件，塔米看到的是楼梯和地毯。大房子变旧，也提醒她曾外祖母做过许多年的工。她离开时想起母亲匆匆下楼、奶奶喊她帮忙洗衣服。记忆没能保住一座城市，却让她重新靠近两位亲人。</p>
+<p>她并没有停在追忆里。同一章后来写她在咖啡馆讲扬斯敦的工作流失，号召当地人拿到工作机会。读者能看出这个人怎样用过去继续行动。她要的是下一代人能在家乡生活，不只是把漂亮旧房子记下来。</p>
+<p>帕克在这里没有急着解释。他让塔米先敲门、问能否握手，再让两个人边走边想起旧物。吊灯、蜂鸣器和浴室一件件对过去，记忆才变得可靠。最后出现的友谊很小，她问以后能否带午饭来，老太太说欢迎。一个城市仍在萎缩，两个人可以先约一顿饭。</p>
+<h3 class="marker">杰克和律师谈明天</h3>
+<p>杰克从前修车、卖船，也炒过房。他背着两笔房贷，工作丢了，癌症一种接一种。到办公室时，他刚做完化疗，胸前接着管子。韦德纳发现客户常常先丢工作，后丢房子，健康也垮掉。</p>
+<p>银行拿不齐文件，韦德纳帮他拖住了案子。可这种胜利很奇怪。房子还在，债也还在，人快没有时间了。杰克说失业后每天醒来没有目的，不接电话，也不愿出门吃十五美元的东西。经济困境把他同别人一点点割开。</p>
+<p>韦德纳想把愤怒放大成一场集体抗债运动，杰克没有这个力气。他说自己改变不了什么，又说宁愿破产而活着，也不愿死掉。律师说至少让他留在家里，他接上一句，<span class="anchor">明天总会到来</span>。</p>
+<p>两个月后，杰克在家中去世。帕克只用很短一句交代结果，没有让律师发表悼词。前面的笑话因此变重。法律能暂时挡住拍卖，挡不住病，也无法替一个人恢复生活的意义。</p>
+<p>韦德纳本人说话常常像末日演说。面对杰克，他的声音和大计划碰到具体病人。杰克承认态度上愿意相信自己能赢，也清楚医生给出的时间。乐观在这里不靠发财公式，只是还想看见下一天。作者让两人说完，读者自己衡量这份希望有多少依据。</p>
+<p>这场对话也回答为什么抗议并不容易发生。最受伤的人未必最能上街。他们可能在医院、夜班或关着窗帘的房间里。愤怒能在广播上传很远，支撑一个失业病人走出门，还需要人、钱和身体。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一部很会讲人的时代群像。它能让人同情许多不同的人，对原因和出路的判断则要更小心。</p>
+<p>我最信服的是结构。迪恩、塔米、乌莎和康诺顿身处不同地方，读着读着却碰到同一组事情，工作外移、债务、金融监管和本地机构变弱。一般的宏观分析会把他们压成数字，这本书让读者看到选择是在很窄的处境里做出的。</p>
+<p>人物写得也不单薄。迪恩想帮农民和学校，也欠款、隐瞒和固执。康诺顿厌恶华尔街，也靠游说赚到钱。凯伦参与茶党时有真实的被忽略感，又不愿核对某些事实。作者让读者先理解他们，再决定哪些地方不能同意。</p>
+<p>保留在于历史对照。战后那套工作和福利的承诺，从未平等覆盖所有人。书里写到扬斯敦黑人工人长期做最脏的活，塔米一代进工厂的处境也很不同。若把过去读成人人安稳的黄金年代，就会错过书里自己给出的提醒。</p>
+<p>另一个保留是解释不够。哪些变化来自全球竞争，哪些来自技术，哪些由政策造成，书里很少比较权重。《纽约时报书评》中戴维·布鲁克斯称赞叙事，也批评缺少分析；《国家》杂志的克里斯·莱曼认为抽象归因压过了具体原因。这两类批评值得带着读。</p>
+<p>我会把它看作问题地图，而不是因果证明。凡·西克勒的调查把坦帕房贷欺诈追到具体交易，康诺顿的叙述则主要来自亲历者视角。读迪恩时尤其要留意，他的话总带着推销员的热度。人的诚恳不能代替财务报表。</p>
+<p>名人小传节奏很好，但取舍明显。沃尔玛、金融和媒体占了不少位置，移民、医疗和教育多是穿过人物故事出现。作者从2013年的视角看到的裂缝，后来怎样变化，本书没有答案。不能把它直接当成今天每场政治冲突的说明书。</p>
+<p>第一次读，先选迪恩的前两章、塔米回到宅子、哈兹尔一家和康诺顿在参议院的章节。想读记者怎样从一栋房子追到金融系统，再补坦帕的部分。名人小传可以作为间奏，不必强求人人都记住。</p>
+<p>读完后值得留下的问法很朴素。一个政策或公司说它带来增长时，要问钱到了哪里，失去工作的人能找谁，犯错后谁付账。也要问自己，身边有没有像诺登那样主动敲门、让别人重新有话可说的组织。</p>
+<p class="closing-quote">一个时代的变化，常常要到某个人无法付下个月账单时才看得清。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据文汇出版社2021年1月中译本电子版写成，引语照录该译本；年份拼贴与小传只作选讲，译者注不当作作者正文。</p><p>2. 标明正文里说是读出来的及第四部分判断属于解读；书中人物经历来自帕克的访谈与记录，未另行核查。</p><p>3. 书评观点据公开页面摘要转述，未逐字通读全部评论，引文与数字以中译本为准。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《下沉年代》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E4%B8%8B%E6%B2%89%E5%B9%B4%E4%BB%A3#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
