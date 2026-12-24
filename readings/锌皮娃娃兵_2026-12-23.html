@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>锌皮娃娃兵 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E9%94%8C%E7%9A%AE%E5%A8%83%E5%A8%83%E5%85%B5#catalogue" title="把《锌皮娃娃兵》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">锌皮娃娃兵</div><p class="cover-sub">阿富汗战争的亲历者和他们的母亲、妻子开口说话</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[白俄罗斯] S.A.阿列克谢耶维奇</p><p><strong>译本</strong>高莽 译 · 中信出版集团 2021年8月第1版</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">1979年底苏军开进阿富汗，十年后撤出。这本书把士兵、军官、女护士、女职员、母亲和妻子的自述排成三天，让他们讲自己怎样去、看见了什么、回来以后怎样活。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　白俄罗斯记者阿列克谢耶维奇本来不想再写战争，听到锌皮棺材运回村庄的消息后去了阿富汗。她收集几十段匿名自述，前面是日记，后面是来电和来信。讲述者中有杀过人的士兵，也有只收到一口钉死的棺材的母亲。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合想知道一场战争怎样进入普通人身体和家庭的读者。先读前言三则日记，再随意挑几篇自述，最后读后记。</p></div>
+<table class="cast"><tr><td>书中常见的说法</td><td>意思</td></tr><tr><td>锌皮棺材</td><td>运回阵亡者的金属棺材，多半钉死焊牢，家人看不到里面</td></tr><tr><td>娃娃兵</td><td>刚从学校出来、十八九岁就被送去打仗的年轻士兵</td></tr><tr><td>阿富汗人</td><td>回国的参战者对自己的称呼，也是别人贴给他们的标签</td></tr><tr><td>国际主义义务</td><td>官方给这场战争的名目，书里几乎人人听过</td></tr><tr><td>杜赫、杜什曼</td><td>苏军对阿富汗游击队员的叫法</td></tr></table>
+<h3 class="marker">三则日记，一个不想再写战争的人</h3>
+<p>前言由三则日记组成。第一则写于1986年6月。阿列克谢耶维奇刚写完《战争中没有女性》，看见别墅区钓上来的鱼都要扭头跑开，她说自己抵御痛苦的储备已经用光。</p>
+<p>可是战争打到了第七年。她搭车去农村，捎上一个女学生，孩子的母亲站在篱笆边哭喊，说儿子在阿富汗，怕他像邻村的小伙子一样被运回来。她还在车站遇见一个精神失常的小兵，手里拿到什么就用什么挖战壕。</p>
+<p>第二则写于1988年9月。她到了塔什干和喀布尔，看见拄拐的年轻人睡在机场报纸上等机票，听军官议论假肢、传染病和带回来的录音机。她写下自己的处境，“我本来不想再写战争了，可我已置身于真正的战场上。”</p>
+<p>第三则写于1989年5月，苏军刚撤走。她交代写法，研究对象“是感情的历程，而不是战争本身的历程”。她还解释为什么不写真名。有个伤病缠身的人去拔牙，疼得喊出一句往事，女医生回他一句“满嘴是血，还说话”。她要保护讲述者，不让他们被这种话压住。</p>
+<p>日记末尾列出一长串姓名和身份。正文里的自述不署名，只在篇尾标明“一位母亲”“一位女护士”“一位列兵”。这样做保护了人，也让读者分不清哪段话是名单上的谁说的。</p>
+<h3 class="marker">第一天，谁第一个开枪</h3>
+<p>每一天前面有一段“作者的话”，记的是一个匿名男人打来的电话。第一通电话里他骂她写的是诽谤文章，说自己用塑料纸把最好的朋友从战场上裹回来，这事轮不到她插手。她在挂断之后问自己，这到底是谁的事。</p>
+<p>第一篇自述来自一个被意大利地雷炸伤的士兵。他昏迷十六天才醒，在军医院躺了将近两年，丢了嗅觉。参军时他相信是去帮人搞革命，到了那边两三个星期，以前的自己就没有了。</p>
+<p>指挥官教给他的话很直接，“至于思考嘛，由我来承担。”战场法则是<span class="anchor">谁第一个开枪，谁就能活下来</span>。他还讲到军营里的买卖，子弹拿到外面换东西之前要先放进桶里煮两个小时，打出去没有杀伤力。他说自己胸前的勋章是<span class="anchor">这是我们在不真诚的战争中凭真诚赢得的勋章</span>。</p>
+<p>接下来的几位讲了同一种落差。有个女护士说，她原以为那是一场帮助阿富汗人的正义战争，到了才发现军医院里那么多人只有一支注射器，死亡通知书里还不准写真实死因。她说自己后来恨上了那片沙子和那些村庄。</p>
+<p>一个司机说得更简单。部队问他们想不想开新车、去垦荒，上了飞机才知道要去阿富汗。妻子问起时，得到的回答是丈夫自愿申请。过了八年他才知道真相。</p>
+<p>军队里的规矩从训练营就开始了。一个司务长兼卫生指导员从体育学院毕业，自愿去阿富汗。新兵营里中士让他们齐声重复，空降兵要有恶脸、铁拳和黑心，良心是无用之物。他很快学会扮演该扮演的角色。</p>
+<p>他和朋友萨沙一起报名，军官劝他们说，国家培养大学生花了钱，不如让一个农村拖拉机手去送死。后来萨沙阵亡。他回忆行军中有士兵把枪口对准喉咙自杀，同伴拖着尸体走，当时没有人悲伤，退伍时才可怜起那个人。</p>
+<p>一个女公务员讲女性的处境。到喀布尔第一天就看见军官当众挑人，营长要她和自己住在一起，她抵抗两个月，抄过刀子。她说那地方造出来的都是扭曲了的人，尤其是十八九岁的小兵。</p>
+<h3 class="marker">第一天，回家以后的身体和母亲</h3>
+<p>回国并没有让事情结束。有个射手整整一年不敢上街，觉得没有钢盔和防弹衣就像光着身子。他说阿富汗治好了他轻信一切的毛病，从此不再相信报纸和电视。</p>
+<p>一个迫击炮手两条腿从腰部以下截掉，他学着忘记自己有过腿。一个直升机驾驶员震伤后忘了自己的一生，要靠母亲和妻子一件件讲给他听，他说以后自己会有两条生命，一条是别人讲的，一条是自己经历过的。</p>
+<p>第一天里有好几位母亲。一个在图书馆工作的女人，按书本里的理想把大儿子养大。儿子进了军校，主动申请去阿富汗，要向别人证明人生中有崇高。她求过、哭过，说自己教的那些落空了，儿子还是走了。最后军人上门，她说自己从那以后就像死了。</p>
+<p>另一位母亲的儿子从小个头小，她最怕的是有人欺负他。棺材运到时不让打开，她想亲手给儿子穿上为他回家买的小衬衫，也做不到了。</p>
+<p>也有人把回国后的冷遇讲得很细。一个通信兵失去一条胳膊，到参战者专用窗口办事，被人骂毛孩子走错了地方，后来干脆说胳膊是醉酒被电车压断的。别人反而相信，还表示惋惜。</p>
+<p>一个军事顾问说他参战时已近五十岁，当年真诚地相信有抽水马桶才算文明。他们给阿富汗人运去办公桌、红桌布和领袖像，农民却不肯接受分到的土地，因为土地属于真主。</p>
+<h3 class="marker">第二天，杀人是为了回家</h3>
+<p>第二天的电话里，那个男人承认自己杀过人。他说军人只能执行命令，回国以后罪名却全扣在士兵头上。他也说出更难听的话，朋友死后他下令向送葬的人群开火。说完他就挂了。</p>
+<p>自述里反复出现同一个理由。一个步兵排长本想当英雄，上了战场才知道游击战永远是你和他两个人对着，“杀人并没有乐趣，杀人就是为了能回家。”他看着一具具尸体，心里只有一个念头，可是我还活着。</p>
+<p>另一个炮兵大尉讲得更冷。他起初只想打完仗活着回家。在营地旁有士兵用火箭筒轰一个赶驴的老汉，理由是昨天另一个赶驴的老汉身边倒下过一个士兵。他的结论是千万不能开头，第一次血流过就很难住手。</p>
+<p>第二天也给了女人很多篇幅。一个女打字员说，军官把新来的女人当成可以挑选的东西，娃娃兵则当面嘲笑她们。她在那边两个噩梦轮着做，回国前最怕别人知道她去过阿富汗。</p>
+<p>一个工兵上尉踩上地雷，丢了腿和眼睛，如今在家里收灯头、编网篓。他说工兵出发时从不握手告别，出事那天新来的连长偏偏真心实意地握了他的手。一个细菌学女医生记得伤兵临死时不声不响，只有一个人听见乡音才哭出来。</p>
+<p>伤残者的话最不肯归类。一个迫击炮连长失去双腿，不愿听人讲政治错误，只说如果是错误就把两条腿还给他。一个侦察兵双目失明，却说自己学会了不用眼睛生活。他们要的是假肢、住房和一点尊重，得到的常常是一句没有派你去。</p>
+<h3 class="marker">第二天，营房里的拳头和门口的军人</h3>
+<p>战场之外还有营房。一个学音乐、爱读书的瞄准手讲，老兵抢新兵的靴子和军装，夜里打人。他一年里从正常小伙子饿成营养不良，被打伤了腿也不肯说是谁打的，因为告密比挨打更丢人。</p>
+<p>他问过一句很重的话，“人身上能有多少人味？”他还记得两个士兵为抢东西打死开小店的一家人，后来被处决，连里的人为这两个同伴惋惜，没有人提那一家。</p>
+<p>母亲们这一天讲的是怎样得到消息。有人看见军人左手托着帽子上楼，转身钻进电梯想逃。有人在军委会跪下求过情，对方头也不抬地说什么公函也不写。有个扳道工母亲，儿子身高一米九六，是她唯一的亲人，运回来的是一口钉死的棺材，她至今在等他回来。</p>
+<p>还有一位妻子，丈夫走前把命令看得不能讨价还价。军人提着他的小皮箱站在门口，她拼命拉住门，以为只要不放他们进来，一切就还是原来的样子。</p>
+<p>也有母亲在事前就知道要出事。一位母亲去军训地看儿子，从同屋另一位家长那里头一回听说新兵要派往阿富汗，对方带了很多钱去救儿子。她回家告诉老母亲，老人哭着问她为什么不下跪，为什么不把耳环摘下来送人。</p>
+<p>她的儿子本来在部队里抹灰砌砖，忽然编进空降突击营，头一个月就死了。她反复问自己把儿子交给了什么人。</p>
+<h3 class="marker">第三天，多此一举</h3>
+<p>第三天的电话最短。那个男人说自己不会开枪自杀，儿子快出生了，要取名阿廖什卡，纪念死去的朋友。他喊着“我想活着”，然后告别。</p>
+<p>头一篇来自一个失去双腿的连长。回国后人们告诉他当年是多此一举，他一遍遍回敬说<span class="anchor">请在坟头上挂块牌子，请在石碑上刻几个字，说一切都是多此一举！</span>病房里有个亲戚劝他们看开点，说一切都白费了，四根拐杖朝那人飞过去。</p>
+<p>也有人坚决不认这句话。一个列兵说不许人把他们叫牺牲品，他跪下吻过军旗。一个炮兵反复说面对祖国问心无愧。一个当了一辈子军人的少校营长则开始动摇，他说自己现在才敢想，日本机床、法国袜子为什么就不能是最好的。</p>
+<p>母亲和妻子仍在其中。一位母亲在儿子的棺材前拿着螺丝起子，想撬开锌皮。后来丈夫对着儿子的照片自缢。一位上尉的妻子讲自己二十四岁守寡，第一次在电视上听到这场战争是耻辱时，像第二次埋葬了丈夫。</p>
+<p>书的最后一篇是一位母亲。儿子是上尉，车翻下山涧，他要殿后，不肯第一个跳车。她四年里天天去墓地，问神父怎样让自己的祈祷传到没有受过洗的儿子那里。</p>
+<p>第三天里还有几个当事人回头审自己。一个女护士被叫到军委会，说不去就给大学打电话，问她算什么共青团员。她在手术台前恨过自残的小兵，骂他们怎么不朝太阳穴开枪，几年后才明白那也许是不想杀人。</p>
+<p>一个做过翻译的上尉描写进村发面粉、放电影，转身村长就往自己家里搬。他说审俘虏的场面谁也不写，既然没人写，这些事就像不曾发生过，那么到底发生过没有？</p>
+<p>一个女准尉回国后发现家里和她经受的事隔得太远，买一张新桌子、一台电视机就算大事。女儿对她说，学校里谁也不相信她去过阿富汗。</p>
+<h3 class="marker">后记，读者打来电话</h3>
+<p>后记写于1990年1月。书的片段在报刊上登出后，来信、来电和上门的人涌来，有人落泪认罪，有人威胁。一位建筑工程师写信说，杀人的责任在留在后方的我们身上。一位参加过卫国战争的老人则说，污秽哪场战争都有，不该拿出来给人看。</p>
+<p>电话里也分成两边。有母亲斥责她往孩子坟上泼脏水，有母亲说自己刻在墓碑上的话如今知道是骗人的，想改成“为什么？”后记结尾抄下几块阵亡士兵的墓碑，生卒年份相隔不过二十年上下。</p>
+<p>一位女职员在信里承认，同样的选择再摆在面前，她不会去了，可她不肯照朋友劝的那样把经历抹掉，要弄明白自己为什么那么容易受骗。一个男子来电话说，自己读到的和生活一模一样，反而觉得别扭。</p>
+<p>有人要求她写光明和崇高，引高尔基的话来教训她。有人要求公布真名，让该负责的人承担。同一本书，有读者说读完不敢再见人，有读者说她靠死人捞荣誉。</p>
+<p>中译本另附译者高莽写的译后记，介绍苏联与阿富汗的关系、作者1989年访华的印象，也摘引了指挥过苏军的梅里姆斯基中将的反驳。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书反复追问的是，谁有权说出这场战争的真实。开口的人彼此顶撞，同一个人也会前后改口。</p>
+<p>第一通电话把问题摆在最前面。打电话的人流过血、背过朋友的尸体，他认为只有这样的人才配开口，记者是外人。这句话很有分量。作者没有反驳他，只记下自己的疑问，这到底是谁的事。</p>
+<p>全书的回答分几层给出。先是士兵自己就不一致。有人说千万别写什么战友情谊，抱团只是因为害怕；第二天又有个炮兵大尉说那里有真正的男子汉友情，是他最好的年华。两种话都原样放在书里。</p>
+<p>再看开口的动机。一个军事顾问本来说自己什么都记不住，家里也禁止提，四年后忽然话多得停不下来。一个普通炮兵则一再问“为什么逼我回忆”。想说和不想说常常在同一个人身上。</p>
+<p>讲法也会随时间变化。那个炮兵大尉说当年没有人考虑正义与否，衡量是差不多十年以后的事。女护士说在那边只学会了仇恨，没有学会思考。他们讲的是过去，用的却是后来才长出来的眼睛。</p>
+<p>作者在前言里说每篇自白像一幅肖像画，记下的是现实的幻觉形象。这等于事先承认，记忆带着讲述者想成为的样子。她要收集的正是这种带着情绪的东西。</p>
+<p>回忆还会碰到一道墙，就是国内的人不愿听。教员说那是政治错误，执委会说并没有派你去，排队买东西时有人说他们捞够了好处。前言里那位牙医的话，在后面一次次换个说法出现。<span class="anchor">满嘴是血，他们还说话</span>，是全书最扎人的一句。</p>
+<p>官方语言是另一道墙。士兵出发时听的是保卫南部边境，母亲在电视里看见的是战士和农民称兄道弟，阵亡通知书上写的是完成国际主义义务。一位母亲说得清楚，人们早已习惯两套生活，报纸讲一套，日子是另一套。</p>
+<p>所以讲述本身就是在拆这层话。护士讲怎样把地雷炸死写成车祸，卫生指导员讲回国前政治部副主任叮嘱哪些事不能说、照片要撕掉底片要销毁。当事人亲口讲出这些，官方版本就站不住了。</p>
+<p>母亲们对这层话最敏感。那个教儿子背诵英雄故事的女人承认自己失败了。另一位母亲说，她一再告诉儿子祖国不会出卖他，现在想把墓碑上的话改成为什么。信过的东西塌下来，丧子之痛里又多了一层对自己的追问。</p>
+<p>作者关心的更深一层，是人怎样变成能杀人的人。前言里她问自己，普通男孩子怎样被变成杀人的人，为什么可以对他们为所欲为。自述给出的环节很具体。从小学起习惯听命令，新兵营里反复喊空降兵不需要良心，上了战场交给指挥官去思考。</p>
+<p>有个炮兵连的少校拒绝去，说保卫祖国他去，阿富汗他不去，结果被开除、降级的威胁压过来。前面那个炮兵回忆，自己在幼儿园只因不肯和人手拉手，就被脱光关进黑屋。服从在很早以前就练熟了，战争只是把它用到最重的地方。</p>
+<p>这里可以看出作者的立场，这是一种读法。她让杀人者讲自己的害怕和委屈，也让他们讲自己做过什么，不替任何一方抹掉另一半。那个开过枪的军事顾问说从战争中回来的人里没有英雄，说他们是来忏悔的。</p>
+<p>施害和受害在许多人身上叠在一起。有人被伏特加灌了再塞进机舱，有人被老兵打到营养不良，他们当中也有人向村庄开过火。前一半解释了后一半怎样发生，却抵消不了后一半。书把两半挨着放，读者很难只取一样。</p>
+<p>母亲们让问题更难。她们的真实是儿子善良、听话、阵亡时二十岁。有些儿子在别人的讲述里向村庄开过枪。两种真实指向同一批人，译后记记下母亲在法庭上喊的话，说她们有自己的真实，作者也承认她们确实有。</p>
+<p>到后记，作者把希望寄托在每个人为自己的行为负责上。过去教人让全班、全体职工、全体人民负责，结果没有一个人负责。她说要让真理变成神，让每个人在它面前答话。</p>
+<p>这也回到开头那个问题。这场战争归谁来说，书的回答是归所有牵进来的人，包括签字派人的、在后方沉默的、读报时信以为真的。后记里那位建筑工程师写信认下自己的一份，全书走到这里，问话的对象已经换成读者。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处细读，一位母亲反复叫的称呼，一群母亲在墓地的对话，一个失明侦察兵的自述。</p>
+<h3 class="marker">你是我的小太阳</h3>
+<p>那位母亲从儿子两公斤的出生体重讲起。四岁时他把青蛙装满大衣兜，安慰妈妈说青蛙很善良。后来他喜欢坦克和手枪玩具，嘴里喊着我是兵，母亲劝他玩点和平的。</p>
+<p>全篇用一个称呼隔开各段。起初<span class="anchor">你是我的小太阳</span>是哄孩子的话，接着是送他上学时找不到合身衣服的叹气，参军时变成担心，收到信后和儿子那句装甲很牢固并排放着。</p>
+<p>到棺材运来，她敲着棺盖喊的还是这几个字。字没有换，处境一层层换掉了。她扑向大尉，问他这么壮为什么活着，自己那么小的儿子却没了。她知道这话对大尉不公平，可悲伤找不到别的去处。</p>
+<p>中间有一段很短。儿子从军营来信，要全家人的照片，说自己要动身了，没写去哪里。两个月后信从阿富汗寄来，叫妈妈别哭。母亲把那句安慰的话和自己的称呼连着念，两句话都是想让对方放心，结果都落了空。</p>
+<p>写法上她几乎只用细节，大衣、青蛙、玩具枪、牙刷、小衬衫和小皮鞋。那些给他回家准备的衣物还在柜子里，她说哪怕下葬时让她给穿上也好。东西都在，能穿它们的人没有了。</p>
+<p>这篇几乎不谈政治，也没有战场。读者只知道一个怕儿子被大孩子欺负的母亲。作者把它放在第一天靠后，前面刚读过士兵怎样开枪，这时再看一个开枪的年龄背后是什么样的孩子，分量就不一样。</p>
+<h3 class="marker">墓地里的对话</h3>
+<p>第二天有位母亲说，军委会拒绝出公函把她儿子调回，几个月后报丧的人就上了门。来人里正有那位军事委员，她扑上去喊“您浑身都沾着我儿子的鲜血！”对方一声不响。</p>
+<p>之后她一年不想见人，觉得售货员、出租车司机都对儿子的死有责任。让她重新开口的是公墓里另一些母亲。她几乎能背出她们的话，一个说敲门时平锅里还煎着鸡蛋，一个说儿子走后五个月棺材就到了，另一个接着说自己的过了九个月。</p>
+<p>这些话一句接一句，没有人解释，没有人安慰。她们比较棺材有没有气味，问里面到底有没有人。外人听着可怕，对她们来说，只有这里能把这些话讲出来而不被打断。</p>
+<p>这一段没有主角。说话的人用引号一个个接上，连名字也没有，读起来像合唱。全书本来是独白的排列，到这里独白碰在一起，成了对话。</p>
+<p>这也解释了书里为什么那么多人抱怨没人听。她们并不缺话，缺的是肯听完的人。公墓给了她们这个地方，这本书想再给一个更大的。</p>
+<p>最后她去申请住房，挑中一套砖房，被告知那是党中央的住宅。她问儿子的血是不是不值钱。这一问把私人的丧子和公家的分配接在一起，锌皮棺材背后的账，到这里才算起来。</p>
+<h3 class="marker">我有眼睛时瞎得更厉害</h3>
+<p>书里靠后有个侦察兵，子弹从太阳穴穿过，两眼失明。他先讲入伍时穿的是1945年的旧军装，吃的罐头生产日期是1956年，总是饿。然后讲自己怎样在近处用刀杀人，讲得冷静而具体，读着很难受。</p>
+<p>他说起一次进屋前照例投了手榴弹，跨过门槛才看见里面是妇女、两个男孩和一个吃奶的婴儿。说到这里他停下来替自己辩白，说为了不发疯只能如此，又说也许死者的灵魂正在上面看着。</p>
+<p>后半段他讲失明后的本事。自己坐地铁、过马路、做饭，用手知道妻子头发的颜色。他说有眼睛的时候比现在瞎得更厉害，想把身上的污秽清掉。可是他又说知道该咬断谁的喉咙，那些不肯给墓前立石头的人。</p>
+<p>他还讲起失明后怎样看孩子。儿子小时候他洗过尿布，现在让儿子骑在肩上玩。这些日常动作和前面持刀的夜晚出自同一双手，作者把它们留在一篇里，读者无法把他只当作凶手或只当作伤员。</p>
+<p>忏悔、辩解、自豪、怨恨挤在一篇话里，彼此没有理顺。结尾他说只有在梦里是个婴儿，现在连梦里也怕血。作者没有加一句评语，读者得自己把这些放在一起。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这本书最有力的地方是让互相冲突的话同时成立，最需要小心的地方是这些话经过了她的手。</p>
+<p>我信服它对一件事的呈现，就是战争的账主要在打完以后结。嗅觉、双腿、记忆、婚姻、对邻居的信任，一样样丢在回家以后。几十个人分别讲，细节各不相同，轮廓却对得上，单靠一个人的回忆录做不到。</p>
+<p>读的时候要记住，这是经过挑选、剪接和命名的文本。篇名是从话里摘出的句子，顺序按三天排过，《圣经》引文也是作者加的框。她说自己追求感情的历程，这本书应当当作文学性的见证来读，兵力、伤亡这些数字要另外核对。</p>
+<p>书中的数字本身就要当心。前言写苏军每年多达十万、十年一共一百万、死伤五万，并说这个数字可以相信也可以不相信；译后记写的是每年十一万、先后一百五十多万，死亡人数不下万人。两处对不上。</p>
+<p>这本书出版后引起过官司。据公开材料，1992年起有当事人在明斯克起诉作者，认为自己的话被歪曲，对判决结果和背后推动者的说法各家不一。译后记也提到有人要与她对簿公堂，还记下一个小伙子七年后对当年的话改了口。</p>
+<p>我的判断是，改口和起诉不能自动说明哪一版为假。丧子之痛和名誉压力都会改变人能承认什么。但反过来，读者也无权要求讲述者接受作者给他们安排的位置。见证文学欠当事人一份交代，采访何时做、删了什么、讲述者看过没有，本版没有说明。</p>
+<p>另一处偏弱的是阿富汗人。他们出现在苏联人的回忆里，是被打死的孩子、吐唾沫的老大娘、分到土地不肯要的农民。他们自己没有一篇独白。想知道这十年对阿富汗意味着什么，要另找书。</p>
+<p>重复也是一个代价。母亲们的自述读到后面很像，连续读容易麻木。建议分三次读，每次一天。时间有限的话，读前言、第一天头两篇、第二天营房和军委会那几篇，再读后记。</p>
+<p>这本书适合关心战争、服从和记忆的人，也适合做口述史的人拿来对照方法。对暴力和丧亲描写承受不住的读者要慎重，里面有很多直接的伤亡场面。想了解决策过程和战局的人，它帮不上多少。</p>
+<p>读完合上书，最难忘的未必是哪场战斗。是那些母亲说棺材不让打开，是那些回来的人说没人想听。一场战争如果只允许一种说法，代价就由开不了口的人单独背着。</p>
+<p class="closing-quote">让每个牵进来的人为自己的话和自己的沉默负责。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 正文内容与引文依据高莽译《锌皮娃娃兵》中信出版集团2021年8月第1版全文；版权页署原文版权2013年。</p><p>2. 本版含前言、三天自述、后记与译后记，未收后来的庭审材料；自述中的经历系讲述者一面之词，未逐项核实。</p><p>3. 书中兵力与伤亡数字在前言和译后记之间不一致，本文只作转述。</p><p>4. 第四部分关于1992年起诉讼的信息来自公开报道与书评，各家对结果的概括不一致，本文未查阅法院文书。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《锌皮娃娃兵》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E9%94%8C%E7%9A%AE%E5%A8%83%E5%A8%83%E5%85%B5#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
