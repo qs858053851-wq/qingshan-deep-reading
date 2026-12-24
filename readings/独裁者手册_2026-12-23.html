@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>独裁者手册 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E7%8B%AC%E8%A3%81%E8%80%85%E6%89%8B%E5%86%8C#catalogue" title="把《独裁者手册》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">独裁者手册</div><p class="cover-sub">领导人做什么，取决于他要靠多少人保住位子</p></div>
+<div class="cover-meta"><p><strong>著者</strong>梅斯奎塔、史密斯</p><p><strong>译本</strong>骆伟阳 译，江苏文艺出版社，2014</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">这本书用一套很简单的框架解释政治和公司治理。先分清一个领导人靠谁上台、靠谁留任，再看他怎样收钱和花钱，税收、腐败、外援、革命和战争就能放进同一条逻辑里。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　没有人能独自统治。领导人为保权位，要让核心支持者满意。需要的人少，就用私利收买，人民受苦；需要的人多，只能提供公共物品。改善世界的办法，是扩大这个联盟。</p></div>
+<div class="primer"><p><strong>读法</strong>　引言和第一章必读，框架全在那里。第三至六章讲怎样掌权和花钱，例子最密。第十章讲对策。</p></div>
+<table class="cast"><tr><td>概念</td><td>白话意思</td></tr><tr><td>名义选择人</td><td>名义上有发言权的人，书里叫可相互替代者</td></tr><tr><td>实际选择人</td><td>意见真正起作用的人，书里叫有影响者</td></tr><tr><td>致胜联盟</td><td>缺了就坐不稳位子的那批人，即不可或缺者</td></tr><tr><td>公共物品</td><td>大家都能享用的东西，如道路、教育、自由</td></tr><tr><td>私人物品</td><td>只给支持者的好处，如薪酬、特权、回扣</td></tr><tr><td>自由裁量的钱</td><td>打点完支持者后领导人可以随意处置的余款</td></tr></table>
+<h3 class="marker">没有人能独自统治</h3>
+<p>两位作者都研究国际关系。起点是一个很少有人问的问题，打输一场仗，领导人会怎样。顺着它往下想，他们认为该分析的单位是想保住位子的具体的人。引言里有一句话讲得很直白，“<span class="anchor">国家不会有利益，人有</span>。”</p>
+<p>作者嫌过去的政治哲学家们用错了力气。马基雅维利、霍布斯、麦迪逊和孟德斯鸠各看见一部分，都受自己时代的局限，又总在问政府应当怎样。本书只问实际怎样和为什么，认为弄清了运行方式，才谈得上改善。</p>
+<p>书里拿路易十四做例子。他亲政时法国濒临破产，旧贵族靠不住。他扶植一批新贵和平民军官，把老贵族圈在凡尔赛靠年金过活。所谓绝对王权，也要靠一群算得过账的人撑着。</p>
+<p>作者把每个组织里的人分成三层，大小两层之外是最关键的致胜联盟。民主和独裁这些标签只是方便说法，真正起作用的是这三个集团有多大。旧金山改成分区选举，一个此前落选的同性恋候选人就当选了。</p>
+<p>以美国总统选举为例，全体选民是可相互替代者，选举人团是有影响者，足以决定胜负的那部分州内选民是不可或缺者。沙特则三层都很小，只有王室、大商人和宗教领袖。同一张表格可以填任何组织。</p>
+<p>由此得出五条法则。联盟越小越好；候补的人越多越好；钱怎么分要自己掌握；给核心支持者的刚好够他们忠诚；别从支持者口袋里掏钱改善人民生活。作者说民主领导人也想照办，只是约束多得多。</p>
+<p>书里给法则配了例子。扎尔达里治下的巴基斯坦很穷，本人据称身家数十亿美元；穆加贝遇到政变威胁，总能拿钱摆平军队；缅甸风灾后军政府扣下外来粮食，让军队拿去黑市。作者讽刺地为他们一一喝彩。</p>
+<h3 class="marker">上台和坐稳</h3>
+<p>上台只要三步，除掉在位者，控制政府机关，组起自己的联盟。利比里亚军士长多伊本来只是去讨军饷，撞上机会刺死总统，很快把军饷提高近两倍，换上本族人，清洗早先的同伙。</p>
+<p>在多人争夺时，快比好重要。书里打比方说，一间屋里一百个人，谁有五个持枪的同伙就能发号施令。奥斯曼的皇子们在父亲死后抢着奔向国库，输家往往被勒死，后来甚至立法让弑兄合法。</p>
+<p>机会常在旧主快要付不出钱的时候。领导人病重，支持者就另找下家，伊朗国王和菲律宾的马科斯都是这样。破产也一样，作者认为沙皇倒台的要害是军队拿不到钱。</p>
+<p>民主国家的夺权靠政策竞赛。挑战者只要开出更受欢迎的方案，或者在对手的支持者里撬开裂缝。林肯逼道格拉斯就奴隶制表态，对手的党因此分裂，他以不到四成普选票当选。民主政治是理念上的军备竞赛。</p>
+<p>上台以后，帮他打天下的人反而危险。聪明的领导人把他们换成更听话、更便宜的。萨达姆在录像的党代会上当场点名清洗，留在会场的人又怕又庆幸。能干不是优点，能人是潜在的对手。</p>
+<p>掌权初期最危险。书里的表格显示，独裁者头半年被废的几率接近民主领导人的两倍，熬过去以后反而长久。在位十年以上的，民主领导人只有百分之四，独裁者有百分之十一。</p>
+<p>商界同理。惠普首席执行官菲奥莉娜裁小董事会，再借并购康柏换进一批新董事，还把董事报酬大幅提高。股价长期不振，大股东董事又只在乎股价，她最后还是下台。</p>
+<h3 class="marker">收钱和花钱</h3>
+<p>钱从三处来，征税、挖资源、借债。税率受三样限制，百姓还肯不肯干活，支持者肯不肯承担，收税要花多少成本。联盟越小，税往往越重，因为重税让圈内圈外的差别更大。</p>
+<p>收税本身也要本钱。美国国税局征税的成本在富国不算什么，搬到人均收入很低的国家会吃掉很大一块。独裁者于是偏爱间接税、农产品统购和纵容贪污，让支持者自己从百姓身上取。加纳的可可经销局压价收购，农民干脆不种了。</p>
+<p>石油这类资源对独裁者最省事，油从地下冒出来，用不着讨好百姓。借债也一样，欠账归全体人民和下任，好处归眼前的支持者。作者因此反对轻易给独裁国家减债，减了只会让它重新借。</p>
+<p>花钱时，独裁者也会办学校、建诊所，只办到劳动力够用为止。要受过高等教育的人少一些，路修到能运货、不方便造反的程度。民主国家清洁饮水更普遍，靠的是选民太多，没法一个个收买。</p>
+<p>大学的分布是一个旁证。世界排名前两百的大学几乎都在大联盟国家，独裁者则把自己的孩子送去国外读书。扎伊尔的公路在蒙博托任内从大约九万英里缩到六千英里，刚好够运货，不够让人打上门。</p>
+<p>地震最能看出差别。智利和伊朗都是多地震国家，智利有认真执行的抗震法规。作者认为起作用的是统治方式，依赖大联盟的政府知道房子塌了自己也得下台。</p>
+<h3 class="marker">腐败和外援</h3>
+<p>联盟小的地方，腐败是统治工具。俄罗斯警察工资很低，上面默许他们自己捞，捞了就有把柄，不忠就以腐败起诉。国际奥委会和国际足联决定主办权的票数很少，贿赂划算，解药是把投票人扩大到运动员。</p>
+<p>省下来的钱，有人存进秘密账户，蒙博托、苏哈托是代表。也有人拿来办好事，赫鲁晓夫办砸了，李光耀办成了。作者认为靠领导人的善意不可靠，善意的人没有问责，也听不到真话。</p>
+<p>保持联盟忠诚的分寸很细。黑帮头目卡斯特拉诺自己捞钱、冷落手下，被部下枪杀；凯撒减债分地、得罪权贵，死在亲近的人手里。作者把这两个人放在一起讲，领导人想发财或想行善，都只能花自己那一份。</p>
+<p>外援是民主国家用钱向独裁者买政策。独裁者只需补偿少数人，价钱便宜。美国给利比里亚的钱换来反苏立场，冷战一完就断了。作者认为外援常让受援国百姓更苦，因为领导人不必靠他们挣钱。</p>
+<p>联合国安理会的非常任席位像一次天然实验。当选国得到更多援助，任内经济增长反而更慢、新闻更不自由，独裁国家尤其明显。马歇尔计划成功，作者归因于受援国多是大联盟，目标也和美国一致。</p>
+<h3 class="marker">革命与战争</h3>
+<p>百姓什么时候上街？生活足够糟，又看见成功的机会。机会多半来自军队不肯开枪，而军队袖手是因为钱快没了或领导人快死了。大地震和难民营能把散落的人聚起来，选举舞弊也能成为导火索。</p>
+<p>独裁者有两条路，让步扩大自由，或者镇压。靠资源和外援过活的可以一直镇压，缺钱的只好放松。加纳的罗林斯经济崩溃后被迫开放，最后走成了民主领导人，作者称他是不情愿的那一种。</p>
+<p>戈尔巴乔夫的处境是两难的典型。经济停滞，拿不出钱回报党内支持者，要搞活就得放松控制，放松又招来抗议和强硬派政变。作者说他掷了骰子，输掉了赌局。同样缺钱的南非白人政权选择与曼德拉成交。</p>
+<p>战争也照这套算。民主领导人只挑有把握的仗打，打起来就加倍投入，因为败了要下台。独裁者宁可把钱留给党羽，也不全力求胜。民主国家扶持傀儡比扶持民主政权省钱，所以嘴上推广民主，手上常常相反。</p>
+<p>民主国家之间很少开战，书里的解释是双方领导人都只打稳赢的仗，不可能同时有把握。这并不说明它们爱好和平，弱小的对手照样挨打。历史上民主国家发起的战争赢了九成以上。</p>
+<h3 class="marker">怎么办</h3>
+<p>末章不求完美，只求可行。变革最可能发生在领导人刚上任、快死或没钱的时候，这时支持者担心被清洗，愿意扩大联盟求个保险。作者建议股东用网络联合起来，选区划分交给中立规则。</p>
+<p>对外他们主张援助先托管、见到结果才付款，给愿意交权的独裁者一条生路，别把有名无实的选举当进步。选举应该排在自由之后。书末也承认，民主国家的选民自己就是问题的一部分。</p>
+<p>对内的例子是绿湾包装工队，球队由十一万多名股东共同持有，个人持股有上限，董事会很大，球迷长期满意。作者还主张放宽移民入籍，因为有投票权的人变多，政府就得多提供公共物品。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">全书追问的是，为什么坏行为总能成为好政治。回答是，好坏对掌权者来说是两套账。</p>
+<p>常见的解释把暴政归给恶人、文化或愚昧。作者把这些统统挪开，只留一个假设，领导人首先想上台和留任。在这个假设下，一个善人和一个恶人面对同样的支持者结构，会被推向相似的做法。</p>
+<p>他们要求读者改掉一种说话习惯。少说某国应当怎样、人民要求怎样，多问某个有名有姓的领导人想要什么、怕什么。一旦换了主语，许多看似荒唐的决定会显出它对决定者的好处。</p>
+<p>问题于是换了样子。原来问这位领导人为什么这么坏，现在问他离了哪些人就坐不住，那些人又要什么。第一问的答案是道德评语，第二问的答案可以指导行动，也能在下一个国家、下一家公司里再用一次。</p>
+<p>框架的关键变量是人数。要收买十几个人，给钱最省；要让几百万人满意，发钱就摊薄到没有感觉，只能修路办学。公共福利因此主要是算术的结果，和领导人的品德关系很小。</p>
+<p>人数还决定忠诚的强弱。联盟小而候补者多，身在其中的人知道自己随时可换，格外听话；联盟大，换一个领导人多半仍有自己的位置，忠诚就薄。所以大联盟领导人任期短，要不断拿出新办法。</p>
+<p>第二步是说明为什么坏政策能持续。人民挨饿不会让独裁者下台，军队欠饷才会。经济搞砸了，只要还能付给核心支持者，位子就稳。于是贫穷和长期执政可以同时出现，不需要谁犯傻。</p>
+<p>自由在这套账里也有价格。让人聚会、读报、上网，生产力会提高，造反也会变容易。靠人民纳税的领导人只好忍受一些自由，靠油气和矿产的领导人可以省掉它。资源因此常常成为人民的不幸。</p>
+<p>时间尺度也是账的一部分。重税和掠夺会毁掉长远的产量，可发不出饷是眼前的事。一个怕下个月垮台的人，没有理由替十年后打算。“长远”在书里常常是下一任领导人的问题。</p>
+<p>第三步把这套逻辑伸到国境外。民主领导人对本国选民负责，对别国人民没有责任。他用外援买政策、用战争换领导人，在本国是称职，在对方国家是灾难。书里最让读者不舒服的部分就在这里。</p>
+<p>书里对读者并不客气。多数人嘴上支持帮助穷国，问到要不要拿出自己的手机费或助学贷款，就没人举手了。作者由此认为，民主领导人推行这种对外政策，是在忠实执行选民的愿望。</p>
+<p>作者说得很清楚，“政府都一个样。差别只在于选择人和致胜联盟维度。”这句话抹掉了民主与独裁的道德分界，却保留了结果上的巨大差别。大联盟下的生活确实好得多，好在结构。</p>
+<p>这是一种读法，全书是在劝人把愤怒换成计算。骂贪婪改变不了什么，限薪之类的禁令常被绕开。改变谁需要对谁负责，行为才会跟着变。</p>
+<p>由此能理解书名里的手册二字。它用独裁者的口气列出法则，读来像在教人作恶。用意恰好相反，只有把对手的算法看清楚，联盟成员、股东和选民才知道自己手里有什么筹码。</p>
+<p>所以改革的希望也不寄托在好人身上。联盟成员怕被清洗，会赞成扩大联盟；缺钱的独裁者怕发不出饷，会放松管制。作者要找的就是私利与公益恰好同向的那些时刻。</p>
+<p>作者反复举的例子是那些不情愿的改革者。他们并没有忽然变好，只是旧办法付不起账了。改良因此是可能的，也是有条件的。条件不到，呼吁再动人也落空；条件到了，一点外力就能推一把。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处细读，一处是一座小城的高薪案，一处是一笔战争账，一处是地震与下台的数字。</p>
+<h3 class="marker">贝尔市的四百张票</h3>
+<p>加州贝尔市很穷，市政经理年薪却近八十万美元，多数议员兼职开会一年拿近十万。作者追到二〇〇五年一场冷门投票，它把贝尔由一般城市改成宪章城市，只有四百人参加，州里的限薪从此管不到。</p>
+<p>到了二〇〇九年选举，这座三万多人的城市有九千多名登记选民，要当上议员，四百七十三票就够。税率远高于富裕地区，钱从许多人身上收上来，分给能让几个人连任的那一小圈。</p>
+<p>精彩在于这里有言论自由、有选举、有法院，照样长出了小联盟。规则上一点技术性改动就够了。丑闻最后败露，落到法律上的罪名是领钱的那些会根本没开过。</p>
+<p>贝尔还补上了一个容易忽略的条件。市议员们公开说自己月薪只有几百美元，大头藏在会议津贴里。小联盟要运转，除了人少，还要别人看不清钱怎么走。公开账目本身就是扩大监督者。</p>
+<p>它还示范了作者的读法。看见高薪先别问这些人多贪，先问他们靠谁当选、需要多少票、选举放在什么时候。三个问题答完，高薪和高税率都不再神秘。</p>
+<p>这个开场很会选。读者本以为要看非洲军阀和中东强人，先看到的是美国一座小城。看完就难以再说独裁是别处的事，股东大会、工会和协会都可以照着量一量。</p>
+<h3 class="marker">打赢一场仗值多少钱</h3>
+<p>一九六七年六日战争，阿拉伯三国兵力远多于以色列，却在六天里惨败。作者不谈勇气和武器，先算账。假定以色列把军费的一成用作私人回报，它的联盟约六十五万人，每人可分不到六十美元。</p>
+<p>埃及这边，联盟保守估计一千人，军费的三成分下来每人十五万美元。为了打赢，以色列支持者让出几十美元，埃及的军官要让出十五万。哪一方肯倾尽全力，答案就在这两个数里。</p>
+<p>书里还写叙利亚丢掉戈兰高地的那一天，二十公里外的大马士革咖啡馆坐满了人。数字配上这个画面，抽象的激励忽然看得见。作者又引孙子的取敌之利者货也，说它正是对君主的忠告。</p>
+<p>这笔账的参数是作者假设的，比例换一换数字会大变，数量级的差别却很难抹掉。它好在把假设全摆在台面上，读者可以自己改了重算。</p>
+<p>它也解释了独裁军队为什么装备精良却不耐打。好部队要留着对付国内的反对者，上前线的是装备简陋的人。第一次海湾战争里萨达姆把共和国卫队撤回保护自己，书里用的正是这个例子。</p>
+<p>再看另一组对比。美军在摩加迪沙为救回坠机同袍陷入苦战，埃塞俄比亚空军则在阿法贝特炸掉被困的自家车队，免得装备落入敌手。士兵的命值多少，在两种体制下算出来差得很远。</p>
+<h3 class="marker">死人多少与谁下台</h3>
+<p>作者比较各国五级以上地震之后两年。民主领导人平常两年内下台的几率是四成，若地震死亡超过两百人，升到九成一。房子塌得多，说明建筑标准和救援没做好，选民会算这笔账。</p>
+<p>独裁者平常是两成二，发生地震升到三成，死亡超过两百反而落到两成四。原因冷得很，活下来挤进难民营的人能组织起来，死去的人不能。书里写缅甸风灾后的处置时下了一句判断，<span class="anchor">死人是不会抗议的</span>。</p>
+<p>这处不靠故事煽情，靠三组数字的方向。第三个数往回落，读者自己就会停下来。它把善政的缺失从无能改写成了选择。</p>
+<p>数字也提醒人谨慎。相关的差距不等于每一场灾难都如此，作者自己说完整的统计分析很复杂。读这几个百分比，应当看成对一种倾向的说明，不能拿去预言某一个政府的命运。</p>
+<p>同一章还讲缅甸军政府拦住外国救援、赶走寺庙里的灾民。数字给出规律，场面给出代价，两样合起来，第一章那套三层结构就有了重量。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一把很好用的尺子，量出来的东西常常准。把它当成全部真相，就过头了。</p>
+<p>我被说服的是它的提问方式。看任何政策先问谁得利、掌权者离不开谁、钱从哪来，比问动机好用得多。蒙博托劝邻国总统别修路，说反对者会沿路来抓人，书里引的原话是<span class="anchor">他们现在正沿路过来抓你呢</span>。</p>
+<p>它对好心援助的追问也很有用。非政府组织出钱教一百个孩子，政府原本要教的那一半省下来的经费可能进了私囊。花了多少钱和帮到多少人是两个数字，捐款的人通常只看到前一个。</p>
+<p>第二个长处是可以被检验。联盟大小、任期、公共物品都能找数据。也正因为如此，它受到过正面挑战。二〇〇八年克拉克和斯通在《美国政治科学评论》撰文，指出作者先前学术著作的一种统计处理会造成偏差。</p>
+<p>读者自己也能做小检验。挑一个熟悉的单位，数清谁能决定负责人去留，再看预算流向。如果好处确实向那几个人集中，框架就得了一分；若并非如此，就该找找它漏掉了什么。</p>
+<p>他们重新控制民主程度后，认为多数重要发现站不住。原作者同期回应，接受对处理方法的批评，坚持联盟规模在多数指标上仍有解释力。这场争论针对的是学术版的实证部分，提醒读者别把书里的规律当铁律。</p>
+<p>我另外的疑问是单一动机。信念、民族情感、宗教和个人性格被放到很边上。书里也有曼德拉、华盛顿这样的人物，解释他们时仍归到联盟结构，有些勉强。例子又多是顺着理论挑的。</p>
+<p>大联盟这个词也需要小心。多数人满意的政策可以很短视，作者自己指出民主领导人爱借债、只看下次选举、对外国人冷酷。扩大联盟能改善内政，解决不了对外部人的责任问题。</p>
+<p>读时要留意史实细节。书中把墨西哥城大地震写在一九八九年，通常的记载是一九八五年；讲俄国二月革命时说革命者占领冬宫，冬宫被攻占是当年十月的事。这类地方引用前应当另查。</p>
+<p>对策部分偏乐观。作者相信股东的社交网络和穷国的手机会推动扩大联盟。书出版之后的年头让人看到，网络同样可以用来监视和分化。技术给谁添力气，仍要看谁握着开关。</p>
+<p>给独裁者特赦换和平交权的建议很大胆。它把受害者的正义放到了后面，作者明说这是为了活着的多数人。这个取舍读者未必接受，可反对它的人也需要回答，不给退路时卡扎菲那样的结局由谁承担。</p>
+<p>这个版本还有一层特殊处，电子版把纸质本删改的二十八处以注释和附录补了回来，多与中国有关。想读完整论述的读者，应当找带补全的版本。</p>
+<p>读法上，第一章、第三章、第七章和第九章最值得细读。第五章例子很多，可以挑着看。它适合想看懂组织里权力运行的人，公司、协会和家族都用得上。想找价值论证的人会失望。</p>
+<p>我愿意带走的是一个习惯。以后听到一个为了大家的方案，先数一数说话的人需要多少人点头，再看好处最后落在哪里。这个办法不能保证判断正确，能少上一些当。</p>
+<p class="closing-quote">问一句他要靠多少人，很多看不懂的政策就有了出处。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本篇依据江苏文艺出版社骆伟阳译本的补全版电子书通读写成。</p><p>2. 书中的案例与统计数字按原书转述，本篇未逐条回查原始资料。</p><p>3. 克拉克与斯通的批评及原作者回应依据公开论文摘要，未通读论文全文。</p><p>4. 第四部分指出的两处年代问题依据通行史实。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《独裁者手册》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E7%8B%AC%E8%A3%81%E8%80%85%E6%89%8B%E5%86%8C#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
