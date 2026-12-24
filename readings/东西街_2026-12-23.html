@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>东西街 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E4%B8%9C%E8%A5%BF%E8%A1%97#catalogue" title="把《东西街》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">东西街</div><p class="cover-sub">灭绝种族罪和危害人类罪从哪里来</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[英]菲利普·桑兹</p><p><strong>译本</strong>吴筱筠 译</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">一位国际法律师去乌克兰西部的一座城市讲课，发现两个关键罪名的提出者和自己的外祖父都同这座城市连在一起。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　危害人类罪和灭绝种族罪这两个词，在1945年以前的国际法里还没有位置。提出它们的劳特派特和莱姆金，都在利沃夫学过法律，作者的外祖父也出生在那里。全书把这三个人的生平同纳粹驻波兰总督汉斯·弗兰克的经历交错来讲，在纽伦堡法庭上汇合。</p></div>
+<div class="primer"><p><strong>读法</strong>　书里有两条线。一条是法律观念怎样诞生，一条是一个家庭的秘密怎样被查出来。人物很多，记住四个人就不会乱，外祖父莱昂、劳特派特、莱姆金、弗兰克。</p></div>
+<h3 class="marker">一次讲课邀请</h3>
+<p>2010年，菲利普·桑兹应邀到乌克兰的利沃夫大学讲课。他是执业的诉讼律师，经手过皮诺切特案，参与过1998年设立国际刑事法院的罗马会议，也办过同南斯拉夫和卢旺达有关的案件。邀请方希望他谈谈危害人类罪和灭绝种族罪。</p>
+<p>这两个罪名在今天常常并提，意思却不同。危害人类罪针对的是有计划、大规模地杀害和迫害人，受保护的是一个一个的个人。灭绝种族罪看的是意图，要有摧毁某个群体的打算，受保护的是群体本身。</p>
+<p>桑兹接受邀请还有一层私人原因。他的外祖父莱昂就出生在这座城市，当时它叫伦贝格。这座城后来又叫利沃夫、利韦夫，从1914年到1944年这三十年间易手八次。外祖父生前几乎从不谈战前的事，家里人也默默遵守着不问的规矩。</p>
+<p>备课时他发现，提出危害人类罪的赫希·劳特派特和创造种族灭绝一词的拉斐尔·莱姆金，都在利沃夫学过法律。一门课的准备工作，就这样变成了长达数年的追查。书的第一章前面引了尼古拉·亚伯拉罕的一句话，大意是缠住后人的，是别人的秘密留下的空白。</p>
+<h3 class="marker">外祖父莱昂</h3>
+<p>莱昂·布赫霍尔茨1904年5月10日生于伦贝格。父亲平卡斯开过旅店，母亲马尔卡来自附近的小镇若乌凯夫。莱昂的哥哥埃米尔在第一次世界大战中阵亡，父亲不久也在1914年底去世。同一年全家迁到维也纳。</p>
+<p>莱昂长大后做酒的生意，1937年5月同丽塔结婚，1938年7月女儿露德出生，她就是作者的母亲。这时德国已经吞并奥地利。1938年11月，莱昂接到了驱逐令，他又没有任何国家的国籍。1939年1月，他独自离开维也纳去了巴黎。</p>
+<p>不到一岁的女儿到1939年7月才另行抵达法国。丽塔却一直留在维也纳，到1941年10月德国关闭边境的前一天才走。一对年轻夫妻为什么分开走，婴儿由谁带出来，丽塔为什么多留了两年多，家里没有人说得清。这几个空白就是作者追查的起点。</p>
+<p>留在东边的亲人没有逃出来。马尔卡1942年被送往特雷西恩施塔特，当年9月23日在特雷布林卡遇害。若乌凯夫的犹太人在1943年3月25日被赶到镇外的树林里枪杀，书中记载约有3500人。</p>
+<p>莱昂在巴黎的几年同样艰难。他短暂参加过外籍军团，家里留着他领到的黄星，他给波兰隔都里的亲人寄过包裹，1943年弄到了假身份证。小女儿用化名藏在默东。1944年8月巴黎解放，一家人重聚。战前的七十多位亲属，活下来的只有莱昂一个。</p>
+<p>外祖父的相册还留下另一个没说开的故事。从1924年到1936年，莱昂同好友马克斯拍了几十张合影，两个人一起远足、踢球、去海滩。马克斯后来去了美国，德国向苏联投降那天给莱昂写回信，信末用打字机问，莱昂的吻是否只属于妻子一个人。书中说，这段关系很亲密，至于是哪一种亲密并不清楚。</p>
+<p>赫塔一家的遭遇则补上了另一种结局。赫塔本人跟着姐妹离开了维也纳，她的父母登上了开往黑海的天王星号蒸汽船，打算转往巴勒斯坦。船在多瑙河上因为冰封和战事受阻，两人滞留在南斯拉夫的克拉多沃，1942年遇害。多年以后作者在特拉维夫见到92岁的赫塔，把父母的详情告诉了她。</p>
+<h3 class="marker">劳特派特</h3>
+<p>劳特派特1897年8月生于若乌凯夫，14岁时随家迁到伦贝格。1918年奥匈帝国瓦解，波兰人和乌克兰人为这座城市开战，战事中发生了针对犹太人的屠杀，年轻的劳特派特在犹太区的街垒上巡逻过。那时他受马丁·布伯的思想影响很深。</p>
+<p>战后订立的少数民族条约只保护某些特定群体，别的人得不到同样的保障。劳特派特到维也纳继续求学，师从法学家汉斯·凯尔森。凯尔森主张个人应当拥有宪法上的权利，并且能向法院主张。这条思路影响了他一生。</p>
+<p>1923年他同拉谢尔·斯坦伯格结婚，迁往伦敦，进了伦敦政治经济学院。此后他的著作一部接一部，1927年研究国际法怎样借用私法的渊源和类比，1933年出版《法律在国际社会中的职能》，还接手编订权威教科书《奥本海》。1938年他当上剑桥大学的教授。</p>
+<p>1935年父母到英国看他，他劝他们留下，两位老人没有答应。战争期间他到美国巡回讲学，帮罗伯特·杰克逊论证美国援助盟国的法律依据。受美国犹太委员会之请，他写了一本主张国际人权法案的书，1945年6月由哥伦比亚大学出版社出版。</p>
+<p>这几年他同家里完全失去联系。后来才知道，1942年8月，外甥女因卡亲眼看着母亲萨宾娜被抓走。大约同一时期，劳特派特的父母也在伦贝格的大搜捕中被带走。</p>
+<h3 class="marker">诺里奇的蒂尔尼小姐</h3>
+<p>追查外祖父一家的线索，起初只有一张黄色纸条，上面写着蒂尔尼小姐的姓名和诺里奇的一个地址。作者问母亲这人是谁，母亲回答说自己不想知道。</p>
+<p>他花了两年时间去找，问到当地的小教堂，又得到研究者帮助，终于拼出了这个人。艾西·蒂尔尼生于1893年，是虔诚的基督徒，1920年起到阿尔及利亚和突尼斯传教，后来在巴黎一家浸信会教堂帮助难民。1939年7月，她独自前往维也纳，在西站从丽塔手里接过那个一岁的婴儿，带回了巴黎。</p>
+<p>同一趟行程原本还要带走另一个女孩，11岁的赫塔。临到出发，赫塔的母亲劳拉舍不得，决定让女儿晚些再走。母女两人后来被送往罗兹，死在那里。</p>
+<p>蒂尔尼小姐的事并没有到此结束。1941年起她因英国国籍被关进维泰勒拘禁营，在营里把一个从华沙来的犹太青年萨沙·克拉维茨藏在自己的浴室里，一藏就是几个月。当事人的亲属舒拉·特罗曼向作者讲述，说她曾跪下吻了那个年轻人的手，答应会保护他。</p>
+<p>她为什么这样做，书里的答案是她对《圣经》的理解，特别是《罗马书》里先是犹太人的那句话，再加上朴素的同情心。特罗曼对她的评语是“她与那个时代截然相反。”也有熟人说她是个非常难缠的人。她1974年去世，2013年9月29日被认定为国际义人。</p>
+<h3 class="marker">莱姆金</h3>
+<p>拉斐尔·莱姆金1900年出生在今白俄罗斯境内的一处农场，母亲贝拉爱读书。1921年到1926年他在利沃夫读法律，档案里至今留着他的签名。他和劳特派特受教于同一位刑法老师马卡雷维奇，两人先后坐在同一所学院里。</p>
+<p>学生时代有一件事对他触动很大。亚美尼亚青年特利里扬刺杀了土耳其前内政大臣塔拉特，理由是报复对亚美尼亚人的屠杀。莱姆金问教授，为什么没有法律能惩处塔拉特。教授用农民杀自家的鸡来比方国家主权，莱姆金回答说“但亚美尼亚人不是小鸡。”他认为主权绝不是允许国家“杀死数百万无辜人民的权利”。</p>
+<p>毕业后他当过检察官。1933年他向马德里的一次国际会议提交论文，建议把残暴行为和破坏行为定为国际罪行。他后来讲自己亲自到场宣讲，作者查证后发现他其实没有出席。此后他离开检察系统，做了商业律师。</p>
+<p>1939年战争爆发，他离开华沙，回瓦夫卡维斯克看望父母，劝他们走，没能劝动。他经维尔纽斯到瑞典，在那里搜集纳粹在占领区颁布的法令，又穿过苏联和日本，1941年4月到达美国北卡罗来纳州的达勒姆，在杜克大学落脚。</p>
+<p>他把一箱箱法令读下来，认定这些条文背后有一个整体计划。1944年11月，《轴心国占领欧洲后的统治》出版，第九章提出一个新词genocide，由希腊语的族群和拉丁语的杀戮两个词根拼成，中文译作种族灭绝。他打草稿用的黄色稿纸上，划掉的字迹里能认出弗兰克的名字。</p>
+<p>新词并没有立刻被人接受。批评者利奥波德·科尔认为，一味按群体来思考本身就很危险。莱姆金挤进了杰克逊的起诉团队，很快又被边缘化。即便如此，1945年10月公布的起诉书第三项里，还是第一次写进了蓄意而系统的种族灭绝。</p>
+<h3 class="marker">弗兰克</h3>
+<p>汉斯·弗兰克1900年生于卡尔斯鲁厄，是纳粹党的律师，做过希特勒的法律顾问和巴伐利亚司法部长。1935年他在柏林的一次大会上反对设立国际刑事法院，主张民族共同体高于个人。1939年他出任波兰总督，住进克拉科夫的瓦维尔城堡。</p>
+<p>意大利作家马拉帕尔特在《完蛋》一书里写过弗兰克家的晚宴和参观华沙隔都的情景，其中有向小孩开枪的情节。弗兰克的儿子尼克拉斯告诉作者，他母亲一直说那是谎话。</p>
+<p>1942年弗兰克到几所大学演讲，呼吁维护法治。他针对的是党卫队对自己权力的侵蚀，受害的犹太人和波兰人不在他关心之列。事后他在党内的职务被撤掉，只保留总督一职。</p>
+<p>同一年8月1日，他在伦贝格大学礼堂演讲，拿城里看不见犹太人打趣。一个星期后开始了所谓大行动，五万多人被送往贝尔赛克灭绝营。劳特派特的父母就是在这个时期被带走的。</p>
+<p>他的家庭生活同样混乱。弗兰克想同旧情人莉莉·格劳结合，向妻子提出离婚，理由竟是最终解决方案让自己知道得太多。妻子告到希特勒那里，离婚被禁止。他还把掠来的艺术品带在身边，其中有达·芬奇的《抱银鼠的女子》。</p>
+<p>1945年5月4日，美国军官斯坦中尉逮捕了他。他交出了38册工作日记，不久之后在天主教会受洗。</p>
+<p>尼克拉斯·弗兰克后来写过一本关于父亲的书，对他毫不留情。作者多次同他见面，2014年两人一起走进了纽伦堡的600号法庭，也就是当年审判他父亲的地方。作者还通过他认识了霍斯特·冯·韦希特尔。霍斯特的父亲奥托做过加利西亚的长官，正是劳特派特、莱姆金和莱昂故乡所在地区的管理者。</p>
+<h3 class="marker">照片里打领结的男人</h3>
+<p>外祖父的遗物里有几张照片，拍的是同一个打领结的男人，时间在1949年到1954年之间。研究者辨认出照片上的签名，查出此人叫埃米尔·林登费尔德。作者在长岛找到了他的孙女桑德拉。</p>
+<p>桑德拉家的相册里有丽塔同林登费尔德在花园里的合影，背面写着1941年。也就是说，在丈夫和女儿离开以后，丽塔在维也纳同这个男人有过一段亲密的关系。另一条线索是1939年一个自称心理医生的人写给莱昂的长信，信里提到那个孤单可爱的孩子，措辞让人起疑，孩子的父亲到底是谁。</p>
+<p>作者做了DNA检测。结果显示，他和桑德拉拥有同一个外祖父的可能性为零。母亲确实是莱昂的女儿。</p>
+<h3 class="marker">纽伦堡</h3>
+<p>1945年11月20日，国际军事法庭在纽伦堡开庭。弗兰克坐在被告席上，劳特派特作为英国团队的顾问坐在几张桌子之外。他那时还不知道父母的下落。法官席上的法国人多纳迪厄是弗兰克的旧相识。</p>
+<p>这年7月29日，杰克逊曾到剑桥劳特派特家的花园里商谈。盟国对起诉哪些罪名争执不下，劳特派特建议给条文加上标题，其中针对平民的暴行叫危害人类罪。这个名称写进了法庭宪章第6条(c)项。</p>
+<p>宪章签署后又改过一个标点。原文里的分号在10月6日换成了逗号，结果危害人类罪必须同战争联系起来，1939年开战以前的迫害就管不到了。</p>
+<p>开庭时弗兰克声明自己无罪。劳特派特为英国首席检察官肖克罗斯起草发言稿，论证国际社会有权出面干预一个国家对本国人权利的践踏。稿子里通篇讲个人，没有用种族灭绝这个词。</p>
+<p>1946年2月27日，特雷布林卡的幸存者拉兹曼出庭作证。大约在这前后，一位叫帕特朗塔西的记者在法院外面低声喊劳特派特的名字，一连三个星期，因卡终于同舅舅接上了头。一大家人里活下来的只有她。</p>
+<p>4月18日弗兰克出庭。出乎同案被告意料，他说“就算再过一千年，德国的罪孽也难消。”戈林对此很不以为然。</p>
+<p>审判开场时，美国首席检察官杰克逊的发言定下了调子，强调战胜者让法律而非报复来处理战败者。同一座法庭里，还有许多旁观者把这些日子记了一辈子。庭长的女儿罗比·邓达斯七十多年后对作者回忆，弗兰克戴着墨镜，看上去微不足道，而那些从集中营带来的物证让她从此无法原谅德国人。</p>
+<p>这场审判对劳特派特和莱姆金是两种处境。劳特派特在英国团队内部有稳定的位置，意见能直接进入首席检察官的讲稿。莱姆金没有多少正式身份，只能写信、拜访、游说，盼着有人在庭上说出他造的那个词。</p>
+<p>6月25日出现了转机。英国检察官马克斯韦尔·法伊夫盘问被告诺伊拉特时，重新提起种族灭绝，这个几个月没人理会的词又回到了法庭记录里。</p>
+<h3 class="marker">判决</h3>
+<p>劳特派特给肖克罗斯起草结案陈词时已经知道家人的结局。稿子里专门写到弗兰克，说他那番认罪表态只是走投无路者的手段。肖克罗斯删掉了一些段落，自己加上了种族灭绝这个词，不过限定在战争期间。</p>
+<p>他在陈词里读了一段发生在杜布诺的屠杀见证。一个父亲在枪声中对小儿子说话，见证人回忆，“父亲指着天空，抚摸着他的头，似乎向他解释了些什么。”</p>
+<p>弗兰克在最后陈述里收回了千年之说，声称德国的罪孽已经完全消除。莱姆金这段时间从哥哥那里得知父母已经遇难。</p>
+<p>判决在9月30日和10月1日宣读。危害人类罪第一次在国际法庭上成立，但只追究1939年9月以后的行为。没有任何人以种族灭绝的罪名被定罪。弗兰克的战争罪和危害人类罪成立，判处绞刑，多纳迪厄一人主张无期徒刑。弗兰克说这是他应得的，自己也料到了。10月16日他被处决。</p>
+<p>莱姆金把判决那天称作自己最黑暗的一天。弗兰克的儿子尼克拉斯身上一直带着父亲遗体的照片，他对作者说“我每天都要看看它”。他说这是为了提醒自己，确认那个人已经死了。</p>
+<h3 class="marker">尾声</h3>
+<p>判决之后两个多月，1946年12月11日，联合国大会通过第95号和第96号决议，一个确认纽伦堡确立的原则，一个宣布种族灭绝是国际法上的罪行。1948年12月9日《防止及惩治灭绝种族罪公约》通过，第二天《世界人权宣言》通过。莱姆金和劳特派特的主张，在两天里先后落到了纸面上。</p>
+<p>劳特派特1955年当上国际法院法官，1960年去世。莱姆金1959年去世。半个世纪后国际刑事法院的规约在1998年订立，卢旺达问题法庭在阿卡耶苏案中作出首个灭绝种族罪的定罪。</p>
+<p>全书结束在若乌凯夫郊外的树林里。两个大沙坑积着水，长着芦苇，只有一块白石头作标记。莱昂的舅舅一家和劳特派特的亲人，同几千名邻居一起埋在下面。</p>
+<p>后来的几十年里，这两个罪名才真正运转起来。1998年英国逮捕智利前独裁者皮诺切特引出的案子，确认国家元首的身份不能当作挡箭牌。2010年苏丹总统巴希尔被国际刑事法院指控灭绝种族罪，2012年利比里亚前总统泰勒被判犯有危害人类罪。作者本人参与过其中一些案件，他说的历史同他的职业是连着的。</p>
+<p>追查过程中，他还去说服利韦夫市长纪念这两位法学家。书的末尾写到，市长答应指明位置就安排铭牌，大学的国际法系也新挂起了两人的肖像。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">作者要讲的是两种保护人的思路从何而来，又各自付出什么代价。</p>
+<h3 class="marker">观念从生活里长出来</h3>
+<p>桑兹把两个罪名放回提出者的经历里。劳特派特和莱姆金走过同样的街道，听过同一位老师讲课，经历过同一座城市的反复易手和暴力，却得出了不同的结论。</p>
+<p>劳特派特看到的是，只保护某些群体的条约会让别的人落空，会把人的命运绑在身份上。所以他要让每一个人不分归属都受国际法保护，国家对自己的国民也不能为所欲为。</p>
+<p>莱姆金看到的是，人被杀害往往正是因为属于某个群体。纳粹的法令一步一步摧毁的是整个民族的语言、财产、家庭和生命。法律如果不叫出这件事的名字，就抓不住它的要害。</p>
+<p>两种思路都要过强国这一关。早在1919年，英国就担心保护少数族裔的条约会让别的群体援例要求同样的权利。种族灭绝一词也有人反对，书中引的一篇报道说，反对者知道这个词同样能用到北美印第安人的遭遇上。法律观念要变成条文，免不了同大国的顾虑打交道。</p>
+<p>两位法学家又有相同的底线，主权不能成为屠杀本国人的许可证。这一点在1945年以前远非常识。</p>
+<h3 class="marker">作者的犹豫</h3>
+<p>作者没有宣布哪一方胜出。他对后来的发展有一层担心，灭绝种族罪渐渐被看成罪中之首，受害者会争着要求这个称号，只被认定为危害人类罪仿佛矮了一等。证明灭绝意图需要强调群体之间的敌对，审判本身可能让两个群体的界线更深。</p>
+<p>可他也承认莱姆金说中了一个事实，人的归属感很难抹掉。书里引了社会学家龚普洛维奇的话，“当一个人来到这个世界时，他就是群体的一员了。”作者自述在两种看法之间摇摆。</p>
+<p>换个角度看，这也是一本讲法律能做什么的书。法庭救不回已经死去的人，判决也有明显的缺口。可它第一次让掌权者为对待平民的方式站到被告席上，后来的每一个案子都从这里借到了依据。作者的态度克制，既不夸大纽伦堡的成就，也不因为它的局限而否定它。</p>
+<h3 class="marker">个人的部分同样重要</h3>
+<p>外祖父那条线看上去同法学无关，作用却很大。莱昂选择沉默，蒂尔尼小姐做了事从不声张，特拉维夫的一位老人赫塔·格鲁贝尔告诉作者，她并没有忘记，只是选择不去想。大的罪名背后是一个个具体的家庭，几十年以后仍然在承受。</p>
+<p>作者追到林中的沙坑时，前面讲过的所有条文都落到了地上。每一个遇难者是一个个人，合在一起又是一个群体。两位法学家争的东西，在那里同时成立。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">几处细节让抽象的法律忽然有了重量。</p>
+<h3 class="marker">维也纳西站的一次交接</h3>
+<p>一个信仰虔诚的英国女子，同这家人没有任何亲缘，坐火车进入纳粹控制下的维也纳，接走一个犹太婴儿。作者靠一张黄纸条查了两年，才知道她是谁。没有这趟旅行，就没有这本书的作者。同一趟行程里另一位母亲因为舍不得而改了主意，两相对照，让人看到当时的生死常常系于一个无法事先判断的决定。</p>
+<h3 class="marker">剑桥花园里的一个标题</h3>
+<p>危害人类罪进入国际法，经过的场景很平常。杰克逊到劳特派特家中做客，几方条文谈不拢，主人建议加个标题。此后这个名称进了宪章。几个月后一个分号改成逗号，又把它能管到的范围大大缩小。书把文字工作的分量写得很清楚，一个词和一个标点都决定着哪些死者能进入审判。</p>
+<h3 class="marker">同一间法庭里的三个人</h3>
+<p>劳特派特坐在离弗兰克很近的地方，为起诉写稿，还不知道自己的父母就死在这个人管辖的土地上。莱姆金不在现场的大部分时间里四处游说，想让自己的词进入判决。弗兰克一度说出千年罪孽的话，到最后又收了回去。三个人的处境交叠在一起，作者不用议论，读者自己就能感到其中的张力。</p>
+<h3 class="marker">两个纳粹高官的儿子</h3>
+<p>尼克拉斯记得父亲叫他陌生人，唯一亲密的记忆是父亲把剃须泡沫抹在他鼻子上。他写书公开清算父亲。另一位霍斯特·冯·韦希特尔的父亲做过加利西亚的长官，他坚持替父亲辩护，说“我必须找到积极的一面。”作者摆出一封1942年的信件，显示他父亲当时拒绝调回维也纳，是自己选择留下。两个儿子面对相近的出身，走向相反，书让他们各自说话。</p>
+<h3 class="marker">一个没能劝走父母的晚上</h3>
+<p>莱姆金1939年回家劝父母离开，劳特派特1935年劝来访的父母留在英国，两位老人都回去了。两位最懂得法律保护意味着什么的人，都没能让自己的父母避开危险。书把这两个场景分开讲，没有刻意对照，读到结案陈词和判决时，它们自然会浮上来。</p>
+<h3 class="marker">法庭外喊名字的人</h3>
+<p>帕特朗塔西一连三个星期在法院外面低声叫劳特派特，像是怕惊动谁。最后带来的消息是一个小女孩还活着。宏大的审判进行的同时，一个家庭靠这样微弱的办法重新接上了线。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一本把法律史写得能让外行一口气读下去的书，也有需要留神的地方。</p>
+<h3 class="marker">好在哪里</h3>
+<p>它最大的长处是把观念的来历讲实了。许多人知道种族灭绝这个词，很少想到它有一个具体的作者，曾经在黄稿纸上涂涂改改。作者用档案、照片、地图和访问一点点拼合，每个结论怎么得来，读者看得见。</p>
+<p>两条线的编排也有效果。家族秘密提供悬念，法学争论提供分量。读者为了知道丽塔为什么迟迟不走而往下翻，翻着翻着就读懂了两个罪名的差别。</p>
+<p>书的叙述方式也值得学。作者以律师的习惯处理材料，哪一条来自出生证，哪一条来自某人的回忆，哪一条只是他的推测，大多交代得清楚。遇到对不上的说法，比如莱姆金是否到过马德里，他照实写出查证结果，不替自己喜欢的人物圆场。</p>
+<h3 class="marker">要留神的地方</h3>
+<p>巧合是这本书的骨架，三个人都同一座城市相连，确实动人。但同城同校并不能证明两位法学家的观念主要由这座城塑造。劳特派特受凯尔森和英国学术环境的影响，莱姆金读各地法律的经历，分量可能更大。</p>
+<p>英文世界有书评指出，两位主角的思想形成写得偏薄，书中关于劳特派特为何看重个人的解释有推测成分。我读下来有同感。生平和经历讲得很细，学说本身的论证讲得少。想了解这两个罪名后来在判例中怎样界定，还需要另找国际法的专门著作。</p>
+<p>家族部分里有些问题最终没有答案。丽塔为什么没有同女儿一起走，她和林登费尔德究竟怎样，作者给出线索，停在证据到达的地方。这种克制是可取的。</p>
+<h3 class="marker">个体还是群体</h3>
+<p>我的看法偏向认为两种保护缺一不可。只讲个人，就解释不了屠杀为什么专挑某一群人，也无法对付摧毁语言和文化的系统做法。只讲群体，又可能把人固定在一个身份里，让审判变成两个阵营争胜负。作者把这个难题老老实实留给读者，比给一个漂亮的答案更有价值。</p>
+<p>这个问题今天仍然有现实分量。新闻里每当发生大规模暴行，争论常常集中在算不算种族灭绝上。读过这本书会明白，没有达到那个标准并不等于罪行较轻，危害人类罪本来就是同样严重的指控。</p>
+<p>书的后记提到，这部作品获得了2016年的贝利·吉福德奖。奖项之外，它让人记住一件朴素的事。今天写在公约里的词，最初是几个失去亲人的人坐在书桌前一个字一个字想出来的。</p>
+<p class="closing-quote">大的罪名来自一个个具体的人，追问家里不说的事，有时会走到很远的地方。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本解读依据菲利普·桑兹《东西街》中文版（吴筱筠译，后浪出版公司）全书写成，参考文献与注释部分只作查核之用。引号内文字照录中文版。</p><p>2. 书中若乌凯夫遇难人数有一处写作350，其余几处为3500，本文从后者。第四部分提到的书评意见来自英文网络书评，属评论者观点。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《东西街》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E4%B8%9C%E8%A5%BF%E8%A1%97#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
