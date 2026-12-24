@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>白银帝国 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E7%99%BD%E9%93%B6%E5%B8%9D%E5%9B%BD#catalogue" title="把《白银帝国》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">白银帝国</div><p class="cover-sub">一个产银很少的国家为什么守着白银几百年，纸币为什么一次次失败</p></div>
+<div class="cover-meta"><p><strong>著者</strong>徐瑾</p><p><strong>译本</strong>中国货币史读本（修订版）</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">这本书从宋代讲到民国，用白银做线索串起一部中国货币史。大致走向是纸币试验失败，白银胜出，靠海外输入维持了几百年，最后让位给法币，法币又毁于滥发。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　中国最早发明纸币，却因朝廷滥发而失败，民间转用白银。明代靠美洲和日本的白银繁荣，也因它受制于人。清代币制混乱，错过金本位。民国废两改元、发行法币，随后陷入恶性通胀。作者认为根子在权力不受约束。</p></div>
+<div class="primer"><p><strong>读法</strong>　先读绪论，它把全书结论讲完了；故事最好看的是宋元纸币和民国两章。朱嘉明的长序适合读完正文再看。</p></div>
+<table class="cast"><tr><td>概念</td><td>白话意思</td></tr><tr><td>称量货币</td><td>不按枚数用，每次要称重量、验成色的银子</td></tr><tr><td>虚银两</td><td>记账用的标准银单位，手里并没有这种实物</td></tr><tr><td>钱荒</td><td>市面上现钱不够用，物贱钱贵或交易受阻</td></tr><tr><td>银钱比价</td><td>一两银子能换多少铜钱</td></tr><tr><td>银本位与金本位</td><td>货币价值分别以白银或黄金为基准</td></tr><tr><td>原额财政</td><td>正税定额僵硬，不够的部分靠额外摊派补足</td></tr></table>
+<h3 class="marker">为什么偏偏是白银</h3>
+<p>绪论先抛出问题，“一个产银不多的国家，如何在近500年中维持银本位？答案在于海外白银。”明代每年官方银课折算下来，国内产银很有限，货币化需要的大量白银来自日本和美洲。</p>
+<p>绪论里有一段小掌故。银行家资耀华在日本读书时，听老师内藤湖南谈起中国货币的混乱，认为从这里能看出中国政治经济萎靡的缘由。作者接过这个线头，内藤提出过唐宋变革论，她的货币史也就从宋代讲起。</p>
+<p>第一章放到东西对照里看。欧洲很早铸造金银币，中世纪之后在金银复本位里挣扎。两种金属的官定比价总跟市场对不上，便宜的钱赶走贵的钱。英国靠牛顿一七一七年定的金价，阴差阳错走上金本位，各国后来跟进。</p>
+<p>牛顿做了二十八年伦敦铸币厂厂长。他在一七一七年给黄金定的价仍然偏高，白银继续流出英国，英国反倒全面转向黄金，一八一六年写进法律。一条后来被看作成功典范的路，起步时带着误差。</p>
+<p>中国早期以铜钱为主，白银多作赏赐和器物。唐以后用银渐多，宋代进入民间。作者顺带讨论货币起源，引人类学的看法，认为货币可能出自熟人之间的欠条，本质是信用。这个判断是后面所有故事的尺子。</p>
+<p>她举太平洋雅浦岛的石轮为例。岛民交易以后，大石头常常原地不动，大家只认它换了主人。弗里德曼和凯恩斯都谈过这个例子。钱可以不搬动、不称重，只要人人记得并且承认这笔账。</p>
+<h3 class="marker">宋元的纸币试验</h3>
+<p>纸币出在四川。当地用铁钱，买一匹绢要背很重的钱，十六户富商联合发行交子当凭证。朝廷接手以后定期发行、备有本钱，起初很受欢迎，有人加价收它。后来西北用兵，发行量失控，新旧兑换一再打折。</p>
+<p>宋代老是闹钱荒。经济越来越靠货币运转，王安石变法又推高了需求，铜却不够用，钱禁放开以后铜钱还大量流向国外。纸币是在缺钱的压力下长出来的，这也让朝廷更舍不得停印。</p>
+<p>南宋的会子有过好时光。宋孝宗时规定钱和纸币各半收支，控制数量，商人宁要会子。开禧北伐以后军费猛增，会子越印越多。末年贾似道推公田法，用贬值的会子和难以转手的凭证强买民田。</p>
+<p>作者拿威尼斯来对照。一二六二年前后，两边都缺军费。威尼斯议会以税收作抵押发行公债，付百分之五的利息；南宋继续印钞并向富户摊派。她认为金融上的分道在十三世纪已经开始。</p>
+<p>元朝把纸钞推到全国，马可·波罗惊叹大汗不费一钱就能买到珍宝。前期有准备金可兑换，后来收归京城、停止兑付，钞票崩溃，民间退回以物易物。金朝的交钞结局相似。白银在纸钞的废墟上抬头。</p>
+<h3 class="marker">明代禁银禁不住</h3>
+<p>朱元璋发行大明宝钞，不许兑换，禁止民间用金银。宝钞一开始就不受欢迎，到十五世纪初只剩面值的百分之三。官员的俸禄折成宝钞后大幅缩水，朝廷推行禁令的人自己就吃亏。</p>
+<p>低俸的后果不止于此。海瑞靠俸禄过活，为母亲祝寿买两斤肉都能成为新闻。多数官员另找财路，皇帝则忙着充实内库。作者由此说明，明代财政表面节俭，实际的负担藏在账外，没有人算得清。</p>
+<p>一四三六年放松银禁，一五六七年规定大额买卖银钱兼用，白银取得合法地位。张居正推行一条鞭法，赋役折银。到崇祯末年朝廷还想发钞筹饷，大臣问百姓再笨，谁肯拿一两银子换一张纸。</p>
+<p>海外白银这时大量涌入，经马尼拉、澳门和长崎。估算相差很大，作者取的大致共识是两亿两左右。她用《金瓶梅》说明银钱怎样改变了生活，西门庆一类商人冒出来，可是他们走不出清河县的官商圈子。</p>
+<p>作者拿这类商人同威尼斯、佛罗伦萨的金融家族比较。明代中国还在试纸币的时候，欧洲已经出现美第奇那样的银行家。中国商人挣到钱以后多半买地、捐官、结交权贵，很少把钱变成可以传下去的金融机构。</p>
+<p>银子的另一头在日本。丰臣秀吉时代以前，日本基本上用中国铜钱，靠进贡、贸易和劫掠取得。后来日本银矿产量猛增，拿白银换中国货物。同一股贸易把铜钱和白银对调了方向，两国的社会都因此改变。</p>
+<p>十七世纪三十年代，西班牙限制白银流出、日本关闭澳门贸易路线，加上小冰期和饥荒，银价飞涨，以铜钱过日子的穷人交不起税。作者认为白银是明亡的一根引线，更大的原因在政府体制。</p>
+<h3 class="marker">清代的混乱与鸦片</h3>
+<p>清代大数用银、小数用钱。麻烦在银子本身，各地成色和秤都不同，几百种标准并存。一笔税款从江苏解到甘肃，要在库平、漕平、上海银和铜钱之间换算九次，经手人层层得利。</p>
+<p>财政一面，定额税率看起来低，正税之外的摊派越加越多，作者用黄宗羲对历代并税改革的批评来解释。人口从一亿五千万涨到三亿多，人均产出几乎不动。帝国在鸦片战争以前已经很虚弱。</p>
+<p>日本学者岩井茂树把这种财政叫作原额财政。正额几十年不变，开支一涨，地方只好在正额之外另立名目；改革把名目并进正税，过些年新的名目又长出来。缺少约束的支出就在这两步之间打转。</p>
+<p>对外是朝贡体制。马戛尔尼来华要求通商，乾隆说天朝无所不有。英国大量买茶，只能付白银，后来用印度鸦片扭转逆差。道光年间银贵钱贱，一两银子从一千文涨到两千文以上。</p>
+<p>逆差扭转之前，白银流入曾带来长久的繁荣，作者借用今天的词称之为热钱。十三行的伍秉鉴据说在一八三四年身家达两千六百万银元。一八一六年阿美士德再次来华，仍卡在叩头礼仪上，无功而返。</p>
+<p>银子为什么少了，作者并列两种解释。一种归于鸦片外流，一种依据林满红，归于拉丁美洲独立战争前后全球白银减产。战后赔款又加重了紧缩，太平天国的动荡也与此相关。</p>
+<h3 class="marker">错过金本位</h3>
+<p>十九世纪后期主要国家改用金本位，银价下跌，中国还债要按金价折算，吃亏很大。甲午战后，日本用中国赔款做准备金，一八九七年实行金本位。</p>
+<p>清廷也讨论改革。美国人精琦一九〇四年提出金汇兑本位方案，建议由洋员掌管，张之洞强力反对，说中国民间实际用铜。一九一〇年公布的币制则例仍以银为本位。</p>
+<p>同一时期日本走了另一条路。首相松方正义从一八八一年起主导财政多年，先整顿纸币，再借甲午赔款转向金本位。作者认为日本的崛起靠的是制度变革，不能只用贵金属多寡或货币主权来解释。</p>
+<p>吃亏最直接的是汇率，当时叫磅亏。清朝收入以银计，外债常按英镑算，银价一跌，同样的债要用更多银子还。梁启超痛恨这件事，反复呼吁定币制。可是国内连银两和银元都没统一，改金本位缺少起点。</p>
+<p>外国银元这时已流通很久。墨西哥鹰洋成色稳定，比本国的碎银好用，钱庄还在上面打印记。作者认为洋钱流行是公平竞争的结果，责怪它损害货币主权，是拿今天的概念要求古人。</p>
+<p>外来的钱又带动了本土仿制，龙洋和后来的袁大头相继出现。一九一三年的国币条例规定银元重七钱二分、成色百分之八十九。袁大头分量足、做工好，作者认为它几乎是近代中国最成功的自制货币。</p>
+<h3 class="marker">民国的两次抵抗与收口</h3>
+<p>第五章从银行讲起。北洋时期政府弱，银行多。一九一六年国务院下令中国、交通两行停止兑现，张公权和宋汉章在上海拒不执行，靠股东、商界和外资银行支持挺过挤兑。</p>
+<p>晚清以来，外资银行在上海和香港势力很大，汇丰定外汇牌价，清政府的对外借款也多经它们之手。旧式的票号盛极一时后转型艰难，规模还比不上一家新成立的户部银行。华资新式银行就在这个缝隙里起步。</p>
+<p>一九三三年废两改元，统一用银元。次年美国通过白银收购法案抬高银价，中国白银大量外流，工厂和钱庄倒闭。一九三五年政府宣布法币改革，白银收归国有，发行权集中到中央、中国、交通三行。</p>
+<p>为此国民政府先给中国、交通两行强加官股，张公权被迫离开中国银行。抗战爆发后税源丢失，法币从稳定走向恶性通胀，一九四八年又以金圆券收缴民间金银外币。白银的故事到这里收场。</p>
+<p>美国抬价那一段尤其能看出受制于人。收购白银出于美国产银各州的政治压力，从业的人并不多。中国是银本位国家，银价被别人抬高，等于货币突然升值，物价下跌，银子装船出海。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">全书反复追问的是，什么样的钱能让人相信。作者的回答越讲越集中到一点上，信用背后要有能约束发钱者的制度。</p>
+<p>问题从货币是什么开始。绪论和第一章认为货币是一种大家接受的信用约定。既然如此，纸和金属都能当钱，差别在谁来担保、担保人能不能反悔。宋代的故事正好做第一次检验。</p>
+<p>交子和会子起初并不坏。有本钱、有期限、能交税，商人乐意用。作者特别强调这一点，是要排除一种解释，即中国人不懂纸币。宋人的货币理论在当时相当超前。坏掉的环节出在战时财政。</p>
+<p>纸币的好处也很实在。它省掉了运铁钱的苦，缓解钱荒，让大宗买卖做得起来。作者肯定这些，所以全书并不主张只有金属才可靠。她要追问的是，一样好工具为什么总在同一类时刻被用坏。</p>
+<p>第二次检验在元明。元初能兑换，后来不能兑；明朝从头就不能兑，还靠禁令强推。结果一次比一次糟。民间用脚投票回到银子上。在她看来，白银胜出的最大好处是朝廷印不出来。</p>
+<p>这里还有一层区分值得留意。价值稳定的钱和方便好用的钱，在历史上常常不是同一样。纸币方便，却靠人守信；碎银麻烦，却不靠谁。百姓愿意忍受称量、验色和折算的种种不便，这个代价本身就在说明不信任有多深。</p>
+<p>她在绪论里把这个结果叫作市场的选择。这里要留意选择是在什么条件下做的。百姓面前只有两样东西，一样随时可能变成废纸，一样笨重难称。挑后者是理性的自保，说明他们对前者已经彻底失望。</p>
+<p>于是白银的胜利带着两面。它保护百姓免受滥印之苦，她说白银具有“免于被权力轻易掠夺的货币本性”。同时它把货币供给交给了远方的矿山和别国的政策，国内谁也管不住多寡。</p>
+<p>第三次检验在晚明和晚清。白银多时市场活跃，白银少时税收和生计一起绷紧。美洲减产、日本断供、鸦片外流、美国抬价，每一次冲击都从外面来。守着银子躲开了印钞机，却躲不开别人的决定。</p>
+<p>丰裕时期的代价也藏得深。有了现成的硬通货，发展可兑换纸券和公债的压力变小了，朝廷照旧用定额加摊派过日子。白银让市场活起来，却没有逼着制度变好，冲击一到，老问题原样露出来。</p>
+<p>第四步她问为什么出路没有走成。出路本来是银行。有银行才能发可兑换的银行券，才能让储蓄变成资本，她写道“无银行，则无现代国家”。钱庄和票号技术上不差，规模和信用却离不开熟人关系和官府庇护。</p>
+<p>公债是同一道题的另一面。威尼斯向公民借钱要付息，还要让债券能转让，君主因此受债主牵制。中国王朝缺钱时多靠加税、摊派和发钞，出钱的人拿不到可以追索的凭据，也就长不出债券市场。</p>
+<p>银行又为什么长不大。作者的回答是产权没有保障。皇权可以给商人特权，也可以一夜收回。西门庆、沈万三和晚清盐商走的是同一条路。英国的不同在于议会管住了国王的钱袋。</p>
+<p>第五次检验是民国，时间最短，起落最急。银行终于成长起来，一九一六年还能抗命。法币统一了货币，本是很大的进步。可是发行权收归政府以后没有任何东西能拦住它，战争一来，纸币的老故事在二十年内重演一遍。</p>
+<p>全书结论因此落在政治上。她说“决定帝国命运成败的核心，仍旧是帝国制度的固有缺失。”白银是线索和症状。绪论里另一句话讲得更对称，白银赢了是政府的失败，白银输了也是。</p>
+<p>这样看，书名里的帝国二字并非点缀。货币问题同财政、产权、官僚和对外关系缠在一起，任何一项单独改良都走不远。清末讨论本位制的时候，国库缺钱、各省各铸、外债压顶，方案写得再周全也缺少落脚的地方。</p>
+<p>这里要分清作者明说的和可以读出来的。明说的是制度缺约束。读出来的还有一层，这只是一种读法，即她对今天的信用货币也不放心。写到量化宽松、货币超发和黄金热，她一面否定回到金本位，一面反复追问监管者由谁监管。</p>
+<p>读这本书时可以留意她对两样东西的区分。一样是钱的材料，金、银、纸都行。一样是管钱的规矩，谁能发、发多少、出事向谁追。她认为历史上的成败几乎都出在后一样，换材料只能暂时躲一躲。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处细读，一处是宋代纸币的起落，一处是清代一笔税款的旅行，一处是上海一家银行拒不停兑。三处分别对应信用怎样建立、怎样耗散、怎样守住。</p>
+<h3 class="marker">会子中半</h3>
+<p>南宋初年会子和铜钱待遇不同，官府规定缴税时九分现钱、一分会子，发钱时却尽量发会子。百姓看得很明白，拿到纸就赶紧花掉。后来朝廷改为钱和会子各占一半，纸币的地位才稳住。</p>
+<p>辛弃疾当时记下了变化。从前纳税要现钱多，官府支出给会子多，一贯会子在市面换不到七百文；改成收支各半以后，价钱回升。一个词人用几个数字，把政策和市价的关系讲清楚了。</p>
+<p>这一段妙在道理极朴素。发钱的人自己肯不肯收这种钱，决定了别人信不信。宋孝宗说为会子几乎十年睡不着，他明白多了就贱、少了就贵。</p>
+<p>孝宗这句感叹后面还有一层，他认为通行会子，数量少了值钱，多了就不值钱。也就是说，朝廷清楚价格同发行量的关系。后来的滥发很难归于无知，当事人知道后果，只是眼前的军费更急。</p>
+<p>然后北伐开始。发行从几百万贯涨到上亿贯，期限从几年拖到二十几年，末年两百贯会子买不到一双草鞋。当时人感叹“钱荒物贵，极于近岁，人情疑惑，市井萧条”。</p>
+<p>同一批官员、同一套技术，前后判若两人。区别在于军费压上来时，没有任何人有权说不。全书后面的故事大多是这个结构的重演，所以这一节值得细读。</p>
+<h3 class="marker">一笔税款的旅行</h3>
+<p>第四章引海关官员马士的记述。一笔税按库平银算出，缴时按当地银两收，解到上海折成漕平银，再折上海银，汇往甘肃又折回来，入库时再折一次，准备开支时还要换成铜钱。</p>
+<p>马士说经手人在九次兑换里每次至少捞到百分之零点五。向纳税人的勒索还没算在内。银子从江苏运到甘肃的过程中，每换一次单位就少一层，账面上却处处合规。</p>
+<p>经手的人并不需要违法。每一道折算都有现成的章程和惯例，差价藏在秤和成色里，纳税人很难算清，上司也懒得查。复杂本身就成了收入来源，谁想把标准统一，就是在动一大批人的饭碗。</p>
+<p>作者还把这件事接到财政上。正税看着很轻，百姓实际交出的远多于账面，多出来的部分进了各层经手人。朝廷收不够、民间交得重，两头吃亏。货币混乱和原额财政在这张税单上碰到了一起。</p>
+<p>这个例子让混乱这个词变得具体。读者先前可能以为成色和秤不一致只是麻烦，到这里才看到麻烦是有人靠它吃饭的。作者顺势指出，统一货币的改革一再受阻，原因正在这里。</p>
+<p>它还解释了洋钱为什么受欢迎。一枚鹰洋大小和成色固定，数个数就能用。美国旅行家在宜昌买布，用一块鹰洋结账还能找回铜钱。百姓挑好用的钱，没有人先问它上面是哪国的鸟。</p>
+<p>放到全书里看，这是白银胜出以后最尴尬的一面。它挡住了朝廷印钞，没有挡住官吏在换算里抽成。靠金属本身提供的信用很粗糙，制度缺的那部分照样有人钻。</p>
+<h3 class="marker">兑到最后一元</h3>
+<p>一九一六年五月，停兑令到了上海。张公权和分行经理宋汉章算了库存，决定不执行。为了不被撤职，他们安排股东在租界法院起诉自己，诉讼期间两人不能离任。</p>
+<p>他们复电北洋政府，愿“将库中现金兑至最后一元，始行停兑。”第二天银行门外挤了两千多人，手里多是一元、五元的钞票。星期六下午照常办公，星期天也开门，人数很快降下来。</p>
+<p>张公权事先做的法律安排同样关键。借租界法律，股东起诉在先，他和宋汉章就成了案中人，北洋政府想撤换也要顾忌租界的管辖。上海总商会在《申报》上表态，说这家分行准备金充足、照常兑现。原先观望的机构和个人跟着明确支持，一家银行的决定变成了许多人的利害。</p>
+<p>库存两百多万，几天兑出一百六十余万。汇丰等外资银行答应透支两百万元，这笔钱最后没有动用，消息传出挤兑就停了。整个过程像一场公开的信用实验，敞开兑付反而没有人来兑。</p>
+<p>这是全书少有的亮色。宋代缺的那个敢说不的角色，在这里出现了。作者同时把条件讲清楚，政府弱、租界保护、商股占多数、各方支持，缺一样都难。</p>
+<p>对照南宋能看得更清楚。会子持有人面对朝廷没有任何办法，贬值只能认。一九一六年的上海，股东可以起诉，外国银行可以透支，报纸可以传消息。信用靠一圈互相牵制的人撑着，库里的银子只是一部分。</p>
+<p>所以它也预告了结局。官股强行进入、张公权离任之后，银行失去了拒绝的能力。二十年后同一家银行成为法币发行行之一，纸币滥发时再没有人能贴出敞开兑付的告示。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一本读得动的货币史，主线清楚，故事多。它的结论有力，论证有几处偏松。</p>
+<p>最可取的是长时段的对照。宋元明的纸币、明清的白银、民国的法币放在一条线上，读者能看出同一个结构反复出现。和威尼斯公债、英格兰银行的比较，也让制度约束这几个字有了实物。</p>
+<p>另一处长处是耐心解释单位和换算。银两、银元、铜钱、纸钞在别的书里常常一带而过，这里让读者知道同一笔钱为什么会越换越少。财政史因此落到了具体的人身上，读起来不空。</p>
+<p>第一处存疑是白银与明亡。书里主要跟随艾维四的看法。这个问题学界长期有争论，万志英等学者认为明末白银需求取决于国内长期因素，进口短期波动解释力有限。艾维四后来撰文回应。读者宜把它当作一种有力的假说。</p>
+<p>第二处是东西对照的取样。作者常拿中国的失败对照英国的成功，法国的指券和约翰·劳的泡沫只轻轻带过。欧洲也有大量掠夺和崩溃，英国道路带着许多偶然，书里讲牛顿时自己也承认了这一点。</p>
+<p>第三处是结论容易一把钥匙开所有的锁。从交子到金圆券都归于权力缺乏约束，大方向说得通，具体到某一次崩溃，战争、矿产和国际价格各占多少，书里常常并列而不称量。</p>
+<p>书中说白银胜出是市场选择，又说它让中国受制于人、错过金本位。两句都成立，但市场选中的东西为什么长期成为包袱，作者主要归给政治，对转换本位所需的黄金储备和国际条件讲得偏少。</p>
+<p>编校上也要留神。史料和前人研究引得很密，有些段落前后重复，个别细节彼此对不上。例如正文说一六四〇年对伦敦铸币厂下手的是查理一世，附录大事记写成詹姆士一世。引用具体数字前最好另查。</p>
+<p>书里掌故很多，雅浦岛、牛顿、西门庆轮番出场，好处是不闷，代价是论证常被打断。读法上，绪论、第二章和第五章最值得读。第三章的白银数量之争可以只记结论。第四章头绪最多，鸦片、币制和日本几条线交错，分两次读比较轻松。</p>
+<p>适合想了解中国经济史又怕专著太硬的人，也适合做投资和关心货币政策的人当历史背景。想找严密计量或新史料的研究者，应当直接去读书末列出的彭信威、万志英和林满红。</p>
+<p>对今天的读者，一个实在的用处是看钱的时候多问两件事。发行它的人自己肯不肯按面值收回，出了问题有谁能拦住他。会子中半和上海分行的故事，回答的正是这两问。</p>
+<p>我的判断是，它值得推荐作为入门。主线可以记住，细节和因果强弱要留有余地。读完以后再看任何一种许诺稳定的货币方案，会先想想承诺靠什么兑现。</p>
+<p class="closing-quote">印得出来的钱，最难的是有人管住印它的手。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本篇依据该书电子版（含朱嘉明序、附录与后记，后记署二〇二三年修订）写成，数字与引语从该版。</p><p>2. 版本的出版社信息本篇未核到，故不标注。</p><p>3. 书中所引史料和他人研究本篇未逐条回查原文。</p><p>4. 第四部分提到的学界争议来自公开论文摘要，未通读原论文。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《白银帝国》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E7%99%BD%E9%93%B6%E5%B8%9D%E5%9B%BD#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
