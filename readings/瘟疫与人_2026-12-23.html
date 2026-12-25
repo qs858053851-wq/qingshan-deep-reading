@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>瘟疫与人 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E7%98%9F%E7%96%AB%E4%B8%8E%E4%BA%BA#catalogue" title="把《瘟疫与人》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">瘟疫与人</div><p class="cover-sub">把传染病请进世界史的一部书</p></div>
+<div class="cover-meta"><p><strong>著者</strong>威廉·H.麦克尼尔 著　余新忠 毕会成 译</p><p><strong>译本</strong>中信出版集团版（英文原版1976年）</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">全书只追一件事，人和病菌的关系怎样一次次被打破又重新稳住，每一次打破又怎样改写了帝国、宗教和人口。麦克尼尔从非洲雨林一直讲到二十世纪的疫苗和下水道。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　人夹在病菌和掠夺者之间求生。文明养出了只在稠密人群里流传的传染病，经历过的人群反倒拿到一件武器。蒙古商路和欧洲航海两次打通疾病圈，塑造了今天的世界。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合对世界史的大走向感兴趣的人；先读引言和第五章，看清问题和最有力的案例，再回头从第二章读起。</p></div>
+<table class="cast"><tr><td>概念</td><td>一句白话</td></tr><tr><td>微寄生</td><td>病毒、细菌、寄生虫从人体里取食</td></tr><tr><td>巨寄生</td><td>大型天敌从人身上取食，在文明社会主要是征服者和收税的人</td></tr><tr><td>儿童病</td><td>成年人大多得过、有免疫力，主要在新生的孩子里流传的传染病</td></tr><tr><td>疾病圈</td><td>共享一批传染病、彼此已经适应的一大片人口</td></tr></table>
+<h3 class="marker">一个解释不通的胜利</h3>
+<p>麦克尼尔写《西方的兴起》时读到一段老故事。科尔特斯带着不到六百人，征服了人口数以百万计的阿兹特克帝国。把西班牙人当神、马匹和火枪、联合当地部落，这些常见解释他觉得都撑不起这样的结果。</p>
+<p>一句不经意的记载点醒了他。阿兹特克人把西班牙人赶出墨西哥城的那个晚上，天花正在城里流行，带兵进攻的将领也病死了。追击因此停下，科尔特斯得以喘息。</p>
+<p>更深的打击在心理上。疫病只杀印第安人，西班牙人安然无事。双方当时都只能从神意去理解，上帝显然站在一边。旧的神祇、祭典和生活方式随之垮掉。</p>
+<p>西班牙人为什么早有免疫力，印第安人为什么没有自己的病去对付入侵者，顺着这两问，他走进了一块历史学家很少碰的地方。为了讲清它，他提出一对概念，病菌的寄生叫微寄生，人对人的掠取叫巨寄生，人的大半生命就夹在两者之间。</p>
+<p>他对巨寄生有具体的想象。早期的征服者学会了不把粮食抢光，留下的部分够农民熬到下一次收获。于是城市、神庙和王权可以靠一年年收取的余粮存在下去。农民得到的回报很少，主要是不必再遭受更凶狠的掠夺。</p>
+<h3 class="marker">文明怎样养出自己的病</h3>
+<p>故事从非洲开始。热带雨林和草原上的寄生物同人类一起进化，种类极多，人一多，感染就加重，人口又被压回去。走出热带的猎人进入寒冷干燥的地区，摆脱了许多热带病，人口和活动范围迅速扩大。</p>
+<p>他注意到非洲有一种限制别处少见。采采蝇传播的锥虫让人昏睡致死，野生的有蹄动物却安然无事，草原上的兽群因此长期保住。非洲是人类的老家，寄生物也在那里同人磨合最久，人很难简单地把环境改造成对自己有利的样子。</p>
+<p>大型猎物减少以后，人转向农耕和畜牧。食物链缩短，田里只剩几种作物，村庄里堆着粪便和脏水。灌溉农业又造出一种像雨林的环境，血吸虫病一类的感染让农民常年虚弱。</p>
+<p>人为了适应这些麻烦，也摸索出规矩。禁吃猪肉、隔离麻风病人一类的习俗，可能有减少感染的作用。可只要病原体还看不见，应对就主要靠碰运气，有的朝圣和沐浴反而帮着传播霍乱。</p>
+<p>麻疹、天花、流感这类病很晚才出现，多半来自家畜，比如麻疹同牛瘟、犬瘟相近，天花同牛痘相连。它们靠人直接传给人，得过的人终身或长期免疫，于是需要大量不断出生的新人才能延续。</p>
+<p>现代研究发现，麻疹要在一个群体里长期存在，需要大约五十万人口。麦克尼尔指出，古代苏美尔各城的总人口估计恰好是这个数。文明病和城市是一起长出来的。</p>
+<p>这些病给城市添了沉重的死亡，城市要靠农村移民补充人口。可它们也给了文明社会一样东西。同外面的小部落接触时，对城里孩子只是一场病的感染，会把部落里的老少一起放倒。</p>
+<p>打个比方，一个城市的居民人人小时候出过麻疹，成年后带着病原接触山里的村落。村里从没人得过，青壮年同时病倒，没人做饭、收庄稼、照料孩子。死亡远多于病本身的毒性所能解释的数目。</p>
+<p>幸存者士气瓦解，容易被吸收进文明社会。麦克尼尔把这个过程比作消化，战争像咀嚼，疾病像胃里的分解。帝国的扩张靠军队，也靠这件看不见的武器。</p>
+<h3 class="marker">四个疾病圈碰到一起</h3>
+<p>到公元纪年前后，中国、印度、中东和地中海各自形成了一批自己适应的传染病。彼此隔着沙漠、高山和大海，偶有越界，很难长久。</p>
+<p>地中海是一个特别的例子。葡萄和橄榄换粮食的海上贸易养活了众多自治城市，气候又偏干，传染负担相对轻。希波克拉底的著作里认得出疟疾一类的病，却看不到天花和麻疹。公元前430年突然袭击雅典的那场瘟疫，来去都很突然。</p>
+<p>在中国内部，他用同样的办法解释一个旧问题。长江流域雨水足、土地肥，移民南下却慢了好几百年。他认为北方来的人正走进疟疾、血吸虫病和登革热更重的地带。印度的种姓规矩里，也留着对传染的恐惧。</p>
+<p>公元元年以后，丝绸之路的商队和印度洋的季风航船常年往返，货物走到哪里，病也走到哪里。吃亏最大的是原来传染病较少的两头，欧洲和中国。</p>
+<p>公元165年起，一场可能是天花的瘟疫在罗马帝国流行了至少十五年，受感染地区的人口死去四分之一到三分之一。251年又来一轮。人口和税源减少，军饷发不出，士兵转头抢掠，帝国进入恶性循环。</p>
+<p>中国史书里，161到162年和310到312年也出现大规模死亡。后一次的记载说西北一些地方百人中只活下一两个。同一时期，汉朝崩溃，北方分裂混战。他承认史料粗疏，仍认为有新病侵入。</p>
+<p>542年查士丁尼时代的鼠疫沿海路进入地中海，此后断续流行两百多年。他认为这削弱了拜占庭收复西方的努力，也帮助解释了阿拉伯人为什么能迅速扩张。</p>
+<p>宗教也在这里接上。基督教要求照料病人，仅仅送水送饭就能救活不少人，又能给突然的死亡一个意义。佛教在汉末以后的中国兴起，处境相似。疫病没有造出这两种信仰，却让它们的吸引力大增。</p>
+<p>日本是另一个样本。岛国长期人口不够稠密，天花、麻疹一类的病留不住，每隔一代从大陆传来一次，专杀没经历过的人。直到十三世纪前后，它们才变成儿童病，日本随后的人口和扩张都活跃起来。</p>
+<p>几百年后，新病渐渐变成常见的儿童病。中国和西北欧的人口在十世纪前后重新快速增长，旧大陆换上了一套新的平衡。</p>
+<h3 class="marker">蒙古马队带出的黑死病</h3>
+<p>十三世纪，蒙古帝国把亚欧大陆连成一片，信使、商队和军队往来不绝。麦克尼尔提出一个假说。蒙古骑兵1252年深入云南和缅甸，那一带的野生啮齿动物早就带着鼠疫杆菌，马队把它带回了大草原。</p>
+<p>杆菌在草原鼠类的洞穴里安下家，又沿商队旅舍向西传。1346年，一支蒙古军队围攻克里米亚的加法城时暴发瘟疫，病菌随船进入地中海，再到整个欧洲。</p>
+<p>鼠疫靠老鼠身上的跳蚤传给人，严重时还能靠飞沫人传人。船运让黑鼠走遍欧洲港口，西北欧当时人口已经很挤，气候转坏，粮食紧张，为它铺好了场地。</p>
+<p>1346到1350年间，欧洲大约死了三分之一的人口。此后鼠疫一再回来，英国人口一直降到十五世纪中叶。中国在1200到1393年间人口减半，他认为单用蒙古人的残暴解释不了。</p>
+<p>后果伸向四面八方。成群的鞭笞者游行，犹太人遭到攻击，许多人东迁波兰。反教士的情绪高涨。意大利城市设检疫、管粮食、办丧葬，行政能力反倒练出来了。草原上的游牧社会人口大损，从此由南下转为守势。</p>
+<p>人们也在学着应对。四十天的隔离期逐渐成为惯例，拉古萨在1465年、威尼斯在1485年把它定为制度。1665年伦敦大鼠疫以后，鼠疫退出西北欧。他认为砖瓦屋顶替代茅草、居住方式改变，可能比官方措施起的作用更大。</p>
+<p>欧洲的麻风病院同时空了下来。他猜测有两个原因，肺结核的竞争，以及人少了以后羊毛衣物变多，靠皮肤接触传播的病难以为继。他把这些明确当作假说。</p>
+<h3 class="marker">大洋打通以后</h3>
+<p>第五章回到开头的谜。新大陆原来的传染病很少，缺少成群的驯养动物是一个重要原因，羊驼的野生群体太小，养不出能传给人的群居病。墨西哥和秘鲁人口稠密，偏偏对旧大陆的病毫无防备。</p>
+<p>天花1520年在墨西哥流行，几年后传进印加帝国，国王和指定的继承人相继死去，皮萨罗到时正逢内战。随后是麻疹、可能是斑疹伤寒的瘟疫和流感。</p>
+<p>他反复强调，暴力再残忍，也解释不了这样的数目。西班牙人需要纳税人和劳工，没有理由让他们大批死去。一个叫卡亚普的南美部落提供了现代样本，1903年有六千到八千人，1927年只剩二十七人。</p>
+<p>他采用当时较新的估算，征服前夕美洲约有一亿人。墨西哥中部在1568年只剩三百万，约为登陆时的十分之一，1620年又降到一百六十万。热带低地还添上了随奴隶船来的疟疾和黄热病。</p>
+<p>对欧洲人和其他旧大陆居民，航海带来的结果相反。各港口的病越来越相同，越来越多的病变成儿童病，成年人成批暴死的情形减少。人口增长由此起步，欧洲人有了可以输出的人手。</p>
+<p>欧洲自己在这一时期也冒出新病，梅毒、斑疹伤寒和昙花一现的英国汗热症都随战争和航行引人注目。它们引起巨大恐慌，对总人口的影响却有限。中国史书记下的疫病次数在十六世纪明显增多，他认为也同远洋接触有关。</p>
+<p>美洲的玉米、马铃薯、甘薯传遍旧大陆，大炮让少数大帝国能维持长久的和平。他认为疫病模式、新作物和火器三样合起来，打开了近代的人口增长。</p>
+<h3 class="marker">从接种到下水道</h3>
+<p>第六章讲医学怎样第一次真正改变人口。1721年天花接种由土耳其传到英国，先在农村和小城市推开，因为那里天花仍在杀成年人。1798年琴纳的牛痘接种法问世，几年内传遍世界。</p>
+<p>在此之前，医生对人口几乎没有影响，有些疗法还添害。欧洲的长处在于肯试验、有医院可以反复观察。中国、印度早有的民间接种做法，到欧洲才被统计、改进和大规模推广。</p>
+<p>十九世纪，轮船把霍乱从孟加拉带到全球。死亡来得快、样子可怕，逼出了公共卫生。斯诺追踪到污染的水源，英国建起供水和排污系统。1892年汉堡霍乱流行，只隔一条街、有滤水厂的阿尔托那安然无事。</p>
+<p>到1900年，城市人口第一次可以不靠农村移民而自我维持。以后是细菌学、疫苗、军队医疗、杀虫剂和世界卫生组织。传染病在许多地方退到了边缘。</p>
+<p>他没有就此宣布胜利。过分清洁让脊髓灰质炎在讲卫生的人群里变重，流感病毒不断变异，抗药的蚊子出现了，新的病原体随时可能冒出来。</p>
+<p>书末附了一份中国疫情年表，由约瑟夫·查从史书里辑出，从公元前243年排到1911年。麦克尼尔不懂汉语，他在中文版前言里希望中国读者做得比他细。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书追问的是，人类历史里那只看不见的手，究竟起了多大作用。麦克尼尔的回答分几层递进，从一对概念开始，到一种对进步的冷静看法结束。</p>
+<p>他先把人放回食物链。人吃别的生物，也被别的生物吃。狮子和狼早已不足为惧，剩下的两类食客一小一大，小的是病菌，大的是同类。</p>
+<p>这个视角改变了历史的主角。王朝、战争和制度写的是巨寄生一头，另一头在同一批人体内进行，几乎不留文字。农民为什么有时交得起粮、有时成批逃亡死亡，只看上面那一层解释不全。</p>
+<p>这两类寄生者守着同一条规矩，吃得太狠，宿主死了，自己也断粮。病菌和人会在几代人之间磨到彼此能活下去。征服者也一样，只拿走一部分收成，农民才能年年种下去。</p>
+<p>他把这个类比推得很远。农民交出的余粮好比抵抗掠夺的抗体，书里说，<span class="anchor">成功的政府可以使纳税人对灾难性的掠夺和外敌入侵产生免疫力</span>。收税的政府像一场轻微的慢性病，替人挡住更凶的急症。</p>
+<p>均衡一旦达成，并不意味着舒服。农民可能常年带着血吸虫下田，同时常年向两级主人交租。稳定只表示宿主还活得下去，寄生者还吃得到。书里对“平衡”这个词不带赞美。</p>
+<p>两种寄生又分同一份能量。农民身上的病菌吃得多，能交给君主的就少。他用这个道理解释印度，湿热环境里的感染让农民虚弱，国家常常脆弱短命，出世的宗教也有了土壤。</p>
+<p>第二层意思是，经历过疾病的人群反而更强。这听起来别扭，书里用几千年的事例证明它。一个社会病得越多，这些病越早变成儿童病，对成年人的杀伤越小，对没见过它们的邻居却越危险。</p>
+<p>所以文明的扩张有一部分靠生物优势。古代部落被城市消化，十六世纪的美洲崩溃，近代欧洲人占据大片土地，是同一个机制在不同尺度上重演。他写道，<span class="anchor">细菌的作用与技术同等重要</span>。</p>
+<p>反方向的例子同样重要。热带病会挡住温带来的军队和移民，印度南部的森林居民、非洲的许多社会，因此长期没有被完全吞没。生物优势跟着气候走，并不总站在所谓先进的一方。</p>
+<p>这样看，文化优越、神意眷顾一类的旧解释就要打折扣。当事人以为自己胜在信仰和制度，背后有一大块来自童年得过的病。这是一种读法，书里没有用嘲讽的口气说，可案例反复指向它。</p>
+<p>第三层意思关于交通。每一次远距离往来的大改变，都会扰动旧平衡。丝绸之路和季风航船是一次，蒙古马队是一次，远洋帆船是一次，汽船和铁路又是一次。</p>
+<p>扰动先带来灾难，之后渐渐均质化，病变得温和常见。麦克尼尔看到的长程趋势，是疾病圈越来越大、越来越统一。代价集中压在那些最后被卷进来的人身上。</p>
+<p>他估计人和一种剧烈的新病达成和解，大约要一百二十到一百五十年。欧洲在黑死病后花了一百年以上恢复，美洲印第安人付出了更漫长更惨重的代价。时间尺度比一个人的一生长，当事人看不到尽头。</p>
+<p>第四层意思针对他的同行。历史学家喜欢有因有果、可以解释的过程，瘟疫突然降临，打乱所有计划，于是常被写成插曲。史学家自己又带着现代人的免疫力，容易觉得古书里的死亡数字夸大了。</p>
+<p>他用一句话说清病菌眼里的人，“从别的生物体的角度看来，人类颇像一种急性传染病”。人不断开拓新资源，把别的生物压下去，对整个生态来说也是来得太猛的入侵者。瘟疫同人口扩张是一件事的两面。</p>
+<p>第五层意思指向今天。医学改变了人和病菌的关系，没有让人退出生态位置。每消灭一种压力，别处就绷紧一点，人口、粮食、新的病原体都在排队。他把近几百年看成一场尚未停下的大动荡。</p>
+<p>这里能看出他的气质。他写于1970年代，天花即将被消灭，医学信心很高。他承认成就巨大，仍提醒技术和病原体的竞赛不会有一边倒的结局。后来艾滋病出现，让这本书的读者一下多了起来。</p>
+<p>把几层意思合起来，他给出的历史图景里没有哪一方能永远占先。今天的优势往往来自昨天的苦难，今天的安全又可能养出明天的易感人群。过分清洁带来的脊髓灰质炎是一个小小的缩影。这是一种读法，依据是书里反复出现的这类转折。</p>
+<p>全书末尾的判断很克制，<span class="anchor">人类面对疫病的脆弱，则是不可改变的</span>。技术和组织会变，这一条在他看来会一直留在历史的基本参数里。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处最能看出他怎么想问题，一处解释中国人为什么迟迟不南下，一处把鼠疫的源头推到蒙古马队，一处停在一场没谈完的宗教会谈上。</p>
+<h3 class="marker">看不见的阶梯</h3>
+<p>汉代的中国北方人口稠密，长江以南气候温润、长江不像黄河那样悬在地面之上，朝廷也管得到。照常理，移民应当蜂拥南下。实际上南方要过几百年才填满。</p>
+<p>他把答案放在史料里看不清、肉眼也看不见的地方。书里写道，“拓荒的中国人在向南移入更肥沃的农业地区的同时，也正在攀爬异常陡峻的疫病阶梯”。往南走一步，气候更湿热，寄生物更多。</p>
+<p>旁证是司马迁的一句话，“江南地卑湿，人早夭”。再加上汉代古尸里的血吸虫病、南方官员的高死亡率、今天疟疾和登革热的分布界线。没有一条能单独定案，合起来指向同一边。</p>
+<p>他把南方想象成一道斜坡。北方农民带着适应了干冷环境的身体往下走，病倒、死亡，剩下的人生育不足以填补，要靠后来者一批批补上。几百年后，幸存者的后代才在水田地带扎下根。</p>
+<p>他同时算巨寄生的账。黄河流域的农民学会种稻治水，政治统一和收税办法也要几百年才稳下来。等北方的秩序站稳，南下的障碍主要就剩疾病。</p>
+<p>欧洲人北上时走的是相反的方向，越走越冷，感染机会越少。同样叫开发边疆，一边顺坡，一边爬坡。一个原本归给性格或制度的差别，换了一种解释。</p>
+<p>这段也露出他的弱处。整个论证靠推断，他自己承认这些说法是抽象的推断，指望不上从古书里认出病原体。读者该把它当一个有力的假说。</p>
+<h3 class="marker">从土拨鼠推回蒙古人</h3>
+<p>第四章的写法像破案。他先放下十三世纪，讲一件现代医生亲眼看见的事。1910年前后，关内移民涌进东北捕土拨鼠卖皮毛，鼠疫随之暴发，沿新修的铁路扩散。</p>
+<p>当地牧民本来有一套规矩，土拨鼠只能射，不能下套，行动迟缓的不碰，鼠群显出病态就拆帐篷走人。新来的人不知道，照捕不误。那套被看作迷信的做法，原来是一道有效的防线。</p>
+<p>有了这个样本，他回头看1252年。蒙古骑兵进入云南缅甸，也是不懂当地忌讳的外来者，他们的鞍袋能捎走老鼠和跳蚤。书里下了判断，“才第一次将鼠疫杆菌传给了亚欧大草原的啮齿动物”。</p>
+<p>现代样本还告诉他两件事。鼠疫能靠交通工具跳过旧的地理屏障，汽船如此，快马也可能如此。新地区只要有合适的穴居鼠类，杆菌就能长期住下，1900年后北美西部正是这样变成了疫源地。</p>
+<p>他马上给假说找麻烦。中国文献在1331年以前看不出异常，若草原在1250年代就染上，中国不该这么久没事，马可·波罗看到的繁华也难解释。他把扩散的时间往后放，承认重构整个过程似乎不可能。</p>
+<p>这就是他的基本手法。用观察得清的现代事件做模型，推到史料稀薄的古代，再看哪些事实对得上、哪些对不上。长处是敢回答别人不敢问的问题，风险是模型本身可能推错地方。</p>
+<h3 class="marker">一场没谈完的会</h3>
+<p>1529年，路德和瑞士的改革者茨温利在马尔堡会面，商量圣餐怎么理解。一种叫英国汗热症的急病在当地出现，两人匆匆离开，会谈破裂。此后两条改革路线分道扬镳。</p>
+<p>他很清楚这件事逗人联想，却不肯据此宣布一场病决定了新教的命运。多谈几天能否达成一致，没人知道。他说这类偶然后果再大，也显得琐碎，难以赋予重大意义。</p>
+<p>他把这归到启蒙时代的脾气，人们倾向于排除解释不了的东西。没有道理的病和神意一样让现代史家尴尬，于是干脆不提。开头科尔特斯那一幕之所以长期被忽略，也出在这里。</p>
+<p>他真正要指出的是史学的习惯。历史学家面对这种不可预料的打断很不自在，宁愿去谈长时段的人口统计。书里有一句尖锐的话，“唯其如此，才不致毁掉他们能让人类经历自圆其说的解释体系”。</p>
+<p>放回全书看，这里划出了他的边界。单个偶然他不夸大，成批发生、改变人口结构的传染病他绝不放过。整部书处理的是后一种。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一部靠大胆推断开路的书。它提出的问题站住了，个别答案已经被后来的研究改写。</p>
+<p>最有说服力的是美洲。儿童病、免疫差异、群居家畜的缺乏，几个环节扣得很紧，能同时解释军事溃败和信仰崩塌。读过这一章，很难再把西班牙人的胜利只归给钢铁和马匹。</p>
+<p>微寄生和巨寄生这对概念很好用，用来想税收、帝国和瘟疫怎样互相牵动，一下就通。要警惕的是类比推得太顺。政府像抗体是一个启发，不能当证据，掠夺和收税背后有人的选择，病菌没有。</p>
+<p>另一处值得肯定的是写法上的诚实。关键推断他多半标明是假说，说明缺什么证据，请懂中文、阿拉伯文和梵文的人去查。后来的研究能够推翻他，也正因为他把话说得够清楚。</p>
+<p>黑死病的路线需要更新。2022年《自然》发表的古DNA研究，在今吉尔吉斯斯坦伊塞克湖附近1338至1339年的墓葬里检出鼠疫杆菌，认为源头在中亚。麦克尼尔当年恰好提过这批墓葬，他设想的云南与中国路线则受到很大冲击。</p>
+<p>梅毒一节也要留神。他倾向于旧大陆本有类似的螺旋体，只是换了传播方式。2024年底《自然》发表的古基因组研究，支持这一类病原起源于美洲。此事还会有讨论，但天平已经偏向哥伦布带回一说。</p>
+<p>美洲人口一亿属于偏高的估计。2019年一项汇总研究给出的中位数约六千万。总数下调不影响灾难的性质，墨西哥中部的急剧减员仍有大量史料支撑。</p>
+<p>中国部分最薄。中译本的译者注指出了几处问题，比如被他当作鼠疫最早记录的几段医书文字，细读很可能说的是别的病。用史书里“大疫”的次数和死亡比例推人口，也要打很大折扣。</p>
+<p>书里几乎只看人口和平衡，个人的反应、地方的差异常常一笔带过。印度、中东和非洲的篇幅少，他自己一再说那里缺研究。读者不宜把沉默当成无事发生。</p>
+<p>这本书适合愿意换一个角度看世界史的人，想要确切病名和准确数字的人会不耐烦。中文本先读引言、第二章、第五章，有余力再看第四章的推理。第六章的医学史别处讲得更细。</p>
+<p>它今天仍然回答得了一个问题，为什么交通一变，疾病版图就跟着变。它回答不了下一场从哪里来。读完值得带走的习惯，是看任何一段兴衰时多问一句，那些人当时在生什么病。</p>
+<p class="closing-quote">病菌比人类古老，也会陪人类走到底。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 书中情节、数字和引语依据中信出版集团余新忠、毕会成中译本的电子文本，书末中国疫情年表只作简要交代。</p><p>2. 2022年与2024年古DNA研究、2019年美洲人口估算来自公开学术资料，非本书内容。</p><p>3. 书中多处因果属麦克尼尔本人的推测，第二、四部分的归纳与评价是解读者的判断。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《瘟疫与人》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E7%98%9F%E7%96%AB%E4%B8%8E%E4%BA%BA#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
