@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>大衰退 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%A4%A7%E8%A1%B0%E9%80%80#catalogue" title="把《大衰退》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">大衰退</div><p class="cover-sub">利率降到零，企业为什么还在埋头还债</p></div>
+<div class="cover-meta"><p><strong>著者</strong>辜朝明 著　喻海翔 译</p><p><strong>译本</strong>东方出版社 2016年11月，含2009年增补的第八章</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">作者是野村综合研究所的经济学家。全书要解释一件怪事：日本把利率降到接近零，企业不但不借钱，还年复一年地还钱。他顺着这条线索重查了美国大萧条，又推到德国、美国次贷危机和整个宏观经济学。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　资产泡沫破灭后，许多企业资不抵债却仍在赚钱，于是一齐还债。借钱的人消失，降息和印钞失效，只能由政府把闲置的储蓄借来花掉。日本、大萧条、次贷危机，他认为是同一种病。</p></div>
+<div class="primer"><p><strong>读法</strong>　关心日本的人从第一、二章读起，想看理论主张先读第五章，第三章的大萧条最费力也最见功夫。</p></div>
+<table class="cast"><tr><td>概念</td><td>一句白话</td></tr><tr><td>资产负债表衰退</td><td>大家都忙着还债，经济因此缩水</td></tr><tr><td>负债最小化</td><td>企业把还清债务放在赚钱扩张前面</td></tr><tr><td>合成谬误</td><td>每个人做得对，合在一起却害了所有人</td></tr><tr><td>阴阳周期</td><td>缺借款人的阴态和缺钱的阳态轮流出现</td></tr></table>
+<h3 class="marker">零利率下没人借钱</h3>
+<p>一九九〇年日本泡沫破灭。商业地产价格跌掉百分之八十七，高尔夫球会员权跌掉百分之九十五，股票跌掉一半以上。作者估算，蒸发的财富约一千五百万亿日元，相当于日本三年的国内生产总值。大萧条中的美国损失的大约是一年。</p>
+<p>流行的解释有两类。一类说日本结构僵化，他反驳说日本没有频繁罢工，利率很低，贸易顺差巨大，毛病出在需求不足。另一类说银行不肯放贷。他拿一九九一到一九九三年的美国作对照，真有信贷紧缩时，企业会改发债券，外资银行会趁机进场，贷款利率会上升。日本的情形正好相反。</p>
+<p>答案在企业账上。买地买股借的钱还在，资产却只剩零头，账面上已经资不抵债。可是产品照样卖得出去，现金照样流进来。经营者最稳妥的做法是不声张，拿利润慢慢还债。利润最大化就此变成了负债最小化。</p>
+<p>企业部门一九九〇年还从外部借入相当于国内生产总值百分之九的资金，到二〇〇三年倒过来偿还了相当于百分之九的债务。一进一出，需求少掉了接近两成。这笔钱原本要变成厂房、设备和订单。</p>
+<p>一家企业这样做是美德。所有企业一起做，麻烦就来了。书里的例子很简单：某人收入一千日元，花掉九百，存下一百；如果这一百没人借走，下一个人的收入就只有九百，再下一个是八百一十，然后是七百二十九。经济就这样一圈圈缩下去。</p>
+<p>按常理，钱没人借，利率下跌，总会有人动心。可在负债过重的企业眼里，利率降到零也不是借钱的理由。书里说，零利率下仍有大量企业还债，这种情形在经济学教科书里找不到位置。</p>
+<h3 class="marker">靠政府撑住，又两次跌倒</h3>
+<p>日本没有陷入大萧条，国内生产总值始终高于泡沫顶峰。作者说功劳在政府：它把没人借的储蓄借来花掉，堵住了缺口。他把这叫作<span class="anchor">人类历史上最成功的经济政策之一</span>。同期日本银行把基础货币扩大到原来的三倍，私营部门的信贷却从一百降到九十五，货币供应靠政府借钱才没有缩小。</p>
+<p>家庭储蓄下降也帮了一点忙，收入减少的人只好少存钱维持生活。但主力仍是财政。外界常嘲笑日本花了一百四十万亿日元修路架桥，经济却没有起色。他回答，该比较的是不花这笔钱会怎样，没起色本身就是挡住了崩塌的结果。</p>
+<p>撑住经济的政策两次被撤。一九九七年桥本政府为削减十五万亿日元赤字，上调消费税、压缩支出，结果经济连续五个季度萎缩，税收下降，赤字反而从二十二万亿扩大到三十八万亿。二〇〇一年小泉政府给国债发行设三十万亿日元上限，重蹈覆辙，两年后只好放弃。</p>
+<p>到二〇〇五年，日本企业终于停止净还债。偿债多年留下的厌恶仍在，作者称之为<span class="anchor">债务抵触综合征</span>。他因此提醒，税收回升和财政整顿不能跑在私营部门借钱的前面。</p>
+<p>复苏不能全记在改革名下。企业把账清完，加上对中国和东南亚的出口兴旺，才是主因。到这时，企业借款占国内生产总值的比例从泡沫顶峰的百分之八十五降到百分之五十二，是一九五六年以来的最低点。</p>
+<h3 class="marker">重审大萧条</h3>
+<p>主流看法认为，大萧条是美联储没有注入足够货币造成的。弗里德曼和施瓦茨指出，一九二九到一九三三年美国存款锐减，原因是银行倒闭和挤兑。作者用同一批数据算账：存款减少了一百七十七亿美元，倒闭造成的损失约十四亿，公众囤积的现金约十二亿，两项只占百分之十五。</p>
+<p>放贷一侧也一样。全美工业会议一九三二年调查了三千四百多家制造企业，和银行打交道遇到困难的只占百分之十三点六。银行向美联储的借款也大幅减少。作者的结论是，钱少了，主要因为企业和个人在拿存款还债。</p>
+<p>他承认银行挤兑很可怕，也承认美联储有过失误。他不同意的是主次。把一场需求崩塌记到放贷方头上，会让后人以为只要央行够果断，大萧条就不会发生，日本和后来的美国正是照着这个信念行事的。</p>
+<p>那么一九三三年以后的复苏靠什么？银行对私营部门的贷款继续下降，增加的是对政府的贷款。到一九三六年政府支出比一九三三年多了一倍以上，国民生产总值增长百分之四十八。一九三七年罗斯福收缩开支，工业生产下滑三分之一，股价几乎腰斩。</p>
+<p>对照组是德国。一九三三到一九三八年，德国持续扩大财政支出，失业率从百分之二十六点三降到百分之二点一。书里据此叹息，民主国家迟迟下不了决心，独裁者却先用上了办法，后果由全世界承担。</p>
+<h3 class="marker">央行的工具为什么使不上劲</h3>
+<p>第四章逐个检查非常手段。通胀目标制指望企业相信物价会涨，可忙着修账本的企业不为所动。央行买股票、买资产，投资者受过泡沫的教训，只认资产能产生多少现金流。撒钱更危险，公众一旦不信任货币，商店会拒收。</p>
+<p>他回忆和克鲁格曼的一次对谈。对方提议日本制造百分之两百到三百的通胀来解决债务，他吃惊得合不拢嘴。当时日本的国内生产总值还维持在泡沫时期之上，拿这个局面去换养老金和存款归零，他认为账不能这样算。</p>
+<p>汇率也帮不了顺差大国。一九九九年日本想让日元贬值，美国财政部长萨默斯公开反对，日元反而升到一百日元兑一美元附近。银行问题同样解释不了衰退。调查显示，除了一九九七到一九九八年等少数时期，日本企业普遍认为银行愿意放贷。</p>
+<p>有两个人不信没有需求，各办了一家专门放款的银行，一位是东京都知事石原慎太郎推动的，一位来自金融大臣竹中平藏的幕僚。两家都经营不善，东京那家亏掉了八成资本。作者把它们看作难得的对照实验：缺的是借款人。</p>
+<p>他承认国债庞大令人担心。他的回答是，要看留给下一代的整个经济是否健全。英国一九四五年的国债相当于国内生产总值的两倍半，钱用来打败了希特勒。</p>
+<h3 class="marker">阴阳周期和那只圣杯</h3>
+<p>第五章把经验拼成一个循环。经济过热催生泡沫，泡沫破灭后企业还债，货币政策失灵，财政顶上；账清完了，借钱的胆量慢慢回来，货币政策重新有效，小政府受欢迎，过度自信又催生下一个泡沫。走完一圈大约要两代人。</p>
+<p>缺借款人的阶段叫阴态，借款需求旺盛的阶段叫阳态。今天课堂上的经济学大多只研究阳态。两种政策放错了时候，代价并不对等：阳态里乱花钱带来通胀和高利率，阴态里紧缩带来大量失业。胡佛和德国总理布吕宁坚持平衡预算，为希特勒上台铺了路。</p>
+<p>书名里的圣杯出自伯南克的话，他把解释大萧条称为宏观经济学的圣杯。作者认为自己找到了：凯恩斯开对了药方，却假定企业永远追求利润，漏掉了病因。补上负债最小化，各派理论就能各归其位。</p>
+<h3 class="marker">全球化带来的另一种压力</h3>
+<p>第六章换了话题。中国加入世界分工后，日本第一次尝到被人赶超的滋味，正像七十年代美国面对日本。靠勤奋就能加薪的日子结束了，他主张改教育、降生活成本。</p>
+<p>更棘手的是资本自由流动。日元利率最低，克罗地亚人也借日元买房，日元越借越弱；新西兰加息想给经济降温，反而招来更多热钱。贸易本该靠汇率调节，资本流动却把汇率推向相反方向。他建议重新考虑资本开放的代价，必要时各国联手干预汇市。</p>
+<h3 class="marker">次贷、中国和欧元区</h3>
+<p>第七章写于二〇〇八年初。格林斯潘用房地产泡沫顶替破灭的科技泡沫，企业修完账本仍不借钱，长期利率压不上去，泡沫多吹了两年。作者预计美国会经历信贷紧缩，单靠降息无效，需要政府向银行注资。</p>
+<p>他按两个条件给银行危机分类：有没有借款需求，问题是局部还是全系统。只有需求尚在的局部危机适合快速清理坏账，其余都要慢慢来。当年美国逼日本速清，如今轮到自己放慢脚步。</p>
+<p>对中国，他看到房价股价高涨，提醒注意银行存款周转率这类指标。对欧元区，他指出《马斯特里赫特条约》把赤字限在百分之三，没有想到阴态的可能，德国只好靠向邻国出口走出衰退。</p>
+<p>他还举了台湾的例子。股市涨了十一倍又跌掉八成，经济照样增长。他认为原因是许多炒股的钱来自私房积蓄，企业账本受伤不深。泡沫破裂会不会变成长期衰退，要看是谁用借来的钱买了资产。</p>
+<h3 class="marker">二〇〇九年的补章</h3>
+<p>第八章写于雷曼倒闭之后。多国央行把利率降到极低，经济照样下坠。作者劝奥巴马许下五年稳住国内生产总值的承诺，批评赤字减半的打算。他说钱不成问题，私人部门还下来的债和存下来的钱正好供政府借用。书末附录讨论货币为什么存在，是一篇相对独立的理论札记。</p>
+<p>他也替日本算了总账：如果当年什么都不做，累计损失的产出可能超过两千万亿日元，而政府多背的赤字是三百一十五万亿。他对中国当时的四万亿元计划给予肯定，认为靠对美出口增长的模式走到了头，亚洲要靠内需。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书反复追问的是：当经济学默认一定会出现的那个借款人消失了，会发生什么？</p>
+<h3 class="marker">一个被当作公理的假定</h3>
+<p>降息能刺激经济，前提是有人因为钱便宜而多借。这个前提藏得很深，深到几乎没有人去检查。书里说，萨缪尔森和曼昆的教科书都没有写过企业会转向负债最小化。凯恩斯没有，弗里德曼和伯南克也没有，他们争论的是怎样把钱送出去。</p>
+<p>作者把目光从放贷的一方挪到借钱的一方。他写道，造成日本衰退的是<span class="anchor">借贷方，而不是经济学家们所主张的放贷方</span>。视角一换，许多怪事变得顺理成章。企业债市场萎缩，因为欠债的企业不再发债；外资银行不来，因为好客户都在还钱；定量宽松注入的资金趴在账上，因为没人提走。</p>
+<p>他打了个比方：店主每天只能卖出一百个苹果，货架上摆到三千个，价格不变，销量还是一百。央行可以把货架堆满，却不能替顾客生出胃口。</p>
+<p>把这个比方换回银行，逻辑更清楚。央行能做的是向银行买进资产，让银行手里的准备金变多。准备金要经过一轮轮贷款，才会变成企业账上的存款。链条第一环是有人走进银行要钱，这一环断了，后面的乘数全部失效。</p>
+<p>日本的数字给了一个近乎实验的结果。日本银行注入大量超额准备金，物价和信贷没有起色；二〇〇六年收回这些资金时，经济也没有受影响。放进去没有效果，拿出来也没有后果，作者因此把定量宽松称作一场闹剧。</p>
+<p>同样的道理也适用于别的非常手段。央行买长期国债、买股票，卖出的人拿到钱以后，仍要有人愿意借去花。他并不说这些办法毫无作用，只说它们绕来绕去，都碰到同一堵墙。能直接花钱的只有政府。</p>
+<h3 class="marker">为什么看不见</h3>
+<p>既然道理不复杂，为什么十几年看不出来？书里最耐人寻味的回答是，知道实情的人都不能说。企业主管一说，信用就完了；银行一说，这笔贷款就成了坏账。证券分析员只看单家公司值不值得买，经济学家只看总量。</p>
+<p>于是出现一种奇特的衰退。当事人每天在经历，却从不开口；旁观者看到的只有低利率和低增长，便归咎于结构、归咎于银行、归咎于日本人的性格。作者让数字替当事人说话，企业部门的资金流向从大量借入变成大量偿还，前后相差接近国内生产总值的两成。</p>
+<p>零售企业一位主管告诉他，这是企业主管和银行家的衰退，只有经手借贷的人知道根子在哪里。一个宏观现象靠当事人守口如瓶来维持，经济学惯用的公开数据和问卷自然很难抓住它。他本人也是偶然看到一张企业资金流向图，才想到这条路。</p>
+<h3 class="marker">从病理到政治</h3>
+<p>有了诊断，处方并不难：政府借钱花钱，坚持到私营部门修完账本。难在政治。每个家庭和企业都在节俭还债，自然觉得政府也该节俭。赤字越来越大，媒体越骂，政客越想收手。一九三七年、一九九七年、二〇〇一年，三次收手都招来更大的赤字。</p>
+<p>凯恩斯看到过节俭的悖论：个人节俭是美德，全体节俭会让经济萎缩。可他假定企业永远追求利润，缺口的来历便说不清。辜朝明把缺口定位在企业还债，而且只发生在泡沫破灭这种特定时刻。病因找得准，用药的剂量和停药的时间才定得下来。</p>
+<p>凯恩斯当年看到了节俭的悖论，即个人节俭是美德，全体节俭会让经济萎缩。但他把缺口归到消费者头上，又以为放贷方舍不得把钱借出是关键。辜朝明认为缺口首先来自企业还债，而且发生在泡沫破灭这种特定时刻。位置找得准，药的剂量和停药时间才定得下来。</p>
+<p>所以作者一再强调，要先向公众说清这是一种罕见的病，财政刺激只在这种病发作时使用。他自称并非凯恩斯主义者，在阳态里他会是财政整顿最热心的拥护者。这是一种读法：他想要的其实是一条纪律，先判断自己处在哪个阶段，再决定谁该出手。</p>
+<p>这条纪律也约束时间。账本修好之后，心里的账还没有翻过去。大萧条后的美国人多年不愿借钱，利率花了三十年才回到二十年代的水平。衰退在数字上结束以后，在人身上还会延续很久。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">这本书以图表和推算见长，好看的地方是几处对账和几个现场。</p>
+<h3 class="marker">那篇企业内刊约稿</h3>
+<p>二〇〇三年初，日本还在通缩，松下电器请作者给内部刊物写一篇讲资产负债表衰退的文章。他怕开了头没完没了，先回绝了。对方坚持，他便问为什么偏要登这个题目。回答是：</p>
+<p><span class="anchor">“因为我们已经完成了（修复自己的资产负债表）。”</span></p>
+<p>这句话好在时机。多年里没有企业肯谈账上的窟窿，因为一谈就是自认破产。肯谈，说明窟窿已经补上。沉默在前，开口在后，这个次序本身就是证据。</p>
+<p>作者接着拿它检验通缩解释。如果企业还债是因为产品降价，那么物价还在跌，松下就不该停。可它在通缩里清完了账，随即扩大投资。一则小故事顶住了一大套理论，因为它让两种解释给出不同预言，再看现实站在哪边。第一章那个悄无声息的衰退，到这里有了第一声响动。</p>
+<p>当然，一家公司不能代表全国。书里另有资金流向数据作底子：一九九三年偿债超过借贷的上市企业已经占了上风，当时物价还在上涨。时间对不上，通缩逼人还债的解释就很难成立。故事负责让人看懂，数字负责承重。</p>
+<p>同一章还有个类似的现场。二〇〇四年达沃斯的一场晚宴上，日产的首席执行官戈恩起身说，他从雷诺来到日产时被负债吓住了，从没学过在零利率下应该还债，最后却只能这么做。一位外来经营者的困惑，恰好说出了本国同行不肯说的事。</p>
+<h3 class="marker">一百七十七亿美元的账</h3>
+<p>第三章的做法像查账。存款少了一百七十七亿，先把公认的两个嫌疑人请出来：银行倒闭吃掉十四亿，挤兑后藏进床垫的现金十二亿。加起来二十六亿。剩下的八成半去了哪里？</p>
+<p>作者不急着回答，先堵别的出口。银行准备金没有减少，因为美联储补上了；银行向美联储的借款在下降，因为用不着；企业调查里多数公司没有被银行为难。出口一个个堵住，只剩下一种可能：存款人自己把钱取出来还了债。贷款和存款在账上同时消失，不需要任何一家银行倒闭。</p>
+<p>这段写法的长处是尊重对手。他用的正是弗里德曼著作里的材料，连纽约联储行长哈里逊一九三〇年要求放水、多数地区行长反对的往来信件，也取自那本书。弗里德曼看到的是同僚不懂金融，作者看到的是一线的人已经发觉没人要借钱。同一封信，读出两个故事。</p>
+<p>这处对账也能见出全书的脾气。作者喜欢拿对手手里的数字，问一个对手没有问的问题。苹果店、存款账、企业调查，走的是同一步：先看东西有没有人要，再看供给够不够。这正是他在核心问题上反复做的事。</p>
+<p>他也给对手留了最强的一手：银行倒闭制造恐慌，恐慌又让活着的人不敢借钱。这条间接渠道用金额算不出来。书里倾向于认为影响有限，读者可以在这里停一停，因为整章结论的分量正系于此。</p>
+<h3 class="marker">两次道歉与一次提问</h3>
+<p>一九九六年，国际货币基金组织的代表来问作者对财政整顿的看法。他明确劝阻，对方记了下来，仍旧建议日本推行。经济崩下去以后，这个团队又到他办公室，说出一句罕见的话：<span class="anchor">“我们对日本大众感到抱歉。”</span>可是机构人员一轮换，新来的专家又从教科书出发，认识重新归零。</p>
+<p>另一个现场在二〇〇四年。日本财务省请这位长期的批评者去讲课，预算局局长带着约二十名部下等他。他讲了一小时十五分钟，听众只提了一个要求：等企业重新借钱、政府该整顿财政时，请他帮忙。他当场答应。</p>
+<p>两个场面放在一起，能看出他的主张有时间条件。对外来的专家，他说现在不能紧缩；对本国官员，他说将来应当紧缩。难处从来在于认出“现在”是哪个阶段，而认出它的知识，会随着经手人离任而丢失。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这本书最有力的地方是换了一个提问方向，最薄弱的地方是把一把钥匙用得太广。</p>
+<h3 class="marker">站得住的部分</h3>
+<p>借款需求会整片消失，零利率下企业照样还债，单靠增加准备金推不动信贷，这三点经受住了后来的经验。二〇一二年埃格特松和克鲁格曼在《经济学季刊》发表去杠杆模型，明确提到辜朝明早已主张日本和大萧条源于资产负债表困境。作者在书里还取笑过克鲁格曼的通胀方案，这个呼应很有意思。</p>
+<p>一九三七年和一九九七年过早紧缩的教训，今天读来仍然扎实。</p>
+<p>把货币政策无效和财政政策有效分开看，也很重要。前者靠数据就能观察到，后者要靠一个看不见的反事实，即不花钱会掉多深。作者的估算可以当作一个有道理的推断，当不了已经证明的事实。</p>
+<h3 class="marker">要打折扣的部分</h3>
+<p>用百分之十三点六和百分之八十六点四来划分大萧条的病因，跨得太大。那是遇到困难的企业家数，不是贷款减少的金额，样本是还在经营的制造企业，倒掉的和普通家庭不在其中。它能说明需求萎缩很重要，算不出各占几成。</p>
+<p>作者预期企业修完账本、厌债情绪淡去后会回来借钱。日本银行行长植田和男二〇二六年十一月的一场演讲谈到，日本企业在偿付能力恢复以后，防守姿态长期没有消散，储蓄大量流向海外直接投资。低增长预期和人口变化也在起作用。资产负债表解释得了开头，解释不了后面的许多年。</p>
+<p>他警告过，超额准备金一旦遇上借款回升，可能带来数倍的通胀。后来日本银行的资产扩张远超当年规模，这种景象没有出现，央行还可以给准备金付息来管住信贷。政府负债超过国内生产总值两倍以后，利息怎样随利率上升而加重，书里也谈得很少。</p>
+<h3 class="marker">怎样读</h3>
+<p>重复很多，同一组日本数据和同一个九百加一百的例子出现多次。时间紧的读第一、三、五章，关心当下政策读第八章，第六章和附录可以后读。适合想弄明白降息印钱为何不灵的人；想看增长、人口和产业问题的，需要另找书。</p>
+<p>把它当一种诊断工具最好用。先看两件事：利率是否很低，私营部门是否仍在净储蓄和还债。两者都成立，再谈他的药方。只有低增长一条，未必是这种病。</p>
+<p class="closing-quote">借钱的人不见了，总得有人接过那笔没人要的存款。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 解读依据东方出版社2016年中译本全文（含推荐序、导读、第一至八章与附录），图表以正文文字说明为准。</p><p>2. 第四部分所引埃格特松与克鲁格曼论文（2012）及植田和男演讲（2026年11月，日本银行官网）来自公开资料。</p><p>3. 书中经济数据为作者成书时的口径，未逐项与原始统计核对。</p><p>4. 对书中结论能否成立、数据推算是否过头的评价，是本篇的判断。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《大衰退》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%A4%A7%E8%A1%B0%E9%80%80#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
