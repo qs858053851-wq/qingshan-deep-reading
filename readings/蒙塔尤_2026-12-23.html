@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>蒙塔尤 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E8%92%99%E5%A1%94%E5%B0%A4#catalogue" title="把《蒙塔尤》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">蒙塔尤</div><p class="cover-sub">从一本宗教裁判记录里复原七百年前一个比利牛斯山村的日常生活</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[法] 埃马纽埃尔·勒华拉杜里</p><p><strong>译本</strong>许明龙、马胜利 译 商务印书馆</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">1320年前后，一位主教为了清除异端，把一个二百多人的山村审了个底朝天。六百五十年后，一位历史学家拿着这些审讯记录，写出了村里人怎么吃饭、恋爱、放羊、想象死后的世界。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　蒙塔尤人活在以家为中心的世界里。本堂神甫家族一手遮天，牧羊人四海为家，纯洁派许诺人人都能得救，宗教裁判所最后把这张网撕碎。</p></div>
+<div class="primer"><p><strong>读法</strong>　全书分两部分。第一部分讲村子的物质生活和社会结构，有人物有情节，容易进入。第二部分从举止一直讲到鬼魂，像一部分类词典，可以挑感兴趣的章节读。</p></div>
+<h3 class="marker">一本审讯记录</h3>
+<p>故事的源头是雅克·富尼埃。他出身寒微，做过西都会修士，1317年当上帕米埃主教，1334年成为阿维尼翁教皇伯努瓦十二世。据说他不肯把侄女嫁给显贵，用土话回绝说，“这具马鞍配不上这匹马”。</p>
+<p>他办案有一股少见的钻劲。被他审过的人说，“他能让雌羊羔生出小羊”。他很少动用酷刑，靠反复追问、对质和长期关押，让人把事情讲清楚。为了说服一个被起诉的犹太人接受三位一体，他可以花上半个月。</p>
+<p>1318到1325年，他的法庭工作了370天，开庭578次，涉及114人，其中48人是妇女。被判火刑的有5人。记录由书记员记成拉丁文，向被告复述后再誊到羊皮纸上，富尼埃带去阿维尼翁，后来进了梵蒂冈图书馆。</p>
+<p>蒙塔尤恰好是重灾区，有25名村民成为被告。裁判官要查的是异端，可他有追问细节的癖好，被告为了解释清楚，把锅碗瓢盆、邻里口角、枕边闲话全讲了出来。勒华拉杜里说，这是农民难得的一次自己开口，对村民是大不幸，对史学是大幸事。</p>
+<p>1308年裁判所在村里抓过一次大批的人，1320年起富尼埃又传唤审问了一轮。本书复原的主要是1294到1324年这三十年。作者的做法是把分散在许多份供词里的同一个人、同一件事拼起来，一个鞋匠、一个女佣、一个牧羊人，就这样有了前后相连的生平。</p>
+<h3 class="marker">山村和四种权力</h3>
+<p>蒙塔尤在海拔1300米处，当时约有二百到二百五十人。房子沿坡而下，顶上是城堡，底下是教堂和圣母小堂。这里种小麦和燕麦，养羊，没有葡萄，没有车，没有磨坊和铁匠铺。锅和斧子常要向邻居借，现钱很少。</p>
+<p>村子头上压着几层权力。富瓦伯爵是领主，当地派城堡主和领地法官。卡尔卡松的宗教裁判所和帕米埃主教管信仰。更远处是法兰西国王。一位异端派教长讲得很直白，“有四个庞大的魔鬼统治着世界”，指的是教皇、法国国王、帕米埃主教和卡尔卡松的裁判官。</p>
+<p>农民最恨的是什一税。教会在萨巴泰地区征收牲畜什一税，粮食收成要交八分之一，欠税的人会被革出教门。相比之下，对世俗贵族的怨气很小。这里的贵族多半寒酸，和农妇围着同一个火炉聊天，身上的虱子一样多。</p>
+<p>村里的日子过得简单。主食是小麦面包和黍子面馍，佐以腌猪肉、奶酪、卷心菜和大葱。没有烤炉的人家拿面团去邻居那里烤，熏肉也借富户的大炉膛。男人耕地、打猎、放羊，女人打水、种菜、做饭、纺线，灯下聊天时手也不停。</p>
+<h3 class="marker">家是一切的中心</h3>
+<p>村里人说的家，同时指房子和住在里面的人。家有自己的土地、牲口和使用山林的权利，还有自己的运气。家长死后，有人会剪下他额前的头发和手脚指甲收在家里，免得他把全家的好运带走。克莱格家老爷子去世时就是这么办的。</p>
+<p>房子的心脏是厨房。人在这里吃饭、取暖、生病、死去，也在这里悄声谈论异端。作者称之为家中之家。墙很薄，屋顶很低，有人用脑袋顶起盖板偷看邻居的厨房。两户之间可能挖着洞，好让异端派教长悄悄转移。</p>
+<p>信仰也是一家一户传的。传教士皮埃尔·奥蒂埃相信灵魂要整家整户地拯救。村里人能数出哪些是信异端的人家，哪些不是。全村一度绝大多数人家都沾了异端，据见证人说只有两户没被碰过。</p>
+<p>家要维持下去，最怕分割。女儿出嫁带走陪嫁，不能继承的儿子拿走一份兄弟份额，有时只好去给人放羊。婚姻因此是几家人的大事，要靠兄弟、亲戚、朋友和神甫反复说合，当事人的意愿常常排在后面。</p>
+<p>家里住的不只夫妻和孩子。常有守寡的老母亲、未婚的兄弟姊妹、帮工、女佣和房客。贝洛家就同时住着长辈、几兄弟、一个女佣兼情妇、一个信异端的鞋匠房客，阁楼上还时常藏着传教士。女佣雷蒙德晚上睡在院子尽头的干草堆上。</p>
+<p>这种家的形状随年纪变化。孩子小的时候雇人放羊种地，孩子长大就辞掉。一个兄弟结婚，其他兄弟往往离开。人手、财产和女儿的陪嫁在各家之间流动，一家的变化牵着另外两三家。</p>
+<h3 class="marker">克莱格兄弟</h3>
+<p>村里最有势力的是克莱格家。哥哥贝尔纳当领地法官，弟弟皮埃尔当本堂神甫，两人都同情纯洁派，又都替官方办事。哥哥替伯爵征税抓人，弟弟参加教区会议，也做宗教裁判所的耳目。他们用什一税的麦子接济异端教长，也用告发对付仇家。</p>
+<p>1308年8月，裁判所把村里十二三岁以上的男女几乎全部逮捕。克莱格兄弟站在抓人的一方。此后回村的人很多要戴黄布十字，生活在他们的控制之下。皮埃尔对旧情人说，“借助宗教裁判所的力量，我终于把蒙塔尤人牢牢踩在脚下了”。</p>
+<p>他又常常保护自己人。他提前通知邻居装病，好躲过卡尔卡松的传讯，让她多过了十几年自由日子。仇家纪尧姆·莫尔一家被他整得家破人亡，母亲被割掉舌头。莫尔和同伴对着面包和葡萄酒盟誓要杀他，多次行刺没有得手。</p>
+<p>皮埃尔还是个猎艳成性的人。记录里能认定的情妇有十几个，包括寡妇、农妇、女佣。他恩威并施，有时拿裁判所要挟。其中格拉齐德只有十四五岁就被他占有，后来被他嫁给一个老实人，关系照旧。</p>
+<p>兄弟俩的权势靠几样东西撑着。财产是一样，贝尔纳为救弟弟花掉一万四千苏，抵得上几十所房子。亲戚关系是一样，克莱格家的人数在村里最多，又和贝内、贝洛、里夫等家通婚。再加上两个职位和上面的关系，皮埃尔被人叫作萨巴泰的小主教。</p>
+<p>他们的对手阿泽马一派也会用同样的手段。村里两派互相逼迫同一个证人，一个许诺还他草场，一个扣下他的羊。官府的权力在这里成了各家争夺的工具，谁攥住它，谁就能整另一家。</p>
+<h3 class="marker">贝阿特里斯</h3>
+<p>前城堡主夫人贝阿特里斯是书里最鲜明的女人。丈夫在世时，管家钻到她床下向她求欢，她骂他“你这个农民坯子”，喊女仆把他赶走。第一次守寡后，她在教堂忏悔时被皮埃尔抱住，从此做了他两年情人。</p>
+<p>两人在炉边、窗前给对方抓虱子，聊神学和家务。皮埃尔对她讲纯洁派的道理，还拿一包草药做避孕的法宝，草总由他收着。后来她决定下山改嫁，村里朋友劝她说，“我们失去了您，您要下到豺狼中间去了”。</p>
+<p>第二次守寡后，她爱上教她女儿读书的年轻副本堂神甫，两人跑到比利牛斯山里同居，钱花完、争吵起来便分手。她收着女儿初潮的经血和外孙的脐带，打算用来拴住女婿、打赢官司。1321年她和情人先后入狱，次年获释，仍要佩戴黄十字。</p>
+<p>她的经历让人看到这里的贵族和农民靠得多近。城堡主夫人和农妇一起烤火、交换异端的消息，见面亲吻拥抱。可到了结婚的时候，她只嫁贵族。管家和农民可以做朋友和情人，做丈夫不行。</p>
+<h3 class="marker">牧羊人皮埃尔·莫里</h3>
+<p>村里许多年轻人上山放羊，冬天赶到加泰罗尼亚，夏天回比利牛斯山。他们按季节或按年受雇，想走就走。皮埃尔·莫里是其中最出色的一个，雇过他的东家数不过来，手头宽裕时自己买一百只羊单干。</p>
+<p>牧人住窝棚。六到十个人一组，头领管做奶酪。天主教徒、纯洁派和撒拉逊牧民可以在同一个窝棚里烙饼、吃蒜泥蛋黄酱。窝棚是男人的世界，也是消息集散地，从比利牛斯山一直连到西班牙南部。</p>
+<p>皮埃尔交朋友很舍得。他到处当教父，认干亲，认为对人行善总有回报。有人说他三次破产，他反过来安慰一个哭穷的人，说穷是最容易治的病，自己“现在我比以往任何时候都富有”。那个听他安慰的人后来正是出卖他朋友的密探。</p>
+<p>他最铁的朋友是贝利巴斯特，一个杀过人、靠做梳子过活、自封的异端小先知。贝利巴斯特让皮埃尔娶自己的女管家，婚后三天又让他离掉。孩子不久出生，多半是贝利巴斯特的，名义上记在了皮埃尔头上。皮埃尔心里未必不清楚，还是忠心到底。</p>
+<p>皮埃尔不肯成家，理由很实在，自己养不活妻子。牧人的财产都得背在身上，没有房子、家具和粮仓。他给自己舍得花钱的东西是一双好皮鞋。熟人劝他定居、入赘、娶个能照顾他老年的女人，他一次次推掉。</p>
+<p>宗教裁判所的手一直伸到山上。牧人之间传着富尼埃的名声，说他能让人全部招认，也说本堂神甫和裁判所串通。有人劝皮埃尔别回北边，他照样一年一度回比利牛斯山夏牧，顺路看望父母兄弟。</p>
+<h3 class="marker">举止、爱情和孩子</h3>
+<p>第二部分从动作写起。蒙塔尤人见面起身、拉手，很少洗身子，经常互相抓虱子，抓虱子是妇女做的事，也是聊天和表达亲近的时刻。睡觉常几个人挤一张床。他们容易流泪，感激时把双手举向天空。</p>
+<p>村里姘居很多，结婚被看成昂贵的投资。作者估计非正式夫妻至少占一成。许多人相信只要双方快活就不算罪过。可一旦结了婚，妻子通常很谨慎，因为丈夫可以打她甚至杀她。男人多在二十五岁以后成家，新娘往往是十几岁的少女。</p>
+<p>基于爱情的婚姻也有。贝尔纳·克莱格疯狂爱上邻家姑娘，连带爱上她母亲全家。孩子受到疼爱，亲人会为夭折的孩子落泪。作者据此反驳一种流行的说法，即爱情和对儿童的感情是近代才发明出来的。</p>
+<p>死亡是另一件大事。人病重了，邻居和亲戚挤进厨房，蜡烛点在垂死者嘴边。信异端的人家要设法把本堂神甫挡在门外，悄悄请教长来做慰藉，然后让病人断食。母亲不肯看着病中的婴儿挨饿，和丈夫争吵的事也发生过。</p>
+<p>女人有自己的圈子。她们在门口抓虱子、借火、送面团，消息在这些时候传开。男人在广场的榆树下和小酒馆里争论什一税和灵魂。村里没有行会和兄弟会，这些非正式的小圈子就是公共生活。</p>
+<p>传播知识靠的是嘴。全村能读书的人没有几个，一本从异端教长那里借来的书就算稀罕物。晚上围着火聊天，走路时、干活时接着聊。教长骑在骡背上讲创世和堕落，一路讲到目的地。神话就在这样的场合里添枝加叶。</p>
+<h3 class="marker">时间、空间和命运</h3>
+<p>村里人记时间靠节日和农活，说榆树长叶子的时候、刨萝卜的时候、大逮捕那一年。过去只追得到一两代。他们量距离用手、臂和一箭远，说方向只说上山下山、山口那边。作者把这叫作生活在时间的孤岛和空间的孤岛上。</p>
+<p>故乡对他们是萨巴泰，一个有自己方言、食物、谚语和舆论的小地方。法兰西对他们遥远而可怕，影响主要靠裁判所和货币。语言上他们和加泰罗尼亚人说得通，离开家乡的人靠口音就能认出老乡。</p>
+<p>许多人相信命中注定。皮埃尔·莫里被劝不要回山里冒险，他回答任何人也不能剥夺他的命运。一位乡村教士受审时说宿命的想法并非哪位学者灌输的，“大家都这样想”。猫头鹰和喜鹊则被当作命运的信使。</p>
+<p>劳动在这里得不到多少赞美。人们喜欢午睡、晒太阳、围火闲坐，节日很多。富裕的农民拿根手杖指挥别人干活。作者说，这和后来新教、近代天主教推崇勤奋的伦理相距很远。</p>
+<p>受人看重的是名声和脸面。一个农民承认自己施舍和忏悔是为了让邻居说好话。穷、卖房、言而无信都让人抬不起头。偷邻居一点果子草料常见，大宗偷盗很少，杀人更少，威胁很多，动手的很少。</p>
+<h3 class="marker">他们信什么</h3>
+<p>蒙塔尤人最关心灵魂能不能得救。纯洁派认为今世和肉体出于魔鬼，灵魂要在人和动物身上轮回，只有临终接受一种叫慰藉的仪式才能回到天上。接受之后禁食至死。严格的戒律只要求少数教长，普通信徒平时可以照旧生活。</p>
+<p>这套办法很对村民胃口。生前不必太拘束，临终按一下手就行。给贫穷的教长送麦子、送羊毛，能换来祈祷和丰收。也有人两边下注，一面忏悔领圣体，一面接待异端。皮埃尔·莫里直说自己分不清哪种信仰更好。</p>
+<p>还有一批人什么都怀疑。有农民说灵魂就是血，有人说是面包，有人说世界没有开头也没有末日。石匠阿尔诺说，“除了我们这个时代，再也没有其他时代”。这些想法不全来自纯洁派，作者认为底下是一层比基督教更老的乡野唯物论。</p>
+<p>圣母在这里扎根很深。产后的女人拿着彩色蜡烛去村下的圣母小堂，丢了东西的人去蒙戈齐圣母跟前哭诉。连嘲笑正统教会的皮埃尔·克莱格，也把母亲葬在圣母祭坛下面。圣人里最受欢迎的是圣彼得和圣安东，后者能收到羊毛和火腿。</p>
+<h3 class="marker">死人也在赶路</h3>
+<p>村里人相信人死后灵魂仍有手有脚，在山岩和教堂之间奔走。帕米埃有个叫阿尔诺·热利的人自称能和亡灵说话，替死人带口信，让家属请人念弥撒、还欠债、施舍穷人，自己收一块奶酪或几个小钱。</p>
+<p>在他描述的彼岸，亡灵怕冷，夜里到人家取暖喝酒，走路时成群结队，所以活人走路别甩开胳膊，免得把他们撞倒。赎完罪的亡灵在万圣节前后进入安息处，从此和活人断了联系。高利贷者跑得最快，因为欠的最多。</p>
+<h3 class="marker">一个自然的排座次</h3>
+<p>村里人对动物也分得清。狗、猫、猪和人住得近，名字常拿来骂人。牛、马、羊、骡有用，评价好得多。狼、蛇、蛤蟆、苍蝇则被认为是魔鬼造的。一个年轻农妇说上帝只造了对人有用的东西，不相信狼也出自上帝之手。</p>
+<p>灵魂转世的故事跟着这套分类走。刚离开尸体的灵魂淋着雨拼命奔跑，钻进随便哪个怀胎的肚子。有个广为流传的故事说，一个人做过马，丢过一只蹄铁，转世成人当了教长，回到原地从石缝里把蹄铁找了出来。</p>
+<h3 class="marker">一年的节拍</h3>
+<p>山村的时间跟着农事和牲畜走。收割、剪羊毛、做奶酪、赶羊下到过冬地，各有各的时候，教会节日嵌在其间当记号。人们回忆往事，常说榆树抽叶子的时候、收葡萄的那阵子，很少报出年份和日期。</p>
+<p>牧羊人的历法又另是一套。夏天在高山牧场搭伙挤奶，冬天翻过山口到南边的草场，雇主和伙伴每年都可能换。皮埃尔·莫里就在这样的循环里结交朋友、认干亲、听异端布道。</p>
+<h3 class="marker">结局</h3>
+<p>贝利巴斯特被密探引诱北上，落网后烧死。皮埃尔·莫里1324年被判监禁。克莱格兄弟被富尼埃盯上，贝尔纳花了大笔钱打点也没救出弟弟，两人先后死在狱中。纯洁派在当地的网络就此瓦解。</p>
+<p>村子没有消失。经历镇压、黑死病和战争，1390年还剩二十三户，老姓氏大多还在。作者在1970年代去做调查时，村里仍有人姓克莱格。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">作者想做的事是给一个没有自己留下文字的农民社会做一次人种志，让史学从国王和会战那里挪到厨房和羊圈。</p>
+<h3 class="marker">小村庄可以照见大世界</h3>
+<p>前言里他用水滴打比方。一滴水放到显微镜下，里面的微生物就显出来了。扉页题词引《奥义书》，说认识一团泥就能认识所有泥器。他相信把一个村子研究透，能看见整个旧农业社会的许多结构。</p>
+<p>所以他不按事件顺序讲故事，而是按社会学的格子切分，居住、亲属、权力、性、时间、信仰一项一项过。审讯记录里东一句西一句的供词，被重新归类拼装。这是年鉴学派看重的长时段和心态史，只是这次落到了一个个有名有姓的人身上。</p>
+<h3 class="marker">理解这个村子的钥匙是家</h3>
+<p>作者反复回到一个论点。对蒙塔尤人来说，土地、血统、国家都排在家的后面。权力之争是家与家之争，异端按家传播，裁判所拆房子是最重的惩罚，连天堂也被想象成一座大家庭的房子。</p>
+<p>由此他解释了许多事。阶级斗争不尖锐，因为穷户和富户互相需要。村社很弱，因为各家自给自足。克莱格这样的强人能坐大，因为松散的家户需要一个对外说话的人。他还借用经济人类学的家庭生产方式理论，说这里的人干活只求够用，有空就晒太阳。</p>
+<h3 class="marker">农民有自己的思想</h3>
+<p>第二条论点是村民并非浑浑噩噩。他们争论灵魂是什么，上帝管不管庄稼开花结穗，教堂该不该有墙。作者看到的民间信仰像一头五只脚的羊，分别踏在天主教、纯洁派、乡野唯物论和民俗里。</p>
+<p>他还提醒读者，反什一税、反赎罪券、强调因信得救、轻视善功，这些两百年后宗教改革的题目，在这个山村里已经有人在讲。他并不认为纯洁派直接生出了新教，只是认为民间一直有一块容易长出异议的土壤。</p>
+<h3 class="marker">贫穷为什么重要</h3>
+<p>书的后半部分专门谈贫穷。村民看不惯的富主要是教会的富，一句常见的抱怨是神甫剥了穷人的皮去穿好衣服。自愿受穷的纯洁派教长因此得到敬重和施舍。作者由此解释，异端的吸引力和反什一税的情绪是怎样缠在一起的。</p>
+<p>他同时泼了一点冷水。村民尊敬的是自愿的清苦，对被迫的贫穷照样觉得丢脸。由富变穷尤其抬不起头。颂扬清贫并不带来革命，矛头落在收钱又救不了灵魂的人身上。</p>
+<h3 class="marker">中世纪的人和我们相通</h3>
+<p>作者有意打掉几种成见。当时的农民并非不懂爱情，并非对孩子冷漠，也并非人人虔诚。他们会算计陪嫁，会为朋友哭，会讲下流笑话，会在宗教裁判所面前装糊涂。</p>
+<p>同时他也强调差异。他们身上有虱子，没有钟点的概念，复仇可以正当，割舌头可以合法。读者要在熟悉和陌生之间来回调整，才能看清那个世界。</p>
+<h3 class="marker">材料多出来的地方</h3>
+<p>普通村庄的历史，通常只剩下出生、婚丧、纳税这些记录。蒙塔尤多出来的部分，是人们谈话时的神情和理由，为什么怕，为什么笑，跟谁过不去。这些内容来自一场迫害，作者和读者都在享用迫害留下的副产品。</p>
+<h3 class="marker">追问的顺序</h3>
+<p>第一部分从环境、权力写到家、家族、牧人，像剥一层层外壳。第二部分从身体动作写到爱情、婚姻、死亡，再到时间、自然、上帝和鬼魂。由看得见的东西走向看不见的东西，这个顺序本身就是作者的主张。</p>
+<p>所以读到最后的鬼魂和天堂时，前面的房子和亲属还在起作用。亡灵惦记老家的房间，天堂像个大家庭，罪过轻重和欠债多少连在一起。作者想让读者看见，一个社会最高远的想象，用的仍是日常生活的材料。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">这本书最好看的地方，是七百年前的人忽然开口说了一句具体的话。</p>
+<h3 class="marker">一句警告里的全部利害</h3>
+<p>戈奇娅想向主教交代自己参与过的异端活动。邻居皮埃尔·阿泽马拦住她，说她一招认就会丢掉财产、灭了炉火，孩子沿街乞讨。他劝她“不要惊醒熟睡的兔子”，又许诺把女儿嫁给她儿子，让她家立起门户。她听完就决定什么也不说了。</p>
+<p>短短一段里有恐吓、拉拢、联姻和沉默法则。一个村子怎样在高压下互相牵制，比任何概括都清楚。书里这样的场面很多，大多发生在门口、路上、磨坊和火炉边。</p>
+<h3 class="marker">抓虱子的房顶</h3>
+<p>有个女人路过时听见，两户人家的母亲坐在各自的房顶上，让女儿在太阳下抓虱子。一个问另一个，受火刑的人怎么忍得住痛。对方回答，当然是上帝替他们忍着。</p>
+<p>最日常的动作和最可怕的话题接在一起。这几个女人晒着太阳，闲聊里装着自己随时可能落到身上的命运。作者后来专门分析抓虱子这项社交，读者却很难忘掉房顶上的那一问一答。</p>
+<h3 class="marker">喝醉了似的磨面人</h3>
+<p>纪耶迈特在路上碰见赶骡子回来的纪尧姆，他边走边唱。她问他是不是喝了酒，又问为什么自己丈夫磨面回来总累得不行。他说在磨坊里待得不久，顺便找纯洁派教士去了。</p>
+<p>一次下山磨面，藏着一次秘密的宗教活动。村子和外界的往来、男人们的行踪、异端的地下网络，都包在这几句家常话里。</p>
+<h3 class="marker">几句称呼里的高低</h3>
+<p>一位出身贵族的女人向老朋友诉苦，自己卖光了财产，如今在儿子家低声下气，连走动都不敢。普通农妇阿泽马被卖奶酪的叫一声夫人，好让她买货。本堂神甫死讯传来，哥哥在狱中哭喊，“我的上帝死了”。</p>
+<p>这些细节不推动任何大事件，却让人物立起来。家里谁说话算数，谁对谁称您，谁的弟弟在谁心里是神，记录里都留下了痕迹。</p>
+<h3 class="marker">赶骡人和学堂先生</h3>
+<p>一个赶骡子驮麦子的人，路上同一位教士为了男女之事的对错争起来。教士、学堂先生都用你称呼他，他却不敢这样回称。本堂神甫听完瞪着他训一句你胡说。辩论内容之外，称呼本身已经把三个人的身份排好了。</p>
+<p>这种材料只有逐字记录才会留下。账本不会记谁对谁称您，判决书也不会。作者抓住它们，写出了一个没有明显阶级对立、却处处分高低的社会。</p>
+<h3 class="marker">松鼠和蜥蜴</h3>
+<p>两位纯洁派教长在林中看见套子里的松鼠，放了它，又在套边放下抵松鼠价钱的钱，让靠打猎为生的人不吃亏。因为那松鼠身上可能寄着一个转世中的灵魂。教义、穷人的生计和一点体贴，在一个小动作里同时照顾到了。</p>
+<p>另一个故事是蜥蜴。一个人睡着，嘴里爬出蜥蜴，过木板到河对岸，在驴头骨里钻进钻出。同伴抽走木板，睡者浑身发抖。木板放回后蜥蜴爬回嘴里，他醒来说梦见自己过河进了一座宫殿。牧人们借它琢磨灵魂和梦的关系。</p>
+<h3 class="marker">渡船之后</h3>
+<p>一个农妇去阿列日河对岸锄地，回来时河水暴涨，一船人都很害怕。上岸后她浑身发抖跑进领地法官家，说怕就这么死了连忏悔都来不及做。同在奥尔诺拉克村，另一个农妇认定灵魂就是血，杀鹅时血一喷出来，命也就跟着走了。</p>
+<p>把这两种声音放在一起，才能明白信仰在村里的真实样子。它时强时弱，因人而异，碰到一场大水就冒出来。</p>
+<h3 class="marker">一间天堂大屋</h3>
+<p>皮埃尔·奥蒂埃给牧羊人描述天堂，像一所大房子，住着一大家人，没有高下，彼此相爱，如同爱自己父母和子女的灵魂一样。这里面没有宝座和颂歌，只有一个不会分家、不会吵架的家。</p>
+<p>前面几百页讲过的陪嫁、分产、告密和仇杀，到这里忽然有了反面。作者由此说，蒙塔尤人的理想就是人间的家和天上的家。这是全书收得最漂亮的一处。</p>
+<h3 class="marker">婚姻里的误会</h3>
+<p>帕米埃附近一位骑士想娶异端同情者伊索拉家的女儿，好在冬夜里畅谈信仰。婚事办成才发现，娶的是另一位同姓大师的女儿，一位虔诚的天主教徒。此后二十多年他在家里闭口不谈心事。</p>
+<p>另一个例子相反。让·莫里被告知只有娶当地女子才能在那片牧场放羊，只好赶着羊走了。到别处讨债时遇见同样从阿列日逃来的姑娘，请本堂神甫一说合就成了。利害和喜欢在同一桩婚事里并不打架。</p>
+<h3 class="marker">把自己的命运认下来</h3>
+<p>贝利巴斯特抱怨皮埃尔总往危险的山里跑。皮埃尔答得很平静，他只能照从小养成的习惯过活，待在一个地方反而会完蛋。他不肯卖掉羊去换安稳，说自己以前是牧人，只要活着就永远做牧人。</p>
+<p>一个不识多少字的雇工，把自由讲得这样清楚。作者忍不住称他是穿羊皮的哲学家。读到他最后仍被捕判刑，这句话的分量更重。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一部让人读得下去的史学名著。读的时候要记住，每一句村民的话都是在审讯室里说出来的。</p>
+<h3 class="marker">它为什么重要</h3>
+<p>在它之前，写中世纪农民多靠账册、租约和法令，写出来的是户数、税额和身份。这本书让读者听见皮埃尔怎么劝朋友，贝阿特里斯怎么给自己辩解。它在学术著作里罕见地畅销，推动了后来的微观史和日常生活史。</p>
+<p>它的方法也值得学。同一批材料，裁判官只看见异端，作者看见房屋布局、记时习惯和对动物的好恶。提问换了，废料就成了矿。做访谈、查档案、读聊天记录的人，都能从中得到启发。</p>
+<h3 class="marker">审讯室里的声音</h3>
+<p>最大的问题出在材料上。村民说的是奥克语，书记员记成拉丁文，作者译成法文，我们读的是中文。提问的人握着监禁和火刑的权力，回答的人要自保、要报复、要讨好。供词是这种处境的产物，不能当作田野访谈。</p>
+<p>人类学家罗萨尔多批评过这一点，指出作者用民族志的口吻转述证词，让审问关系几乎从画面里消失了。历史学家博伊尔也检讨过他对拉丁文记录的处理。作者在开头交代了裁判程序，写到中段却常把供词直接当成村民的自述。</p>
+<h3 class="marker">一个村还是一个时代</h3>
+<p>富尼埃追查的是异端，被详细审问的人偏向有嫌疑的人家。虔诚而安分的村民在书里面目模糊。三十年的危机时期，也很难代表蒙塔尤的常态。作者有时从几个人的话推到全体农民，甚至推到地中海文明，步子迈得太大。</p>
+<p>同一人物的说法前后有出入时，书里未必追究。一些概念，比如黑手党、民主派、马尔萨斯主义，带着二十世纪的颜色，读起来生动，也容易让人忘了隔着七百年。</p>
+<h3 class="marker">和当下的距离</h3>
+<p>这本书出版于1975年，正赶上法国学界对乡村、民俗和日常生活的热情。书里把山村的自由、闲暇和安贫写得很温暖，读者能感到一种对前工业社会的怀念。死亡率、饥荒和女人挨打的事实就在同一批供词里，怀念的时候得一并记住。</p>
+<h3 class="marker">好看的代价</h3>
+<p>作者很会讲故事，这是本书畅销的原因，也是需要防备的地方。人物被写得像小说角色，本堂神甫是风流强人，牧羊人是自由的好汉，读者很快站了队。可牧羊人那种无牵无挂的快活，多半出自作者对几段供词的发挥。</p>
+<p>翻到注释会发现，许多生动的判断后面只挂着一两处卷页号。喜欢一个人物的时候，更应当问一句，这是他说的，还是作者替他说的。</p>
+<h3 class="marker">对女性和儿童的笔调</h3>
+<p>读者今天最该警惕的是他写两性关系的口气。皮埃尔·克莱格是握着告发权的神甫，格拉齐德被他占有时只有十四五岁。书里把这类事写成风流和乡间的宽容，说他温柔体贴。当事人供词里的顺从，是在权力和恐惧之下说出的。</p>
+<p>按今天的认识，这是对未成年人的性侵害和利用职权胁迫。书中同时记下了强奸、打妻子和割舌头，材料本身足以让读者得出比作者更冷的结论。引用这本书谈中世纪性观念时，这一层不能省。</p>
+<h3 class="marker">结构太整齐</h3>
+<p>书里的村子常常显得过于自洽。家解释权力，家解释信仰，家解释天堂。可供词里同样看得到违逆家的人，有人逃婚，有人告发亲戚，有女佣和私生女根本进不了任何像样的家。作者记下了他们，在总结里分量却很轻。</p>
+<p>作者对纯洁派教义本身也有意少谈，他关心的是村民怎样理解。这个选择合理，代价是读者容易以为异端只是一种省事的临终办法。想了解教义和裁判制度，需要另找专门著作。</p>
+<p>把它和后来的反思并读很有好处。史学界后来更常追问档案是谁做的、为了什么做的、哪些声音被过滤掉了。《蒙塔尤》正是引发这些追问的书之一，它做得大胆，问题也暴露得清楚。</p>
+<p>还有篇幅和编排的问题。全书按主题切开，同一个人、同一件事会在许多章里反复出现，读到后半容易觉得绕。中文读者可以先记住克莱格家、贝阿特里斯和莫里这三条线，再看各章，就不容易迷路。</p>
+<h3 class="marker">仍然值得读</h3>
+<p>上述毛病没有抹掉它的价值。把审讯者的权力记在心里，再去看那些供词，反而更能体会说话的人处境多难。他们在回答异端问题时顺口带出的羊、面包、虱子和孩子，编不出来，也没有编的必要。</p>
+<p>实际读法可以很简单。先读家、克莱格家、牧羊人几章，记住六七个人名，其余按兴趣挑。读到某个大结论，回头看它靠几份供词撑着。这样既享受故事，也练了判断。</p>
+<p class="closing-quote">一个小村庄因为一场迫害被记了下来，读它时既要听村民说话，也要记得是谁在问。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本文依据许明龙、马胜利译、商务印书馆版电子文本撰写。引号内文字取自该译本。译文个别地名、教派名称前后不尽一致，数字依译本转述，未核对法文原版和拉丁文记录。</p><p>2. 评价部分提到的罗萨尔多与博伊尔的批评，依据本文作者的既有知识概括，未逐页核对原文。检索到的相关综述见 History and Theory 所载 Domańska 重访《蒙塔尤》一文摘要。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《蒙塔尤》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E8%92%99%E5%A1%94%E5%B0%A4#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
