@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>章鱼的心灵 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E7%AB%A0%E9%B1%BC%E7%9A%84%E5%BF%83%E7%81%B5#catalogue" title="把《章鱼的心灵》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">章鱼的心灵</div><p class="cover-sub">一个哲学家潜到海里，从章鱼和乌贼身上追问感受和意识是怎样在演化里出现的</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[澳] 彼得·戈弗雷-史密斯 著</p><p><strong>译本</strong>中译本电子扫描 OCR 文本（2020 年版）</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">章鱼同我们最后的共同祖先生活在几亿年前，大概只是一条很简单的小虫。可它长出了庞大的神经系统，会认人、开罐子、搬椰子壳。戈弗雷-史密斯想弄清楚，做一只章鱼会不会有某种感受。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　全书八章。先讲遇见头足纲动物和动物演化史，再讲章鱼的智力和主观经验的起源，然后写乌贼的变色、人类的内心语言、头足纲的短命，最后回到悉尼附近一处章鱼聚居点和海洋本身。</p></div>
+<div class="primer"><p><strong>读法</strong>　书里穿插潜水见闻、演化生物学和哲学讨论。下面按章节顺序转述，评价放在第四部分。</p></div>
+<h3 class="marker">两次演化出心智</h3>
+<p>第1章从澳大利亚的海里讲起。一位潜水爱好者发现一片扇贝壳堆成的浅滩，十几只章鱼各守洞穴，变着颜色，彼此打量、缠斗。作者自己十几年前在悉尼浮潜时，也遇见过一只近一米长的巨型乌贼，颜色花纹瞬息万变，游过来看他。</p>
+<p>他提出全书的出发点。头足纲动物和人类在演化树上分开得极早，两边各自长出了复杂的神经系统和行为，所以书里说<span class="anchor">头足纲动物的演化是一场独立实验</span>。和章鱼打交道，可能是我们离会见外星智能最近的一次。</p>
+<p>作者研究的是身心关系这个老问题，即知觉、智力和意识怎样存在于物质世界里。他想从演化这头入手，看主观经验如何从生物体的原料里长出来。</p>
+<p>书名里的另一种心灵指的就是它。作者说做哲学是把大拼图上的碎片铺在一起，只要有用的信息都可以拿来，所以书里既有化石和神经生物学，也有他自己的潜水笔记。他坦白说本书解决不了身心问题，只能靠理清感官、身体和行为的演化，把问题往前推一步。</p>
+<p>世界有两个层面需要拼到一起，一面是主体感到的感觉和念头，另一面是生物、化学和物理过程。最早的主观经验出现在什么动物身上，哪种动物最早能感到疼，头足纲的大脑袋里有没有内在感受，这些问题贯穿后面各章。</p>
+<h3 class="marker">从细菌到寒武纪</h3>
+<p>第2章回到起点。大肠杆菌有受体能感知化学物质，有鞭毛能游动。它太小，没法靠身体两端分辨方向，于是比较此刻和不久前的浓度，浓度在升就直走，在降就翻个身换方向。最原始的感知和行动在单细胞里就已经连起来了。</p>
+<p>动物出现以后，神经系统负责协调。作者介绍两种解释，一种认为神经系统主要用来连接感觉和动作，另一种认为它最早是为了把一大团身体组织成一个整体行动。后一种常被忽略。</p>
+<p>约七亿年前最早的有神经系统的动物也许像透明的水母。埃迪卡拉纪的化石世界很安静，海底铺着微生物毯，动物慢慢地啃食。后来吃死尸变成捕食，寒武纪里眼睛、附肢和硬壳相互追赶。节肢动物、脊索动物和软体动物里的头足纲，各自长出了能快速移动、能抓握操控的复杂身体。</p>
+<p>细胞之间很早就在发信号。有些细菌分泌化学物质让同类感知数量，数量够多才一起发光。后来短尾乌贼养着这类发光菌，在夜里用光抵消自己投下的影子。作者借此说明，感知和交流在大型动物出现以前很久就有了。</p>
+<p>他特别强调海洋。生命的化学是水里的化学，动物上岸时把盐水带在身体里。早期感应、行为和协作的演化，都依赖化学物质在水里自由扩散。</p>
+<p>头足纲的身世也在这一章交代。它们的祖先是带壳的软体动物，后来外壳缩小或消失，身体变得柔软，能钻进只有眼球大小的洞。靠壳防身的路放弃了，换成靠速度、伪装和机灵。这一步既打开了复杂行为的门，也让它们暴露在各种捕食者面前。</p>
+<h3 class="marker">淘气的章鱼</h3>
+<p>第3章讲智力。动物各有各的工具箱，很难用一把尺子量。章鱼的眼睛构造精巧，和人眼相似，大脑却对不上，<span class="anchor">所有可以对应的部分都消失了</span>。它大部分神经元分布在腕上。</p>
+<p>实验室里的章鱼能走简单迷宫、能拧开罐子取食物，学得却很慢。另一面是各种趣闻，水族馆里的章鱼朝灯泡喷水让灯短路，能认出不同的人，还会不高兴地朝某个人喷水。</p>
+<p>在野外，章鱼对陌生物件很有兴趣。作者在扇贝滩打下塑料桩做标记，几个月后发现一段桩子被拔出来丢在洞口。印尼的章鱼会背着两半椰子壳走路，需要时扣成一个球躲进去。作者认为，这种拆开、搬走、再组装的做法很能说明章鱼的聪明。</p>
+<p>他还讨论具身认知。一般说法认为身体的关节和形状本身就储存着信息。章鱼没有固定形状和关节，大脑和身体又分不开，这套理论很难直接套上去。</p>
+<p>实验史上有一段很有意思。1959年哈佛的杜斯训练章鱼拉杠杆，一只叫查尔斯的章鱼拽着台灯不放，还朝实验者喷水。研究者原以为它是被过去的经历强化出来的，作者认为它很可能本来就脾气暴躁。章鱼个体之间差别很大。</p>
+<p>水族馆里还流传着章鱼夜里爬出自己的缸、到隔壁偷食的故事。作者引古罗马作家对章鱼的评语，说它们<span class="anchor">淘气且诡计多端</span>。这些趣闻不能当实验证据，但多到让人没法忽略。</p>
+<p>全书第3章还描述了扇贝滩上的社交。章鱼之间有时相安无事，有时用腕推搡、扑向对方，有一只伸开八腕逃跑。章鱼常被认为独居，这里却频繁打交道。</p>
+<h3 class="marker">主观经验从哪里来</h3>
+<p>第4章进入最难的问题。作者主张主观经验是分级的，<span class="anchor">主观经验并不是一个全有或全无的东西</span>，刚睡醒时的人就处在半清醒里。</p>
+<p>他用一位叫DF的患者说明意识和行动可以分开。她因一氧化碳中毒看不清形状，说不出投信口的角度，手却能准确地把信塞进去。研究者认为视觉有两条通道，带着主观感受的那条坏了，导航的那条还在工作。</p>
+<p>他接着说，动物的知觉恒常性、对新鲜事物的探索、对伤处的照料，都是判断主观经验的线索。章鱼好奇心很强，行动千变万化，很像带着经验的生命。有一次作者把手指按在海底，一条腕从海藻里悄悄伸过来，他猜它<span class="anchor">也许是在品尝我</span>。</p>
+<p>章鱼在这一章里是主要考察对象。它有丰富的感官、庞大的神经系统和复杂主动身体，会对新鲜事物试探，行动和外形千变万化。作者引神经科学家关于意识的一些特征来对照，认为好奇和对新异事物的注意值得重视。</p>
+<p>他也保留余地。感受有多种成分，整合经验、注意新事物、记忆、疼痛未必同时出现。承认某种动物有一些感受，不等于说它像人一样能回想自己、能讲自己的故事。</p>
+<p>章鱼的身体控制也在讨论之列。腕上的神经元很多，一条腕能自己探索、尝味道、做局部反应，脑又能在需要时统一指挥。这种半分散的结构让经验究竟集中在哪里变得很难回答。</p>
+<h3 class="marker">乌贼身上的屏幕</h3>
+<p>第5章写颜色。乌贼皮肤分几层，外层有上百万个能收放的色素囊，下面是反射和过滤光线的细胞，最下面反射白光。作者打比方说它像一块高像素的屏幕，还会鼓起突起改变质感。</p>
+<p>然后是一个对照。狒狒只会三四种叫声，听的一方却能从叫声顺序里读出一个故事。头足纲发信号的一端几乎无限复杂，接收的一端却很简单，社会生活远不如狒狒。大量信号似乎无人解读，像皮肤上的自言自语，让身体内部的活动露了出来。</p>
+<p>更奇怪的是，几乎所有头足纲动物都是色盲，多数只有一种光感受器，做实验也区分不了颜色。它们怎样把身体调成背景的颜色呢？可能靠亮度差异猜，也靠反射细胞像镜子一样映出周围的光。</p>
+<p>可背景在身后时，反射解释不通。研究者在2010年发现乌贼皮肤里有和眼睛相同的感光分子，这提供了一条线索，皮肤也许参与了看。作者提醒，这些线索还不足以解开难题。</p>
+<p>他观察乌贼之间的信号。一只巨型乌贼对着岩下的同类那一侧滚过云状波纹，朝向开阔海面的那一侧保持静止伪装。颜色在同一个身体上同时对两类观众说两种话。</p>
+<h3 class="marker">内心里的声音</h3>
+<p>第6章转向人类。人内心的喃喃自语有什么用，一派说只是泡沫，维果茨基等人说是思考的重要工具。达尔文认为复杂思想离不开语言，作者认为现有证据不支持这个强说法，没有语言的动物也能做很复杂的内在处理。</p>
+<p>他用动作与感知之间的内部副本来解释内心语言的起源。动作发出时大脑会备一份预期，这套机制在人身上长出了自我对话，让人能在心里摆弄念头、回头审视自己。</p>
+<p>书里还介绍全局工作空间理论，即大脑中大量活动无意识进行，只有一小部分进入一个共享空间被意识到。作者认为内部言语这类工具，能帮忙填补对复杂经验解释上的空白。</p>
+<p>第6章还讨论了心灵里的整合。大脑需要分清感官变化是外界造成的还是自己动作造成的，这件事在会移动的动物身上很普遍。章鱼和人都有类似需要，只是解决方式未必一样。</p>
+<p>人类语言让这个机制升级。我们能对自己下指令、预演对话、记下步骤。作者认为，这让经验多出一层，能把经验本身当作对象来看。</p>
+<h3 class="marker">只活一两年</h3>
+<p>第7章从一个让作者吃惊的事实起头。巨型乌贼和章鱼通常<span class="anchor">只能活一两年时间</span>。他曾以为那些老练地同他周旋的乌贼年纪很大，结果繁殖季末尾它们几周内掉皮、断腕、眼睛浑浊，接连死去。</p>
+<p>他介绍衰老的演化理论。自然选择对生命后期起作用的缺陷很难清除，加上外部死亡风险高的动物活到老的机会本来就少，于是倾向于早早繁殖。头足纲失去了外壳，身体软而脆弱，很难活长，便一次性繁殖后走向衰亡。</p>
+<p>章末讲到生物学家汉密尔顿。他研究衰老理论，生前写下理想的葬礼，希望遗体埋进巴西森林，让大蜣螂把身体变成幼虫的养分，自己化作一群飞虫飞进星空。</p>
+<p>作者还观察到一对章鱼。它们交配后一下午几乎不动，雄章鱼守在雌章鱼洞外不到三十厘米处，雌章鱼回洞时它还在原地。随后来了一场风暴，海浪打了四天，他再也看不到它们。</p>
+<p>雌章鱼通常只繁殖一次，产卵后守在洞里给卵冲水，一两个月甚至更久，卵孵化、幼体漂走后不久就死去。乌贼可以多次交配、分批产卵，但同样只经历一个繁殖季。生物学上这叫一次性繁殖。</p>
+<h3 class="marker">章鱼城邦和海洋</h3>
+<p>第8章回到那片扇贝滩，人们叫它章鱼城。第一批章鱼在一个沉下的异物旁挖洞，带回扇贝，贝壳越堆越多，反过来让别的章鱼能挖出结实的洞穴。章鱼在改造环境，环境又改变了它们的社会生活。鱼、乌贼和须鲨也被吸引过来。</p>
+<p>全书最后落到海洋。作者提醒，章鱼终究不是外星生物，它们和我们的智能都来自地球上的海洋。过度捕捞、污染和海水酸化正在改变这片起源地。他引用赫胥黎当年认为渔业不会枯竭的判断，那句话附带的条件是捕捞方式不变，而技术很快就变了。</p>
+<p>章鱼城还让作者想到平行演化。头足纲和脊椎动物各自长出复杂眼睛和大神经系统，章鱼在这样的聚居处出现的互动，也许提示只要条件合适，社会性的萌芽可以重新发生。他对此很谨慎，称这类观察还需要更多年份。</p>
+<p>书末讲一个他亲眼所见的对照。他家附近的海域长期过度捕捞，几乎捕空，而2002年划为保护区的一个小海湾几年后鱼群重现。他正是在那里遇见了启发自己写书的头足纲动物。</p>
+<p>作者最后提醒，章鱼和人类的相似之处，多数是各自独立找到的办法，眼睛、大脑袋、好奇心都是这样。正因为是独立找到的，它们才能告诉我们哪些心智特征容易被演化重复造出来。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">作者想让读者接受一件事，即心智可能不止一种造法，感受也可能不是到了人类才突然点亮。</p>
+<h3 class="marker">意识是渐变的</h3>
+<p>全书反对把意识看成开关。从细菌的趋避，到动物的整合行动，再到能区分自己与外界、能内心对话的心灵，是一条连续的长坡。章鱼处在坡上很靠前的位置，走的却是另一条路。</p>
+<p>这个看法改变了提问方式。与其问某种动物有没有意识，不如问它的经验有哪些成分，疼痛、整合、好奇、记忆各占多少。</p>
+<p>渐变的看法也带来伦理上的后果。如果感受有程度之分，实验室和渔业怎样对待头足纲就不能按它们和人像不像来决定。书里没有长篇讨论动物福利，但这个问题从意识理论里自然长出来。</p>
+<h3 class="marker">别拿人当唯一模板</h3>
+<p>章鱼的神经元散在腕上，身体没有固定形状，大脑结构同我们对不上。研究它时，人很容易按自己的样子去想象。作者一面写潜水时的亲近感，一面提醒哪些是观察，哪些是猜测。</p>
+<h3 class="marker">身体、寿命和心灵一起演化</h3>
+<p>头足纲丢掉外壳，换来灵活与聪明，也换来短命。这里有个让人唏嘘的组合，一套极昂贵的神经系统，只用一两年。作者把智力放进生态和寿命里解释，智力本身不会自动带来长寿或社会。</p>
+<p>另一个教训是单看大脑大小不够。章鱼神经元很多，社会很简单；狒狒叫声很少，理解却很复杂。智力要拆成具体能力，一项一项放回生活里看。</p>
+<h3 class="marker">哲学要下水</h3>
+<p>作者把哲学问题和亲眼观察连在一起。扇贝滩、塑料桩、DF的信封和维果茨基的儿童语言放在同一本书里，为的是让身心问题落到具体生物身上，少停在书桌上的思想实验。</p>
+<h3 class="marker">经验和身体分不开</h3>
+<p>书里反复拒绝把心灵想成住在身体里的小人。章鱼的感受如果存在，也和它八条腕里的神经、没有固定形状的身体连在一起。研究任何动物的经验，都得先看它怎样活、吃什么、被什么吃。</p>
+<h3 class="marker">对读者的要求</h3>
+<p>读这本书需要同时保留两种态度，对海里这个生命保持好奇和尊重，对自己的猜想保持怀疑。作者常在兴奋之后立刻补一句我们还不知道，这种节制是书的一部分。</p>
+<h3 class="marker">海洋是共同的来处</h3>
+<p>末章把视线从章鱼拉到整片海洋。心灵在水里起步，动物上岸时把盐水带进身体。如果过度捕捞和酸化继续下去，受损的除了资源，还有演化出过这些心智的环境。这让一本讨论意识的书，结尾变成了一份保护的理由。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">这本书最让人难忘的部分，多半是作者在水下遇到的那一下对视。</p>
+<h3 class="marker">大肠杆菌的记性</h3>
+<p>一个细菌靠比较此刻和片刻之前，决定直走还是翻身。这几页用很朴素的例子说明，记忆和行动在生命很早的时候就已经在一起。</p>
+<h3 class="marker">椰子壳</h3>
+<p>章鱼夹着两半椰壳，像踩高跷一样走过沙地，到了地方扣上就是房子。工具要在以后才用得上，现在只是累赘，这件事让人很难把它归为单纯反射。</p>
+<h3 class="marker">伸过来的腕</h3>
+<p>海藻丛里的章鱼只露一只眼，一条腕小心地探向人按在地上的手指，同时确保自己看得见对方。短短几行写出了两个陌生生命互相试探的样子。</p>
+<h3 class="marker">掉皮的乌贼</h3>
+<p>花纹绚丽的乌贼在几周内变得灰白、断腕、浮不稳。作者前面花许多页赞叹它们的皮肤屏幕，这里屏幕脱落，反差很强，衰老理论也因此有了分量。</p>
+<h3 class="marker">化作飞虫</h3>
+<p>汉密尔顿的葬礼愿望放在讲衰老的章节里，一下把冷静的演化论证拉到个人身上。一个研究为什么生命会衰败的人，想象自己死后变成一群虫子继续飞。</p>
+<h3 class="marker">色盲的变色大师</h3>
+<p>一种几乎分辨不了颜色的动物，是全世界最会配色的动物之一。作者把这个矛盾摆出来，给出几个候选解释，每个都有漏洞。读到这里能体会科学问题悬着的样子。</p>
+<h3 class="marker">暴躁的查尔斯</h3>
+<p>一只章鱼拽台灯、喷人、不配合实验。半个多世纪前的论文把它当作干扰项，作者把它读成个性的证据。同一组数据换一个问题问，结论就不一样。</p>
+<h3 class="marker">交配之后的风暴</h3>
+<p>那对章鱼守在相邻的位置，一下午几乎不动，随后大浪打了四天，观察到此中断。书里没有给出结局。研究野生动物常常这样，线索在最想知道的地方断掉。</p>
+<h3 class="marker">信号没人看</h3>
+<p>乌贼皮肤上花纹滚动不停，旁边往往没有谁在读。作者猜其中很多只是身体内部状态的外泄。一套为交流而生的精密系统，大部分时间在自言自语，这个画面很难忘。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">我认为这是一本很好的科学哲学入门书，读时要分清观察到的事和推出来的结论。</p>
+<h3 class="marker">强项是提问</h3>
+<p>作者把一个常常空转的哲学问题放进具体动物里，读者能明白为什么章鱼值得哲学家关心。文字清楚，章节之间有一条线索贯穿。</p>
+<h3 class="marker">弱项在最后一步</h3>
+<p>从复杂行为到主观感受，中间有一道缺口。章鱼会好奇、会护伤、会认人，这些提高了它有感受的可能，却没有直接证明。有评论者指出，书里最动人的段落往往也是最带推测的段落，水下的亲近感有时在替论证出力。我同意这个提醒。</p>
+<p>主观经验分级的说法很有吸引力，也留下一个难题，即坡的起点画在哪里。细菌算不算有一点点感受，作者倾向谨慎，读者可以继续追问。</p>
+<h3 class="marker">类比的分寸</h3>
+<p>乌贼皮肤像屏幕、章鱼像外星智能，这些比方帮助记忆，也会悄悄带进假设。屏幕是给别人看的，而乌贼的很多花纹可能根本没有观众。作者自己指出了这一点，读者也可以同样留心其他比方。</p>
+<h3 class="marker">适合谁读</h3>
+<p>对意识问题好奇、又怕抽象哲学的人，这本书很合适。想要系统的神经科学结论的读者会觉得不够，它给出的多是思考框架和几个可检验的方向。</p>
+<h3 class="marker">现在读还要加一层</h3>
+<p>书写于2016年前后，头足纲研究和动物感受的讨论之后仍在推进，部分细节应以较新的研究为准。书末对海洋的担忧，今天看只会更迫切。</p>
+<h3 class="marker">引用时要小心</h3>
+<p>书中许多观察来自作者和同伴在同一片海域的记录，样本有限。章鱼城的社交在别处是否常见，需要更多地点的研究来回答。把它当作一个很好的线索，比当作普遍结论更稳妥。</p>
+<p>中文扫描本个别字识别有误，查证术语时宜对照英文原版。</p>
+<h3 class="marker">读法</h3>
+<p>先读第1章和第3章，有了章鱼的具体印象，再读第4章的意识理论会轻松得多。第6章讲人类内心语言，是理解作者整套看法的关键，别跳过。</p>
+<p>同类书里，这本的特点是篇幅不长而范围很大，从细菌一直写到人的内心对话。代价是有些环节只能点到，读完意识理论的部分，想深究的人还需要读神经科学和动物认知的专著。</p>
+<p>如果只记一个画面，我会记那条从海藻里伸出来的腕。它小心、好奇，又随时准备缩回去。作者整本书做的事也类似，朝一个很难够到的问题伸手，同时留着退路。</p>
+<p class="closing-quote">章鱼告诉我们，心灵的大树上可能长着不止一根高枝，看见另一根，也就更认识自己这一根。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据中译本扫描文字版分段抽读写成，重点读了各章开头、关键论述和末章，并非逐字通读。扫描识别有错字，引号内只取识别正确的原句。</p><p>2. 章节内容与观点按原书转述。评论意见参考网络书评中对行为到意识推论的质疑，未逐篇细读全文。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《章鱼的心灵》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E7%AB%A0%E9%B1%BC%E7%9A%84%E5%BF%83%E7%81%B5#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
