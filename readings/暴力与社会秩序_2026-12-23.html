@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>暴力与社会秩序 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%9A%B4%E5%8A%9B%E4%B8%8E%E7%A4%BE%E4%BC%9A%E7%A7%A9%E5%BA%8F#catalogue" title="把《暴力与社会秩序》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">暴力与社会秩序</div><p class="cover-sub">社会怎样用特权买和平，又怎样从特权秩序走向权利开放秩序</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[美]道格拉斯·C.诺思 约翰·约瑟夫·瓦利斯 巴里·R.温格斯特 著　杭行 王亮 译</p><p><strong>译本</strong>格致出版社、上海三联书店、上海人民出版社，2013年6月，ISBN 978-7-5432-2209-0（英文原版2009年）</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">这本书由诺思、瓦利斯与温格斯特合著，目标很宏大，解释有文字记载以来人类怎样压住暴力、维持秩序，又为什么只有少数社会完成了向现代政治经济体制的转型。他们把答案凝练成两种基本社会秩序，一种靠限制进入与特权租金维系精英联盟，一种靠非人际关系化的开放进入和竞争维持稳定。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　在权利限制秩序里，掌握暴力与资源的精英组成支配联盟，限制土地、商业与组织准入来创造特权租金，让各方发现打仗不如合作划算。在权利开放秩序里，组织创建权向满足普遍标准的公民开放，政治与经济竞争互相支撑，租金很快消散。两种秩序不能一步跨过去，转型先在精英内部满足法治、永久性组织与统一控制军队三个门阶条件，再把特权变成普遍权利。</p></div>
+<div class="primer"><p><strong>读法</strong>　先读第1、2章掌握自然国家与支配联盟逻辑，再读第4、5章理解开放秩序的双重平衡与三项门阶条件。第3章英国土地史和第6章英法美转型史很长，可先抓土地契约、法人资格和银行特许权三条线。最后一定要读平装版前言与中文版前言，作者在那里修正了把重点只放在转型上的读法。</p></div>
+<table class="cast"><tr><th>概念</th><th>原书译法与含义</th></tr><tr><td>权利限制秩序</td><td>又称自然国家，靠限制组织与准入特权分配租金来控制暴力的秩序</td></tr><tr><td>权利开放秩序</td><td>公民满足非人际关系化标准即可创建组织的秩序，靠持续竞争维持开放</td></tr><tr><td>支配联盟</td><td>在权利限制社会中分享特权、协调精英行动并集体约束暴力的联盟</td></tr><tr><td>非人际关系化</td><td>不按对手的个人身份决定权利与规则，任何人满足条件即可同样适用</td></tr><tr><td>门阶条件</td><td>社会内部形成非人际关系化精英关系的三项条件，法治、永久性组织、统一控制军队</td></tr></table>
+<h3 class="marker">两次社会革命与三种社会秩序</h3>
+<p>第1章把人类社会史分成两次社会革命，一次约5000至10000年前的新石器农业与城市革命，一次约200年前开启的工业革命。暴力、组织、制度与信念是四个基本要素。三种社会秩序依次是觅食秩序、权利限制秩序与权利开放秩序，限制秩序靠精英关系和准入限制组织创建，开放秩序让互不相识的人按非人际关系化标准组建组织，原书概括<span class="anchor">只要满足某些最低的非人际关系化的标准，任何人都可以创建为大型社会所支持的组织</span>。</p>
+<p>第三组是组织密度。按Saur公司商贸组织数据，年人均收入低于2000美元的最穷国家平均每百万居民只有约2.8个这类组织，人均收入高于两万美元的国家每百万约63.6个；占样本总人口78.4%的低收入群体只拥有约13.1%的组织。作者再举美国对照，1776至1800年全国大约只有200个正式商业法人公司，而1997年全美营利法人组织超过2360万个、免税非营利组织约119万个，正式政府单位也达87504个。</p>
+<h3 class="marker">自然国家的支配联盟与和平租金</h3>
+<p>第2章给自然国家的运作机理。作者拒绝从某个拥有暴力垄断权的孤独主权者出发研究国家，因为国家本身是一个组织，内部有各自利益的成员；支配联盟被作者称为组织的组织。统治者只是联盟中的一个行动者，<span class="anchor">统治者只是支配联盟中许多相关行动者之一</span>，只有领导着强大联盟时国王才真正强大。</p>
+<p>原书写得明白，<span class="anchor">因为精英们知道，暴力只会降低他们的租金，故而他们有不争斗的激励</span>。书里把租金差额算得很直白，<span class="anchor">对于暴力专家来说，和平的租金就是在不打仗时和打仗时他们的资产所获得的回报的差额</span>。</p>
+<p>这套秩序里组织与精英身份绑在一起。组织提高精英生产力、扩大其可控资源，反过来让特权更值钱；只有精英内部能借联盟第三方实施搭建契约性组织。原书写道，<span class="anchor">将创建契约性组织的权利限制在支配联盟成员的范围内</span>能把强者的利益与联盟存亡绑紧。因此自然国家里的市场、公司与法律同样存在，只是它们首先服务精英联盟稳定，而不对所有人平等开放。</p>
+<p>“自然”二字指的并非美好或原始本能，而是历史默认形态。近一万年来大多数时期，对超过几百人的群体来说，这是最现实可行的秩序方案。美索不达米亚早期文明、都铎王朝英国和21世纪普京时代的俄罗斯差异巨大，却都被作者归入自然国家光谱。作者还把自然国家分为脆弱、初级与成熟三类，依据支配联盟组织化程度与结构稳定程度区分，同时承认现实类型不能一刀切。</p>
+<h3 class="marker">规模扩张、暴力考古与三类国家的动态</h3>
+<p>自然国家为何在大约一万年前兴起？作者用群体规模与暴力组织解释。觅食营居群典型规模约25至50人，季节性集合到200人左右已接近人际认知上限；群体扩大到数百上千人后，冲突机会超线性增长。作者引拉帕波特1968年的概念，随着规模扩大，让人愤怒的理由增长快过人口增长；认知处理极限又使多层协调出现压力，需要专业化军事与政治领袖。</p>
+<p>考古骨骼证据让这幅图不那么浪漫。作者引用对新大陆3431具成年土著骨骼外伤痕迹的估计，哥伦布前狩猎采集者群体暴力外伤预期比例约13.39%，哥伦布前定居城市群体反而约2.74%，哥伦布后不久村庄约9.48%。这说明小型早期群体的暴力水平可以很高，定居城市在样本里反而更低。不过作者也提醒新石器证据有限，不能据此断言所有原始部落都更暴力。</p>
+<p>在联盟内部关系上，自然国家不断经历再分配压力。价格变化、气候冲击、邻邦对手、继承死亡都会改变精英力量对比，迫使特权与租金重新谈。书里一个关键判断是，一旦成熟自然国家赖以维持的制度化精英安排被迫退回个人特权调整，联盟就会部分或整体瓦解，结果常是内战而非法庭里的平顺修正。</p>
+<h3 class="marker">英国土地法 产权悖论与辉格史批判</h3>
+<p>第3章把自然国家框架用到英国土地法与殖民制度比较。作者借德索托与发展文献提问，为什么对发展中国家来说界定清晰、容易转让的土地产权那么难落地？他给出自然国家内部的产权悖论，产权更清晰有保障当然提高土地价值，可它同时削弱了统治者用土地分配和收回调节精英关系的杠杆。精英群体内部因而在保障土地产权上存在利益冲突。</p>
+<p>作者明确反对辉格史观的目的论。赫伯特·巴特菲1931年《辉格史观》批评的那种历史写法，把1066年诺曼征服到1688年光荣革命写成权利必然战胜暴政的直线史。本书反过来强调，英格兰土地法演进里既有产权保障增强，也有国王与贵族围绕土地保有权反复争夺。作者举理查德·约克公爵的故事为例，父亲因叛国罪被处死、财产被剥夺，留下很少家业；只因叔父在他父亲之后去世且无男嗣，才避开王室的继承没收而继承了叔父全部家产，1432年成年后成了亨利六世时期全英最富有的土地所有者。</p>
+<p>这个个案被作者用来同时说明流动与稳定。一方面1300至1475年间，按25年为周期计算的贵族议员被“除名”率在24%到35%之间，血统资格与家产随时因政治罪名变动；另一方面1640年议会62位最主要土地所有者中，约一半后裔或家族到1874年仍拥有3000英亩以上土地。贵族集团是个有相当稳定性的少数，却绝非封闭死水，小圈子不过百余权贵左右国家政治，底层能干者也有机会沿阶梯往上爬。</p>
+<p>中世纪的军事与金钱纽带则用“异态封建制度”来讨论。爱德华一世1276至1277年第一次威尔士战争里，按封建义务该出兵的骑士约7000人，实际只征召了375名，其余收取免役金另雇兵。14世纪大领主身边形成由家丁、侍从和统一服装标识的私人队伍，保护人与客户网络靠土地、金钱和人情织成。作者引麦克法兰对19世纪史学家的修正，金钱并不天然等于腐败，它只是安排人际关系的另一种媒介。</p>
+<h3 class="marker">权利开放秩序的双重平衡与大政府</h3>
+<p>第4章谈权利开放秩序为什么和平且能自我维持。在这些社会里是韦伯式规则结构，政府在明晰、广为理解的规则约束下垄断合法暴力，军事与警察机构依法使用暴力，政治组织控制这些机构，而对政府的控制权本身可以按公开规则竞争。作者把暴力控制与权利开放之间的循环称为良性循环。</p>
+<p>他们批评经济学与政治学各管一半。经济学把开放与产权当给定，只研究市场均衡结果，解释不了政治系统为何愿保护合同和创建市场制度；政治学把民主与竞争当给定，解释不了为什么自然国家里的民主常撑不起市场经济，而开放秩序里的民主能支撑繁荣市场。单一系统分析漏掉了经济与政治、社会组织之间的交叉支撑。</p>
+<p>开放秩序还有一个反直觉结论，政府反而更大。公民普遍抱持包容、平等和共享增长的信念，因此社会提供义务教育、广泛基础设施和失业养老健康保险。这些公共政策补充了市场，把市场经济收益更广泛地分给公民并降低个人参与市场的风险，从而削弱人们追求破坏效率的再分配方案的需求。不同文化侧重也不同，作者特别说英美更重法律面前平等，东亚更重共享成长。</p>
+<h3 class="marker">政党竞争、忠实的反对党与内生多元论</h3>
+<p>第4章后半用美国与英国政党史讲信念变迁。19世纪30年代范布伦讨论政党生存时说，没有外部对手，党内派系就没动力彼此妥协；书里引霍夫施塔特概括的历史教训<span class="anchor">没有了外部压力来推动团结，内部的瓦解就无法控制</span>。18世纪90年代美国政党初兴时都想消灭对手，1816至1824年联邦党消失后的善意时代里，民主共和党反而分裂内耗。到19世纪30年代才形成有忠实反对派的两党体系信念。</p>
+<p>作者对达尔1962年《谁治理》多元论的推进很精彩。旧多元论把各利益集团在公共议题上的活跃程度当成外生给定，本书说活跃度是内生的，某个群体若在一项议题上榨取过多特权，原本不关心的旁观群体会被惊动并组织起来反对，政治力量对比随之改变。意识到这一点的群体有动力克制要求，于是形成开放秩序下的自我调和机制。这解释了为什么某些特定市场仍可能被卡特尔化，而整体秩序不至于被少数集团锁死。</p>
+<h3 class="marker">转型两步与三项门阶条件</h3>
+<p>第5章是全书的枢纽。作者先直接对话阿西莫格鲁与罗宾逊2006年《民主与独裁的经济起源》。阿西莫格鲁一方用精英与非精英两大群体解释民主，问精英为何会让权给多数公民，答案常是革命威胁下让权比被推翻少失一点，民主改革提供可信承诺。诺思三人批评这个模型把精英看得太统一。在自然国家里<span class="anchor">精英并非一个统一的群体</span>，内部有派系、竞争乃至战争，无法集体拍板做决定。</p>
+<p>因此转型第一步不在公民革命夺权，而在支配联盟内部。社会并非从权利限制直接跳到权利开放，而是分两步走，第一步支配联盟内部精英关系从人际关系化转成非人际关系化，第二步再把这种安排扩展到更多公民。作者给转型定下三条逻辑约束，起点制度与行为必须还符合自然国家逻辑；变迁必须符合联盟成员当下利益，尽管结果未必合其初衷；每一步扩展必须靠现有政治经济结构撑得住。</p>
+<p>三个门阶条件在正文列得很清楚，第一是<span class="anchor">对精英的法治</span>，所有精英适用同样规则，把针对个人的特权变成全体精英共享的权利；第二是<span class="anchor">公共或私人领域内的永久性组织</span>，组织能独立于创办或领导个人存在；第三是<span class="anchor">对军队的统一控制</span>，军事权力集中服从统一指挥而不散落在各领主私军。三项相互支撑，但谁先谁后的固定次序作者承认不清楚。</p>
+<p>门阶不等于必然转型。作者举雅典、罗马共和国与文艺复兴北意大利为例，明确说<span class="anchor">这三个社会在西方历史上十分出名</span>，它们曾试图给精英创制“公民”这种非人际关系化身份，而原书明确点出它们没有产生开放社会。这句提醒把全书的决定论倾向挡在门外，门阶条件提供可能性，不提供历史保证。</p>
+<h3 class="marker">永久性组织难题与国王二体</h3>
+<p>永久性组织这一条件最容易被现代人低估，第5章花了很长篇幅讲罗马、教会与君主权。作者反问一个简单问题，<span class="anchor">如何使现在所有活着的人都相信还未出生的那个人将会遵从合同</span>？要建立一个超越任何个人寿命的承诺，组织必须有自己的身份，不能只靠某个领袖说了算。</p>
+<p>罗马帝国虽能维持500年以上行政结构，却没能把皇权彻底置于法人约束下。书里一句话道破，<span class="anchor">罗马皇帝是凌驾于法律之上的</span>，终极统治权绑在会死亡的个人身上。市长代表城市办事，个人与法人责任分不清；皇帝可按意愿解散或改动法人实体，组织再久也无法超出皇帝意志。这就解释了为何罗马发展出组织法，却没解决组织的永久性。</p>
+<p>解决办法来自法人财产与君权二体观念的汇合。13世纪誓言要求国王、教皇、主教处分集体财产前须经法人团体同意，书中区分教会集体资产与国库财产，强调它们是法人团体集体所有，领袖可以管理却不可随意分割。坎托罗维奇在《国王的两个身体》里概括的二体论进一步把国王分作两层，一个是会生病死亡的肉体个人，一个是法人的、永久延续的职位身体。</p>
+<p>国王二体解决的是私人利益与职位责任分开的问题。现任国王不能在位时单方面把国库土地送给私人让继任者无法收回，因为他动用的是法人职位的财产。但光有国王职位还不稳，还得有另一个永久法人实体来同意与监督让渡，比如议会或社团会议，这就是原书强调的至少两个永久性实体彼此制约。经济资产不可让渡和集体同意程序，就这样把现任官员放进了规则笼子。</p>
+<h3 class="marker">特权转为权利 1790年前后的观念逆转</h3>
+<p>第6章标题叫真正意义上的转型。第6章开篇给出精英为什么会把特权变成权利的心理机制，个人特权在派系斗争中容易成为别人攻击目标，普遍规则保护下的权利反而更稳。</p>
+<p>原书写道，<span class="anchor">当精英普遍认识到如果特权是界定为普遍享有的权利</span>，<span class="anchor">其特权在精英内部斗争中将变得更加稳固</span>，转换就开始发生。权利开放<span class="anchor">权利开放并不要求是对所有人开放</span>，只要求足够大比例的人口能按意愿创建政治经济组织。</p>
+<p>18世纪政治思想看反了这一点。直到1790年前后，英国辉格党、法国共和主义者与美国建国者几乎都把政党和法人团体当作共和政体的威胁。麦迪逊《联邦主义者文集》第十篇讲利益平衡，休谟讨论政治能否化约为科学，孟德斯鸠看英国宪制，核心都是让国王、贵族与平民或各派系彼此制衡，防止一派操纵经济特权吃掉公共权力。作者强调，这套制衡理论本身是在自然国家逻辑里思考问题，并非在设计开放进入。</p>
+<p>博林布鲁克批评的并非凭空阴谋。18世纪20年代英国英格兰银行、东印度公司和南海公司三家大公司持有政府债务近35%至40%，垄断伦敦票据发行与对亚洲贸易，股票持有人、公职与退休金领取者在下议院力量很大。政府靠债务、官职与合同拉拢议员，议会独立性自然受威胁。作者承认辉格反对派看到了真实的经济特权干政问题，只是当时他们开不出开放组织的药方，反而更想限制党派与公司。</p>
+<h3 class="marker">英、法、美三种早期转型路径</h3>
+<p>法国路径剧烈反复。1789至1875年间法国更换了十多部宪法，选举权从按财产和居住年限严格限制走到1848年所有男性普选，但革命领袖如拿破仑更像新精英上位而非权利开放先锋。19世纪40年代法国精英庇护关系仍很强，作者引当时法国谚语自嘲法国人是被管理着而非被直接统治。军队虽大体保持政治独立规范、派系较少直接动用军队镇压对手，街头暴民起义却多次推翻政府。</p>
+<p>1848年6月第一次普选结果出人意料，900名议员几乎全自称共和派，真正城市共和派席位不到300，左派只有70至80席，秘密保皇派接近300席。同年12月路易·波拿巴在超过700万张选票中拿下550万张当选总统。随后秩序党推动限制新闻与削减约三分之一选举权；1851年12月2日波拿巴发动代号卢比肯行动的政变，在床上逮捕梯也尔等政敌，全国逮捕22000人并把10000人流放阿尔及利亚或卡宴。</p>
+<p>政变后全民投票反而给他合法性。1851年12月21日公投通过支持，1852年新宪法与立法选举随后举行，12月确立拿破仑三世帝国。书里一句反讽概括他，法国第一位民选总统同时是最后一位君主。即便1852年恢复普选，政府靠官方提名候选人控制议会。法国的教训是普选、全民公投与民选总统头衔本身都能存在于自然国家逻辑里，单靠扩大选票不等于开放进入。</p>
+<p>美国经济转型同样充满利益交换。19世纪20年代州立法机构靠特许银行、运河与收费公路牌照筹资，所谓无税财政让政客不用加税就能建设施，极难抗拒。纽约范布伦领导的政治派系通过银行牌照捐款筹资，1821年修州宪法规定批准银行特许需三分之二多数，使少数派系能垄断牌照利益。这类组织后来就发展成全国性政党。</p>
+<p>1832年前后杰克逊与第二银行的“银行战争”是关键节点。第二银行行长与克莱推动提前延长特许权，试图把银行当大选议题；杰克逊动用总统否决并强迫党内一致投票维持否决，打破旧有制衡习惯。支持者与反对派各自组党，民主党和辉格党互相指对方用经济特权搞派系腐败，作者认为现代意义的国家政党联盟在此过程中成形。</p>
+<p>真正的转折在19世纪30年代后期债务违约之后。1839年经济下滑，各州大举借债投运河铁路，1842年前有8个州及佛罗里达地区发生州债违约。选民发现不用加税的公司债券承诺是假的，解决办法是1842至1851年间多个州修宪限制借款须先经选民投票，并颁布普通股份公司法，让任何满足条件的人都能组建股份公司，不必再向议会乞求特殊特许。威廉·莱格特在报纸上反复论证普通公司法与平等原则一致。开放组织准入并非理论家的先手蓝图，而是从清理特许租金与财政危机里长出来的。</p>
+<h3 class="marker">从军事革命到适应效率 最后一章的收束</h3>
+<p>第7章回到社会科学议程。作者批评现有社会科学模型多假设一个可重复、可预知、统计上遍历的世界，相同问题会反复出现并可用既有解回答；现实中很多变化是前所未有的。他用奈特不确定性指称这种不可事先概率化的处境，并提出适应效率概念。一个社会能不能活得好，不只看成次配置效率，还看它有没有试验、保留成功和淘汰失败的制度通道。</p>
+<p>他们对增长史的判断再次出人意料。农业发明到19世纪初长期人均收入增长率接近零；而过去两百年一些社会真正增长起来，关键不在于繁荣年份涨得更快，而是负面冲击变少了。原书写道，<span class="anchor">经济之所以增长是因为社会产出的负面冲击减少了</span>。权利开放秩序靠分散决策、创造性毁灭和频繁试验提高适应新问题的概率。</p>
+<h3 class="marker">两个发展问题 前言里的重要修正</h3>
+<p>这本中译本的平装版前言与中文版前言，对理解全书分量至关重要。平装版前言把开放秩序核心总结为三个观点，用特权买暴力精英的合作、有记载历史约99%都是自然国家历史、发达国家须经历向开放秩序转型。但作者紧接着回顾18、19世纪政治思想家对“腐败”的担忧，指出他们说的腐败并非小偷式贪财，而是政治行动者创造经济特权维持联盟统治。麦迪逊、孟德斯鸠那些人当时根本不知道开放秩序长什么样，只想解决自然国家内部怎么更好运转。</p>
+<p>作者由此明确分出两个发展问题。第一个是从权利限制到权利开放秩序的转型，是精装正文第5、6章的主线。第二个是在权利限制背景下改善社会，即从脆弱自然国家走向更成熟、更能保护精英秩序与组织的自然国家。作者也在平装版前言里直言，当今世界上大多数自然国家面对的问题并并非马上整体转型，而是怎样把本国秩序运转得好一点。</p>
+<p>这也是后续研究的纲领。作者与世界银行韦伯合作，组织团队把框架用于菲律宾、韩国、孟加拉国、印度两个邦以及墨西哥、智利、刚果、莫桑比克等案例，写进《暴力的阴影》一书。中方阅读者关心的中国问题在中文版前言里专门回应，作者承认原书聚焦英法美先行者，未能专门讨论中国近30年成就与问题，并借利普塞特观察讨论收入增长是否会带来新群体要求公共选择话语权。他们把这段话放在作者自序里，表明立场，而非替现实中国给出预言时间表。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书真正的理论贡献，是把限制市场与结社从单纯坏政策解释成一种维持精英和平的机制，再用这个机制说明为什么好制度本身没那么容易落地。</p>
+<p>第一，暴力没有被假定为只在国家之外。主流政治学爱谈垄断暴力后的国家，这本书反过来问垄断之前是谁按住拿枪的人。答案并非靠某位开明君主的善意，而是靠让拿枪的人也分到排他性资源租金，使他明白内斗只会损失自己的租金。和平被当作一份精英之间算过账的生意，这解释了很多看起来荒唐的制度为什么能活几千年。</p>
+<p>第二，经济与政治在自然国家里本来就是一个系统。经济学家喜欢先设定产权保护再谈市场发展，本书指出保护什么、保护谁的产权，首先取决于联盟内部怎样分利益。土地产权更稳固有利交易，也会拿走掌权者随时调配封赏的筹码，所以精英自己就在保护产权这件事上三心二意。把制度移植过去，若不同时改变联盟里的激励，纸面法律就会换一种用途。</p>
+<p>第三，作者把竞争和权利开放看作相互撑腰的两个系统。政治上有开放结社与反对党，才能组织公民监督当权者；经济上有开放进入与真实竞争，设租政党才会因税基缩水与资本外流付出代价。单靠民主选举而没有经济结社开放，政府很容易用特许牌照笼络支持者；单靠市场开放而政治无法竞争，当权者又能随时用行政特许掐死新企业。</p>
+<p>第四，门阶与转型两步把历史偶然性放回了核心位置。精英并非铁板一块，因此权利开放不必先靠对大众民主让步，可以先在精英内部把给我的特权改成给我们这一类人的权利。英国贵族与宗教法人史说明，非人际关系化最原始含义并非人人平等，而是把规则从看你是谁先改成看你占哪一类位置。只有当这套习惯够牢，扩展才走得下去。</p>
+<p>第五，两本前言的修正在政治上比正文更审慎。正文最容易被读成所有国家早晚都要奔向西方式开放秩序；作者后来亲手把重点拉回第二个发展问题。对多数自然国家来说，把脆弱暴力联盟升级成组织稳定、内部有规则的自然国家，本身就是艰难而有意义的发展，不必把每次改革都讲成通往自由民主的预演。</p>
+<p>第六，作者把组织密度当成现代发展的底层指标。政体宪法和市场法条容易看见，真正难抄的是大量独立公司、社团、学校、协会和专业组织，以及愿意给陌生组织提供合同执行与纠纷裁决的法院和官僚系统。自然国家对这类组织并非全禁，而是只让联盟信得过的人办、只在不威胁特权时让它们长。组织越少，普通人越难在选举投票之外用集体行动维护利益。</p>
+<p>第七，这套框架对“腐败”的理解很特别。平装版前言特意区分了贪污私用公款和政治性腐败，后者是掌权者靠制造经济特权来喂养政治联盟。用今天常说的话讲，就是靠牌照、专营、土地和贷款把政治支持买下来。照这个定义，一些账面反腐很严的国家仍可能在自然国家逻辑里运行，因为政府照样靠限制组织准入来稳住联盟；相反，议会吵得再凶、党派互骂再狠，只要没人能靠特权垄断组织创建，就不属于那种腐蚀共和的腐败。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处最值得细看，贵族除名率与约克公爵的家产运气，教会和国家为了永远存在吵架的法人史，以及美国州政府拿银行牌照换党的故事。</p>
+<h3 class="marker">父亲被处死，侄子反而暴富</h3>
+<p>约克公爵那段故事像传奇，作者却拿它算制度账。父亲因叛国被处死、财产没收，只给儿子留下少量维生物；结果叔父死在他父亲之后，且没有男嗣，财产因死亡顺序不同逃过了王室追缴。到1432年理查德成年时，又逢马奇伯爵去世无嗣，他一下继承成亨利六世时期英格兰最富有的地主。</p>
+<p>作者用这么戏剧性的继承细节说明两个看似矛盾的事实，中世纪贵族个人命运极不稳定，1300到1475年各25年周期里议员被除名比例在24%到35%之间，谁也不敢把位置当铁饭碗；可作为一个整体阶层，它又稳得很，1640年的大土地贵族家族到1874年仍有大半保有大量地产。个人家族大起大落，精英圈子整体不散，这正是自然国家靠身份位置而非固定个人维持韧性的活标本。</p>
+<h3 class="marker">让死人约束活人有多难</h3>
+<p>谈永久性组织时，作者把一个哲学味很浓的问题写成了扣人心弦的制度悬念，怎样让今天活着的人相信还没出生的继承人将来也会守约？接着他把罗马皇帝、中世纪教皇、康斯坦茨会议与“国王二体”串成一条线。罗马皇帝一句命令就能改规则，组织再老也不算永久；教会大分裂里几位教皇互指对方非法，总理事会想每五年开会约束教皇，教皇干脆拖着不召集。</p>
+<p>最妙的是二体论的解决办法。它没说每个人从此道德变高尚，而是把坐在王位上的那个活人与王位这个法人职位在法律上拆成两个身份。活人国王可以吃饭睡觉做错事，职位国王却有不能随手送掉国库资产的边界，再配一个同样有永久法人资格、要它点头才能让渡财产的集体机构。现代公司的独立法人地位听着平常，背后是这么几百年跟教皇与国王磨出来的法理。</p>
+<h3 class="marker">银行牌照怎样养出了现代政党</h3>
+<p>美国银行战争这一段把政治史从总统演说拉回到牌照生意。纽约的政治派系让银行申请者捐款给党，再在州宪法里塞进批准新银行须三分之二多数的门槛。外人看着是三权分立修宪，内行知道三分之二多数刚好把牌照批给谁锁进自己派系手里。这就是作者说的无税财政，政客不增税也能办大事、养组织，选民自然欢迎。</p>
+<p>可这条路后来又栽在财政危机里。1830年代各州用债券砸运河铁路，许诺分红替纳税人还债，结果1839年后八州加一块领地违约，谎言破产。转型没有靠某位思想家唤醒人民，而是修宪把发债放进选民投票，再用普通股份公司法把办公司从找议员买特许改成人人按条件可办。把租金从议会谈判桌上拿走，竞争才真的开放。</p>
+<h3 class="marker">雅典罗马与北意的门槛外停留</h3>
+<p>第5章特意举三个没有走通的历史例子，雅典、罗马共和国与文艺复兴时期的北意大利。三者都在精英内部造出了公民这种按制度身份而非纯血缘家族相处的形式，触及门阶标准，却都没演化出权利开放秩序。作者明确写下它们<span class="anchor">最后都没产生权利开放社会</span>。</p>
+<p>这几例对全书的写法是一种自我约束。若只拿英法美倒推历史，门阶条件很容易被写成注定成功的前两步；作者偏把先行者路上的失败旧例摆在旁边，提醒读者精英身份非人际关系化只是开门条件之一。外敌压力、联盟内部新派系以及经济特权分配失衡，都可能把已经跨上台阶的社会再推回去。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一部概念穿透力很强的理论著作，支配联盟、租金与门阶条件如今已是发展政治经济学的通用词汇；它的弱点也和它的强项绑在一起，就是解释太能兜住现实，反例反而不好找。</p>
+<p>最扎实的部分是对自然国家内部机制的回答。它解释了一个让新古典制度经济学头疼的现象，为什么把正式法律、公司和产权文本抄到许多国家，效果却完全两样？因为法律本身在限制秩序和开放秩序里扮演不同角色。韦森中译本序引原书对比德索托《资本之谜》时也强调，在限制秩序里普通民众享受不到法律与组织准入的好处。这个视角比落后国家只是缺产权法律深刻得多。</p>
+<p>第一处风险在于概念弹性与可证伪性。自然国家被定义为从脆弱到初级的多种形态，美索不达米亚、都铎英国和普京时代俄罗斯全装进同一个词，跨度几千里与数千年。解释力很大的代价是什么国家都像自然国家，产权好却改革受阻，可以说是自然国家逻辑强；经济开放而政治收紧，可以说是失衡未持久或只是阶段未到。没有一个简单观察能直接把它证伪，读者得自己留一份警惕。</p>
+<p>第二处是对自然国家租金解释的过度经济化倾向。精英克制暴力被归结为不打仗租金更高，很清爽；可宗教信念、荣誉伦理、身份忠诚与纯粹仇恨有时让强者宁可少拿钱也要开战或清洗。作者在框架四要素里专门写了信念，也在最后一章承认对信念来源理解不充分，但前六章模型运转主要还是利益与租金在推。用租金解释宗教冲突或革命狂热时，解释链会拉得很长。</p>
+<p>第三处是门阶条件与西方经验的特殊关系。对精英法治、法人永久性、统一军权这三条，由英法美追溯回去整理出来非常自洽，可其他文明起点未必相同。中国古代郡县制下的统一文官与强国家控制，能否对应这里的精英法治？奥斯曼与清代商业组织的法人形态也不同。书里用雅典罗马北意说明门阶会失败，避免直线论；但在说明非西方社会怎样走向开放时，英法美模板的分量仍然过重。</p>
+<p>第四处是作者自己对第二个发展问题的修正来得稍晚，修正后全书重心就略显分裂。精装正文主要证明开放秩序怎样从精英内部长出来，平装与中文版前言却告诉读者，今天大多数自然国家更紧迫的是把脆弱自然国家治理得更稳，而非追求开放。两本书的读者如果只读正文第5、6章，很容易把作者的方案误读成一味劝人快速开放准入；若只读序言，又会觉得正文历史案例只是背景。阅读时必须把两个层次并在一起。</p>
+<p>与阿西莫格鲁和Robinson之争也不能只听本书一面。本书批评他们假定精英统一，这一刀有力；可阿西莫格鲁等人对非精英集体行动与外部威胁下联盟重组的分析，同样能解释为何精英会在压力下抱团出让权利。把两种机制都放进模型，即精英内部派系重组与非精英压力一起考虑，往往比单独押一边更能解释具体国家转折。本书在后续发展中国家里也把外部威胁与公民社会作用提了出来，理论上还有继续整合空间。</p>
+<p>版本与阅读层面要交代清楚。本书汉译本作者与译者都付出很大心力，韦森在中译本序里直言英文原著不如诺思早年《制度、制度变迁与经济绩效》那样思想明确、逻辑一贯，并夸杭行译文比英文原著更清晰流畅。这个评价对照正文能体会，抽象概念叠得多，历史引文与拉丁法词不少。</p>
+<p>本次写作依据的PDF文字层是扫描OCR，页眉页码、全角字母和个别字词有误识，故引文只挑连续干净段落核对，具体表格数值按正文叙述转述。术语上本书译作权利限制秩序、权利开放秩序与门阶条件，其他中文书常译限制进入秩序、开放准入秩序或门槛条件，跨书检索时记得换关键词。初读先抓第1、2、4、5章主线，第3、6章历史细节当案例库翻即可。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 正文概念、史实数字与引文依据格致出版社等2013年6月版杭行、王亮译本PDF扫描OCR文本核对，ISBN 978-7-5432-2209-0；OCR文本含全角字母数字及个别错字（如“进人”掩入等），引文均选用无错字连续原文并经规范化子串核验，表格连排乱码数字未直接引用。</p><p>2. 平装版前言与中文版前言属作者后续补充说明，其关于两个发展问题、后续《暴力的阴影》案例研究与中国问题的表态已和精装正文观点分别标注；后续研究英文版年份在不同前言脚注中有2012与2013两种写法，故本稿未写死年份。</p><p>3. 第四部分对可证伪性、租金解释过度、西方门阶特殊性与两种转型机制整合的评价为解读者的分析判断。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《暴力与社会秩序》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%9A%B4%E5%8A%9B%E4%B8%8E%E7%A4%BE%E4%BC%9A%E7%A7%A9%E5%BA%8F#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
