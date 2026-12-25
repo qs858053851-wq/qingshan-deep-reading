@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>末日松茸 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%9C%AB%E6%97%A5%E6%9D%BE%E8%8C%B8%EF%BC%8C%E8%B5%84%E6%9C%AC%E4%B8%BB%E4%B9%89%E5%BA%9F%E5%A2%9F%E4%B8%8A%E7%9A%84%E5%85%B1%E7%94%9F%E5%8F%AF%E8%83%BD#catalogue" title="把《末日松茸，资本主义废墟上的共生可能》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">末日松茸</div><p class="cover-sub">一位人类学家追着一朵野蘑菇走过四国，追问进步的许诺落空以后，人和别的物种怎样在废墟里活下去</p></div>
+<div class="cover-meta"><p><strong>著者</strong>【美】罗安清（Anna Lowenhaupt Tsing）著　张晓佳 译</p><p><strong>译本</strong>华东师范大学出版社，ISBN 9787576004205，中译副题为资本主义废墟上的生活可能</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">主线可以这样交代。松茸只长在被人类折腾过的森林里，采它卖它的人大多没有固定工作，运它去日本的链条又把这些散漫的劳动变成资本。作者顺着这朵蘑菇，写进步之后的生活和生态。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　俄勒冈废弃的松林里长出昂贵的松茸，难民和退伍兵采它，日本人把它当礼物送人。作者借这条链子说明，资本主义靠收割它并不控制的劳动和自然积累财富，而废墟里仍有共生的可能。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合对全球供应链、生态和不稳定就业有兴趣的人；第一次读可先看序言、第4章和第5章，再回头读森林部分。</p></div>
+<table class="cast"><tr><td>概念</td><td>一句白话</td></tr><tr><td>不稳定性</td><td>没有保障，随时会因别人而受伤或得救的状态</td></tr><tr><td>交染</td><td>相遇使彼此改变，没有谁是纯净独立的</td></tr><tr><td>规模化</td><td>不改变框架就能无限扩张的本事</td></tr><tr><td>攫取积累</td><td>龙头企业不控制生产过程，却把别处生出的价值收进自己账上</td></tr><tr><td>潜在的公有地</td><td>散落各处、常被忽视、可能被动员起来的互助缠绕</td></tr></table>
+<h3 class="marker">迷路时递来的一朵蘑菇</h3>
+<p>开篇是作者第一次在喀斯科特山脉找采摘者。她在一片只有扭叶松和浮石的荒地里迷了路，天快黑时被一辆小货车捎上。车上是瑶族年轻人高和他的叔叔，一九八〇年从泰国难民营到了美国。</p>
+<p>当晚高带她上山，用棍子往一处空无一物的地面一戳，撬起一朵肥厚的蘑菇。那气味让她震惊。瑶族山民、日本的珍馐和一片废弃的工业林，怎么会凑到一起，全书由此发问。</p>
+<p>这片荒地并非自然的原貌。那里曾是伐木业的重镇，大树砍光，公司撤走，剩下锈铁罐、废弃营地和拥挤的扭叶松。最值钱的食材偏偏从最不体面的地方长出来，这个反差是作者选中松茸的理由。</p>
+<p>序言给出背景。松茸是野生菌，靠滋养树根活着，在日本是秋天的象征和贵重礼物。据说广岛原子弹过后，废墟里最先冒出来的生物就是它。日本森林变了样，松茸从七十年代起稀少，于是进口商把眼光投向全世界。</p>
+<p>松茸的价格本身也带着故事。日本进口商按产地给它排座次，采摘者多是难民和失业者，丰年收入胜过打工，歉年连油钱都挣不回。作者借它看的，是几乎人人靠资本主义吃饭、却很少有人拿得到固定工作的局面。</p>
+<p>作者由此定下写法。她做的田野遍及美国、日本、中国和芬兰，写成一组短章节，插进气味、追踪、起舞几段插曲。书里反复出现的处境叫不稳定性，她说它让“不可预测的遭遇改变了我们”，而且已是全世界共有的状况。</p>
+<h3 class="marker">交染与规模</h3>
+<p>她先拆掉一个老假设。新古典经济学和群体遗传学都把个体当作自足单位，只顾扩张自己的利益。作者反对，说生存要靠合作，合作就会被对方改变。瑶族从中国南方山地逃到老挝、泰国，再到美国，身份一路叠加。</p>
+<p>森林也一样。白人先把西黄松大量砍掉，林务局又几十年扑灭火情，不怕挤的扭叶松于是铺满山坡，四五十年后松茸跟着来了。这片丰收是砍伐和防火两件事无意中合出来的。</p>
+<p>苗族的例子更锋利。越战中王宝将军替美国中情局招兵，整村整族被编进战争，一种强烈的苗族认同由此铸成。作者说的交染并不温情，多样性常常来自战争、灭绝和帝国，干净的起点从来没有。</p>
+<p>规模这一章讲反面例子。葡萄牙人在巴西种甘蔗，甘蔗靠插枝繁殖，棵棵一样，工人是从非洲掳来的奴隶，没有当地亲友可逃。两样都可以随意替换，种植园便能一块接一块复制，这成了后来工厂的样板。</p>
+<p>这里的关键词是异化，她的意思是把人和物从原来的生活关系里拔出来，变成可以单独计价、随处调运的资产。甘蔗和奴隶都被拔得很干净。进步的许诺就建立在这种拔法可以一直重复下去的信心上。</p>
+<p>松茸正好相反。它离不开活树和林子里的众多邻居，日本人花了大笔钱也没能人工种出来；采它的人自己找活路，没法排班管理。作者也提醒，不能规模化不等于好，不受管束的伐木者毁林比科学林业还快。</p>
+<h3 class="marker">保值票市场</h3>
+<p>第二部分进入商品链。偏僻的俄勒冈公路边，买手搭起帐篷，傍晚收购。价格一夜能差十美元，二〇〇四到二〇〇八年顶级货每磅从两美元到六十美元。所谓<span class="anchor">保值票</span>，是买手答应晚些时候价涨了，给早卖的人补差价。</p>
+<p>竞价像演戏。现场代理约好十美元起，转头就让自己的买手加价，间谍、假采摘者轮番打探。散货船商和出口商在后面接货，最后一环是日本进口商。热闹的目的是把价抬高，好从日本那头多要出一点钱。</p>
+<p>采摘者反复说的是自由。他们不把这叫工作，老挝人赛解释，工作是听老板吩咐，采蘑菇是找自己的财运。瑶族祖母奈通的女儿天天打电话催她回去带孙子，她舍不得山里的日子，回说得先挣够办采摘证的钱。</p>
+<p>这份自由背后多半是战争。白人越战老兵里有逃兵躲进山里再没出去；柬埔寨人恒在民兵里踩雷丢了一条腿，在松茸山里和同伴自称完整；苗族人把丛林看成老挝的战场，老挝人热衷钻禁区。</p>
+<p>营地里处处是旧伤。苗族采摘者穿迷彩，是怕白人猎人把自己当猎物；许多瑶族人想在林子里重建老挝乡村的生活。同一个自由，每群人填进去的内容都不一样，却都足以让他们年年回来。</p>
+<p>恒告诉作者，踩雷后他求同伴开枪打死他，后来被救到泰国、再到美国装上假肢。亲戚不肯带他上山，一位阿姨把他丢在营地让他自己找路，他找到了蘑菇。这样的人把采摘看作自己还能行走的证明。</p>
+<p>作者还拿日裔美国人对照。他们二战时被关进安置营，战后被迫改掉日本习惯，做百分之两百的美国人。八十年代到来的东南亚难民赶上福利削减，没人要求他们从里到外改造，一个自由的表态就够入场了。</p>
+<h3 class="marker">日元、美元和一夜之间的商品</h3>
+<p>第8章把镜头拉远。日本从明治时代起就靠贸易商在不同体系之间做中介，战后又把生产外包出去，用贷款串起供应链。印尼的森林由当地公司砍，账面上看不到一家日本企业。</p>
+<p>美国被这套打法惊到。一九八五年广场协议后日元翻倍，日本企业四处外迁；美国的股东运动拆解大公司，也改走外包。耐克从日本鞋的代销商起家，副总裁说自己只做营销和设计。铁饭碗的预期从此散了。</p>
+<p>作者把这叫攫取积累。公司不管货是怎么做出来的，只要能变成可计价的库存就行。沃尔玛的条码正面记录一切，背面一片空白。她说得很直：“野蛮和攫取是一对双胞胎：攫取将暴力与污染转译成利益。”</p>
+<p>供应链的妙处在于规模只留在账本上。龙头公司可以无限扩张，生产那一端照样是家庭作坊、血汗工厂和山里的散户，越不受管束，成本越低。进步曾经要求把工人培养成稳定的劳动者，这个要求于是取消了。</p>
+<p>松茸正好演了一遍。采摘者手里的蘑菇是战利品，半夜运到仓库，由对它毫无兴趣的临时工重新分级，几个小时里成了纯粹的货。到了日本，批发商和中间商挑选合适的买家，它又变回建立关系的礼物。</p>
+<p>日本这一头的做法同样细。批发商在松茸季几乎不睡觉，看货定质，再替它找对买主，像做媒。小店老板想着哪位熟客要办婚礼。人们买它多半为了送人、修补关系，很少有人买一朵好松茸只为自己吃。</p>
+<p>第10章把视线放到手机和电脑上。挖钶钽矿的人没有工资和福利，矿石进了手机就成了资本主义商品。用坏的电脑又被孩子拆出铜来卖。作者认为商品常常从这样的缝隙里进出资本主义。</p>
+<h3 class="marker">干扰出来的森林</h3>
+<p>第三部分回到树下。日本林业官员加藤先生铲走山坡上的阔叶树和表土，说侵蚀是好事，因为松树喜欢裸露的矿物土。作者由此改口，干扰本来是常态，要问的是之后能长出什么。</p>
+<p>她依次走过几处。芬兰北部的松林整齐得像种植园，林业靠皆伐让森林没有历史，松茸却丰年歉年毫无规律。日本的里山是村民打柴、矮林作业、耙肥养出的林子，橡树、赤松和松茸在农人的反复打扰里共处。</p>
+<p>芬兰的故事有个小插曲。当地向导在北极圈里一年发现上千公斤松茸，堆成金字塔，第二年一无所获。研究者猜测树和真菌多年储存养分，偶尔集中结实。林业部门想要的周期和森林实际的节律对不上。</p>
+<p>云南中部的林子被羊啃、被砍柴，看着杂乱，大跃进之后四五十年又长起来，松茸兴旺。俄勒冈东部火山灰地上，原住民的火耕养出高大的西黄松，一九五四年联邦取消克拉马斯部落的地位收走森林，砍伐和防火接着改写了全部。</p>
+<p>第11章用一条线虫说明景观怎样出故事。松材线虫搭美国松的便船到了长崎，靠当地天牛在松树间搬家，日本赤松没有防备，成片枯死，松茸跟着减产。宜居与否，取决于一群生物怎样凑在一起。</p>
+<p>两地的废墟还有暗线相连。日本战后改种柳杉和扁柏，进口木材一开放，这些人工林连采伐都亏本。俄勒冈的木材又敌不过东南亚的低价，木材公司撤走。两边的废弃反倒让松茸林留了下来。</p>
+<p>她由此强调，废墟并不处处一样。东南亚的雨林是被直接砍没，俄勒冈和日本的林子是因为不值钱才留着杂乱地长。同一条全球木材链，在一处造成消失，在另外两处却给一种蘑菇腾出位置。</p>
+<h3 class="marker">科学、孢子与舞步</h3>
+<p>科学也分成一块一块。日本学者看到的问题是人对森林干扰太少，美国学者担心干扰太多、采摘者毁掉资源。美国林务局嫌日本研究只是描述，难以套进用材林的单位。云南照着美国的问法走，可那里的林子更像里山。</p>
+<p>二〇一一年昆明开首届松茸研讨会，翻译只覆盖开幕式，与会者各怀目的，中国人想推广产品，日本人想看别处的品种，朝鲜人想拿到期刊。能开成全靠一位参与松茸贸易、懂日语的白族女性牵线。</p>
+<p>孢子一章写得兴致很高。有人猜孢子乘平流层环球旅行，有人认为是跟着松树苗被人带走的。最奇的是松茸孢子能同自己母体的细胞交配，村田博士比作自己和胳膊交配。一丛菌丝里于是藏着好几套基因。</p>
+<p>插曲里写采摘的身体功夫。好蘑菇大多埋在土下，要看地面那一点点鼓起。八十多岁的日裔老人广带她走旧地点，每棵树都连着亡友。瑶族女人林莫和蔡梵跟着鹿的蹄印、别人丢下的烟盒走，用手摸土找新的起伏。</p>
+<h3 class="marker">潜在的公有地</h3>
+<p>第四部分找出路。组织者贝弗利·布朗把多语种的采摘者请到一张桌上同林务局开会，靠倾听而非整齐口径。作者把这类还没成形的互助叫潜在的公有地，并说它不能充分制度化，也拯救不了我们。</p>
+<p>京都的松茸十字军是退休者、学生和主妇，上山挖掉阔叶树根，好让松树回来。有成员坦言，有生之年未必看得到松茸。云南的松茸老板承包山林，村民小L只在松茸季节刷漆封山，其余时候人和羊照样进出。</p>
+<p>志愿者的队伍里有退休者，也有想逃开城市疏离的年轻人。日本的里山在五六十年代因燃料改用石油而荒废，村民不再打柴耙叶，树林闭得伸不进手。重新动手，是想同时修复林子和人自己。</p>
+<p>最后一章拒绝收尾。她记下爱好者松茸侠、研究者傅禄敏发现菌丝聚在木炭周围、芬兰开小店的蒂亚、在自家林子里教孩子看树的田中，和九岁就认得野菜野菇的云南女孩小梅。结语则把学术合作比作需要持续打理的林地。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书反复追问的是，进步这个故事讲不下去以后，我们该怎样看清手边的生活。作者的回答分成几层，一层比一层具体。</p>
+<h3 class="marker">先承认进步不是唯一的节奏</h3>
+<p>二战后的许诺是人人有稳定工作、福利和更好的明天。序言说这样的工作已经稀少。作者提出的难处很诚实，她自己就在这套叙事里长大，几乎不知道离开进步该怎样谈正义。</p>
+<p>她的办法是换一种听法。流行音乐只有一个节拍，复调要同时听几条旋律。婆罗洲轮耕地里稻子、香蕉、芋头各按各的周期成熟。松材线虫、天牛、松树、真菌和人也各走各的步子，世界就由这些错开的节奏凑成。</p>
+<p>这样一来，看森林的眼光变了。芬兰的管理者想要一个按百年轮回、可预期的松林，现实是松茸某年堆成山、次年一朵不见。日本农民打柴时并没想培育蘑菇，蘑菇却因此而来。好结果常常出自无心，没有谁能事先设计。</p>
+<h3 class="marker">资本靠没管过的地方吃饭</h3>
+<p>第二层讲经济。马克思笔下的典型是工厂，老板管着工时和原料。俄勒冈这里没有老板、合同和工资，却照样给东京和神户的进口商生出资本。关键在转译，一套讲自由、讲战利品的价值被换算成可记账的库存。</p>
+<p>她把处在资本内外交界的活动叫边缘资本主义。康拉德笔下的象牙、梅尔维尔笔下的鲸油、墨西哥服装厂里女工自小学会的缝纫，都是这样被收走的。这个看法的锋利处在于，它让人看见资本离不开自己造不出来的东西。</p>
+<p>这和常见的剥削理论有分别。工厂理论要求先有雇佣关系，攫取积累只要求有一条能把成果收走的通道。农家的手艺、难民的林中经验、真菌的生长都可以被收走，做出这些的人甚至不觉得自己在给谁干活。</p>
+<p>她还有意避开两种省事的立场。一种把资本主义看成铺满一切的单一机器，另一种盼着在它外面另起炉灶。她说卷进转译的人无法完全脱身，但缝隙里的经济多样性让人看到不止一条路。</p>
+<p>分级那一夜最能见出转译的手法。买手凭手感和气味判断蘑菇来自哪种树下，分拣像舞蹈；仓库里的临时工只量大小和成熟度。前一套知识带着人情和荣耀，后一套抹掉它们，资本要的正是后一套。</p>
+<h3 class="marker">在废墟里学会留心</h3>
+<p>第三层讲态度。她一再用废墟这个词，指资产被榨干后丢下的地方。她同时拒绝只唱挽歌，理由是那里仍有生命。这话很有分寸：“在全球不稳定的状态下，除了在废墟中寻找生机之外，我们别无选择。”</p>
+<p>生机靠什么认出来，靠关注的艺术，也就是民族志和自然史的细看功夫。她认为现代知识偏爱能扩大规模的公式，于是气味、手感、某个老人的记忆这类东西被当成不算数。整本书的写法就是在补这一块。</p>
+<p>她在结尾引用小说家勒古恩的背袋比喻，故事可以像采集者装篮子那样把许多东西收在一起，不必像猎人那样只讲一个英雄和一场击杀。短章节、插曲和没有收束的最后一章，正是按这个想法做的。</p>
+<p>这一层也指向知识本身。徐建平谈孢子时坦白“当然，所有这些，都只是推测”。铃木和夫面对橡树松茸与松树松茸同属一种的结果，回答取决于你问的是什么。作者欣赏这种随时可修的分类。</p>
+<p>科学那一章因此格外要紧。两国研究者在同一种蘑菇上得出相反的管理办法，原因是各自从本国林业史里带来了问题。耙地在美国是破坏的记号，在日本能翻出松树喜欢的土。谁的问题先入场，谁就决定看见什么。</p>
+<p>这是一种读法。书里没有现成的政治纲领，她真正要训练的是一种习惯，先看清谁和谁缠在一起，再判断哪里可能结盟。布朗的倾听、小L的季节封山、十字军的挖树根，规模都很小，作者看重的正是它们没被写进规划。</p>
+<p>所以书的核心问题是逐步加深的。起初问一朵蘑菇怎么长在废墟上，接着问靠它活着的人算什么劳动者，再问资本怎样从中取利，最后问在取利之外还有什么共同的东西。最后一问她只给线索，不给方案。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处最能看出作者的本事，一是一夜之间的身份变换，二是一个比喻里藏着的偏见和洞察，三是她对私有产权的反向观察。</p>
+<h3 class="marker">蘑菇什么时候变成了货</h3>
+<p>傍晚的买手帐篷热闹非凡，手机响个不停，老挝买手分拣起来像宫廷舞，采摘者拍下钞票当战利品。到了半夜，卡车把木箱拉走，仓库里换上一批临时工，俄勒冈是上了年纪的嬉皮士，温哥华是香港移民主妇。</p>
+<p>作者追问为什么要重新分级，买手明明已是行家。她的回答是：“正是因为他们对蘑菇如何出现在眼前没有任何了解和兴趣，所以他们可以把蘑菇净化成库存。”<span class="anchor">异化的劳动力</span>在这里成了一道必要工序。</p>
+<p>这处写法高明在反常识。通常人们以为异化发生在生产现场，这里现场反而热气腾腾，异化被安排在事后几个小时。那几个小时足够让进口商拿到可以计价的资产，之后蘑菇又能在京都的店里变回人情。</p>
+<p>它直接回应全书的问题。资本用不着把山里人管起来，它只要在链条上某一处把来历擦掉。读完这段再看手里的任何一件商品，很难不去想它在哪一步丢掉了自己的故事。</p>
+<h3 class="marker">松茸就像人一样</h3>
+<p>日本进口商给作者看各地松茸的排名，解释说：“松茸就像人一样。美国蘑菇是白色的，因为那里的人是白人。”接着说中国蘑菇颜色深是因为人肤色深，日本的人和蘑菇则恰到好处。</p>
+<p>这几句话带着赤裸的偏见，作者没有急着批驳。她把它当作一个标本，说明全球贸易靠分类和评级运转，评级里塞着民族想象。蘑菇一到日本就按这套口味排队，和它在哪片林子、被谁找到毫无关系。</p>
+<p>值得留意的是，松茸分级在俄勒冈靠手感和经验，到了日本靠产地和品相，两套等级都有人的判断，却互不相认。转译的意思就在这里，链条每过一道手，东西的意义就换一次，前一道的意义并不往下传。</p>
+<p>全书里这类话多次出现。白人采摘者说松茸有霉味和泥味，日本老人从同一种气味里闻到童年和障子纸，广把破坏旧采场的人统统叫柬埔寨人。作者让这些声音并排站着，读者自己掂量哪句是经验、哪句是成见。</p>
+<p>插曲里她写自己第一次烹煮松茸毁了一锅菜，几周后因为日本同事用干锅炙烤，竟爱上了那气味。她借此追问，气味经过遭遇也会变，那么所谓天性的好恶有多少是历史。</p>
+<p>气味那段的结尾收得干脆，只有三个字“闻一下吧”。论证到这里停住，把读者推回身体经验。这是她和一般政治经济学著作最不同的地方，道理始终挂在某个具体的鼻子、手和脚上。</p>
+<h3 class="marker">围起来的山，靠没围住的部分长蘑菇</h3>
+<p>云南的李老板把几公顷林子隔起来做示范，铺木板路，不许耙不许采。树长得笔直好看，地上腐叶越积越厚，林务员私下担心松茸长不久。这片模范林恰好缺了松茸需要的打扰。</p>
+<p>小L的做法相反。松茸季前他在边界路口刷上记号，别人自觉不进；其余时间谁都可以来砍柴放羊。他反问，人进不了林子还能去哪儿弄柴火。于是林子伤痕累累，腐叶很薄，松树和橡树下蘑菇照出。</p>
+<p>作者据此得出一个结论：“私有制的繁荣正是这些隐秘公有地的成果。”老板卖出的每朵蘑菇，靠的都是村民一年到头踩出来的<span class="anchor">矿物土壤</span>。收益归一家，条件由众人和羊提供。</p>
+<p>同一章她也写了暗面。另一位拍卖赢家让人把林里稀有的开花植物和大树挖走运进城里，树多半死在路上，森林的多样性随之丧失。所以公有地的好处不会自动保全，私人逐利只是偶尔对林子有利。</p>
+<p>上游交易的安静也值得看。俄勒冈讨价还价声不断，云南乡下采摘者把蘑菇递过去，收下一捆钱，一句价不问。当地人解释靠的是长期关系和信任。作者补一句，信任并不等于平等，老板赚得多，人人眼红。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">我认为这本书的观察力强过它的结论。它让人看见许多原来看不见的环节，至于怎么办，它给得很少。</p>
+<h3 class="marker">说服我的地方</h3>
+<p>最有说服力的是攫取积累。外卖、代工、内容平台，今天很多公司都不雇人、不管过程，只在某个节点把成果收进账里。这套看法比只盯工厂的分析更贴近现实，读完第4章就能拿去用。</p>
+<p>拿平台经济来对照，骑手自备车辆、主播自带人设、民宿房东自掏装修，平台不管这些怎么来的，只管成交和抽成。作者没有写这些行业，这是我的延伸，但她给的工具用得上。</p>
+<p>其次是方法。作者把生态史和供应链放在一本书里写，日本的广场协议和俄勒冈的扭叶松居然接得上。森林的丰收来自误操作、废弃和低价木材，这个事实让人对任何宏大规划多一分谨慎。</p>
+<h3 class="marker">存疑的地方</h3>
+<p>采摘者的自由写得有光彩，代价写得偏轻。三名苗族采摘者用炉子取暖窒息而死，救护车要等警察护送，伤者死在营地；这些事书里都有，可在理论段落里，风险和没有医保很少进入对自由的评价。</p>
+<p>她对森林退化的另一面也放得较轻。俄勒冈松茸靠的是一连串人为失误和低价木材，一旦木价或政策改变，这种丰收可能很快消失。书里指出了这种偶然，却没有追问靠偶然维生的人该怎么办。</p>
+<p>潜在的公有地这个概念也偏松。她用一串否定来界定它，不能制度化、不能拯救我们。这样诚实，却让人难以判断一次合作算不算数，也很难回答气候和产业政策这类必须做决定的问题。</p>
+<p>章节之间的密度也不齐。第12章的芬兰和第20章的人物速写像田野笔记，读来松散；第8章为了讲清日美经济史走得很快，几个大判断缺少反面材料。</p>
+<p>还要留意年代。田野做于二〇〇四到二〇一一年，价格、营地和中日美关系此后都可能变化。广岛松茸一事作者自己用的是据说，注释里交代她没能找到原始报道。</p>
+<h3 class="marker">怎么读</h3>
+<p>时间有限就读序言、第1至5章、第9章和第19章，全书的骨架在这里。对森林生态有兴趣再读第13至17章。第17章孢子可当科普小品单独看。喜欢干脆论证的读者可能嫌它绕，喜欢好故事的读者会很享受。</p>
+<p>做乡村和民宿项目的人可以带走一个问题，眼下赚钱的东西靠着哪些没人记账的公共条件，比如开放的山路、邻里的人情、有人打理的林子。先把这些列出来，再谈承包和封闭，会少犯李老板示范林那样的错。</p>
+<p class="closing-quote">一朵蘑菇带出的问题很朴素，当铁饭碗和原始森林都指望不上，人还能同谁一起活。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 书中事例、数字和引文依据张晓佳中译本正文。田野时间约为二〇〇四至二〇一一年，书中价格与政策是当时情况。</p><p>2. 广岛废墟最先长出松茸一事，作者以据说交代，尚无可靠原始记载。</p><p>3. 注释部分未逐条细读。第四部分与第二部分末尾的判断是本篇解读者的看法。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《末日松茸，资本主义废墟上的共生可能》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%9C%AB%E6%97%A5%E6%9D%BE%E8%8C%B8%EF%BC%8C%E8%B5%84%E6%9C%AC%E4%B8%BB%E4%B9%89%E5%BA%9F%E5%A2%9F%E4%B8%8A%E7%9A%84%E5%85%B1%E7%94%9F%E5%8F%AF%E8%83%BD#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
