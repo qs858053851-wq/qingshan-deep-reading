@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>崩盘 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%B4%A9%E7%9B%98#catalogue" title="把《崩盘》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">崩盘</div><p class="cover-sub">从2008年次贷恐慌到希腊债务危机与英国脱欧、特朗普上台的全球政治经济十年</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[英]亚当·图兹 著　伍秋玉 译</p><p><strong>译本</strong>上海三联书店（理想国译丛），2021年6月，ISBN 978-7-5426-7310-7（英文原版2018年）</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">图兹把2008年金融危机看作一场横跨金融、货币、财政与地缘政治的长期断裂，而不只是华尔街贪婪引发的短期恐慌。全书的跨度从2006年民主党精英对全球失衡的误判写起，经过银行崩盘、美联储全球救火、中国4万亿与二十国集团转向，再进入欧元区紧缩、希腊公投、乌克兰危机、英国脱欧和特朗普上台。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　危机先从美国次级房贷与证券化的回购融资链里爆开，靠大西洋两岸银行互相持有资产与美元融资连成一体。美联储靠货币互换成了世界美元最后贷款人，中国政府用4万亿元财政动员接住了需求，但西方随后急转财政紧缩。美国用强制压力测试救活了银行体系，欧洲银行没补足资本，金融危机于是演变成主权债务厄运循环。紧缩和金融危机的政治后果没有停在账面，最后变成了2016年前后的民粹冲击。</p></div>
+<div class="primer"><p><strong>读法</strong>　书有25章、四部分，信息密度很高。主线可以先抓三条线，第3、6、8章跨大西洋美元融资线，第10、12、15章财政刺激与紧缩线，第14、17、18、22章欧元区危机线。第19至25章写政治余震，可与第12章选举与紧缩政治连起来读。</p></div>
+<table class="cast"><tr><th>概念</th><th>本书中的含义</th></tr><tr><td>证券化与影子银行</td><td>把房贷打包成证券并经商业票据与回购市场融资，链条外银行游离在存款保险与央行传统救助之外</td></tr><tr><td>回购市场</td><td>拿债券作抵押借短期资金的市场，危机时估值折扣上升等于放款人抽走资金</td></tr><tr><td>货币互换额度</td><td>美联储向外国央行提供美元、对方以本币作保证的安排，使外国央行能给本国银行救美元急</td></tr><tr><td>厄运循环</td><td>银行大量持有本国公债、政府又担保银行，一方信用受损立刻拖垮另一方的反馈环</td></tr><tr><td>三驾马车</td><td>由欧盟委员会、欧洲央行与国际货币基金组织组成的纾困方案监督谈判机制</td></tr></table>
+<h3 class="marker">危机前夜 鲁宾圈子与全球失衡的盲点</h3>
+<p>书以2006年4月5日布鲁金斯学会汉密尔顿项目开幕式开场。伊利诺伊州年轻参议员奥巴马从印度核贸易讨论中抽身来做演讲，项目发起人鲁宾出身克林顿政府财长位置，同台的奥尔扎克后来主管预算。作者借这群人的政策共识写危机前盲点，他们谈教育、生产率与自由贸易，担心财政赤字、对华失衡与中国突然抛售美债，却没把银行与金融市场本身当成最大危险源。</p>
+<p>鲁宾回花旗当非执行主席，中美互相持有的债务被叫作金融恐怖平衡。2005年7月人民币开始缓慢升值，华盛顿部分人催国际货币基金组织出面督促调整，指责它像开车时睡着了。小布什后来请熟悉中国的高盛旧将保尔森任财长，发起中美战略经济对话。真正引爆危机的并非外国抛售国债，而是本土住房抵押链条。</p>
+<h3 class="marker">次贷证券化与回购链怎样放大危机</h3>
+<p>第2章先给房地产体量，美国房地产占全球财富约20%，2007年美国消费者购买全球约16%产出。房价到2006年十年近翻倍，家庭财富增6.5万亿美元。住房又是最大借款抵押品，房价周期与信贷周期绑死。房贷证券化、高风险银行扩张、新融资渠道与国际化流通四项改革，把长期房贷接入批发融资市场。</p>
+<p>作者也处理一个流行指责，即房利美、房地美为低收入少数族裔放宽政策搞垮市场。他辩称两大政府资助企业贷款门槛较高，2005至2006年成批违约的低品质次级贷款主要来自私人机构。证券化本意分散风险，结果最致命敞口压到商业票据、回购与高杠杆基金这些影子银行节点。2007年夏花旗总裁还说<span class="anchor">只要音乐还在播放，你就得站起来跳舞</span>。</p>
+<h3 class="marker">跨大西洋金融与欧洲假优越感</h3>
+<p>第3章说明危机为何并非美国自家事。2008年9月德国财长与法国总统萨科齐先后公开庆幸或抨击自由放任主义，意大利财政部长夸口本国银行安全是因为<span class="anchor">它不会说英语</span>。图兹马上拆穿，到2008年约四分之一证券化抵押贷款由外国投资者持有；不获政府担保的高风险私人房贷证券，欧洲投资者持有约29%，2006年新发私人房贷证券约三分之一由英欧银行担保。</p>
+<p>欧洲银行更在短融链条里当庄家，借大量短期美元做长期房贷与商业票据生意，跨国之间竞相放松监管。一旦美元批发融资断流，欧洲各央行手里的美元储备根本撑不起本国银行。英格兰银行内部早有人想拿真实银行资产负债表做破产演习，美方没兴趣拿花旗或雷曼上桌讨论。跨国机构的复杂敞口让事后救火无从下刀。</p>
+<h3 class="marker">欧元区结构、德国转向与东欧背景</h3>
+<p>第4章回到欧洲货币制度。1971年美元与黄金脱钩后，欧洲资本自由流动不断冲击弱货币，德国马克与联邦银行反通胀立场成了隐形锚。密特朗政府1983年放弃激进扩张转向紧盯马克的“强势法郎政策”，必要时利率抬到18%以上。价格稳定优先的记忆后来写进欧洲央行的制度性格。</p>
+<p>德国2000年代的哈茨四号与2010议程压低劳动成本与福利约束，引发社民党左翼出走并和东部共产党人组成左翼党，中左联盟更难组阁，把主动权让给2005年上台的默克尔。她在2006年达沃斯讲欧洲有全球7%人口、25%产出却承担50%社会福利，财政整固成了她的核心语言。作者同时指出德国出口强势还靠向东欧南欧外包，把“社会欧洲”与金融美国对立的流行说法拆开。</p>
+<h3 class="marker">俄罗斯与东欧的地缘金融布局</h3>
+<p>第5章拉入俄罗斯和东欧。俄罗斯靠卖油气挣美元，1989至1995年实际GDP下降40%，1998年8月违约与卢布暴跌后缓过来，高油价让它到2008年握有厚得多的外汇储备。东欧则靠欧盟基金和西方银行信贷深度整合，2007至2013年欧盟拨给东欧1750亿欧元结构资金，仅波兰拿670亿。</p>
+<p>到2008年底西方银行在后苏联国家信贷扩至1.3万亿美元，匈牙利2003至2008年家庭债务增长130%，几乎全是外币贷款，许多新房拿瑞士法郎计债。2008年8月俄罗斯与格鲁吉亚开战时，华尔街已近崩盘。波兰和爱沙尼亚强硬、法德意倾向斡旋，西方在东欧安全、欧元架构与美元救援机制上同时缺统一方案。</p>
+<h3 class="marker">从2007年8月9日到雷曼</h3>
+<p>第6章列时间线，2007年1月Ownit次贷机构先倒，2月汇丰为房贷投资拨备106亿美元，3月伯南克还说次贷可控，4月新世纪金融倒闭，6月贝尔斯登为两只基金纾困，7月底起德国工业银行、西德意志银行和萨克森银行接连告急。2007年8月9日法国巴黎银行冻结三只基金，宣布<span class="anchor">在美国的证券化市场中，某些市场部门完全丧失了流动性</span>，信心链条就此断裂。</p>
+<p>挤兑很快发生在回购市场。贝尔斯登的商业票据发行一年里从210亿跌到40亿美元，靠扩回购撑着；2008年3月回购估值折扣飙升，流动性储备一度只剩20亿美元，140亿美元回购拒绝续约。最终摩根大通收购，美联储第13(3)条授权机构接下最差300亿美元资产并提供借款，收购价从每股2美元抬到10美元，而一年前股价约159美元。9月15日雷曼破产，局部救援彻底升级为系统性恐慌。</p>
+<h3 class="marker">七万亿美元动员与美联储当世界最后贷款人</h3>
+<p>第7章写国家空前动员，承诺金额超过7万亿美元，分四类，给银行贷款、资本重组、买资产、担保债务和资产负债表。冰岛与爱尔兰被过大金融部门直接压垮。英国评论员把2008年3月14日叫<span class="anchor">全球自由市场资本主义的梦想破灭之日</span>。图兹强调推动干预的是系统性传染，并非左翼激进思想，这也让救市的道德风险和民主争议无法回避。</p>
+<p>第8章聚焦全球美元流动性。美联储一面给国内银行放水，一面和外国央行签货币互换。联储用一堆首字母工具救市，经济学家概括这是<span class="anchor">通过扩张公共部门的资产负债表来紧急代替私人部门失去的扩张资产负债表的能力</span>。</p>
+<p>互换额度覆盖14个外国央行，甄选标准强调经济体量、审慎政策和美元融资压力；有两个国家申请被拒，书名只说名字无从得知。分析师点明<span class="anchor">将互换额度扩展到谁，既是一项外交政策，也是一项经济决策</span>。</p>
+<h3 class="marker">东欧受压、中国4万亿与新兴亚洲自救</h3>
+<p>第9章写谁不在美元保护核心圈。东欧多国拿不到联储互换，只能求助欧盟与IMF。俄罗斯用自家储备和国家对外经济银行救企业与银行，给大企业外汇融资附带苛刻还款与转股条款。作者把这种做法称为有条件的压力手段，并非简单国有化，国家力量直接介入债权债务关系。</p>
+<p>第10章写中国。危机冲击出口，2008年10月中秋7000万农民工返乡后只有5600万人返城，书里引用的失业估计在2000万到3600万之间。11月5日国务院紧急批准<span class="anchor">4万亿元</span>计划，约合5860亿美元、占当年GDP约12.5%，公开声明要求<span class="anchor">我们必须出手要快、出拳要重、措施要准、工作要实</span>。</p>
+<p>第18号中央文件用回旧词“计划”，并要求媒体<span class="anchor">保持乐观，避免恐慌</span>，地方迅速上马项目，不到一年完成一半。受访人士把美国强力救市戏称为具有美国特色的社会主义。</p>
+<p>第11章补充新兴亚洲并非全靠中国拉。1997年危机后亚洲多国攒下财政空间与储备，韩国提供1000亿美元外贷担保，印尼与马来西亚推大规模减税和刺激。纳吉布靠GDP 9%方案积累政治资本，其使用的“一马发展有限公司”后来爆出贪腐与债务丑闻，高盛参与发行大额债券。作者把这些后出的调查一并写回2009年场景，展示跨国金融、政治合法性与腐败怎样缠绕。</p>
+<h3 class="marker">G20与刺激自我设限</h3>
+<p>2009年4月伦敦G20峰会公报打出5万亿美元财政扩张数字，各国实际承诺并不齐。美英要更强刺激，法德抗拒过度协调。捷克轮值主席总理骂奥巴马政策走上地狱之路，后解释说是听了重金属歌手肉块的歌，外交口水掩盖了路线分歧。</p>
+<p>美国《复苏与再投资法案》2009年2月17日签署，但团队一开始就自我限缩。2008年美国GDP约14.7万亿美元，罗默测算补产出缺口需1.7万亿至1.8万亿美元，政治顾问担心吓坏国会压到9000亿以下。结果众院没有一名共和党人投赞成票，参议院只有三张。政府原本估最坏失业率约9%，实际仍升到10.5%。春季茶党抗议与基层质疑当选资格的声音一起抬头，财政第二轮刺激空间很快被封死。</p>
+<h3 class="marker">美欧银行修复分岔</h3>
+<p>第13章指出2009年后美欧真正拉开距离的地方是银行资本。2009年5月花旗股价只有97美分，IMF估全球资产减记1.5万亿美元。AIG奖金丑闻引爆怒火后，奥巴马召十三家大行老板进白宫，劝他们克制，原话是<span class="anchor">帮助我，也就是帮助你们自己</span>。政府内部讨论过拆分花旗、设坏账银行，盖特纳怕市场恐慌与权限不足拖延处理，最终靠压力测试和定向注资稳住银行。</p>
+<p>巴塞尔III谈判里，有学者主张资本率20%至30%，国际金融协会用自己模型警告提高2%资本率会让美欧日GDP少3%。最终普通股一级资本率定7%，全球系统重要银行8%至12.5%，简单杠杆率3%。</p>
+<p>美国最大六家银行到2013年规模<span class="anchor">反而比2008年的时候扩大了37%</span>，18家最大银行共同资本三年翻倍。欧洲没做同等强制重组，估需5000亿至1.25万亿美元却推进迟缓，银行借欧央行便宜钱买高息国债赚差价，把银行风险与主权债绑得更紧。</p>
+<h3 class="marker">希腊拖延与债务时代紧缩</h3>
+<p>第14章从爱尔兰2008年9月30日担保银行债务4400亿欧元写起，小国财政被本国银行压垮。希腊未偿公共债务里外国持有约2060亿欧元，减记本可减轻负担，却会切断正常融资。帕潘德里欧政府与巴黎都不愿谈债务重组，怕一提就吓跑短期债权人；欧盟又不愿让危机过早动用IMF。时间没换来增长，只换来更高债务率。</p>
+<p>作者把危机成本转移概括得很冷，政府慷慨救银行后，自动稳定器与福利预算反而成了紧缩目标。2010年舆论陷入债务恐慌，卡门·莱因哈特与肯尼思·罗戈夫论文宣称公共债务超GDP 90%增长会大幅下滑，像滑向悬崖的斜坡。后来检查出计算与Excel处理错误，修正后90%处并无不连续，可2010年初它已占舆论上风。</p>
+<p>英国2010年5月联合政府上台是紧缩样板。自由民主党谈判者感叹赤字像悬在谈判上空的幽灵，奥斯本6月紧急预算宣布年削980亿英镑，公共部门岗位约减一百万，目标2015年前消除赤字。图兹批评市场信心逻辑自相矛盾，一边把债券义勇军说成无法预测的自然力，一边欧洲央行和德国政府又正是抛售压力的后台。IMF后来复盘承认2010年用的财政乘数约0.5偏低，2012年发现实际<span class="anchor">从2010年开始乘数就超过了1</span>，削减伤害被严重低估。</p>
+<h3 class="marker">零国集团、厄运循环与紧美元压力</h3>
+<p>第16章讲2010至2011年全球协调乏力与街头政治。克鲁格曼批评紧缩把失业者前景越推越暗，用外星入侵也需扩军备战来反讽需求不足；可2011年阿拉伯之春后欧美无力再做大规模重建，保守派反把粮价能源涨和动荡归罪量化宽松，网上骂声指向伯南克。</p>
+<p>西班牙大量断供家庭面临无破产保护的驱逐，抗议者围堵政客搞<span class="anchor">门前抗议</span>。作者引质问<span class="anchor">如果市场有权恐慌，那为什么要期望公民保持适当的行为举止呢</span>。希腊激进左翼联盟与西班牙“我们能”党从这场土壤里长大，图兹总结<span class="anchor">危机已从金融领域蔓延到了政治领域</span>。</p>
+<p>第17章写银行与主权互拖的厄运循环。2011年9月1日默克尔公开主张议会预算要遵循市场要求；9月22日对本笃十六世教皇又说政治家应有权为人民制定政策而非被市场驱动。德国籍欧央行执委与首席经济学家斯塔克先后反对或辞职抗议购债。9月29日德国联邦议院表决扩容稳定基金，执政联盟330人只有315票支持，比最低线仅多4票，默克尔回旋余地见底。</p>
+<h3 class="marker">“不惜一切代价”的真实幕后</h3>
+<p>第18章从2012年1月墨西哥城G20写起，欧元区想请非欧元区国家再给IMF出3000亿到4000亿美元救欧洲，被美、中、巴西拒绝。2012年3月希腊大削债，私人债权人名义削债1070亿欧元、净现值减65%，但靠公共资金注资银行与回购旧债，公共债务总额只从3500亿降到2850亿欧元、减19%，如今80%欠的是公共债权人。<span class="anchor">公共债务取代了私人债务</span>。</p>
+<p>转折在2012年7月26日伦敦演讲。欧央行行长德拉吉说欧元不可逆转，接着道<span class="anchor">在我们的授权范围内，欧洲央行准备不惜一切代价来保护欧元</span>，补一句<span class="anchor">相信我，这就够了</span>。市场收益率随后大降。图兹却说这是一种后见之明叙述，欧央行内部高官事先不知情，骂他轻率鲁莽；盖特纳回忆这番话是即兴加上、当时并无完整计划。后续OMT购债工具与法德政治调整才给豪言垫了底。</p>
+<h3 class="marker">美国哥特、缩减恐慌与乌克兰危机</h3>
+<p>第19章用克莱斯勒超级碗广告开场，鲍勃·迪伦唱纯美国制造骄傲，现实底特律人口却从180万跌到68.8万、市政背巨债。通用与克莱斯勒靠政府挪银行救助款活下来，城市社区没跟着翻身。图兹借萨默斯的<span class="anchor">长期停滞</span>概念推进一层，2008年前即便有房贷大泡沫，美国经济也没过热到离谱，<span class="anchor">即便是一个巨大的泡沫，也不足以产生总需求的过剩</span>，缓慢复苏可能是储蓄投资失衡。</p>
+<p>第20章写缩减恐慌。2013年5月22日伯南克暗示可放慢购债，6月19日提出每月850亿美元减到650亿美元，美债收益率从2.17%瞬间到2.3%、峰值2.66%，美股几天跌4.3%。脆弱五国等新兴市场因美元债务受汇率和利率双挤，《经济学人》说<span class="anchor">美元债务存量就像空头头寸</span>；IMF对资本管制的务实态度也被比作梵蒂冈祝福控制生育。</p>
+<p>第21章讲乌克兰。欧盟自称像梦游般卷入，图兹认为更准确的解释是成员国目标不一，法德想对俄缓和，波兰瑞典推东部伙伴关系，波兰总统直言<span class="anchor">我们再也不想与俄罗斯拥有共同的边界了</span>。</p>
+<p>1200页的乌克兰联系国协定远非纯贸易清单。2013年底亚努科维奇拒签引爆基辅示威，2014年1月通话外泄里纽兰一句<span class="anchor">去他妈的欧盟</span>暴露美欧裂痕。亚努科维奇2月出逃后，克里米亚与制裁反击把冲突推成大国对峙。</p>
+<h3 class="marker">希腊公投与“这是一场政变”</h3>
+<p>第22章先写2014年欧洲议会选举，极右与新左一起涨，主流媒体统称民粹。作者认为新左得势核心是选民觉得欧盟背叛承诺。2015年齐普拉斯率激进左翼联盟上台，主张谈判减债，4月里加会后在压力下把首席谈判从瓦鲁法克斯换成察卡洛托斯。6月27日凌晨他宣布全民公投。</p>
+<p>6月28日欧洲央行冻结对希腊银行的紧急流动性支持上限，银行挤兑迫使政府限提<span class="anchor">每天提取的现金限制在60欧元以内</span>，6月30日拖欠IMF款项。7月5日仍有<span class="anchor">61.31%的人投票反对接受三驾马车的提议</span>。</p>
+<p>可7月12至13日峰会强加更紧方案，还设债权人控制的500亿欧元资产担保基金。同情者在社交平台刷起<span class="anchor">这是一场政变</span>标签，几天点击量达10亿次。齐普拉斯最后为留在欧元区签下协议，公投民意被机构压力改写。</p>
+<h3 class="marker">英国脱欧、特朗普与开放的结尾</h3>
+<p>第23章写英国脱欧。卡梅伦拿公投当交易筹码，向布鲁塞尔讨让步，只想安抚保守党又保伦敦金融城。留欧方判断<span class="anchor">也许他们可能因为恐惧而投票支持留欧</span>，搞起恐惧计划，找50家龙头企业背书，财政部报出每户年损2600至5200英镑，拉加德警告后果介于<span class="anchor">相当糟糕与极其糟糕</span>之间。可留欧方没给出让人向往欧盟的积极理由。</p>
+<p>公投前英国拿到移民福利<span class="anchor">紧急刹车</span>也安抚不了党内分裂，鲍里斯·约翰逊和戈夫倒向脱欧。2016年6月23日投票脱欧后，英镑遭遇最大单日跌幅，全球股市两天内先蒸2万亿美元、下周一到3万亿。卡尼8月4日紧急购债刺激，又被脱欧派经济学家骂过度反应。图兹判断<span class="anchor">脱欧公投是一次针对自治权的投票</span>，而脱欧本身是一个漫长过程，并非某个下午就完成的决断。</p>
+<p>第24章写特朗普。2016年7月21日演讲主张<span class="anchor">我们的信条是美国主义，而不是全球主义</span>，共和党此前已被茶党和债务上限恶斗掏空。2017年就任后两天内宣布重谈北美自贸协定，第三天退出TPP。G20财长会连抵制保护主义的共同话都写不出来，他更公开骂世贸组织只为别人服务。</p>
+<p>第25章以2017年1月17日习近平在达沃斯致辞收尾，称其展现中国做全球化稳定之锚的姿态。此前2015年股灾与2016年初大跌、油价从60美元跌到29美元一度让人担心全球通缩连锁反应，北京靠汇率调整与资本管制稳住阵脚。全书停在未收束处，不宣布旧秩序已经修复。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">图兹最想纠正两种割裂叙事，把2008年讲成纯美国次贷故事，或把2010年后讲成纯欧洲南北财政故事。在他账本里，这是同一轮全球金融扩张断裂后的几波震荡。</p>
+<p>第一条逻辑是资产负债表互联压过国界。美国房贷证券卖到全球，欧洲银行既买债又组织短融链条，还背着巨额美元负债做本地业务。美国危机一扩散，巴黎、柏林、伦敦和瑞银一起缺血。当美国财政政治扯皮时，给全球续命的是美联储资产负债表与跨国货币互换。货币权力在这里不按国旗划界，按谁有权发美元救急划界。</p>
+<p>第二条逻辑是救助顺序决定危机下半场。美国2008年10月后迅速往银行灌资本、做强制压力测试，虽救了不少股东与管理层，也让银行到2010年前后真正扩大股本。欧洲怕承认损失太难看，靠担保和欧央行便宜贷款拖着，结果银行与主权互相持仓，危机换名字继续爆。图兹把2008与2010缝合的关键证据，就在这条银行资本补充的分岔上。</p>
+<p>第三条逻辑是流动性与偿付能力不能混。央行印钞能买时间，能救账上有资产但一时缺钱的人；若债务本身还不起，迟早要削本金或让公共财政接。希腊2012年削债就是典型，私人账面减了，换成三驾马车借新钱给希腊银行与公共债权人接盘。GDP占比改善了一部分，欠谁的钱却换了主人，国家主权预算承担的份额更重。</p>
+<p>第四条逻辑是紧缩是政治联盟分配危机成本的方式。2008年救银行时没人死守自由放任，2010年谈财政可持续时砍的却是福利、教育、医疗与公共岗位。图兹把IMF财政乘数从0.5上调到超过1摆进来，是在拆当时紧缩论证的经验地基，决策者不只是忍痛做必要事，还用了一套把紧缩伤害算小的模型。金融稳定保住债权人，调整账单却递给失业青年与公共部门雇员。</p>
+<p>第五条逻辑是地缘经济与地缘政治分不开。谁进互换俱乐部谁不进，东欧能不能拿到美元应急，东部伙伴关系是贸易协定还是地缘圈，他都按实力与联盟来读。美联储互换稳住美元中心，反而没让2008年直接终结美国金融优势；可中心稳得住，外围政治信任在流失。危机的全球治理因此有两副面孔，技术上高度集权于少数央行和机构，政治上却不断把成本外推给缺乏发言权的社会。</p>
+<p>第六条逻辑是他对体制自我纠错神话的处理。危机前监管者、评级机构、银行家和学者共用一套风险分散信仰，危机中临时拼凑方案，危机后大部分人又回到正常化叙事。书里引<span class="anchor">这是一种后见之明式的叙述</span>批评后见之明，也适用于理解他自己的方法，把每一轮政策写成多方利益、错误估算与偶然时机碰撞出来的结果，不把任何一个人的雄才或贪婪当唯一钥匙。</p>
+<p>把这几条线合起来看，图兹的立场既非简单亲市场也非简单国家干预。他知道没有七万亿美元和联储互换，全球体系会塌得更狠；他也知道没有银行约束与更公平财政，救市就会变成下一轮民粹反弹的弹药。真正的问题是谁在什么时候以什么成本获得救助，谁被要求为稳定买单。</p>
+<p>从政策时间顺序看，图兹还纠正了人们对国家退场的想象。危机最深时财政部长与央行行长像连体工，市场报什么价、哪家基金停摆，直接改写国会谈判空间。可一旦流动性恢复，立法者马上把独立央行与债券收益率当成不可触碰的外生纪律。谁来定义“市场需要”往往比印多少钱更关键，因为这套定义决定了哪个政府能再借到钱、哪个政府必须先砍福利。</p>
+<p>图兹也提醒，不能把量化宽松和财政刺激看成同一种工具的左右手。量化宽松主要托住资产价格与银行融资渠道，对减少失业更间接；财政刺激直接进项目与家庭收入，却受议会票数掣肘。危机后前者的政治门槛越走越低，后者的政治门槛越来越高。这一不对称解释了为什么2009年才有大规模财政扩张，随后多年只能靠央行购债顶着总需求。资产持有者在低利率里先受益，无房者和失业者后面还要面对紧缩预算。</p>
+<p>另一点容易被快节奏叙事淹没的是联盟内部的分配冲突。欧盟每次方案都看似技术协调，背后却决定法国银行损失多少、德国纳税人承担多少、南欧议会能让渡多少自主权。美国国会救银行时争的是该不该让华尔街高管拿红利，轮到州和市政时底特律只能自己削债。跨国治理到这一步，已并非把规则统一一下就完事，而是每一级政府都在保护自己的选民与债权网络。</p>
+<p>最后他让读者意识到，危机的“结束”在不同国家根本并非同一时间点。美国金融体系在2009年后修复，欧洲2012年才勉强压住解体风险，东欧和部分新兴市场2013到2015年才承受外部资本退潮与大宗商品下跌。一本写全球危机的书如果只看纽约和伦敦两个高点，会漏掉那些冲击才到、救援又排不到号的地方。图兹把东欧和中国放进来，正是要把这张时间差地图画全。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处最能见作者功力，巴黎银行冻结基金那天的话术与事实错位，4万亿公文里的动词变化，以及德拉吉一句即兴豪言的后台冷场。</p>
+<h3 class="marker">8月9日巴黎的三只基金</h3>
+<p>2007年8月9日巴黎银行冻结三只基金，图兹选得很准。那并非股价跌得最凶的一天，而是“估值”这个动作突然失灵的一天。平时大家买证券做回购都默认资产随时有价，那天管理人说市场某些部分彻底失去流动性，连公平报价都给不出，规则一下变了。</p>
+<p>作者在前面特意铺了欧洲政治人物的嘲弄。到了9月，柏林、巴黎和罗马还有官员在笑盎格鲁-撒克逊金融的贪婪，可8月9日欧洲旗舰银行先按不住。拿领导人自己说的俏皮话和自家银行公告并排摆，谁处在风险上游不用作者多骂一句，讽刺自己会落地。</p>
+<h3 class="marker">从“规划”退回“计划”的4万亿</h3>
+<p>写中国4万亿，图兹没停在金额大，他抓住公文动词与用词。2006年后政府文件爱用温和的“规划”，2008年11月中央文件重新启用旧词“计划”，还要求媒体保持乐观避免恐慌。省市连夜开会，县一级也成立领导小组抢项目，中央的紧迫感一层层传成地方竞赛。</p>
+<p>更妙的是他穿插中国主权基金人士的玩笑，把美国救市叫具有美国特色的社会主义。平时爱批评别人政府干预的国家，轮到自己危机时照样大兵团出手。图兹把两边的意识形态修辞与实际操作摆成镜像，读者看到紧急时刻国家动员从来都在场，差别只在平时愿不愿承认。</p>
+<h3 class="marker">“相信我，这就够了”是即兴说的</h3>
+<p>德拉吉2012年伦敦那段话早被写成央行行长一锤定音的范本。图兹先把漂亮画面放足，停顿、补一句相信我，随后债券收益率掉下去。再掀后台，欧央行管稳定基金的高管事先不知情，直骂轻率鲁莽；美国财长回忆说他根本没完整计划，是临时加了几句话，回到华盛顿反而更担心。</p>
+<p>这一拆穿不抹杀演讲效果，只把因果重新摆准。一句话能成转折，靠后来几个月购债工具设计、法国大选换人和德法政治妥协一起托着。读者由此看见历史叙事怎样把复杂博弈压缩进一个英明瞬间。图兹给人物胆色，也不让胆色替代机制。</p>
+<h3 class="marker">希腊提款上限六十欧元</h3>
+<p>希腊公投前一周的细节最有压迫感。6月28日欧央行把紧急流动性支持上限锁住，银行门口立刻排长队；齐普拉斯政府只好关银行，把每日取现压到60欧元。谈判桌上下一份文件没签，街角取款机先决定普通人一周能花多少钱。</p>
+<p>图兹把这台机器的权力关系一句话点透，欧央行在其中既是裁判又是行刑者。债权人手里握着流动性阀门，不需要派兵进城，只要限制现金注入就能改变选民与政府的心理算盘。等到7月5日61.31%的人仍投反对票，再隔一周却签下更紧方案，读者对“政变”标签里的愤怒就不再只是抽象情绪。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是十年全球金融史里叙事野心最大、制度细节极扎实的一本。它把央行操作、国际收支与选举政治装进同一本账，局限也来自这种大整合。</p>
+<p>图兹最强的是跨币种资产负债表还原。回购折扣、商业票据断流、外币房贷与互换额度被他写得清清楚楚，让人明白2008怎样从房贷坏账变成美元短融恐慌。美欧对照也有力，骂风险资本时国家进场，轮到赤字时又拿市场信心当最高法官。奥巴马团队自我限缩刺激、共和党零票支持的材料，解释了经济为何复苏慢且政治代价大。</p>
+<p>第一处可商榷是他有时把意识形态与自利动机放得太轻。他常强调推动政策的是系统约束而非信条，确实比单纯贪婪论深；可走到另一头，新自由主义或货币主义信念在危机前怎样预先框住监管、危机后又怎样替紧缩背书，被他写成政策者的方便借口。人在压力下并非只有结构给的一条路，主动信念本身有力量。</p>
+<p>第二处是他对美国经济团队的评价相对宽容。盖特纳与奥巴马班子在压力测试、护住银行上的成效他认，到了自我限缩刺激与花旗拖延拆分，又常用政治现实难做来解释。可本书自己也记了止赎潮到2010年初才到顶、家庭救助有限。银行资本回升与千万家庭失屋失业，不能算同一张成绩单。把银行稳定等同于危机对多数人已经解除，会遮住分配后果。</p>
+<p>第三处是篇幅与视角后段失衡。前半部一章细拆一类金融工具，第四部分把英国脱欧、乌克兰战争、特朗普财政贸易政策和中国股灾压在几章里，人物具体处境变少，国别标题接续很快。大框架的张力在此显现，为了把政治余震都收进金融崩盘余波，一些本有独立根源的进程被排成了前因后果。</p>
+<p>第四处是因果链两头都容易读得过满。作者口头提醒别把2008直接当2016唯一原因，也写了欧元区设计、德国改革、英国党内格局等中间因素；可《崩盘》的书名与章节编排仍把十年统成一场金融震荡的延展。读者若照单全收，容易高估金融变量对政治共同体的单线支配，低估宗教式身份政治、地方制度历史与政党偶然人物的自主分量。</p>
+<p>最后还有一处具体论证可再推敲，第15章把莱因哈特与罗格夫90%门槛失效重点放在Excel编辑错误修正后没有不连续。修表确实能抹掉算术假象，但因果方向、样本权重与不同经济体债务承受差异同样影响结论。只写表格修正就宣布理由站不住，和留欧派只拿财政部大数字吓人一样，都有把复杂判断压成一击必杀修辞的倾向。</p>
+<p>中文版本版权页说明据2018年英文版翻译且略有节略，拿它对照英文论文页码时要留意。全书中段机构缩写和金额密度极高，不必一次硬啃。最值得慢读的是第3、6、8章美元融资链，第12、13章刺激与银行修复分岔，第18、22章德拉吉神话和希腊公投。读完能带走一个实用的追问，听到“市场信心”时先问谁的短期负债断了、谁有权发那种货币、谁不在救援名单里。</p>
+<p>把它放回更长的危机研究传统里看，图兹比单纯周期论者多走了一步，他把货币等级制度放到了中心。美元霸权过去常被说成储备货币地位或军费霸权的结果，这本书用互换额度与回购抵押品告诉你，它落实到每一次外国银行借到隔夜美元的具体操作上。谁发得出这种货币，谁就能给系统兜底，这个角度比抽象国力指标硬得多。</p>
+<p>不过读者也该注意书中语气里的技术道德冷感。作者写高盛、花旗或欧央行官员时擅长用职业逻辑解释他们的行为，说这是职位激励而非个人愚蠢。解释力很强，却偶尔会淡化问责边界。拿高薪、拿公共隐性担保做决策的人，即使只是照激励行事，危机后所受的实质惩罚也确实比被裁掉的借款人轻。解释制度如何运作与判断制度是否公正，这两步书里有时靠得很近，读者要自己分开。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 正文史实、数字与引文据上海三联书店2021年6月理想国译丛版（伍秋玉译）电子文本核对；版权页注明中文版据英文2018年版翻译且略有节略。</p><p>2. 第11章一马发展有限公司贪腐与高盛款项等后续调查属作者补入的后见材料；失业率与敞口数字多为书中引用的世行、IMF或机构估算，本稿照录口径未逐项重算。</p><p>3. 第四部分对意识形态主动性、美国家庭救助评价、后段因果大框及90%阈值论证取舍的评价为解读者的分析判断。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《崩盘》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%B4%A9%E7%9B%98#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
