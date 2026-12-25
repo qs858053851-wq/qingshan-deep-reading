@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>跨越边界的社区 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E8%B7%A8%E8%B6%8A%E8%BE%B9%E7%95%8C%E7%9A%84%E7%A4%BE%E5%8C%BA#catalogue" title="把《跨越边界的社区》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">跨越边界的社区</div><p class="cover-sub">一个北大学生用六年时间记下北京浙江村怎样从几户裁缝长成十万人的生意网络</p></div>
+<div class="cover-meta"><p><strong>著者</strong>项飙</p><p><strong>译本</strong>生活书店 2018年修订版</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">天安门往南五公里，一群温州农民没有户口、没有编制，却造出了一个服装王国。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　二十世纪八十年代起，温州乐清等地的农民到北京丰台大红门一带租房做衣服，几年后聚成近十万人的“浙江村”。项飙从1992年起在里面泡了六年。书按年代写这个社区的生活史，写人怎么来的，怎么把货挂进大商场，怎么卖到俄罗斯，帮派和大人物怎么出现，1995年的大清理怎样把大院推平，几个月后人又怎样回来。</p></div>
+<div class="primer"><p><strong>读法</strong>　这是一本细节极多的书，人名多为化名。抓住两个词就不会迷路，一个是“系”，指以某个人为中心的亲友圈和生意圈叠合；另一个是“锁住”，指制约对方、让他不敢乱来的能力。</p></div>
+<h3 class="marker">一个叫人看不懂的地方</h3>
+<p>浙江村既非自然村落，也没有行政编制。它指的是丰台区大红门一带，温州人租住本地农民房子形成的聚居区。九十年代中期，本地人口一万多，外来人口近十万，以服装生产和销售为业。</p>
+<p>在城市居民眼里，这里脏、乱、挤，治安差。在批发商眼里，这里的皮夹克物美价廉，货出得快。北京市政府多次轰赶，人越赶越多。作者想弄清楚的问题很朴素，这帮人怎么就能搞出这么个地方来。</p>
+<p>项飙本人是温州人，在北京大学读社会学。他会说温州话，但家里和浙江村并无来往。他先后扮演过写论文的学生、乐清驻丰台联络处的临时文书、社会工作小组负责人和一些企业的顾问。</p>
+<h3 class="marker">出发之前已经在路上</h3>
+<p>浙江村人并非在改革开放后才第一次出门。三十岁以上的业主里，多数在八十年代以前就有出省经历。“文革”时期，有人跟师傅到西北打家具，有人靠公社修建社的名义外出包工，后来又有大批供销员满天跑。</p>
+<p>那时的办法很简单，躲。有人半夜钻过猪栏牛棚，有人被收容遣送后过了风头再出去。一位受访者的总结是“被抓住了要老实，过了风头再出来。”</p>
+<p>社区公认的开拓者叫刘泽波，原是乡下裁缝。他1981年跟知青朋友去内蒙古乌海接活，又转到包头，1983年到北京进布料时看见前门一带的零散摊位，觉得有钱可赚。他跑去问工商局外地人能不能租摊，回头替几户人办了证明，在木樨园附近租下农民房子。</p>
+<p>作者很坦白，谁最早到浙江村其实说不清。刘泽波后来生意大、亲友多，社区的记忆就把功劳归到了他名下，作者自己也一度参与了这个故事的传播。</p>
+<h3 class="marker">从地摊到柜台</h3>
+<p>早年的温州人在前门、王府井摆地摊，看见警察就卷起东西跑。一个叫周住权的人为躲警察钻进厕所憋了半个多小时，出来时十二岁的儿子不见了，晚上才找回来。</p>
+<p>1986年前后出现了转折，叫“包柜台”。国营和集体商店正在改革，经理手里有了经营自主权，发现出租柜台比自己卖货省心。浙江村人用乡镇企业的执照副本，以“引厂进店”的名义登堂入室。</p>
+<p>周住权的经历很典型。他托一个河北摊主代卖裤子，对方卷货走人，他买了三包中华烟找到商店办公室，又帮着搬货，最后不但追回钱，还租到了店里的柜台。这年后半年他赚了四万来块。</p>
+<p>这一步的意义很大。政府面对的是商店，浙江人藏在商店后面，不必先回答自己合不合法的问题。一位老工商干部叹气说，政策归政策，租柜台的和商店全结成一体了。</p>
+<h3 class="marker">代销，一门不用本钱的生意</h3>
+<p>柜台一开，货不够卖。姚信安向师兄弟和亲戚借衣服挂上去，卖完再给钱，卖不掉就退。这种“代销”很快成了社区的基本制度，做衣服的和卖衣服的从此分工。</p>
+<p>它把进入门槛压得极低。有个二十二岁的小伙子带着四千多元来北京，交完租金押金只剩公共汽车都要逃票的钱，靠几个亲戚的衣服起步，第一个月赚了八千多。</p>
+<p>生产一端也变了。为了赶货，加工户开始雇工人，当地叫“老司”。书里用一章写一户周姓人家的一天，清晨两连襟抱着衣服进市场，夜里女工踩缝纫机到两点。</p>
+<h3 class="marker">缝纫机后面的人</h3>
+<p>1990年前后，亲友里招不够人手，浙江村开始大批从湖北、江西、安徽等地招工。乐清虹桥镇人口三万多，到1994年春节劳务介绍所有69家。春节前后老板回乡招人，应聘的老司当场缝一条西装领子，算是面试。</p>
+<p>合同由介绍所填写，老板和工人最后按个手印。其中最要紧的一条是工资年底结清，平时每月只预发十分之一。工人吃住在老板家，整天干活，几乎没有花钱的机会。</p>
+<p>周家那套三十多平方米的房子里，大裁剪铺占去工作室的四分之一，最初四个女工睡在铺下面，男工在门边打地铺。吃饭、做衣服、招待邻居全在这一间里。浙江村的低价和快，有很大一块是这样挤出来的。</p>
+<p>做生意的钱也多半不经过银行。代销让货款在亲友和客户之间层层拖欠，一个叫李文虎的经营者说，光是这个时间差就能匀出四十万元周转，等于一家小银行。</p>
+<p>真亏了本，人们回老家借。可以找中间人，也可以由妻子出面召集亲友办“会”，摆一桌酒席，约好各人先后拿钱的次序。熟人关系在这里既是担保，也是账本。</p>
+<h3 class="marker">皮夹克、俄罗斯人和全国网络</h3>
+<p>1988年以后皮夹克流行起来，浙江村几乎垄断了北京的供应。加工户连着几夜不睡，有个大户去理发时睡着了，脸上被刮胡刀划出一道深口子。</p>
+<p>九十年代初苏联解体，东欧和独联体的客商涌到北京。浙江村人先在西单等地接上他们，后来直接把人带进村，还有人拉着整车皮夹克去二连浩特做边贸。有个批发点一天最多接待三批外商，成交一万八千件。</p>
+<p>与此同时，温州人的经营者铺到了全国。北京做货，成都、重庆、沈阳、哈尔滨的亲友卖货，衣服有时直接空运。辅料市场、布料市场、劳务市场、民间拆借一层层长出来。作者把这叫“全国性流动经营网络”，浙江村只是它露出水面的一角。</p>
+<p>一个反常现象由此出现。很多人在大城市站稳以后，反而往县城走，因为那里竞争少。合作伙伴也几年一换，做长了容易闹矛盾。一位经营者的说法是做生意就要到处走，这里不行别处可能就行。</p>
+<h3 class="marker">村里的日子</h3>
+<p>到九十年代中期，浙江村已经是一个能自给的小城。大红门路东侧是生活区，西侧连着南苑路是市场区。有菜市场、小饭馆、诊所，有二十来平方米的基督教堂，路边隔不远就是一家打首饰的小铺。</p>
+<p>金首饰在这里特别吃香，奖励雇工、拉近房东和干部的关系都送它，轻巧值钱又好变现。交通也自成一套，有温州人和北京人合开的托运站，1992年起还有乐清直达北京的长途客车。</p>
+<p>最让家长操心的是孩子。没有北京户口，进幼儿园要交赞助费，还要托关系。周家的小女儿靠一位朋友的门路才搭上入园的便车。刘世明盖大院时向附近小学要到一百多个名额，院里又自办了幼儿园。</p>
+<h3 class="marker">一座市场带来的变化</h3>
+<p>摆柜台要进城，做生意的人更想在村口就有市场。1992年前后，丰台区工商局和温州方面一起筹建京温服装批发中心，经营户也集资入股。干部们的想法很实际，浙江村赶不走，不如把这里办成正规市场。</p>
+<p>浙江人起初不敢信，怕交了钱又被轰。工商局先盖了个简易的过渡市场，交了集资费马上给摊位，这下生意火爆。到认购后期，几千人争几百个摊位，只好摇号，一个号转手最高卖到八万元。</p>
+<p>摊位值钱了，摩擦也来了。1993年2月管理费猛涨到每月两三百元以上，七百多户拒交。市场一度关门逼人缴费，摊主索性罢市，有人干脆在门外马路边摆摊。</p>
+<p>时机很巧，全国人代会即将开幕，大红门路口又堵得厉害。区工商局局长出面见了经营户代表，承认管理人员有做法不当，收费可以商量。随后市场复业，费用下调，所长也换了人。</p>
+<p>京温市场等于告诉浙江人可以在这里长做。接下来两年，浙江村盖起十几个大型市场，摊位和市场成了人人谈论的生意。它们和大院一起，被村里人叫作“房地产”。</p>
+<h3 class="marker">老家和北京都插不上手</h3>
+<p>浙江村的治安和卫生，两地政府都想过办法。乐清县在丰台设了联络处，让它管党员、通消息。可它进不了北京的行政系统，在老家能下命令，到了这里指挥不动任何人，办事常常反过来求经营户帮忙。</p>
+<p>1993年还试过一次联防队，由温州派来两名干警带队，队员从村里招募。队员向住户收钱，和当地派出所互不买账。当年12月，双方因抓赌起了冲突，几名队员扣住派出所的人殴打，联防队随即解散，参与者被判刑。</p>
+<p>这两次尝试说明了同一个难处。北京觉得人是浙江的，浙江觉得事出在北京，夹在中间的社区只能靠自己的办法过日子。</p>
+<h3 class="marker">乱里挣钱</h3>
+<p>钱多了，麻烦也来了。1992年以后帮派迅速扩张，抢劫、敲诈、吸毒蔓延。受害人往往不敢报案，因为报了案对方很快被放出来，报复更狠。作者认识一个四人小帮派，看着他们吸食毒品，一天要花几百元。</p>
+<p>正式的机构帮不上忙，人们只好找替代品，自己硬顶、投靠帮派，或者请大人物出面。大人物和帮派的关系分好几种，有师徒，有雇佣，也有掮客替帮派到派出所捞人。</p>
+<p>头号大人物刘世明靠的是广交朋友、慷慨花钱，也靠一帮认他做师傅的年轻人。有人对作者打趣说，这些小帮派就像核武器，刘世明不会用他们干什么事，但没有他们也不行。</p>
+<p>大人物们最大的手笔是盖大院。他们向当地生产队租地，盖起几百上千间房子，带围墙、保安和清洁工。刘世明的大院占地六十亩，能住三千多人，有自己的班车、邮电所和幼儿园。他对股东说，要做到晚上睡觉不关门。</p>
+<h3 class="marker">爱心小组</h3>
+<p>1994年底，京温服装批发市场的几个摊主找到作者，想学北大学生社团搞一个“爱心社”。他们粉刷厕所、清扫马路、免费供开水、给军人和学生优惠价。作者和同学帮他们搭组织、找媒体。</p>
+<p>顺利的部分是合作。摊主们愿意借钱给工商所装空调。可当一个摊主被市场治安人员打伤，同学们写好了材料，建议爱心小组去找上级交涉，大家立刻退缩。一位几天前还义愤填膺的人说“我一辈子也不去这些地方！”</p>
+<p>发起人的担心很实在，跟公安对话，账最后会算到自己头上。作者说他们只能停下来，因为必须尊重对方的选择。后来市场换了主管单位，爱心小组就转入低潮。</p>
+<h3 class="marker">大清理</h3>
+<p>1995年下半年，中央媒体的一份内部报告称浙江村治安失控，领导批示之后，清理升格为重大任务。11月8日，约两千人的工作队进村，挨家动员外来人口离开，随后强制拆除大院。</p>
+<p>院主们开了好几次会，想凑钱打官司，想成立互助基金，想联合请记者和律师，最后都没成。有人开始在墙上贴告示劝房客搬走。刘世明为稳住名声，决定把押金全部退给房客。</p>
+<p>拆到最后，一位老板举着录像机拍自己的大院，说要让儿孙看看祖上也起过这样的房子。12月18日，最后一个大院被推平。村里本地农民发现房租没了，向作者抱怨政府赶来赶去是在断他们的饭碗。</p>
+<p>不少人迁到河北燕郊，刘世明自掏七十万元租下三栋楼转租给老乡，一分钱不加。作者和他都以为一个新的浙江村要在那里长出来。</p>
+<h3 class="marker">三个月以后</h3>
+<p>1996年刚开年，有人回北京住了两天没见动静，消息一传开，大家接连往回搬。刘世明无奈地说只要能回北京，他们肯定要回。他不拦，因为留别人就丢脸了。</p>
+<p>到当年9月前后，规模基本恢复到清理以前。新大院换了办法重新盖起来，有的挂在村集体名下，有的同北京人合组公司，有的挂外地公司的牌子，还有一个直接用停产国企的厂房。</p>
+<p>书的后半部分记下了新变化。大户开始发展代理商，早市火了起来，经营户遇到政府下属公司违约，会凑钱请律师打官司。修订版的序言又写到2016年，大型商贸城取代了简易市场，社区自我组织的能力却消失了。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">作者要解释的是一个社会怎样从日常行为里一点点长出来，以及什么让它立得住。</p>
+<h3 class="marker">从事实出发，别从概念出发</h3>
+<p>开篇讲了一件小事。一位改革者的大学改革方案失败后，归咎于教员素质太差。项飙认为这种论调背后有一套僵化的理性，拿着理想的尺子量现实，量出来的只能是落后。</p>
+<p>他的主张是少做一揽子设计，多看人们实际怎么做。书里有一句话可以当作全书的态度，“设计可以仅凭理性，而探索必须要有自信作为支撑。”浙江村就是一群被认为素质低的人，用土办法在首都打开局面的例子。</p>
+<p>所以他放弃了原先想做的标准社区研究。起初他打算把角色、制度、结构一一理清，做着做着发现这些人的位置根本排不定。社区也没有清楚的边界，很多事在村里反而看不懂。</p>
+<h3 class="marker">系，行动的基本单位</h3>
+<p>作者提出的核心概念是“系”。每个人都有一个以自己为中心的关系组合，一边是亲戚、同村同龄人、老战友组成的亲友圈，一边是客户组成的生意圈，两边部分重叠。</p>
+<p>系的要紧处在于两种关系互相作用。国家政策、社会形势这些远处的东西，要经过系里的商量才变成具体打算。要不要撤，要不要报复，要不要换个城市，都是在自己的圈子里议出来的。</p>
+<p>浙江村的变化史，也可以看成两个圈子不断分离又重叠的历史。最早大家各做各的，后来亲友间分出加工和销售，皮夹克热以后生意圈远远超出亲友圈，不同的系彼此交叉，整个社区就连成了一张网。</p>
+<h3 class="marker">锁住比信任更管用</h3>
+<p>社会学家爱说信任，项飙觉得这个词解释力有限。生意场上讲究谈一笔成一笔，没有工夫从小买卖慢慢试起。人们敢做，是因为对方要是出格，自己有办法及时发现、及时纠正。</p>
+<p>他打了个日常的比方，买东西时敢先付钱，更接近事实的逻辑是“我不怕你不给我钱（货）”。亲友关系的用处也在这里。人们未必同亲戚做生意，但常常用共同的亲戚去锁住生意伙伴。</p>
+<p>例子很具体。一个叫李文虎的人订市场摊位时没要收条，因为对方大股东的小舅子是他表弟。后来位置被换，他打一圈电话，几个朋友分头去说，问题就解决了。</p>
+<p>过度重叠也有害。全在亲戚里打转，生意做不大，纠纷还会毁掉亲情，下次连锁人的本钱都没了。所以要让两套规则分开，又让它们彼此照应。</p>
+<h3 class="marker">平着长大，难以长高</h3>
+<p>系和系可以无限交叉，社区因此扩得很快。但同样的结构拒绝上下级。亲友合伙讲究平起平坐，定不出管理层级，做久了只能客气分手，于是大企业迟迟长不出来。</p>
+<p>利润也很快被拉平。一个人发明拆成衣打样板，一个人先做皮夹克，没多久全村都会了。人们的应对办法是换地方、换伙伴，跑到没人做过的城市去。扩张网络替代了扩大工厂。</p>
+<p>大人物也顺着这个结构长出来。作者发现这里是“大主内，小主外”。普通小户自己对外闯市场，大人物给内部提供大院、市场和调解。这和多数唐人街正好相反。</p>
+<h3 class="marker">关系丛</h3>
+<p>最后一步抽象叫“关系丛”。项飙认为任何稳定关系都不能只看两头的两个人，还有许多不在场的参与者。一个人帮另一个人，常常是帮给整个圈子看，回报也可能来自第三个人。</p>
+<p>他由此反对把关系叫作资本。资本可以买卖和转让，关系则长在人与人之间。他也不同意把人完全化解到关系里，人能计算、能经营关系，同时在经营中被塑造。</p>
+<p>书里还讨论了所谓“背景”。在中国话里，它指一个人身后那一整套关系。刘世明的儿子辈说得直白，做企业就看能不能把没背景做成有背景。</p>
+<h3 class="marker">新社会空间</h3>
+<p>放到国家与社会的层面，作者认为浙江村是一个体制之外生成的空间。行政体系严格按地域划分，北京管不了浙江，浙江也管不了丰台，流动的人恰好在缝里活动。</p>
+<p>这里的人并非一味对抗。他们逃避、表达、合作，还有一招叫“套”，即长期经营和某个办事人员的交情。去温州旅游的派出所和工商人员为数不少。陪同的经营者心里分得清楚，是我们在利用他们。</p>
+<p>浙江村人也一直走在政策前面。改革从基层积蓄的势能开始，正式政策往往是后来追认。书里写道“他们总是走在政策变化的前头。”作者希望政府别想着连根拔掉，应当同社区里多个分散的接口打交道。</p>
+<h3 class="marker">二十年后的自我修正</h3>
+<p>2018年版的长序很重要。项飙承认当年预期浙江村会逐步正规化，并成为推动城市进步的力量。正规化确实发生了，有商贸城、注册公司和商品房，但自下而上组织和创新的能力没有了。</p>
+<p>他用“分割”和“攫取”两个词来解释，强势一方先把人群分开，再从中提取价值。早年分割的是户口身份，后来按照和资产的关系来分，有利于土地增值的留下，小作坊和买不起房的被淘汰。</p>
+<p>他还列出自己当年看漏的东西，对市场太乐观，没想到行政权力能熟练地利用市场，也低估了浙江村人对体制承认的渴望。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">这本书好看在细处。下面几段，抽掉细节就什么都不剩了。</p>
+<h3 class="marker">周家的一天</h3>
+<p>第三章像一部不剪辑的纪录片。两家人各出两万五千元合成一本账，十二口人挤在三十多平方米里。男工睡在裁剪台上面，电线和线轴在头顶交错。大姊把“XL”商标缝反了，邻居借线时才发现。</p>
+<p>一天里来客不断，邻居端着面条来聊电视剧，房东收租，陌生夫妇进门看货，屋里人怀疑是来偷样板的。账本是三联单，晚上九点多做锁扣的邻居来对账，原来把32记成了23。</p>
+<p>两年后作者再去，两家早已分开，连当初多买的旧缝纫机派什么用场也明白了。分家痛快，因为一开始就打算能分就分。这一章让后面所有抽象概念都有了人脸。</p>
+<h3 class="marker">四百元一顿饭换来一纸批示</h3>
+<p>京温市场一个叫丁朝方的摊主，摊位无故被关。治安人员正在饭店吃饭，让他顺手结了四百多元账。他乖乖付钱，同时开了发票。</p>
+<p>随后他找到住东城时结识的公安朋友，事情经一个宣传科室递到市里，上面批示下来，派出所赶紧来退钱讲和。丁朝方很得意，但也给对方留了面子，因为往后还要打交道。</p>
+<p>一张发票里能看到全书的几个道理。硬顶没用，靠的是早年攒下的外围关系；赢了也不穷追，转手把对方套住。爱心小组办不成的事，一个人用私人关系办成了。</p>
+<h3 class="marker">看不见车间的星星公司</h3>
+<p>万挺光在村口挂出服装公司的牌子，其实只是二十平方米的店堂加仓库。蒙古客商要两千件同款皮夹克，三轮车一车接一车往店里送货，忙了一下午仍凑不齐。</p>
+<p>客商纳闷车间在哪里，万挺光笑着说车间都在村子里，像星星一样。这是对浙江村生产方式最好的一句说明。几千个家庭作坊就是一条流水线，没有厂房，也没有厂长。</p>
+<p>他的公司对外说有十股，其实是六股，多报的几股是给帮忙的人面子，也是给自己壮声势。连股份数目都带着关系的考虑。</p>
+<h3 class="marker">头号大人物的起落</h3>
+<p>刘世明的故事可以单独读。他原在乐清机械厂，自认倒了霉才出来。对衣服一窍不通，看皮夹克全是黑的不用挑颜色，就做这个，缝纫机针眼不合，拿榔头敲敲接着用。</p>
+<p>发达以后他家里开流水席，出门一步一停地打招呼。盖大院时他考虑卫生、治安、入学和班车，还同意组织党支部。作者某夜听他说，再和那帮年轻人搞下去不会有前途。</p>
+<p>清理时他两头受压，一边被点名，一边要对房客和股东负责。回到北京后他说钱还能挣回来，“威信上是倒透了！”大人物的本钱是别人肯跟他，房子一拆，本钱就没了。</p>
+<h3 class="marker">爱心小组门前的那场雨</h3>
+<p>1995年5月的一个下午，作者和同学冒着大雨赶到浙江村，带着熬夜写好的材料，准备促成一次同管理部门的对话。等着他们的是一个个推辞，说自己不会说话，干脆说不敢去。</p>
+<p>这一段的好处在于作者没有粉饰。他原以为受了欺负的人自然会团结起来，现实是合作时热情很高，要对峙时立刻散了。他反过来检讨的是自己设想的“我们”，没有怪对方觉悟低。</p>
+<p>人类学书里常见当事人的勇敢，这里写的是权衡。摊主们算得很清楚，谁出头谁倒霉。</p>
+<h3 class="marker">错的是我</h3>
+<p>大清理一章的结尾，作者花了很大篇幅写燕郊。他认定那里能长出第二个浙江村，条件好，当地欢迎，关系网络整体搬了过去。三个月后人走得差不多了。</p>
+<p>他直接写下“事实证明，错的是我。”他列出两个没估计到，一是那样声势的行动会一阵风过去，二是大人物的影响力不等于指挥权，别人要回去，谁也拦不住。</p>
+<p>一本学术著作把自己落空的预测原样保留，很难得。它也顺带说明了社区的性质，这里只有一张互相参照的网，没有谁能下命令。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">二十多年过去，浙江村的大部分场景已经消失，这本书反而更值得看。</p>
+<h3 class="marker">它为什么站得住</h3>
+<p>材料是第一位的。六年浸泡，从流动史、账单、合同、告示到饭桌上的话，书后还附了租柜台的手续、雇工合同和清理通告。后来的研究者即使不同意他的解释，也绕不开这些记录。</p>
+<p>第二是视角。当时讨论农民进城，常见的语气是素质、管理和同情。项飙把他们当作有算计、有办法、会犯错的行动者，连帮派、赌博和压低工人处境这些不好看的事也照写。</p>
+<p>第三是概念从现场长出来。系和锁住这两个词，拿去看今天的熟人生意、同乡商会、网络代理群，依然用得上。读者不必接受整套理论，也能学会一种看法，先问这件事靠谁和谁的关系在运转。</p>
+<h3 class="marker">读起来的难处</h3>
+<p>全书篇幅很大，后出的版本又加了长序。叙述按年代走，一个问题常常分散在几章里。化名和代号很多，同一个大院、同一个人前后出现，容易弄混。</p>
+<p>理论部分也不均匀。前面几章生动扎实，到“关系丛”那一章突然转入抽象辨析，同社区的经验贴得不紧。作者对单线关系、资本说的批评有启发，但新概念能解释什么、不能解释什么，说得还不够。</p>
+<p>另外，不少数字来自当事人口述，或是作者在当地抽样推算的。大户的收入、网络的规模，读的时候当作量级看就好。</p>
+<h3 class="marker">靠得太近的代价</h3>
+<p>作者帮联络处做事，替爱心小组起草文件，给大院出主意，后来还当企业顾问。这让他看到外人看不到的东西，也让书里的图景偏向他最熟的那批人，尤其是刘世明一系。</p>
+<p>他自己在英译本序言里承认，工人和妇女写得太少。浙江村的效率，很大一部分来自老司按件计酬、年底结账的辛苦，也来自老板娘的管理。这些人在书里多是背景。</p>
+<p>第二版的序言补了一笔，企业规模大了以后，雇佣关系反而更不稳定。读者看早年创业故事时，可以一直带着这个问题，低成本究竟由谁承担。</p>
+<h3 class="marker">自主秩序的两面</h3>
+<p>书的同情明显在社区自发的秩序一边，认为大院和大人物有条件逐渐良性化。这个判断有材料支持，大院确实提供了治安、卫生和上学名额。</p>
+<p>但同一本书里也有另一面。调解常常看谁背后的人硬，有理没理反而次要；大人物的威望部分建立在帮派上；有人向派出所报了贩毒点，第二天就匆忙逃离北京。自发秩序对弱者和外人未必公道。</p>
+<p>政府一边的处境也值得想一想。违章建筑、火灾隐患、毒品和暴力是真实的问题。书有力地说明了一刀切拆除成本高、效果短，至于什么样的日常管理可行，它给的方向偏原则。</p>
+<h3 class="marker">预言落空之后</h3>
+<p>项飙后来的反思比原书更让人深思。他当年相信市场会松动旧的区隔，后来看到市场同样可以制造区隔。2017年前后大红门一带的市场又被列入疏解范围，浙江村作为生产聚居区基本走到了尾声。</p>
+<p>不过，也别把早年的浙江村想成黄金时代。那时的机会平等是相对的，前提是有亲友带、肯拼命、能承受随时被赶。所谓平铺式发展，照顾的主要是网内的人。</p>
+<p>他的解释框架也可以商量。正规化里有利益分割，也有消费升级、城市规划和产业变化。单靠分割和攫取装不下全部原因。</p>
+<h3 class="marker">拿它做什么</h3>
+<p>做小生意和做组织的人，可以从书里学到很实在的东西。代销怎么降低门槛，合伙为什么做不长，为什么认识很多人却未必有人肯担保，书里都有血肉。</p>
+<p>关心城市政策的人，可以记住三个月那个细节。花了大量人力财力拆掉的东西，只要需求还在、关系网还在，很快会换个形式回来。</p>
+<p>做研究、做记录的人，可以学他的耐心和老实。先弄清事情怎样一步步发生，再谈它该叫什么名字，猜错了就写下来。</p>
+<p class="closing-quote">这本书记下的是一群人在没有现成位置的时候，怎样给自己腾出一块地方，又怎样看着它变了样子。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本文依据生活书店2018年修订版（2020年重印）全书文本，含三篇序言、正文十章、后记和附件。书中人名多为化名，数字多为当事人说法或作者估计。</p><p>2. 书评部分只查到中文网络评论和英译本书目信息，有一篇法文学刊的英文书评未能打开，“我的看法”属于本文自己的判断。2016年以后浙江村的情况，本文只依据作者序言和书内图注，没有另行核实。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《跨越边界的社区》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E8%B7%A8%E8%B6%8A%E8%BE%B9%E7%95%8C%E7%9A%84%E7%A4%BE%E5%8C%BA#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
