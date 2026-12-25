@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>建筑模式语言 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%BB%BA%E7%AD%91%E6%A8%A1%E5%BC%8F%E8%AF%AD%E8%A8%80#catalogue" title="把《建筑模式语言》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">建筑模式语言</div><p class="cover-sub">从世界区域到一张软砖，用253个模式教普通人设计自己生活的地方</p></div>
+<div class="cover-meta"><p><strong>著者</strong>C.亚历山大 等</p><p><strong>译本</strong>王听度、周序鸿 译 中国建筑工业出版社1989</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">一本一千多页的设计手册，作者是亚历山大和他在加州伯克利环境结构中心的同事。它从世界应当分成多少个自治区域讲起，一直讲到阳台要多深、窗格要多小、墙上该挂什么。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　好的城镇和房子里反复出现一些空间关系，每一个都回应一个反复发生的问题。作者把它们写成253个模式，从大到小编号，彼此勾连成一种语言。任何人学会挑选和组合，都能设计自己的住处和邻里。</p></div>
+<div class="primer"><p><strong>读法</strong>　不必从头读到尾。先挑一个最贴近手头问题的模式，读它开头提到的大模式和结尾提到的小模式，顺藤摸瓜选出一套自己的清单。书名下的星号表示作者对这一条有多大把握，两颗星最高，没有星号最低。</p></div>
+<h3 class="marker">这本书怎么编的</h3>
+<p>本书和另一本《建筑的永恒之道》是一套。那一本讲道理，这一本给材料。署名作者除亚历山大外还有石川、西尔弗斯坦，合作者有雅各布森等三人。英文原版1977年由牛津大学出版社出版，中文版由王听度、周序鸿翻译，1989年由中国建筑工业出版社出版。</p>
+<p>每个模式的写法完全一样。先是一张照片，接着一段话说明它帮助完成哪些更大的模式，然后三个菱形符号和一句粗体的问题陈述。往后是最长的论证部分，有实验、调查、引文和观察。最后用因此二字引出解决办法，配一张手绘简图，再列出需要哪些更小的模式来充实它。</p>
+<p>这种格式的用意有两层。一是让253个模式连成网，读者可以沿着链接走。二是把问题和理由摊开，读者能自己判断，不同意就改。作者在开头写道，“没有任何一个模式是孤立存在的”。一块绿地只有嵌进邻里、内部又长出树荫和围墙，才算完整。</p>
+<p>全书分三大部分。第1到第94个模式讲城镇，第95到第204个讲建筑和花园，第205到第253个讲构造和装饰。顺序基本就是做事的顺序，先定大格局，再定房子，最后动手盖。</p>
+<h3 class="marker">城镇部分</h3>
+<p>开篇的模式很大胆。作者主张把世界分成约一千个独立区域，每个人口二百万到一千万，各有经济、语言和自治权。理由之一来自生物学家霍尔丹讲过的合适规模。群体太大，人和政府之间的沟通渠道就堵塞了。</p>
+<p>区域内部要有层次。城镇大小应按数量分布，小镇很多，大城很少，并且均匀散开。城市和农田像手指一样交错，城市指带宽不超过一英里，农田指带不窄于一英里，让每个城里人走十分钟左右就能到田野。农业谷地保留下来种庄稼，房子往山坡上盖。</p>
+<p>郊区在他们眼里既进不了城也下不了乡，是“人类聚居地的过时的充满着矛盾的形式”。替代办法是沿着相距一英里以上的乡村公路盖一排住宅，宅地至少半英亩，屋后就是大片旷野。土地应当像一个大家庭的公产，每块地都有人看管，也向公众开放。</p>
+<p>交通也按这个尺度来管。城市分成直径一两英里的地方交通区，区内以步行、自行车和小型车辆为主，长途车走外围的环路。主要道路改成平行的单行道。拨号叫车的小公共汽车填补公交线和家门之间的空当。换乘站要热闹，旁边有工作地点和住房，人下了车马上有事可做。</p>
+<p>再往下是城里的结构。不同生活方式的小区镶嵌在一起，中间用边界隔开。七千人组成一个社区，直接对自己的事情发言。邻里不超过五百人，直径不超过三百码，车流大的道路不许穿过去。作者的理由是，人超过这个数就认不全、说不上话，也组织不起来。</p>
+<p>几条硬指标很有名。绝大多数建筑不高于四层，作者引范宁等人的研究，认为住得越高，人和地面、和邻居的联系越少，并断言“高层建筑实际上能毁坏人们的心灵和感觉”。停车场占地不超过一个地区的百分之九。公共汽车、换乘站、步行街和自行车道要连成网。</p>
+<p>工作和居住不能截然分开。作者要求工作地点分散到住宅区中间，几千人的范围里就该有上班的地方，孩子能看见大人怎么干活。工厂要小一些，放在邻里之间的边界带上，卡车不穿居民区。把工业当成病灶圈起来，人们就忘了日常用品是怎么造出来的。</p>
+<p>绿地的要求很具体。他们访问过伯克利一个小公园的游客，发现离得超过三分钟路程，人就很少去了。因此与其造几个大公园，不如撒下几百块小绿地，让每个家和每个工作地点三分钟内能走到一块。水也要让人够得着，池塘、泉水、可以戏水的岸边各有位置。</p>
+<p>公共生活需要具体的场所。小广场的直径最好在45到60英尺之间，太大了就空荡荡。散步的地方要让附近的人十分钟能走到。街角杂货店、啤酒馆、临街咖啡座、饮食摊、旅客能和本地人混在一起的小客栈，都各占一条。甚至在公共场所打盹也单列为一个模式。</p>
+<p>健康问题他们也从环境下手。医院忙着治病，邻里缺的是让人保持健康的地方。模式47主张建许多小型保健中心，游泳、跳舞这类活动和医疗放在一起，范本是伦敦的派克汉姆实验。那个中心的体育馆和舞池朝过道敞开，路过的人看见熟人在里面，自己也想进去。</p>
+<p>住宅怎样聚在一起，作者想得很细。八到十二户结成一个团组，围着一块共有的空地，彼此认得，出事有人照应。密度高的地方做联排和依坡层叠的房子，每家仍要有自己的户外空间和直接通到地面的路。土地归团组共管，房子归各家，各家可以自己加建和修改。</p>
+<p>人的一生也写进了城市规划。模式26要求社区里能看到从出生到老年的各个阶段。老人不该被集中送走，儿童要有安全的小路和可以随时去的儿童之家，青少年要有自己的过渡空间。学校可以缩小成临街的店面，大学可以像市场一样开门，谁都能进来学。</p>
+<p>老人那一条写出了两难。老人需要清静独立的小住处，又需要看得见过往的行人，有个晒太阳的地方，出了事有人知道。办法是把小屋一间间插在普通住宅之间，做成平房，紧挨人来人往的路，靠近商店。作者认为门廊和街边那张条凳，可能是老人住所里最要紧的部分。</p>
+<p>青少年那一条更激进。作者认为现代的高中接不住从孩子到大人的漫长过渡，主张用一种仿照成人社会的机构取代它，由学生承担学习和日常事务的大部分责任，成人从旁指导。课程则散到全城的工作坊和家庭工间去。</p>
+<p>作者强调这些大模式不能靠总图和法令一次画出来。每一次小小的建设都顺手帮它完成一点，邻里自愿采用，城市用钱去鼓励，多年以后才慢慢长成。一群受够了门前车流的居民，可以拿模式做论据，要求把沥青路面撬开，改成长草的街道。</p>
+<h3 class="marker">建筑与花园部分</h3>
+<p>进到单个项目，第一步仍然是看地。作者给了一条违反直觉的原则，“房屋一定要盖在条件最差而不是最好的地方”。最好的那块地应当留着，用建筑去修补差的地方。树不能随便砍，房子要绕着树和坡走。</p>
+<p>第二步看太阳。房子放在户外空间的北侧，让花园朝南，因为“如果空地朝阳，人们利用它；不朝阳，人们不利用它”。建筑不要做成一个胖方块，要分成宽度有限的翼楼，好让日光从两边进来。户外空间要有形状，像一间没有屋顶的房间，剩下来的边角料没人愿意待。</p>
+<p>建筑群也有讲究。一大栋楼要拆成几个小体量，用拱廊和走道连起来，其中一座做主楼，让人一进场地就知道中心在哪里。楼层随场地高度起伏，建筑占地不超过基地的一半。停车场分成五到七个车位的小块。屋顶一部分做成可以上人的花园，和楼上的房间平接。</p>
+<p>入口要有过渡。从街道到家门之间应当让光线、声音、地面材料或高度发生变化，人走过这一段，心情从街上换到屋里。建筑内部按私密程度排开，靠门口的地方最公开，越往里越私密。客人走到哪一层，主客之间的关系就到哪一层。</p>
+<p>楼梯和走廊也被当作房间。主楼梯放在公用区里看得见的地方，最下面几级放宽，让人能坐。起居的位置要有一串，从大门外的条凳、入口里面的座位、厨房大桌，到夫妻房里和花园深处的一张椅子。作者批评住宅只设一个起居室，好像人只该在一个地方歇着。</p>
+<p>临街的一面也有主张。房子应当直接贴着路盖，不留规定的退进，各家正面顺着街道略微偏转，让街围成一个有形状的空间。步行的小路在中间鼓出一块、两头收窄，人就可能停下来。住宅的花园放在房子侧面，一半露向街道一半藏着，既清静又知道谁来了。</p>
+<p>住宅的中心是公用区，走道从它旁边擦过。厨房要大到能当家庭室，中间放一张大桌子。夫妻要有自己的领域，孩子有孩子的领域，老人有老人的住处。卧室朝东，让人跟着晨光醒来。床最好放进龛里，别让一张床占掉整个房间。</p>
+<p>工作空间有一组具体数字。每个人至少60平方英尺，背后有墙，侧面有墙，正前方8英尺内没有无窗的墙，能看到外面，身边感觉得到两三个同事，但视听范围内不超过8个工位。作者的依据是访谈了17个办公人员，让他们画出待过的最好和最差的位置。</p>
+<p>办公的分组同样要小。一个机构应当拆成不超过六人的工作小组，组员大致能互相看见，有公共的吃饭和喝水的地方。作者引一项办公室调查，员工常抱怨大办公室让人觉得自己无足轻重，又时时被人看着。</p>
+<p>房间本身也有一串要求。天花高度要有变化，公共空间高，两三个人说话的地方低。墙大体是直的，角接近直角，不必分毫不差。门开在墙角附近，免得交通路线把房间劈开。窗户占地面面积的比例随地区而定，在旧金山湾区约四分之一或更多。</p>
+<p>窗前和临街面是室内外打交道的地方。每个房间至少有一扇窗做成能待人的窗前空间。临街窗户在二三层最有用，楼上能喊应楼下，看得清表情，高过这个，街道就只剩风景。书里引了卡夫卡写临街窗户的短文，说明独居的人也需要这样一点联系。</p>
+<p>花园单独成组。种果树、种菜、做堆肥，植物混种，边缘用粗石和砖，保留一点野气。树要种成能围合出空间的样子，伞形的、成对的、成行的。花台垫高到手能摸到、鼻子能闻到。花园里至少留一处安静的座位。</p>
+<p>墙在这本书里要有厚度。深一到四英尺的厚墙里塞进壁龛、搁架、嵌墙坐位、儿童钻的猫耳洞和藏家史的密室。住户年复一年往里添改，房子就长出了这家人的样子。预制的光滑薄墙做不到这一点。</p>
+<h3 class="marker">构造与装饰部分</h3>
+<p>最后49个模式讲怎么盖。首要原则是结构服从社会空间，先按生活安排好房间，再让柱子和拱去配合，决不为了结构方便去改房间。几根大柱子撑出一个大空间、里面用薄隔墙随意分，作者认为这样的空间让人感觉不真实。</p>
+<p>材料要便宜、易切割、可修补、对生态无害。他们推崇超轻质混凝土和泥土类材料做主料，板材做模板兼饰面，钢和木材尽量少用。书里用一张表推算铁矿将在2050年前后耗尽。承重靠拱，楼面和屋顶都做成拱形，墙是连续受压的整体。</p>
+<p>施工方式叫逐步加固。先搭起又轻又软的骨架，边建边改，再一层层填实。作者拿老木工和新手作比较。新手怕出错，只能死照图纸。老木工知道后面的工序能盖住前面的小误差，所以放松、连贯、敢调整。</p>
+<p>构件的做法一条接一条。柱子放在房间的转角，做成可以浇灌的空心箱形柱，独立柱至少一英尺粗，好让人靠着坐。墙头有一圈圈梁，门窗洞口四周加厚，像眼睛和嘴的边缘。窗台在底层高12到14英寸，坐着能看见地面，楼上提高到20英寸左右。</p>
+<p>按这个思路，施工图要退居其次。房间的转角直接在地上打桩定位，在现场立柱。窗户的位置和大小，要等框架立起来、人站在屋里看过景色以后才决定。书里还教人在自家地里挖坑，用文火烧软砖。</p>
+<p>表面的做法同样围着身体转。地面分两区，靠门和厨房的地方用耐磨的硬面，往里走到起居和卧室换成能坐能躺的软面，两区之间最好有一级台阶，进去要脱鞋。作者以日本和俄国住宅为例。屋里的供暖要以辐射热为主，像晒太阳和烤火，少靠吹热风。</p>
+<p>门窗的细节也各有一条。一部分门要做得比常规矮，让人跨过去时感觉到换了地方。门上尽量装玻璃，看得见、隔得住声音。窗洞斜向展开约一英尺，让亮窗和暗墙之间有过渡，减少刺眼。屋顶加一个顶尖，和天空相接处有个收束。</p>
+<p>装饰放在最后，任务是缝合边界。门框、柱头、墙与地相接处，两样东西碰头却没有融成一体的地方，才需要花纹。颜色的目的在于让屋里的光偏暖。椅子不要清一色，高矮软硬各有几把。灯放低、分开，形成一圈圈光晕，让人聚拢。</p>
+<p>最后一个模式是用生活中的纪念品装饰。作者反对按杂志布置给客人看的屋子，盲人的拐棍、老祖母画的蛋壳、一束压平的花都可以上墙。他们的标准是，直接来自你自己生活的东西“那才是最美的”。</p>
+<h3 class="marker">怎么用这套语言</h3>
+<p>开头的说明给了操作步骤。抄一份目录，选一个最能代表手头项目的起始模式，读到它时把结尾列出的小模式勾上，再顺着读下去。拿不准的不要选。书里没有的东西可以自己补，比如想要桑拿浴，就写在浴室那一条旁边。</p>
+<p>示范例子是一个门廊。作者挑了十个模式，包括沿街露台、有阳光的地方、进深六英尺的阳台、大门外的条凳、高花台和各式坐椅。露台放在房子南侧，略高于地面，正好能当凳子坐。原来自然踩出的小路保留下来。十个模式加起来，就是这一个门廊的设计。</p>
+<p>书里还提出诗意的说法。模式可以一个挨一个松散地排，也可以重叠压进同一处空间。浴室和池塘这两条合在一起，私人洗澡和公共嬉水就连成一片。同一块地方装进的模式越多，造价越省，意味也越浓。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">作者真正想传下去的是一套人人可用的设计能力，以及一种看环境的方法。253条内容本身，他们明说是可以改的。</p>
+<h3 class="marker">环境问题大多是反复出现的问题</h3>
+<p>每个模式都从一个冲突出发。人想坐得舒服，又想靠近亮处，房间里没有窗前座位，这两股力就一直拉扯。人想和家人待在一起，又想做自己的事，公用房间没有凹室，大家就各回各屋。设计的任务是找到一种空间关系，让两股力同时得到满足。</p>
+<p>所以解决办法写得很克制。它只规定必须成立的几个关系，尺寸、材料、样子留给当地和本人。窗前空间可以是凸窗，可以是窗台座，也可以只是一把扶手椅配一扇矮窗。千百个答案长得不一样，骨子里是同一个。</p>
+<p>模式之间的大小关系也承载着这个想法。一扇窗好不好，要看它所在的房间有没有两面光，房间好不好又要看翼楼宽不宽。单独抄一个漂亮做法，往往失效。反过来，大格局定得对，细处可以很粗糙。</p>
+<h3 class="marker">每条都是假设</h3>
+<p>作者反复把自己的结论放在可检验的位置。开头说可以把每个模式看成科学假设，“每一模式都代表着我们公认的一种最佳猜测”。星号制度把这种把握程度标在标题上。两颗星表示他们认为抓到了不变的东西，没有星号表示还没有找到。</p>
+<p>说明里还有一句，“模式终归是模式”。253条全是试验性的，随着经验和新研究继续改。他们鼓励读者改内容、改名字、补新条，把它变成自己的语言。照单全收恰好违背了这本书的用法。</p>
+<h3 class="marker">造房子的权利应当还给住的人</h3>
+<p>全书假定使用者最清楚自己要什么。邻里决定邻里的事，住户团组共有门前的地，一家人在场地上用石灰和木桩定房间。专家的精密图纸、预制构件和杂志上的样板间，在作者看来都在剥夺这种能力。</p>
+<p>材料和工法的选择也服务于这一点。砖可以一块块换，石缝路沉了可以重铺，软灰泥墙能钉钉子。大块混凝土地坪裂了，住户毫无办法，只能砸掉请人重做。能不能自己修，是他们评价一种做法的重要尺度。</p>
+<h3 class="marker">好环境靠无数小动作累积</h3>
+<p>第三层意思关于时间。大格局不必等一个强势的规划者。每盖一间房、改一段路，都想想它能帮周围补上什么，整体就慢慢长出来。一个模式要靠更大的模式容纳、靠更小的模式充实，所以动手做任何小东西时，都要顺手照看它的里面和外面。</p>
+<h3 class="marker">解决办法要能从冲突里推出来</h3>
+<p>书里最有说服力的条目，读者看完问题就几乎能自己想出答案。最弱的条目，问题和办法之间缺一截，靠作者的趣味补上。用这个尺度去读，253条会自然分出高下。</p>
+<p>重叠交错的屋顶那一条，作者自己先说这是一个怪模式。社会层次、结构受力、屋顶花园三方面的考虑指向同一种形体，他们却找不出共同的原因，于是把它摆出来，希望将来有人看懂。这种坦白本身就在示范这本书的态度。</p>
+<p>写法上也能看出这个态度。每一条都先把冲突讲给读者听，引研究、讲故事、画草图，然后才给结论，结论用祈使句写得很短。读者被当作可以讨论的对象，看完论证不服气，划掉就是。</p>
+<h3 class="marker">身体的感受可以当证据</h3>
+<p>论证里大量出现脚下、背后、眼前这样的词。背后有墙人才安心，脚能从屋里自然走到土地上人才踏实，光经过树叶过滤人才舒服。作者认为这些感受有生物学上的根据，应当和荷载、造价一样进入设计。建筑的好坏，最终看人是否愿意在那里停留。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">这本书的好处大多藏在细处。下面几段是读的时候最让人停下来的地方。</p>
+<h3 class="marker">六英尺的阳台</h3>
+<p>模式167只有两页，却是全书方法的缩影。开头一句是“少于六英尺深的阳台和门廊几乎是没有用处的”。理由很朴素。两三个人要坐下、伸开腿、放一张小桌，就需要这个进深。三四英尺的阳台只够朝外排排坐。</p>
+<p>接着是观察和旁证。他们看到进深不够的阳台几乎都没人气，有柱子、棚架半围起来的和向屋内凹进的用得更多。一份英国调查里，从不用阳台的人多数嫌它没有私密性。结论只有几行，进深至少六英尺，尽量凹进一部分，加半围合。下次看户型图，这一条马上能用。</p>
+<h3 class="marker">两面采光</h3>
+<p>模式159说，只要有得选，人总会被“有两面采光的房间所吸引”。单面开窗的房间里，离窗远的地方发暗，窗边墙面和亮窗反差刺眼，人脸上的细微表情看不清。两个方向进光，反射多，脸部柔和，说话的人更容易读懂彼此。</p>
+<p>这一条把物理现象和社交气氛接在了一起。它还反过来决定建筑的外形。要让多数房间有两面外墙，房子就得曲折分翼，立面凹进凸出。很多老房子耐住，原因就在这里。</p>
+<h3 class="marker">街角的长椅</h3>
+<p>户外座位那一条里有个小调查。作者在伯克利随机看了十一条长椅，三条常有人坐，八条常空。有人坐的那三条都能看见行人、晒得到太阳、风小。空着的都至少缺一样。联合广场下午三点的老人，晴天有65个，阴天只有21个，两天气温相同。</p>
+<p>结论是选位置远比做一条精致的椅子重要。同样的思路出现在许多条里。嵌墙坐位常没人坐，是因为被塞在偏僻角落。作者建议先搬一把旧扶手椅到打算建座位的地方，挪几天，舒服了再动工。</p>
+<h3 class="marker">树需要人</h3>
+<p>模式171讲树荫。城里种下的树，很多栽在桶里、停车场边、够不着的风景带里，成不了任何空间。作者排出一个循环。人需要树；城里的树不比森林里的树，没人养护活不好；只有长在人喜欢待的地方，才有人去养护；所以树得围合成供人使用的空间。</p>
+<p>他们给树的摆法起了很形象的名字，一棵低垂的大树像伞，两棵并立像门，几棵簇拥成小树林，两行树冠相接成林荫道。同时他们提醒读者，别把这理解成拿树当享乐工具。城市一旦决定种树，就对它负有责任。</p>
+<h3 class="marker">透明的中心和一盏灯</h3>
+<p>讲向街敞开时，书里记下一段观察。一个社区服务中心从背街搬到整面玻璃的临街铺面后，顾客猛增。路过的人约有三分之二回头往里看，约百分之七停下来。作者进一步说，推拉墙比玻璃更好，能听见声音、闻到气味、跨进去搭话。</p>
+<p>讲灯光时，他们在学生活动房间里数人。42个座位中12个挨着灯，两次观察共21人，13人选了灯旁。于是得出人会寻找光圈的结论。均匀照明在他们看来是工程上的得意之作，用起来却让人群散掉。</p>
+<h3 class="marker">僧人的海景</h3>
+<p>模式134讲一个日本故事。僧人住在山顶石屋里，能望见大海，院墙却把海挡住了。来访者穿过院子，走到某一步，从墙上一道窄缝里忽然看见海，下一步就进了屋。这一眼让人记一辈子，住了几十年的僧人也看不厌。</p>
+<p>作者的意思是，好景色如果整天摊在眼前，很快就和糊墙纸一样。所以不要冲着它开一面大窗，应当把观景口放在过道、楼梯、门厅这些经过的地方。想看的时候走过去看。这一条和今天落地大窗的卖点正好相反，读到时很难不停下来想一想自家的阳台。</p>
+<p>这条建议背后有一个普遍的提醒。设计者常想把最好的东西一次给足，使用者的感受却取决于相遇的方式。走几步才看见的海、转过弯才露出的庭院，和从沙发上整天对着的海，是两种经验。同样的意思在入口过渡和私密层次两条里也能读到。</p>
+<h3 class="marker">窗格越小，风景越多</h3>
+<p>模式239同样唱反调。一般人觉得大片玻璃让人亲近自然，作者说恰恰相反。透过小窗格看出去，每一格框住一块景，人走动时画面跟着变。书里画了一幅被分成六格的风景，读者看到的像是六张画。</p>
+<p>窗户还要让人有被遮护的感觉。整面透明的墙让人分不清里外，有人会直接撞上去。小窗格提醒你这里有一层分隔，也顺便把刺眼的天光滤碎。他们同时要求窗扇能向外推开，头和肩膀探得出去，花香和街上的说话声能进来。</p>
+<h3 class="marker">婚床和打地铺</h3>
+<p>模式187讲夫妻用床，引了《奥德赛》里认床的段落。奥德修用一棵活橄榄树做床柱，这个秘密让妻子认出了他。引完之后作者忽然退后一步，承认对这个模式没有把握，请读者把它当成“奥勃洛摩夫的梦”，一个难以实现的美好幻想。</p>
+<p>前一条共宿同样可爱。作者建议偶尔让大人孩子和客人睡在同一空间。他们的打字员看了很着迷，带全家试了一晚。书里接着编了一段对话，问后来呢，答两周后他们被捕了，然后声明是玩笑。一本设计手册能这样自嘲，读起来很放松。</p>
+<h3 class="marker">一面掺牛粪的墙</h3>
+<p>软墙那一条里，作者把石膏灰泥和水泥灰泥对比。前者暖、软、能钉钉子、吸音、好修。后者冷硬、回声刺耳、裂了补不回原样。他们心中最美的样子之一，是印度村舍里用手抹的泥浆墙，涂墙人的五个指印留在整面墙上。</p>
+<p>软砖那一条有相同的趣味。过火的硬砖和水磨石走多少年都看不出变化，文火烧的软砖会被脚步磨出起伏。作者想要一个能记下时间的地面，让人觉得房子和人一样在过日子。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这本书值得读，前提是把它当一位经验丰富、主张鲜明的同行，可以请教，也要核对。</p>
+<h3 class="marker">最经得起时间的部分</h3>
+<p>越靠近身体的尺度越可靠。阳台进深、座位朝向、两面采光、入口过渡、背后有墙、光圈与人群，这些判断普通人拿自己的住处一试就知道大致对不对。即使结论不全适用，它教的提问方式也管用。这个角落为什么没人待，是哪两股需要在打架。</p>
+<p>书里对停留的关注也很耐用。广场的活力从边缘长出来，边上要有可以靠、可以坐的小角落，中央再放一件能背靠的东西。台阶要既高出人群一点，又能一步走下去。这些判断和手机时代无关，拿去看任何一个冷清的商场中庭都还说得通。</p>
+<p>另一个长处是把理由摊开。多数设计手册只给尺寸，这本书告诉你尺寸从哪里来，条件变了就能跟着改。软件行业后来借用了模式这个写法来记录编程经验，影响走出了建筑圈。一本讲门窗的书能被程序员读，靠的就是这种把问题、条件和办法写在一起的格式。</p>
+<h3 class="marker">证据比语气弱</h3>
+<p>书的口气常常很肯定，支撑却时厚时薄。工作空间那组数字来自17个人，光圈结论来自21个人次，长椅调查只有11条。有些条目引荣格释梦和心理投射测验，有些干脆承认是猜测。星号表达的是作者的信心，读者不该当成研究质量的评级。</p>
+<p>高层那一条尤其要小心。范宁一类研究比较的是特定年代、特定人群的住房，楼层和收入、管理、社区安置混在一起，很难说心理问题全由高度造成。香港、新加坡、中国大城市的经验说明，高密度住得好坏，很大程度取决于服务、交通和物业。四层上限在土地紧张的地方几乎无法照做。</p>
+<h3 class="marker">大尺度部分更像宣言</h3>
+<p>一千个独立区域、城乡各一英里的指带、五百人的邻里，这些写得和阳台进深同一种句式，性质却差得远。阳台可以自己试，世界区划没人能试。作者给的落实办法是自愿、渐进、补贴，可土地产权、财政和利益冲突在书里着墨很少。自治的小团体也可能排外，这一面几乎没谈。</p>
+<p>指标之间还可能打架。低层、大块绿地、农田指带、三分钟到公园，同时做到需要很多土地。作者给出了一些算账，比如四口之家种菜约需十分之一英亩，但全书没有把这些用地加在一起，检验一个几百万人的城市装不装得下。</p>
+<p>书里的时代痕迹同样明显。数据多来自1960年代的美国和欧洲，理想生活带着加州和南欧村镇的色彩，对家庭分工的想象也是那个年代的。铁矿耗尽那类推算是按当时的消费增速外推，今天看太悲观。构造部分作者自己就说是三部分里“发挥得最不充分的”，只在少量小建筑上试过，照着做拱和超轻混凝土需要结构工程师把关。</p>
+<p>还有几处读来需要停一下。健康、教育、家庭这些条目里，作者对现代医院和高中的批评很尖锐，替代方案却主要是空间和组织上的设想，没有说明专业训练和公共保障怎么维持。把这些当作对现有制度的提问可以，当作改革方案就太单薄了。</p>
+<h3 class="marker">关于普适性</h3>
+<p>学界的批评不少。道斯和奥斯特瓦尔德2017年做过梳理，归纳出28种批评，分在理论设想、模式的推导和记录、实际应用和结果三个层面。他们也指出，不少引用这本书的文章只提一下名字，没有进入内容。</p>
+<p>我认为最核心的疑问是，人对好地方的感受有多少是共通的。亚历山大倾向于相信有深层不变的东西。光、遮蔽、尺度这类身体层面的条目，这个信念大体站得住。共宿、婚床、社区结构这类条目，文化差别很大。书里偶尔承认这一点，更多时候语气盖过了保留。</p>
+<p>译本也要留意。中文版术语前后不尽一致，长句常照英文语序硬排，有些数字在换算和排印中可疑，例如城镇人口分布那一条就有编者改过原文数字。涉及尺寸的地方最好对照英文版。另一方面，1989年能把这样一部大书完整译出来，对当时的中文读者很难得。</p>
+<h3 class="marker">现在可以怎么用</h3>
+<p>最稳妥的用法是从小处进。装修或选房时挑十来条，采光、入口、公用区、凹室、阳台、灯光，对着自己的生活逐条问成不成立。同意的留下，不同意的写明理由。作者本来就邀请读者这样做。</p>
+<p>对中国读者，有几条会特别亲切，也有几条正好照见现状。沿街不留退进、楼下有小店、街边有可坐的矮墙，老城的巷子里本来就有。封闭的大院、宽阔空旷的广场、清一色的落地大窗，则和书里的主张相反。对照着走一趟自己住的街区，比背下条文有用。</p>
+<p>做社区、民宿或公共空间的人，还能从活动中心、座位选点、半敞开的墙这几条里直接受益。先观察人实际停在哪里，再决定放什么。大尺度的条目适合当问题清单读，提醒自己规划图上漏掉了哪些人的日常。</p>
+<p class="closing-quote">把它当作253个好问题来读，比当作253个标准答案更接近作者的本意。挑一条，回家量一量自己的阳台。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本文依据王听度、周序鸿译、中国建筑工业出版社1989年版的扫描文字本撰写。扫描识别有较多错字和缺漏，照片与简图无法核对，引号内文字只取识别清楚的短句。书中所引研究和数据未逐一查证原始文献。</p><p>2. 评价部分参考了 Dawes 与 Ostwald 2017年发表于 City, Territory and Architecture 的批评综述摘要，其余判断是本文作者的看法。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《建筑模式语言》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%BB%BA%E7%AD%91%E6%A8%A1%E5%BC%8F%E8%AF%AD%E8%A8%80#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
