@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>万物简史 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E4%B8%87%E7%89%A9%E7%AE%80%E5%8F%B2#catalogue" title="把《万物简史》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">万物简史</div><p class="cover-sub">一个旅游作家花了几年时间去问科学家，你们是怎么知道的</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[美]比尔·布莱森 著　严维明、陈邕 译</p><p><strong>译本</strong>接力出版社2005年版，原书 A Short History of Nearly Everything 2003</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">全书六部三十章，从大爆炸讲到人类。每一章都同时讲两件事，一件是自然界是什么样，一件是人类怎样费尽周折才弄清它是什么样。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　布莱森从宇宙起源讲起，经过地球的年龄、原子和板块、陨石与火山、生命的起源和演化，最后讲到人类的出现。他一路追问科学家怎么知道这些，结论是我们知道得很少，而能活在这里实在幸运。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合中学毕业以后就再没碰过理科的人。可以从引言和前三章读起，之后按兴趣挑章节；第十章、第二十二章和最后一章单独读也很好。</p></div>
+<table class="cast"><tr><td>名词</td><td>一句白话</td></tr><tr><td>大爆炸</td><td>宇宙从一个极小极热的起点膨胀开来的学说</td></tr><tr><td>均变论与灾变论</td><td>地球的面貌是日积月累慢慢改出来的，还是几场大灾难砸出来的</td></tr><tr><td>板块构造</td><td>地壳分成许多大块，它们在缓慢移动</td></tr><tr><td>KT界线</td><td>岩层里白垩纪和第三纪之间的一层薄黏土，恐龙在这里消失</td></tr><tr><td>线粒体DNA</td><td>细胞里只从母亲那里传下来的一小段遗传物质，可以当分子钟用</td></tr></table>
+<h3 class="marker">一张插图引出的问题</h3>
+<p>布莱森是写游记出名的作家，对科学并无训练。引言里他先向读者道喜，祝贺你居然来到了这个世界。组成你的是几万亿个原子，它们并不知道你的存在，却在你活着的大约65万个小时里齐心协力，让你成为你。</p>
+<p>还有更走运的地方。开天辟地以来存在过的物种绝大部分已经灭绝，而你的祖先在38亿年里一个也没有在生育之前死掉。本书要说的，就是我们怎样从根本不存在变成存在。</p>
+<p>写书的起因很小。小学四五年级时，他在一本教科书上看到一幅地球剖面图，中心是一个和太阳表面一样热的铁球。他当时冒出的念头是“他们是怎么知道的？”可书里只讲背斜和向斜，对他的疑问一个字也不提。</p>
+<p>多年以后，一次飞越太平洋的长途飞行中，他望着窗外，发现自己连海水为什么是咸的都说不清。他决定用三年时间读书、找专家，把这些问题从头问一遍。后来的三十章，就是这趟追问的记录。</p>
+<p>他给自己定的目标也不高，只想在一个不大专门、又不太肤浅的层面上，让普通人也能为科学的成就感到惊奇。这决定了全书的样子。公式几乎没有，比喻很多，讲到一个结论，总要先讲得出结论的那个人。</p>
+<h3 class="marker">宇宙有多大，地球有多老</h3>
+<p>第一部从大爆炸开始。1965年，贝尔实验室的彭齐亚斯和威尔逊被一种怎么也去不掉的噪声困扰，连天线里的鸟粪都清扫干净了。那噪声正是大爆炸残留的辐射。附近普林斯顿的迪克小组本来正在找它，迪克放下电话对同事说，人家抢在前面了。</p>
+<p>接着是太阳系和恒星。布莱森提醒读者，课本上的行星示意图完全不按比例，真照比例画，纸要长得没法想象。澳大利亚有位埃文斯牧师，用一架业余望远镜记住了许多星场，专找爆炸的恒星。重元素就是在这种爆炸里散向宇宙的，我们身上的原子也从那里来。</p>
+<p>第二部回到地球，讲人类怎样量它、称它、算它的岁数。1735年法国人去秘鲁测量经线，吃尽苦头，九年多以后发现别人已经先得出了结果。观测金星凌日的让蒂更惨，苦等八年，到那一刻飘来一朵乌云，停了3小时14分7秒。</p>
+<p>量地球的故事里还有好几位苦命人。梅森和狄克逊受命去测量，留下了那条著名的分界线。苏格兰的斯希哈林山被拿来当秤砣，测山对铅垂线的吸引，计算的人顺手发明了等高线。这些副产品往往比原定目标流传得更久。</p>
+<p>这一部的主角之一是牛顿。1684年哈雷问他，行星在平方反比的引力下走什么曲线，牛顿说是椭圆，他早算过了，只是稿子找不着。哈雷催他重算，催出了《原理》，还自己掏钱把书印了出来。称出地球重量的是极度腼腆的卡文迪许，结果和今天的数值只差百分之一左右。</p>
+<p>地球的岁数争得更久。赫顿看出大地经历过极漫长的变化，可惜文章写得没人读得下去；莱尔让均变论站住了脚。厄舍大主教把创世定在公元前4004年，布丰把球烧到白炽再看它怎么冷却，估出几万到十几万年，开尔文最后把数字压到两千多万年，和化石记录怎么也对不上。</p>
+<p>争论里最难堪的是物理学和地质学打架。开尔文是当时最有威望的物理学家，他算出的时间容不下缓慢的演化，达尔文为此十分苦恼。后来放射性被发现，地球内部有了新的热源，这笔账才翻过来。</p>
+<p>化石这一章热闹得很。英国医生曼特尔发现了禽龙，却受到欧文的长期打压；欧文造出“恐龙”这个词，也建起了向公众开放的自然博物馆。美国的柯普和马什为抢着命名恐龙结下死仇。化学方面则从炼金术士熬尿得磷，一直讲到门捷列夫的周期表和放射性。</p>
+<p>恐龙之前还有一段插曲。法国的布丰认定美洲的动物天生比欧洲的弱小，杰斐逊气不过，专门设法弄来一头麋鹿的标本送去打脸。居维叶研究乳齿象的牙齿，第一次有力地提出，有些动物是彻底灭绝了的。</p>
+<h3 class="marker">爱因斯坦、原子和地球的生日</h3>
+<p>第三部进入二十世纪。十九世纪末不少人觉得物理学快做完了，普朗克年轻时就被劝过别学这一行。结果1905年，瑞士专利局的小职员爱因斯坦连发几篇论文，空间、时间、质量和能量的关系全变了。哈勃接着发现宇宙不止一个星系，而且正在膨胀。</p>
+<p>原子世界更难懂。玻尔评价一种新理论时说，问题在于它是否足够荒唐。爱因斯坦不喜欢量子理论里的不确定，后半生想把两套物理规律统一起来，没有成功。布莱森老实承认这些东西很难想象，他的办法是讲人，讲比喻。</p>
+<p>爱因斯坦那几篇论文里，最出名的推论是质量和能量可以互换。书里打了个比方，一个普通成人身上蕴藏的能量，抵得上好几十颗氢弹，前提是你知道怎样把它放出来。恒星能烧几十亿年，道理就在这里。</p>
+<p>地球年龄的答案来自一个叫彼得森的研究生。他用铅同位素测定，样品却总是被污染，因为到处都是铅。1953年他终于得出45.5亿年。追查污染源，他查到了含铅汽油，从此和生产商缠斗多年。</p>
+<p>污染的源头是工程师米奇利。他发明了四乙基铅，后来又发明了氯氟烃，一个毒害人的神经，一个吞噬臭氧层。他自己最后被一套为方便起床设计的绳索装置缠住，窒息而死。</p>
+<p>后面两章讲粒子和大陆。气象学家魏格纳提出大陆漂移，地质学界几十年不接受。转机来自海底探测，发现洋底正从中脊向两边扩张。加拿大人莫雷得出同样结论，编辑却回信说这种推测只适合在鸡尾酒会上聊。1964年以后，风向几乎一夜之间转了过来。</p>
+<p>粒子部分则是另一种景象。为了把原子核打开，机器越造越大，美国在得克萨斯挖了二十多公里的隧道准备建超级对撞机，后来项目下马，只剩一个洞。布莱森写物理学家给粒子起名字，语气里带着明显的困惑。</p>
+<h3 class="marker">这颗行星并不安稳</h3>
+<p>第四部专讲危险。艾奥瓦州曼森地下埋着一个大撞击坑，被冰川填得平平整整。阿尔瓦雷斯父子在意大利一层薄薄的黏土里发现铱的含量高得异常，推断六千五百万年前有小行星撞击地球。古生物学家起初嗤之以鼻。</p>
+<p>1994年彗星碎片接连撞上木星，让人亲眼看到撞击的威力。书里说，专门搜寻近地小行星的人，加起来还不如一家麦当劳的店员多。一颗直径一百米的东西，要到离我们几天路程时才可能被看见。</p>
+<p>撞击的后果书里描写得很细。一块足够大的石头进来，大气来不及让开，下面的空气被压缩到极高温，方圆几百公里瞬间起火，接着是冲击波、地震和遮天的尘埃。阿尔瓦雷斯找到的那层黏土，就是这样一天留下的。</p>
+<p>脚下同样不太平。地球内部的分层是靠地震波一点点推出来的，实际钻下去的深度微不足道。地磁场每隔一段时间会颠倒过来，原因至今说不清。圣海伦斯火山1980年爆发，事先的判断错得厉害。</p>
+<p>地震也一样难办。里斯本在1755年被震毁，东京在二十世纪初遭了大难，美国中部的新马德里在十九世纪初也震得天翻地覆，而那里离任何板块边界都很远。什么时候、在哪里会再来一次，科学家给不出可靠的回答。</p>
+<p>最让人吃惊的是黄石公园。整个公园就是一座超级火山的火山口，大得在地面上看不出来，要靠太空照片才认得出。它大约每60万年爆发一次，上一次在63万年前。布莱森去采访时，公园连一份地震和喷发的应急计划都还没有。</p>
+<h3 class="marker">海洋和生命的起点</h3>
+<p>第五部最长，从地球为什么适合生命讲起。离太阳的距离合适，内部有翻腾的岩浆，有一颗大得出奇的月亮稳住自转。布莱森又补了一句，这种合适多半是因为我们已经适应了它。</p>
+<p>人能待的地方很窄。潜水一深就得减压病，登山一高就喘不上气，霍尔丹父子拿自己和亲友做实验，才摸清一些规律。大气薄得像地球仪上的一两层漆，海洋储着热量、吸着碳，人类往里面乱添东西。</p>
+<p>海洋又是最缺少了解的地方。皮卡尔1960年下到马里亚纳海沟最深处，只待了二十分钟左右。1977年人们在海底热泉旁发现了不靠阳光生活的动物群落。与此同时，鳕鱼从一百六十万吨捕到两万两千吨。</p>
+<p>生命怎样开始，书里没有答案。1953年米勒用水和气体通电做出氨基酸，当时很轰动，可从氨基酸到蛋白质、到会复制的东西，中间隔着巨大的难关。能肯定的是，今天的一切生物来自同一次起源。</p>
+<p>有人干脆认为生命是从天上来的。澳大利亚默奇森的陨石里确实找到了几十种氨基酸，可这只是把问题挪到了别处。布莱森还提到叠层石，浅水里一层层长起来的微生物垫子，它们放出的氧气慢慢改变了整个大气。</p>
+<p>然后是微生物。细菌的历史比我们长几十亿年，在地下深处的岩石里也能活。布莱森说，这是它们的行星，“我们之所以在这里，是因为它们允许我们在这里。”病毒更小也更麻烦，1918年的流感是他举的例子。</p>
+<h3 class="marker">生命的路走得很险</h3>
+<p>第二十一章讲化石有多难得。据认为，十亿根骨头里大约只有一根能变成化石。加拿大的布尔吉斯页岩保存了大批连软体部分都在的古怪动物，古尔德据此写了畅销书，莫里斯和道金斯并不同意他的解读，双方争得很凶。</p>
+<p>作者把地球的45亿年压成一天。植物上陆已经是晚上十点前后，恐龙在十一点刚过登场，午夜前二十一分钟消失，人类在午夜前1分17秒才出现。我们全部有文字的历史，只有几秒钟。</p>
+<p>这一天里灾难不断。五次大灭绝中最厉害的二叠纪那一次，绝大多数物种没能过关。恐龙灭绝的过程其实很难解释，有些看上去脆弱得多的动物反而活了下来。章末他归纳说，生命想存在，生命并不总想大有作为，生命不时灭绝，生命在延续。</p>
+<p>接下来讲分类。伦敦自然博物馆的藏品有几千万件，许多抽屉几十年没人打开。林奈给生物起了两段式的名字，可世界上到底有多少物种，估计从三百万到两亿都有。认得苔藓和地衣的专家，往往一生只守着这一小块。</p>
+<p>分类这件事缺人缺得厉害。书里有一位专家花了四十二年研究金丝桃属植物。一个枕头里可能住着几万只螨虫，一小撮泥土里有几千种细菌，绝大多数从来没有人描述过。新物种多到认不完，能认的人却在减少。</p>
+<p>细胞一章另有一番景象。人体大约由一亿亿个细胞组成，每个都像一座忙碌的城市。列文虎克用自制的镜片第一次看到水滴里的小生物。细胞会按指令自我了结，一旦不肯死，就成了癌。</p>
+<h3 class="marker">从达尔文到DNA</h3>
+<p>达尔文很早就想出了自然选择，却把手稿锁了十五年，转头去研究藤壶。1858年华莱士寄来一封信，想法几乎一样，他这才被逼着出书。两人的论文宣读那天，达尔文正在安葬幼子。</p>
+<p>他缺一块关键的东西，说不清优点怎样传下去而不被稀释。修道士孟德尔种了大约三万株豌豆，找到了答案，却没有引起注意。赫胥黎读完《物种起源》喊道，“我怎么这么愚蠢，竟然没有想到这一点！”</p>
+<p>DNA这一章同样是一部争功史。瑞士人很早就从绷带的脓液里分离出它，却长期没人相信它能携带遗传信息。富兰克林拍下的X射线照片，在她不知情的情况下给了沃森和克里克。1953年那篇只有九百字左右的论文发表后，富兰克林没能活到评奖的时候。</p>
+<p>读懂基因组之后，新的难题接着来。大部分DNA看不出用处，蛋白质的形状复杂得像一团拧过的衣架。同时有一点越来越清楚，果蝇身上的基因插到老鼠身上照样起作用。“所有生命都是一家。”</p>
+<p>人和人之间的差别其实很小，基因有百分之九十九点九是相同的。追溯祖先更有意思，往上数几十代，每个人名下的祖先数目就多得超过地球上活过的人，说明大家的家谱早就缠在一起了。</p>
+<h3 class="marker">冰与人</h3>
+<p>第六部先讲气候。1815年坦博拉火山爆发，第二年全球气温只降了不到1度，就成了没有夏天的一年。冰河时代的发现靠一批业余者和怪人，瑞士山里的伐木工早知道石头是冰搬来的，学者花了很久才信。</p>
+<p>米兰柯维契在战时软禁中算地球轨道的变化，几十年后才得到证实。冰芯又显示气候说变就变，格陵兰在十年里升温8度。人类的文明全挤在一段少见的好天气里，书里的话是“我们生活在刀刃上。”</p>
+<p>接着是人的来历。杜布瓦带着犯人去东南亚挖出了爪哇人，回欧洲后备受冷落。非洲陆续出土更早的化石，有名的露西只留下不到三成的骨骼。全世界的古人类化石，据塔特萨尔说，装一辆小卡车的后部就够了。</p>
+<p>直立行走是一笔代价很大的买卖。女性的产道变窄，分娩因此又疼又险，婴儿只能在脑子远没长好时就生下来。大脑只占体重的百分之二左右，却耗掉五分之一的能量，在食物难得的年代是个沉重的负担。</p>
+<p>材料这么少，争论自然多。现代人是晚近从非洲走出去、取代了各地的古人，还是各地古人分别演化过来，书里两边都讲。肯尼亚的奥洛戛萨里有一处石器场，人类祖先在那里做了上百万年手斧，做来干什么，没人知道。</p>
+<p>最后一章换了口气。毛里求斯的渡渡鸟在人类到来后几十年就没有了，连它长什么样都拼不全。大型动物的消失总跟着人类的脚步。全书停在一句提醒上，我们被选中来照看这里的生命，做得很差。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书表面上包罗万象，其实一直在追两个问题。人怎么知道这些事，以及我们凭什么能在这里提问。</p>
+<h3 class="marker">从“怎么知道”开始</h3>
+<p>教科书的写法是把结论摆出来，像石头一样放在那里。布莱森受不了的正是这一点。他要知道谁量的、怎么量的、中间错过几回、谁被冤枉了。于是每个结论背后都站着一个有脾气、有毛病的人。</p>
+<p>这样写有一层用意。结论一旦连着过程，读者就能掂出它有多牢。地球45亿年这个数，背后是铅的污染和一间无菌实验室和七年功夫。大陆在动，背后是几十年的嘲笑。知道了这些，人对科学的信任会变得具体。</p>
+<p>反过来，过程也暴露了科学的脾气。书里反复出现同一种遭遇，正确的东西先被无视。阿伏伽德罗的定律几十年无人理会，孟德尔的豌豆论文沉在图书馆，莫雷的稿子被退。洪堡说过科学发现要过三关，先是不承认它对，再是不承认它重要，最后把功劳记给别人。</p>
+<p>还有一种遭遇是做了大事的人没有名声。卡文迪许把许多发现锁在家里，做超新星研究的兹威基脾气太坏无人愿听，测定地球年龄的彼得森连教科书都不提。布莱森偏爱这些人，花在他们身上的笔墨常常多过名人。</p>
+<p>所以他写科学家的怪癖，并不只为逗笑。牛顿拿大针往眼窝里插，巴克兰把各种动物尝了个遍，达尔文给蚯蚓弹钢琴。这些细节让人看到，发现来自一种旁人难以理解的较真。正是这种较真，让人能从几块石头和几道光谱里读出几十亿年。</p>
+<p>这样写也有代价。读者容易把发现看成怪人的灵光一闪，忘了背后的训练和长年累积。布莱森自己其实留了线索，彼得森的数字是七年换来的，达尔文的书是十五年压出来的。性格只解释了他们为什么肯熬，熬出结果靠的是一遍遍的测量。</p>
+<p>读到中段会注意到，他对业余者格外上心。看星星的牧师，冰川学说最早的支持者里那些地方上的爱好者，在海底和页岩里敲敲打打的人。知识的版图有一大半靠热情补上，专业机构常常是后到的。</p>
+<p>还有一点值得说，这本书里的科学很少是一个人坐着想出来的。哈雷催着牛顿，普莱费尔替赫顿改文章，莱维特在天文台做低薪的计算员，她找到的测距办法托起了哈勃的发现。发现是一条很长的接力，中间很多棒没有留下姓名。</p>
+<h3 class="marker">一路上都写着不知道</h3>
+<p>读到中段，会发现另一个声音越来越响，就是我们不知道。宇宙里至少百分之九十的东西看不见，地球内部没人去过，地磁为什么倒转说不清，世界上有多少物种相差几十倍，生命怎样起步仍是空白。</p>
+<p>不知道还分两种。一种是还没轮到，比如深海，花钱花力气总能看见。另一种是东西本身难以留下痕迹，比如生命起步的那一刻、人类最早的几百万年。后一种可能永远只能推测，书里讲到这些时语气明显放慢，常常并排摆几种说法。</p>
+<p>这些空白和前面的成就并排摆着。人类能算出宇宙诞生后极短瞬间发生的事，却说不准下一次大地震在哪里。能给夸克起名字，却没见过活的大乌贼。布莱森写得很坦白，海底的地图还比不上火星的地图。</p>
+<p>他让读者看到，知识并没有像教科书暗示的那样铺满了。很多地方只是几个专家守着一点材料，有些领域专家人数少得可怜。小行星没人盯，苔藓没几个人认得，古人类化石少到一块新骨头就能掀翻旧说。</p>
+<p>这对一个普通读者很要紧。我们从小习惯的想法是，重要的问题总有专人在管。书里一再显示，未必有人在管。黄石的地下、天上的石头、海底的生物，关心的人少，经费也紧。知道这一点，人对世界的安稳感会少一些，好奇心会多一些。</p>
+<p>读到最后一章，不知道有了另一层分量。人类每年灭掉多少物种，说法相差很远，他承认自己给不出准数，连说了几个“我们不知道”。无知在前面是好奇心的起点，在结尾成了危险的来源。照看不认识的东西，本来就无从照看起。</p>
+<h3 class="marker">幸运这条线</h3>
+<p>引言道喜的口气，并不是开玩笑。第一部说宇宙里的几个基本常数稍有偏差就不会有恒星；第五部说地球离太阳近一点远一点都不行；第二十二章说祖先在十亿个关键时刻一次也没有断线。</p>
+<p>这些话很容易被读成一切早有安排。布莱森自己挡住了这条路。他引费曼的玩笑，说看到一个车牌号就惊叹概率太小是事后算账。他也说地球合适多半因为我们适应了它。幸运指的是我们没有资格把自己的存在看成理所当然。</p>
+<p>生命的那条线更强化这一点。一切生物是同一张蓝图改出来的，香蕉身上的化学反应有大约一半和人身上的相同。人在这棵树上只是很晚长出的一根细枝，并不占着树顶。</p>
+<p>第二十二章把这层意思讲得最具体。一天的钟表摆出来，人类只占午夜前的一分多钟。大陆在撞来撞去，陨石不断落下，能在这样的环境里接连活下来，本身就值得惊讶。读到这里，引言里那句道喜就有了实在的内容。</p>
+<p>这种写法带着一点安慰。中译本的介绍里提到，一位美国读者说他的孩子读过以后不再那么怕死。书里并没有专门谈死亡，它只是让人看到，身上的原子来自恒星，用完还会去组成别的东西，而这一段短短的聚合本身已经难得。</p>
+<p>不过安慰并不是全部。同一套事实也可以让人发冷，灾难随时会来，宇宙对我们毫不在意，原子并不知道你的存在。布莱森把两面都留着，只是每次讲完危险，都回到一句话上，我们居然还在。语气的冷暖由读者自己掂量。</p>
+<h3 class="marker">结尾落在责任上</h3>
+<p>前二十九章里，人类大多是提问的那个。最后一章，人类成了被追问的对象。他把《原理》问世和渡渡鸟灭绝放在差不多同一时间，同一种生物能解开宇宙的秘密，也能无缘无故弄没一种鸟。</p>
+<p>这是一种读法。全书把两个问题拧在一起，正是因为我们靠好运才存在，又靠几百年的艰难摸索才知道这一点，所以这份知道带着义务。他说如果要挑一种生物来照料寂寞宇宙里的生命，你不会挑人类，可偏偏已经挑中了。</p>
+<p>回头看各章的次序，能看出这层安排。先讲宇宙，人几乎看不见；再讲地球和危险，人显得脆弱；然后讲生命和基因，人和万物成了亲戚；最后才单独讲人，讲人怎么来、干了什么。把人放在最后，前面二十多章已经把傲气磨掉了。</p>
+<p>他没有开药方，也没有喊口号。他只说我们双倍幸运，既享有存在，又能欣赏存在，这种本事才刚开始学。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处细读，一处在开头附近，一处在中间，一处在末尾。它们分别关于看见、较真和失手。</p>
+<h3 class="marker">撒在三公里餐桌上的一粒盐</h3>
+<p>埃文斯是澳大利亚的一位牧师，白天做本分工作，晚上在屋后搬出望远镜找超新星。布莱森去他家拜访，听他妻子在厨房里打趣，说他记得住星星，记不住东西搁在哪儿。</p>
+<p>要讲清这本事有多高，布莱森没有给数字。他请读者想象一张铺黑布的餐桌，撒一把盐当作一个星系，再排上一千五百张这样的桌子，连成三公里长。然后在某一张桌上多加一粒盐，让埃文斯走过去。<span class="anchor">他一眼就看到了那粒盐。那粒盐就是超新星。</span></p>
+<p>这个比喻好在把抽象的难度换成了身体能感到的距离。读者仿佛自己在桌子中间走，走一段就知道办不到。前面堆得越长，最后那两个短句越干脆。布莱森全书都用这种办法对付天文数字。</p>
+<p>接着他让埃文斯自己开口。2001年8月的一夜，他看到一颗几百万年前发出的光。他说，想到那道光走了那么久，“抵达地球的时候恰好有个人在不偏不倚地望着那片天空，结果看到了它。”他觉得这挺不错。</p>
+<p>这句话很朴素，却是全书的缩影。光早就发出了，有没有人看见，它都照样到达。看见需要一个愿意一夜一夜守着的人。前面讲宇宙之大，读者难免觉得人无足轻重，这一段把分量放了回来。</p>
+<p>还要注意他在哪里停手。布莱森没有接着发议论，马上转去讲超新星的种类和它们怎样帮人量宇宙。感动刚起来就换成知识，两样东西因此不打架。全书的抒情几乎都这样处理，点到一下就走。</p>
+<p>这一章还有一层对照。同样研究超新星的兹威基脾气古怪，当众做单臂俯卧撑向人示威，他在1934年就预言超新星会留下中子星，很少有人理会。一个聪明而招人厌，一个谦和而专注，天空对两个人一视同仁。</p>
+<p>还有一处细节值得回味。埃文斯夫妇住在悉尼最边上的小房子里，再往外就是丛林。他用的不是大型天文台的设备，发现超新星也拿不到什么报酬。书里写他的专注，不带一点夸张，像在写一个会认星星的邻居。</p>
+<h3 class="marker">找一个干净的实验室</h3>
+<p>第十章的开头平平淡淡。彼得森要测地球年龄，样品里的铅超出正常两百倍左右，数据全废了。换一个人可能换个题目，他却前后七年在无菌实验室里埋头苦干。</p>
+<p>测出45.5亿年以后，故事本可以结束。可他回头想那些污染从哪里来，发现空气里、人身上的铅在二十世纪猛增，源头是汽油添加剂。生产商财大势大，曾表示只要让彼得森卷铺盖走人，愿意资助大学的教授席位。</p>
+<p>他没有退。清洁空气法通过了，含铅汽油在美国停售，人们血液里的铅浓度很快下降了八成。布莱森交代完这些功绩，笔锋一转，讲他没得过诺贝尔奖，名气也小得可怜。</p>
+<p>值得注意的是他付出的代价。一个研究大气铅危害的官方小组把他排除在外，而他当时无疑是这个问题最主要的专家。布莱森把这件事只用两个字评价，叫作荒唐。多数时候他让事实自己说话，偶尔忍不住插一句。</p>
+<p>那一段是这么写的。“我们有理由认为，他是20世纪最有影响的地质学家。然而，谁听说过克莱尔·彼得森来着？”接着说，多数地质学教科书不提他，两本讲地球年龄的畅销书把他的名字拼错，还有一篇书评以为他是女人。</p>
+<p>写法上的妙处在那串越来越荒唐的小事。布莱森没有替他鸣不平，只是一件一件往外摆，拼错名字，认错性别，读者自己就替他难受了。章末又开了个玩笑，地球现在的问题是比它周围的宇宙还老，把话题交给下一章。</p>
+<p>这一段还有一个隐藏的对手，就是前面讲过的米奇利。米奇利生前得奖受捧，发明的东西害人几十年；彼得森默默无闻，替所有人把铅降了下来。两个人放在同一章里，布莱森不作裁判，名声和贡献对不上号已经一目了然。</p>
+<p>这一章也最能说明全书的题旨。为了知道地球多老而练出来的本事，顺手发现了全人类正在慢慢中毒。求知和保护生命在这里是同一件事。米奇利靠聪明造出麻烦，彼得森靠较真把麻烦查了出来。</p>
+<h3 class="marker">渡渡鸟和鹦鹉</h3>
+<p>最后一章的材料几乎都是失手。渡渡鸟灭绝约七十年后，牛津一家博物馆的馆长嫌仅存的标本发霉，叫人扔进火里，一个路过的员工只抢出头和一部分腿。连蛋都没有留下一只。</p>
+<p>旅鸽和鹦鹉的命运更叫人难受。卡罗来纳鹦鹉听到枪声一哄而起，马上又飞回来看落地的同伴。书里引了一段开枪者的自述，每一轮枪声过后，鸟纷纷落下，<span class="anchor">幸存者的爱心似乎反而增长</span>，以至于开枪的人再也下不了手。</p>
+<p>章里还有一种海牛，长近九米，1741年才被一支失事的俄国探险队看见，二十七年后就被捕光了。灯塔看守人的一只小猫，几乎独力消灭了一种不会飞的鹪鹩。失手的方式五花八门，有贪心，有愚蠢，也有漫不经心。</p>
+<p>这段话厉害在它出自动手的人。他打了好几轮，是鸟的举动让他停住。布莱森随后点出最费解的地方，这是一个爱鸟的人，打鸟只是出于兴趣。那些对生物兴趣最浓的人，往往最可能让它们消失。</p>
+<p>书里把它记在查尔斯·威尔逊·皮尔名下。这段观察的通行出处是苏格兰裔鸟类学家亚历山大·威尔逊的《美国鸟类学》，皮尔是当时开博物馆的画家。读的时候记一笔就好，场面本身不受影响。</p>
+<p>最后一只鹦鹉1918年死在动物园，做成标本，标本后来又弄丢了。富豪罗思柴尔德派人满世界收鸟，做了大量研究，也让几种夏威夷鸟类绝迹。全书前面那种对收集和命名的热情，到这里露出了另一面。</p>
+<p>袋狼的结局更简单。塔斯马尼亚曾经悬赏捕杀它，最后一只死在私人动物园，尸体随每周的垃圾扔掉了。今天博物馆能给人看的，只有照片和一段六十一秒的老电影。书里把这些小事连着讲，几乎不加感叹。</p>
+<p>所以结尾那句引自威尔逊的话分量很重。<span class="anchor">一个星球，一次实验。</span>前面几百页里，实验是科学家用来弄清世界的办法，做错了可以重来。这一次的实验对象是整个地球，参加者是所有生物，没有第二份样品。</p>
+<p>这里的威尔逊是生物学家爱德华·威尔逊，和打鹦鹉的那位不是一个人。布莱森让别人替全书收束，自己接着只补了一句来到这个地球实在十分幸运。把最重的话交给一位写生物多样性的科学家，也算照顾到了前面那条线，懂得越细的人越知道丢掉的是什么。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一本极好的入门书，也是一本2003年的书。两点都要记住。</p>
+<h3 class="marker">它好在哪里</h3>
+<p>最大的好处是把科学还原成人做的事。多少人对理科的记忆只剩公式和考试，这本书让人重新感到，地球内部、原子、细胞都是值得惊讶的东西。比喻用得准，笑话不抢戏，长达几十万字读下来不累。</p>
+<p>另一个好处是诚实。作者不装懂，专家说不知道，他就照写；两派吵架，他两边都摆。对外行来说，学到哪些事情还没定论，和学到结论一样有用。</p>
+<p>毛病也来自同一种写法。人名和逸事太密，读完一章常记得谁脾气坏、谁被冷落，科学道理反而模糊。物理那几章尤其如此，讲到相对论和量子，比喻之后就绕到人身上去了。想弄懂原理，还得另找书。</p>
+<p>取舍也偏。书里的发现者大多是英美和欧洲人，数学、计算机几乎缺席，人类进入农业以后的事完全不讲。书名里的万物，指的是自然史和研究自然史的历史。当年欧洲核子中心的刊物有书评称赞它，也指出其中有一些相当尴尬的差错。</p>
+<h3 class="marker">哪些已经过时</h3>
+<p>变化最大的是人类起源。书里说1997年慕尼黑的线粒体研究表明尼安德特人和现代人基因上没有联系。2010年尼安德特人的基因组测出来，现代人和他们混过血。主持这项工作的帕博2022年得了诺贝尔奖，他还从一小块指骨里认出了丹尼索瓦人。</p>
+<p>蒙戈人那一段也要改。书里讲2001年从蒙戈人遗骨提取出独特的DNA，动摇了走出非洲说。2016年澳大利亚学者用新方法复查，认为当年得到的序列来自现代人的污染。有意思的是，书中遗传学家哈丁早就警告过古DNA极易被污染。</p>
+<p>冥王星在2006年被降为矮行星，中译本加了注。其余数字，如系外行星的数目、物种估计、暗物质和宇宙年龄，都应当当作二十多年前的快照看。框架大体还在，细节要查新的。</p>
+<p>过时本身倒印证了书里的意思。一块指骨就能添出一个古人种群，几次复查就能撤掉一条证据。读这本书时记住它会过时，正好是按它自己的精神去读。</p>
+<h3 class="marker">怎么读</h3>
+<p>时间少的话，读引言、第三章、第十章、第二十二章和第三十章，大致能得到全书的味道。对天地感兴趣读第一、四部，对生命感兴趣读第五部，第六部人类起源那两章要配着新材料读。</p>
+<p>中译本读起来顺，个别地方有笔误和翻译腔，编者在脚注里纠正过原书的说法。遇到具体数字想引用，最好再核一下。适合拿来给中学生和大人一起读；已经受过理科训练的人，会觉得科学部分浅，科学史部分仍然好看。</p>
+<p>它今天还能回答一个问题，人凭什么相信课本上那些离日常经验极远的事。回答不了的是接下来该怎么办。最后一章提出了责任，只提到这里。知道自己幸运，和知道怎样不把运气用光，中间还有很长的路。</p>
+<p>读完以后可以做一件小事。挑一样天天见到、从没想过来历的东西，海水的咸味、汽油里少掉的铅、院子里的苔藓，照着作者的办法问一句他们是怎么知道的，再顺着问下去。</p>
+<p>问的时候留心两样东西，是谁第一次量出来的，当时有多少人不信。这两个问题能把一条干巴巴的知识变回一件发生过的事。</p>
+<p class="closing-quote">从一幅剖面图出发，走到一只再也见不到的鸟。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 正文内容与引文依据接力出版社《万物简史》中译本（2005年初版，严维明、陈邕译），阅读所用文本为其与《趣味生活简史》的合订本中《万物简史》部分。</p><p>2. 尼安德特人与丹尼索瓦人的情况依据诺贝尔奖官网2022年生理学或医学奖资料；蒙戈人DNA复查依据 Heupink 等2016年发表于《美国国家科学院院刊》的论文。</p><p>3. 书评依据 CERN Courier 2003年的评论。卡罗来纳鹦鹉引文的通行出处为亚历山大·威尔逊《美国鸟类学》，与本书所记作者不同。</p><p>4. 书中科学数据反映2003年前后的认识，本篇未逐条更新。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《万物简史》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E4%B8%87%E7%89%A9%E7%AE%80%E5%8F%B2#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
