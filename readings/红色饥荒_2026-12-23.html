@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>红色饥荒 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E7%BA%A2%E8%89%B2%E9%A5%A5%E8%8D%92#catalogue" title="把《红色饥荒》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">红色饥荒</div><p class="cover-sub">1917至1934年的乌克兰革命、集体化与1932至1933年大饥荒怎样同乌克兰民族文化的摧毁缠在一起</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[美]安妮·阿普尔鲍姆 著　中文电子PDF未署译者</p><p><strong>译本</strong>英文原版 Allen Lane 2017年（美版 Doubleday 2017年）</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">安妮·阿普尔鲍姆要回答的核心问题并非苏联有没有发生过大饥荒，而是1932年秋冬到1933年春夏之间，一场席卷苏联多个粮食产区的灾难，为什么在某些地方变成了专门针对特定人群的政策结果。她把乌克兰农村的挨饿、封锁外逃与搜粮，同对乌克兰知识分子、作家、学者和党内民族派干部的清洗放在一起读，认为两条政策线互相配合，把乌克兰民族运动和民族认同的骨干打断。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　全书十五章加后记与背景章。第1至3章写1917革命、1919叛乱与1921饥荒和新经济政策；第4至7章写1927至1929粮荒危机、1930集体化、农民反抗与1931滑坡；第8至10章写1932年征粮、黑名单、封边、去乌克兰化与入户搜粮；第11至12章写饥饿和求生；第13章写人口损失估计；第14、15章写掩盖与记忆；后记比较种族灭绝的宽窄两种定义。原PDF目录漏排第十三章，正文完整。</p></div>
+<div class="primer"><p><strong>用词与材料</strong>　底本是中文 PDF 电子文本，共351页，文字层可检索，由 WPS 排版导出，文件里未印中文译者姓名和出版机构版权页，故英文原版书目信息在事实边界里另列。书中部分人名用间隔点或音译差异，本稿叙述采用通行译名，引文与锚点严格按这份 PDF 原句核对。作者采用的乌克兰语词 Holodomor，把 holod 解作饥饿、mor 解作灭绝，史学界对这一构词解释另有异议，第四部分会一并讨论。</p></div>
+<table class="cast"><tr><th>概念</th><th>本书中的含义</th></tr><tr><td>乌克兰化</td><td>20世纪20年代提升乌克兰语、本土干部与文化机构的政策，1932年底被中央指为征粮失败的根源之一</td></tr><tr><td>集体化与去富农化</td><td>强制农户交出土地牲畜加入集体农庄，并把划为富农的家庭没收财产、驱逐或流放</td></tr><tr><td>黑名单制度</td><td>未完成征粮指标的农庄、村庄或地区被禁购工业品、禁止粮食交易并受行政制裁的处罚名单</td></tr><tr><td>额外死亡与消失人口</td><td>额外死亡指超出正常死亡水平的人数，消失人口指因饥荒未能出生的婴儿数量，两者相加为人口损失</td></tr><tr><td>种族灭绝两种口径</td><td>莱姆金原初的摧毁民族生存基础过程观，与1948年联合国公约偏窄的肉体消灭定义</td></tr></table>
+<h3 class="marker">前言与第一至三章 民族运动、内战与1921年的镜子</h3>
+<p>她给出的总伤亡数在前言和后记分两层说。前言写1931至1934年间整个苏联至少有五百万人死于饥饿，其中乌克兰人三百九十多万。她特别强调，这并非苏联饥荒的全部，却在乌克兰同另外一项同步行动叠加了，即对知识分子、神职人员、教师、作家和政治干部的大规模诽谤、逮捕、劳改与处决。两项政策合起来推进了乌克兰的苏维埃化。</p>
+<p>乌克兰语 Holodomor 在她书里由 holod（饥饿）加 mor（灭绝）解释；发明种族灭绝一词的莱姆金则称乌克兰为典型案例，原话<span class="anchor">这是一个种族灭绝的案例，不仅仅是针对个人的案例，而且是针对一个文化和一个民族的案例</span>。</p>
+<p>第1至2章从革命写到内战。1917年中央拉达以<span class="anchor">自由的乌克兰在自由的俄国之中</span>为起点走向独立和土地改革，十月后列宁与斯大林怀疑基辅，扶持哈尔科夫苏维埃政权；德占时期斯科罗帕茨基建科学院却复旧制。</p>
+<p>1919年马赫诺黑军、格里戈里耶夫、彼得留拉与红白各方拉锯，农民常见诉求是<span class="anchor">不受政党与当局掌控的，真正的苏维埃制度</span>。驻乌红军多俄族士兵，征粮队与秘密警察镇压让1919年农民暴动成了后来领导层最深的教训。</p>
+<p>第3章把1921年饥荒与十年后做成镜子。旱灾加余粮征收耗尽储备，敖德萨省收成只剩正常年份12.9%，东南几省仅3.7%至5.1%。但那年饥荒公开，《真理报》公布灾情，高尔基募捐，美国救济人员到1922年夏每天供养<span class="anchor">一千一百万人</span>。</p>
+<p>作者同时指出，苏俄一面受援仍偷卖黄金艺术品买军火并在1922年秋恢复卖粮。内战后的乌克兰化文化在20年代开花，作家赫维利维喊出文学<span class="anchor">不能在俄罗斯后面亦步亦趋</span>。</p>
+<h3 class="marker">第四至七章 从粮食危机到强制集体化</h3>
+<p>第4章写1927至1929年危机，工贵农贱的剪刀差使农民不愿卖粮，审查机关禁报粮食困难，随后紧急措施绕开法律下乡搜仓。工业化要靠出口粮换设备，去富农与集体化被绑成一包，农民惜售渐被说成富农破坏并同民族主义阴谋公审相连。</p>
+<p>第4章还揭开农民与国家在市场上的双重算计。官价太低，私人商人出高价收购，卖不到高价的农民干脆把粮留下喂牲口，<span class="anchor">等待价格上涨</span>；1924年曾歉收，农户靠甜菜、土豆和猪牛还能熬过，到1927年这套平衡却撑不住了。作者引用杜兰特等外电记者笔下的长队说，城里妇女冒寒气排队也买不到普通面包，官方因此把抢购解释成投机，很少从农民为什么不肯按低价交粮去想。</p>
+<p>外汇需求又压在城市缺粮之上。国家急需出口粮食换工业设备与硬通货，斯大林听到出口部门建议等国际粮价涨一点再卖时怒骂现在连一个子儿都没有，<span class="anchor">我们急需外汇</span>。书中还引1930年外贸人民委员敦促欧洲签长期出口合同、政治局讨论增加对意大利粮食出口的档案，用来说明粮食在国内已经紧张时，出口机器仍在按自己的优先级转动。这一层背景也是理解后来1932至1933年粮食出口不降到零的一把钥匙。</p>
+<p>第5章写1930年的乡村革命。城里来的党员、共青团员和学生被编成大队下乡，包括书中细写的“两万五千人大队”。在米龙·多洛特回忆的中部村庄里，夜晚敲门抓教师、店主和稍宽裕的农户，财产被低价拍卖或直接抢走，严冬里把人赶出屋、衣服扒去、整家送上去流放的列车。集体农庄里拖拉机归国有农机站，农民交出自有牲口农具，不再领固定工资，而是挣工分，收粮后实物分配多寡还要看征购任务。政策名义上说农民自愿，实际目标被政治局不断加码。</p>
+<p>第6章写1930年反抗，格别乌文件记下上万起抗议与恐怖事件，农民杀牲口、攻村苏维埃。1930年3月斯大林发《胜利冲昏了头脑》，公开说集体化自愿、只是地方干部<span class="anchor">被胜利冲昏了头脑</span>，大批农户一度退出农庄；夏天后高压复起，年底政治局把1931年主要产粮区集体化目标提到八成，并交代取消村社自主、改挣工分（trudodni）和国有农机站租赁。</p>
+<p>第7章写1931至1932年滑坡，农户出工无动力、农机失修，再加春寒、局部旱情和种子短缺，官方全苏总产从上年8350万吨跌到6950万吨（1932至1933年官方数6990万吨），作者承认降幅远不如1921年，但征粮目标更高、催逼更紧。1932年8月斯大林已说<span class="anchor">我们可能要丢掉乌克兰了</span>，春天虽有部分救济停征，秋后气氛剧变。</p>
+<h3 class="marker">第八至十章 1932年秋冬的五组决定</h3>
+<p>第8章把1932年夏秋的背景因素叠在一起。1932年11月9日凌晨斯大林妻子阿利卢耶娃用手枪自杀，医生原填死因是心脏开放性伤口，与高层简短交谈后改成急性阑尾炎。差不多同期，留金等党内异议者写成“留金纲领”批评全面集体化是胁迫掠夺，传抄文件被斯大林读得很重。加上乌克兰地方干部写信诉苦、火车上的军官看见田地和车站饥民，连亲戚报信也被他斥为孩子编造。作者认为这些压力把斯大林推入更深的偏执，认定缺口是蓄意破坏，而非真的无粮。</p>
+<p>征粮台阶很硬。7月他一度松口减指标，秋后允减七千万普特（约110万吨），10月29日电报却要求余下指标<span class="anchor">无条件地、完全地</span>完成、<span class="anchor">一盎司都不得减少</span>。</p>
+<p>11月18日决议优先保储备种粮饲料，<span class="anchor">日常口粮供应不在其中</span>；12月24日乌方让步，未完成农庄<span class="anchor">在五天内交出所有储存的口粮，包括种粮，没有例外</span>，外加肉类和土豆配额。粮食出口下滑却<span class="anchor">出口粮食的数量从未降到过零</span>，1932年乌克兰黄油出口3500多吨，1933年还升到5433吨。</p>
+<p>黑名单与封边同时收紧。作者称乌克兰黑名单启动早、范围广，入列农庄村庄具体总数难定，但地区口径至少79个整体、174个部分入列，近半地区受波及。先禁购工业品，煤油、盐、火柴豁免两周后竟连这三样也禁，再禁一切粮面交易；库班一次放逐四万五千人。12月又推内部通行证，农民不发城市居住证，1933年1月下旬格别乌十天抓获近两万五千名越界者，三分之二来自乌克兰，多数遣返原籍。</p>
+<p>第9章写1932年12月14、15日两道秘密法令，把征粮失败归咎于乌克兰化和敌人渗透，令点名地区停印乌文报刊、改用俄语教学并清洗干部文化机构。1933年波斯特舍夫强推教材课程改革，曾主持民族教育政策的斯凯普尼克被定为隐藏敌人，于1933年自杀。作者据此说中央把粮食灾难与民族自治政策捆在一起，粮食没收与文化整肃成了同一进程的两面。</p>
+<p>第10章写搜粮队。8月7日法令把拾遗落麦穗入罪，骑马看守鞭打拾穗孩子；11月党令三周内新组至少1100支队伍。口述回忆写队员用铁棒捅炉砸墙翻井窖，连甜菜、豆子、蜂蜜也不留。队伍混编党政、警察和外乡人，理由是若所有单位都参与农村事务，<span class="anchor">所有单位都要对结果承担一定的责任</span>。去人化口号如“富农垃圾”压下不安，有人1934年被判死刑时仍自认遵循主流思想。</p>
+<h3 class="marker">第十一至十三章 饥饿、求生与人口账本</h3>
+<p>第11至12章写饥饿与求生。身体耗尽糖脂后水肿、皮肤裂口，幸存女性说<span class="anchor">也许，我的感情因为饥饿而萎缩了</span>，而<span class="anchor">我们连出门的力气都没有，怎么有力气起身反抗</span>。人们吃椴树皮荞麦壳饼、灌田鼠洞取粮、煮皮革，基辅第三类工人每天配给仅200克面包，集市一公斤面包却卖五六卢布，孤儿救济站床位远不够，恳求增建孤儿院的报告石沉大海。</p>
+<p>1933年春中央停了大规模流放、放松征粮并发救济，原因是全苏被捕者达80万人、监狱爆满且急需春耕种粮，但死亡最高峰5至7月已难挽回。第13章交代人口学方法，认为<span class="anchor">死亡证明中有一些死因是伪造的</span>，而<span class="anchor">登记的死亡人数并没有被篡改</span>。</p>
+<p>由此算出直接额外死亡390万（农村350万、城市40万），加未出生的60万消失人口，总人口损失450万，约占当时3100万人口的近七分之一，直接死亡约占13%。乌克兰农村额外死亡率14.9%，俄国农村约3%，但伏尔加德裔区与北高加索等地也很重。</p>
+<h3 class="marker">第十四至十五章与后记 掩盖、记忆与种族灭绝之争</h3>
+<p>第14至15章写掩盖与记忆。官方只准说粮食短缺和营养不良疾病，记者去乌克兰须特批。1933年3月《纽约时报》杜兰特发文<span class="anchor">俄国人虽然饥饿，但没到饿得要死的地步</span>，嘲讽27岁的威尔士记者琼斯只走40英里，称<span class="anchor">情况是很差，但没有发生饥荒</span>。</p>
+<p>可作者举证他1932年底私下对英外交官承认早知真相，并估过<span class="anchor">有可能有多达一千万人直接或间接死于食物不足</span>。琼斯在《泰晤士报》痛斥莫斯科同行成了<span class="anchor">委婉用语及轻描淡写的大师</span>却少人声援。英法政府顾虑对德外交与美苏1933年建交也不公开，1937年人口普查被压下。</p>
+<p>幸存者在苏联禁言年代藏日记、私相传述；战后侨民口述与《悲伤的收获》等推动研究，1981年哈佛拒绝苏联用项目换档案的提议，独立后档案开放，2010年乌法院缺席判决已故苏共高层犯种族灭绝罪。</p>
+<p>琼斯在《泰晤士报》痛斥莫斯科同行成了<span class="anchor">委婉用语及轻描淡写的大师</span>却少人声援。英法政府顾虑对德外交与美苏1933年建交也不公开，1937年人口普查被压下。幸存者在苏联禁言年代藏日记、私相传述；战后侨民口述与《悲伤的收获》等推动研究，1981年哈佛拒绝苏联用项目换档案的提议，独立后档案开放，2010年乌法院缺席判决已故苏共高层犯种族灭绝罪。</p>
+<p>第15章追踪饥荒怎样从私人记忆变成公共争论。苏联半个多世纪拒绝承认饥荒，幸存者的日记锁进木箱、藏地板下或埋进土里，家长叮嘱孩子活下来替家里作证。有孩子因在学校写饥荒故事被老师叫销毁，几十年后一位老人在当地电视台读诗仍受地方威胁。纳粹占领乌克兰时把饥荒大肆拿来做反苏宣传海报，但德国人在乌克兰自己也造成空前杀戮，书中同时记录当地犹太人大规模被屠和苏军战俘死于饥饿战俘营、数百万劳工被掳到德国，说明她的叙述并未把占领军美化成解放者。</p>
+<p>1942年索斯诺夫厄在哈尔科夫写文估算1932、1933两年乌方饿死480万，指出1932年天气并不比1921年异常，是早期独立定量尝试。作者写到2010年判决时提醒尤先科部分死亡说法夸大，同时引用他2008年讲话把罪责归于<span class="anchor">共产主义的苏维埃帝国</span>而非俄罗斯民族，并记俄罗斯方面抵制纪念与淡化乌克兰特殊遭遇的做法。</p>
+<p>后记把种族灭绝分两种尺。利沃夫法学家莱姆金1944年原义是摧毁民族政治、文化、经济等生存基础的过程，不必立刻杀光每个族人；按这把宽尺，<span class="anchor">大饥荒就是一场种族灭绝</span>的论点成立。1948年联合国公约谈判时，苏联怕对富农等打击被追诉，坚决反对把政治团体列为保护对象，莱姆金为推进条约也支持收窄文本。她点破<span class="anchor">苏联在定义这个术语中所发挥的作用</span>正是防本国这类罪行入罪。</p>
+<p>所以她按1948年公约判<span class="anchor">大饥荒不符合这个标准</span>，理由写得很白，<span class="anchor">乌克兰饥荒并非为了消灭每一个活着的乌克兰人</span>，杀戮在毁灭全族之前停了。</p>
+<p>她也不把它降成普通饥荒，而强调<span class="anchor">并没有打算杀光所有的乌克兰人</span>，却意在<span class="anchor">肉体清除那些最活跃的乌克兰人</span>、摧毁民族文化社会骨干，并在知情下强夺口粮种粮、封锁活路。宽义道德过程观收下它，窄义国际法放下它，这就是作者最终的脚踩两只船。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书最容易被两边各抓一句去吵架，右派骂它替苏联开脱或不够彻底，左派骂它抹黑。把作者在第8至10章、第13章和后记的原话连起来看，她的真实结构更像三层台阶，前两层很硬，第三层她自己也在窄门口收住了脚。</p>
+<p>第一层是政策和死亡之间的因果链。作者没有否认集体化混乱、机械损坏和局部天气减产共同制造了最初短缺，也写明了官方粮食总产并没有出现1921年那种断崖。她真正强调的是，短缺转成大规模死亡，靠的是几道人为闸门，交出口粮和种粮的命令、五天交齐的最后通牒、禁买煤油盐火柴和禁粮贸的黑名单、不给农民发通行证的边界封锁，以及把拾麦穗入罪的法条。饥荒在其解释里并非收成下降的直接影子，而是国家在收成下降后仍怎样伸手、怎样不许人动。</p>
+<p>第二层是她把“征粮”与去民族化缝在一起的方法。在其他产粮区同样饿死人这件事上，她并没有装看不见，第14、15章和13章的农村超额死亡比较都承认了北高加索、伏尔加等地的惨剧。</p>
+<p>可她指出乌克兰与北高加索的库班多了一项组合，12月14、15日秘密法令把农业失败直接解释成乌克兰化招来的敌人渗透，接着语言学校、出版社、党史与课程被整肃，波斯特舍夫一手改教材，斯凯普尼克走向自杀。粮食没收削弱乡村身体，组织与文化整肃抽掉民族自我表达的骨架，两股力被她归为同一个苏维埃化进程的两面。</p>
+<p>第三层才是意图和法律标签，也是争议集中处。作者推断斯大林意图的桥，并非找到一封写着杀光乌克兰人的命令，而是三点相加，领导层明确知道缺口和饥荒在发生、国内多次有过救济与降指标的替代方案、秋天之后仍选择更狠并特别针对乌克兰的手段。</p>
+<p>可她在法律结论里又守一条底线，证明有意消灭最活跃、最可能反抗的人，不等于证明有意消灭每一个活着的乌克兰人，而1948年公约按她解释要的正是后一种针对整个群体肉体的彻底灭绝。因此她能在道德与民族生存意义上用莱姆金原词，却在联合国法律意义上判为不适用。书名副标题把话说满，后记又把法条口收紧，张力正来自她同时想要这两句话。</p>
+<p>她的证据策略还有一点值得普通读者学会，就是区分标签被改和账目被改。苏联死因栏可以把饥饿写成斑疹伤寒或心脏病，公开报纸可以只写粮食短缺，但乌克兰人口学家比对了基层上报的总死亡登记数、正常年份死亡水平和总人口，把伪造死因剥开，去算超额死亡。</p>
+<p>再加上60万未能出生的消失人口，把450万拆成390万和60万两部分，让读者看到一个人口学概念怎样改变数字的含义，450万人口损失与390万直接多死的人并并非同一个量，不该混用。她承认口述回忆有情绪和记忆偏差，所以让它们负责讲身体、伦理和沉默的经验，让汇总统计负责估规模，这套分工本身很扎实。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">这本书写得最扎心的地方，不在口号，而在几组对照把本来可以不这样摆到了眼前。</p>
+<p>第一处是1921年和1932年两面镜子对着照。1921年《真理报》公开说全国两千五百万人挨饿，高尔基号召世界良知，美国救济人员每天喂一千一百万人，政府向国际社会伸手。十年后1932年那些给克里姆林宫写信的农民问，为什么1921年可以求援，现在不能。</p>
+<p>更有意味的是作者并不把1921年写成纯善的乌托邦，她同时写出政府一边接受外援、一边偷卖黄金艺术品买军火、秋天恢复卖粮。正因为那年在那么穷的时候尚且能停一停、开个口子，1932年拒绝国际援助和持续出口的选择，才更清楚地显出这是政治取舍而非没有余粮。</p>
+<p>第二处是黑名单里那三样豁免品。文件起初禁止黑名单地区买工业品，煤油、盐和火柴先豁免，看上去还留了一点人道余地。两周后莫斯科一封电报把这三样也砍了。点灯和生火的物件一断，人拿到一点粮食连煮都难。另一个细节同样冷，11月下令三周内组1100多支征粮队时，特意要求混编党政、共青团、警察和外乡人，书里的解释很直白，各单位都参加，就各单位一起对结果负责。没有一个人需要在纸上写“杀人”，一群人却通过组织手续被绑成了共犯。</p>
+<p>第三处是数字里那两条口子，一条被堵上，一条漏了光。官方能把死亡证明上的“饥饿”划掉，也能在1937年人口普查数字不如预期后压着不公布。但乌克兰人口学家钻了另一道缝，死亡总数有登记，正常年份死亡率可比对，于是他们算出390万人是额外多死的、60万是该生没能生下来的，合计人口少掉450万。还有那句1933年出生男性平均预期寿命约5岁，初看像笔误，细想才懂那一年刚落地的孩子大半活不下来，数字只是替婴儿坟头说话。</p>
+<p>第四处是曼哈顿晚宴的掌声。加雷斯·琼斯一个27岁的威尔士青年，在柏林开完发布会，第二天就在《纽约时报》被杜兰特写专栏讥笑才走了40英里。私下杜兰特对英国外交官说早知真相，张口估出几百万乃至上千万死亡量级；公开却写俄国人民饥饿但没到快饿死。等到美苏决定建交，苏联外长访问纽约，在1500人的盛大宴会上被请起的杜兰特赢得满场最久的掌声。作者不用一句形容词，只把晚宴灯亮的地方和乌克兰村舍黑下去的地方并排一放，掩盖两个字就有了体感。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这本书拿了2018年盖尔伯奖和达夫·库珀奖，外部评价针锋相对。我把两篇立场相反的原书评抓全文核对，再逐条拿回 PDF 第8至15章和后记验，发现两边的摘要各自漏了作者的关键保留，也各有抓对的地方。</p>
+<p>Sheila Fitzpatrick 2017年8月25日在《卫报》的书评开头虽提醒读者作者政治时评背景强、两人学术分歧久，仍赞它是出色的通俗史作品，最欣赏第14、15章掩盖与史学史两章。库齐奥2018年在《欧洲-亚洲研究》称它出色更新版，认为掩盖与否认最强；奈马克也说它是饥荒史学的重要增补。</p>
+<p>我读后认同对第10至14章的称赞，搜粮队供述、情感麻木、外交与编辑部沉默的机制写得又细又有力。Sheila Fitzpatrick说的死亡450万与意图张力，回原文更精确，第13章450万是390万直接额外死亡加60万未出生人口；后记里作者按1948公约拒绝种族灭绝，按莱姆金宽义又接受，可第8章又写“蓄意制造更深重的灾难”，副标题对乌克兰的战争确实比她的法律结论喊得满。</p>
+<p>Sheila Fitzpatrick另一批评是作者自己没进档案馆，却把引自二手文献集的档案全宗号抄进脚注并列入书目原始资料。Tauger在2018年7月1日历史新闻网（HNN）长评里独立指出同一现象。公道说，90年代至2007年乌克兰与加拿大已出版大量档案集（如书内反复引的2007年皮里赫主编文献集），用公开档案集做研究完全正经；不妥的是脚注排版和书目分类制造了亲手查档的表象，前言“利用新的档案”字眼也加重这个印象。这是引用透明度问题，并非资料虚构。</p>
+<p>Tauger的书评语气极冲，甚至说不像真学问，但他抓的材料漏洞有两处经核对确实存在。一是征粮净减计划交代不全，他列出1932年四次下调，5月减130万吨并允许完成指标后自由出售余粮，7月减65.6万吨，10月减约115万吨，1933年1月再减45.9万吨。</p>
+<p>按他的汇总，农庄与个体户计划从710万吨降到357万吨约减半，含国营农场总计划420万吨，1933年2月5日又令停征转种子救济。原书第8章只单挑10月允许减110万吨这条写成有限仁慈，马上接一盎司不减，没把四次下调和集市放宽连成账。</p>
+<p>不过作者在第13章确实写了1933年春救济和放松，所以批评者说全书漏掉救济略过头，缺的是第8章那条净征粮核算链。二是收成口径打架，作者一面写比计划低四成（乌低六成），一面列官方总产6950万吨与6990万吨说降幅小，而戴维斯与惠特克罗夫特研究认为官方总产数偏高。惠特克罗夫特2018年在《当代欧洲史》发文批评她把复杂经济问题压成追责心态、误读粮食档案数据；他与Tauger同样不否认政策饿死数百万人，争的是减产、征粮净额与灭绝意图各自占多大因果权重。</p>
+<p>还有几处是两边测量尺子不同。黑名单作者用地区口径（79个整体、174个部分入列），Tauger用12月峰值集体农庄口径（约400个、总数23270个），再指出达标可摘牌和黑市仍通，两组数字单位时点不同。</p>
+<p>他另算1100支队各搜100户只影响55万人也只是假设算式，漏了反复搜和抢种粮殃及来年的效果。第9章他说乌克兰语教材与图书没消失，列区属报纸乌文仍占80%、1937年乌文图书印数占九成、1935至1936年近496万学生中410万用乌语授课；回原文作者主抓的是秘密法令、政治文化机构清洗和教材改组。</p>
+<p>语言使用率不等于政治文化自主权，两边各执一端。他提1933年8月24日《纽约时报》头版南俄饥荒死伤重反驳对杜兰特的描写，跟作者选的3月31日否认文隔了五个月，杜兰特后期有松动但标题仍安民，两边都只截了一段。至于俄乌农民土地制度、埃姆斯敕令执行力度和 Holodomor 词源中 mor 本义为瘟疫而非灭绝，他引词典与研究质疑作者的民族二分底色，也值得保留参考。</p>
+<p>所以我的读法是把三件事拆开。第一，大饥荒是苏联政策与暴力直接造成、灾难本身绝不能否认，这一点两派书评作者全都同意；第二，乌克兰在1932年秋冬受到的针对性征粮、封边与文化清洗确有文件可据，但同类惨祸也波及库班、伏尔加和北高加索等地，比较强度要看统一口径的净征粮与实际收成数据；第三，是否构成1948年公约的种族灭绝，作者在学术上自己给出了否定答案。</p>
+<p>用本书读证词、第10至14章的过程细节与记忆政治最划算，算1932年粮食账时配合戴维斯与惠特克罗夫特《饥饿的年代》或Sheila Fitzpatrick的《斯大林的农民》一起读。本书后记与结尾对2014年后俄乌现实的政治评论，本稿只按2017年出版语境归属作者，不作现实立场引申。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 底本为用户书库中文 PDF，351页，WPS 文字2024年2月19日导出，无版权页、未署译者与出版机构，文字层完整；目录漏排第十三章《劫后余生》，正文完整。英文原版 Anne Applebaum, Red Famine: Stalin’s War on Ukraine，Allen Lane 2017，ISBN 978-0-241-00380-0；美版 Doubleday 2017，ISBN 978-0-385-53885-5。奖项（2018 Lionel Gelber、Duff Cooper）据公开词条核对。</p><p>2. PDF 人名间隔点与音译不统一、偶有跨行断词，引文与锚点均按去标点归一化子串在原文命中。人口与伤亡数字按作者及其引人口学团队口径转述，390万与450万已按第13章区分。</p><p>3. 外部书评核全文并标网址，Sheila Fitzpatrick 2017-08-25《卫报》书评（theguardian.com/books/2017/aug/25/red-famine-stalins-war-on-ukraine-anne-applebaum-review）；Tauger 2018-07-01 HNN 书评（historynewsnetwork.org/article/169438），其四次征粮下调与出版教育数据均据该文引证。</p><p>4. 另参英文维基百科 Red Famine 词条书目中的 Taras Kuzio（2018，Europe-Asia Studies）、Stephen G. Wheatcroft（2018，Contemporary European History）与 Norman M. Naimark 文章；该词条挂有观点平衡提示，故以书评全文与原书核对为准。当代政治表述均归作者2017年语境。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《红色饥荒》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E7%BA%A2%E8%89%B2%E9%A5%A5%E8%8D%92#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
