@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>茶之书 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E8%8C%B6%E4%B9%8B%E4%B9%A6#catalogue" title="把《茶之书》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">茶之书</div><p class="cover-sub">一个日本人用一碗茶向西方解释东方</p></div>
+<div class="cover-meta"><p><strong>著者</strong>冈仓天心 著　吕灵芝 译</p><p><strong>译本</strong>原书一九○六年以英文出版</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">这是一本很薄的书，七章，一九○六年用英文写给西方读者。它从茶的历史讲起，讲到道家与禅、茶室、艺术鉴赏和插花，最后停在一位茶人临终的茶会上。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　茶在唐宋明各有喝法，传到日本成了一种生活的宗教。它的根在道家和禅，要点是在残缺与平常里见出美，留一块空白让人自己补上。利休以一场茶会结束生命，把这种美学做到了头。</p></div>
+<div class="primer"><p><strong>读法</strong>　顺着读即可。赶时间可以读第一、第四和第七章。</p></div>
+<table class="cast"><tr><td>概念</td><td>一句白话</td></tr><tr><td>茶道</td><td>借喝茶这件小事，修一种看世界的态度</td></tr><tr><td>不完美</td><td>故意留缺，让观者在心里把它补全</td></tr><tr><td>空</td><td>屋子有用的是四壁围出的空处，人心也是</td></tr><tr><td>茶室</td><td>一间刻意简陋的小屋，进去的人先放下身份</td></tr></table>
+<h3 class="marker">一碗茶与两个世界</h3>
+<p>开篇先下定义。茶起初是药，后来是饮料，八世纪进入诗歌，十五世纪在日本成为美学之道。作者说它的本质是<span class="anchor">“赞美残缺”</span>，想在无常的人生里做成一点可以做成的事。农夫插花、粗人看山，都算受了它的影响。</p>
+<p>他说不会欣赏这种趣味的人是<span class="anchor">“心中无茶”</span>，放纵感情、不管世间疾苦的人是茶气太重。茶道要的是分寸。它还是一种家常的东西，讲究洁净，看重简单，从饮食起居到器物服饰都渗了进去。</p>
+<p>接着笔锋转向西方。日本安安静静做艺术时被叫作野蛮人，在满洲打了大胜仗，反倒被称作文明国家。西方人热衷谈武士道，很少有人关心茶道这门活着的学问。他也自嘲东方人对西方的误解一样离谱。可有一件事很奇怪，西方人不认东方的信仰和道德，却痛痛快快接受了下午茶。东西方就在这只小碗里碰了面。</p>
+<p>他回顾茶怎样到了欧洲。荷兰人运来第一批茶叶，英国人先是嫌贵嫌怪，后来离不开它，茶税还点燃了美国独立战争的引线。兰姆、约翰逊这些英国文人爱茶成癖。作者想说，西方早已接受了东方的一样东西，只是还没想过它从哪里来、装着什么。</p>
+<h3 class="marker">煮、点、泡</h3>
+<p>第二章把茶分成三个时期。唐人把茶饼煮着喝，宋人把茶末打出泡沫，明人用热水泡叶子，作者借西方术语叫它们古典派、浪漫派、自然派。唐代的代表是陆羽，他写《茶经》，从器具讲到水温，认为山水最好，井水最下。</p>
+<p>早先南方人把茶叶蒸过捣成饼，和姜、盐、橙皮、牛奶甚至葱一起煮。陆羽的贡献是把这锅汤清理干净，只留盐，再把煮水分成三个层次，第一沸加盐，第二沸下茶，第三沸点一点冷水。他喜欢青色的茶碗，因为能衬出汤色。</p>
+<p>宋人把喝茶当成认识自己的方式。后来蒙古人南下，宋代的点茶法在中国失传。日本挡住了蒙古军队，又从禅僧手里接过宋式喝法，在足利义政时代定型。作者的结论很直接，茶的理想在日本走到了顶点。</p>
+<p>宋人把茶叶磨成细粉，用竹制的茶筅打出泡沫，朋友之间斗茶比高下，宋徽宗还亲自写书论茶。佛寺里发展出一套庄重的分茶仪式，僧人在达摩像前传饮一碗，日本茶道的种子就在这里。</p>
+<h3 class="marker">道与禅</h3>
+<p>第三章讲思想来源。道是变化本身，对错善恶都是相对的。老子用空来打比方，房子的用处在墙壁围出的空处，水瓢的用处在能盛水的地方。人若能把自己腾空，别的东西才进得来。作者用柔术举例，不硬顶，让对手耗尽力气。</p>
+<p>作者先划出南北之别。孔子代表北方，重秩序和传统；老子、庄子代表长江流域，重个人和变化。他借醋瓶的寓言区分三家，孔子尝着是酸的，佛陀尝着是苦的，老子尝着是甜的。道家接受现世就是这个样子，在里面找美。</p>
+<p>禅把这套道理落到日常。万物没有大小之分，扫地、切菜、奉茶都是修行，寺里修为最深的和尚反而干最苦的活。书里说道家给茶道打了美学底子，禅把它做了出来。</p>
+<p>禅宗又看轻文字，要人直接碰到事物本身。风动还是幡动的争论，慧能说是心在动。丹霞禅师天冷时劈了木佛烤火，理由是烧不出舍利就算不得佛。这种不拜外壳的脾气，也传给了茶人。</p>
+<h3 class="marker">茶室</h3>
+<p>日本茶室外表只是一间草屋，通常四张半席子大，造价却可能高过普通住宅。客人先走过一段庭院小径，把外面的世界留在身后。武士在屋檐下解下佩刀，所有人弯腰从一个三尺高的小门爬进去，贵贱都一样。</p>
+<p>作者解释了它的几个别名。可以叫好乐屋，因为照主人的趣味盖成；可以叫空屋，因为除了当下要看的东西什么也没有；也可以叫抱缺屋，因为故意留着不完满。草顶细柱看上去随时会塌，提醒人房子和身体都只是暂住。</p>
+<p>室内光线很暗，颜色很淡，除了洁白的茶筅和麻巾，没有一样东西看上去是新的。壁龛里只摆一件当季的作品，别的东西为它让路。插了花就不挂花卉画，壶是圆的，水钵就要有棱角。对称和重复都要避开，因为完整的东西不给想象留路。</p>
+<p>水在铁釜里煮着，釜底放了铁片，响声像远处的瀑布或松风。作者拿它和西式客厅对照，那里满墙的画和成排的器皿，在他看来只是夸耀有钱。一件杰作已经要人全神贯注，同时看几十件，等于一件也没看。</p>
+<h3 class="marker">怎样看一件作品</h3>
+<p>第五章先讲一个传说。龙门有棵古桐被做成琴，名手们一个个弹出刺耳的声音，只有伯牙弹响了它。他解释说，别人只唱自己，他让琴选自己的调子。作者借此说明鉴赏是两颗心的应答，观者要谦下来，艺术家要留出让人走进来的路。</p>
+<p>他说杰作是在观者心弦上弹出的曲子，沉睡的记忆和不敢承认的盼望会被它叫醒。小堀远州有句话，看大画要像见王侯一样恭敬。可观者也受自己天分的限制，人在万物里照见的终究是自己。</p>
+<p>他顺手批评当时的风气。人们追名家、追价钱、追时代，用耳朵看画；博物馆按年代流派分类，反倒丢了看东西的快乐。他又提醒，只崇拜古人、看不起当代，责任在我们自己。</p>
+<h3 class="marker">花</h3>
+<p>第六章写得最动感情。春天的鸟和花陪着人出生、结婚、下葬，人却随手把花掐下来。作者用一大段话对花说话，写它们被插进发间、扣眼和死水瓶里。西方宴会上的花第二天就扔掉，他认为这比任何插花师都残忍。</p>
+<p>他并不主张从此不摘花。茶人只在非剪不可时下手，保留叶子，让一枝花显出整棵植物的生命，花谢了郑重埋掉或放入水中。后来插花从茶室里独立出来，分出许多流派和规矩，他明显更喜欢茶人那种只挑一枝、让它自己说话的做法。</p>
+<p>他还讲了两种态度。种花的人为阳光雨露担心，跟虫子搏斗，比拿剪刀的人更有人情。真正爱花的人会走到花长的地方去看它，像陶渊明采菊，林和靖守梅。</p>
+<h3 class="marker">利休的最后一次茶会</h3>
+<p>末章说，只有把生活当艺术的人才算懂艺术，穿衣走路都要有分寸。茶人影响了建筑、园林、陶器、织物，也影响了普通人怎样吃饭待客。</p>
+<p>他举了许多例子。日本的名园多出自茶人之手，陶器的水准靠他们的挑剔推上去，上菜的方法、淡雅的衣色也来自他们。茶道因此走出了小屋，成了普通人也在过的生活。</p>
+<p>全书最后是利休。他受丰臣秀吉器重，却不肯谄媚，仇人诬告他要下毒，秀吉赐他自尽。他请几位弟子来喝最后一次茶，把茶具一件件分给客人做纪念，只留下自己用的茶碗。他说这只碗沾了他的不幸，不能再给别人用，然后把它摔碎。书就停在他赴死的时刻。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书表面讲茶，追问的是一件事。一个被西方当作猎奇对象的文明，究竟有什么值得别人认真看。</p>
+<p>冈仓的回答避开了军舰和工厂。他在开头就说，如果文明只能靠战争得来，日本宁可继续当野蛮人。这话写在日本打赢俄国之后不久，针对的是西方只敬重武力的眼光。他要拿出一种不靠征服的东西，于是选中了茶。</p>
+<p>他同时向两边说话。对西方，他指出那张以事实和幻想织成的猎奇之网；对自己的同胞，他嘲笑那些以为戴上硬领子和高帽子就得到了西方文明的人。他要的是互相看得见，双方各放下一点。</p>
+<p>茶的好处在于人人都喝。西方读者手里已经有这只杯子，作者只需要告诉他们，杯子里还有别的。全书的推进就是一层层往里走，先是历史，再是思想，然后是一间屋子、一件作品、一枝花，最后是一条人命。</p>
+<p>开头的调子带火气，结尾的调子极静。中间的几章像一条庭院小径，让读者的火气一点点落下去。这种安排本身就像走一遍露地。</p>
+<p>每一层都在重复同一个动作，把什么东西拿掉。唐人的茶里有葱姜盐，陆羽去掉了盐以外的配料，宋人连盐也去掉。茶室去掉装饰和重复，客人解下佩刀和身份，壁龛只留一件东西。插花只留一枝。拿掉以后剩下的地方就是书里说的空，等着看的人走进来。</p>
+<p>所以不完美在他那里是一种邀请。一幅画留白，一间屋子不对称，都是请观者出力把它完成。儒家和印度传来的佛教喜欢对称的完满，道与禅看重走向完满的过程，这是他划出的分别。伯牙的琴、近松说的让观众知情，讲的都是同一件事，美发生在两边之间。</p>
+<p>这套想法里还有一种对抗现实的意思。书里多次抱怨时代，财富与权力打碎了人心的天空，人们膜拜自己，拿金钱当先知。茶室是逃开这些的地方。到第四章末尾他问，在工业主义盛行的今天，人们岂不比从前更需要茶室。</p>
+<p>他的民主也别具一格。茶室里大名、武士和平民一样弯腰进门，作者说茶道让人成为精神上的贵族。贵族的资格在眼光和分寸，人人可以去挣。同时他又抱怨现代人跟着大众起哄、用价钱评画。两种话放在一起，可以看出他盼的平等是人人把自己提高。</p>
+<p>最后轮到利休。前面讲了许多平静、谦下和清洁，到这里这些话要接受检验。面对一个可以随意处死他的主公，茶人没有别的武器，能做的只是把最后一次茶会办得一丝不乱。这是一种读法，冈仓想说美学在这里成了尊严，一个人无法决定生死，仍能决定自己用什么样子面对它。</p>
+<p>也要看到一个常见的误会。很多人把茶道理解成安静优雅的礼仪。书里的茶人要自由得多，利休嫌儿子把院子扫得太干净，走进去摇树，让落叶铺满一地。他要的是活的美，整齐只是它的底子。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">挑三处细看。一次扫院子，一朵花，一只碗。</p>
+<h3 class="marker">扫得太干净的院子</h3>
+<p>利休看儿子打扫茶室前的小径。儿子扫了洒了好几遍，说路石洗过三遍，地上一片叶子都没有。父亲骂他不懂扫地，走进院里晃树，让红叶金叶落下来。</p>
+<p>这一下把洁净和美分开了。茶室里不许有一粒灰，院子里却要有落叶。灰尘是懒惰，落叶是秋天。儿子追求的是任务完成，父亲要客人走过小径时感到身在山里。全书讲的不完美，在这里是一个可以看见的动作，做到极干净之后，再亲手放回一点自然。</p>
+<p>写法上也值得看。作者先让儿子一项项报功，读者会以为他做得无可挑剔，然后父亲一摇树，前面的清单全部失效。不需要一句理论，道与禅两章讲的过程胜过结果，就在这几片叶子上说完了。</p>
+<h3 class="marker">一朵朝颜</h3>
+<p>利休种了一院子当时稀罕的朝颜，丰臣秀吉听说了要来看。走进院子，一朵也没有，只剩平整的石子和细砂。秀吉气冲冲进了茶室，看见壁龛的宋代铜器里插着一枝朝颜。</p>
+<p>这个安排很大胆。为了让一朵花被看见，其余的全部剪掉。它和上一个故事方向相反，一个添，一个减，道理相通，主人在替客人决定目光落在哪里。紧接在后面的问题也躲不开，那一院子花就这样没了。冈仓这一章刚为花的命运鸣过不平，转头又讲这件美事，他自己的解释是，花是为美献祭。读者可以不接受，但会记住这个矛盾。</p>
+<p>故事也写出了两个人。秀吉是带着占有的念头来看一园子花的，他得到的是一朵。利休敢让主公先失望再看见，这份胆量和末章的结局连在一起。一个能替权力者安排目光的人，早晚会让对方不舒服。</p>
+<h3 class="marker">摔碎的茶碗</h3>
+<p>临终茶会上，客人依礼请求欣赏茶器，利休照做，再一件件送给他们。所有步骤都和平常一样。只有最后那只碗，他说<span class="anchor">“此物已被我的不幸所污，切不可再供他人之用。”</span>然后摔碎。</p>
+<p>动人处在于克制。整场茶会没有控诉，没有议论，只有这一个动作越出了常礼。他把分赠和毁掉分得清清楚楚，好的东西留给活人，厄运带走。前面讲过，茶室里的一切都不为长久，这只碗应了这句话。</p>
+<p>作者的写法也跟着收住。门廊上的树、石灯笼、炉上的水声写得很细，到死亡本身只用了几句。临终的偈语之后，利休面带微笑走上冥土之路，全书就此结束，再没有结论。第一章说茶道教人在无常里做成一点事，这场茶会就是那一点事。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这本书好读，漂亮，也很偏。三点要一起记住。</p>
+<p>我被说服的是它讲美的方式。留白、不对称、只摆一件东西，这些道理说得具体，读完再看一间屋子、一张桌子，眼睛会不一样。这部分放在今天完全成立，对塞满东西的生活尤其有用。</p>
+<p>另一处好在它的英文出身。作者写给外人，不能假定读者懂任何典故，于是句句要讲到对方明白。今天的中文读者对宋代点茶和禅宗公案多半也已隔膜，正好受用。</p>
+<p>存疑的地方在历史。为了让日本成为茶道的顶点，他说后世中国人失去了探寻意义的愿望，成了现实而苍老的人。这个判断太粗，明清以来的茶事与文人生活都被一笔带过。书里的掌故也有出入，中译本脚注指出百丈见兔的故事原来的主角是赵州从谂，李竹懒的朝代也有误。</p>
+<p>第二个存疑处在花。为摘花鸣不平的长文写得很重，后面用献给美来解释，份量明显不够。作者自己大概也知道，只能说请花和人一起作祭品。这个结没有解开，留着反倒诚实。</p>
+<p>还要知道写书的处境。冈仓在一九○三年写过一本主张亚洲一体的书，研究者常把他放在明治时代民族主义和亚洲主义的脉络里讨论。《茶之书》的语气温和，批评西方傲慢很有力，同时也在塑造一个特别会懂美的日本。后人怎样使用这种说法，是读的时候可以留一个心的地方，稻贺繁美提醒过，也不宜拿后来的历史反过来给他定罪。</p>
+<p>适合对美学、日本文化或室内与生活方式有兴趣的人。想学怎么泡茶的人会失望，里面几乎没有操作步骤。读时不妨把它当一篇长长的随笔，喜欢的句子记下来，历史判断另找书核对。</p>
+<p class="closing-quote">一碗茶里装下的，是一个人怎样对待不完美的生活。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据吕灵芝译本通读写成，引文与该译本一致，未逐句核对英文原版。</p><p>2. 书中传说与掌故按作者的讲法转述，其中部分史实有出入。</p><p>3. 写作背景参考了稻贺繁美关于冈仓觉三与亚洲主义的论文摘录及维基百科条目。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《茶之书》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E8%8C%B6%E4%B9%8B%E4%B9%A6#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
