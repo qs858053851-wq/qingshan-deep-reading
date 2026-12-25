@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>哥伦布大交换 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%93%A5%E4%BC%A6%E5%B8%83%E5%A4%A7%E4%BA%A4%E6%8D%A2#catalogue" title="把《哥伦布大交换》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">哥伦布大交换</div><p class="cover-sub">1492年之后病菌、牲畜、作物和人跨过大洋，历史要从生物这一层重新讲</p></div>
+<div class="cover-meta"><p><strong>著者</strong>【美】艾尔弗雷德·W. 克罗斯比 著　郑明萱 译</p><p><strong>译本</strong>中信出版集团，ISBN 9787508680910</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">主线可以一句话说完。分开了上万年的两半球在1492年重新接上，随船过去和回来的病菌、动植物与人口，改变了谁能活下去、谁能征服谁、世界能养多少人，代价由原住民和整个生态承担。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　哥伦布之后，天花等旧世界疾病让美洲原住民大批死亡，欧洲的猪牛马和作物改造了美洲，玉米、马铃薯、甘薯、树薯又反过来养活了欧亚非。人口总账增加了，生物世界却变得单调。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合想知道征服与人口史背后有什么物质原因的人；第一次读可以从第2、3章进，再读第5章，梅毒那章可放到最后。</p></div>
+<table class="cast"><tr><td>概念</td><td>一句白话</td></tr><tr><td>哥伦布大交换</td><td>1492年以后两半球之间动植物、病菌和人的大搬家</td></tr><tr><td>处女地疫病</td><td>一种病闯进从未接触过它的人群，死亡率格外高</td></tr><tr><td>大地峡</td><td>连接两块大陆的陆桥，时沉时现，决定物种能否往来</td></tr><tr><td>基因池</td><td>一个地区所有生命可能生出多少种后代的总潜力</td></tr></table>
+<h3 class="marker">两个分开太久的世界</h3>
+<p>第一章从哥伦布登岸写起。欧洲人以为到了亚洲，眼前的草木鸟兽却一样也对不上。没有牛马，狗不叫，蜥蜴大得吓人。作者说，上帝散掷的两块大陆重新相逢，两个大异其趣的世界从那天起开始变得相似。</p>
+<p>这给当时的知识出了难题。《圣经》说生命只创造过一次，大洪水后都出自方舟，可树懒和骆马从哪来。有人猜神造过不止一次。克罗斯比用现代知识回答，大陆长期隔离，各自演化，只有陆桥露出水面时物种才能来往。</p>
+<p>难题牵连很广。教皇把新大陆赐给西班牙，前提是那里的居民算作人；要算人，就得是亚当的后代。1537年教皇正式宣告印第安人确属人类。神学上的一个结论，直接关系到一大批人会不会被当牲口使唤。生物差异从一开始就带着政治后果。</p>
+<p>印第安人的祖先很早从亚洲走过白令地峡，人数不多，气候寒冷，带来的病也少。约一万年前陆桥沉没，他们在近乎封闭的状态里繁衍出庞大人口。隔离让他们发展出自己的农业和城市，也让他们对旧世界的病毫无防备。</p>
+<p>他用血型分布说明这种隔离。从哈得孙湾到火地岛，原住民的生理特征和血型比例出奇一致，旧世界则隔几百里就换一个样。美洲人驯化了狗、骆马、天竺鼠和火鸡，可供骑乘和拉犁的大动物一种也没有，这个缺口后面会反复起作用。</p>
+<h3 class="marker">细菌打头阵</h3>
+<p>第二章开门见山地问，<span class="anchor">为什么欧洲人能够如此轻而易举就征服了美洲</span>。钢铁、火枪、马匹、内部分裂、白神传说都算原因，可他认为还缺最重的一项。几百个西班牙人打垮几百万人的帝国，背后有看不见的帮手。</p>
+<p>1518年末或1519年初，天花出现在圣多明各。它拖到这时才到，是因为病程短、航程长，带病的水手多半在途中已经死掉或痊愈。一到之后便沿着大安的列斯群岛扩散，又进了墨西哥。</p>
+<p>为什么欧洲人不怕，他解释得很具体。天花在旧世界常见到多数人儿时就得过，活下来便终身或长期免疫。美洲原住民从老到少没有一个碰过它，一村人同时倒下，没人种地做饭，没人端水，许多人是饿死的。肺炎之类的并发症又接着补上一刀。</p>
+<p>阿兹特克人刚把科尔特斯赶出首都，天花就在城里肆虐两个月，新皇帝也病死了。西班牙人多数早已免疫，得以重整再来。围城七十五天后城破，街上尸体堆得无法通行。原住民眼里，这些打不倒的外人像有神护着。</p>
+<h3 class="marker">印加的王位断了</h3>
+<p>秘鲁的故事更曲折。疫病很可能跑在皮萨罗前面，由印第安人一路传到南方。皇帝<span class="anchor">卡帕克</span>染病而死，选定的继承人也病死了，胡思卡和阿塔华帕两兄弟为争位开战。皮萨罗赶到时，面对的是一个分裂流血的帝国。</p>
+<p>同样的事在别处重演。巴拿马地峡、巴西沿海、佛罗里达、新英格兰和加拿大东岸都有记载，外来者往往一到，村子就开始成批死人。1616年前后新英格兰的大疫清空了大片地方，几年后“五月花”号的移民到达时，面对的已是人口锐减的土地。</p>
+<p>作者同时检查一个常见说法，即原住民死得多主要因为西班牙人残暴。残暴确实存在，可殖民者缺人手，没有理由故意杀光劳力，最初几波疫病来时剥削也还没来得及拖垮身体。他的结论是病为主因，虐待让人更扛不住。</p>
+<p>数字他说得很小心。16世纪的人不擅长统计，记录里的比例多有情绪。他引两位美国学者的估计，中墨西哥人口十年间从两千五百万降到一千六百八十万，认为绝对数字难以确定，高死亡率本身可信。</p>
+<h3 class="marker">把新世界改造成旧世界</h3>
+<p>第三章讲欧洲人怎样带来自己的吃食。小麦、葡萄、橄榄在热带海岛上纷纷失败，移民只好改吃树薯和玉米；进了墨西哥和秘鲁高地才种成。甘蔗最成功，从埃斯帕尼奥拉一路种到巴西，种植场成为用人最多的生意。</p>
+<p>牲畜的扩张惊人得多。猪最先适应，既是随军的肉食仓库，又能放到荒岛上自己繁殖。牛在墨西哥和南美草原几十年内成群，牛皮大批运回西班牙。马让牧牛和远距离统治成为可能，大量跑成野马。</p>
+<p>马的故事最能看出速度。1501年埃斯帕尼奥拉只有二三十匹，到了16世纪末，墨西哥北部和拉普拉塔草原上野马已多到数不清。布宜诺斯艾利斯第二批定居者到达时，马群早在那里等着。牲畜常常比人先到内陆，成了人还没走到的地方的开路者。</p>
+<p>印第安农耕社会为此付出代价。牲畜闯进田地啃食践踏，新西班牙首任总督写信给国王说，若放任牛群，印第安人就毁了。过度放牧又让草场退化、土壤流失，有些地方牛开始饿死。</p>
+<p>作物这边，原住民大多不愿改种小麦，除非被迫纳贡；对鸡、猪、狗、猫这类小牲口却很快接受。克罗斯比记下一位原住民的回答，问他从西班牙人那里得到什么最要紧，他先说鸡蛋。接受与拒绝都很实际，看它合不合自己原来的过法。</p>
+<p>边境之外的部落却得了好处。他们接过马和牛，在北美大平原和南美草原上变成骑马猎手与牧人，吃得更好，也更能抵抗白人。代价是战争更血腥、贫富分化加剧，这种富裕到19世纪随野牛和疆土一起失去。</p>
+<h3 class="marker">梅毒这笔反向的账</h3>
+<p>第四章问梅毒是否由哥伦布带回欧洲。欧亚各地的记载都说15世纪末突然出现一种从未见过的病，各国都给它安上别国的名字。美洲古人骨上有类似损伤，旧世界出土的骨头里找不到确证。</p>
+<p>他也认真对待另一派意见，即几种相关的病本是一种，随气候和卫生条件换面貌。权衡之后他认为问题仍然开放。1494年法军进入意大利，军队解散后把病带往欧亚各地，十年内传到中国沿海。社会气氛随之改变，亲吻、共浴、共杯都让人起疑。</p>
+<p>治它的药有两种，水银伤人但多少有效，西印度群岛的<span class="anchor">愈疮木</span>风行一时，后来被证明没什么用。</p>
+<p>这一章还写了当时人怎样面对它。有人写小册子详细记录自己的病痛，庸医靠它发财，做愈疮木生意的富格银行家族成了哥伦布带回说最热心的宣扬者。恶性程度随时间减弱，到17世纪已接近后来的样子。</p>
+<h3 class="marker">美洲作物喂饱旧世界</h3>
+<p>第五章换了方向。三百年间世界人口翻了几番，他认为各种解释里唯有食物供给改善能覆盖全球。新作物能用上原来种不了的土地和季节，这是关键。玉米、马铃薯、甘薯、豆类和<span class="anchor">树薯</span>就是印第安农人送出的礼物。</p>
+<p>接着一洲一洲地看。爱尔兰靠马铃薯长到八百多万人，枯萎病一来便是大饥荒。非洲很早接纳玉米和树薯。中国在17世纪前后把玉米种进丘陵，甘薯种在瘠地，稻米在粮食中的比重从七成降到1937年的约三成六。</p>
+<p>欧洲各地接纳很慢。马铃薯被怀疑引起麻风，被看作穷人的粗食，往往要等一场饥荒之后，统治者和农民才肯大种。非洲的传播同贩奴船相连，船上需要耐储存的口粮，玉米就在奴隶海岸种开。印度和印度尼西亚则在人口压力下逐步把新作物种进贫瘠的坡地。</p>
+<p>他每一步都加了保留。人口和新作物同时增长，不等于一个造成另一个。他自称只是提出假设，还取笑自己想用一只鸟的眼睛俯瞰三大洲。</p>
+<h3 class="marker">最后一章算总账</h3>
+<p>结尾回到人。到美洲的先是大批非洲奴隶，19世纪以后才有数千万欧洲移民。地球上从此有两个欧洲和两个非洲，分在大西洋两岸。欧洲因为人口外迁缓解了压力，又得到财富和市场。</p>
+<p>同这场迁移相连的还有账本上的数字。非洲被运走的人口他估为八百万到一千万出头，多数用在热带种植场。1851到1960年间约六千一百万欧洲人移居海外。欧洲本土人口照样增长，殖民地的糖和利润流回去，又成为制造品的市场。</p>
+<p>可是从全部生命的角度看，账就难看了。印第安人仍在死于旧世界疾病，候鸽绝迹，原生草场被外来杂草占领。两块大陆相逢本该让生命更丰富，因为有人在中间，种类反而减少了。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">整本书围着一个问题转。如果把人首先当作会生病、要吃饭、要繁殖的生物，1492年以后的历史会变成什么样子。克罗斯比的回答是，许多被归给勇气、制度和信仰的结果，底下有一层生物条件。</p>
+<p>作者初版序里说得直接，要了解人，第一步必须先把他视为一个生物性的实体。这是在同当时的史学较劲。他受的训练里，历史几乎等于政治史，好人总会赢。60年代的民权运动和越战让他起疑，非洲人能抵抗几百年，印第安人为何垮得这样快。</p>
+<p>他的办法是回到最基本的事实，他在新序里写道“活就是活，死就是死”，不管经济学家和政客怎么说。顺着食物和疾病两条线去查，植物学、医学、人口学的零散发现便能拼到一起。</p>
+<p>这个办法听着朴素，做起来要跨很多门。他坦白自己在各个领域都是外行，仍认为需要有人把专家的发现合在一起。书当年找不到出版社，学术界反应冷淡，后来交换一词进了教科书。一个新问法比一批新档案走得更远。</p>
+<p>第一个时刻在美洲。战争史的主角是将领和兵器，他让天花进场，时间表立刻改变。阿兹特克的反攻停了，印加的继承断了。疫病不只杀人，还打掉决策层，摧毁对神明眷顾的信心。</p>
+<p>第二个时刻在草场。征服完成以后，改变仍在继续，推动者换成了猪牛羊和杂草。多数时候没有人下命令要毁掉原住民的田，牲口自己就走了进去。历史在这里由一大群无意识的行动者推着走。</p>
+<p>同一章又让读者看到另一面。马在西班牙人手里是征服工具，几代之后在黑脚人和阿劳坎人手里成了抵抗工具。一种生物进入新环境之后归谁所用，带它来的人决定不了。这使全书避开了欧洲单向碾压的简单图景。</p>
+<p>第三个时刻在旧世界。一个中国农民在山坡上种下玉米，一个爱尔兰佃户靠一小块地的马铃薯养活全家，他们同哥伦布的关系比同任何一位君王都深。交换的结果流向两边，时间拉到几百年。</p>
+<p>三段连起来，书的意思逐步加深。起初像是解释一场胜负，接着扩展成解释两块大陆的面貌，最后变成解释今天世界的人口。收尾时他又把尺度放到整个生命史，前面所有的收益都要放进这张更大的账里重看。</p>
+<p>不对称是贯穿其中的线索。疾病几乎单向西去，大型牲畜也几乎单向西去，粮食作物则两边都有厚礼。作者起初想用梅毒找一份对称的回礼，三十年后承认那是自己的偏执。承认不对称，才能解释为什么两边同样交换，结局差得这么远。</p>
+<p>常见的误读是把它当作疾病决定论。作者在三十周年新序里自己承认可能答得过于简单，单凭天花不能保证欧洲大胜；欧洲人口在黑死病后恢复了，美洲没能恢复，是因为病后紧跟着征服者。病打开缺口，人走进缺口。</p>
+<p>另一种误读是把它当成进步故事，毕竟世界吃得更饱了。结尾明确拒绝这一点，为了眼前方便，我们劫掠了未来。他承认粮食和人口的增长是真实好处，同时认为单一化让生命应对变化的余地变小。这两个判断并排放着，他没有调和。</p>
+<p>还有一层可以读出来的意思，这是一种读法。书里反复出现无意的后果，带种子的人顺便带来杂草和老鼠，带马的人后来被骑马的印第安人围住。人常常以为自己在搬运工具，实际上在启动一套停不下来的生物过程。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">挑三处最能看出这位作者本事的地方，一处靠细节，一处靠史料考辨，一处靠收束。</p>
+<h3 class="marker">荒岛上的两头猪</h3>
+<p>第三章写猪时，他插进一张短字条。接任拉普拉塔一带总督的人，发现前任留下话，某个岛上已放下公猪母猪一对，叮嘱后来者别杀光，“如果有很多只，请取走你需用的数目，但务必留下一些以供繁殖。”</p>
+<p>几句话里藏着整套做法。探险者每到一个无人岛就放下种畜，让它们自己生长，下一批船靠岸时就有肉吃。这样的补给链不需要仓库和运输队，时间替他们干活。百慕大遇难的英国人和巴巴多斯的早期移民，都靠前人放下的猪活命。</p>
+<p>猪在船上占地小，上岸什么都吃。书里举德索托为例，1539年带去佛罗里达十三头，他三年后死去时已有七百头。皮萨罗一支远征队更赶着两千多头进山。这些数字让一张小字条的分量显出来。</p>
+<p>作者对这位<span class="anchor">猪君</span>写得很带劲，特意说明它矫健结实，活像猎狗，和今天的肥猪两样。接着他写征服的队伍，贵族骑马走在前头，身后赶着一支四条腿的军需大队。读者忽然看见，征服的后勤是会自己繁殖的。</p>
+<p>接回全书的问题，这里能看清什么叫生物力量。一个总督留字条是政治行为，猪繁殖起来就脱离了任何人的控制。它吃掉当地的果菜和幼苗，原住民的处境跟着改变，而放猪的人早已走远。</p>
+<h3 class="marker">一棵消失的栗树</h3>
+<p>第四章考梅毒来源考到最难处，他忽然讲起树。美洲栗原是美东林地的头号大树，19世纪末亚洲的栗疫菌传来，几十年内这些树全部消失，因为亚洲栗与这种菌早已相安无事，美洲栗没有防备。</p>
+<p>然后他请读者想象，这场树病若早发生四百年，会怎样难以复原。他问道“谁能以任何肯定语气表示，某一截从地底挖出的残木，是450年、400年或仅仅350年之前的？”挖出来的残木认不准年代和树种，也认不准死于什么菌。</p>
+<p>这个比方一举两得。它让读者用熟悉的树理解处女地疫病，又说明为什么考古证据在这类问题上常常给不出定论。既然科学只能给暂时的答案，当时人的记载就值得认真对待。</p>
+<p>在此之前他已把两派证据各摆了一遍。哥伦布的航行记录没提梅毒，这对带回说不利；两位熟悉当事人的西班牙史家又言之凿凿，这对带回说有利。故纸堆和古坟堆分开看都不够，合起来才有分量。</p>
+<p>我喜欢这里的诚实。他明明倾向于一种假设，却先把反方的力量讲足，再承认自己的结论只是眼下最有希望的手段。三十年后他又自己说这一章老得最快。一个学者肯这样写，前面那些大判断读起来反而踏实。</p>
+<h3 class="marker">为了眼前方便，我们劫掠了未来</h3>
+<p>末章写完移民数字，作者换了视角。他说若看重所有生命形式，就要关心<span class="anchor">基因池</span>，也就是生命还能生出多少种后代的余地。大陆相遇按说会扩大这个池子，新来者进入处女地域，几百万年里能演化出新物种。</p>
+<p>可是人太快了。他估计四百年里人和所带动植物消灭的种类，可能多过一百万年进化淘汰掉的，而没有另一个一百万年让新种补上。候鸽没了就是没了，哥伦布以前安的列斯群岛长什么样，也没人记得。</p>
+<p>他举的例子并不只在美洲。火地岛原住民到1947年只剩一百多人，美洲栗树消失，欧洲葡萄园险些毁于美洲蚜虫。搬运是双向的，损失也是双向的。</p>
+<p>最后落在一句话上，“为了眼前方便，我们劫掠了未来。”全书大部分篇幅语气风趣，带着猪牛的趣闻和对西班牙绅士的调侃，到这里突然收紧。前面写过的每一次丰收，都在这句话下面多了一层意思。</p>
+<p>这本书初版在1972年，环境史还没有成形。把征服史的结尾写成对物种减少的忧虑，在当时很出格。今天读来熟悉，正说明这种看法后来被广泛接受了。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一本开路的书，框架至今耐用，细节有不少要按后来的研究更新。读的时候两件事分开看。</p>
+<p>框架的力量在于它一下子把几门学问接通。天花与王位继承、猪与田地、甘薯与清代人口，原本分在不同书架上。读过之后再看任何一段跨洲历史，都会多问一句吃什么、得什么病。篇幅又小，读起来并不费力。</p>
+<p>他的写法也值得学。大胆提假设，随手标明证据薄弱处。数字靠不住就说靠不住，相关不等于因果也讲在前面。三十周年新序一口气认了几个错，包括用词的傲慢和把梅毒抬得太高。</p>
+<p>不足之处是叙述偏向清单。第3章后半段牲畜、地名、年份一路排下去，不同地区的故事大同小异。好在每一节开头都有明确判断，记住判断再挑例子看就行。</p>
+<p>最该更新的是梅毒一章。2024年底巴尔凯拉等人在《自然》发表的研究，分析了美洲几例接触前后的古代密螺旋体基因组，认为目前能做基因组鉴定的各型螺旋体都指向美洲起源。这加强了他倾向的方向，至于欧洲那场暴发的具体路径，仍有可讨论处。</p>
+<p>另一处需要当心的是胜负解释。病菌说很有力，但一读快了，容易把原住民写成只会倒下的人群。书里其实写到瓜希罗人养牛、查科部落挡住殖民者上百年，这些例子说明结果取决于病、武力和社会应变的叠加。非洲人和非洲作物着墨很少，作者自己也承认。</p>
+<p>人口一章论证最薄。食物增加带来人口增长，这个思路在前工业社会大体说得通，可各地证据零碎，中国部分基本依靠何炳棣，欧洲以外多是推测。把它当有根据的假设读。</p>
+<p>末章的忧虑也该放在它的年代里看。写作时环境运动正起，他对基因池缩小的判断抓住了大方向，可是依据的主要是例子，对灭绝速度的估计带着很大的推测成分。方向值得重视，倍数不必当真。</p>
+<p>中文版读着顺畅，个别数字和图注要留神。例如中国1952至1953年玉米产量写成168.49亿吨，明显多了几个数量级；爱尔兰大饥荒灾民的图注标着1597年，年代对不上。引用具体数值前最好对原书。</p>
+<p>第1章和第6章提纲挈领，第2章与第3章最精彩，第5章信息密，第4章可以只读结论。适合对全球史、农业、公共卫生有兴趣的人；想看征服战争过程的读者，需要另找叙事史。</p>
+<p>读完可以做个小练习。看一眼今天的晚饭，把每样主料按原产地分成两半球，再想想辣椒和番茄进入你家乡菜才多少年。书里那场交换，就在桌上。</p>
+<p class="closing-quote">这场交换还在进行，它的账单也没有结清。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本稿依据郑明萱译中信版电子书通读整理，引号内文字出自该书；书中转引的总督书信、编年记事等均经由该书。</p><p>2. 人口、死亡率、产量等数字为作者引用的各家估计，作者自己多次说明精度有限。</p><p>3. 梅毒研究进展据巴尔凯拉等2024年12月在线发表于《自然》的论文摘要，其余评价为解读者判断。</p><p>4. 第二部分末段标明的读法属于解读者的归纳。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《哥伦布大交换》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%93%A5%E4%BC%A6%E5%B8%83%E5%A4%A7%E4%BA%A4%E6%8D%A2#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
