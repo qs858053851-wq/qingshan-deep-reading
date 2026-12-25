@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>观看之道 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E8%A7%82%E7%9C%8B%E4%B9%8B%E9%81%93#catalogue" title="把《观看之道》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">观看之道</div><p class="cover-sub">我们看一幅画时，眼睛里早已装着别人安排好的东西</p></div>
+<div class="cover-meta"><p><strong>著者</strong>约翰·伯格 著　戴行钺 译</p><p><strong>译本</strong>广西师范大学出版社</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">这本书一九七二年出版，从同名电视节目扩写而来，由伯格和另外四人合编。全书七篇，四篇图文并用，三篇只放图片。它问的是一个很简单的问题，我们看画、看女人、看广告时，到底在看什么。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　观看先于言语，也受知识和信仰左右。复制技术拆掉了名画的神圣外壳；裸像把女人变成给男人看的东西；油画把世界画成可占有的财物；广告接过油画的语言，向你出售一个被人羡慕的自己。</p></div>
+<div class="primer"><p><strong>读法</strong>　按顺序读。三篇只有图片的部分别跳过，边翻边问自己，这些图为什么被排在一起。</p></div>
+<table class="cast"><tr><td>概念</td><td>一句白话</td></tr><tr><td>观看方法</td><td>看什么、怎么看，早被知识、信仰和处境塑造</td></tr><tr><td>神秘化</td><td>用玄妙的说法把本来清楚的事盖住</td></tr><tr><td>裸体与裸像</td><td>裸体是做自己，裸像是摆给别人看</td></tr><tr><td>魅力</td><td>被人羡慕的那种快乐，广告卖的就是它</td></tr></table>
+<h3 class="marker">看见在说话之前</h3>
+<p>开篇第一句话是<span class="anchor">“观看先于言语。”</span>孩子先看，后认，再说话。可知道的和看到的总对不齐，傍晚我们明知是地球在转，看到的仍是太阳落山。看也是一种选择，注视什么，就把什么纳入自己能及的范围。</p>
+<p>每张画、每张照片都藏着制作者的一种看法。过去的影像本是我们进入历史的通道，一旦被说成高深莫测的艺术品，普通人就被挡在外面。伯格认为这对少数特权者有利，因为过去被神秘化，今天的秩序就容易显得天经地义。</p>
+<p>这就是他说的神秘化。原本清楚的事，被一层玄妙的话盖住。盖住的东西常常同谁有钱、谁受穷、谁说了算有关。</p>
+<h3 class="marker">复制技术改变了什么</h3>
+<p>他举荷兰画家哈尔斯的晚年为例。八十多岁的老画家靠救济过活，受托给救济院的男女管事画像。一本权威专著大谈构图和色彩的和谐，特意否认画里有批评。伯格说，一个领救济的穷人怎样看掌管救济的人，这才是画的戏剧所在。</p>
+<p>书里把画和那段评论并排放着，请读者自己比较。专家注意到笔触怎样生动，黑白对比怎样有力，连画中人的神态也被解释成人类处境的永恒表达。伯格并不说这些观察全错，他说它们把一场具体的对峙换成了没有时间的感慨。</p>
+<p>照相机出现后，透视法安排好的那个唯一观看中心被打破了，一幅画也可以同时出现在千家万户。画和谁排在一起、旁边写什么字、镜头截取哪一块，意思就跟着变。原作的价值转到了它是原作这件事上，转到了市场价格上。</p>
+<p>书里引苏联导演维尔托夫的话，让镜头自称是一只机械眼睛，可以同时到任何地方。绘画里观者站定一处向前看的那个固定位置从此松动，印象派和立体派的画法也同这个变化有关。</p>
+<p>伯格并不哀叹复制。他说形象不再被圈在教堂和宫殿里，本可以像语言一样归大家使用。孩子房间里那块钉满明信片、剪报和照片的木板，逻辑上比博物馆更该受重视。问题只在于谁在用这种新语言，为了什么。</p>
+<p>他同时提醒，现实里掌握复制手段的人多半用它维持老办法，拿艺术的光环给眼下的不平等添几分体面，再不然就用大众媒介说服人接受现状。技术开了门，走不走进去要看使用的人。</p>
+<p>他举国家美术馆藏的达·芬奇《岩间圣母》。目录文字忙着考证哪一幅是真迹。另一张达·芬奇的素描原本少有人知，一传出有人出高价要买，立刻被供进单独的房间，隔着防弹玻璃。人们对着它肃立，敬畏的对象很大一部分是那个价钱。</p>
+<p>所以他说复制时代里出现了一种虚假的虔诚。原作本来有它的分量，现在这分量却常借市场价格和庄严陈设来撑。他又指出，常去博物馆的人同受教育程度关系很大，多数人把那里看成同自己无关的圣地。</p>
+<h3 class="marker">被观看的女人</h3>
+<p>第二篇只有图片。第三篇提出全书最有名的判断，男人的风度在于他能对别人做什么，女人的风度在于别人可以怎样对待她。女人从小被教着打量自己，于是心里同时住着一个观察者和一个被观察的人，观察者是男性的目光。</p>
+<p>图里有时装、广告、油画裸像，也有劳动和衰老的女人。没有一个字解释，读者得自己找出它们的共同点和刺眼的差别。</p>
+<p>他沿着欧洲油画里的裸体画往下看。从亚当夏娃的故事起，裸露就同旁观者有关。苏珊娜沐浴时长老在偷看，画外的人也一起在看；画家让女人照镜子，再把这叫作虚荣。画中女人的身体常常朝着画外的男收藏者摆好，和她身边的情人倒没有多少关系。</p>
+<p>他还请读者比较两张脸，一张是安格尔《大宫女》里的模特儿，一张是色情杂志照片里的女郎。相隔一百多年，神情几乎一样，都在朝一个不认识的男观看者讨好。他提到欧洲传统里画女人通常不画体毛，认为这样做削弱了女人自己的欲望，好让观者独占。</p>
+<p>他区分裸体和裸像，并承认有少数例外，比如鲁本斯画裹着皮大衣的年轻妻子。画家把自己同她的经历画了进去，观者只能做局外人。到了马奈的《奥林匹亚》，画中女人开始带着轻蔑回看。可是广告和杂志照旧按老办法拍女人。</p>
+<p>这里的分别很清楚。脱光衣服的人仍是他自己，被当作裸像看的人则成了一件供观看的东西，连皮肤和头发也像另一种衣服。</p>
+<h3 class="marker">油画与财产</h3>
+<p>第四篇又是图片。第五篇说，油画最擅长画出质感，裘皮、丝绸、金属、大理石，让人觉得伸手可及。买一幅画，也等于把画里东西的样子买回家。他把一五○○到一九○○年划为传统油画时代，这正是商业资本上升的时代。</p>
+<p>他引人类学家列维－施特劳斯的话，说想替收藏者占有物件的欲望是西方艺术很特别的地方。他又画出一张十七世纪的收藏家画廊，墙上从地到顶挂满画，每一幅画里又是可以占有的东西。</p>
+<p>这一组多是宗教画、裸像、静物、肖像和自画像，为下一篇的论证先铺了底。放在一起翻看，能察觉同一种占有的目光怎样从一类题材走到另一类题材。</p>
+<p>霍尔拜因的《两大使》是他的主要例子。两人身边摆着航海仪器、地球仪和乐器，背后是开辟航路和殖民的时代。静物、家畜、庄园风景、神话场面，在他眼里各有一套为主人长脸的功用。</p>
+<p>他还指出，画里大多数成功的作品其实是平庸之作。市场要画，画家就照成规做，杰作被许多应付订单的画包围着，美术史却很少说清两者差在哪里。</p>
+<p>他承认有例外。伦勃朗二十四岁画自己和新娘，用的是炫耀好运的老套路；三十年后的自画像里只剩一个老人面对生死。杰作往往是画家同自己学来的传统搏斗的结果，传统事后又把它认作自己的代表。</p>
+<p>风景画是他自己承认最难套进论点的一类，因为天空没法占有。可是油画的重要革新又常从风景画开始，往实质感之外走。</p>
+<h3 class="marker">广告卖的是什么</h3>
+<p>第六篇仍是图片。末篇转向街头。广告不停告诉人，多买一点，生活就会改变。它卖的东西叫魅力，也就是被人羡慕。广告先让你对眼下的自己不满，再让你想象买了东西以后那个叫人眼红的自己。</p>
+<p>这一组把黑人、仆人、贫穷人家、名犬和贵族肖像排在一起，末尾接上沙龙里的裸女，像是在问谁被当作财产、谁在欣赏。</p>
+<p>它大量借用油画的姿势、道具和质感，彩色摄影接过了油画颜料的活。差别在时态，油画向主人展示他已经拥有的，广告向消费者许诺他还没有的。兑现与否并不要紧，它靠的是和人的白日梦接上。</p>
+<p>广告还爱引用名画。一幅油画放进广告，既暗示富贵，又暗示教养，买东西于是显得又享受又有品位。</p>
+<p>书里开出一张清单，安详的母亲、完美的女主人、当作性对象的女人、代表成功的美酒、提供新生活的大海，这些广告里常见的场景都能在油画里找到前身。</p>
+<p>伯格最后把这事归到政治。挑哪件东西，代替了有意义的政治选择。杂志上难民的照片紧挨着彩色广告，两个世界互不相干地并排放着。书的结尾只有一行，<span class="anchor">“让读者续下去……”</span></p>
+<p>他说广告把一切希望收拢起来，全部换算成购买力，除此以外的权利和需要都得往后排。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">全书绕着一件事打转。影像看上去只是摆在那里让人看，其实每一张都替观看的人安排好了位置。那个位置是给谁的，谁因此得益。</p>
+<p>第一篇从哈尔斯入手很有用意。专家的话句句有据，构图确实精彩。可一套术语说下来，穷画家和救济官员面对面这件事就不见了。伯格所说的神秘化并不靠晦涩的词，它是把原本清楚的事解释到看不清。</p>
+<p>这件事贯穿全书。专家的目录、油画的成规、广告的画面，手法各不相同，作用都是让人接受一个现成的位置，忘了自己还可以问。</p>
+<p>到了裸像，位置的问题变得很具体。画前面假定站着一个穿着衣服的男人，一切都为他摆放。更深的一层是被看的人把这个男人请进了心里，自己监督自己。权力到这一步已经不需要在场。伯格请读者做个实验，把一幅传统裸像里的女人换成男人，看看哪里不对劲。</p>
+<p>这个分析的分量在于它同时解释了两头。男人怎样看和女人怎样看自己，本是一套东西的两面。所以换掉一两张画改变不了什么，看的习惯已经长进了人身上。</p>
+<p>油画一章把位置换成了主人。画里的世界等着被收藏，他用一个比喻，油画很少像开向世界的窗，更像嵌在墙里的保险箱。广告一章再换一次，位置留给了还没买到东西的人。从收藏者到消费者，画面的语言没怎么变，变的是站在前面的人有没有那笔钱。</p>
+<p>油画里的神话和历史场面也一样。收藏者并不指望从画里得到新体验，他要看见自己的感情和身份换上一身古典衣服，显得更体面。画替他确认原来的自己，广告后来做的则是让他嫌弃原来的自己。</p>
+<p>三条线合起来，他想说观看有历史，也有归属。一个被割断了历史的阶级或民族，选择和行动的自由就小得多。所以他在第一篇末尾说，古代艺术已经成为政治问题。这里能看出本雅明的影响，他在书里也明说了。</p>
+<p>过去对他来说是行动时可以取用的经验。一旦过去只剩名作和天价，普通人便只能站着敬仰，没法拿它理解自己的处境。</p>
+<p>也要看清他没说什么。常有人把这本书读成艺术全是骗人的。他在书里一再留出例外，哈尔斯、鲁本斯的那幅画像、晚年的伦勃朗。他反对的是把例外当作整个传统的样子，从而让平庸而势利的那一大片跟着沾光。</p>
+<p>还有一层容易漏掉的意思。书的写法本身在示范，图和图并排、文字配上或撤掉，读者被迫自己下结论。最后那句请读者续下去，和开头说观看是一种选择正好接上。这是一种读法，他要交给读者的是一个追问的习惯，结论反倒在其次。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">挑三处细看。一张麦田画的翻页实验，一对地主夫妇，一个画中的骷髅。</p>
+<h3 class="marker">翻过这一页</h3>
+<p>书里放了一幅凡·高的麦田乌鸦，请读者看一会儿再翻页。下一页是同一幅画，下面多了一行字<span class="anchor">“这是凡·高的最后一幅画，是在他自杀之前创作的”</span>。伯格只说很难讲清文字怎样改变了图像，但它确实改变了。</p>
+<p>这个设计胜过长篇论证。第一次看时，你看到天、麦子和鸟。第二次看，乌鸦忽然像预兆，路像走不通。画一笔没动，是你的眼睛被一句话调过了。前面说复制让画的意义分裂增多，这里读者亲身经历了一次。</p>
+<p>今天我们看到的图几乎都带着标题和配文。这一页提醒人，先看图还是先读字，结果可能很不一样。</p>
+<p>短视频里的配乐和字幕干的是同一件事。同一段街景，配上轻快的曲子是生活气息，配上低沉的旁白就成了社会问题。伯格当年只有电视和印刷品可用，这个机制他已经看得很清楚。</p>
+<h3 class="marker">麦田里的地主</h3>
+<p>庚斯博罗画的安德鲁斯夫妇坐在自家田边。艺术史家爱谈画家对自然的热爱，有位教授还专门写文章反驳伯格，说这对夫妇也许正在哲学地欣赏未受破坏的自然。伯格回敬说他们当然可以一边欣赏，一边是神气的地主，而且拥有土地恰恰是这种欣赏的前提。</p>
+<p>画里妻子端坐在长椅上，丈夫倚枪站着，身后是整齐的麦田和连绵的树。两个人没有看风景，他们看着画外，像是在请人看看他们有些什么。</p>
+<p>接着他补了一句硬事实，当时偷一个土豆就可能当众挨鞭子。田园的宁静突然有了围栏。这段交锋好看在双方都摆在纸上，读者能自己回去看那两张脸和那把长椅，再决定信谁。</p>
+<h3 class="marker">斜着的骷髅</h3>
+<p>《两大使》下方有一团拉长的怪影，换个角度看是一颗头骨。满画的东西都画得可以触摸，只有它用了另一种画法。伯格的解释是，如果它画得和别的物件一样，就成了架子上又一件藏品，死亡的意思就没了。</p>
+<p>这个观察很锋利。最会画实物的技术，恰好最难画出实物之外的东西。他接着拿几幅忏悔的抹大拉作证，画里的女人仍是一个可以亲近的美人，看不出弃世。布莱克后来故意让人物没有重量，也是在挣脱这种画法。</p>
+<p>不过也可以反过来想。正因为其余一切画得太实，那团变形的影子才格外扎眼，观者被迫挪动脚步去辨认。一幅油画有办法打断自己的炫耀，这一点伯格承认得很吝啬。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这本书很薄，五十多年后仍有人拿它当看图的入门。它的力量和毛病都出在干脆上。</p>
+<p>被说服的地方主要是两章。关于女人被观看的分析，拿去看今天的自拍和短视频照样管用。广告一章也一样，先让人不满再卖一个被羡慕的自己，这个结构一点没过时，只是镜头从广告牌搬进了手机。</p>
+<p>另一个耐用之处是他对“例外”的处理。看任何一个行当，先看成千上万的普通产品长什么样，再看大师，往往比只盯着大师看得准。做内容的人尤其可以照此检查自己，有多少作品只是在照成规交货。</p>
+<p>存疑的是油画一章。四百年被归到财产这一个解释下面，例外只好交给天才的搏斗。伯格自己承认考察简略粗糙。评论家彼得·富勒在一九八○年写小册子反驳，认为这种看法有反艺术倾向，也质疑它说不清原作与复制品的差别。后来不少人把艺术一概当成意识形态，不全是这本书的账，但它开了这个方便。</p>
+<p>裸像那部分说非欧洲传统里没有这种呆板的裸像，话说得太满，几张图撑不住。性别分析只设想了男看女的一种情形，书里提到同性欲望也只是一笔带过。</p>
+<p>中译本个别句子生硬，三篇纯图像部分因印制尺寸小，细节不易看清，读时手边能查到原画最好。适合常看展览却总觉得插不上话的人，也适合做内容、做广告的人。想要系统艺术史的人另找书。</p>
+<p>它给的一个用法很实在。下次看到一张让你心动的图，先问它假定是谁在看，再问它想让看的人对自己不满意什么。</p>
+<p>还可以照书里的法子自己动手，给同一张照片换两句说明，看它变成两件什么样的事。做过一次，对标题和配文就会多一分戒心。</p>
+<p class="closing-quote">学会问这幅图是摆给谁看的，看东西就不一样了。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据广西师范大学出版社中译本通读写成，引文与该译本一致；书中图片未逐一查看原作。</p><p>2. 对第四部分提到的彼得·富勒观点，依据公开的书评与研究文章摘要，未读《看伯格》原书。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《观看之道》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E8%A7%82%E7%9C%8B%E4%B9%8B%E9%81%93#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
