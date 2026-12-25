@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>高频交易员 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E9%AB%98%E9%A2%91%E4%BA%A4%E6%98%93%E5%91%98#catalogue" title="把《高频交易员》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">高频交易员</div><p class="cover-sub">一群人发现股市被抢跑，然后自己开了一家交易所</p></div>
+<div class="cover-meta"><p><strong>著者</strong>迈克尔·刘易斯 著　王飞 王宇西 陈婧 译</p><p><strong>译本</strong>中信出版社，ISBN 9787508650241（英文原版2014年）</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">主线是一个加拿大交易员发现屏幕上的股票一按就消失，他花几年弄清是谁在抢跑、靠什么抢跑，最后辞掉高薪，开了一家专门让抢跑失效的交易所。旁边并行着一个高盛程序员被捕的案子。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　美国股市搬进机房后，快几毫秒的人能先看到你的订单再抢先成交。胜山带着一小队人查清手法，造出减速三百五十微秒的交易所IEX，逼华尔街表态。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合做交易、想弄懂订单去了哪里的人；先读第一、二章进入故事，第六章看交易所怎么设计。</p></div>
+<table class="cast"><tr><td>人物</td><td>身份</td></tr><tr><td>布拉德·胜山</td><td>加拿大皇家银行纽约股票交易员，后来创办IEX</td></tr><tr><td>罗南·瑞安</td><td>爱尔兰移民，替高频公司装机器和光纤的电信人</td></tr><tr><td>罗布·帕克</td><td>胜山的技术搭档</td></tr><tr><td>约翰·施瓦尔</td><td>产品经理，爱查来龙去脉</td></tr><tr><td>谢尔盖·阿列尼科夫</td><td>高盛的俄裔程序员，因代码被捕</td></tr></table>
+<h3 class="marker">一条打穿大山的光缆</h3>
+<p>书从2009年一项秘密工程讲起。两千多名工人在美国东部挖沟凿山，只被告知要铺光纤，而且越直越好。出钱和策划的人是丹·斯皮维，他做过股票经纪，发现芝加哥和新泽西之间的现有线路绕了远路。</p>
+<p>斯皮维在芝加哥做过期权做市，知道那里的期货价格一动，新泽西的股票要过一小会儿才跟上。谁先知道，谁就能低买高卖。他摊开地图，沿小路、土路、停车场和玉米地重新画了一条线。</p>
+<p>施工队分成两百多个小组，各管一段，没人知道全局。遇到不肯让地的工厂和超市，工程一度停摆。包工头抱怨转个弯都要挨骂，因为那会多花一百纳秒。</p>
+<p>最快的旧线路传一个来回要14.65毫秒，理论上可以只要12毫秒。新线全长827英里，为了少绕几步硬穿阿勒格尼山脉，最后做到13毫秒。</p>
+<p>卖价是每月30万美元，签五年付现约1060万美元，计划卖给200家。华尔街的客户起初不信，信了以后很讨厌他们，又不得不买，因为怕对手买到。</p>
+<p>一位高频公司经理说想把推销的人赶出去，最后还是买了。合同规定租用者不能转给别人用，因为用的人越少，这条线越值钱。有的大银行嫌条款难看，高盛二话不说就签了。</p>
+<p>开篇没有解释为什么几毫秒值这么多钱。刘易斯把答案留给后面的人一步步找。他只给出一个判断，人们在屏幕上看到的股市已经是幻象。</p>
+<h3 class="marker">按下回车键，股票没了</h3>
+<p>胜山在加拿大皇家银行纽约分部管股票交易，这家银行在华尔街默默无闻，内部有条不招浑蛋的规矩。2006年底银行收购一家美国电子交易公司，他的电脑从此不好使了。</p>
+<p>胜山是日裔加拿大人，做事温和，想的是让团队过得好。他管人的办法是让下属相信跟着他有前途。他本来觉得可以在华尔街赚钱而不改变自己，这个信念先被收购来的那帮美国同事搅乱，再被股市本身搅乱。</p>
+<p>屏幕上明明挂着一万股，按下买入键，卖单就消失，价格跟着跳高。一笔五百万股的单子让他赔了大钱。技术部门一批批来看，说他操作不当，说他数据慢。</p>
+<p>作为做市商，他的工作是先把客户的大单接下来，再慢慢卖给市场。屏幕信不过，风险就无法定价，他渐渐不敢接单。与此同时交易所从两家变成十几家，有的付钱请你吃单，有的付钱请你挂单，收费表常常改。</p>
+<p>胜山当着开发人员演示，数到五才按键，数的时候市场纹丝不动，一按全没了。他回头说，<span class="anchor">你们看到没，我就是大事件，我就是消息啊！</span></p>
+<p>他接管电子交易部，找回技术搭档罗布·帕克。银行让他们用真钱做实验，每天最多亏一万美元。单发给一家交易所，屏幕是真的；同时发给越多家，买到的越少，只有一家叫巴茨的总能成交。</p>
+<p>帕克在洗澡时想到，订单到各家交易所的时间有先后。他们故意拖慢先到的那几路，让订单同时抵达，屏幕一下全绿了。原来有人在最先收到订单的地方看见买家，抢到别处先买，再加价卖回来。</p>
+<p>信号到最近的交易所约2毫秒，到最远的约4毫秒，都比眨一次眼短得多。柱状图上长短不一的几根线一直摆在那里，只是没人想到它们的差别正是别人的利润来源。</p>
+<p>胜山没有拿这个发现自己赚钱，决定讲给别人听。程序取名托尔。托尔起初并不稳定，需要一个懂线路的人。</p>
+<h3 class="marker">懂线路的爱尔兰人</h3>
+<p>瑞安16岁从爱尔兰来美国，一直想进华尔街，只能干电信。他替交易公司缩短线路、把服务器搬进交易所隔壁，一家堪萨斯的公司延迟从43毫秒降到3.8毫秒。</p>
+<p>他的第一份像样工作是在电信公司送寻呼机，后来一路做到销售明星。交易员对他讲的光纤和服务器一窍不通，只是不停喊要更快。2007年他赚了48.6万美元，仍觉得人生没有意思。</p>
+<p>他见过客户争机房里的位置，见过用金属网罩住服务器指示灯，见过沿用玩具店旧机柜标签来掩人耳目。他自己说像在给逃犯开车，却不知道他们抢的是什么。</p>
+<p>胜山懂交易，不懂线路，瑞安正相反。两人一对账，全局拼出来了。高频公司在各家交易所挂一百股的小单当探针，探到大买家就抢在前面。订单先到哪家、再到哪家，还会暴露是哪个经纪商在下单。</p>
+<p>瑞安后来加入皇家银行，年薪从几十万降到12.5万美元，只为在交易大厅里有一张桌子。他不知道买盘卖盘是什么，胜山一样样教他，他教胜山信号怎样穿过新泽西。他们铺了自家的光纤，托尔才稳定下来。</p>
+<p>他们走访了大约五百个专业投资者，连管着几十亿美元的对冲基金都不知情。2010年5月股市几分钟内暴跌又弹回，监管报告归因于一笔期货大单，投资者不买账，反而更想听他们讲。</p>
+<p>一位对冲基金经理在听完后做了个小测试。他只在网上账户里输入代码和数量，还没按执行，专业终端上的价格就跳了，成交单显示订单送给了一家大型高频公司。他想不通自己的券商为什么这样做。</p>
+<h3 class="marker">暗池、规则和一个偏执的人</h3>
+<p>约翰·施瓦尔从另一头挖。他查到2007年施行的全国市场系统规则要求经纪商按全国最优价格成交，可汇总全国报价的官方数据流很慢。有钱的人自己算一份更快的，于是看得到别人还看不到的价格。</p>
+<p>施瓦尔原在美银证券，经历过911，也经历过收购后的裁员和奖金风波，对雇主已不再信任。他替银行做过订单路由程序，知道所谓智能路由常常正好把客户送进别人布好的位置。</p>
+<p>他一夜搜索抢先交易的历史，追到十九世纪末，结论是每一轮规则都在为上一轮漏洞打补丁。他又用职场社交网站把各家暗池背后的工程师串成关系图。</p>
+<p>暗池是银行自己开的不公开交易场。一位基金经理里奇·盖茨做实验，在暗池里挂买单，再到公开市场挂更低的卖单，本该成交的价格被第三方吃掉了差价。</p>
+<p>他做了几百次，起初只有高盛的暗池过半次数出问题，半年后高盛不再如此，别家照旧。他向监管部门和报纸反映，几乎没有回声。</p>
+<h3 class="marker">高盛的代码</h3>
+<p>另一条线是阿列尼科夫。他1990年离开苏联，2007年进高盛，任务是让高盛的交易系统快起来。系统里堆着约6000万行旧代码，他修修补补，并不清楚交易员拿这速度做什么。</p>
+<p>猎头用高薪把他从电信公司请来。高盛面试他用了两整天，问质数，问蜘蛛怎么沿着墙走到苍蝇那里。他进门后发现一半以上的程序员是俄国人。他把分散在各交易所的小机器建起来，实际上替高盛搭了一套高频系统。</p>
+<p>2009年他跳槽到一家新公司，离职前把一批代码发到网上的代码仓库，里面主要是他想留存的开源代码，也混着高盛的文件，然后照习惯删了命令记录。</p>
+<p>高盛报案后四十八小时内，联邦调查局在机场抓了他。办案探员自己承认主要听信高盛的说法。2010年底开庭，陪审员多数只有高中学历，他被判八年。</p>
+<p>胜山一伙看得心里发紧。高盛对这些代码如此敏感，说明华尔街大银行已经明白速度和客户订单值多少钱。</p>
+<p>辞职时他们什么也带不走，托尔属于银行。胜山手里只有一点对市场的认识和投资者的信任，以及几个愿意降薪的同事。瑞安圣诞节回爱尔兰问父亲该不该冒险，父亲听到他的年薪差点从椅子上摔下来，随后劝他去。</p>
+<h3 class="marker">自己开一家交易所</h3>
+<p>2012年1月胜山辞职，放下两百多万美元年薪。瑞安、帕克、施瓦尔跟着走。华尔街银行想投钱，他一概不收，怕交易所失去独立。</p>
+<p>投资者不信有人只为公平，他改口说长期能赚大钱，对方反倒信了。一位基金总裁问他，为什么只做中转站，不直接开交易所。这一问定了方向。</p>
+<p>团队招来一批解谜比赛高手，逐个拆解一百多种订单类型，发现多数是为了让高频公司不成交、先探路、拿回扣。掠食手法归为三种，电子抢跑、回扣套利、慢市场套利。</p>
+<p>他们还招来做过纳斯达克的唐·博勒曼和负责运行系统的佐兰·佩尔科夫。佩尔科夫曾在纳斯达克让市场停摆22秒，对故障比谁都敏感。他认为复杂系统出事不能只找一个人顶罪，为这话同胜山吵过。</p>
+<p>新交易所叫IEX。订单进场前要绕过一大圈盘起来的光纤，产生350微秒延迟。不卖靠近机器的位置，不给回扣，买卖双方同样每股收0.09美分，只留三种订单，能直接交易的机构不得持股。</p>
+<h3 class="marker">开业和那个下午</h3>
+<p>2013年10月25日开市，第一天成交约57万股。他们很快发现许多大银行不按客户要求把单子送来，送来的多是一百股小单，探到卖家后反而走开。</p>
+<p>一位从军队来的年轻人布莱克本把订单流画成图，这些行为一下显出来了。银行这样做，是想让成交留在自家暗池，顺便把IEX的数据弄难看。</p>
+<p>胜山发现，每当IEX有一笔成交，别的市场常常同时出现数量几乎一样的另一笔。高频公司坐在买卖双方中间赚一分钱差价，原因是银行没把单子送到能直接碰上的地方。团队把它叫作暗池套利。</p>
+<p>12月19日下午，高盛第一次送来大批认真的订单，几分钟内成交量冲上几千万股，办公室里的人全站起来喊。高盛两位新负责人判断，这个市场再这样复杂下去会出大事。</p>
+<p>开业头几周他们靠的是皇家银行和几家小机构。胜山向十六位大投资者汇报时，有人追问哪些银行在捣鬼，他受保密协议约束不能点名，只能说接触的94家里有10家做得好。</p>
+<p>末章写他请业内人士在餐馆里重审阿列尼科夫。众人认定他拿走的东西对新系统几乎无用，困惑的反倒是高盛为什么要报警。后记里，一条更快的微波塔链已经架在光缆沿线的山上。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">刘易斯要说的是，一个本该撮合买卖的市场，怎样被改造成向投资者收过路费的机器，而且复杂到受害的人看不见。</p>
+<p>第一层问题是看不见。胜山亏了两年钱，以为是自己或本行系统的毛病。大基金经理管着巨资，也不知道按下按钮后订单走了哪条路。损失分摊在每一股的几分钱里，没有一笔大到让人报警。</p>
+<p>看不见还有另一层。交易所的记录以秒为单位，市场的动作以微秒计算。监管报告写闪跌，读到的是分钟和秒。连发生过什么都记不下来，追责就无从谈起。</p>
+<p>书里算过一笔账。按胜山测出的比例，单笔看不到千分之一，放到全美每天的成交额上，相当于一天收走上亿美元。钱的来处是养老金和共同基金背后的普通人。</p>
+<p>第二层问题是激励。交易所靠出售靠近机器的位置和数据赚钱，券商靠卖订单流和回扣赚钱，银行靠暗池赚钱。书里写纳斯达克的利润大半来自高频公司。每一环都只做对自己划算的事，合起来损害了本该服务的人。</p>
+<p>券商本应替客户找最好的价格，却把订单先送进自家暗池，再送到回扣最多的地方。客户拿到的报告看不出订单去了哪里。刘易斯反复让人物问同一句话，这种做法对谁有好处。</p>
+<p>第三层问题是规则。全国市场系统规则的初衷是保护投资者拿到最优价格，结果逼经纪商按固定顺序跑各家交易所，给抢跑者画好了路线图。施瓦尔追完历史后认定，监管补丁总在制造下一个缝隙。</p>
+<p>刘易斯由此挑战一个常见辩护，即高频交易带来流动性、压窄价差。胜山的回答是，做市要承担风险，而这些公司收盘不留仓位，往往在你想成交时消失。成交量多不等于市场厚。</p>
+<p>他借一家虚构的剥头皮公司讲清这一点。假设法律规定每笔买卖都让它先知道，它先买下再加价卖你，成交量立刻翻倍，市场却没有得到任何好处。这是一个思想实验，用来拆解交易量崇拜。</p>
+<p>第四层意思关于技术。电脑本可以让买卖双方直接见面，省掉中间人。现实是中间环节更多了，只是从大喊大叫的场内经纪换成了机房里的代码。速度本身无罪，问题出在谁能把速度换成钱。</p>
+<p>所以IEX的设计思路很克制。帕克说得明白，总有人先知道消息，能做的是堵住他们把先知道变成钱的路。书里写团队的目标，要设法<span class="anchor">消除它们杀戮的机会</span>。</p>
+<p>这条路的好处是不依赖别人变好，也不必等监管改规则。它用同样的光纤、同样的物理定律，把快的人和慢的人拉回同一个起跑位置。高频公司仍然欢迎进场，留下多少量，就说明它们有多少有用的部分。</p>
+<p>这句话里藏着书的立场。博勒曼说草原上的鬣狗和秃鹰算不上坏蛋，是环境给了机会。胜山后来也说不那么恨高频交易员了，让投资者失望的是系统。要改的是场地，靠骂人没有用。</p>
+<p>第五层意思关于人。书里的反叛者大多是局外人，日裔加拿大人、爱尔兰移民、俄裔程序员、军队里回来的画图员。他们没有受过华尔街默认规矩的训练，才会追问那些看似幼稚的问题。</p>
+<p>另一面是装聋作哑。胜山看到工程师在网上坦然写着为暗池和高频公司干活，觉得他们并不知道代码的后果。高盛有意不让程序员懂业务。分工切得越细，越没有人需要为整体负责。这是一种读法，依据是书里几处对照。</p>
+<p>阿列尼科夫的故事放在这里，是同一个问题的反面。系统对抢跑几乎无动于衷，对一个程序员带走代码反应极快。法庭、探员和陪审团都看不懂，只能听机构的解释。不透明同时保护了强者。</p>
+<p>最后是信任。IEX能活下来，靠的是投资者相信胜山这个人，以及公开的规则和开着的监控。书里认为，一个市场要让人放心，参与者得能查到自己的订单到过哪里。</p>
+<p>胜山把这个想法叫作装摄像头。开没开是次要的，只要经纪商知道客户可能回头查，行为就会收敛。这比指望每个中间人忽然变得高尚可靠得多，也解释了他为什么坚持公开交易规则。</p>
+<p>书里还有一层没有明说的判断，改变往往要靠内部人。高盛两位负责人肯把单子送来，既因为道理，也因为他们知道自家的速度比不过别人。利益和公义恰好站到一边时，事情才推得动。</p>
+<p>书名指向高频交易员，读完会发现批评的重心在银行、交易所和券商。高频公司只是把别人卖给它的机会用到了极致。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处最值得细看，一处是发现抢跑的实验，一处是程序员发出代码的那几秒，一处是团队在白板前的争吵。</p>
+<h3 class="marker">故意慢下来</h3>
+<p>所有人都告诉胜山的团队，问题出在不够快。他们花大钱买来的美国公司天天讲速度。帕克偏偏反过来想，如果几路订单到达的时间一样长呢。</p>
+<p>程序员张光源写了延时程序，让近处的订单多等一会儿。测试那天按下回车，屏幕显示全部成交。帕克冲去找胜山，胜山停了一下，问接下来要做什么。帕克说他想了大约六秒，然后决定要让别人知道。</p>
+<p>这一段好看在证据的样子。一个假设提出来，有明确的对错标准，绿色就是对，褐色和红色就是错。前面两年的解释都没法检验，这一次一按就知道。</p>
+<p>刘易斯先让读者跟着胜山一起困惑很久，技术部门的解释一个接一个落空，再给出这几行简单的结果。读者的松一口气和人物的同步，这是他讲故事的本事。</p>
+<p>它还写出胜山的性格。同一个发现，可以拿去做一台抢别人的机器，银行里确实有人想这么干。刘易斯没有多做赞美，只让帕克说了一句“我们所剩下的底牌就只有诚信了”。</p>
+<p>这个场景也是后面一切的种子。IEX的350微秒，原理和那个小程序相同，都是让抢先失去用处。从软件里的等待，变成一圈看得见、摸得着的光纤。</p>
+<h3 class="marker">八秒钟</h3>
+<p>阿列尼科夫在高盛的最后一个月，四次把手头的代码发给自己。他打开浏览器搜免费的代码存放网站，点第一个结果，前后花了八秒。然后删掉命令记录，因为里面会露出密码。</p>
+<p>问他当时什么感觉，他说，<span class="anchor">就像超速行驶一样</span>。他知道公司会不高兴，没想到会坐牢。</p>
+<p>刘易斯在这里写得很细。阿列尼科夫抱怨高盛从网上拿开源软件用，改完从不交回去；上司严肃地告诉他，服务器上的东西都归公司。同一段代码，在他眼里是公共品，在高盛眼里是财产。</p>
+<p>猎头和程序员之间还有一层错位。阿列尼科夫被认为是高盛最好的程序员之一，他自己并不知道。他关心代码写得是否漂亮，不关心钱从左口袋进右口袋，正因如此，他很难向别人解释自己值多少。</p>
+<p>随后是审讯室。探员不懂源代码，让他改认罪书里的术语错误，他耐心改了。那份改过的文件后来被检方当作他措辞精明的证据。一个只关心说得准确的人，因为准确而显得可疑。</p>
+<p>这条线让全书多了一层寒意。前面几章的受害者只是亏钱，这里有人丢了家庭和自由。阿列尼科夫本人却异常平静，说牢里的日子让他不再惊慌。</p>
+<p>重审那一章给了它另一个角度。几位业内人士边吃边问，他本可以拿走量化团队的算法，为什么不拿。他说技术比那些更吸引他，赚钱的部分只是一场大赌博。在座的人反而信了。</p>
+<h3 class="marker">要不要装一个摄像头</h3>
+<p>开业前几个月，团队在世贸中心办公室的白板前吵起来。难题是投资者要求券商把单送到IEX，券商是否照办，客户无从知道，而保密协议不许IEX替他核对。</p>
+<p>胜山想装一个机制，让投资者能实时查到订单去向。他打比方，这像办公室里的<span class="anchor">监控摄像头</span>，开没开不要紧，摆在那里人的行为就会变。</p>
+<p>博勒曼反对。他说这是给经纪商请保姆，带侮辱性，大银行联合起来抵制，交易所就完了。施瓦尔倾向暗中监督。瑞安主张正面对决。帕克和特鲁多多半沉默。</p>
+<p>胜山最后承认自己没什么把握，又问会不会像那条市场规则一样，想消除什么就制造出什么。这种犹豫很少见于创业故事。办公室里还响着一部没人认领的手机。</p>
+<p>博勒曼说有光就会有影子。胜山担心喝醉的保姆比没有保姆更糟。这场争论没有当场赢家，只是把一个道理摆清楚，监督工具本身也要能被信任。</p>
+<p>开业后的事实证明他的担心有道理，银行的确在客户背后做手脚。能对付他们的正是看得见的记录。刘易斯借这场争吵写出，诚实需要可以被查验的结构撑着。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一本讲得极好的书，对机制的揭示扎实，对善恶的划分偏快。</p>
+<p>最有说服力的是实验部分。订单分几路、到达有先后、同时抵达就能成交，逻辑清楚，可以重复。回扣和订单流让券商的利益偏离客户，这一点也不需要多少技术知识就能看懂。</p>
+<p>要打折的是规模判断。书里说股市被操纵，反对者指出散户的交易成本处在很低的水平，价差比人工时代窄得多。书里自己也记着从十六分之一到百分之一的变化。被抢跑的主要是大单，受损多少仍有争论。</p>
+<p>书里的十亿、上亿美元多是胜山团队的估算。他们加总十五天的数据推出全年暗池套利约十亿美元，方法和样本读者无从复核。把它当量级线索可以，当定论不行。</p>
+<p>视角也偏。高频公司几乎没有自己开口，银行多以匿名或反面出现。胜山一方既是受访者又是交易所经营者，他们的数据和动机需要读者分开看。刘易斯写英雄一向很热，这次也不例外。</p>
+<p>IEX后来的路给了部分回答。美国证交会在2016年6月批准它成为正式交易所，过程中受到老交易所的强烈反对。也有研究者认为减速带改变不了高频技术继续扩张的大势。</p>
+<p>对做交易的人，有一个具体可用的提醒。下单后滑点总朝不利方向走，先查经纪商把单送到哪里、用什么路由、有没有收回扣，再怀疑自己的判断。大单用限价，分批时别让节奏太规律。</p>
+<p>第二个提醒是别把速度当成优势的全部。散户和多数机构不可能比机房里的机器快，能控制的是交易频率、下单方式和持仓周期。把决策放在更长的时间尺度上，几毫秒的过路费占比就很小。</p>
+<p>这本书的场景是2014年以前的美股机构市场。中国股市的规则和结构很不一样，不能直接套用。可借鉴的是追问方法，一项服务免费时，问一句谁在为它付钱。</p>
+<p>中译本读起来顺，数字和单位有几处明显错误，例如把机构管理的资金和市场日成交额写得小到不可能。遇到金额请存疑。前面的序言为高频交易做了辩护，适合读完正文再看。</p>
+<p>最值得读第二、三、六章。第一章的光缆是漂亮的开场。阿列尼科夫两章可以单独读，像一篇法庭调查。想要系统学习市场微观结构的人，需要另找教材。</p>
+<p>读完记住一个画面就够了，一个人数到五才按键，市场在他按下之前一动不动。好的疑问常常从这样一个可以反复验证的怪现象开始。</p>
+<p class="closing-quote">速度的比赛没有停，只是有人在终点前放了一圈光纤。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 书中情节、数字和引语依据中信出版社中译本的电子文本，个别数字疑为翻译误差，已尽量避开。</p><p>2. 2016年IEX获批以及对本书的批评来自公开网络资料，非书中内容。</p><p>3. 第二、四部分的归纳、评价和交易建议是解读者的判断。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《高频交易员》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E9%AB%98%E9%A2%91%E4%BA%A4%E6%98%93%E5%91%98#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
