@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>隐秩序 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E9%9A%90%E7%A7%A9%E5%BA%8F#catalogue" title="把《隐秩序》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">隐秩序</div><p class="cover-sub">适应性造就复杂性。遗传算法的创始人想找出城市、免疫系统、生态系统背后共同的道理。</p></div>
+<div class="cover-meta"><p><strong>著者</strong>约翰·H·霍兰 著　周晓牧 韩晖 译</p><p><strong>译本</strong>上海科技教育出版社2000年版（哲人石丛书），陈禹、方美琪校，ISBN 7-5428-2365-5</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">全书从一个问题出发，城市、免疫系统、大脑和雨林都没有总指挥，为什么能长期协调运转。霍兰先归纳出七个基本点，再给适应中的个体建模，然后造了一个叫回声的计算机世界，最后承认通向一般理论还有很长的路。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　许多会学习的个体按各自的规则打交道，整体会长出谁也没设计的秩序。霍兰用七个基本点描述它，用竞价分配功劳、用重组旧零件产生新规则，再用回声模型模拟，并坦言理论还没建成。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合对经济、生态、组织或交易里自发秩序感兴趣的人；第一次读先看第一章和第二章，第三章可略读。</p></div>
+<table class="cast"><tr><td>概念</td><td>一句白话</td></tr><tr><td>复杂适应系统（CAS）</td><td>由大量会随经验调整行为的个体组成的系统</td></tr><tr><td>主体</td><td>系统里能行动的单位，可以是细胞、生物、公司</td></tr><tr><td>标识</td><td>让个体认出彼此、有选择地打交道的记号</td></tr><tr><td>内部模型</td><td>个体头脑或身体里用来预料后果的结构</td></tr><tr><td>积木</td><td>反复拿来组合的旧零件</td></tr><tr><td>回声模型</td><td>霍兰设计的一类模拟程序，让个体靠抢资源繁殖后代</td></tr></table>
+<h3 class="marker">没有总指挥的城市</h3>
+<p>书从纽约一个普通的日子讲起。小姑娘彼得逊走进熟悉的商店，拿起一罐腌鲱鱼，她很有把握货就在那里。全城每天消耗无数食品，没有中央计划委员会安排，库存也撑不过一两个星期，货架却年复一年不空。</p>
+<p>霍兰给出的比喻是水里的波。他说，<span class="anchor">正如急流中一块礁石前的驻波</span>，城市是一种动态模式。水一直在换，波的形状留着；人、楼、公司一直在换，纽约留着。有人会说这是亚当·斯密那只看不见的手，霍兰追问，它究竟怎样做到。</p>
+<p>他把免疫系统、中枢神经系统、生态系统和经济放在一起看。热带雨林土壤贫瘠，物种却极其丰富；人体的抗体总在更换，每个人的免疫特征却稳定到可以用来区分身份。圣菲研究所把这一类系统叫作复杂适应系统，下文简称CAS。</p>
+<p>他想找的是支配它们的一般原理。这样的原理有实际用处，因为很多系统里藏着“杠杆支点”，小小的投入能带来巨大而可预期的变化。他举的例子是疫苗，一点点抗原就能教会免疫系统，省去一次付出代价的生病。</p>
+<p>序言交代了写作缘由。1993年秋，圣菲研究所和出版社请他为纪念数学家乌拉姆的系列讲座开头，书就由演讲整理而成，面向普通读者。他在序里把自己的做法称为一门未成熟学科的一种观点，无意综述别人的工作。</p>
+<h3 class="marker">七个基本点</h3>
+<p>第一章列出四个特性和三个机制。特性是聚集、非线性、流和多样性，机制是标识、内部模型和积木。聚集指两件事，一是建模时把相似的东西归成一类，二是简单个体聚在一起长出高级行为。单只蚂蚁很刻板，整个蚁巢却能在恶劣环境里活很久。</p>
+<p>标识相当于旗帜和商标。霍兰请读者想象台球桌上一群白球，运动起来分不出谁是谁；给其中一个画上彩条，就能一直盯住它。有了记号，个体可以挑对象打交道，合作和分工才有立足处，更高一层的组织也才能形成。</p>
+<p>非线性的意思是整体算不成各部分之和。他用彩球做了一道小算术，两种带条纹的球总数同样是一半，只是红黄比例对调，一个时间步后粘成的化合球比例却一个是0.105，一个是0.045。把两类球合并成一类来算，答案就错了。</p>
+<p>流讲的是资源在网络里走。一笔盖房款层层转手，若每一手花掉五分之四，总效果约是原来的五倍，这叫乘数效应。资源还会绕圈使用，同样一千单位矿石，钢材回收四分之三，造出的汽车从五百增到八百。雨林的富饶正来自这种反复利用。</p>
+<p>多样性来自生态位。拿走一种个体，系统会长出另一种来补位，古代的鱼龙和今天的海豚毫无亲缘，外形习性却很像。每一次适应又开出新的位置，北美的副王蛱蝶没有苦味，靠模仿有苦味的黑脉金斑蝶得到了自由。</p>
+<p>内部模型是预知的能力。细菌朝糖浓的方向游，算一种写在身体里的隐含预测；棋手走子前在脑中推演，是明显的前瞻。积木解决的是另一个难题，世界总在出新情况，经验怎么够用。办法是把事情拆成见过的零件。</p>
+<p>一个人也许从没开过萨博车，更没在高速路上开着它爆过胎，可他知道爆胎怎么办，也知道高速路怎么走，拼起来就能应付。人脸也一样，十个部位各备十种样式，一百块积木能拼出一百亿张脸。</p>
+<h3 class="marker">给适应中的个体画像</h3>
+<p>第二章要回答，抗体、神经元和公司相差这么远，能否用一套语言描述。霍兰的办法是规则。个体用探测器接收环境信号，用如果出现某条件就做某动作的规则处理，再用效应器行动。信号写成一串0和1，条件里的井号表示这一位无所谓。</p>
+<p>许多规则可以同时启动，像一间挂着大公告板的办公室，各岗位看板干活，又往板上贴新条子。这样个体不必为每种情况备一条专门规则。爆胎时，关于减速、靠边、换胎的几条规则一起上场。</p>
+<p>规则之间允许打架。霍兰说规则可以看作“正在进行检验和确证的假设”，一个失败了，旁边的对手等着顶上。每条规则带一个强度，记录它过去有多管用。</p>
+<p>功劳怎么分是难点。跳棋里最后那步三级跳立了功，可创造这个局面的是几步之前的走法。他设计了<span class="anchor">传递水桶算法</span>，让规则像商人一样买卖消息。规则出价竞争发言权，赢了要付钱给为它铺路的上家，自己再从下家收钱。</p>
+<p>最后一环从环境拿到好处，钱就沿链条往回流。骗人的上家把下家引上场却没带来回报，下家付了钱收不回，变弱，出价降低，骗子也跟着贬值。好的铺垫就这样慢慢显出价值。</p>
+<p>青蛙的例子说明模型怎样长出层次。一条粗规则是看见移动的东西就逃，一条细规则是小东西在附近就扑上去。细规则信息用得多，出价高，苍蝇来时压过粗规则。两条看似矛盾，实则互相成全，例外替缺省规则挡掉了错误。</p>
+<p>霍兰还算了一笔账说明这种层次为何会自然出现。一百个探测器里只看一个的条件不过两百种，很快就能全部试过；把一百个全看的条件多得连宇宙寿命都试不完。所以主体总是先学会粗规则，例外是后来慢慢添上的。</p>
+<h3 class="marker">新规则从哪里来</h3>
+<p>光给旧规则打分不够，还要长出新的。随机乱改好比在复杂的菜谱上乱改，大多改坏。霍兰的答案是拿强规则当父母，让它们的片段交换重组，偶尔突变，后代挤掉弱者。这就是他开创的遗传算法。</p>
+<p>片段在书里叫模式，也就是积木。算法从不逐一计算每个积木值多少分，可强串繁殖得多，含在里面的好积木自然跟着扩散。几百个串同时试着的模式数以百万计，霍兰把这叫<span class="anchor">隐式并行性</span>。交换容易打散长的组合，短而好的组合则很容易传下去。</p>
+<p>他接着问，每一代都没有人和上一代相同，爱因斯坦只有一个，进化究竟记住了什么。回答是个体不会重来，组成个体的积木会重来，良种马的好品性就是这样一代代被育种人拼回来的。</p>
+<p>他用囚徒难题做演示。两人各自选合作或背叛，单看一局背叛最稳妥。阿克塞尔罗德让遗传算法从随机策略开始摸索，原本期望它找到“针锋相对”，即照抄对手上一步，结果它找到了这个策略，还找到了更好的。</p>
+<p>他又和阿瑟模拟了一个只有一只股票的市场。主体起初乱买乱卖，学了一阵，市场像教科书里那样安稳下来；随后有主体发现上涨时晚点卖更赚，众人跟进，预言自我实现，泡沫胀起，然后崩盘。全程没有放进任何外来的消息。</p>
+<p>这些实验的共同点是没有人告诉主体什么叫好策略。好坏由对局结果打分，高分者多留后代，下一轮的对手因此换了模样，同一个打法的价值跟着改变。霍兰研究的适应，从来是在一群也在适应的对手中间进行的。</p>
+<h3 class="marker">回声世界</h3>
+<p>第三章把个体放进同一个世界。霍兰先定了几条标准，模型要尽量简单，适应度不能事先给定，机制要能在现实系统里找到对应。他反复说，这是供思想实验用的漫画，用来检验几种机制够不够，并不拟合某个真实系统。</p>
+<p>最初的版本里，世界由若干地点组成，地点涌出用字母代表的资源。个体只有一个仓库和一条字母串做的染色体，染色体上写着进攻标识和防御标识。两者相遇就比对标识，决定谁拿走谁的资源。攒够复制自己染色体的字母，才能生育。</p>
+<p>用两个标识有道理。若只有一个，鹰吃兔、兔吃草就会推出鹰吃草。书里还搭出毛虫、苍蝇、蚂蚁的三角，毛虫分泌花蜜换蚂蚁护卫，蚂蚁挡住想在毛虫身上产卵的苍蝇，这个关系在模型里可以稳定维持。</p>
+<p>然后他逐项加机制，让个体可以拒绝交换、把一种资源变成另一种、彼此粘成有内外边界的团、挑选配偶，最后让团里某些部分只在条件满足时出现。目标是模拟胚胎那样从一个种子长成有分工的整体，或解释亚当·斯密笔下别针工厂的起源。</p>
+<h3 class="marker">模拟、理论和未完成的部分</h3>
+<p>第四章描绘了设想中的演化过程，一个自由个体逐渐变成团，团又放出种子。这一套能否在计算机里出现，他写道“坦白地说，我也不知道”。他还写明，成书时只有最简单的模型1经过广泛检验。</p>
+<p>已有的实验里最清楚的一组关于标识。里罗让一群个体玩囚徒难题。没有标识时，相对合作的策略撑不久，多数交往落到互相背叛；有标识时，个体逐渐学会只跟带某种记号的伙伴打交道，合作者越传越多。记号也招来冒充者，可冒充多了就会被识破。</p>
+<p>他还设想把模型做成政策的飞行模拟器。副驾驶在模拟机上练过两个引擎一起熄火，经济学家和生态学家也该有地方试错。他提到的《模拟城市》这类游戏，界面比学界的模拟做得好得多。</p>
+<p>第五章转向理论。20世纪初密歇根上半岛的森林被砍光，大萧条时期来自底特律的工人在那里大量植树，半个世纪后林子回来了。这算不算一个杠杆支点，换到别处能否重现，霍兰说还答不了。</p>
+<p>他提出一个两层模型，下层算资源在各类个体间的快流动，上层算遗传算法带来的慢演化。需要的数学工具有一部分还没造出来。末章列出四个要求，跨学科比较、计算机思想实验、能容纳各学科的经典模型、研究重组竞争的数学。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">书名说的隐秩序，藏在一个反常里，组成部分不停更换，整体的样子却留得住，还能变出新东西。霍兰想知道这种秩序靠什么维持，又靠什么生长。</p>
+<p>第一层回答是秩序不住在任何一个部件里。纽约没有哪个组成要素能独自不变，免疫系统列不出全部入侵者的名单，蚂蚁一只只很笨。所以研究这类系统时盯住单个部件没有用，把部件性能加起来也没有用。</p>
+<p>彩球那道算术就是为此而设。同样总数、不同搭配，结果差了一倍多。霍兰把话说得很直，用线性办法研究CAS，“颇像通过统计棋子在比赛中移动数据来下象棋”。棋的意义在棋子之间的关系里，统计挪动次数抓不到。</p>
+<p>非线性还解释了为什么这类系统难预测、也难管理。捕食者和猎物的相遇次数由两者数量相乘决定，两边各增加一倍，遭遇变成四倍。哈得孙湾公司几百年的毛皮记录里，猞猁和猎物的数量确实在丰饶与饥荒之间来回摆动，没有外力推它。</p>
+<p>第二层回答是秩序来自竞争中的积累。第二章把个体的知识写成一堆互相竞争的假设。没有老师给答案，只有环境偶尔给一次好处，功劳沿着买卖链往回传。规则之间不求一致，矛盾反而是进步的材料，粗规则和例外规则一起构成比单条更好的模型。</p>
+<p>这里可以看出他对“学习”和“进化”的处理。免疫系统几天里调整，公司几个月，生态系统上千年，时间尺度相差悬殊，他认为换一下时间刻度，机制是同一套，打分、复制强者、重组旧件。书里青蛙和公司共用一种规则语法，理由就在此。</p>
+<p>这样处理有一个代价和一个好处。代价是细节被抹掉，抗体的化学键和公司的部门职责都被简化为探测器上的开和关。好处是一个领域里看得清的现象可以借给另一个领域，他就设想过用胚胎发育去启发城市发展。</p>
+<p>第三层回答是新东西来自旧零件。全书从第一章的人脸和爆胎，到第二章的交换算子，再到第三章的染色体和多主体，反复做同一件事，切块，再拼。内燃机由点火装置、香水喷雾器、水泵活塞和齿轮拼成；胚胎里的细胞共享一套基因，靠开关不同部分分出神经和肌肉。</p>
+<p>拼装还会逐层向上。一层积木组合好了，成为下一层的积木，夸克到核子，原子到分子到细胞。多样性和层次因此是同一过程的两面，每多一种组合，就多一个可供别人利用的位置。他由此认为这类系统不会停在少数几个最优类型上，“恒新”是它的常态。</p>
+<p>积木也解释了创新为什么常常成串出现。一块新积木站稳后，能和原有的许多旧积木配对，一下打开一批组合，晶体管之后从大型仪器到便携收音机和计算机都跟着改变，就是他举的例子。</p>
+<p>第四层意思是秩序因记号而分出内外。没有标识，每次相遇都是随机的，好策略保不住自己的果实；有了标识，合作者能找到合作者，边界出现，团体出现。从第一章的旗帜到第三章的细胞粘着，再到第四章的合作实验，标识一直在做这件事。</p>
+<p>同一套记号又能被冒充，副王蛱蝶披着别人的警告色过日子。秩序从来带着漏洞，漏洞的规模受制于识破它的压力。书没有把自发秩序写成和谐的图景，里面有捕食、欺骗、泡沫和崩盘，这些和合作一样由规则长出来。</p>
+<p>流和再循环让这幅图更完整。参与循环的主体把资源留在系统里，留下的资源又养出新的位置，能加强循环的部分兴旺，做不到的慢慢失去资源。霍兰说这显然就是自然选择。雨林的土地贫瘠而生命繁盛，可以当作这句话的注脚。</p>
+<p>第五层意思关于人能做什么。霍兰关心艾滋病、市中心衰败、资源耗尽。他认为试错碰到杠杆支点的机会很低，需要理论指路，也需要能反复重来的模拟世界。这是一种工程师式的希望，看懂机制，才知道在哪里用力最省。</p>
+<p>我读出的一层是他对最优解的怀疑，这是一种读法。股市实验里，理性完美的主体造不出泡沫，有限理性、边做边学的主体才造得出真实的起伏。适应度在回声世界里也没有事先标定，由周围谁在场决定。好坏是处境给的，处境又被各人的行动改写。</p>
+<p>全书到末尾仍把问题开着。他相信圣菲的同事能找到一般原理，也一再交代手里只有部分片段。这种开放态度和书中主体的处境相像，先有粗的缺省看法，留着强度低的备选，等证据来改。这个类比是我加的。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处最见功力，一处是规则之间的生意经，一处是进化记住了什么，一处是作者对自己模型的态度。</p>
+<h3 class="marker">消息也要花钱买</h3>
+<p>场面是这样的。一个系统里许多规则同时抢着发言，最后只有环境给一次总的奖赏。几步之前替胜局铺路的规则，当时看不出任何功劳，怎么让它得到该得的分。</p>
+<p>霍兰把规则想成中间商。要发言先出价，出价看手里有多少强度，赢了把钱付给给自己提供条件的供应商，再指望下游有人为自己的消息付钱。链条尽头的最终消费者从环境得到收益，下一轮出价更高，供应商跟着多收钱，供应商的供应商又跟着多收。</p>
+<p>妙处在于没有裁判通观全局。每条规则只跟前后两家结账，几轮之后价值自己传到了远处。作弊也不用专门查处，引人上场却没好处的上家，会因为买家变穷而收入变少。</p>
+<p>书里还给了一个边界条件，出价按强度和具体程度相乘，越具体的规则在它适用的场合越能胜出。这样粗规则管大多数时候，细规则管例外，经验多了例外越长越多。</p>
+<p>这套办法还处理了时间的问题。弃兵这样的着法短期吃亏、长远有利，只看眼前得失的评分会把它淘汰。买卖链让最后的收益逐层回流，早先的牺牲只要确实通向好处，几轮重复之后强度就会升上来。前提是类似的局面反复出现，一生只遇一次的事，它学不到。</p>
+<p>这一段的写法值得学。抽象的信用分派问题，换成低价买进高价卖出的生意，读者立刻能推演下去。它也露出比喻的限度，现实里的市场会有垄断和串通，书里的规则只有强弱之分。</p>
+<h3 class="marker">爱因斯坦不会再来</h3>
+<p>霍兰在讲完交换和突变之后突然换了个角度。人类每一代都没有人同前一代任何人相同，最杰出的人也不会重现，“唯有一个爱因斯坦”。如果进化每一代都忘掉最好的个体，它靠什么变好。</p>
+<p>他的回答只有一句转折，“特定的个体不会再现了，但他们的积木却会再现。”被记住的是经得起检验的组合片段，它们散在许多个体身上，下一代重新拼装。</p>
+<p>他用三羧酸循环作证。这套八步的代谢反应由几乎相同的基因刻画，从细菌到人都在用，已经流传几亿年。一个层次上站稳的积木，又成为更高层组合的材料。</p>
+<p>算法层面也对得上。一个包含许多规则的主体，每条规则同时是大量短积木的样本，试一条规则等于顺带给里面的积木打了分。突变则当保险，防止某个位置上的选项在群体里彻底消失，再也搜不到。</p>
+<p>这一处好在把一个算法细节接到了人人都有的经验上。它也解释了为什么重组比单纯复制重要，只照抄强者，群体永远出不了最初那批个体的范围。我们学手艺、写文章、做决定，也很少照搬某个完整的旧案例，带走的是一些拆得下来的做法。书里的爆胎和这里的爱因斯坦说的是一回事。</p>
+<h3 class="marker">一幅讽刺画</h3>
+<p>第三章造完模型，霍兰专门写了一节什么被忽略了。他说回声模型“就像一幅讽刺画”，保留的机制很少。好漫画夸大几处特征，读者得知道它夸大了什么、丢掉了什么。</p>
+<p>他丢掉了三样。代谢的化学细节没有了，资源到手就自动进染色体；基因型和表现出来的样子合成一条字符串；个体处理信息的能力比第二章描述的弱。</p>
+<p>接着他解释为什么宁可简单，是为了避免“解”提前写进程序。如果寻找行星轨道的程序里早就写好了椭圆这个选项，模拟就什么也发现不了。</p>
+<p>第五章里他把同样的清醒用在理论上。比照天气预报，他承认具体轨迹难料，只指望认出大的模式，并举了一个例子，一种花蕊藏得极深的热带花被发现后，科学家有把握推断必定存在一种长喙的蛾子来授粉，尽管还没找到。知道位置的形状，就能预料占位者的样子。</p>
+<p>回声模型自己也按这个标准设限。他要求它容得下各学科已经研究透的经典模型，例如囚徒难题和生物学军备竞赛，好让研究者在给计算机里的数字贴标签时受到约束。他担心的是看着屏幕上的数字流，想说它像什么就说像什么。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这本书给了一套好用的观察清单和两个漂亮的机制，但离它想要的一般理论还差得远。</p>
+<p>我被说服的是积木和信用分派。前者解释了经验为什么能用在没见过的情况上，后者说明没有老师和总裁判时，远处的功劳怎样被认出来。两者都能落到可运行的程序上，比空谈涌现扎实得多。</p>
+<p>存疑的地方有三处。第一，七个基本点是作者挑的，他自己承认挑选带着个人品味，也说其他候选可由它们派生，可这一点书里没有证明。一个框架几乎什么都装得下时，就很难被事实推翻。</p>
+<p>第二，证据薄。成书时只有模型1经过广泛检验，胚胎、别针工厂、多主体都还是方案。书中说还没见过七点俱全却不属于CAS的系统，这是经验印象，算不上论证。</p>
+<p>第三，跨领域类比走得太快。抗体靠化学匹配，公司里有权力、法律和会故意改规则的人。把它们写成同一种字符串，丢掉的东西可能正是决定结局的东西。书里对制度和权力几乎没有着墨。</p>
+<p>股市那一节最容易被读过头。它说明学习中的主体可以从内部生出泡沫和崩盘，这是可能性的证明，既没有拿真实行情检验，也给不出何时见顶。做交易的人可以带走一个提醒，一种打法赚钱后引来模仿，模仿又改变它赖以赚钱的环境。</p>
+<p>可以照着做的一件事是给自己的经验记账。把判断拆成一条条有条件的规则，写下在什么场合用、结果如何；粗规则保留，例外另记；一次大胜之后回头找是哪一步铺的路。这是从书里引出的用法，作者没有这样写。</p>
+<p>读法上，第一章清楚好读，第二章是全书的心脏，遗传算法那几页有公式，跟住青蛙和跳棋两个例子就够。第三章机制一条条叠加，第一次读看首尾即可。第四、五章短，值得看作者怎样划定自己不知道的部分。</p>
+<p>这个译本我读到的是扫描识别文本，专名前后偶有出入。书里“内部模型”一词和盖尔曼用的“模式”所指相近，而“模式”在遗传算法部分另有专门意思，读时要分开。</p>
+<p>想要一本讲复杂性的轻松故事书，它偏硬；想知道遗传算法和适应系统的想法从创始人嘴里怎么说，它很合适。它今天仍能解释没有中心的系统怎样学习，却预报不了某个具体系统的下一步。</p>
+<p class="closing-quote">书停在路标处，作者没有宣布找到了定律。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 书中事实、数字和引语依据上海科技教育出版社2000年中译本扫描版的识别文本，个别引文所在处可能有识别误差。</p><p>2. 序言前的乌拉姆夫人开场白、参考文献未作解读；第二、三章的公式推导只转述结论。</p><p>3. 第二、四部分的归纳与评价是解读者的判断，其中标明是解读或引申之处并非作者原话。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《隐秩序》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E9%9A%90%E7%A7%A9%E5%BA%8F#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
