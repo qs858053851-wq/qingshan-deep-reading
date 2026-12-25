@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>自由的窄廊 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E8%87%AA%E7%94%B1%E7%9A%84%E7%AA%84%E5%BB%8A#catalogue" title="把《自由的窄廊》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">自由的窄廊</div><p class="cover-sub">国家能力与社会力量怎样在奔跑中维持平衡，自由怎样才可能存活</p></div>
+<div class="cover-meta"><p><strong>著者</strong>戴伦·艾塞默鲁、詹姆斯·罗宾森 著　刘道捷 译</p><p><strong>译本</strong>卫城出版／远足文化，2020年1月；英文原版Penguin Press 2019年，ISBN 9780735224384</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">继《为什么国家失败》之后，艾塞默鲁与罗宾森转向自由本身的问题。他们用洛克与佩蒂特的不受宰割传统提问，社会怎样既有一头能维持秩序、提供公共服务的国家巨灵，又不被这头巨灵吞噬。答案是自由并不藏在国家越小越好里，而藏在国家能力与社会权力之间那条狭窄走廊里。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　没有国家巨灵，社会容易掉进暴力、恐惧与规范牢笼；国家巨灵太强，社会又遭专制宰割。自由只在两者势均力敌、同时壮大的自由窄廊里。国家与社会像红皇后赛跑一样彼此追赶，社会一松劲，受制约的巨灵就可能滑向专制。历史上窄廊极难进入，即便进去也可能因竞争变成零和冲突而掉出来。</p></div>
+<div class="primer"><p><strong>读法</strong>　先读序言、第2章红皇后概念与第4章东加规范牢笼，抓住巨灵、规范牢笼和红皇后三个核心隐喻。历史案例可挑欧洲之剪、印度种姓、威玛失控、拉哥斯与波哥大的地方试验细读。第15章回应海耶克与数字监控时代，是全书政策结论所在。</p></div>
+<table class="cast"><tr><th>概念</th><th>原书用法</th></tr><tr><td>国家巨灵</td><td>取自霍布斯利维坦意象，泛指有能力垄断暴力、维持秩序和提供公共服务的国家机器</td></tr><tr><td>专制巨灵</td><td>国家能力与社会控制力强、社会无力约束的国家形态</td></tr><tr><td>巨灵并不存在</td><td>国家机器缺位或虚弱，秩序常靠亲属规范或私人暴力维持的国家形态</td></tr><tr><td>受制约的国家巨灵</td><td>能力强且受社会持续监督与约束的国家形态，即自由窄廊内的国家</td></tr><tr><td>规范牢笼</td><td>借习俗、亲缘与宗教规则维持秩序、却也限制个人选择与行为主体自由的规范网</td></tr></table>
+<h3 class="marker">序言 叙利亚的反题与吉尔迦美什难题</h3>
+<p>两位作者按洛克传统界定自由，强调人能自主安排行动与财产、免于暴力恐吓和羞辱，<span class="anchor">自由在歷史上很罕见，今天也一样</span>。序言用2011年叙利亚抗议引爆内战作反例，国家机器在大片国土消失后，人民没有得到预想中的自由，反而面对各派武装与极端组织。战前约1800万人口中估计多达50万人丧生、600多万人国内流离失所、约500万人外流为难民。</p>
+<p>这组灾难把两难摆到台前，无国家时极端势力填真空，有强国家时又可能被暴君宰割。洛克说<span class="anchor">没有法律就没有自由</span>，可法律也可能出自暴君。作者把难题上溯到四千二百年前的《吉尔迦美什史诗》，乌鲁克国王既守护城市又压迫市民，早期文明最早追问的就是怎样约束强有力的统治者。</p>
+<h3 class="marker">第1章 三种未来预言与宪法第十五条</h3>
+<p>第1章先摆三种相反预言，福山1989年说历史终结于自由民主与自由市场；仅五年后罗伯特·卡普兰在《无政府状态山雨欲来》里把西非当未来混乱样本；2018年尤瓦尔·哈拉瑞又在《为什么科技对暴政有利》中警告人工智能将帮政府打造数位独裁政权。作者拒绝押宝哪一种必然赢，认为各国走向取决于国家与社会此刻的力量位置。</p>
+<p>无国家的具体样子，作者用刚果民主共和国流传的宪法笑话来写，1960年独立后换过六部宪法，每部都有同样的第十五条，内容只有<span class="anchor">要自求多福</span>。又写1990年代拉哥斯，警方在桥下找一名失踪高级警官的尸体，六小时捞出23具尸体没一具是他；帮派“地区男孩”勒索商户，公共水电几近停摆。没有公共保护时，连基本安全都要个人自己想办法。</p>
+<p>在人治秩序空缺处，社会常靠规范与亲缘组织起来。作者借佩蒂特的共和主义理论定义不受宰割的自由，不只免于实际暴力，也免于必须时刻看别人脸色的支配关系。但规范给出庇护时也造出牢笼，非洲某些社会的谚语说<span class="anchor">如果你没有主人，野兽会把你抓走</span>。尼日利亚蒂夫族长老压制任何个人坐大以防酋邦国家形成，保住了亲族平等，也让规范网束缚个人选择与流动。</p>
+<h3 class="marker">第2章 梭伦改革与红皇后效应</h3>
+<p>第2章从青铜时代崩溃后的希腊黑暗时代讲起，用忒修斯一路除匪的神话开场。长期混战与文字失传之后，贵族执政官垄断政治，经公元前632年库伦政变和621年德拉科成文立法缓慢重建规则。公元前594年梭伦任执政官，因身份与声誉获双方接受，书里说<span class="anchor">富人因为他很富有，觉得可以接受他，穷人是因为他很正直而接受他</span>。</p>
+<p>当时穷人借债以人身作抵，沦为奴工就失去公民资格。梭伦废除以人身担保借贷与劳役偿债，禁奴隶典质并赎回奴工，还拔除标定佃农地租的田地界碑，制定《侮慢法》让受欺凌者有法律渠道申诉。他自称原则是<span class="anchor">我尽量授予人民足够的特权</span>，不让贫富任何一方获得不公平胜利。梭伦只在任一年，随后自我流放十年以免改动自己立的法。</p>
+<p>后来的僭主庇西特拉图先用自伤苦肉计骗得保镳，甚至找女子扮雅典娜女神护送自己回城，可他掌权后延续梭伦改革，兴建公共工程与乡村巡回司法。作者说明制度遗产一旦得民心，连夺权者也得借它取得合法性。红皇后概念借卡洛尔《镜中奇遇》，两人在林中狂奔却仍在原地，皇后说<span class="anchor">在这里的话，你拼命快跑，目的是为留在原地</span>。</p>
+<p>对应国家与社会就是<span class="anchor">国家愈强大、愈能干，社会就必须变得愈强大、愈警觉</span>，社会跟不上，受制约巨灵会滑向专制；国家不长本事，又解决不了争端和旧规范。</p>
+<h3 class="marker">第3、4章 权力意志的局限与规范牢笼的经济代价</h3>
+<p>第3章问强人打破旧规范牢笼能否建立自由。案例包括先知穆罕默德、祖鲁的夏卡、夏威夷的卡美哈梅哈和格鲁吉亚的谢瓦尔德纳泽。谢瓦尔德纳泽1992年受邀回国收拾内战残局，借重整秩序逐步摆脱扶持他的军阀，1994年用武力逮捕旧盟友，2003年又在玫瑰革命中下台。作者总结强人打破规范多半只是建个人集权，除雅典等少数例外，没有自动造出受制约的巨灵。</p>
+<p>第4章用经济田野调查拆无国家只有自愿互惠的想象。1972年人类学家在东加人中调查，看到一位主妇爽快装满陌生讨粮妇女的篮子，原以为是单纯互助。直到村里有人谷仓夜里发光、被发现“鬼在谷物上撒尿”，愤怒的主人感叹辛苦耕种的收成招来仇恨，主妇才坦白，不知道来讨粮的是善是恶，拒绝可能招来巫术报复，只能给。</p>
+<p>多劳多产者被迫分掉余粮，实际财产权就不稳。东加部族图腾还附加复杂食物禁忌，书里说<span class="anchor">在东加，乞讨比交易、易货和交换盛行</span>，内部交易缺少中间商与普遍媒介，<span class="anchor">谷地没有中间商或市场推动内部交易，也没有人们普遍接受的交易媒介</span>，连轮子都没用于运输和制陶，木棍翻土使产量长期低落。规范牢笼限制的不只是政治参与，也直接磨掉经济积累。</p>
+<p>作者还借格鲁吉亚看专制式成长的脆弱。政府规定<span class="anchor">每一辆汽车都必须携带特定款式的灭火器</span>，而<span class="anchor">这种灭火器却是由内政部长的亲戚独家进口</span>；总统家族电力公司在停电时转卖政府电力获利。2003年报告估计国内九成面粉、四成汽油和四成香烟靠走私，不可预测的规则把官员和商人绑死在总统个人意志上，投资信心与长期增长都被拖垮。</p>
+<h3 class="marker">第5章 锡耶纳壁画与受约束的城市政府</h3>
+<p>第5章以西恩纳市政厅壁画开场。市政厅1297年起建，九人执政团委托罗伦采蒂在1338至1339年绘《良善政府的譬喻》，居中威仪人形环绕勇敢、明智、和平、节制、正义和宽宏，但真正象征城市权力的是穿黑白服的共同体化身。作者点出巧思，画中没有一个凌驾城市的国王，掌权者只是共同体秩序的一部分。</p>
+<p>画委托时的西恩纳没有国王，实权在九人执政团。制度约束细到任期与离任审计，九人执政任期仅两个月，卸任后20个月不能再任；首席执政长官从外聘，不得收礼、与市民共餐或远行超过一天路程，离任后必须留城两周受表现审查，失职会挨重罚。宣誓词既要求对全体市民平等适用法律，也要求为城市发展尽责。</p>
+<p>这种自治市源头可追到九、十世纪城市反主教领主的抗争。作者又拿墨西哥瓦哈卡萨波特克文明作跨洲对照，阿尔班山遗址少见王陵与炫耀王权的雕塑，一处约55乘38米的大型平台更像集市或公共活动场所，建城后烧毁与冲突痕迹下降；特奥蒂瓦坎鼎盛约20万人也找不到具名国王和王室大墓。考古线索暗示早期国家未必都建立在个人神王权威上。</p>
+<h3 class="marker">第6章 欧洲剪刀与技术创新</h3>
+<p>第6章解释西欧北欧为何先长出可持续的受制约巨灵。作者说农业、城镇和古帝国都并非欧洲首创，欧洲优势来自约1500年前咬合的两臂，叫欧洲剪刀，第一臂是五世纪进入欧洲的日耳曼部落的议事大会与共识传统；第二臂是罗马帝国晚期的行政制度与教会组织遗产。单有部落协商会散碎，单有罗马遗产易专制，两臂铰合才给窄廊让路。</p>
+<p>第一臂的共同体性格有生动的“长发国王”习俗作证，法兰克墨洛温王室视男发为身份，剪男孩长发如同杀子。书中引额我略记载，长辈派使者一手拿剪刀一手拿剑让王后选儿子剪发活命还是死，王后宁愿儿子上不了王位死掉也不肯剪。第二臂的行政体量也有数字，罗马共和国早期官僚极少，到三世纪下半叶帝国中央政府至少有3.1万名全职有薪公务员，尚不含地方市政人员。</p>
+<p>后半章接工业革命在窄廊中的位置。作者举钟表匠约翰·哈里森，用自释油脂的愈创木和抵消胀缩的铜钢组合条花30年做原型，1761年制成H4经度仪，还发展了滚珠轴承；阿克莱特1771年建水力纺纱厂，出身穷裁缝家却后来封爵；瓦特与木匠哈里森的纪念碑同放在西敏寺王陵旁。强国家提供产权、交通与市场秩序，社会不再用规范惩罚成功者，技术试验才变成普遍机会。</p>
+<h3 class="marker">第7章 舟水之道、弱民之术与廉价暴政</h3>
+<p>第7章把中国史放进同一框架。春秋时期权力分散、民间议论空间大，《左传》引随国大夫“夫民，神之主也”，又记郑国子产允许国人议论施政，人民<span class="anchor">是吾师也</span>，堵民言如同堵河；作者统计至少25起都城居民影响立君。</p>
+<p>荀子的比喻即<span class="anchor">君者，舟也；庶人者，水也。水则载舟，水则覆舟</span>。战国商鞅入秦变法却主张<span class="anchor">民弱国彊，民彊国弱，故有道之国，务在弱民</span>，靠连坐和弱民强控制国。后世走向儒法合流，用仁政与藏富于民的合法性约束暴政成本，人民在暴政越界时仍可借天命造反。</p>
+<p>但道德约束并非个人自由。明清皇权集中，清朝对头皮发辫的控制直达县学，1647年甘肃巡抚亲自摘生员头巾验发，未剃者被处斩、族长保甲连坐；1768年叫魂恐慌里剪辫案用刑逼供，一名海印和尚重伤后仍被处决。作者把这与法兰克长发国王并置，说明国家争夺身体标识不分文化。他又把这套统治叫<span class="anchor">廉价的暴政</span>，1713年冻结土地税每亩定额，物价上涨后国库实收缩水，赈仓、运河与黄河堤防失修，到1840年大运河已不能通航。</p>
+<p>论现代中国，作者承认党国深入乡村与国家能力大增，谈饥荒时给出其引用的死亡估计，本稿从略其敏感政治评论；1978年后改革开放带来年均约8.5%增长与企业家兴起，温州早期自发复产后被官方追认，但作者仍把这段模式归为<span class="anchor">专制式成长</span>，认为社会与国家根本权力平衡未改。</p>
+<h3 class="marker">第8章 种姓与红皇后毁坏</h3>
+<p>第8章从2007年哈里雅纳邦一对恋人命案讲起。曼诺吉和芭布莉同种姓同亚种姓，法律上结婚无碍，只因同宗族触犯村规。女孩曾拿没坏的手机给他修只为见一面。两人私奔后被女方家长控告绑架，警察护送他们上车却在皮普利镇以出辖区为由下车；随后被跟踪的亲属用休旅车拦下巴士劫走，后来运河里捞出被绑脚毁损的尸体。村种姓委员会反惩罚男方家属，禁止村民同他们说话或交易，违者罚两万五千卢比。</p>
+<p>作者把种姓制度追到考底利耶《政事论》对四大瓦尔那职业义务和同瓦尔那异宗族通婚的规定，婆罗门、刹帝利、吠舍、首陀罗之外是达利特表列种姓，瓦尔那之下还有约三千个迦提亚种姓。与中世纪英格兰铁匠、箍桶匠、面包师姓氏对比，英格兰姓氏后来与职业脱钩，印度种姓因嵌入宗教礼仪和婚姻而保持两千多年，锁死职业、流动与跨群合作。</p>
+<h3 class="marker">第9章 普鲁士、瑞士与咖啡条件效果</h3>
+<p>第9章讲欧洲内部分化。瑞士靠武装农民、联邦议会和反哈布斯堡战争形成强议会约束；普鲁士被伏尔泰讥讽<span class="anchor">其他国家拥有军队，普鲁士却是军队拥有国家</span>；蒙特内哥罗则部族仇杀绵延。作者借吉拉斯家族几代人死于同信仰邻人复仇的回忆录说明缺国家仲裁的暴力循环。</p>
+<p>瑞士的案例还能修正战争必生强国家的单因论。1500年诺瓦拉战役发生过法国雇的瑞士兵与米兰雇的瑞士兵对阵，联邦议会1503年立法要求招募佣兵须经议会过半批准，防止两支瑞士军互打。国家能力因安全威胁增长，同时由议会规则约束佣兵扩张。从手表、工具机到制药与巧克力产业，作者把长期经济活力也接在这条平衡线上。</p>
+<p>本章理论关键词是条件效果。作物种类、战争和全球贸易等结构冲击会把国家能力推高，推向专制还是自由则取决于落地时国家与社会原有的平衡。哥斯大黎加与瓜地马拉同受19世纪咖啡热拉动，瓜地马拉凭军事胁迫与地主传统长出专制国家，书中记地主武装闯屋扔碎锅碗抢走遗物；哥斯大黎加因缺强中央传统、四市镇竞争和小农咖啡扩张，咖啡收益反而推动产权改善与公共服务，把国家送进窄廊。同一经济机会在不同权力起点上结出相反果实。</p>
+<h3 class="marker">第10章 佛格森的罚单与不平衡的美国巨灵</h3>
+<p>第10章从2014年8月9日佛格森市18岁非裔青年布朗被警员射杀写起，大陪审团不起诉引发骚乱。司法部后续报告揭露警方以罚款养市政，一名32岁黑人男子在公园打完篮球坐停好的车里乘凉，被无端指为恋童癖，拒绝无根据搜车被捕，被控八项罪名包括报昵称算不实声明、坐在停好的车里算不系安全带。</p>
+<p>罚款价目表极具体，步态可疑302美元、杂草过高531美元、拒捕777美元、不服从命令792美元。一名黑人妇女2007年一次违规停车罚151美元，后因贫困和无家可归多次错过出庭累积七项指控，被拘两次坐牢六天已缴550美元；法院退回了她25和50美元的部分缴款，要求一次付全。到2014年12月<span class="anchor">她却仍然积欠法院五百四十一美元</span>，原始罚单早被各种费用盖过。</p>
+<p>作者把这事连到美国建国浮士德交易，联邦党人接受弱化联邦权力换取对奴隶主与反联邦派的安抚，造成国家能力极不均衡。联邦层面在军事与情报上像国际大海怪，地方在保护公民免受日常暴力与市政掠夺上却虚弱。COINTELPRO曾监控污名化民权与反战组织、对金恩窃听寄匿名信劝他自杀，1975年邱池委员会调查报告认定多项违法；CIA又卷入多起海外政变。斯诺登揭发的NSA秘密监控，则显示安全权力在缺少外部约束处快速膨胀。</p>
+<h3 class="marker">第11、12章 纸煳国家与中东的专制规范合流</h3>
+<p>第11章提出纸煳国家巨灵。2008年阿根廷福利办公室田野里，申请人从三月等到九月还因缺证明办不了补助，办事员十点还在喝咖啡吃饼干聊天，民众只能反复等，成了<span class="anchor">国家的病人</span>。政府靠政党关系塞入约两万“幽灵官员”，2011年阿根廷更成为首个因通胀与GDP数据不可信遭IMF公开谴责的国家，《经济学人》停引官方数字。</p>
+<p>韦伯说过行政只能在专业官僚与业余之间选，作者借阿根廷反驳，铁牢笼里照样塞满业余人员。纸煳国家过不了鸭子测试，有红地毯与部长招牌却没普遍治理能力，核心原因是掌权者<span class="anchor">担心动员效应的恐惧</span>，怕动员社会收税办教育会唤醒监督要求、动摇精英控制。殖民拼凑的疆界与战后国际主权平等体系又给这些外强中干政权提供国际合法性。作者把它与印度机器无能分开，前者是弱社会下精英主动维持弱国家，后者更多源于种姓社会自裂。</p>
+<p>第12章解释中东专制与规范牢笼为何合流。内志沙漠远离奥斯曼强控制，伊斯兰又无集中教阶，教义的服从与协商条款给部落留下解释余地。1720年代绍德与瓦哈比结盟，教令确认世袭统治；1902年阿不都阿齐兹重返利雅得后借用宗教兄弟会作突击部队，结成王权与教派联盟。</p>
+<p>后来伊拉克的萨达姆·海珊在1990年代也转向宗教化，1994年第59号法令引入砍肢刑、把荣誉杀人部落习俗写进刑法，作者还括号点出解职全部女性法官发生在2003年美国扶植政府后。帝国集权传统、战后外部划界附庸国、石油租金与地缘冲突叠加，使宗教规范常被强人拿来加固专制。</p>
+<h3 class="marker">第13章 红皇后失控与威玛自毁</h3>
+<p>第13章选威玛德国、1970年代智利政变与意大利自治城市内斗说明窄廊失守。共同机制是竞争从非零和奔跑变成零和求生，各方都想毁掉对手，最后给不受约束力量让路。德国1919年威玛宪法给成人普选和结社自由，社会爆发集会结社热潮，女性解放与包豪斯文化蓬勃；可首任总理艾伯特曾用自由军团镇压左翼，容克、军方与官僚旧精英留存。</p>
+<p>制度性裂痕在于近半数议员起初不信共和，部分共产党人想革命推翻，右派与纳粹想复辟或极权，各阵营连结社、教堂和通婚都分开。法院难作公正仲裁，国会在危机前瘫痪，社会运动跑得比国家裁决能力快。大萧条再毁合法性，纳粹得票从1928年2.6%跳到1932年11月约33%，1933年3月恐怖气氛下近44%、647席中拿288席。</p>
+<p>授权法投票那天，作者把算术逐格摆开，81名共产党议员被禁入场且不计入法定人数，把法定出席数从432压到378；社民党120人中94人到场全部投反对，其他党几乎全赞成。社民党发言人上台前在口袋揣好氰化物丸，因达豪第一集中营前一日刚开幕关了200人。</p>
+<p>他仍宣言忠诚于<span class="anchor">忠于人性和正义，忠于自由和社会主义的基本原则</span>，但议会已用合法表决解散自身权力，原定四年的授权后来一路续成永久。由群众选票和街头运动推上去的极权运动一旦接管强大国家机器，没有让国家瓦解，反而把军队、司法与保安机构改造成更严密的镇压机器。</p>
+<h3 class="marker">第14章 广泛结盟与地方试验</h3>
+<p>第14章讲怎样进入窄廊，关键是<span class="anchor">广泛结盟</span>。南非1913年《原住民土地法》后黑人失土地与代表权，普拉奇称<span class="anchor">黑人的重担</span>，议会里也有人把剥夺法叫<span class="anchor">公正的法律</span>。</p>
+<p>1990年代靠1993年权利法案与1995年真相与和解委员会以真实陈述换赦免降低报复恐惧。2002年矿业章程51%转让草案令资本外流15亿兰特，谈成五年15%、十年26%；作者引莫莱济·姆贝基批评相关安排是<span class="anchor">邪恶的联盟</span>，同时承认精英妥协与宪政约束降低了清算风险。2017年世卫却任命穆加贝当健康亲善大使，说明国际机构也常给专制政权送合法性。</p>
+<p>拉哥斯与波哥大证明地方能先凿出入口。1998年尼日利亚独裁者阿巴查服过量威而钢死亡，新州长提努布在拉哥斯起用专业人才、推电子纳税与外包建库，2003年成立半自主国税局，州税从1999年约1.9亿美元升至2011年12亿美元，纳税人从50万增至近400万，垃圾车从63辆增至上千辆，2004至2010年贫困比例从57%降到23%，这离不开与市场商贩协会的税率和治安交换。</p>
+<p>波哥大先以法律切断市议员直接批合同塞职位的权力，再让1994年当选的教授莫库斯穿超人服、别布癞蛤蟆，反转<span class="anchor">别当癞蛤蟆</span>的避事俗语，派街头艺人打趣违规者，任内交通事故年死亡从1300降到600人。</p>
+<h3 class="marker">第15章 海耶克、瑞典与数字时代的信任</h3>
+<p>第15章回应海耶克。贝弗里奇报告提出全民国民保险与免费医疗，战后工党1945年胜选后把它落成法律。同在伦敦政经学院的海耶克写《到奴役之路》警告福利计划滑向极权，但作者也摘出他自己划的边界，他承认<span class="anchor">确保每一个人都能获得某种最低限度的食衣住供应，以便维护健康和工作能力，是毫无疑问的事情</span>。他反对的是政府全面决定工资和资源分配，而瑞典案例反驳了福利国家必滑向专制的预言。</p>
+<p>瑞典社民党1932年拿41.7%选票后与农业党做“乳牛交易”联盟，1938年萨尔特舍巴登协议把企业界也拉进妥协，企业接受福利与高工资，换劳工合作减少罢工。雷恩—梅德诺统一工资谈判压缩行业间工资差距，逼低效率企业升级，高效企业保留创新利润；配职业再培训与普惠福利，使国家能力、福利与民主监督同步增长。</p>
+<p>安全与数字时代作者用丹麦对照美国。丹麦公开推行数据保留政策，虽被国际组织降分与欧洲法院批评，民众仍大体信任政府不滥用信息；美国国安局靠秘密项目与形式化监督法院扩张，容易出现任务偏离。回到哈拉瑞的数位独裁警告，作者坚持决定因素仍是国家与社会的当前平衡，国家可以变大变能干，前提是扩权在阳光下，社会有能力组织和追问。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书表面在讲国家与社会两头力量赛跑，骨子里想推翻两种简单迷信，自由来自国家越弱越好，或者国家一大就必然压死自由。</p>
+<p>第一层意思，秩序与自由是两种问题，不能混答。无政府有暴力混乱的一面，可强国家也可能把秩序变成严密宰制。叙利亚和刚果说明砸掉国家不自动带来自由，专制巨灵说明把秩序管得很密的国家照样剥夺选择。把秩序、国家能力和自由拆成不同坐标，才不会被任何一边的口号牵着走。</p>
+<p>第二层意思，规范既能保护人，也能把人锁进牢笼。依附主人避野兽、长老压住野心家维持平等、主妇因恐惧巫术不敢拒绝讨粮、宗族处死同族恋人，都说明规范并非皇帝才颁的恶法。它深在习俗里，让普通人自己看守自己。只反对国家压迫、不看家庭亲族和社群内部的规矩，会漏掉日常最真实的不自由。</p>
+<p>第三层意思，国家能力与社会参与必须一起长。没有税收、数据库和专业公务员，权利承诺落不了地；没有纳税人组织、市场商贩协会和敢管闲事的市民，官僚体系又会变成领薪干活的空壳。国家要社会提供信息与合作，社会要国家提供安全与公共品，红皇后效应正是两股力量彼此借力时的正循环。</p>
+<p>第四层意思，结构冲击没有固定政治结果。战争、作物、国际价格与殖民边界都是大力量，但结果取决于它落地时的国家社会平衡。咖啡繁荣在瓜地马拉养大军事地主国家，在哥斯大黎加却推小农、教育产权与民主。历史由此不被单一物质因素提前写死，权力关系和政治选择能改变航道。</p>
+<p>第五层意思，窄廊宽度看联盟能不能跨旧裂缝。进入窄廊靠广泛结盟，留在窄廊靠不结盟变死敌。南非的真相与和解、瑞典农民与工人及雇主的三方妥协，都是把可能互相清算的集团绑进共同收益。威玛的平行社团、印度种姓票仓和土耳其借秘密组织清洗对方的联盟，则逐步吃光妥协余地。成熟政治并非无分歧，而是各方相信对手继续存在比同归于尽划算。</p>
+<p>第六层意思，这本书与诺思三人《暴力与社会秩序》可以对照读。诺思那本书强调精英先在内部建立非人际关系化规则再过门阶，本书更强调社会力量与广泛结盟从外部和民间推国家同步成长。两者都在解释特权秩序怎样退出，却一个更看精英联盟结构，一个更看国家与社会的能力赛跑。把两本并读，比单背开放准入或“窄廊”两个词更能看出转型难点。</p>
+<p>最后要补一句，作者对平等的看重超出一般自由主义史观。在他们笔下，不受宰割要求个人不必靠讨好某个领主、雇主、宗族长老或官僚才能安身，这要求社会不能把一部分人锁死在债务奴工、种姓身份或依附庇护关系里。因此破除规范牢笼与建立强国家同样重要，缺了前者的国家再能干，也可能只是把所有人平等地变成臣民。</p>
+<p>与作者自己的《为什么国家失败》相比，这本书有两个推进。旧作把制度分成汲取性与包容性，重点问经济制度与政治权力怎样分配增长机会；本书把国家有没有能力做成事单拎出来，承认专制国家也可能有效率很高的行政机器，受制约国家也可能在某些公共服务上手脚笨拙。国家能力强弱与自由多少不再是一回事，而要分别测量再放到同一张图里看。</p>
+<p>另一层推进是作者承认国家增长本身需要社会主动伸手。旧作容易让读者以为关键在少数精英围绕制度设计的博弈，本书则把普通人日常的合作、纳税、遵守新规则和监督官员放到核心。拉哥斯商贩协会提供市场摊位信息、莫库斯让市民当多管闲事的青蛙，都是社会帮国家机器装上眼睛和耳朵的过程。国家机器越能干，民主就越不能只靠四年一次投票来完成。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">全书例子极多，三处最能照见抽象机制，佛格森那张还不清的罚单、皮普利镇半途离开的警察，以及莫库斯领口的那只癞蛤蟆。</p>
+<h3 class="marker">一百五十一美元的罚单还了七年</h3>
+<p>佛格森罚单最让人愤怒的并非一笔金额特别大，而是规则怎样把一笔小债滚成永久枷锁。一次违规停车151美元，随后错过出庭、追加罚款、逮捕令、短期坐牢，缴了550美元之后账上反而比最初欠得更多。法院连25块、50块的分期还款都退回，只认一次全额付清。</p>
+<p>作者在前面还列了报Mike不算Michael被罚不实声明、坐在停好的车里被开不系安全带的细节。读者一下明白不受宰割是什么意思，你不一定每天挨拳头，可你随时不知道哪张小票会让你下周进看守所。自由在这里并非抽象宪法条文，而是不会莫名掉进司法债务黑洞的把握。</p>
+<h3 class="marker">皮普利镇到站的警察</h3>
+<p>恋人命案那段写得像慢慢拉紧的绳子。开头是女孩拿没坏的手机送修只为见面，两人同种姓，按国家法律完全可以结婚。到了警察护送那节，先派两位警员上巴士跟着，读者刚松一口气，车到皮普利镇两位警员突然说这里是辖区边界，必须下车。</p>
+<p>两人换车拼命赶往德里，最后还是被越野车横挡住劫走。后来运河里的尸体与村种姓委员会罚受害者家属连起来看，比任何统计都更能说明，当国家法律、种姓规范和地方权力不在一条线上时，法典里的结婚权护不住人。国家选择性退出时，名义权利就成了空纸。</p>
+<h3 class="marker">别当癞蛤蟆与布做的青蛙</h3>
+<p>莫库斯把治理做成了行为艺术。哥伦比亚俗话叫别当癞蛤蟆，意思是少管闲事、别举报别人。他把布癞蛤蟆别在领口，逢人就劝公民该当癞蛤蟆，再请几百个街头艺人在路口打趣闯红灯乱丢垃圾的人，让市民拿拇指卡片互相表态。</p>
+<p>这套招数听着像市长办马戏团，背后却有硬制度配合，在他当选前，新法已经切断市议员私下批合同、卖公职的权力。行政结构先砍最肥的寻租管道，街头文化运动再改大家对守法和管闲事的羞耻感，交通事故死亡人数随之大幅下降。硬制度和软规范并非前后两张皮，而是互相配合的两道工序。</p>
+<p>另有一组跨文化细节也很妙，法兰克王后宁可让王子死也不剪长发，清朝地方官摘头巾验辫子并连坐亲属邻居。两处头发都被权力当成顺服标记，可前者的社会大会传统后来成了欧洲剪刀的一臂，后者却被作者归入廉价暴政强化的一环。把相隔千年的身体习俗摆进同一本比较书，最能显出作者随手穿行文明的手笔。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是两位作者视野最开阔的一本书，把政治哲学、人类学田野、历史比较和当代新闻熔进同一个隐喻系统；它的优点是画面感与解释力，代价是某些地方的解释弹性太大。</p>
+<p>先承认它的高明之处。红皇后效应把国家能力增长和社会动员放成同步变量，纠正了自由派叙事里常见的单向戒心，仿佛国家一扩权，公民就注定输。瑞典、拉哥斯和波哥大三个案例从不同层面展示国家机器扩大同时社会也扩大，确实比简单大小国家之争更有解释力。规范牢笼概念也把社会内部的压迫拉进国家自由讨论，让没有政府就没有压迫这类无政府浪漫论很难站住。</p>
+<p>第一位要提的批评来自外部学界本身，而且说到点子上。经济学家阿维纳什·迪克西特2021年在《经济学文献杂志》发表书评，称赞本书主题宏大、历史案例气势惊人、文字精彩，同时指出两个主要概念“国家”与“社会”应当拆开来用，才能看清各自内部以及跨范畴之间的复杂互动，而且应当正面处理那些与全书论题相抵的反例。</p>
+<p>这个批评很准。书里的“社会”有时是一股团结监督国家的能力，有时又是种姓、宗族、宗教教派或帮派交织的碎网；同样是社会很强，瑞士社会能约束国家，威玛平行社团社会却互相撕裂，作者用了不同形容词把它们分别归位，可预测边界在哪就变得模糊。</p>
+<p>类似的批评也出现在较友好的书评里。《图书馆杂志》2019年的星级书评盛赞本书例证丰富且面向普通读者可及，同时直说论点简单、例子复杂，书里重复之处不少。实际读15章会明显感到同一个论点被反复讲，先给一个精彩小故事，再套回国家与社会平衡或规范牢笼。篇幅来到600页英文原版时，这种反复既帮助记忆，也容易让读者觉得很多案例是在给既定结论做插图。</p>
+<p>第二处问题是证据的选择性与因果回推。书横跨希腊城邦、雅典、罗马、中国历代、印度古共和国、意大利城邦、非洲无国家社会直到当代欧洲与美洲，涉猎之广令人佩服，可每个地区只取能嵌进模型的几段典型故事。中国几千年被归成专制成长与周期调整，印度几千年被归成种姓束缚，尺度这么长时，反例和内部多元经验很容易被压缩成背景噪音。中国7世纪到18世纪地方自治、商业网络与公共慈善的复杂性，或印度基层共同体超越种姓的动员，都没有得到与威玛同等密度的分析。</p>
+<p>第三处是把自由定义为不受宰割之后，经济自由与政治自由的紧张处理得偏轻。作者希望用社会政策补市场以扩大包容，对海耶克批评社会福利国家也拿瑞典作反例。瑞典确实是漂亮案例，可瑞典是从门阶较高、同质性较强的小国一路长成；拿瑞典证明大福利国家不会滑向专制没问题，拿它暗示类似道路随处可复刻就太快。拉哥斯外包收税、与市长母亲领导的市场协会谈判的例子也提示另一个现实，许多“社会合作”本身可能包含非正式权力垄断和讨价还价特权，并非纯净公民美德。</p>
+<p>第四处是纸煳国家概念很生动，却可能把低能力专制与纯行政无能混得太紧。作者说纸煳国家掌权者故意不建能力以免动员社会，拉哥斯后来的改革正好说明只要领导人换激励就能建能力；可是很多发展中国家官僚体系的烂账还来自财政根本收不到钱、技术人才大量外流、基础通信交通条件差与族群语言分裂。把怕动员说成首要原因，会低估一些结构性资源约束，也让人少问了那些没有选民压力的小国为什么同样长期低效。</p>
+<p>关于本书这本电子版本要特别提醒读者。OPF与书末版权页标明是卫城出版2020年1月繁体中文初版，译者与作者署名用台版译名，但电子正文却混杂了大量简体字和繁体字，例如同一页里会出现“国家”与“歷史”混排，章节标题也用阿拉伯数字直接贴中文字。引号内我们严格保留这种原文用字，不做繁简替换，所以有些引句看着像半简半繁，并非本稿笔误。</p>
+<p>若读者要拿引文去正式简体中译本对照页码，字句和人名译法都会不同，例如本书把哈耶克译作海耶克、把Allende译作阿叶德。读这本时建议先忽略个别字的繁简跳格，直接跟着15章大图走；对作者给中国史和现代部分下的判断，也宜当作一种外部宏观解释框架来参照，不宜替代更细的历史研究。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 正文观点、史实数字与引文均据本书电子文本核对，文本版权页与OPF标卫城出版2020年1月版（刘道捷译），英文原版2019年；该电子文本正文存在明显简繁混排，本稿引号与锚点内字句严格照录原文以保持子串核验一致，未擅自统一简繁。</p><p>2. 第4、7、8、14章部分死亡估计与社会指标来自原书引述的研究与统计，本稿照录作者口径，未独立复核原始数据集；对中国历史与现代部分的概括限于本书理论框架的转述，敏感政治事件细节从略。</p><p>3. 第四部分引用阿维纳什·迪克西特2021年《经济学文献杂志》第59卷第4期书评摘要及2019年《图书馆杂志》星级书评观点，来自公开网络书评页面；其余批评为解读者的判断。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《自由的窄廊》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E8%87%AA%E7%94%B1%E7%9A%84%E7%AA%84%E5%BB%8A#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
