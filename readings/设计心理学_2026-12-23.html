@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>设计心理学（全四册） · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E8%AE%BE%E8%AE%A1%E5%BF%83%E7%90%86%E5%AD%A6#catalogue" title="把《设计心理学》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">设计心理学（全四册）</div><p class="cover-sub">一位认知科学家用四本书追问，人和造出来的东西怎样才能相处得好。</p></div>
+<div class="cover-meta"><p><strong>著者</strong>唐纳德·诺曼</p><p><strong>译本</strong>小柯、张磊、何笑梅、欧秋杏译 中信出版社</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">四册书分别回答四个问题。东西为什么不好用，复杂是不是一种错，情感在设计里算什么，机器变聪明以后人该怎么办。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　用不好一样东西，多半要怪设计。好设计让人看得出能做什么，做了有回应，出了错能挽回。在此之上，复杂可以被管理，美和感情会影响使用，会自己做决定的机器还必须让人看得懂、猜得到。</p></div>
+<div class="primer"><p><strong>读法</strong>　第一册是地基，建议先读。第二、第三册可以按兴趣挑。第四册写在自动驾驶普及之前，适合拿今天的经验去对照。</p></div>
+<h3 class="marker">第一册《日常的设计》，从一扇推不开的门说起</h3>
+<p>诺曼从门讲起。他有个朋友在欧洲一家邮局，走进一排漂亮的玻璃门，推开了第一道，却困在两排门之间，因为看不出下一道该推哪一边。这种让人出丑的门后来就叫诺曼门。</p>
+<p>他提出两个基本要求。可视性是指一眼能看出可以做什么，易通性是指能明白这东西是怎么回事。工程师常常抱怨用户乱来，诺曼的回答是，“我们必须接受人类行为的本来方式，而不是我们希望它应有的方式。”</p>
+<p>为了讲清这件事，他区分了两个常被混用的词。示能是物和人之间可能发生的动作关系，意符是告诉人在哪里动手的记号。他的概括很干脆，“示能决定可能进行哪些操作。意符则点明操作的位置。”一块平板能推，贴在门上的那块板就是在说推这里。</p>
+<p>另外几样工具是映射、反馈和概念模型。控制钮的排列要和它控制的东西对得上，操作之后要马上有回应，使用者脑子里要有一个大致正确的运行图景。</p>
+<p>概念模型最难，因为设计师和使用者之间没法当面说话，全靠产品本身传话。他举过一台冰箱的例子，两个旋钮像是分别管冷冻室和冷藏室，实际并非如此，主人照着自己的理解去调，越调越糟。</p>
+<p>他把这套工具归成七条原则，可视性、反馈、概念模型、示能、意符、映射和约束。七条里没有一条讲好看，全在回答使用者的两个问题，现在能做什么，刚才发生了什么。</p>
+<p>反馈也要有分寸。没有反应，人会以为没按上，于是再按几次。反应太多太响，人又会想办法把它关掉。好的反馈及时、看得懂，重要的和不重要的分得开。</p>
+<p>映射的例子在炉灶上最常见。四个灶眼排成方形，四个旋钮排成一条线，哪个管哪个只能靠猜或看标签。把旋钮也排成和灶眼对应的形状，标签就用不着了。</p>
+<h3 class="marker">人是怎样行动的，又是怎样怪错自己的</h3>
+<p>第二章把行动拆成七个阶段，从定目标、做计划，到执行、观察、比对结果。中间有两道沟。一道在执行这头，不知道怎么做。一道在评估那头，不知道做成了没有。设计的任务就是在两道沟上架桥。</p>
+<p>人遇到机器出毛病，常常以为自己笨，于是不吭声。诺曼把这叫作沉默的阴谋。大家都不说，设计者就以为没有问题。反复失败还会让人认定自己学不会，从此放弃尝试。</p>
+<p>人脑里的处理也分层次。很多动作是下意识完成的，遇到新情况或者卡住了，意识才接手。所以问用户刚才为什么那样做，得到的常常是事后编出的理由，观察比询问可靠。</p>
+<p>他还指出，人对因果有强烈的解释冲动。按下开关后恰好停电，会以为是自己弄的。对一台机器形成错误的理解以后，人会照着这个理解一直做下去，还很有信心。</p>
+<p>第三章讨论知识放在哪里。很多东西我们并没有记住，也照样用得好，因为线索摆在外面。人天天用硬币，却说不清上面的图案。法国曾发行一种十法郎硬币，和已有的另一种硬币太像，公众分不清，引起了混乱。</p>
+<p>密码是反面例子。规则定得越严，人越记不住，只好写在纸上贴在手边。他的结论是，“密码要求越复杂，系统越不安全。”</p>
+<p>记忆和意义分不开。日本一位教授总记不住摩托车转向灯开关该往前推还是往后拉，后来换了个想法，把它理解成跟着车把转动的方向，一下就顺了。东西本身没变，心里有了讲得通的图景，就不用硬背。</p>
+<p>文化也会改变什么叫自然。多数人觉得未来在前面，南美的艾马拉人却把未来放在背后，因为过去看得见，将来看不见。设计师认为理所当然的方向，换一群人未必如此。</p>
+<p>第四章讲约束。物理的、文化的、语义的和逻辑的限制，可以让人几乎不可能装错、按错。办公室里一排一模一样的电灯开关，是他长期的心病。实在想不出自然的办法时，还有最后一招，大家统一标准，学一次到处能用。</p>
+<p>约束里力度最大的一类叫强制功能，不完成前一步就做不了下一步。比如车门开着不让挂挡，或者东西没取走就不给下一步。它很有效，可一旦妨碍正事，人就会想办法绕开，例如拿纸篓顶住自动关闭的安全门。</p>
+<h3 class="marker">事故里的人为差错</h3>
+<p>第五章是全书分量最重的一章。通常说百分之七十五到九十五的工业事故出于人为差错，诺曼认为这个数字恰好说明问题在系统。一个环节总在同一处出错，该改的是那个环节。</p>
+<p>他把差错分两类。失误是目标对了，动作做岔了。错误是一开始判断就错了。前者多见于熟手的自动动作，后者出在情况没看清、规则用错或知识不够。</p>
+<p>追查原因要多问几层为什么，不能查到某个人操作不当就停手。特内里费机场两架大型客机相撞，五百八十三人遇难，背后有时间压力、天气、通话含混和下级不敢坚持己见，单怪一位机长解释不了。</p>
+<p>对策也有成套的工具，清单、让发现问题的工人随时停线、让装错的零件根本装不进去、允许撤销。航空业还有匿名上报险情的系统，让人敢于说出差一点出事的经历。他的主张是，“消除“人为差错”这个词，取而代之的是谈论沟通和互动”。</p>
+<p>自动化在这里埋着一个悖论。机器接手了容易的部分，人越来越少动手，等机器应付不了时，交给人的恰恰是最难的情况。</p>
+<p>所以他要求把系统设计成预料到人会出错。重要操作能撤销，危险操作要再确认，几道防线层层叠着，哪一道漏了还有下一道。人被打断是常事，系统应当帮人记住刚才做到哪里。</p>
+<p>他也没有把个人责任一笔勾销。有意违规是另一回事。不过他提醒，许多单位的规程多到照做就干不完活，员工抄近路做成了受表扬，出了事才被追究，这样的规矩本身就该改。</p>
+<h3 class="marker">设计怎样做，又为什么总做不好</h3>
+<p>第六章给出以人为本的流程。先观察真实的人，再提想法、做样品、测试，一轮轮循环。他做顾问时有条原则，“从来不去解决问到我的问题”，因为客户提出的往往只是表面症状。</p>
+<p>现实中时间和钱总是不够。他半开玩笑地立了一条定律，“产品研发流程启动的那一天，就已经晚点，并且超预算。”</p>
+<p>第七章讲商业压力。功能越堆越多，对手有的自己也要有。新技术从发明到普及常常要几十年，电话上看见对方的设想在十九世纪就有了。他对技术变化和人性的关系看得很清楚，“科技在发展，但人的本性不变。”</p>
+<p>创新有两种。一种是渐进的改良，靠不断观察和修补，大多数好产品由此而来。另一种是颠覆式的，多半由新技术带来，起初常常粗糙，也常常失败。只靠问用户，问不出第二种。</p>
+<p>键盘是常被提起的例子。通行的字母排列并非最优，可大家已经学会，换掉的代价远大于收益。设计一旦成为习惯，就有了自己的生命。</p>
+<p>第一册还给读者留了一句安慰，“请记住，这不是你的错”。在他看来，遇到困难的那一刻，更该被追问的是做出这件东西的人。</p>
+<h3 class="marker">第二册《与复杂共处》，复杂和费解要分开</h3>
+<p>二十多年后，诺曼回头处理一个常见的误解。人们嘴上要简单，可生活本身就复杂，工具要应付复杂的生活，自然简单不了。他把复杂和费解分开。复杂是事情本来的样子，费解是让人摸不着头脑的状态。</p>
+<p>美国前副总统戈尔那张堆满纸张的办公桌，外人看是混乱，主人却知道每样东西在哪里。懂得其中的结构，复杂就不困扰人。反过来，只有几个按钮的东西，猜不出按下去会怎样，照样让人头疼。</p>
+<p>他借用计算机科学家特斯勒的看法，“每个应用程序都有固有的不可简化的复杂性。”这部分总得有人承担。自动挡让开车的人轻松了，变速箱内部却复杂得多。表面的简单，是设计师替用户扛下了麻烦。</p>
+<p>可是消费者在店里比较两样东西，往往挑功能多的那个。他说得很直白，“把东西做简单，人们就不会买。”厂商和评测者也偏爱功能清单，于是想做简洁产品的人处处吃亏。</p>
+<p>他举过一个为五十岁以上人群做的简洁手机，只留几项功能，最后并不成功，原因之一是店员不愿推荐。反过来，一款相机按照人们分享照片的整个过程来设计，把传照片这类麻烦藏到后面，卖得很好。复杂没有消失，只是换了承担的人。</p>
+<h3 class="marker">标记、服务和排队</h3>
+<p>管理复杂要靠记号。有些是刻意做的，有些是别人无意留下的。站台上还挤着人，说明车没走。雪地里的脚印告诉你路在哪。诺曼把后者叫作社会性语义符号，好设计应当善用它。</p>
+<p>他主张少弹出错信息。系统既然知道哪里填错了，就可以直接指给人看、帮人改，让事情接着做下去。录节目时让人选节目名称，比让人设定频道和起止时间省心得多，任务还是那个任务，换了一种说法就简单了。</p>
+<p>默认选项和小小的强制也有用。多数人不会改默认值，所以默认值应当是对他们有利的那个。需要记很多步骤的事，可以拆开、标注、列清单。</p>
+<p>人自己也在动手改造环境。餐厅里分不清哪个瓶子装盐，有人靠位置记忆，有人换成透明瓶。草坪上被踩出的小路，说明规划者画的路和人想走的路对不上。</p>
+<p>复杂不只在器物上，也在服务里。医院、快递、咖啡店都有前台和后台，任何一环交接不好，顾客看到的就是一团糟。设计一台机器不够，要设计整个过程。</p>
+<p>美国铁路公司请设计公司重做高速列车的内饰，对方回答说问题不只在车厢，乘客的整个旅程从查时刻、买票到下车都要一起看。苹果的音乐播放器受欢迎，也因为找歌、买歌、传歌这一串事情被一并做顺了。</p>
+<p>排队是他写得最细的一段。等待难免，但可以让人知道为什么等、还要多久，让人有事可做，让队伍公平。结尾尤其重要，因为人记住的常常是最后的感受。记忆比现场宽厚，一段烦人的旅程事后可能只剩好风景。</p>
+<p>第二册最后把责任分给两边。设计者要给出清楚的结构，使用者也得花时间学。他写道，“简单是存在于头脑中的。”飞机驾驶舱在外行眼里吓人，受过训练的人看得井井有条。</p>
+<p>网上影片租赁公司网飞的一段经历可以当旁证。公司嫌一个账户下分设多人档案太复杂，宣布取消，用户立刻抗议，十一天后功能恢复。那一小群人离不开它。删功能看似在做减法，删掉的也许正是别人生活里需要的部分。</p>
+<h3 class="marker">第三册《情感化设计》，好看的东西更好用</h3>
+<p>第三册开头是三把茶壶。一把的壶嘴和把手长在同一边，根本倒不了水。一把是建筑师格雷夫斯设计的可爱水壶。一把泡完茶可以放倒，让茶叶离开水。诺曼收藏它们，可每天早上真正用的是一个金属滤茶球。</p>
+<p>第一册出版后，有设计师批评照那套原则做出来的东西好用但难看。这一册算是回应。他引用日本研究者对取款机界面的实验，以及以色列学者特拉金斯基的重复验证，说明人会觉得好看的界面更容易用。</p>
+<p>心理学家艾森的研究则表明，心情好时人思路更开，遇到小毛病愿意换个办法。焦虑时注意力收窄，只会更用力地重复同一个动作。所以压力场合的设计要格外清楚，轻松场合可以容忍一点小瑕疵。</p>
+<p>他把人的反应分成三层。本能层看外形、颜色、手感，瞬间就有好恶。行为层看用起来顺不顺。反思层关心这东西说明我是谁，让我想起什么。三层对应外观、使用乐趣和自我形象。</p>
+<p>三层常常打架。过山车让本能层害怕，反思层却为自己敢坐而得意。苦咖啡、恐怖片也是这样。所以没有一种设计能讨好所有人，只能想清楚给谁用、在什么场合用。</p>
+<h3 class="marker">三层设计各管什么</h3>
+<p>本能层有相当的共性，圆润、明亮、对称的东西容易讨人喜欢。行为层要看功能、易理解、易用和手感。他发现一些软件团队从没看过用户怎么操作，产品自然别扭。德国车厂一度不愿装杯架，认为车就该专心开。</p>
+<p>反思层最受文化和经历影响。同样是看时间，有人选一块读法古怪、要琢磨一下的手表，有人选结实的运动表。纪念品常常做工粗俗，却能勾起一段旅行。旧照片值钱的地方全在记忆里。</p>
+<p>信任属于慢慢长出来的感情。他说起自己一把厨刀，买时只觉得不错，切过千百次从没出过岔子，才当它是朋友。汽车油量表也要开过几趟，人才知道能信几分。</p>
+<p>通讯工具则两面都有。短信常常没什么内容，传的是我在这里、我们还好。可一个人的保持联络，就是另一个人的被打断。开车打电话危险，主要因为心思到了别处，免提并不能解决。</p>
+<p>美国一家蛋糕粉公司的故事很有名。市场研究者解释说，“蛋糕粉有点儿太简单了，顾客感受不到成就感，没有产品的参与感。”后来配方改成要自己打一个鸡蛋，做蛋糕的人重新有了自豪感。</p>
+<p>他还写到音乐、电影和电子游戏。电影让观众在三层上同时被带动，技术最好不被察觉。游戏让人从旁观者变成参与者。开水壶可以唱出和弦，可各种机器的哔哔声只让人烦，因为耳朵没有眼皮。</p>
+<h3 class="marker">机器要不要有情感</h3>
+<p>第三册后半转向机器人。他认为将来的自主机器需要某种自己的情感系统。怕摔下楼梯，电量低时像饿了一样去充电，一件事久做不成就像人那样受挫，转去干别的，避免几个机器互相干等。</p>
+<p>他举的场景是端一杯咖啡。机器仆人等咖啡机，咖啡机等杯子，杯子在等洗碗机，洗碗机又等仆人去收脏杯子，谁也动不了。仆人等烦了先走开，反而把死结解开了。</p>
+<p>这不要求机器模仿人类的喜怒。他反对装出来的笑脸，表情应当真实反映内部状态，让人知道它是自信还是困惑。他也提醒，人太容易相信会回话的东西。早年一个叫伊莱扎的简单程序，只会照脚本反问，就让人认真地向它倾诉。</p>
+<p>结尾他说人人都是设计师。摆桌子、改房间、写个人网页，都是在把批量生产的物件变成自己的东西。磕碰和污渍带着故事，目录里勾选颜色给不了这种亲近。</p>
+<h3 class="marker">第四册《未来设计》，两句独白不是对话</h3>
+<p>第四册开头，诺曼开着车走山路，妻子吓得紧抓扶手，他让她放心。可换成汽车收紧安全带、竖起座椅，他反倒马上减速。同事问他，为什么听车的不听妻子的。他的回答是，妻子可以商量，汽车只有单向的命令。</p>
+<p>朋友汤姆不爱用导航，抱怨说，“它不让我做主。”诺曼认为这类系统并没有在沟通，人下指令，机器回指令，“两句独白并不能构成对话。”</p>
+<p>另一位朋友的车开着自适应巡航，下高速匝道时前面忽然没车，它便自己加速到高速车速。工程师先怪司机忘了关，再答应加个功能补上。诺曼指出，机器的聪明其实存在设计者脑子里，设计者不在场，意外就没人接。</p>
+<p>根子在于人和机器没有共同领域。两台机器通信前要先握手，对齐规则和状态。熟人之间靠共同经历，几个字就懂。机器只能看到传感器量到的东西，猜不出你从冰箱拿鸡蛋是自己吃还是做给别人。</p>
+<h3 class="marker">让机器可以被看懂</h3>
+<p>他的办法之一是向马学习。骑手收紧缰绳就亲自控制，放松缰绳就让马多做主，松紧可以连续变化。德国和美国的研究团队正拿这个比喻设计汽车和飞机。</p>
+<p>另一个例子是荷兰代尔夫特城里的自行车流，书里译作戴佛特。行人过街，最安全的办法是匀速直走，让骑车人自己绕开。突然停下或躲闪反而危险。机器也一样，可预测比猜人心思更要紧。</p>
+<p>他赞赏自然信号。水壶的响声从低到高，不用看说明就知道快开了。没有声音和反馈，人就抓瞎。一家新酒店的玻璃电梯安静到让开会的人接连错过三趟。“安静固然好，然而完全无声就未必很好。”</p>
+<p>路面的震动、发动机的声响也在告诉司机车开得多快。车厢做得越安静舒适，人离真实路况越远，有些反馈需要工程师有意补回来。</p>
+<p>他还讲到会放大力气的协作机器人。工人轻轻一提，沉重的发动机就动起来，碰到预先设定的虚拟墙壁便停住。人觉得是自己在搬，方向和判断也确实在人手里。</p>
+<p>他对半自动化最不放心。全靠人或全靠机器都还好办，机器做大半、出事时突然交还给人，最危险。人长时间只看不动，注意力必然下降。有司机照着导航把车开进河里。</p>
+<p>科罗拉多有位学者给自家装了能学习习惯的系统，房子猜他要睡了就关灯调温。他加班晚归，竟觉得房子在等他回去。猜对时很方便，猜错时人还得反过来教它。丹佛机场的行李自动分拣系统更惨，花了大钱最后拆掉。同一座机场的无人电车运行顺畅，因为轨道上的情况简单得多。</p>
+<p>第四册同时给出另一条路。剑桥和美国学者的智能家居实验里，有会提醒人注意新字条的冰箱磁铁，有帮人回忆刚才做到哪一步的厨房屏幕，用不用由人决定。诺曼的态度是，“重要的是增强，而不是自动化。”</p>
+<p>第六章把经验收成六条法则。信号丰富自然，行为可预测，概念模型好，输出易懂，持续告知而不烦人，控制与结果自然对应。最后一章谈机器人、人口老化和改造住宅来迁就机器，后记干脆让一台机器接受采访，说将来由它们照顾人类。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">四本书的话题差别很大，底下是同一个立场。责任在造东西的一方，而造东西的人必须先弄懂人。</p>
+<h3 class="marker">把错误当成线索</h3>
+<p>诺曼最坚持的一点是，个人的失败常常是设计的报告书。一个人按错按钮，可以责备他，十个人都按错，就只能看那个按钮。把矛头从人挪到系统，事故才有可能减少。</p>
+<p>这个立场有道德含义。被机器难住的人常常羞愧，老人尤其如此。告诉他们问题不在自己身上，是一种解放。同时它也给设计者加了担子，不能再拿一本厚说明书当挡箭牌。</p>
+<h3 class="marker">人是有限的，也是有感情的</h3>
+<p>他的出发点是认知科学。记忆有限，注意力会漂，熟练动作会跑偏。设计要为这样的人做，不能假设使用者永远清醒耐心。</p>
+<p>情感化设计补上了另一半。人还会喜欢、会依恋、会借物品讲自己的经历。好用只是及格线，一样东西能陪人多年，要靠三层一起起作用。</p>
+<h3 class="marker">好的沟通是双向的</h3>
+<p>四册里反复出现的另一个词是沟通。第一册里，设计师靠产品向使用者说话。第二册里，记号和服务流程在说话。第三册里，外形和表情在说话。第四册追问机器能不能听。</p>
+<p>按这个线索看，反馈、自然信号、可预测性其实是一件事。人需要知道对方现在的状态和接下来的打算。同事之间如此，人和机器之间也如此。做不到对话的地方，至少要做到不让人猜。</p>
+<h3 class="marker">把责备换成提问</h3>
+<p>诺曼对待事故的方式可以搬到任何一个团队里。出了错先别问是谁，先问当时他看到了什么、系统给了什么提示、为什么这样做在那一刻显得合理。连续追问几层原因，往往会走到排班、流程和界面上去。</p>
+<p>惩罚最省事，可下一个坐到同一位置的人，面对的还是同样的按钮和同样的压力。把错误当线索，前提是说出错误的人不会因此倒霉，否则线索根本到不了设计者手里。</p>
+<h3 class="marker">复杂和自动化都要讲分寸</h3>
+<p>第二册反对把简单当口号，第四册反对把自动化当口号。两处的道理相通。能力可以很强，但结构要让人理解，控制权要让人知道在谁手里。</p>
+<p>机器越能干，沟通越重要。他并不怕机器聪明，他担心的是半聪明的机器自作主张，又说不清自己在干什么。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">四册里有几处写得特别好，单拿出来也值得读。</p>
+<h3 class="marker">乐高警用摩托</h3>
+<p>诺曼让人把一套乐高警用摩托的零件拼起来，没有图纸。大多数人能拼对。形状决定哪些能插在一起，这是物理限制。警察面朝前坐，是语义限制。红灯在后、车上的警字要正着，靠的是文化习惯。最后剩下一个零件只有一个空位，靠逻辑。</p>
+<p>几种约束叠起来，人不用记任何东西就做对了。这个小实验把他整套理论装进了一堆塑料块里，读完很难忘。</p>
+<h3 class="marker">患者在哪里</h3>
+<p>他走进一间医院的控制室，看见医生们盯着一排屏幕，夸他们把所有病人的信息集中到了一起。医生说病人就在面前。他看了半天看不见，护士指给他，才发现人埋在设备和读数后面。他问的是，“那么患者在哪里？”</p>
+<p>这一问让人心里一紧。系统做得越全，人越可能只看数字。这里没有一句理论，道理已经说完了。</p>
+<h3 class="marker">三十四秒的天气预报</h3>
+<p>第二册引了一位读者来信。电视天气预报在很短的时间里塞进英国各地区好几天的情况，配上倾斜的地图和不停移动的镜头。三十四秒以后，普通观众已经晕了，还是不知道自己住的地方会不会下雨。</p>
+<p>信息样样正确，却没有按看的人需要的方式摆放。诺曼拿空管人员作对照，他们话也又快又密，但每条指令先报航班号，飞行员只需在听到自己时集中精神。做汇报、写通知的人，从这一段能学到很实在的东西。</p>
+<h3 class="marker">同样认错字，为什么结果两样</h3>
+<p>苹果早年的手持设备牛顿主打手写识别。它用复杂的数学匹配整个单词，认错时给出的结果和笔迹看不出任何关系，用户只能骂机器蠢，漫画家也拿它开玩笑。</p>
+<p>后来的系统按字母辨认，把 hand 认成 nand，人一看就明白是自己那一笔写短了，反而愿意下次写认真些。Palm 让用户学一套简化字母，同样靠错得可以理解而成功。</p>
+<p>诺曼当时就在苹果任职，这段自述很有分量。人能原谅看得懂的错误，原谅不了莫名其妙的错误。今天用任何智能助手的人，大概都有体会。</p>
+<h3 class="marker">让危险看起来更危险</h3>
+<p>荷兰交通工程师蒙德门主张在一些城区撤掉红绿灯、标线和分隔，让车和人混在一起。开车的人心里没底，只好放慢车速，互相看着走。英国一条繁忙商业街按这个思路改造，书中说事故下降了百分之四十。</p>
+<p>书里引一篇报道的标题，“让驾驶看起来更危险，反而可以使开车更安全。”诺曼顺势设想让方向盘松一点、让浴室看上去更滑。他自己也承认没有把握，而且没有厂商愿意卖一辆像出了毛病的车。敢把没想通的念头写出来，这一段因此很有意思。</p>
+<h3 class="marker">副总和一个聊天程序</h3>
+<p>上世纪六十年代，一位研究员的电脑里开着伊莱扎。周末公司副总进来，以为对面是研究员本人，打字交谈。程序照例反问和追问，副总越聊越气。最后他留下电话让对方打来，忘了打句号，程序一直等着。</p>
+<p>副总打电话把研究员从睡梦中叫醒，质问为什么对他无礼。一个只会套句式的程序，能让人真的动气。今天读到这里很难不停一下，现在的对话系统比它强太多，人把它当人看的倾向只会更明显。</p>
+<h3 class="marker">咖啡机与出庭的汽车</h3>
+<p>他的幽默也好。自动咖啡机按一下就出咖啡，可从此要加水加豆、拆洗除垢。麻烦并没有消失，只是从睡眼惺忪的早晨挪到了自己方便的时候。</p>
+<p>他还虚构过一段法庭问答，汽车作为证人指控车主没看路，车主想删它的记忆卡，幸亏它有密码保护。另有一则愚人节故事，一位司机被车道保持系统困在环岛里十四小时。笑过之后会发现，里面用到的技术当时都已经装车了。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这套书教人换一种眼光看身边的东西。它也有时间的痕迹和论证上的松处。</p>
+<h3 class="marker">最值得带走的</h3>
+<p>我认为第一册至今最结实。意符、映射、反馈、差错两分，这些概念拿来检查一个应用、一张表格、一套办事流程都管用。自己做东西的人，可以每次问三句，看得出能做什么吗，做了知道结果吗，错了退得回来吗。</p>
+<p>第五章对差错的态度尤其该带走。它适用于公司复盘，也适用于家里。先问是什么让人容易这样做，再谈谁做了什么。当然系统视角不能替个人免掉一切责任，明知故犯和粗心大意仍要分开看，诺曼自己也区分了蓄意违规。</p>
+<h3 class="marker">需要打折的地方</h3>
+<p>四册书分别写成，重复不少。茶壶、炉灶、软件提示反复出现，第四册的几个观点在相邻章节说了两三遍。连读会累，挑着读更好。</p>
+<p>好看的东西更好用这句话要小心。那类界面实验量到的，多半是人觉得好不好用，和实际做得快不快是两回事。美能让人更有耐心，这我信。它能否弥补糟糕的操作，需要另看证据。三层模型是方便的分类，作者在第四册也说它过于简化。</p>
+<p>撤掉交通标志、让危险显眼这类主张，适用范围很窄。书里也说高速公路仍需要规则。风险补偿到底有多强，研究者争论很久，不能当定律用。</p>
+<p>还有一处张力。第一册劝人不要怪自己，第四册讲手写识别时又说让人觉得是自己没写好反而有利。两者可以调和，前提是人能看出怎么改正。看不出原因的自责只是负担。</p>
+<p>案例的年代也要留意。苹果的掌上设备、车载导航、短信缩写，今天读来像旧闻。原理还能用，例子需要读者自己换成手机应用和智能音箱。第二册称赞过的某家银行网点设计，书里也交代后来并没有延续下去，好设计未必能活过公司的变动。</p>
+<p>他写的多是美国、欧洲和日韩的经验。把这些原则搬到手机扫码点餐、政务小程序和单位的审批系统上，我觉得同样成立，只是那里的使用者常常没有换一家的余地，设计者的责任就更重。</p>
+<p>还有一点值得留意，四本书大多从个人和产品的关系出发。谁决定做什么产品、谁从默认设置里得利，这类问题碰得不多。有些难用是故意的，取消订阅的按钮藏得深，并非设计师不懂映射。分析这种情况，光靠认知科学不够，还得看利益。</p>
+<p>自己动手时，我会先做三件小事。找一个没用过这件东西的人，看他操作，忍住不解释。把他停顿和做错的地方记下来。每处问一句，能否让东西本身说清楚，而不是另贴一张说明。这样做花不了多少钱，比开会争论谁的方案更好要快。</p>
+<h3 class="marker">放到今天读</h3>
+<p>第四册的预言有得有失。作者估计完全自动驾驶还要二十到五十年，现在部分城市已经有无人出租车，在更广的范围里仍没做到。他担心的半自动化交接问题，一直很现实。</p>
+<p>他说人和机器难以有自然对话，这一点被今天的大语言模型改变了不少。可是会说话并不等于有共同领域。一个助手答得很流利，你仍然不知道它看到了什么、下一步要做什么。六条法则拿来衡量今天的产品，一条都没过时。</p>
+<p>第三册设想机器需要情感来排定轻重缓急，作为工程比喻可以理解。它会不会真有感受，是另一个问题，书里没有回答，我也不认为能从这里推出答案。</p>
+<p>读这套书最大的收获，是少一点对自己的无名火。下次被一扇门、一个开关或一个页面难住，可以停一下看看它给了什么线索。看出毛病在哪，就已经在像设计师那样想事情了。</p>
+<p class="closing-quote">好的工具让人看得懂、做得对、错了能回头。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本稿依据中信出版社四册合编电子版的正文写成，图片未逐一查看，注释和参考文献没有通读。四册译者不同，个别术语和人名前后不一，个别年份正文与注释对不上，引文照录中译本。</p><p>2. 书中的统计数字、实验结论和企业案例按作者的叙述转述，没有逐项核对原始研究。第四部分关于实验局限和当下技术状况的判断是我的看法，不是书中内容。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《设计心理学》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E8%AE%BE%E8%AE%A1%E5%BF%83%E7%90%86%E5%AD%A6#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
