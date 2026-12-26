@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>怪诞人群 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%80%AA%E8%AF%9E%E4%BA%BA%E7%BE%A4#catalogue" title="把《怪诞人群》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">怪诞人群</div><p class="cover-sub">一部追问现代西方人为何在心理上如此特别的大书，答案落在中世纪教会的婚姻禁令上</p></div>
+<div class="cover-meta"><p><strong>著者</strong>约瑟夫·亨里奇（Joseph Henrich）</p><p><strong>译本</strong>锺榕芳等译，远见天下文化 2022 年繁体中文版</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">一个哈佛人类学家发现，心理学课本里的人类多半只是少数富裕社会的大学生。他花了十四章追问这少数人从哪里来。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　西方人更个人主义、更爱分析、更信任陌生人。作者认为起点是中世纪西方教会禁止近亲结婚和多妻，拆散了大家族，人们只好自己结社、进城、做买卖，心理随之改变，最后通向现代制度和工业革命。</p></div>
+<div class="primer"><p><strong>读法</strong>　全书是一条很长的因果链。下面按链条的顺序讲，每一环都交代证据是什么，批评放在最后一部分。</p></div>
+<h3 class="marker">从一顿午饭开始</h3>
+<p>2006 年亨里奇到不列颠哥伦比亚大学任教，和两位心理学家洛伦萨扬、海涅吃午饭时聊起一件事。心理学实验的受试者绝大多数来自北美、北欧和澳洲，光美国大学生就占了大头。</p>
+<p>三人在 2010 年发表论文，给这类人起了个缩写 WEIRD，指西方、受过教育、工业化、富裕、民主，连起来正好是英文的怪异。论文的意思是，这群人放在全人类里常常处在分布的最边缘，拿他们代表人性很危险。</p>
+<p>导论先举识字的例子。学会阅读会让胼胝体变厚，让大脑处理面孔的区域向右半球偏移。这些改变不靠基因，靠的是一种文化技能。作者由此立下全书的底层主张，文化可以改造大脑、荷尔蒙和生理，进而改变心智。</p>
+<p>识字又和宗教有关。路德主张信徒要自己读经，新教地区的识字率于是先冲了上去。在普鲁士，离威登堡每远一百公里，新教徒比例下降约百分之十。非洲的新教传教区，识字率也比天主教区高。</p>
+<p>可是新教为什么偏偏能在中世纪末的欧洲传开？作者认为那时许多欧洲人已经很个人主义了，新教只是给这种心理盖上了神圣的章。要解释这种心理，得往前再推一千年。</p>
+<p>开篇还抛出三个问题，全书都围着它们转。世界各地的心理差异从哪里来？为什么西方社会常常落在分布的一端？这些差异对工业革命和欧洲向外扩张起了什么作用？读这本书时记住这三问，后面再多的数据也不会迷路。</p>
+<h3 class="marker">这群人怪在哪里</h3>
+<p>第一章摆出一组对照。让人用我是开头造句，美国大学生多写性格和爱好，肯尼亚的马赛人和桑布鲁人有八成以上写自己和别人的关系。前者把自己看成一堆属性，后者把自己看成网络上的一个结。</p>
+<p>联合国外交官曾享有违规停车免罚权。1997 到 2002 年间，纽约开出十五万多张罚单。英国、瑞典、加拿大、澳大利亚的外交官一张没欠，埃及、乍得、保加利亚的外交官人均超过一百张。没人能罚他们，剩下的只有各自带来的习惯。</p>
+<p>乘客难题问的是，朋友开车撞了人，你是唯一的证人，愿不愿意在法庭上替他撒谎。加拿大、瑞士、美国约九成人不愿意。尼泊尔、委内瑞拉、韩国多数人愿意帮朋友。</p>
+<p>类似的差别还有很多。这类人从众更少，耐心更足，内疚多于羞耻，看人先看性格，判错先问意图。斐济的亚萨瓦岛上，有意和无意在道德判断里几乎没有分别，洛杉矶人则最看重意图。作者提醒，这些是连续的分布，不是两种固定的人。</p>
+<p>耐心的量法很朴素。问人愿意现在拿一百元，还是等一年拿更多。瑞典人只要一年后超过一百四十四元就肯等，卢旺达人要到两百多元。作者又提到棉花糖实验，能等的孩子长大后读书更久、存钱更多，耐心是一种会带来后果的习惯。</p>
+<p>信任的差别同样大。问卷里问大多数人是否可信，挪威约七成人说可信，特立尼达和多巴哥只有百分之四到五。一个国家内部也不齐，美国北达科他和新罕布什尔约六成，阿拉巴马和密西西比只有两成上下。</p>
+<p>思考方式也不同。给人看猪、狗和另一种家畜之类的组合让人分类，分析式的人按属性归类，整体式的人按关系配对。智利的马普切农民多半把猪和狗放在一起，理由是狗看守猪。这样的回答并不笨，只是先看事物之间怎么相处。</p>
+<h3 class="marker">人是靠抄作业活下来的</h3>
+<p>第二章到第四章暂时离开欧洲，建立理论工具。1803 年英国囚犯巴克利逃进澳洲荒野，和当地的瓦萨荣人生活了三十年。没有这些人教他，他早就死了。人类的本事大半存在群体的知识里，单个人的脑子装不下，也想不出。</p>
+<p>群体积累的做法里最重要的一类是社会规范。分享食物、乱伦禁忌、婚姻规则、集体仪式，都借着人本来就有的亲情、配对和面子心理扎下根。守规矩的得好名声，坏规矩的被议论和排挤。</p>
+<p>农业出现后，土地要有人守。能动员更多人打仗的群体胜出，父系氏族、表亲婚、长幼权威和祖先崇拜于是一层层长出来。新几内亚的伊拉西塔村能维持两千五百多人，靠的是一套从邻近群体抄来的仪式，而且抄错了几处，错的版本反倒更能把人拧在一起。</p>
+<p>第四章讲神。人在被暗示有神看着时会更大方。摩洛哥马拉喀什的店主，在宣礼声中更愿意把钱全部捐出。在太平洋的九十六个社会里，没有超自然惩罚信仰的地方几乎发展不出复杂的酋邦。相信神会惩罚人，是合作规模变大的一块垫脚石。</p>
+<p>实验里还有一个细节。分钱游戏中，没有任何提示时人们平均给出两块多，被神的字眼暗示过的人给出四块多，分文不给的比例从四成降到一成多。提到警察和法院的世俗字眼，效果差不多，说明起作用的是有人监督的感觉。</p>
+<p>信仰要传下去，还得有人用行动担保。殉道、斋戒、捐献这些代价高昂的举动，让旁观者相信说的人真信。经常重复的单调仪式则磨练自制。作者认为世界性宗教把这几样配齐了，于是越传越广。</p>
+<p>文化学习还会倒过来改造身体。社会认可谁，人的大脑奖励回路就跟着调整对什么感到愉快。规范一旦内化，违反时会难受，看到别人违反也想管。所以制度靠的不只是惩罚，它长进了人的好恶里。</p>
+<p>分享食物是一个清楚的例子。单个猎人打不到猎物是常事，整个游群互相分肉，挨饿的风险就大幅下降。分享靠规范撑着，藏肉的人会被嘲笑和议论。人对亲人和伙伴本来就有的感情，被规范放大到更大的圈子。</p>
+<p>朱瓦希人还有一套起名规则，同名的人彼此当亲戚看待，走到一百多公里外也能找到可以投靠的家。仪式里的同步舞蹈和合唱让参与者感到彼此一体。作者认为这些是人类扩大合作圈的早期技术。</p>
+<p>群体之间的竞争决定哪些规范传得开。赢的方式不只打仗，还包括吸引移民、被邻居模仿、活得更好和生得更多。经过很长时间，能让大家出力、少内斗的规矩越积越多，并不需要谁事先想明白。</p>
+<p>氏族是其中最成功的一套。它规定从父居住、财产按父系传、一人犯事全族担责、婚姻由长辈安排、晚辈听长辈、人人敬祖先。作者认为早期国家也建在这套东西上面，皇帝被比作父亲。西方绕开亲属制走向现代，是历史上一条弯曲的小路。</p>
+<h3 class="marker">教会改了婚姻规则</h3>
+<p>第五章是全书的枢纽。在人类学的民族志图谱里，一千两百多个社会中有一半完全没有西方人习以为常的那几项亲属特征。今天全世界约十分之一的婚姻发生在表亲之间，英国、美国、荷兰只有千分之二左右。</p>
+<p>作者把差别追到西方教会的一套规定，他称为婚家计划。它禁止血亲和姻亲通婚，范围一度扩到六代表亲，同时禁止多妻、纳妾和收养亲属继嗣，要求结婚须本人同意，鼓励新人另立门户，支持用个人遗嘱处分财产。</p>
+<p>这些规定让大家族很难靠联姻和继嗣把人与地锁在一起。没有继承人的财产常常流向教会，到公元 900 年前后，教会约占西欧三分之一的耕地。作者承认教会并没有设计一个新社会的意思，动机里有信仰，也有利益。</p>
+<p>这套规定推行了几百年，时紧时松。六世纪末教宗格里高利一世回信答复英格兰传教士的问题，明确表示表亲不宜成婚。到十一世纪，一个人要避开的各级亲属可达两千多人。1215 年拉特兰会议才把禁婚范围缩到三代。</p>
+<p>结果之一是西欧很早出现一种少见的婚姻模式。男女到二十多岁才结婚，有相当一部分女性终身不嫁，新婚夫妇单独过日子，年轻时常到别人家里做几年帮工。同一时期的中国，不结婚的女性只有百分之一二。</p>
+<p>第六章给出量化证据。他做了一个亲属紧密度指数。亲属网越紧的社会，人越从众、越敬长、越少信任陌生人，献血越少。受西方教会管辖的时间越长，表亲婚越少，今天的心理也越接近他说的那一端。</p>
+<p>指数之外还有几组对照。经典的从众实验里，面对众人一致的错误答案，弱亲属社会的人跟着错的比例约两成，强亲属社会高到四五成。表亲婚多的国家，外交官欠的罚单多，献血的人少。掺了惩罚机制的合作游戏里，有些社会的人还会反过来报复惩罚自己的人。</p>
+<p>第七章把尺子缩小到一国之内。意大利北部表亲婚很少，西西里超过百分之四。南部一些省份几乎没有人向陌生人捐血，支票用得少，现金存得多。欧洲几百个地区的比较也显示，历史上离主教座堂越久的地方，这类心理越明显。</p>
+<p>中国是一个旁证。水稻区需要邻里长期协作，宗族更发达，广东的宗族曾占去约三分之一耕地。同样是汉族大学生，来自稻作省份的比来自麦作省份的更偏整体式思维。作者还认为，1950 年的婚姻法以政府之力做了教会花几百年做的事。</p>
+<p>为了排除遗传和地理的干扰，作者比较了移民到欧洲的第二代。这些人在同一个国家长大、上同样的学校，父母故乡亲属网越紧的人，个人主义越弱、越从众、对陌生人越不放心。制度离开了，习惯还跟着家庭传了一阵。</p>
+<h3 class="marker">一夫一妻与市场</h3>
+<p>第八章谈多妻制的算术。少数男人娶走多个妻子，就有许多男人一辈子娶不到。这些人没什么可输，更愿意冒险和犯罪。已婚男人还在婚姻市场上，睾酮也降不下来。菲律宾宿务的追踪研究显示，男人结婚生子后睾酮明显下降。</p>
+<p>教会推行的单偶制让更多男人成家。美国一项跟踪感化院少年的研究发现，同一个人结婚时期的犯罪明显少于单身时期。</p>
+<p>中国提供了另一个自然实验。独生子女政策加上重男偏好，让性别比逐渐失衡，到 2009 年男性比女性多出约三千万。研究发现性别比上升的省份，犯罪率随之上升。作者用它说明找不到配偶的男人增多会有什么后果，这和多妻社会是同一道算术题。</p>
+<p>第九章讲市场。亨里奇在秘鲁的马奇根卡人中做最后通牒实验，让一人提议分钱，对方可接受也可拒绝。洛杉矶人多半分一半，马奇根卡人常只给一成半到两成半，对方照收。跨二十多个社会的比较里，越靠市场生活的群体，对陌生人出手越接近对半。</p>
+<p>他由此认为，做生意靠的是公平对待生人的规范。熟人太密，买卖会绕着人情走。原书的结论是“薄弱的人際關係和強力的市場規範才能造就非個人市場，兩者缺一不可。”家族散开的欧洲人进城结成行会和城邦，马德堡法这样的城市法规被几十座城抄走。</p>
+<p>亨里奇的团队后来把实验做到了更多地方。在埃塞俄比亚的奥罗莫人中，住得离集市每近一小时路程，人在合作游戏里有条件合作的倾向就明显升高。市场本身不让人变自私，它训练人跟不认识的人讲公道。</p>
+<p>市场也有另一面。智利小镇上几家杂货店的价格能差出不少，居民照旧去熟人那家买，因为换店会得罪人。中国明清的徽商靠宗族网络做遍天下，作者认为这是亲属网的高明用法，和欧洲靠契约与城市法规做生意走的是两条路。</p>
+<p>中世纪欧洲的城市接触教会越久，长得越快，也越容易建立代议机构。人们从各地涌进城市，互相不沾亲，只能靠章程、誓约和行会管事。商人法、大学、修会都在这一时期成形，一套对外人也适用的规则慢慢铺开。</p>
+<h3 class="marker">战争、竞争与钟表</h3>
+<p>第十章说群体之间的竞争会把人心往合作上推。塞拉利昂内战后，受战火冲击大的村民对同村人分钱更平均，对外村人反而更苛刻。欧洲长期分裂混战，当家族已经拆散，人们加固的便是城市、行会、修会和教会这些自愿团体。</p>
+<p>温和的竞争也有效果。熙笃会鼎盛时有数百座子院，大学和行会互相抢人。美国各州放松银行管制后，企业竞争加剧，约十年间同意多数人可信的比例高出约十二个百分点。</p>
+<p>作者同时加了一个限定。竞争要在人能自由加入和退出团体的社会里才会推高普遍信任。在亲属网很紧的地方，竞争多半让各家各族抱得更紧。中国农村 1980 年代以后宗族复兴，大姓占比高的村子私营企业更多，走的就是亲属那条路。</p>
+<p>第十一章讲新的性格。中世纪晚期城市竞相装公共钟，时间开始论小时计价。伦敦法庭的证词显示，十八世纪后半叶人们的周工时拉长了约四成。熙笃会修院密的地区，今天的人更认同孩子应当学会勤奋。</p>
+<p>连性格结构也跟着变。心理学常说的五大性格，在玻利维亚的奇美内人那里只能测出两个维度。职业越多样的社会，各种性格特征越能分开组合。作者认为五大性格本身就是一种 WEIRD 现象。</p>
+<p>耐心和自制也能在长时段数据里看到影子。英格兰的利率从中世纪的百分之十上下降到工业革命前的百分之四以下，十四世纪长江下游的利率则高得多。欧洲一些地区的凶杀率从每十万人几十起降到两起以下。作者承认这些指标受很多因素影响。</p>
+<p>人对物品的态度也在变。自由选择职业和伙伴的社会里，人要靠自己的特点吸引别人，东西和成就便成了自我的一部分。作者用这个思路解释为什么有些人对到手的东西格外舍不得放开，也解释为什么心理学家总在寻找稳定的个性。</p>
+<h3 class="marker">法律、科学和新教</h3>
+<p>第十二章把链条接到制度上。当人被看成独立的个体，法律就容易写成个人权利，君主也可以被要求服从法律。修会选举院长，城市组织议会，选举和多数决先在小团体里练熟。瑞士的实验发现，祖先所在社区实行民主越久，今天的人越愿意跟陌生人合作。</p>
+<p>科学上的变化是敢于反驳古人、愿意署名和公开发现。新教把这一切推得更远，强调个人读经、内心信仰和职业天命。德国当年由地方君主决定臣民信什么，今天那些信新教的地区，人们每周多工作几个小时。同样的信仰也伴随着更高的自杀率。</p>
+<p>第十二章还列出另外三种变化。分析式思维让人相信世界有普遍规律，看重个人让发现归到某个人名下，不肯盲从让人敢说亚里士多德错了。哥白尼把太阳放到中心，作者看重的是他敢于推翻古人，而当时的社会容得下这种话。</p>
+<p>新教那一节有几组对照。新教徒比天主教徒更看重内心状态，一个人对父母没有感情却照样尽礼，新教徒的评价偏低。瑞士的公投里，新教地区更常投票反对缩短工时。天主教徒做错事可以告解，新教徒没有这条路，只好靠更卖力地工作消解不安。</p>
+<h3 class="marker">创新与全书收束</h3>
+<p>第十三章回答工业革命。创新多半是旧点子的重新组合，靠的是有多少脑子连在一起。作者称之为集体大脑。学徒离家拜师、工匠流动、大学和通信网络、各种学会，让欧洲这张网越织越密。</p>
+<p>他引用自己实验室的传承链实验。每代学员向上一代学一项很难的图像软件技能，只有一位老师的组进步有限，有五位老师的组到第十代平均分从二十多升到八十五以上。人没有变聪明，网络变大了。</p>
+<p>集体大脑还靠城市撑大。现代美国的数据里，城市人口每增加十倍，专利大约增加十三倍。作者列举印刷机、蒸汽机、走锭精纺机、硫化橡胶和电灯泡，说明每一项背后都有很多前人的零件，名字留下来的那位多半是最后一个拼装者。</p>
+<p>知识共享还需要规矩。十七世纪的学者靠书信结成所谓文人共和国，谁先公开发现，功劳归谁。英国的学会把科学家、工匠和商人聚在一起，学会多的地区后来专利和博览会获奖也多。法国胡格诺派多的城市，订购《百科全书》的人也多。</p>
+<p>欧洲的家庭规则还压低了生育率，使经济增长没有立刻被人口吃掉。最后一章把全书画成一张图，从教会的禁令到核心家庭，到城市和市场，到代议制和科学，再到创新和富裕。他称心理的文化演化是历史背后的暗物质。</p>
+<p>作者在结尾强调，这张图解释不了一切。地理和作物决定了欧亚大陆先富起来，这一点他接着戴蒙讲。一千年后格局为何翻转，才需要心理这一环。他也用不少篇幅反驳基因解释和财富解释。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书要改变的是一个默认假设，即人心到处一样，只有环境不同。</p>
+<h3 class="marker">心理是历史的产物</h3>
+<p>作者的第一层意思是，我们以为天生的东西，很多是在特定制度里长出来的。重视个人、相信普遍规则、看重内心动机，这些在许多西方读者看来近乎常识。放到人类历史里，它们是少数派。</p>
+<p>他也不把少数派当优胜者。书里反复出现的是代价，紧密亲属网提供照料、互助和归属，拆掉它会让人孤单。新教地区较高的自杀率就是他自己摆出来的例子。</p>
+<p>这个看法还改变了对人性一词的用法。实验室里测出来的公平感、耐心和自我评价，过去常被当作物种的出厂设置。作者认为它们更像方言，人人都有学语言的能力，学到哪一种要看生在哪里。研究人性因此离不开研究历史。</p>
+<h3 class="marker">制度搬不走</h3>
+<p>第二层意思针对现实。西方的议会、法院、公司搬到另一片土地上，常常走样，因为当地人忠于亲属是一种美德，任人唯亲在那里叫照顾自家人。第十二章记了一个阿富汗人解释为什么投给某人，理由是一长串姻亲关系，末了一句“他是我們的自己人。”</p>
+<p>终章把这种撕扯说得很直白，一个人会问自己“我到底是應該只重視對親屬的忠誠，還是要遵循攸關公正無私的正義的非個人準則？”制定政策的人若假定人人心理相同，就会对结果大感意外。</p>
+<p>他由此批评那种把制度当成零件来移植的做法。在从前没有国家、靠部族和氏族过日子的地方，突然装上一套议会和法院，人们的忠诚仍在原处，结果可能是腐败、内斗和停滞。改变需要先动到家庭和组织这一层。</p>
+<h3 class="marker">文化比基因快</h3>
+<p>第三层意思是划清界线。欧洲人的特别之处不来自血统。修士不生育，中世纪城市的死亡率高得要靠乡下移民补人口，这两处最能代表新心理的地方反而在淘汰相应的基因。靠教育和模仿传下去的东西，跑得远比基因快。</p>
+<p>所以书里所说的差异可以改变，移民的后代会逐渐靠近当地，只是旧习惯要隔几代才淡。他研究的移民子女身上，父母故乡的亲属制度仍然留着痕迹。</p>
+<p>他对财富解释也做了类似的处理。如果富裕造就了这种心理，最先推动工业革命的应该是贵族。实际投资公司、搞发明的多是城市中产、工匠和神职人员。同样富有的各国外交官和经理人，行为差异仍跟亲属和教会的历史对得上。</p>
+<h3 class="marker">他要和谁对话</h3>
+<p>这本书同时在对三种解释说话。一种说西方兴起靠理性觉醒和启蒙，作者认为启蒙思想家只是把早已长出来的直觉写成了理论。一种说靠地理和资源，他认为这能解释开头，解释不了后来。一种说靠好制度，他追问好制度为什么只在某些地方运转得动。</p>
+<p>他对本行心理学和经济学也有批评。前者把美国学生当成人类，后者假定人的偏好固定不变。在他看来，两门学科都漏掉了文化会改写心理这件事。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">这部书的好看处在于证据来源极杂，许多单个研究本身就像一则故事。</p>
+<h3 class="marker">手表帮不上忙</h3>
+<p>亨里奇在斐济做研究时，给当地助手每人买了电子表，盼着大家准时开会吃饭。结果“可是電子手錶根本沒有幫上忙。”有一次他发现一位很投入的助手，手表慢了二十五分钟，看样子已经慢了好几周。</p>
+<p>这个小场面把抽象的论点讲活了。钟表是一件工具，守时是一整套心理。后者得从小在按钟点运转的世界里长大才有。</p>
+<p>他顺手给出一段阿尔及利亚农民的对照。那里的人把匆忙看作失礼，把钟叫作恶魔的磨坊。书里又引富兰克林劝年轻商人的话，时间就是金钱。两句话放在一页上，不用多解释，读者就知道两种日子怎么过。</p>
+<h3 class="marker">抄错了反而更好</h3>
+<p>伊拉西塔村从邻居那里引进坦巴兰仪式时，没看懂原版的几处安排，把交叉分组和神灵权威弄得比原版更复杂。正是这些误抄让全村的人在不同仪式里互为伙伴，村子因此长到别人长不到的规模。</p>
+<p>作者用它说明，有效的制度常常没有设计者。身在其中的人说不清它为什么管用。他用了一个比喻，制度之于人像水之于鱼。教会改造欧洲亲属关系，在他笔下也是这样一件无心之事。</p>
+<p>读到这里我想起公司和学校里的许多老规矩。有些确实过时，有些看着多余，拆掉以后才发现它在悄悄维系着人和人的往来。伊拉西塔的故事不替旧规矩辩护，它只提醒人，改之前先弄清它在干什么。</p>
+<h3 class="marker">教会与睾酮</h3>
+<p>第八章把宗教史接到内分泌学上，一条禁多妻的规定改变了多少男人成家，成家又改变身体里的激素，激素影响冒险、耐心和对陌生人的判断。亨里奇写道“你可以在這裡看到教會是如何透過一夫一妻制婚姻，抓住了男性的睪丸。”话很粗，链条却讲得清楚。</p>
+<h3 class="marker">抄书的修士和种地的修士</h3>
+<p>熙笃会是书里反复出场的角色。修士自己下地干活，欢迎不识字的农民做杂务弟兄，每年各院院长开会交流磨坊、冶铁和种葡萄的办法。一种对劳动的看重和一套实用技术，就这样跟着修院网络传到偏远乡村。</p>
+<p>几百年后的问卷里，历史上熙笃会修院密的地区，人们更常认为孩子应当学会勤奋，同一国家内部比较仍然如此。单看一份相关数据不必太信，可它和打谷效率、钟点工资、周工时放在一起，勾出了一条工作观念变化的线。</p>
+<h3 class="marker">同一个村子两种待人</h3>
+<p>塞拉利昂的实验设计很巧。内战里的暴力落到谁家大半是随机的，因此受害多和受害少的村民可以直接比较。受冲击大的人对同乡更愿意平分，对远村人更不愿平分。</p>
+<p>这一处提醒读者，合作和排外可以同时变强。战争在欧洲催生了城市和议会，在宗族仍然牢固的地方，同样的冲击只会让人更抱紧自家人。同一种力量落在不同的社会结构上，结果相反。</p>
+<p>球场上也能看到同样的事。塞拉利昂一项针对年轻球员的研究发现，受战争影响深的人对队友更公道，比赛里也更容易犯规拿牌。同一股劲头，对里面是团结，对外面是好斗。</p>
+<h3 class="marker">打火机换不换</h3>
+<p>哈扎人是坦桑尼亚的狩猎采集者。研究者随机发给每人一个某种颜色的打火机，再问要不要换另一色。离市场远的哈扎人约一半会换，和理论上的预期差不多。靠近游客、开始卖工艺品的哈扎人多半抱着手里那个不放。</p>
+<p>美国大学生身上常见的敝帚自珍，在这里随市场接触而出现。作者坦白说这一章的解释比前面更带推测，因为很多证据只来自单个研究。</p>
+<h3 class="marker">高汤块的选择</h3>
+<p>刚果的巴亚卡人里也有类似对照。研究者让人选今天拿一个高汤块，还是明天拿五个。住在镇上、做雇佣工的人有一半多愿意等，在森林里游群生活的人不到两成愿意。</p>
+<p>作者的解释很公道。游群里的东西要分给开口的人，多出来的四块汤料等到明天也留不住。在那种规矩下，先拿走一块并不短视。所谓缺乏耐心，有时是对环境算得很清楚。</p>
+<h3 class="marker">我们才是怪人</h3>
+<p>全书最后回到开头的缩写。心理学教科书把美国人的反应写成人类的反应，把别人的不同归因于文化。作者把这个次序倒过来，需要解释的首先是自己这群人。结尾那句是“我們才是「特異」（WEIRD）的一群人。”</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一部让人读得兴奋、读完又该放慢脚步的书。它最有价值的部分和最有争议的部分，恰好不在同一处。</p>
+<h3 class="marker">站得住的部分</h3>
+<p>心理学样本太窄，这一批评如今很难反驳。大量实验表明，公平、信任、归因、耐心在不同社会差别很大。仅仅把这件事讲透，这本书就值得读。</p>
+<p>亲属制度影响人对陌生人的态度，这一环的证据也比较厚，有跨国、跨地区和移民后代几种比较彼此照应。它让我重新看待熟人社会里的许多选择，那些常被叫作不守规矩的事，往往是在守另一套规矩。</p>
+<h3 class="marker">需要打折的部分</h3>
+<p>最薄的地方在历史。麻省理工学院的历史学者麦坎茨在《跨学科历史杂志》撰文，认为书中的量化方法有缺陷，对欧洲教会法和家庭法历史的叙述也与专门研究者的共识不合。</p>
+<p>帕斯莫尔和沃茨的一篇预印本重新检查了教会婚姻规定与欧洲亲属结构的关系，质疑的正是全书的枢纽。《卫报》的书评也指出，教会规定在不同时间和地方的落实极不均匀。纸面上的禁令和村庄里的实际婚配，中间隔着很远。</p>
+<p>作者自己也留下了线索。中世纪缺少表亲婚的统计，他只能用亲属称谓一类的代理指标。跨国回归里他承认数据粗糙，加上控制变量后有些关系不大稳定。读者应该把这些话和那些整齐的散点图放在一起看。</p>
+<p>还有一层顺序问题。书中主张先有亲属关系瓦解，后有市场和城市。可是商业发达本身也会让大家族松散，很多地方的当代例子正是这个方向。两股力量多半互相推动，要从中世纪稀疏的材料里分出先后，难度很大。</p>
+<h3 class="marker">链条越长越要小心</h3>
+<p>全书从公元四世纪一直接到专利数量。每一环单看有道理，连乘起来的把握就小得多。气候、海运、煤炭、殖民掠夺和奴隶贸易在书里或一笔带过，或只说可能也起作用。说没有心理这一环就解释不通，比说心理是主因要稳妥。</p>
+<p>许多证据还是用今天的问卷去对应几百年前的主教区或修院。中间隔着宗教改革、战争、移民和义务教育，统计上的控制变量只能挡住想得到的干扰。这类研究适合提出问题，单独拿一项来定案就太重了。</p>
+<p>繁体版书前有林开世的导读，他一面称赞，一面提醒心理实验脱离情境，民族志图谱的资料多由一百多年前的西方人收集，非此即彼的分类让人想起旧日的文明等级论。作者一再声明不作高下评价，可叙事走向仍是欧洲先行一步。</p>
+<p>作者也预先做了一些防守。他说明差异是连续分布，强调基因不起主要作用，列出欧亚地理的先行优势，承认殖民与奴役的恐怖，也在性格和敝帚自珍两处自认证据单薄。指责他宣扬西方优越并不公平，批评应当落在证据和因果上。</p>
+<h3 class="marker">读中国那几页的感受</h3>
+<p>书里的中国多作对照组出现，稻作、宗族、1950 年的婚姻法，几个点连得很快。宗族确实是理解中国社会的一把钥匙，可科举、官僚制、长途商帮同样训练过人与生人打交道。作者提到徽商，把它归为亲属网络的妙用，这个判断值得懂明清史的人细究。</p>
+<p>另一点值得想。过去几十年的市场化和城市化发生得极快，按他的理论，心理应当在移动。书里给出了长期演化的框架，对两三代人之内的剧变说得不多。</p>
+<h3 class="marker">怎么读它</h3>
+<p>我建议把它当作一个大胆的假说，外加一座材料丰富的仓库来读。第一章、第九章、第十三章可以放心细读。第五章到第七章读的时候，手边最好放着质疑的意见。</p>
+<p>它给日常生活留下一个很实用的问题。遇到别人做事和自己不同，先别急着判定品行，问一问他从小欠着谁、靠着谁、怕失去谁。这个问题不需要接受全书的因果链也能用。</p>
+<p class="closing-quote">人心有历史，这一点本书讲得很有力。那段历史是否主要由教会的婚姻禁令写成，仍要留着问号。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据远见天下文化繁体中文版正文与书前导读通读写成，引文保留繁体原字。原书图表未逐一查看，注释、附录和参考书目未读。</p><p>2. 书评部分依据网上可见的摘要和节录，几篇批评文章未读全文，作者后续回应也未展开。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《怪诞人群》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%80%AA%E8%AF%9E%E4%BA%BA%E7%BE%A4#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
