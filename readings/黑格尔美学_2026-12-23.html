@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>黑格尔美学 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E9%BB%91%E6%A0%BC%E5%B0%94%E7%BE%8E%E5%AD%A6#catalogue" title="把《黑格尔美学》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">黑格尔美学</div><p class="cover-sub">从象征到古典再到浪漫，黑格尔把各门艺术排成一部精神认识自己的历史</p></div>
+<div class="cover-meta"><p><strong>著者</strong>黑格尔</p><p><strong>译本</strong>朱光潜译 商务印书馆</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">这是黑格尔在大学里讲美学的讲稿，由学生霍托根据提纲和听课笔记整理成书。朱光潜的中译本分成几册，从什么是美一直讲到喜剧的结局。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　美是理念的感性显现。艺术史就是精神内容和感性形式的关系史，先是内容找不到合适的形式，接着两者恰好吻合，最后内容溢出了形式。建筑、雕刻、绘画、音乐和诗依次对应这条路线。</p></div>
+<div class="primer"><p><strong>读法</strong>　第一卷讲原理，最抽象也最要紧。第二卷讲三种艺术类型，第三卷分门讲各种艺术。可以先读序论和第一卷论理想的部分，再挑自己熟悉的那门艺术读下去。</p></div>
+<h3 class="marker">开场　艺术配不配做学问</h3>
+<p>黑格尔一上来就把范围划定。他研究的是艺术的美，自然美不在正题里。理由是艺术美由心灵产生，而在他看来“只有心灵才是真实”的，一块风景或一朵花没有经过心灵这道手续，只能算心灵美的一种不完全的反映。</p>
+<p>当时有人认为艺术不过是消遣和幻相，不值得哲学严肃对待。他回答说，显现本身是本质所必需的，真理如果永远不显现，就什么也不是。艺术的幻相比日常现实里那些偶然琐碎的东西更接近真实。</p>
+<p>他给艺术安排的位置在直接感受和纯粹思想之间。艺术品是感性的东西，却已经被心灵处理过，颜色和声音在这里只为观看和倾听而在。人对它没有占有的欲望，不像饿了要把果子吃掉，看完之后它还原样留在那里。</p>
+<p>紧接着他又给艺术划了一条上限。宗教和哲学能用更高的方式把握真理，现代人习惯了反思和评判，面对艺术品总要先想一想。所以他说出那个著名的判断，就最高职能而言，艺术“对于我们现代人已是过去的事了”。</p>
+<p>方法上他反对两个极端。一头是只从现成作品里归纳趣味规则的鉴赏家，另一头是丢开作品、只谈美的理念的思辨。前者见树不见林，后者空洞无物，他要让经验材料和概念互相印证。</p>
+<p>他沿用前人的两个提法来铺路，一个是希尔特的“特性”，一个是歌德的“意蕴”。作品里的线条、颜色、石头、声音都要指向一个更深的东西，正如人的眼睛和面孔透露灵魂。</p>
+<h3 class="marker">三种流行看法先被请出去</h3>
+<p>第一种看法说艺术就是摹仿自然。黑格尔的比喻很刻薄，单靠摹仿和自然竞争，“就像一只小虫爬着去追大象”。古代画家画的葡萄能骗来鸽子，这只能说明手艺巧，说明不了艺术的价值。</p>
+<p>他认为人从自己造出来的东西里得到的快乐更高。发明一把斧头、一枚钉子，也比一件惟妙惟肖的仿制品值得骄傲。摹仿原则只管像不像，不问被摹仿的东西值不值得表现。</p>
+<p>第二种看法说艺术的任务是激发情绪，让人什么都感受一遍。第三种说艺术是为了缓和情欲、净化心灵、施行道德教训。他承认艺术确有缓和作用，古时丧事请人代哭，哭出来说出来，痛苦就成了可以观看的对象。</p>
+<p>可是一旦把教训当成目的，感性形象就成了多余的外壳。他主张艺术有自己的目的，那就是用感性形象显现经过和解的矛盾。康德指出审美快感不涉利害，席勒要在感性和理性之间找到统一，他认为两人方向对了，还需要再往前走一步。</p>
+<p>那个需要和解的矛盾是近代人特别熟悉的。一边是受需要和欲望支配的日常生活，一边是理性提出的普遍法则和义务，人夹在中间，像“两栖动物”。哲学用思想指出两边原是一体，艺术则让人直接看见这种一体。</p>
+<p>同一段序论里他还清算了当时流行的“滑稽”态度。一些浪漫派作家从费希特的自我哲学出发，把一切价值当成自我随手摆弄的东西。黑格尔认为这样的自我最后只剩空虚，对什么都认真不起来。</p>
+<p>人为什么需要艺术，他举了一个小例子。男孩把石头扔进河里，惊奇地看水面上的一圈圈纹路。人要在外在世界里打下自己的印记，从中认出自己，艺术是这种冲动的高级形式。</p>
+<h3 class="marker">美是理念的感性显现</h3>
+<p>第一卷的核心是一句定义，美是“理念的感性显现”。理念指精神性的、普遍的内容，感性显现指眼睛耳朵能直接接受的形象。两者缺一不可，光有道理是哲学，光有形状是装饰。</p>
+<p>美的理念最初出现在自然里。生命是理念的第一个形态，灵魂把各个器官统一成一体，一只手从身体上割下来，就只在名义上还是手。可是动物的灵魂藏在羽毛和鳞片下面，看不透。</p>
+<p>自然里也有形式上的美，整齐一律、平衡对称、合乎规律、和谐，一块晶体、一条波浪线都能让人愉快。这些仍是从外面加上的秩序，部分之间缺少从内部生出来的联系，所以层次不高。</p>
+<p>人也受困于自然和社会。每个人要吃饭、要做工、要依赖别人，许多目的互相牵制。他把这种处境叫作“世界的散文”。自由和无限在这里得不到完整的样子，艺术的必要性就从这个缺口里生出来。</p>
+<p>艺术要做的是清洗。它把偶然的、和主旨无关的东西去掉，让每一处外表都透出内在生命。他用眼睛打比方，说艺术要把形象表面的每一点都化成眼睛，化成“灵魂的住所”。</p>
+<p>这样得到的就是理想。理想是从一大堆偶然事物里“拣回来的现实”，仍然有血有肉。它的基调是静穆与和悦，痛苦可以进入艺术，但人物在苦难里要保持住自己。</p>
+<p>他引席勒的话“生活是严肃的，艺术却是和悦的”。浪漫型绘画和音乐里那种含着泪的微笑，熙德故事里的悲伤，都是这种和悦的变体。哭号到失控、笑到爆裂，在他看来都越过了艺术的界限。</p>
+<p>和悦并不等于轻松。古代雕刻里的神超然于纠纷之上，是一种静穆。悲剧人物受尽打击仍然是他自己，也是一种静穆。艺术可以写最深的苦难，要紧的是苦难中有一个没被压垮的内心。</p>
+<p>理想同摹写自然的关系，他借荷兰画来说明。荷兰人画酒馆、缝衣、杯子上的反光，题材平凡，却因为灌注了一个民族争得自由和富裕之后的快活，就有了理想性。决定高下的是灌注在里面的精神，题材本身倒在其次。</p>
+<h3 class="marker">时代、情致和人物</h3>
+<p>理想要活起来，就得有行动。黑格尔为此搭了一层层台阶，先是一般世界情况，再是具体情境，然后是冲突和动作，最后落到人物身上。</p>
+<p>最适合艺术的世界情况是他所说的英雄时代。那时法律和国家机器还没有定型，个人凭自己的性格行动，也为全部后果负责。阿伽门农的王杖是祖先亲手做的，俄底修斯亲手造了自己的婚床，器物上都带着人的气息。</p>
+<p>现代世界相反。法律、官僚、分工把事情都安排好了，个人只是链条上的一环。他认为这样的散文化环境很难产生古代意义的理想人物，艺术家常要退回过去，或者钻进家庭小天地。</p>
+<p>推动人物行动的力量他叫作“情致”，指占住整个心灵的正当力量，比如对亲人的爱、荣誉、对国家的责任。安提戈涅埋葬兄长就是情致的标本。一时的脾气和怪癖算不上。</p>
+<p>情境要能引出动作，最好含有冲突。冲突可以起于疾病、天灾这类自然变故，也可以起于血缘和出身，最深的一种由人自己的行为和信念造成。只有这一种能把人物的全部性格逼出来。</p>
+<p>古代诗里的神在这里也有了解释。雅典娜抓住阿喀琉斯的头发叫他按住怒气，写的其实是他自己心里的审慎。好的诗让神力和人心可以互相换读，神只管发号施令、人只管照办的写法是拙劣的。</p>
+<p>好的人物要丰富、明确、坚定。阿喀琉斯爱母亲、哭朋友、对敌人残忍，又向哭泣的老国王伸出手。黑格尔赞叹道，“这是一个人”。比起他来，中世纪传说里皮肤刀枪不入的好汉就显得单薄。</p>
+<p>朱丽叶原像一朵还没开放的花蕾，爱情一来就全部展开。她说“我付出的愈多，我保留的也就愈多”。一种情致里装得下整个人的丰富，这是他心目中性格描写的高处。</p>
+<p>反面例子是感伤小说里的“幽美的灵魂”。这种人看什么都不值得关心，只在心里自我欣赏，“像蜘蛛吐丝一样”织出幻想。性格没有骨头，动作也就无从发生。</p>
+<p>艺术作品最后要面对观众。他认为过分考证历史服装和器物，或者把古人完全改成当代腔调，都是偏差。艺术“是为全国的人民大众”，观众应当不靠渊博学问就能感到亲近。</p>
+<p>他举法国人把古代英雄都写成宫廷绅士，也举纽伦堡的萨克斯让圣经人物像本城市民一样说话。前一头抹掉了历史，后一头只剩本地趣味。好的处理保留时代面貌，同时让今天的人能懂其中的情感。</p>
+<p>艺术家这一头，他看重想象、天才和灵感，也看重苦练。简单而美的风格是“辛勤的结果”。灵感靠喝酒催不出来，有位法国作家坐在地窖里对着六千瓶香槟，诗意照样不来。</p>
+<p>他说的想象也不是随意空想。艺术家要见得多、记得牢，熟悉人心和事物的实际样子，再让要表现的内容渗透整个心灵。最好的独创恰恰让人看不出作者在卖弄个人癖好，只觉得事情本来就该这样。</p>
+<h3 class="marker">象征型　内容在找形象</h3>
+<p>第二卷讲艺术类型。第一种是象征型，主要指古代东方。这时精神还说不清自己要表达什么，只好抓住自然物来暗示。狮子暗示强壮，三角形暗示神的三重性，形象和意义之间总留着缝隙，意思暧昧。</p>
+<p>他说象征的起点是惊奇。人若还分不清自己和周围世界，就处在蒙昧里，没有什么让他惊奇。一旦从直接生活里抽身，自然物就既吸引他又让他不安，宗教、艺术和科学都从这里开头。</p>
+<p>印度艺术在他笔下是狂热的摇摆。抽象的绝对和具体的猴子、大象、恒河混在一处，为了表现无限，就把形象无限放大、无限增多。他承认其中有惊人的想象力，又认为内容和形式没有真正结合。</p>
+<p>古波斯的拜火教把光直接当作善，意义和事物还没有分开，在他看来连象征都算不上。长生鸟自焚又重生的传说则更进一步，死亡和否定进入了意义，自然的东西开始指向超出自然的东西。</p>
+<p>埃及才是象征型的典型。金字塔是一个巨大的结晶体外壳，里面包藏着离开肉体的精神。传说中的石像要等朝阳照上来才发声，精神还不能自己开口。</p>
+<p>狮身人面像最能概括这个阶段，人的头从兽身里挣扎出来。希腊神话里俄狄浦斯猜出斯芬克斯的谜底是人，象征就解开了。他把这理解为向精神发出的呼唤，“认识你自己”。</p>
+<p>象征型后来还发展出崇高的形态，印度和波斯的泛神诗、希伯来的《诗篇》。那里神无限高大，一切感性事物在它面前都显得渺小，形象再多也装不下内容。</p>
+<p>更后一步是寓言、比喻、寓意诗和教训诗。这时意义已经清楚，形象反倒成了附带的装饰，两者分了家，象征型也就走到头。</p>
+<h3 class="marker">古典型　恰好吻合</h3>
+<p>第二种是古典型，以希腊为代表。精神认识到自己是自由的个体，而最适合表现它的感性形象就是人的身体。内容和形式不再需要猜，彼此完全相称。</p>
+<p>希腊诸神是从自然力量里提升出来的。老一辈的提坦神代表原始的自然威力，宙斯一代代表政治、知识和技艺。神们有个性、有故事，又保持着高出尘世纠纷的安静。</p>
+<p>他讨论过前人对希腊神话的两种读法，一种按字面当故事看，一种处处寻找隐藏的象征。他的看法是神话里确实留有象征的残余，可是到了希腊人手里，神已经是自足的个性，不必再当谜语去猜。</p>
+<p>这种完美里藏着弱点。众神有个别性，互相牵扯，头上还压着看不清道理的命运。雕像的眼睛没有目光，缺少内在主体向外看的那一点。罗马时代讽刺诗兴起，现实和理想对立起来，古典型随之解体。</p>
+<h3 class="marker">浪漫型　内容溢出形式</h3>
+<p>第三种是浪漫型，范围从中世纪基督教一直到他那个时代。精神退回内心，认为真正的美在心灵里，外在世界怎样都可以，花木器具照原样搬进画里也无妨。</p>
+<p>他概括说，浪漫型艺术的基调是音乐的，一结合具体观念就成了抒情。死亡在这里有了新意义，它是否定之否定，灵魂经过痛苦回到自身。</p>
+<p>浪漫型先有宗教圈子。基督受难不能用希腊式的身体美来表现，爱才是精神的美，圣母对婴儿的爱最适合绘画。接着是世俗的骑士风，三个母题是荣誉、爱情、忠贞。</p>
+<p>这三个母题都从个人内心出发。荣誉是一个人对自己价值的看法，容不得别人碰。爱情是在另一个人身上找回自己，偏偏就只认这一个人，所以带着偶然性，常和家庭、国家发生冲突。忠贞则把自己交给一位主人，西班牙的熙德故事里写得最多。</p>
+<p>再往后是性格的独立。莎士比亚笔下的人物不代表什么普遍伦理，只是固执地做他自己。冒险也越来越散漫，到堂吉诃德，骑士理想同清醒的现实撞在一起。近代小说里的青年反抗社会，最后多半娶妻成家，和别人一样。</p>
+<p>终点是外在细节和主观幽默各走各的。画家可以什么都画，作家可以任意拿自己开玩笑。艺术家像一张白纸，任何题材、任何风格都可取用。新的神是人本身，歌德晚年的东方诗集显出一种无拘无碍的自由。</p>
+<h3 class="marker">建筑和雕刻</h3>
+<p>第三卷按门类重走一遍。五门主要艺术是建筑、雕刻、绘画、音乐和诗，只靠视觉、听觉这两种认识性的感官。风格上他分出严峻、理想和愉快三段。</p>
+<p>建筑最早，也最接近象征。他引歌德的话，“凡是把许多灵魂团结在一起的就是神圣的”，巴比伦塔就是这样的建筑。方尖石柱象征阳光，迷宫和金字塔各有暗示。</p>
+<p>古典建筑有了明确用途，房屋和神庙为人服务。柱子负责支撑，墙负责围绕，各司其职。他提到施莱格尔把建筑比作冻结的音乐，也赞许希腊神庙向横里铺开的爽朗。</p>
+<p>高惕式教堂代表浪漫型建筑。内部封闭起来让人收心，尖顶和柱子又一路向上。里面同时有人讲道、有人看病、有人受洗、有丧事经过，各做各的，谁也不妨碍谁。</p>
+<p>雕刻是古典艺术的中心。它用有重量的材料塑出精神和身体不可分割的统一，不用颜色，不刻目光。他细讲希腊侧面像、衣褶、姿势和材料，几乎是一部雕刻欣赏课。</p>
+<p>木头、象牙、黄金、青铜和大理石，各有各的性格，他一样样比较。埃及雕像缺少生气，母亲抱着孩子也像一个思想的记号。到了基督教时代，内心痛苦成为题材，雕刻逐渐力不从心，米开朗琪罗这样的大师是在材料的边界上工作。</p>
+<p>他也坦白说，现代人看古雕像常觉得冷淡，要先学习、研究、反复观看才能欣赏。而要这样“兜圈子”才达到的欣赏，并非艺术的直接目的。绘画正因此让我们感到更亲切。</p>
+<h3 class="marker">绘画和音乐</h3>
+<p>绘画把立体压成平面，黑格尔认为这是有意的抛弃。平面摆脱了物体的独立存在，画只为看画的人而在。颜色和光影让内心生活得以透出来。</p>
+<p>绘画的理想题材是爱，尤其是圣母的爱。古代神话里的尼俄伯失去儿女后化成石头，玛利亚心碎了却没有变成石头，痛苦里仍保持着爱。</p>
+<p>风景画的价值在心灵同自然情调的共鸣。荷兰风俗画则是“生活中的礼拜天”，他说整个心都充满欢乐的人不可能彻底邪恶。凡是关于人究竟是什么的认识，都是绘画的合适题材。</p>
+<p>技术上他依次谈透视、素描和着色，认为着色才使画家成其为画家。意大利绘画从僵硬的拜占廷传统里走出来，到拉斐尔达到顶峰。</p>
+<p>他把荷兰和德意志绘画另作一路。荷兰人经历宗教改革，又从西班牙统治下挣脱出来，对自己挣来的城市、房屋、器皿和节庆格外珍爱。画家用最精细的手艺画这些东西，看画的人也就分享到那份满足。</p>
+<p>音乐连平面也抛弃了。声音随生随灭，直接进到内心，听众和对象之间的距离消失了。节拍让散开的时间有了规则，自我在反复中认出自己。</p>
+<p>和声里的不协和要求解决，旋律则是灵魂的歌唱，自由地服从规律。他坦承自己对音乐不大熟悉。他推重莫扎特器乐里各种乐器像对话一样的配合，也担心脱离内容的纯器乐只剩行家的兴趣。</p>
+<p>他顺手记下了当时的剧院风气。意大利观众看歌剧，不重要的场面里聊天、吃东西，一到精彩的唱段立刻聚精会神。他替罗西尼辩护，认为旋律里有真实的灵魂，不必处处死扣歌词。</p>
+<p>配歌词的音乐，他主张歌词要朴素扎实。过于深奥的诗反而难谱，内容空洞的词更不行，好比厨子“不能用烧焦的猫来做成兔肉饼”。</p>
+<h3 class="marker">诗　艺术的顶点和出口</h3>
+<p>诗用语言，声音降为符号，真正的材料是内心的观念和想象。所以诗能容纳一切内容，译成另一种语言或改成散文，价值仍能保住大半。他称诗是“人类的最普遍最博大的教师”。</p>
+<p>正因为诗离感性材料最远，艺术走到这里开始解体，一头通向宗教的表象，一头通向科学的散文。他区分诗和历史、演讲术，要求诗是一个独立自足的有机整体。</p>
+<p>语言本身也有历史。最早的诗人仿佛第一个“教全民族把口张开来说话”，普通的字眼在当时都带着新鲜劲。后来散文成熟了，诗要靠比喻、词序和音律有意同日常话语分开。古诗重长短节奏，近代诗重韵，韵让人听见自己内心的回响。</p>
+<p>史诗展现一个民族的整个世界，可称这个民族的圣经。荷马写手杖、王笏、门柱都津津有味，因为人和器物还没有隔开。阿喀琉斯的愤怒把庞大的材料串成一体。</p>
+<p>他认为中国没有民族史诗，观照方式太早就偏于散文，小说和传奇却很发达。现代世界的史诗缩进家庭和小城，取而代之的是小说，他称之为近代市民的史诗。</p>
+<p>小说常写的冲突是内心的诗意同外在的散文环境相撞。主角起先反抗世界的秩序，后来或者同它和解，或者用另一种较美好的关系替换它。史诗失去的整体感，小说只能部分地追回来。</p>
+<p>抒情诗以诗人的内心为中心，一件小事、一缕情绪都可以成诗，整一性来自写诗的那个人。他尤其推重歌德，说他把一生接触到的一切都化成了诗。</p>
+<p>戏剧把史诗的客观行动和抒情诗的主观内心结合起来，是艺术的最高层。三整一律里只有动作的整一不可违背，时间和地点可以灵活。</p>
+<p>悲剧的冲突发生在两种都有道理的力量之间，各方又都片面。安提戈涅守护家庭和亡灵，克瑞翁守护城邦法令。结局毁掉的是片面性，两种力量本身的价值保留下来。</p>
+<p>古希腊的合唱队在他看来代表人民。英雄像大地上长出的花和树干，合唱队就是那片土壤。它不参与行动，只发出感叹和警告。近代悲剧的行动建立在个人意志上，硬搬合唱队只会失败。</p>
+<p>他还很看重上演。剧本要经得起舞台考验，演员应当深入人物，像诗人手里的乐器和画笔。只供案头阅读的戏，在他看来缺了戏剧的生气。</p>
+<p>喜剧正相反，人物追求本来空虚的东西，失败了也一笑置之，主体性毫发无损。他说没读过阿里斯托芬的人，很难懂得人怎能那样轻松愉快。</p>
+<p>近代悲剧的重心移到个人性格。哈姆雷特面对的并非两种伦理力量的对撞，难处在他自己。全部讲演在喜剧这里收束，精神和感性形象脱开，艺术走向解体。</p>
+<p>两者之间还有正剧。它让冲突缓和下来，以和解收场，容易滑向善有善报的道德剧。他对考茨布一类靠临时悔过讨观众欢喜的剧本很不客气，认为改变性格远没有那么便宜。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">一部讲稿要说的事可以归成几句，艺术是人认识自己的一种方式，它有历史，有高峰，也有限度。</p>
+<h3 class="marker">艺术管的是真理</h3>
+<p>黑格尔不接受艺术只是娱乐、装饰或说教工具。全书末尾他说，艺术“要展现真理”，使人从有限事物的束缚里解放出来。美和真在他那里是一回事的两面，差别在于美让真理直接被看见、被听见。</p>
+<p>所以评价一件作品，先要问它显现了什么。手艺是必要条件，像不像、巧不巧都是次要的。内容贫乏的作品，形式再圆熟也救不了，内容深刻而形象跟不上，同样算缺陷。</p>
+<p>他讲的内容不能理解成口号或大道理。艺术里的普遍东西必须长成一个具体的人、一件具体的事。抽象的德行穿上人形，只是冰冷的寓言。反过来，细节堆得再多而没有灌注生气的主旨，也只是清单。</p>
+<h3 class="marker">艺术有自己的历史</h3>
+<p>他把几千年的艺术排进一条线索。象征型是内容找形式，古典型是两者吻合，浪漫型是内容超出形式。建筑、雕刻、绘画、音乐、诗又大致对应这条线。</p>
+<p>这意味着没有一种风格可以永远复制。希腊雕刻好到无法超越，可是现代人想照着做，只能做出空壳。每个时代的艺术要从那个时代的世界情况里长出来。</p>
+<p>艺术的变化因此有内在理由，天才的偶然出现解释不了全部。一种形式走到圆满，它本来压着的矛盾就露出来，下一种形式从这里开始。他的辩证法在美学里表现得最具体，读者可以看着它一步步推进。</p>
+<p>这也让他对当时的复古风气很不客气。有人想靠复活北欧古神话来造德意志的史诗，他认为那些神早已死掉，现实里接不上任何东西。</p>
+<h3 class="marker">人要在世界里认出自己</h3>
+<p>从扔石子的男孩到荷马英雄的手造器物，到荷兰画里擦亮的杯子，同一个念头反复出现。人通过改变外物来认识自己，在一个亲手打过交道的世界里才感到自在。</p>
+<p>理想人物因此都是能为自己负责的人。悲剧英雄不推卸罪过，黑格尔甚至说，对自己的行为负责正是伟大人物的光荣。</p>
+<h3 class="marker">过去的事　说的是什么</h3>
+<p>那句“过去的事”常被读成艺术要死了。原文说的是艺术不再是认识最高真理的最主要方式。他同一处还说，可以希望艺术蒸蒸日上，“但是艺术的形式已不复是心灵的最高需要了”。</p>
+<p>他的意思是人们仍会画画写诗，也会欣赏古代神像，只是不再对着它下跪。现代人先反思后感受，这件事回不去了。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">这部书很厚，推演很硬，可是讲到具体作品时常常忽然生动起来。下面几处值得停下来慢读。</p>
+<h3 class="marker">摹仿的小虫和一斗豆子</h3>
+<p>驳摹仿说的那几页写得很痛快。有人练出百发百中把豆粒掷过小孔的绝技，到亚历山大面前献艺，亚历山大赏了他一斗豆子。黑格尔拿这个故事打发一切只求逼真的巧手艺。</p>
+<p>他还举古代画家的葡萄引来鸽子啄食，说这类故事受人称道，恰恰说明称道的人弄错了标准。能骗过鸟眼的画，对人还什么都没有说。</p>
+<p>他由此把问题翻过来。人值得为自己高兴的地方在创造，哪怕造的只是一枚钉子。艺术的价值要到人放进去了什么里找。</p>
+<h3 class="marker">花瓶里的橡树</h3>
+<p>论性格时他引歌德读《哈姆雷特》的比喻，“这个剧本是一棵大橡树插在一个漂亮的花瓶里”，树根长开，花瓶就裂了。一件大事压在一个承担不起它的人身上。</p>
+<p>到论近代悲剧时他又回到哈姆雷特。古代的复仇者背后有明确的伦理理由，哈姆雷特高贵的灵魂却不适合果决行动，在犹豫和环境的纠缠里毁掉。古今悲剧的差别，用一个人物就讲清了。</p>
+<h3 class="marker">寒冷的雕像和温暖的画</h3>
+<p>论绘画的开头有一段少见的老实话。古代雕像有时让人觉得冷淡枯燥，看一会儿就走开，不能全怪观众。绘画里有目光、有颜色、有我们自己身上也在起作用的东西，所以亲切。</p>
+<p>一个把希腊雕刻奉为理想典范的人，肯这样承认它的隔膜，反而让他的分类更可信。理想有它的代价，静穆的另一面就是疏远。</p>
+<h3 class="marker">吉他神手</h3>
+<p>讲音乐演奏时他忽然回忆起青年时代听过的一个弹吉他的人。那人原是纺织工，谈起话来迟钝寡言，写的曲子是缺乏趣味的军乐。可是一弹起来，听的人忘了曲子多差，他自己也忘了自己。</p>
+<p>整部抽象的讲稿里，这一段像一张快照。它说明演奏能让一件没有生命的器具变成灵魂的喉舌，也说明黑格尔并非只认大师和名作。</p>
+<p>他由此说到演奏者的自由。乐谱只给出框架，好的演奏者一面忠于作品，一面像当场创作。听众看到的除了一件作品，还有创作正在发生。</p>
+<h3 class="marker">赫克托耳告别妻子</h3>
+<p>史诗部分长段转述《伊利亚特》里的告别。妻子求丈夫留在城上，丈夫答说不能当懦夫，又预见城陷之后妻子被人拖去为奴。这番话沉痛动人，语气却始终是叙事的。</p>
+<p>黑格尔要读者看到，推动赫克托耳的是一种他本人无法选择的必然。同样的题材，抒情诗会让他尽情哭诉，戏剧会让他当场决断。三种诗体的差别在这一场里看得很清楚。</p>
+<h3 class="marker">安提戈涅</h3>
+<p>悲剧理论最有名的例子是《安提戈涅》。他说这部剧是“最优秀最圆满的艺术作品”之一。安提戈涅是公主，又是克瑞翁儿子的未婚妻，本该服从王命。克瑞翁是父亲和丈夫，本该尊重骨肉之情。</p>
+<p>两个人攻击的恰恰是自己生活里也有的东西。安提戈涅没等到婚礼就死了，克瑞翁失去儿子和妻子。片面坚持一种正当价值，就会毁掉另一种，也毁掉自己。</p>
+<h3 class="marker">最后的花环</h3>
+<p>结尾很短。他说自己用哲学方法，把艺术和美的每个特征“编成了一种花环”，希望讲者和听者在美与真的理想上长久相连。前面是上千页的概念推演，末尾却像一位老师下课前的话。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是我认为黑格尔最好读、也最耐用的一部大书。它的框架有明显的问题，框架里装的判断很多至今有效。</p>
+<h3 class="marker">框架要打折扣</h3>
+<p>三段论式的艺术史太整齐。东方艺术被整体放在低级阶段，印度、埃及、中国各自的传统，在他那里常只是通向希腊的台阶。他依靠的是当时的译本和游记，许多地方隔膜很深，对中国抒情诗的说法尤其站不住。</p>
+<p>建筑配象征、雕刻配古典、绘画音乐诗配浪漫，这套对应也常要靠例外来补。他自己就承认每门艺术都有越界的时候。读者把它当作一种分析工具比较合适，当作历史规律就会出错。</p>
+<p>他对喜剧以后的前景看得太窄。小说在他笔下只占几页，十九世纪后来正是长篇小说的黄金时代。绘画和音乐后来的发展，也远远超出了他设想的解体路线。</p>
+<p>另一方面，他并不像常说的那样只崇拜古典。他为荷兰风俗画辩护，给了莎士比亚极高的位置，也看出长篇小说要处理的根本冲突。理论框架把高峰放在希腊，具体判断常常走得比框架远。</p>
+<h3 class="marker">中译本的另一层声音</h3>
+<p>朱光潜的译文清楚耐读，难处常加注解。注释和译后记写于上世纪七十年代，带着明显的时代口吻，不时以马克思主义立场批评黑格尔首足倒置。读时要分清哪些是原书，哪些是译者的话。</p>
+<p>这些注也有实在的用处。术语怎么译、几种外文译本在哪里分歧、哪些地方黑格尔弄错了，译者都老实交代。遇到难句先看注，能省不少力气。</p>
+<h3 class="marker">站得住的东西</h3>
+<p>我最认可的是他对摹仿、煽情、说教三种艺术观的批评。今天的作品照样常靠逼真、刺激和正确的立场来讨好人，他的问题依然管用，这件东西让你认出了什么。</p>
+<p>论人物性格的部分也很硬朗。丰富、明确、坚定，反对把人写成一个标签或一团情绪，这几条拿来看今天的小说和影视仍然好使。</p>
+<p>悲剧理论的长处是让人看到冲突双方各有道理。很多争执难解，正因为双方守的都是值得守的东西。它的短处是太相信结局能和解，现实里和许多伟大作品里，有些损失并没有任何补偿。</p>
+<p>他对观众的态度也值得一提。他要求艺术不靠考据就能打动人，又要求内容经得起长久思量。今天许多作品两头只占一头，这个标准并不过时。</p>
+<h3 class="marker">怎么读</h3>
+<p>不必从头啃到尾。先读序论，再读第一卷论理想的部分，然后按兴趣挑门类。爱看画的读绘画章，爱读小说戏剧的直接读诗的部分。</p>
+<p>读的时候最好手边有作品。他说到某座雕像、某幅荷兰画、某出悲剧，找来看一眼，抽象的话立刻落地。</p>
+<p>他的判断也值得拿来争辩。比如现代人是否真的不再需要艺术给出最高的东西，每个认真看过一幅画、听过一首曲子的人，都可以用自己的经验回答。</p>
+<p class="closing-quote">黑格尔相信人能在一件作品里认出自己，这一点读完上千页仍然让人信服。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本文依据朱光潜译、商务印书馆出版的《美学》全书电子文本通读写成。原书由霍托据黑格尔提纲和听课笔记编成，未经黑格尔本人校订，个别表述可能出自整理者。</p><p>2. 书中关于各民族艺术和自然科学的说法受十九世纪初材料所限。文中引号内文字取自该中译本，引书中所引他人语句的地方沿用译本译法，译者注释和译后记的观点不代表黑格尔。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《黑格尔美学》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E9%BB%91%E6%A0%BC%E5%B0%94%E7%BE%8E%E5%AD%A6#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
