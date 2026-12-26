@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>黑格尔逻辑学 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E9%BB%91%E6%A0%BC%E5%B0%94%E9%80%BB%E8%BE%91%E5%AD%A6#catalogue" title="把《黑格尔逻辑学》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">黑格尔逻辑学</div><p class="cover-sub">让范畴自己动起来，从空无一物的有一路走到绝对理念的大书</p></div>
+<div class="cover-meta"><p><strong>著者</strong>黑格尔</p><p><strong>译本</strong>杨一之译 商务印书馆汉译世界学术名著丛书分科本</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">这部书通称《大逻辑》，分有论、本质论、概念论三编，写的是思维自身的那些范畴怎样一个推出一个。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　黑格尔认为，我们天天在用有、无、质、量、原因、必然这些词，却从没追问过它们彼此是什么关系。他从最空的一个词出发，让每个范畴暴露自己的不足，逼出下一个。</p></div>
+<div class="primer"><p><strong>读法</strong>　全书极难。先抓住每一编走的路线，再看他举的例子。例子往往比正文好懂，很多道理是在例子里点亮的。</p></div>
+<h3 class="marker">两篇序言和一篇导论</h3>
+<p>第一版序言从一件怪事说起。一个有文化的民族竟然没有了形而上学，黑格尔觉得这就像一座装饰得富丽堂皇的庙里没有供奉神。康德之后，人们相信超出经验去思考是危险的，旧形而上学垮了，新的却没有建起来。</p>
+<p>第二版序言写于1831年。他提醒读者，思维规定早就藏在日常语言里，大家用得太顺手，反倒不去看它。熟悉一个词和懂得它是两回事，熟知的东西“并不因此就是真知”。逻辑学要做的，就是把这些天天在用的范畴提出来单独审查。</p>
+<p>导论解释了这门科学的怪处。别的科学可以先说清对象和方法，再开始研究。逻辑学不行，因为什么是方法、什么是思维，正是它要研究的内容，只能在走完全程之后才说得清。</p>
+<p>它的内容是纯思维，即摆脱了感性材料的概念本身。黑格尔用了一个宗教式的比方，说这个内容好比上帝在创造自然和有限精神以前的样子。在另一处他又说，“逻辑的体系是阴影的王国”，这里只有单纯的本质，没有任何有血有肉的东西。</p>
+<p>至于方法，他只要求一条。否定并不等于一笔勾销。一个范畴被推翻时，推翻它的结果带着它的内容，是一个规定了的否定，因此比原来更丰富。全书就靠这一步一步向前。</p>
+<p>第二版序言还有一个漂亮的比方。人的精神像是在一张网里活动，网上结着一些较牢的纽结，那就是范畴。平时我们被它们牵着走，只有把纽结提到眼前看清楚，思维才算自由。黑格尔说到末尾，想起柏拉图把著作改了又改，觉得现代人该有闲暇作“七十七遍的修改才好”。</p>
+<p>他也交代了逻辑为什么显得枯燥。初学的人只看到一堆抽象名目，不知道它们有什么用。要等到在别的学问里吃过苦头，回头看这些名目，才明白里面压缩了多少东西。他拿格言作比，同一句话，青年说得出，也懂字面，分量却远不及阅世很深的成年人说出来。</p>
+<h3 class="marker">从哪里开始</h3>
+<p>开端是个难题。用一个直接的东西开头，会被问凭什么直接。用一个推出来的东西开头，它就算不上开端。黑格尔的回答是，无论天上地下，“都没有什么东西不同时包含直接性和间接性”。开端既是直接的，又要靠后面的全部进程来证明它。</p>
+<p>于是他从纯有开始。纯有没有任何规定，不是桌子的有，也不是红色的有。什么都说不出来的有，和无没有区别。所以他说“有与无是同一的东西”。两者一说出来就滑进对方，这个滑动叫做变。有、无、变，是全书的第一组三步。</p>
+<p>他知道这话听着像胡闹，专门回应了嘲笑。有人问，那么我口袋里有没有一百块钱岂不是一样。黑格尔说这是偷换，钱是一个有内容、有联系的具体东西，命题谈的只是纯有和纯无这两个抽象。</p>
+<p>变沉淀下来，就成了实有，也就是有某种规定的存在。实有带着界限，某物靠着不是别物才成为某物。有界限的东西注定要超出自己，这就是有限。</p>
+<p>有限的对面是无限。常见的无限是一个接一个数下去，越过一个界限又碰到一个界限。黑格尔认为这种无限很坏，它只是有限的无聊重复。真正的无限是有限在超出自己时回到自身，像一个圆。</p>
+<p>纯有并非他的发明。导论之后，他回顾了哲学史上最早抓住纯有的巴门尼德，又提到佛教以无为本原，赫拉克利特以变胜过这两个片面。古老的谚语说，出生里带着消逝的种子，死亡是新生的门户，在他看来讲的也是同一回事。</p>
+<p>有论第一编叫质。实有之后，他花了许多篇幅讨论某物和他物、界限、应当和限制。一个东西给自己划出界限，界限既是它的边，也是别物的起点。知道了界限，就已经在某种意义上站到界限外面去了。</p>
+<p>质的最后一步是自为之有，也就是只同自己相关的一。一会排斥出许多个一，许多个一又彼此吸引。他借此评论了古代原子论，认为把虚空当作运动的根源，是一个比表面看来深得多的想法，指的是否定性才推动东西。</p>
+<p>在这里他顺带谈到自由。把自己同一切切开，只守着纯粹的我，这种抽象的自由会变成恶。他说这是最顽固的错误，还自以为是最高的真理。</p>
+<h3 class="marker">量与尺度</h3>
+<p>质走完，进入量。量是漠不相关的规定，多一点少一点，东西还是那个东西。这里有对连续与分立的讨论，有对康德二律背反的批评，还有很长的关于微积分无限小的注释。</p>
+<p>数和计算在他看来是最外在的思维。康德认为七加五等于十二是综合判断，黑格尔说不过是按同一个动作往下数。他还警告，把计算当成教育的主要手段，会“把精神十全十美地变为一架机器”。</p>
+<p>量里面还分外延的和内涵的。一群东西有多少个，是外延。热到多少度、感觉有多强，是内涵。二十度并非二十个一度摆在一起，它是一个单纯的程度。精神方面的大小更是如此，性格的力量不能按占多大地方来量。</p>
+<p>关于数，他对毕达哥拉斯学派有同情也有批评。用数来表达思想，在思想还没有找到自己语言的时代是一种进步。今天还拿一、二、三去装哲学内容，只能是退步。</p>
+<p>量变到一定程度会撞上质，这就进入尺度。古人早有秃头和谷堆的难题，拔一根头发不算秃，拔到最后却秃了。水逐渐降温，到某一点忽然结冰。量的改变是渐进的，质的改变却是中断，“所以过渡就是一个飞跃”。</p>
+<p>他据此批评用渐变解释一切的习惯。以为事物本来早已在那里，只是小得看不见，这等于取消了产生和消灭。国家的大小、人口和财富增长到某种程度，原来的制度也会变得不合适。</p>
+<p>尺度这一编的底子是一个古老的想法，万物都有分寸，越过分寸会招来报复。他从比热、化合比例讲到音阶和谐，想说明自然里的质常常以一定的数量比例出现。一串比例连起来，像一条线上的许多结点，每到结点就换一种质。</p>
+<p>道德上也一样。一件小事多做一点少做一点，起初分别不大，越过某一处，轻率变成罪行，节俭变成吝啬。尺度走到尽头，一切质都成了同一个底子上的状态，这个底子就是通向本质的门。</p>
+<p>尺度之后还有一个过渡章，叫本质之变。当质和量的一切区别都可以互相转化时，剩下一个对什么都无所谓的底子。黑格尔认为这个底子还不够，它的区别是从外面加上去的。要让区别出自底子自身，思维必须换一种走法，这就是本质。</p>
+<h3 class="marker">本质论，退到事物背后</h3>
+<p>有论里的范畴是一个过渡到另一个，过去了就丢下。到本质论，范畴变成成对出现，彼此映照。黑格尔玩了一个德语的字根，说本质就是过去了的有。要知道一个东西是什么，得退到它直接呈现的样子背后。</p>
+<p>背后和表面的关系叫反思。表面起初被当成无关紧要的映象。可本质要是不映现出来，就什么也不是。映象是本质自己的映象。</p>
+<p>反思又分三种。建立的反思从自身出发立起一个对方。外在的反思面对现成的东西，从外面找一个普遍规定安上去，日常的评论多半属于这种。规定的反思把前两种合起来，立起的规定同时照回自身。同一、差别、矛盾，就是这样的反思规定。</p>
+<p>接着是几条被当作思维规律的命题。同一律说万物与自身等同。黑格尔说，一个人要是只会说植物是植物，大家会觉得他什么也没说。任何有内容的话都要在同一里带进差别。</p>
+<p>差别推到头是对立，对立推到头是矛盾。正数离不开负数，向东走的路程和向西走的路程，既是同一段路，又互相抵消。父与子、上与下、左与右，每一方都只在和另一方的关系里才是自己。</p>
+<p>他还借数学里的正负号说明对立。同一个数，记作正还是记作负，取决于从哪一边算起。欠债对欠债人是负，对债主是正。两方都要靠对方才有自己的意义，又各自摆出独立的样子，这就把排斥自己赖以存在的东西写进了自身。</p>
+<p>传统逻辑说矛盾不可思议。黑格尔反过来说，矛盾是“一切运动和生命力的根源”。一个东西只因为自身里有矛盾，才会动，才有活力。</p>
+<h3 class="marker">根据、现象与现实</h3>
+<p>矛盾消解在根据里。事物有根据，这话很对，却常常空洞。问行星为什么绕太阳转，答因为引力。问植物为什么生长，答因为有生长力。这只是把结果换个名字搬到背后去。</p>
+<p>另一种毛病是根据太多。一座房子可以有无数理由，一种刑罚既可说是补偿，又可说是威慑，还可说是教育。挑哪个都行，什么都能辩护。苏格拉底和诡辩派争的，正是这件事。</p>
+<p>根据这一章先分形式和质料，再分形式根据、实在根据和完全根据。房子为什么立得住，可以说因为地基，因为地基受重力压紧。可重力同样能让房子塌掉。从许多规定里挑一个叫根据，挑的标准并不在事情本身。</p>
+<p>他嘲笑那些自然科学里的解释，先从现象里抽出一个力，再用这个力解释现象，听起来像进了一间摆满虚构物件的屋子，力、物质、细孔，哪一样都没人见过。今天的读者可以不同意他对物理学的判断，这个方法上的提醒仍然有效。</p>
+<p>事情真正发生，靠的是条件齐备。“假如当前有了一个事情的一切条件，那么，这个事情便进入存在了。”根据和条件合在一起，事物就从本质里走出来，成为存在。</p>
+<p>本质要显现，这是第二部分。物和它的性质，现象和规律，现象世界和超感官世界，整体和部分，力和力的表现，内和外，一对一对地拆开又合上。内外最后是一回事。只内在的东西，恰恰只是外在的，胎儿有成人的潜能，但眼下还只能任人摆布。</p>
+<p>规律和现象的关系那一节很有意思。规律是现象里持久不变的东西，像一个平静的王国。可规律王国太平静了，容不下现象的丰富变动。于是又想象出一个超感官世界，它和现象世界处处相反，北极对南极，这里的恶到那边成了善。黑格尔要说的是，两个世界本是一个世界的两面。</p>
+<p>整体和部分也一样。说整体由部分组成，部分脱离整体就不成其为部分。说到力，力要靠别的力来激发，激发它的那个力又要靠它。绕来绕去，这种关系自己指向了更高的一层。</p>
+<p>第三部分叫现实，是本质和现象的统一。他先拿斯宾诺莎的实体开刀，说那个绝对物吞没了一切差别，缺少人格。然后讲可能、偶然、必然。偶然的东西既没有根据，又有根据。条件齐了，可能就成现实。绝对必然在他笔下是冷的，“绝对的必然因此是盲目的”。</p>
+<p>必然展开为三种关系，实体与偶性、原因与结果、相互作用。原因和结果内容其实相同，雨是湿的原因，可雨水和湿是同一份水，“雨湿，这是一个分析命题”。走到相互作用，原因和结果互为因果，没有哪一头是外来的。到这一步，必然翻转成自由。</p>
+<p>他反对把机械因果搬到生命和历史上。食物进了身体，会被身体按自己的方式改造，所以说食物是血的原因并不确切。气候也解释不了荷马的诗，恺撒的野心也解释不尽共和国的灭亡。有生命、有精神的东西不让原因原样穿过自己。</p>
+<p>斯宾诺莎在这里被认真对待。黑格尔说，“真的驳斥必须在对手方强有力的范围内”，同他较量。在对手不在的地方进攻，再热闹也无济于事。</p>
+<h3 class="marker">概念论，主观性出场</h3>
+<p>第三编的前言承认，有论和本质论是开新路，概念论却像改建一座古城，这里早有现成的传统逻辑，问题是让僵硬的材料重新流动起来。</p>
+<p>概念是什么。黑格尔借康德的统觉说，概念的统一就是自我意识的统一。他反对把概念看成自我的一种能力，好像“就像我有一件上衣、肤色和其他外在特点那样”。</p>
+<p>概念有普遍、特殊、个别三个环节。他说的普遍并非抽掉差别剩下的共性，它贯穿在差别里还保持自己。他甚至用了很温暖的字眼，说这种普遍是自由的爱，是没有限制的幸福。</p>
+<p>这一编开头还谈了彼拉多式的问题。真理是什么，从前的逻辑回答说是知识与对象一致。黑格尔认为这个定义很有价值，问题是形式逻辑只管形式，从不问这些形式本身是否合乎真理。他要做的正是这件事。</p>
+<p>概念分裂开就是判断。他把判断排成一个由浅到深的序列。说玫瑰是红的，很浅。说玫瑰是植物，深一层。说一座房子盖成这样那样所以是好的，才说出了事物和它的标准合不合。</p>
+<p>他还区分了正确和真。说精神不是象、玫瑰不是桌子，挑不出错，却什么也没说。最有意思的是他对犯罪的分析。民事纠纷只否认这件东西归你，仍承认一般的权利。犯罪把权利本身一起否定了，所以他把犯罪看成这种无限判断的实例。</p>
+<p>判断的最高一类叫概念判断。一座房子好不好，一个行为对不对，不能只看主词叫什么，要看它实际的状态是否符合它应当是的样子。于是系词里那个是，被充实起来，需要给出理由，这就进了推论。</p>
+<p>判断的两头靠中项重新接起来，就是推论。他宣布一切事物都是一个推论，凡是理性的东西都是个别、特殊、普遍三者的结合。可是他同时把教科书里的三段论格式嘲弄了一通，因为随便换个中项就能推出相反的结论。</p>
+<p>例子很刻薄。一面墙先刷蓝，又刷黄，可以推出它是绿的，也可以只凭一个中项推出它是蓝的。同样，用社会性作中项可以推出公产，用个体性作中项可以推出国家解体。前提越抽象，想要什么结论就有什么结论。</p>
+<p>他对归纳和类比也不客气。归纳要说全体如此，可个别的例子永远数不完，结论只能是应当如此。类比说地球有人居住，月亮像地球，所以月亮有居民，关键在于那点相似同居住究竟有没有关系。</p>
+<p>还有人想把推论变成计算。莱布尼茨排列三段论的组合，像洗一副牌。黑格尔认为这样一来，概念之间的区别全被抹平，推理成了同义反复的机械操作，思维最要紧的东西恰好被扔掉。</p>
+<h3 class="marker">客观性与理念</h3>
+<p>概念走出主观，进入客观性。机械性里，各个东西彼此外在，只靠推挤。化学性里，它们彼此倾向对方。目的性里，一个目的借手段改造外物。</p>
+<p>目的论是这一段的高峰。人想达到目的，往往不直接动手，先插进一件工具，让工具去和对象磨损。黑格尔把这叫理性的狡狯。工具比它换来的享受更长久，所以他说犁比由犁得到的享受更尊贵。</p>
+<p>机械性这一章从物体相撞讲起，也用到社会上。外来的作用只有合乎对方的性质才能被接受，不然就只是撞开。到了绝对机械性，许多对象围绕一个中心形成体系，太阳系是例子，国家里个人、需要、政府三者也被他排成三个互相中介的推论。</p>
+<p>外在目的和内在目的要分清。说软木树长出来是为了给人做瓶塞，是外在目的，既浅薄又可笑。内在目的指一个东西自己的活动以维持和实现自己为目标，这是康德提出、亚里士多德早就懂得的看法，黑格尔由此走向生命。</p>
+<p>概念和客观性合一，是理念。理念先是生命，个体在新陈代谢和繁殖里维持类，个体死去，类活着。然后是认识，分为求真和行善。分析的认识和综合的认识各有局限，欧几里得式的定义、分类、定理，搬到哲学里行不通。</p>
+<p>生命这一章分个体、生命过程和类。身体的各部分离开整体就不再是原来的东西。个体有痛苦，因为它感到自身里的分裂而仍是同一个自己。认识那一章又批评旧的灵魂学和康德对它的批判。康德说用自我来判断自我有个不便，老在兜圈子。黑格尔答道，一块石头倒没有这种不便，兜圈子恰恰是自我意识的本性。</p>
+<p>认识分两步。分析的认识从给定的对象里取出规定，算术是典型。综合的认识走定义、分类、定理三步。定义挑哪个特征当本质，常常凭方便，他开玩笑说耳垂是人独有的，照那个标准也可以拿来定义人。</p>
+<p>定理和证明在几何里很成功，因为几何对象本来就简单。斯宾诺莎和沃尔夫把这套办法用到哲学上，甚至给窗子应当多宽也列出定理，只能显出方法和内容脱节。</p>
+<p>善的问题在于它永远只是应当。意志把世界看成不合格的东西，非改不可，却看不到善在世界里已经部分实现。要补上的是认识。求真和行善合起来，就是绝对理念。</p>
+<p>认识和意志各缺对方的一半。认识把世界当作现成给定的东西去接受，意志把世界当作可以任意改造的东西去对待。一个人只懂情况不去动手，或只管动手不看情况，都停在半路。两者合上，概念才在客观世界里认出自己。</p>
+<h3 class="marker">结尾，方法本身</h3>
+<p>绝对理念这一章没有宣布什么新的实体。黑格尔说，走到这里要看的是整个过程的形式，也就是方法。开端直接而贫乏，它自己分化出对立面，对立面再被否定，回到一个充实了的直接。</p>
+<p>方法的第一步是开端，它直接、普遍。第二步是开端分化出自己的他物，他称之为辩证的环节。他在这里替辩证法正名，认为人们长期把它当成一种玩弄假象的技艺，或者以为结论只是一个空洞的否定。</p>
+<p>他说这第三步也可以数作第四步，三分法只是表面。要紧的是其中的否定性。结果又成为新的开端，整门科学是“一个圆圈”串起来的许多圆圈。最后，理念放开自己，成为自然。下一部书从那里开始。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">黑格尔想证明，范畴有自己的生命和次序，不能从经验里随手捡来排成一张表。</p>
+<h3 class="marker">反对两种偷懒</h3>
+<p>第一种偷懒是旧形而上学。它拿上帝、灵魂、世界当现成的主体，往上面贴谓词，问灵魂是单纯的还是复合的。它从不问单纯、复合这些词本身站不站得住。</p>
+<p>第二种偷懒是批判哲学。康德看出理性会陷入矛盾，黑格尔认为这是了不起的功绩。可康德的结论是范畴只属于我们，物自身不可知。黑格尔反问，工具本身没有审查过内容，凭什么判定它够不着真理。</p>
+<p>他的办法是让范畴自己审查自己。不从外面拿尺子来量，只看一个范畴按它自己的意思能不能站住。站不住的地方，就是下一个范畴长出来的地方。</p>
+<h3 class="marker">真理是一条路</h3>
+<p>所以书里任何一句单独的结论都不能摘下来用。有与无同一，单看是怪话。放回路上，它只是起步时的第一个不稳定。</p>
+<p>他在末章批评那种急于直奔绝对的心情。开端必然不完满，“真理只是通过直接性的否定性而回到自身”。想跳过中间的路直接拿到整体，手里只会剩下一个空名。</p>
+<h3 class="marker">为什么次序要紧</h3>
+<p>旧逻辑书把范畴和推理格式并排陈列，先有这一条，再有那一条。黑格尔认为这样等于什么也没解释。一个概念的意思，要看它解决了前面哪个困难，又在哪里不够用。位置就是定义的一部分。</p>
+<p>比如原因这个词，放在本质论后段，意味着它已经比根据、现实可能讲得多，又还够不到生命和目的。拿它去解释一首诗、一个人的选择，就用错了层次。书里大量的批评都是这一类。</p>
+<h3 class="marker">思想和存在不在两边</h3>
+<p>他不接受一种分法，一边是空的思维形式，另一边是等着被装进去的事物。范畴既是我们思考的方式，也是事物之所以是那样的结构。所以这部书叫逻辑，实际上接手了过去本体论的工作。</p>
+<p>读者未必同意这一点。可要读懂全书，得先暂时接受它，否则会一直纳闷，一本讲推理的书为什么在谈太阳系和化学。</p>
+<h3 class="marker">从必然到自由</h3>
+<p>本质论讲的世界里，东西受别的东西决定，因果链无穷无尽。概念论要说明，当决定者和被决定者看清彼此是同一个过程的两面，受决定就变成自我决定。</p>
+<p>这是他对斯宾诺莎的回应。他承认斯宾诺莎的实体是必经的一站，驳倒它不能站在外面喊自由，得进到它的道理里面，从里面把它推到概念。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">这部书的好处常常藏在顺手举的例子和忽然放开的几句话里。</p>
+<h3 class="marker">走来走去的第欧根尼</h3>
+<p>古人论证运动包含矛盾，第欧根尼不回话，只是站起来走。常识拍手叫好。黑格尔不买账，说拿眼睛看得见的事去堵一个思想上的困难，当然省力，困难还原样留在那里。运动人人会看，要紧的是能不能把它想通。</p>
+<h3 class="marker">庙里没有神</h3>
+<p>开篇那个比方值得记住。外面雕梁画栋，里面空着。他指的是一个时代知识很多、技艺很精，却没有人再问这一切的根本是什么。文章写在两百多年前，今天读来并不远。</p>
+<h3 class="marker">阴影的王国</h3>
+<p>他形容逻辑是“阴影的王国”，又说在这里居留和工作，是意识的绝对教养和训练。没有颜色，没有故事，只有概念同概念打交道。喜欢抽象的人会觉得清爽，不喜欢的人读三页就想逃。他自己显然知道这一点。</p>
+<h3 class="marker">一粒微尘</h3>
+<p>谈到万物相连时，他提到形而上学的一个说法，“假如一粒微尘摧毁了，整个宇宙也就会崩溃”。他说这近乎同语反复，要害在于内容之间的联系，跟纯粹的有与无无关。一句玄话被他拆得很清楚。</p>
+<h3 class="marker">宫女找树叶</h3>
+<p>莱布尼茨说天下没有两个完全相同的东西，据说引得宫女们去园子里找两片一样的叶子。黑格尔打趣说，那是形而上学的幸运时代，连宫廷都研究它，验证它只需要比一比树叶。笑话背后的意思是，单说有差别同样很浅。</p>
+<h3 class="marker">秃头和谷堆</h3>
+<p>拔一根头发的问题像是耍嘴皮子。黑格尔认真对待，因为人正是在这里上当。每次只让一点，一点确实无关紧要，积起来却把事情的性质换掉了。花钱、让步、放松纪律，都走这条路。</p>
+<h3 class="marker">刷墙</h3>
+<p>蓝墙刷黄变绿这种例子，在一部最抽象的书里突然冒出来，很提神。他要说的道理也朴素。同一件事可以从许多角度归类，每个角度都能推出点什么。能推出来，不等于就是这样。辩论赛里常见的本事，多半停在这一步。</p>
+<h3 class="marker">石头的方便</h3>
+<p>石头被人思考时，自己不会挡自己的路。人认识自己时，认识者和被认识者是同一个，怎么看都绕不出去。康德觉得这是缺陷，黑格尔觉得这正是自我的特别之处。两句话对照着读，能看出两人分手的地方。</p>
+<h3 class="marker">大事生于小事</h3>
+<p>史书爱说某件惊天大事起于一桩琐事。黑格尔嫌这种写法花哨，说它像阿拉伯图案，“让一幅巨大的形象从一根细柔的麦管发生”。琐事只是一个由头，精神里没有准备好的东西，换多少由头也引不出来。</p>
+<h3 class="marker">子弹和天才</h3>
+<p>同一处他还举了一个例子。一个人的父亲中弹身亡，这个人后来在种种境遇里发展出才能。能不能说那颗子弹是他才能的原因。照无穷后退的算法可以一直推到战争和战争的起因。他认为这显然荒唐，有生命、有精神的东西会把外来的刺激吸收改造，不能照搬机械的因果。</p>
+<h3 class="marker">植物是植物</h3>
+<p>同一律那一段写得像喜剧。假如有人问什么是植物，回答者郑重地说植物是植物，在场的人会一边承认这话没错，一边齐声说他什么也没讲。黑格尔借这个场面说明，一句有内容的话，主词和谓词之间总得有点不同。</p>
+<h3 class="marker">雨和湿</h3>
+<p>下雨为什么地湿，因为下雨。这种话听来是解释，拆开看是同一件事换了两个说法。他举这个小例子，是提醒人别把重复当成发现。许多听上去专业的归因，剥掉术语以后也只剩雨是湿的。</p>
+<h3 class="marker">犁比收成尊贵</h3>
+<p>目的论里那段话很动人。“犁是比由犁所造成的、作为目的的、直接的享受更尊贵些。”吃下去的东西很快就没了，也被忘了，犁还在。人靠工具掌握自然，虽然在目的上他仍要服从自然。这个看似低一等的手段，保存着人的理性。</p>
+<h3 class="marker">急于求成的人</h3>
+<p>末章有一段像是写给初学者的。想一步跳到终点，拿到的只是一个自己以为懂了的名词。整体可以先给一幅鸟瞰，鸟瞰只是图画，懂得它要靠一步一步走过去。学一门手艺、做一个项目，大体也是这样。</p>
+<h3 class="marker">圆圈</h3>
+<p>书的开头就埋了伏笔。科学的整体是一个圆圈，“最初的也将是最后的东西，最后的也将是最初的东西”。向前走就是向根据里退。读到末章回头看，第一页那个空荡荡的有，已经装满了整部书。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">我佩服它追问概念的狠劲，也不相信它那张网真能一扣不差地织满。</p>
+<h3 class="marker">站得住的部分</h3>
+<p>把天天用的词拿出来审问，这件事到今天仍然缺人做。争论里的人常说必然、本质、根本原因，很少有人问这些词在这句话里承担了什么。黑格尔对同语反复式解释的挑剔，放到今天任何一份复盘报告上都用得着。</p>
+<p>问为什么业绩下滑，答因为执行力弱。问执行力为什么弱，答看业绩就知道。这和引力解释引力是一个毛病。根据要能说出结果里还没有的东西，才算解释。</p>
+<p>量变引起质变那一章也耐看。它没有许诺量多了一定变好，只说超过某个限度，原来的规定会失效。用在人身上是一种提醒。</p>
+<p>它还教人对开头保持耐心。起步时的说法几乎总是太空太粗，这不丢人，丢人的是停在那里不走。一个团队最初对问题的描述往往只有一句话，做下去才分出层次。回头改写第一句话，是正常的工序。</p>
+<p>如果只记一件事，我会记住规定了的否定。推翻一个方案时，顺手把它为什么不行写清楚，下一个方案就有了起点。</p>
+<h3 class="marker">站不住的部分</h3>
+<p>他批评形式主义者拿三分法到处套，这个批评很准，可他自己的目录同样整齐得可疑。几乎每一层都恰好分三份，每份又分三份。材料是否天生如此，读者有理由怀疑。</p>
+<p>推演的必然性经不起逐环检查。有些过渡很紧，比如有限与无限。有些过渡靠的是一个字眼的双重含义，读者只能跟着走。客观性里从化学到目的那几步，我看不出非如此不可。</p>
+<p>自然科学的部分更受时代限制。化学亲和性、颜色、生命繁殖的讨论，用的是当时的知识。微积分长注今天主要是思想史材料。</p>
+<p>还有写法。一个意思常常绕几圈才落地，关键词又兼着几层含义。译者在后记里也说原书艰涩，翻译尽量直译。难有一部分来自问题本身，另一部分来自作者，没有必要全当成深刻。</p>
+<p>更根本的疑问在末尾。概念自己放开自己就成为自然，这一步是全书最大胆的话，论证却最少。后来的批评者多从这里下手。我也觉得，思想内部的必然推不出世界的存在。</p>
+<h3 class="marker">有一点我很喜欢</h3>
+<p>他对待反对意见的态度值得学。斯宾诺莎、康德、古代怀疑论，都是先把对方最强的地方讲出来，再从内部找出裂缝。虽然他有时对康德刻薄，这个原则本身是好的。和人争论时，先问一句对方在哪里是对的，往往比急着反驳走得远。</p>
+<p>他还有一个习惯，不把否定当终点。一个想法错了，错在哪里，本身就是新知道的东西。做错一件事以后只记得错了，和记得错在什么条件下，差别很大。</p>
+<h3 class="marker">放到手边的事上</h3>
+<p>读这部书的收获，未必是记住了几个范畴。更实在的是养成一个习惯，听到一个结论时问它处在哪一步，前面跳过了什么。说一个项目失败是必然的，那就要能指出条件是哪些，缺了哪一条结果会不会变。指不出来，必然两个字只是语气。</p>
+<p>另一个习惯是留意量的积累。进步和变坏多半没有一个显眼的开头，事后才看见那个转折。书里没有教人怎样预测它，只提醒人别用渐渐这两个字把质的变化糊弄过去。</p>
+<h3 class="marker">怎么读它</h3>
+<p>不必指望一遍读懂。可以先读两篇序言和导论，再读有论开头，然后直接读本质论里同一、差别、矛盾、根据四节，最后读绝对理念。中间的长注按兴趣取用。</p>
+<p>读完《小逻辑》再回来，会轻松很多。那本是讲课纲要，路线清楚。这本把每一步的犹豫、反驳和旁证都摊开，想知道他为什么这样走，只能到这里找。</p>
+<p class="closing-quote">他要人相信一件事，最空的词里也藏着一整个世界，只要肯把它想到底。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本文依据商务印书馆分科本上下卷通读写成。原书上卷有论初版于1812年，本质论1813年，概念论1816年；黑格尔生前只改定了有论，第二、三编未及修订。书中前置的编者说明带有成书年代的评价立场，本文未采用。</p><p>2. 引号内文字取自杨一之中译本。数学与自然科学长注只择要介绍；对推演严密性、理念过渡到自然的批评是本文作者的看法。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《黑格尔逻辑学》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E9%BB%91%E6%A0%BC%E5%B0%94%E9%80%BB%E8%BE%91%E5%AD%A6#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
