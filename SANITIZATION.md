@@ -5,14 +5,14 @@
 ## 本次结果
 
 - 阅读条目：943
-- HTML：941
-- Markdown：537
+- HTML：943
+- Markdown：535
 - 私人文本与生产元话语转换：见构建日志
 - 其他发布清理（远程字体、内部草稿提示、链接等）：随构建自动清理
-- 仅有 HTML 的条目：406
-- 仅有 Markdown 的条目：2
+- 仅有 HTML 的条目：408
+- 仅有 Markdown 的条目：0
 - 安全扫描：通过
-- 内容指纹：`sha256:92e0370dab3561aece75141916abcc8dfb9bbacecfcec4ea1ab3dfa2a0624021`
+- 内容指纹：`sha256:fb73ae8e59064c18d3752d685d6bb1a71c8236b3a55737a0992ae67ee98eef9d`
 
 ## 清理原则
 
