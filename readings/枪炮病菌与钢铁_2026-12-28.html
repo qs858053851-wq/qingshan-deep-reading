@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>枪炮病菌与钢铁 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   枪炮病菌与钢铁";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%9E%AA%E7%82%AE%E7%97%85%E8%8F%8C%E4%B8%8E%E9%92%A2%E9%93%81#catalogue" title="把《枪炮病菌与钢铁》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">枪炮病菌与钢铁</div><p class="cover-sub">一万三千年的环境差异，怎样变成枪炮、病菌与钢铁</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[美]贾雷德·贾雷德·戴蒙德（Jared Diamond）</p>
+<p><strong>版本</strong>中文电子整理本（电子文本未附译者署名与出版社版权页）</p>
+<p><strong>坐标</strong>人类史与生物地理，四部分十九章及后记</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-28</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从新几内亚沙滩上的一个提问出发，沿粮食生产、动植物驯化、大陆轴线、病菌、文字与国家一路走到现代世界。</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">从耶利的问题出发，追踪环境差异如何经由驯化、轴线与病菌变成权力差距，并说明作者为历史科学划下的边界。</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">从斑马、病菌和文字三个细节，看环境差异如何经过具体环节变成历史优势。</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 追问这本书</span><span class="toc-desc">从耶利的货物问到后记的方法论，追问环境解释的边界、安娜原则的解释力、轴线与政治、病菌假说和自然实验的可靠性。</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<div class="primer"><p><strong>三十秒版本</strong>　1972年，新几内亚政治家耶利问作者，为什么白人运来那么多货物，当地人却几乎没有。作者用二十五年写成此书回答，答案落在各大陆的野生动植物资源、轴线走向与传播条件上。</p><p><strong>读法</strong>　适合想弄明白全球贫富与权力格局从何而来的人。先读前言、第三章卡哈马卡、第九章与第十一章，再读第十五至十九章的区域验证，第十三、十四章可稍快。中文常见译本为上海译文出版社谢延光译本。</p></div>
+<table class="cast"><tr><th>名字</th><th>身份或关系</th><th>在书里的作用</th></tr><tr><td>耶利</td><td>新几内亚政治家</td><td>提出全书要回答的问题</td></tr><tr><td>贾雷德·戴蒙德</td><td>本书作者</td><td>长期在新几内亚工作，组织论证</td></tr><tr><td>莫里奥里人</td><td>查塔姆群岛狩猎采集者</td><td>自然实验的一方</td></tr><tr><td>毛利人</td><td>新西兰波利尼西亚农民</td><td>1835年入侵查塔姆群岛</td></tr><tr><td>皮萨罗</td><td>西班牙征服者</td><td>以168人俘获印加皇帝</td></tr><tr><td>阿塔瓦尔帕</td><td>印加皇帝</td><td>在卡哈马卡被俘</td></tr></table>
+<table class="cast"><tr><th>名字</th><th>身份或关系</th><th>在书里的作用</th></tr><tr><td>安娜·卡列尼娜</td><td>托尔斯泰小说人物</td><td>说明驯化须满足多个条件</td></tr><tr><td>丁吉斯韦约</td><td>祖鲁统一者</td><td>说明征服促成社会合并</td></tr><tr><td>切罗基人</td><td>北美印第安族群</td><td>其音节符号说明思想传播</td></tr></table>
+<div class="lead">全书是一条单向推进的因果链，可驯化的动植物带来粮食剩余，粮食剩余带来人口、专职者、军队与国家，最终带来枪炮、病菌与钢铁。作者用四大洲的史前史检验这条链条。</div>
+<h3 class="marker">耶利的问题和作者的答案方向</h3>
+<p>1972年7月，作者在新几内亚的沙滩上散步，他正在那里研究鸟类的演化，身边跟着当地的政治家耶利。聊天中耶利问了一个让他答不上来的问题。这个问题后来被他称作<span class="anchor">耶利的问题</span>。</p>
+<p>耶利问的是，为什么白人制造出那么多货物运到新几内亚，而当地黑人却几乎没有自己的货物。作者说，他当时只能含糊其辞，因为要回答它就得解释一万三千年里各大陆的全部历史。二十五年后，他写出这本书来还这笔债。</p>
+<p>作者先把容易想到的答案逐一排掉。他不接受用民族天生智力差异来解释财富与权力的差距，认为这是把结果当成了原因。气候也不管用，北欧民族直到最近一千年才对欧亚文明作出重要贡献。灌溉促成集权的说法同样站不住，考古显示复杂灌溉系统晚于政治集权出现。</p>
+<p>他在新几内亚野外工作多年，常觉得身边的新几内亚人在丛林里比外来者更机敏、更会看人。他把这种印象归到童年成长环境与选择压力上，认为遗传与养育两方面都可能起作用。他明确说这只是个人观察与假说，不能当成民族智力排序的证据。</p>
+<p>他把欧洲人的胜利拆成两层。直接原因是枪炮、钢铁武器与马匹、欧亚的传染病、航海技术、统一的行政组织与文字。接着他追问：“为什么最后带来枪炮、凶恶的病菌和钢铁的竟是欧洲人，而不是非洲人或印第安人?” 这才是全书的靶心。</p>
+<p>作者为全书准备的一句话是：“不同民族的历史遵循不同的道路前进，其原因是民族环境的差异，而不是民族自身在生物学上的差异。” 后面所有章节都在为这句话找证据，也在说明环境差异究竟通过哪些具体环节起作用。</p>
+<h3 class="marker">查塔姆群岛上的一场自然实验</h3>
+<p>1835年，一批毛利人乘船来到新西兰以东的<span class="anchor">查塔姆群岛</span>，随后屠杀并奴役了岛上的<span class="anchor">莫里奥里人</span>。这两群人的祖先同出波利尼西亚，分开只有几百年。作者把这段历史看作一个<span class="anchor">自然实验</span>。</p>
+<p>查塔姆群岛气候寒冷，热带作物种不活。莫里奥里人放弃了农业，回到狩猎采集与采贝，人口只有两千左右，没有剩余粮食，也就养不出专职手艺人、军队和官员。他们处理争端的传统是和平协商，面对入侵时决定不抵抗。</p>
+<p>留在新西兰的毛利人继承了热带作物，发展出稠密人口、设防村落、首领与武士阶层。作者写道：“莫里奥里人和毛利人的历史构成了一个短暂的小规模的自然实验，用以测试环境影响人类社会的程度。”</p>
+<p>从这个小实验出发，他把目光放到整个波利尼西亚。岛屿之间在气候、地质、海洋资源、面积、地形破碎程度和隔离程度上差别很大。人口越多、密度越高，技术和组织就越复杂，专业分工也越细。复活节岛只有七千人，却竖起了三十吨重的雕像。</p>
+<p>他给出的机制是，人口密度高时，一部分人可以从粮食生产中脱身，专门从事集约生产、手艺、祭司事务和战争。这条人口、剩余与专业化的链条，后来会在每一块大陆上反复出现。</p>
+<h3 class="marker">卡哈马卡的一百六十八名西班牙人</h3>
+<p>阿塔瓦尔帕刚打完一场皇位内战，统率大军。修士德巴尔维德上前递上圣经，皇帝把书扔开，皮萨罗随即发动袭击。西班牙人用钢刀、盔甲、马匹和十来支<span class="anchor">火绳枪</span>冲入人群，当场俘获皇帝。</p>
+<p>阿塔瓦尔帕刚打完一场皇位内战，统率约八万人的军队。修士德巴尔维德上前递上圣经，皇帝把书扔开，皮萨罗随即发动袭击。西班牙人用钢刀、盔甲、马匹和十来支<span class="anchor">火绳枪</span>冲入人群，当场俘获皇帝。</p>
+<p>皇帝被关押期间，印加人送来黄金赎金，足以装满一间长22英尺、宽17英尺、高超过8英尺的房间。这笔钱没有换回他的自由。皇帝死后，曼科继位，印加人在六七年里发动两次大规模叛乱，都因装备与组织劣势失败。</p>
+<p>作者特别提醒，火绳枪当时既难装填又难发射，皮萨罗只有十来支，枪炮在征服中作用次要。真正压倒性的优势是钢制武器与盔甲、马匹的冲击力、文字带来的信息与组织，以及印加帝国高度集权的结构，皇帝一人被俘就让整个体系瘫痪。</p>
+<p>他把这次胜利的直接原因列成一份清单：“皮萨罗成功的直接原因包括：以枪炮、钢铁武器和马匹为基础的军事技术；欧亚大陆的传染性流行病；欧洲的航海技术；欧洲国家集中统一的行政组织；和文字。”</p>
+<p>清单本身还不够。作者说：“导致皮萨罗俘获阿塔瓦尔帕的那些因素，基本上也就是决定现代世界其他地方移民与土著民族之间许多冲突的结果的那些因素。” 于是问题变成，这些优势为什么总在欧亚人一边。</p>
+<h3 class="marker">农民的力量和驯化的植物</h3>
+<p>第四章从一位蒙大拿农民和黑脚族印第安人的对比讲起。粮食生产把单位土地上的热量产出提高了许多，每英亩通常能比狩猎采集多养活十倍到一百倍人口。人多了，军队、手艺人和官员才可能出现。</p>
+<p>定居还改变了生育节奏。狩猎采集者要带着孩子迁移，生育间隔约四年；定居的农业部族没有这个限制，许多部族缩到两年左右。储存的粮食、拉犁的牛、驮运的骆驼和马，进一步把人口与军事能力推高。</p>
+<p>第五章追问粮食生产为何只在少数地方独立出现。有充分证据的独立起源地有五个，新月沃地、中国、中美洲、南美洲和美国东部。其他地方或者从别处引进祖代作物再本地驯化，或者由外来农民迁入并取代原住民。</p>
+<p>判断年代要靠考古与测年。碳十四每约五千七百年衰变一半，四万年后含量太低难以测量；后来的加速质谱分析法把所需样品量大幅缩小。作物传播的证据则来自遗址里的种子、炭屑和收割工具组合。</p>
+<p>第六章打破了农民日子更好过的想象。早期农民常常更矮、更营养不良、更易染病，从采集到种田是许多次劳力分配决定积累起来的副产品。野生食物减少、可驯化植物收益上升、贮藏技术出现、人口密度正反馈，共同推动了这一转变，也有族群拒绝种田或退回采集。</p>
+<p>第七章用苦杏仁讲驯化。野生杏仁含<span class="anchor">苦杏仁苷</span>，有毒；偶尔出现的甜味突变体被人类留下种子，一代代种下去。作者的定义是：“植物驯化可以定义为：栽种某一植物并由此有意或无意地使其发生不同于其野生祖先的、更有利于人类消费的遗传变化。”</p>
+<p>谷物的不落粒突变在野外是灾难，在人类收割下却成了优势，农民由此改变了自然选择的方向。小麦、大麦、豌豆约在一万年前的新月沃地被驯化，它们是一年生、籽粒大、自花传粉，性状稳定，容易被固定下来。</p>
+<h3 class="marker">安娜·卡列尼娜原则和六道关卡</h3>
+<p>第八章把问题摆成一句话，问题出在苹果还是印第安人。作者比较新月沃地、新几内亚和美国东部，认为各地先民都很会观察和选择植物，差别在于他们手上可用的野生动植物组合。</p>
+<p>第九章给出最常被引用的数字。全球体重超过100磅的大型野生陆生食草或杂食哺乳动物候补者约有148种，古代真正被驯化的只有14种。这14种的野生祖先里，13种只分布在欧亚大陆，1种是南美的骆驼科祖先。</p>
+<p>候补者的分布很不平均，欧亚大陆有72种，撒哈拉以南非洲有51种。非洲的候补数量惊人，却几乎没有一种被真正驯化。作者说这些动物可以被驯养，却没有在圈养中经过有选择的繁殖而变成家畜。</p>
+<p>他的解释借用了托尔斯泰的小说。“答案来自安娜·卡列尼娜原则。要能得到驯化，每一种候补的野生动物都必须具有许多不同的特点。缺少了哪一个必不可少的特点，都会使驯化的努力失败，就像使建立幸福婚姻的努力失败一样。”</p>
+<p>六类障碍依次是饲料效率与食性、生长速度、圈养中的繁殖、性情是否温顺、是否容易受惊恐慌，以及<span class="anchor">群居结构</span>。多数大型动物至少缺一项。斑马咬人凶狠，受惊时反应剧烈，难以在圈养中繁殖，也没有可供利用的等级服从。猎豹、大象能被驯养，却始终没有被驯化。</p>
+<p>美洲与澳洲的处境更差。更新世晚期，这两个大陆的大型哺乳动物大量灭绝，可能与人到达后的<span class="anchor">过度猎杀</span>有关，也可能是气候原因。无论哪种解释，结果都是当地失去了可供驯化的候补者，也就没有本地的牛马羊可养。</p>
+<h3 class="marker">大陆轴线和牲畜的致命礼物</h3>
+<p>第十章提出全书最有名的一条地理概括。欧亚大陆是东西向的，美洲和非洲是南北向的。作者写道：“轴线走向影响了作物和牲口的传播速度，可能还影响文字、车轮和其他发明的传播速度。”</p>
+<p>东西向传播经过的纬度相近，日照长度、季节和降雨类型都差不多，作物容易落地生根。新月沃地的麦类因此迅速向东向西扩散，进入欧洲、印度和中亚。南北向传播要穿过不同的气候带，热带低地、沙漠和高原都能把作物挡在半路。</p>
+<p>传播快慢还有遗传证据。同一作物若在相隔遥远的地方被独立驯化多次，说明传播太慢，没能阻止当地人重新驯化它的野生祖先。新月沃地的作物扩散得快，形成作者所说的<span class="anchor">抢先驯化现象</span>。美洲的美洲驼和豚鼠被炎热低地挡住，非洲的牲畜被<span class="anchor">采采蝇</span>与热带环境挡在南方之外。</p>
+<p>第十一章转向病菌。作者先说明，腹泻、咳嗽、溃疡这些症状从病菌的角度看是传播策略，发烧与免疫则是人类一方的应对。农业、定居、城市和贸易造出稠密人群，人群大到足以让麻疹、天花这类病长期流行。</p>
+<p>这些病的病原与家畜病原十分相似。麻疹病毒与<span class="anchor">牛瘟病毒</span>关系尤其近，天花与牛痘、流感与禽类和猪的病原也被放在同一谱系里讨论。作者写道：“说也奇怪，大陆之间在有害的病菌方面的这种差异竟是来自有用的牲畜方面的差异。”</p>
+<p>这里要分清作者的论证与后来的修订。他把多数人类传染病源自家畜病原当作假说提出，列出支持证据，也承认其中一些环节属于推断。后世研究对天花与牛痘、流感起源的具体路径有不同看法，大方向不变，但不必把所有病菌都来自牲畜当成定论。</p>
+<p>病菌往往先于欧洲人到达。据估计，哥伦布到来之前美洲土著人口被外来疾病杀死了约95%。美洲驯化的动物很少，能演化出的致命群众疾病也少，欧洲人因此没有遭遇同等的反向打击。热带疟疾与黄热病同样让欧洲人在非洲和亚洲付出代价。</p>
+<h3 class="marker">文字、技术、国家与环游世界</h3>
+<p>第十二章讨论文字。作者认为“文字同武器、病菌和集中统一的行政组织并驾齐驱，成为一种现代征服手段。” 文字独立发明的地方极少，苏美尔与中美洲最有把握，中国可能也在其中。他区分两种传播方式，<span class="anchor">蓝图复制</span>是照搬或改写现成方案，<span class="anchor">思想传播</span>是只取一个想法再自行创造细节。</p>
+<p>第十三章反对“需要乃发明之母”的直觉。<span class="anchor">菲斯托斯圆盘</span>约公元前1700年，有45个不同符号，被视为最早的印刷文件，之后两千年无人接续。爱迪生造出留声机时列了十种用途，音乐不在其中。<span class="anchor">标准打字机键盘</span>与后来的<span class="anchor">德伏夏克键盘</span>之争，说明既得利益会压住更好的方案。</p>
+<p>第十四章把社会分成族群、部落、酋长管辖地和国家，权力既提供公共服务，也带有<span class="anchor">盗贼统治</span>的一面。国家形成与人口增长、粮食剩余、冲突管理和再分配有关，单纯的水利理论站不住脚。作者说：“战争或战争威胁在大多数(即使不是全部)社会合并中起了关键的作用。” 他举了切罗基族印第安同盟、1871年德意志统一和丁吉斯韦约的祖鲁。</p>
+<p>第十五章开始环游世界。澳大利亚与新几内亚只隔一道海峡，新几内亚面积只有澳大利亚的十分之一，却养活数倍于澳大利亚的当地人口。新几内亚有本地驯化的高原农业，澳大利亚没有可驯化的作物和动物，只能在厄尔尼诺造成的资源波动中采取流浪与低投资的适应方式。塔斯马尼亚在约一万年的隔绝中还丢掉了几项技术。</p>
+<p>第十六章解释中国为何早早统一，作者写道：“中国的不同之处仅仅在于它在早很多的时候便已统一了。” 欧洲走的是另一条路，作者说：“欧洲的地理障碍足以妨碍政治上的统一，但还不足以使技术和思想的传播停止下来。” 分裂让哥伦布能逐国寻求赞助，创新也能在竞争国家间流动。</p>
+<p>第十七章用语言、考古和<span class="anchor">双舷外浮材</span>独木舟追踪南岛人从华南经台湾向菲律宾、印度尼西亚和太平洋的扩张，他们在印度尼西亚取代了原住民，在新几内亚却进展有限。第十八章比较两个半球，指出美洲大型动物灭绝、轴线不利与传播障碍。第十九章拆解非洲内部的黑人、俾格米人、科伊桑人与班图扩张、马达加斯加，并说明非洲大型动物虽可驯养却未被驯化。</p>
+<p>最后作者把答案收拢成四组差异，可驯化的起始物种、大陆内部的传播与迁移速度、大陆之间的传播难易、面积与人口。后记讨论历史能否成为科学，主张用自然实验、比较法和统计趋势，把历史学与天文学、生态学、演化生物学放在一起谈，同时承认偶然事件与个人作用会影响局部，却解释不了跨大陆的大模式。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<div class="lead">这本书最容易被误读成一部讲地理的书。作者在前言里把答案写成一句话，后面全书都在回答一个更细的问题，环境差异究竟经过哪些环节，一步步变成枪炮、病菌与钢铁。他的论证有明确靶子，也有明确边界，两者值得先看清楚。</div>
+<h3 class="marker">先把问题从人换成环境</h3>
+<p><span class="anchor">耶利的问题</span>在作者笔下被扩写成全球尺度，随后他用一句总纲把立场钉住。他写道：“不同民族的历史遵循不同的道路前进，其原因是民族环境的差异，而不是民族自身在生物学上的差异。” 这句话既排除了种族解释，也承诺了后面全部的论证任务。</p>
+<p>他先把容易想到的答案逐一排掉。民族天生智力差异被拒绝，理由是那等于拿结果当原因。气候也解释不通，北欧民族直到最近一千年才对欧亚文明有重要贡献。灌溉促成集权的说法同样站不住，考古显示复杂灌溉系统晚于政治集权出现。</p>
+<p>关于新几内亚人，他在野外多年形成一种印象，觉得身边人在丛林里更机敏。他给出的解释有两层，童年成长环境与长期选择压力都可能起作用，遗传与养育都未被排除。他明确把这类议论放在个人观察与假说的位置。他以经验解释来反驳种族论，同时也明确反对种族主义、拒绝替征服辩护，不能说他拒斥种族论没有道德立场。</p>
+<p>常见误读有两个方向。有人把全书读成地理决定论，好像人只是环境的木偶；有人把解释征服读成替征服辩护。作者在前言里预先回应，理解因果链可以帮助打断锁链，知道优势从何而来，才有可能改变它。他同时强调，说环境差异造成历史道路不同，并未否认人类创造性。</p>
+<h3 class="marker">几道必须同时通过的关卡</h3>
+<p><span class="anchor">卡哈马卡的冲突</span>提供了一份直接原因清单。作者写道：“皮萨罗成功的直接原因包括：以枪炮、钢铁武器和马匹为基础的军事技术；欧亚大陆的传染性流行病；欧洲的航海技术；欧洲国家集中统一的行政组织；和文字。” 清单之后他马上转折，追问这些优势为何总落在欧洲人手里，接着问“为什么最后带来枪炮、凶恶的病菌和钢铁的竟是欧洲人，而不是非洲人或印第安人?”</p>
+<p>第九章给出全书最常被引用的数字。体重超过100磅的大型野生陆生食草或杂食哺乳动物候补者约148种，古代真正驯化的只有14种。这14种的野生祖先里，13种只分布于欧亚大陆，1种在南美。候补者的分布很不平均，欧亚大陆72种，撒哈拉以南非洲51种。非洲候补众多，却几乎没有一种经过圈养中的选择性繁殖变成家畜。</p>
+<p>他借<span class="anchor">安娜·卡列尼娜原则</span>说明，驯化必须同时过关：“要能得到驯化，每一种候补的野生动物都必须具有许多不同的特点。缺少了哪一个必不可少的特点，都会使驯化的努力失败，就像使建立幸福婚姻的努力失败一样。” 六类条件依次是饲料效率与食性、生长速度、圈养繁殖、性情温顺、不易受惊、群居结构，多数大型动物至少缺一项。斑马咬人凶狠，受惊反应剧烈，也难在圈养中繁殖。</p>
+<p><span class="anchor">大陆轴线</span>把地理条件变成传播速度。作者写道：“轴线走向影响了作物和牲口的传播速度，可能还影响文字、车轮和其他发明的传播速度。” 欧亚大陆沿<span class="anchor">东西向轴线</span>延伸，作物沿相近纬度扩散，季节与降雨类型相似，新月沃地的麦类因此迅速东传西传。美洲与非洲南北向，作物要穿过热带低地、沙漠与高原，牲畜还要面对采采蝇，传播因此缓慢。传播慢的地方会出现同一作物被多次独立驯化的痕迹，作者称新月沃地作物扩散快而形成了<span class="anchor">抢先驯化现象</span>。</p>
+<h3 class="marker">病菌、传播与一门历史科学</h3>
+<p>病菌一章把牲畜与人口密度接上。作者写道：“说也奇怪，大陆之间在有害的病菌方面的这种差异竟是来自有用的牲畜方面的差异。” 他的论证是，农业与定居造出稠密人群，多数人类传染病由家畜病原演化而来，麻疹与牛瘟病毒关系相近，天花与牛痘、流感与禽猪病原被放在同一谱系讨论。他也承认其中一些环节属于推断，后世研究对具体路径有修订。把这话读成所有病菌都来自牲畜，超出了原书的谨慎。</p>
+<p>传播速度还能解释许多区域结果。作者写道：“这就是新月沃地驯化的动植物如此迅速地向东西两个方向传播的部分原因：它们已经很好地适应了它们所传播的地区的气候。” 从这里读下去，南岛人从华南经台湾向太平洋扩张，在印度尼西亚取代原住民，在新几内亚却受阻于当地已有的农业、稠密人口与疾病抵抗力；班图人带着适应湿润气候的作物和铁器南扩；中国早早统一，欧洲的分裂让技术与思想在竞争国之间流动。</p>
+<p>收束时作者把答案归到四组差异，可驯化的起始物种、大陆内部的传播与迁移速度、大陆之间的传播难易、面积与人口。他反复用比较法检验，查塔姆群岛的<span class="anchor">莫里奥里人</span>与毛利人是最小的<span class="anchor">自然实验</span>。他写道：“一次又一次地，是具有发展粮食生产的先决条件并处在有利于传播来自别处的技术的地理位置上的族群，取代了缺乏这些优势的族群。” 这句话里的“一次又一次”也提醒读者，他讲的是统计趋势，并非每场冲突的预言。</p>
+<p>后记把方法摊开。作者主张历史可以像天文学、生态学与演化生物学那样做科学，靠自然实验、比较研究与统计趋势，同时承认偶然事件、个别领袖和文化特质会改变局部走向。他举欧洲若在某个统治者手下提前统一，对美洲的殖民也许一开始就失败。读者若沿着这条线看，会发现全书真正拒绝的是把大模式归给民族天性，也拒绝把历史写成不可检验的故事。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<div class="lead">这本书最让人记住的地方，往往是几个看起来和“征服”无关的细节。斑马为什么没被驯化，病菌为什么愿意让人生病，文字为什么出现后长期只用来记账。作者在这些地方停下来，把宏观论证落到能看见的场景上。</div>
+<h3 class="marker">斑马的牙和安娜·卡列尼娜原则</h3>
+<p>第九章先摆数字。体重超过100磅的大型野生陆生食草或杂食哺乳动物候补者约148种，古代真正被驯化的只有14种。这14种的野生祖先里，13种只分布在欧亚大陆，1种是南美的骆驼科祖先。欧亚大陆候补有72种，撒哈拉以南非洲有51种。非洲的候补数量惊人，却几乎没有一种被真正驯化。</p>
+<p>作者的解释从一句小说台词开始。他借托尔斯泰的《安娜·卡列尼娜》说明，驯化一只动物要同时满足许多条件。这个原则听起来抽象，作者紧接着把六类障碍逐一拆开。饲料效率与食性、生长速度、圈养中的繁殖、性情是否温顺、是否容易受惊、群居结构，缺一项就前功尽弃。</p>
+<p>斑马是全书最有画面感的失败案例。它体型够大，也能成群生活，看起来是候补者。可它咬人凶狠，受惊时反应剧烈，又难在圈养中繁殖。作者写道：“答案来自安娜·卡列尼娜原则。要能得到驯化，每一种候补的野生动物都必须具有许多不同的特点。缺少了哪一个必不可少的特点，都会使驯化的努力失败，就像使建立幸福婚姻的努力失败一样。”</p>
+<p>字面意思是，成功需要所有条件同时成立。驯化努力像婚姻，有一项过不去，整件事就告吹。多数大型动物至少缺一项，所以候补名单很长，真正过关的很少。</p>
+<p>底下真正发生的事是，人类并没有随心所欲驯化动物的那份自由。他们只能在本地已有的动物里反复试。非洲不缺大型动物，缺的是能同时满足六项条件的组合。这源于可供选择的生物清单不同，不能归因于当地人能力不足。</p>
+<p>作者这样写，把欧亚人为何驯化了牛马羊的问题从文化层面拉回到生物层面。斑马咬人的细节因此不只是趣闻，它让读者看见环境差异如何通过具体性状，最后变成军事和运输上的差距。</p>
+<h3 class="marker">病菌的立场</h3>
+<p>第十一章开头从动物源疾病和医院病例讲起。作者请读者换一个位置，先不站在病人这边，而站在病菌这边看。腹泻、咳嗽、溃疡这些症状，从病人角度看是痛苦，从病菌角度看是离开宿主、进入新宿主的通道。</p>
+<p>病菌自己并不“想”让宿主死。它要的是传播。让宿主咳嗽、腹泻、皮肤溃烂，往往正好帮助它扩散。作者写道：“因此，从我们的观点来看，生殖器溃疡、腹泻和咳嗽都是“症状”。但从病菌的观点看，它们就是传播病菌的聪明的演化策略。这就是为什么“使我们生病”是符合病菌的利益的。”</p>
+<p>字面意思很清楚。症状是病菌传播的工具，病人的难受是传播的代价。人类这一边也有应对，发烧、免疫、接种和基因选择，都是与病菌长期拉锯留下的痕迹。</p>
+<p>底下真正发生的事是，农业、定居、城市和贸易造出稠密人群。人群大到足以让麻疹、天花这类病长期流行，病菌才有稳定的传播链。作者把关键接在牲畜上，他说：“说也奇怪，大陆之间在有害的病菌方面的这种差异竟是来自有用的牲畜方面的差异。”</p>
+<p>这里要分清作者论证与后世修订。他把多数人类传染病源自家畜病原当作假说提出，麻疹与牛瘟病毒关系相近，天花与牛痘、流感与禽猪病原被放在同一谱系里讨论。后世研究对具体路径有不同看法，但牲畜多、人群密、病菌多这个大方向仍然成立。</p>
+<p>作者这样写，把病菌从道德故事里拽出来。它既不是天谴，也不是欧洲人特别干净。欧亚人长期与家畜同居，付出过大量死亡代价，也因此在人群里留下了抵抗力。病菌随后先于征服者到达美洲，据估计杀死了哥伦布到来前约95%的土著人口。</p>
+<h3 class="marker">文字为什么先出现、后有用</h3>
+<p>第十二章讨论文字。作者先指出，文字独立发明的地方极少，苏美尔与中美洲最有把握，中国可能也在其中。随后他把文字和武器、病菌、行政组织并排放，说它同样是一种现代征服手段。</p>
+<p>接着他拆掉一个直觉。人们常以为文字是为记录大事、传递命令而发明的。作者却发现，早期文字长期服务于账目、占卜和统治事务，使用者是少数抄写员。希腊字母回归后，最早的例子之一是约公元前740年一只雅典酒罐上宣布跳舞比赛的诗句。</p>
+<p>他把传播方式分成两种。蓝图复制是照搬或改写现成方案，思想传播是只取一个想法再自行创造细节。切罗基音节文字属于后者，它的创造者知道文字可行，于是自己造了一套。作者写道：“知道这能够做到，就会激励构你自己努力大干，但你最终的具体解决办法可能象也可能不象第一个发者的解决办法。”</p>
+<p>字面意思是，知道别人做到过，本身就给了你动手的理由。具体方案不必相同，方向已经打开。</p>
+<p>底下真正发生的事是，文字的出现与用途之间有漫长的错位。早期文字容量有限，由少数人掌握，主要服务账目和统治。作者说：“早期文字在使用方面所受到的限制乃是蓄意造成的，这种情况对发明不那么含糊的书写系统产生了实实在在的抑制作用。”</p>
+<p>这句话把文字和权力接在一起。掌握文字的人没有动力让系统变得更易学，限制使用本身就是一种维持优势的办法。作者这样写，把“需要乃发明之母”的直觉翻了过来，也把文字放回全书那条因果链上。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>追问这本书</h1>
+<div class="lead">读完这本大书，最容易停下的地方是几个断言之间的缝隙。下面五个问题从耶利的货物问起，一路追到后记的方法论。</div>
+<h3 class="marker">耶利问的是货物，贾雷德·戴蒙德用环境解释，这会不会把人的选择从历史里抹掉？</h3>
+<p>这个解释有边界，却没有抹掉人的选择。作者把总纲写成“不同民族的历史遵循不同的道路前进，其原因是民族环境的差异，而不是民族自身在生物学上的差异。” 他同时承认“如果没有人类的创造性，我们今天可能全都仍然在用石器切肉，茹毛饮血，就像100万年前我们的祖先所做的那样。” 环境给出条件，人仍在条件里试错。</p>
+<p>边界在尺度。查塔姆群岛的小实验里，寒冷气候让莫里奥里人放弃农业，选择空间很窄；放到大陆，作者又用欧洲若提前统一的假设说明偶然与个人会改变局部。最有力的反对读法是地理决定论，因为全书因果链很硬。作者用人类创造性和偶然性给自己留了余地。</p>
+<h3 class="marker">安娜·卡列尼娜原则要求六项条件同时成立，它解释非洲51种候补动物时是否只是事后挑条件？</h3>
+<p>这个原则有可观察的经验基础，仍不是精确公式。作者写“要能得到驯化，每一种候补的野生动物都必须具有许多不同的特点。缺少了哪一个必不可少的特点，都会使驯化的努力失败，就像使建立幸福婚姻的努力失败一样。” 六类条件来自饲料、生长、繁殖、性情、受惊和群居结构，斑马咬人、受惊剧烈、难在圈养中繁殖，正缺其中几项。</p>
+<p>非洲有51种候补大型动物，欧亚有72种，古代驯化的14种里13种野生祖先在欧亚，1种在南美。数字说明可驯化组合的分布，不能推出当地人能力差。边界是六项条件的权重没有量化，现代育种也能改变部分性状。最有力的反对读法会问，条件是否在失败后才被列出。</p>
+<h3 class="marker">大陆轴线解释新月沃地作物传播很快，它能同时解释中国早统一和欧洲长期分裂吗？</h3>
+<p>轴线能解释粮食传播，政治统一还要看次级地理。作者写“轴线走向影响了作物和牲口的传播速度，可能还影响文字、车轮和其他发明的传播速度。” 新月沃地作物沿相似纬度东西扩散，传播快；中国早统一，作者说“中国的不同之处仅仅在于它在早很多的时候便已统一了。”</p>
+<p>欧洲的分裂另有地理条件，作者写“欧洲的地理障碍足以妨碍政治上的统一，但还不足以使技术和思想的传播停止下来。” 山脉、海岸和岛屿让统一难而传播不停。边界是轴线不能单独预测政治结果，制度与偶然也在起作用。最有力的反对读法认为中国与欧洲的差别不能全归地理。</p>
+<h3 class="marker">病菌章把麻疹与牛瘟、天花与牛痘放在一起，这是否把家畜多说成了充分条件？</h3>
+<p>这个假说有分量，却没有把家畜数量当成充分条件。作者写“说也奇怪，大陆之间在有害的病菌方面的这种差异竟是来自有用的牲畜方面的差异。” 他还用人口密度、城市和贸易解释群众疾病如何维持，病菌要先有足够稠密的人群才能长期流行。</p>
+<p>边界在具体路径。麻疹与牛瘟病毒关系相近，天花与牛痘、流感与禽猪病原被放在同一谱系讨论，作者自己承认其中一些环节属于推断。后世研究对这些路径有修订。最有力的反对读法会把病菌来自牲畜读成全部定论，这超出了原书的谨慎。</p>
+<h3 class="marker">后记把历史比作天文学和演化生物学，莫里奥里人的自然实验真能支撑“历史科学”吗？</h3>
+<p>它能支撑比较趋势，不能支撑精确预测。作者写“莫里奥里人和毛利人的历史构成了一个短暂的小规模的自然实验，用以测试环境影响人类社会的程度。” 两群同源人群在不同环境里走向农业社会与狩猎采集，差别清楚，样本却很小。</p>
+<p>后记承认偶然与个人会改变局部，作者举欧洲若提前统一，对美洲的殖民也许一开始就失败。历史科学靠自然实验、比较法和统计趋势，预测力弱于物理学。最有力的反对读法认为历史仍主要靠叙事，不能像天文学那样检验。作者用大陆尺度的重复模式回应。</p>
+<div class="closing-quote"><p>大陆的形状，早在刀剑相撞之前就写好了答案。</p></div>
+<div class="facts-boundary"><h3>事实边界</h3><p>1. 本文依据本机所据中文电子整理本核读，该电子文本未附译者署名与出版社版权页；引文均逐字取自该电子文本。不同中文译本的章节译名与人名译法可能略有差异。</p><p>2. 大型动物候补148种、古代驯化14种、欧亚72种、撒哈拉以南非洲51种等数字来自第九章；六项驯化条件按原书顺序归纳。</p><p>3. 病菌章的家畜病原假说是作者论证，天花与牛痘、麻疹与牛瘟、流感与禽猪的具体演化路径后世有修订，不能读成所有病菌都来自牲畜。</p><p>4. 地理决定论、历史科学预测力等评断属于解读者判断，原书用人类创造性、偶然性和比较趋势保留了边界。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《枪炮病菌与钢铁》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%9E%AA%E7%82%AE%E7%97%85%E8%8F%8C%E4%B8%8E%E9%92%A2%E9%93%81#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
