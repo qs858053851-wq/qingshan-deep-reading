@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>白痴 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E7%99%BD%E7%97%B4#catalogue" title="把《白痴》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">白痴</div><p class="cover-sub">一个不设防的好人走进人群以后</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[俄]陀思妥耶夫斯基</p><p><strong>译本</strong>荣如德 译</p><p><strong>解读</strong>青山 · 深度阅读 · 2026-12-23</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">一个在瑞士治了几年癫痫病的年轻公爵回到俄国，半年多的时间里卷进两个女人和一个情敌之间，结局是一死、一囚、一疯。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　梅诗金公爵善良到不设防，人人笑他是白痴，又人人忍不住向他交底。他怜悯受过凌辱的美人娜斯塔霞，又爱上将军家的小女儿阿格拉雅，两头都放不下。富商之子罗果仁爱娜斯塔霞爱到发狂，最后杀了她，公爵守着尸体旁的凶手，重新失去神智。</p></div>
+<div class="primer"><p><strong>读法</strong>　全书分四部。第一部只写一天，节奏极快；第二、三部人多话多，支线不断；第四部收拢到结局。记住四个人就不会迷路，公爵、罗果仁、娜斯塔霞、阿格拉雅。俄国人名长，同一个人常有几种叫法，认姓氏和那个最短的称呼即可。</p></div>
+<h3 class="marker">车厢里的三个人</h3>
+<p>十一月底一个解冻的早晨，华沙开往彼得堡的火车上，两个年轻人面对面坐着。一个是二十六七岁的列夫·梅诗金公爵，穿着单薄的外国斗篷，行李只有一个小包袱。他因癫痫和神经病症在瑞士治了四年多，刚刚回国。</p>
+<p>对面的黑发青年叫罗果仁，父亲刚死，给他留下巨额家产。旁边还有一个专爱打听的小公务员列别杰夫。罗果仁说起自己为了一个叫娜斯塔霞的女人动用父亲的钱买钻石耳坠，惹下大祸。公爵对女人一无所知，却听得认真。</p>
+<p>罗果仁讲得很冲。父亲交给他一万卢布的债券去办事，他转手买了一对钻石耳坠送给娜斯塔霞。父亲知道后把他打了一顿，亲自上门去向人家讨回。他逃到外地亲戚家，喝得大病一场，这时传来父亲的死讯。</p>
+<p>列别杰夫在一旁插话，巴结这位新财主。三个人下车时，一个有钱而没有分寸，一个有消息而没有骨气，一个什么都没有。罗果仁对公爵很有好感，要他来家里玩，还说要给他置办皮大衣。</p>
+<p>公爵下车后去拜访叶班钦将军，将军夫人是他的远房同宗。看门的仆人疑心他是来求周济的，他坐在前厅里同仆人聊起法国的断头台。他说死刑最残酷的地方在于明知没有生路，“世上没有比这更难受的痛苦了”。</p>
+<p>将军让他试写几行字，发现他有一手好书法，打算替他找个差事。在将军秘书加尼亚手里，公爵第一次看到娜斯塔霞的照片。他从眼睛和颧骨上看出这张脸的主人经历过可怕的痛苦，自尊心极强，只盼她心地善良。</p>
+<p>饭桌上，将军夫人和三个女儿拿他当新鲜玩意儿盘问。他讲瑞士的驴叫怎样让他清醒过来，讲一个死刑犯在刑场上获赦前的几分钟，还讲村里一个患肺病、受全村唾弃的姑娘玛丽。他带着孩子们去亲近她，让她死前有人陪伴。</p>
+<p>问到照片上的脸，二女儿说“凭这样的美可以颠倒乾坤”。问到小女儿阿格拉雅，公爵想了想说美是很难评判的，“美是一个谜”。这两张脸从此在他心里缠在一起。</p>
+<p>玛丽的故事值得单说几句。她被一个过路的推销员带走又抛弃，回村后母亲骂她，牧师在葬礼上当众羞辱她，孩子们向她扔石子。公爵一点点说服孩子们，让他们给她送吃的。大人们生气，可拿这群孩子没有办法。</p>
+<p>讲完这些，公爵还替母女几个看相。他说将军夫人在各方面都是个十足的孩子，说大女儿脸上有隐秘的忧郁。一个初次登门的穷亲戚这样说话很不合规矩，她们却喜欢上了他。</p>
+<h3 class="marker">一桩婚姻买卖</h3>
+<p>娜斯塔霞从小失去父母，地主托茨基收养了她，在她长大后占有了她。如今托茨基想娶将军的大女儿，要先把她打发掉。办法是出七万五千卢布作陪嫁，让加尼亚娶她。叶班钦将军从中撮合，自己还备了一串珍珠。</p>
+<p>加尼亚贪这笔钱，心里想的却是阿格拉雅。他托公爵给阿格拉雅递字条，说只要她一句话就放弃这门亲事。阿格拉雅当着公爵的面把字条读出来，让公爵在她的纪念册上替她写下回答，“我不做交易”。</p>
+<p>公爵在加尼亚家租了一间房。这个家里有爱吹牛的酒鬼父亲伊沃尔京将军、忍气吞声的母亲、妹妹瓦丽雅和小弟弟郭立亚。娜斯塔霞忽然登门，紧接着罗果仁带着一群人闯进来，当场出价一万八千，一路加到十万，像在拍卖。</p>
+<p>瓦丽雅啐骂哥哥，加尼亚扬手要打妹妹，公爵抓住他的手，挨了一记耳光。公爵走到墙角，为打人的人难过。娜斯塔霞临走时神色已经变了，约定当晚在自己的生日会上给出答复。</p>
+<p>娜斯塔霞进门时把开门的公爵当成仆人，还骂他笨。她在加尼亚家里故意放肆，大笑，挖苦这一家人，让他母亲难堪。公爵看出这副样子是装出来的，轻声对她说她并不是这样的人。她愣住了，临走前吻了加尼亚母亲的手。</p>
+<p>伊沃尔京将军是这家里的一景。他见了谁都认作故人之子，编出一段段往事。娜斯塔霞来时，他讲自己在火车上把一位太太的狗扔出窗外，别人当场指出这是报纸上登过的新闻。儿子羞得无地自容，客人笑得正欢。</p>
+<h3 class="marker">壁炉里的十万卢布</h3>
+<p>公爵不请自来。客人们正玩一个游戏，轮流招认自己这辈子做过的最坏的事。游戏过后，娜斯塔霞突然问公爵她该不该嫁给加尼亚，公爵说不要。她当场宣布照办，退还托茨基的钱，把珍珠还给将军。</p>
+<p>招认游戏里，有人说自己偷过三个卢布，眼看女仆替他受过。叶班钦将军说起年轻时骂过一个正在咽气的老太太。托茨基讲自己抢先弄到一束茶花，害得朋友失恋，后来那朋友死在战场上。这些体面的忏悔同娜斯塔霞的处境放在一起，格外轻巧。</p>
+<p>罗果仁送来十万卢布，用报纸包着。公爵这时开口求婚。他说自己一无是处，她受过许多苦而没有被玷污，所以“是您将给我荣幸，而不是我给您”。他还拿出一封信，原来他刚继承了一大笔遗产。</p>
+<p>娜斯塔霞听了大笑，说她不能毁掉这样一个孩子。她把那包钱扔进壁炉，叫加尼亚空手去取，取出来就归他。众人挤在炉边号叫，加尼亚一动不动，转身要走时昏倒在地。</p>
+<p>她用火钳夹出钱包丢在他身边，算是补偿他受的这场折磨。她向众人告别，对公爵说的那句是“我第一次见到了人”。然后跟着罗果仁上了马车。公爵追了出去。第一部到此结束。</p>
+<h3 class="marker">莫斯科归来</h3>
+<p>第二部开头是半年以后。公爵去莫斯科办继承手续，钱比传说的少得多。娜斯塔霞从罗果仁身边逃到公爵那里，又从公爵身边逃回去，几次临到婚礼前跑掉。公爵回到彼得堡，在车站人群里觉得有一双眼睛盯着他。</p>
+<p>他去罗果仁家。那是一座阴暗的老宅。两人心平气和地谈娜斯塔霞，公爵说自己对她是怜悯，罗果仁回答，“你的怜悯比我的爱情更伟大”。桌上放着一把新刀，公爵两次拿起来，两次被罗果仁夺走。</p>
+<p>门厅上方挂着一幅临摹的画，画的是刚从十字架上取下、躺在棺中的基督。公爵惊呼那幅画能使人丧失信仰。临别时两人交换十字架，罗果仁带他去见老母亲受祝福，最后抱住他说，“你就把她拿去吧，这是命”。</p>
+<p>公爵在街上游荡，癫痫发作前的那种清明一阵阵袭来。发病前一瞬间，一切都变得和谐明亮，他想起《启示录》里“不再有时日了”那句话。他回到旅馆，楼梯暗处罗果仁举刀扑来。他大叫一声发病倒下，刀没有落下。</p>
+<p>这半年里三个人的关系只在传闻和回忆里露面。公爵同娜斯塔霞在外省住过一个月，她哭，她骂他自以为高她一等，又突然逃走。公爵在最难熬的时候给阿格拉雅写过一封短信，说自己需要她，盼望她幸福。阿格拉雅把这封信夹在书里。</p>
+<p>罗果仁那边更惨。他打过她，又跪着求她。她答应嫁给他，转过头又拿他取笑。他告诉公爵，她嫁给自己等于投水，她知道等着她的是刀子。公爵听得难过，仍说自己不来同他争。</p>
+<p>分开以后，各家都有变化。伊沃尔京将军因为借据进了债务监狱，瓦丽雅嫁给放债的普季岑，一家人搬到他家去住。加尼亚把那十万卢布托公爵还回去，辞了秘书差事，病了一场。郭立亚同叶班钦家的小姐们熟了起来。</p>
+<p>复活节前后，郭立亚悄悄交给阿格拉雅一封信。公爵在信里说自己非常需要她，盼她幸福。阿格拉雅随手把信夹进一本厚书，一星期后才发现那本书是《堂吉诃德》，笑了很久。后来她朗诵那首骑士诗，根子就在这里。</p>
+<h3 class="marker">别墅里的夏天</h3>
+<p>公爵到彼得堡郊外的巴甫洛夫斯克养病，住进列别杰夫的别墅，叶班钦一家就在附近。阿格拉雅当众朗诵普希金的诗《可怜的骑士》，写一个骑士终生守着一个理想。她把诗里的缩写字母换成娜斯塔霞名字的缩写，是嘲笑，也带着敬意。</p>
+<p>一群年轻人闯来，为首的叫布尔多夫斯基，声称自己是公爵恩人帕甫里谢夫的私生子，要分遗产，还登报挖苦公爵。公爵请加尼亚查清他并非私生子，仍然愿意帮他。</p>
+<p>同来的少年伊波利特得了肺病，只剩几个星期可活。他又哭又骂，要大家承认他，又恨大家可怜他。将军夫人气得发抖，公爵处处忍让。散场时，娜斯塔霞的马车驶过，她高声对叶班钦家看中的女婿叶甫盖尼喊话，说起他的借据，意在搅黄这门亲事。</p>
+<p>第三部开头，叶甫盖尼在叶班钦家的廊台上发议论，说俄国的自由派恨的是俄国本身，又问公爵怎样看律师替杀人犯辩护时把罪行归于贫穷。公爵认真回答，说这种是非颠倒并非个别现象。满座的人本来想拿他取乐，听完都收起了笑。</p>
+<p>将军夫人这时心里很乱。三个女儿都没有出嫁，小女儿脾气古怪，偏偏又对这个有病的公爵上了心。她一面骂他，一面追上门去问他有没有给阿格拉雅写信，问完又拉着他回家。</p>
+<p>伊波利特住进公爵的别墅以前，已经对着一堵砖墙躺了几个月。公爵请他来看树。叶甫盖尼说公爵想造人间天堂，话里带刺。在叶班钦一家看来，公爵对这帮讹诈者的宽容近于犯傻，将军夫人为此气得跟他翻脸，几天后又自己上门。</p>
+<h3 class="marker">车站与生日夜</h3>
+<p>第三部里矛盾越收越紧。阿格拉雅见公爵当众贬低自己，忽然发作，说在场的人都不配听，“您比所有的人更诚实、更高尚、更厚道、更善良、更聪明”。说完又喊自己决不嫁他。</p>
+<p>车站音乐会上，娜斯塔霞当众揭出叶甫盖尼的伯父开枪自杀、亏空公款。一个军官辱骂她，她夺过鞭子抽在他脸上。军官扑上去，公爵抓住他的胳膊。阿格拉雅在一旁看着，当晚给公爵塞了一张字条，约他清早在公园的绿色长椅见面。</p>
+<p>那天夜里恰是公爵生日，众人喝着香槟争论铁路、信贷和古代的吃人者。伊波利特当众朗读他的长篇自白《我的必要的说明》，打算读完看日出时开枪。自白里有他的噩梦，有罗果仁家那幅画，也有他对自己为何活不下去的推论。</p>
+<p>自白里还有一件往事。他在街上捡到一个医生丢的钱包，追上门去，见到一家人快要饿死，就托老同学的伯父替那医生找回了差事。事后他在桥上说，做一件好事就是“把您的个性的一部分给予别人”。可他算到自己时日无多，连做好事都觉得来不及了。</p>
+<p>读完他举枪对准太阳穴，扳机一响，没有火帽。众人大笑，伊波利特号啕大哭，说自己忘了装。清晨，公爵在长椅上睡着，醒来时阿格拉雅站在面前。她说想逃出家门，又拿出娜斯塔霞写给她的三封信，信里苦苦劝她嫁给公爵。</p>
+<p>公爵向阿格拉雅讲清了旧事。他爱过娜斯塔霞，后来她猜透了，“猜透我只是怜悯她”。当晚娜斯塔霞在公园里向他跪下，问他现在幸福不幸福。罗果仁把她带走时替他追问，公爵连声答不。</p>
+<p>在把这三封信拿出来以前，阿格拉雅还有过一番孩子气的安排。她教公爵怎样给手枪装弹药，因为前一晚车站上的事让她担心军官找他决斗。她自称要出国求学、办教育，请公爵帮忙。转眼提到娜斯塔霞，她又怒不可遏。</p>
+<p>长椅上的话越说越僵。阿格拉雅一会儿说自己爱加尼亚，一会儿承认是编的。她气公爵老想着另一个女人，逼他说清为什么来彼得堡。公爵照实回答是为了娜斯塔霞。将军夫人恰好寻来，阿格拉雅当着母亲喊要嫁给加尼亚，公爵被拉回叶班钦家对质。</p>
+<h3 class="marker">将军的谎话和一只花瓶</h3>
+<p>第四部先插进伊沃尔京将军。他偷了列别杰夫四百卢布，又悄悄还回，列别杰夫故意装看不见，折磨他。将军向公爵大谈自己十岁时做过拿破仑的侍童，公爵顺着他听。老头受不了人家的疑心，离家出走，中风倒在街头。</p>
+<p>阿格拉雅的脾气忽冷忽热，送公爵一只刺猬表示和解，又当着全家逼问他是否求婚。婚事近乎定下，叶班钦家办晚会让公爵亮相。阿格拉雅事先警告他不要发议论，当心别打碎那只中国花瓶。</p>
+<p>公爵听说恩人晚年改信天主教，激动起来，大段抨击天主教和无神论，手一挥打碎了花瓶。众人原谅了他，他感动得又说下去，说到自己这个阶层不该白白消失，说人生的美好俯拾皆是。话没说完，癫痫发作，摔倒在地。</p>
+<p>这中间还有一连串传话。阿格拉雅约加尼亚和瓦丽雅到长椅边，客气地回绝了他们的殷勤。列别杰夫截下她写的字条，跑去向将军夫人告密，被赶了出来。伊波利特则替阿格拉雅牵线，安排她同娜斯塔霞见面。公爵事先知道了，却拦不住。</p>
+<p>病发之后，众人散去。将军夫人当夜打定主意，绝不让女儿嫁给他，第二天却带着女儿们去探望，说他仍是自家的朋友。阿格拉雅嘴上说自己从未许过什么，心里另有打算。</p>
+<h3 class="marker">两个女人对面</h3>
+<p>第二天，阿格拉雅要公爵陪她去见娜斯塔霞。四个人在一间屋里，两个女人开口几句就撕破了脸。阿格拉雅骂对方爱的只是自己的耻辱，又拿她同托茨基的旧事羞辱她。娜斯塔霞反击说，对方来是因为害怕。</p>
+<p>她狂叫着要公爵在两人中间选一个。公爵看见那张绝望的脸，指着她对阿格拉雅说，“怎么能这样呢！要知道，她是……多么不幸！”阿格拉雅只看到他迟疑的这一瞬，捂着脸跑了出去。公爵要追，娜斯塔霞昏倒在他怀里。</p>
+<p>两个星期后，婚期定下。叶甫盖尼上门责问，公爵说自己害怕娜斯塔霞的脸，说她已经疯了，可又说全心全意爱她，同时也爱阿格拉雅。叶甫盖尼断定他很可能两个都不爱，从来没有爱过。</p>
+<p>婚事传遍全城。有人说公爵是虚无主义者，有人说他故意向舆论挑战。列别杰夫甚至找律师和医生，想证明公爵神智不清，好把他监护起来。医生看过以后反倒认为这门亲事精明得很。</p>
+<p>伊波利特警告公爵，罗果仁可能杀掉阿格拉雅来报复。婚礼前夜，娜斯塔霞把自己锁在房里大哭，跪在公爵脚下喊“我怎么能对你干这种事”。第二天早上她像换了个人，专心挑选钻石首饰。</p>
+<h3 class="marker">婚礼与尸体旁的一夜</h3>
+<p>成婚那天，娜斯塔霞穿着礼服走下台阶，人群里闪出罗果仁的眼睛。她冲过去喊“救救我！把我带走”，两人直奔火车站。公爵听到消息脸色发白，说按她的精神状态这完全合乎逻辑，照样回家招待看热闹的客人。</p>
+<p>第二天他到彼得堡找人，在罗果仁家、她的旧寓所和旅馆之间来回奔走。傍晚罗果仁在街上叫住他，带他悄悄进屋。帷幕后面的床上盖着白被单，露出一只脚。娜斯塔霞死了，清晨被一刀刺在胸口。</p>
+<p>两人在帷幕外铺上靠垫并排躺下。罗果仁开始说胡话，公爵一遍遍抚摩他的头发和脸。门被撞开时，凶手昏迷不醒，公爵已经认不出任何人。</p>
+<p>尾声里，罗果仁被判十五年苦役。伊波利特死了，将军早已去世。阿格拉雅嫁给一个冒牌的波兰伯爵，同家人决裂。公爵被送回瑞士，医生认为他的智力受到了全面损伤。全书以将军夫人对欧洲生活的一通抱怨收尾。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<h3 class="marker">一个完全美好的人</h3>
+<p>译后记引了作者构思此书时写给外甥女的信。他想写一个完完全全美好的人，认为文学里最接近的是堂吉诃德，而堂吉诃德的美好同时带着可笑。他自己对成败毫无把握，信里说，“我怕得要命，担心这会是一次彻头彻尾的失败”。</p>
+<p>据译后记，草稿里作者干脆把男主人公叫作基督公爵。所以这本书像一场实验。把一个不记仇、不算计、见人就信的人放进一个什么都能标价的社会，看他能改变什么，又会被怎样对待。</p>
+<p>实验的前半部分，好人确实起作用。加尼亚当面承认卑劣，凯勒尔和列别杰夫抢着向他忏悔，阿格拉雅把心事交给他，罗果仁在他面前能暂时放下恨意。人人都在算计，碰到一个不算计的人，反而想说实话。</p>
+<p>这个设计也解释了公爵的弱点从哪里来。他不设防，所以能听见别人不肯说的话。他不设防，所以挡不住任何一方的要求。同一个品性在前半部是力量，在后半部成了祸根。作者没有把两者拆开，读者也拆不开。</p>
+<p>书名里的那个词随之变了味。骂公爵白痴的人，多半是在他做出不肯算计的事情时脱口而出。他当着众人说出实话，原谅打过自己的人，把信任交给骗过自己的人。按通行的处世规矩，这些确实愚蠢。作者要读者回头看看那套规矩。</p>
+<p>另一半实验却是失败。忏悔的人忏悔完照旧，列别杰夫一面赌咒忠心一面写匿名信，伊波利特感激他又恨他。公爵能让人一时说出实话，改变不了他们第二天怎样过日子。书里没有一个人因为遇见他而真正翻身。</p>
+<h3 class="marker">怜悯和爱情</h3>
+<p>书里最要紧的对照是两种爱。罗果仁的爱是占有，得不到就要毁掉。公爵对娜斯塔霞的感情是怜悯，看不得她受苦，愿意把自己交出去。阿格拉雅要的是另一种，一个女人对一个男人的爱，里面有嫉妒，有尊严，容不下第二个人。</p>
+<p>公爵两样都想保全。他对叶甫盖尼说两个人都爱，这话在他心里是真的，在阿格拉雅那里却行不通。作者让他在最后关头停了一瞬，这一瞬由怜悯支配，代价是另一个人的全部骄傲。</p>
+<p>娜斯塔霞的难处在另一头。她认定自己脏了，又恨别人认定她脏。公爵说她清白，她感激，也承受不起。嫁给公爵像接受施舍，跟罗果仁走等于给自己判刑。她在两边来回逃，最后走向知道会杀她的那个人。</p>
+<p>美在书里也有两面。公爵说美是一个谜，伊波利特当众问他是否相信美将拯救世界，公爵没有回答。娜斯塔霞的美引来的是出价、争夺和凶器。这句常被单独摘出来传抄的话，放回小说里，是一个没有得到证明的愿望。</p>
+<p>还有一层是虚荣和自尊。阿格拉雅、娜斯塔霞、伊波利特、加尼亚，都怕被人看低。为了不被看低，他们宁可毁掉自己想要的东西。公爵身上偏偏缺少这根弦，他可以当众认错、当众出丑。书里大部分灾难，都出在别人有而他没有的这一处。</p>
+<h3 class="marker">信仰被放到画前面</h3>
+<p>那幅棺中基督的画出现两次，一次在罗果仁家，一次在伊波利特的自白里。伊波利特说，看着这具伤痕累累的尸体，人很难相信他会复活，只会觉得“一切都服从于那股阴森、蛮横、无谓地永恒的力量”。</p>
+<p>这是全书最尖锐的问题。假如死亡和自然法则就是最后的话，善良还有什么分量。作者没有让公爵用道理驳倒伊波利特。公爵能给的只是一句“从我们旁边走过去，并且原谅我们，原谅我们的幸福”。伊波利特并不买账。</p>
+<p>公爵的回答在别处。他说过打一棵树旁边走过，看见它就该觉得幸福。这种对活着本身的感激，和伊波利特对生命的愤怒正好相对。两边都出自离死很近的经验，一个是癫痫病人，一个是肺病少年。</p>
+<h3 class="marker">金钱的时代</h3>
+<p>小说里几乎每个人都在谈钱。托茨基的七万五千，罗果仁的十万，公爵的遗产，列别杰夫的四百，普季岑的高利贷和他盘算买下的房子。婚姻是交易，忏悔之后顺手借钱，连私生子身份也能伪造来分一份。</p>
+<p>列别杰夫那篇关于铁路的胡言里藏着作者的担心。财富增加了，把人拴在一起的思想没有了。晚会上公爵关于天主教和俄国的长篇议论，也是作者本人政治宗教观点的流露。译后记指出，作者把顺从和苦难理想化，是他历来受批评最多的地方。</p>
+<h3 class="marker">癫痫</h3>
+<p>公爵的病贯穿首尾。发病之前有几秒钟，他觉得一切豁然明亮，事后却又怀疑这种和谐不过是病态。他把这几秒和“不再有时日了”连在一起，觉得为此付出一生也值得。</p>
+<p>发病之后则是黑暗和迟钝。作者让全书的两个转折都踩在发作上，一次救了公爵的命，一次毁掉了他在叶班钦家的前程。结尾的神智丧失，是同一种病走到了底。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<h3 class="marker">前厅里的死刑</h3>
+<p>小说开场不久，公爵坐在将军家前厅，对一个仆人讲死刑。他讲的是犯人走向断头台时脑子里还在转些什么。后来在饭桌上，他又讲一个人以为只剩五分钟可活，怎样盘算分配这几分钟。</p>
+<p>作者本人年轻时经历过临刑前被改判流放，这几段因此写得格外具体。公爵的温和有了底色，他见识过人被宣判以后是什么样子，所以对任何人的痛苦都当真。</p>
+<h3 class="marker">驴叫和瑞士</h3>
+<p>公爵对将军家的女人们说，刚到瑞士时他神志昏沉，什么都陌生得难受，是市场上一声驴叫让他清醒过来，从此喜欢上了驴。三位小姐笑成一团，他也跟着笑。</p>
+<p>这一小段把他的性格交代得很准。他说自己的事毫无遮掩，被取笑也不恼。叶班钦家的人正是从这时候开始把他当自己人，阿格拉雅的嘲弄和留意也从这时候开始。</p>
+<h3 class="marker">炉火前的加尼亚</h3>
+<p>十万卢布在炉子里冒烟，这场戏全书最热闹。列别杰夫跪着往炉里爬，拳击手咬牙切齿，将军张罗着要把女主人捆起来。罗果仁看得入了迷，连声赞叹“这才是女王的气派”。</p>
+<p>戏眼在加尼亚身上。他一辈子想要钱，钱就在眼前，只要伸手。他硬撑着没有去拿，撑到昏倒。作者给这个庸俗的人留了最后一点自尊，娜斯塔霞也看见了，所以把钱留给他。一把火同时审问了所有在场的人。</p>
+<h3 class="marker">楼梯上的刀</h3>
+<p>公爵发病前在街上走了很久。他明知罗果仁在跟踪，又拼命责备自己起了疑心。一段街景写得反复缠绕，铺子橱窗里的刀、天边的雷雨、咖啡、念头的重复，都是病人脑子里的样子。</p>
+<p>直到暗处刀光举起，他喊出那一声。怀疑原来是对的。他宁可怪自己，也不肯先认定别人要害他，这种性情几乎要了他的命。</p>
+<h3 class="marker">打不响的手枪</h3>
+<p>伊波利特的自白庄严地铺了几十页，论证自己有权支配最后几个星期。读到结尾天亮了，客人们伸懒腰、打哈欠、找帽子。他拔枪一扣，只听见咔嗒一声。</p>
+<p>作者在这里同时做了两件事。自白里的问题是认真的，没有人能回答。朗读它的人又是个渴望被人抓住手的十八岁孩子。严肃和滑稽挤在一个场面里，读者笑不出来，也哭不出来。</p>
+<h3 class="marker">将军和拿破仑</h3>
+<p>伊沃尔京将军对公爵讲他给拿破仑当侍童，越讲越细，连制服颜色和撤退前夜的对话都有。公爵心里明白是假的，还是认真应和，生怕老人难堪。</p>
+<p>可是顺着听也有后果。将军走出门便疑心人家是可怜他，当晚写信绝交，几天后倒在街上。公爵的好意在这里照样伤了人。这一章让人看到，不戳穿有时比戳穿更难承受。</p>
+<h3 class="marker">刺猬</h3>
+<p>阿格拉雅刚当众把公爵气得脸色发白，转头向两个中学生买下一只刺猬，让郭立亚立刻送去。公爵收到以后像死而复生，不停地看表。叶班钦全家却如临大敌，将军夫人追问这是不是什么密码。</p>
+<p>将军说刺猬只是刺猬，这话倒最接近实情。一个骄傲的姑娘不肯开口道歉，只好派一只小动物去。全书的爱情戏大多剑拔弩张，这一段难得轻松，读来像另一本书。</p>
+<h3 class="marker">十字架和刀</h3>
+<p>罗果仁把公爵领进母亲房里求祝福以前，两人刚换过十字架，从此算是兄弟。几个钟头以后，同一个人举刀站在楼梯暗处。交换是真心的，杀意也是真心的。</p>
+<p>公爵后来写信给他，说只记得那个交换十字架的兄弟。罗果仁回答说不喜欢他，可又相信他的每一句话。两人这番对话把信任和仇恨放在一处，谁也没有骗谁。</p>
+<h3 class="marker">长椅上的梦</h3>
+<p>第三部末尾，公爵在绿色长椅上睡着了。他先想起在瑞士的一个晴天，面对天空和瀑布，觉得万物都在那场大宴席里，只有自己被排除在外。伊波利特自白里那只苍蝇，原来和他当年的眼泪是一回事。</p>
+<p>接着他梦见一个满脸悔恨的女人招手叫他走，身旁忽然响起清脆的笑声，他睁眼看见阿格拉雅。两个女人在这几行里先后出现，一个在梦里，一个在眼前。全书的难题，用不着议论就摆清楚了。</p>
+<h3 class="marker">帷幕后面</h3>
+<p>结尾写得极静。房间昏暗，白夜的光一点点亮起来，一只苍蝇飞过床头。两个情敌压低嗓门商量怎样铺床、要不要摆鲜花、气味什么时候会散出来。</p>
+<p>前面几百页的叫嚷到这里全部停住。公爵问起的是那副纸牌，娜斯塔霞生前每晚同罗果仁玩的那副。随后他像安抚孩子一样抚摩杀人者的脸。他能给的怜悯一直给到神智熄灭，给的对象正是凶手。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<h3 class="marker">好人做成了什么</h3>
+<p>读完最难受的一点是，公爵想救的人几乎一个也没有救成。娜斯塔霞死了，罗果仁服苦役，阿格拉雅远走受骗，他自己回到起点。只说是社会容不下好人，我觉得把书读浅了。</p>
+<p>公爵的善良里有一个缺口。他能体会每个人的痛苦，却很难在两个人的痛苦之间作决定。决定意味着伤害一方，他做不到，结果两方都伤得更重。叶甫盖尼那番责问虽然刻薄，有几处说中了要害。</p>
+<p>他对娜斯塔霞的怜悯也值得追问。他认定她疯了，害怕看她的脸，仍然要娶她。怜悯让人靠近，也让被怜悯的人永远低一头。娜斯塔霞在婚礼台阶上逃走，我读到的是她不愿一辈子做那个被原谅的人。</p>
+<p>阿格拉雅的结局最让我不安。她本想逃出那个一心嫁女儿的家，做点有用的事，请公爵帮她。公爵没能接住。后来她跟一个冒牌伯爵走了，信了他编的身世。一个心高气傲又毫无经历的姑娘，下场写得很短，分量很重。</p>
+<p>配角里我最记得罗果仁。他粗野、多疑、动过刀，可也只有他能同公爵平起平坐地说实话。最后一夜两个人合盖一处地铺，商量怎样守住她。作者没有把他写成单纯的恶人，他和公爵更像同一个难题的两种答法。</p>
+<p>这本书里的女性也值得另看一眼。将军夫人嘴上刻薄、主意一天三变，却是最肯把话讲明白的人。小说最后一段话交给她，她哭过公爵，又嚷着该清醒过来了。在满场的狂热之后，这点家常气让人松一口气。</p>
+<p>我还想为伊波利特说一句。他刻薄、搬弄是非，临死前仍在算计别人，读时很难喜欢他。可是一个十八岁的人对着砖墙等死，嫉妒所有还能活下去的人，这种心情写得很诚实。公爵对他的耐心，是全书里少见的没有落空的东西。</p>
+<h3 class="marker">读起来的障碍</h3>
+<p>第一部紧得像一出戏，是全书最好的部分。中间两部松散，布尔多夫斯基讹产、列别杰夫丢钱、各路长篇议论，常常让主线停下很久。叙述者在第四部还跳出来说自己也解释不清，有的读者喜欢这种坦白，有的会觉得是失控。</p>
+<p>人物说话几乎都在顶点上，哭、笑、晕倒、发作接连不断。按现实主义的尺子量会觉得过火。换一种读法，把它当作让人物当众说出平时绝不肯说的话的装置，就能接受得多。</p>
+<p>晚会上那篇议论最让我出戏。公爵平时的长处是听，到这里忽然成了演说者，替作者讲对天主教和西方的看法。这些判断是一家之言，读时可以同人物分开看。</p>
+<p>第三部第四部里还有大量玩笑和闹剧，刺猬、手枪里的火药、喝醉的拳击手、编造断腿的故事。这些地方常被忽略。它们让全书不至于一路板着脸，也让悲剧到来时更突然。读的时候不必急着跳过。</p>
+<h3 class="marker">和今天的读者</h3>
+<p>今天读这本书，加尼亚大概最眼熟。他不算坏，想出人头地，又缺少相应的才能和狠劲，卑鄙的大事做不出，卑鄙的小事随时肯做。作者在第四部专门用几页分析这种普通人，笔锋很准。</p>
+<p>公爵身上可学的是认真听人说话、先不把人往坏处想。书里同样写出这两样的限度。面对逼到眼前的选择，光有体谅不够。有人受了伤需要有人站出来说清楚，好心人含糊一次，后果可能无法收回。</p>
+<p>我不认为作者给出了答案。他自己怕失败，写出来的也确实是一个失败的好人。可正因为他没让公爵赢，那种毫无防备的善意才显得真。想读的话，先读完第一部，再决定要不要往下走。</p>
+<p class="closing-quote">他看得见每个人的苦，这份本事救不了任何人，也没有人能忘掉。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 材料来源　依据上海译文出版社荣如德译本电子文本通读写成，含译后记，引号内文字照录该电子文本。</p><p>2. 版本提示　电子文本前附夏仲翼所作总序，系对作者创作的总论，本文情节与引文以小说正文和译后记为据。</p><p>3. 作者经历与创作书信　临刑改判、致外甥女信和基督公爵的说法，依据本书译后记。</p><p>4. 阅读提示　小说涉及凶杀、自杀企图和癫痫发作。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《白痴》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E7%99%BD%E7%97%B4#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
