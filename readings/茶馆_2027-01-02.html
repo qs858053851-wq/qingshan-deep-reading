@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>茶馆 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E8%8C%B6%E9%A6%86#catalogue" title="把《茶馆》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">茶馆</div><p class="cover-sub">一间北京老茶馆，三个时代，一个一心想活下去的掌柜</p></div>
+<div class="cover-meta"><p><strong>著者</strong>老舍</p><p><strong>译本</strong>人民文学出版社 2012年8月 叶浅予插图本</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">三幕戏里的人和事</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">一个守规矩的人为什么活不下去</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">几场最耐看的戏</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">好处与局限</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">这出三幕话剧只有一个地点，北京的裕泰大茶馆。幕与幕之间隔着十几年甚至几十年，掌柜王利发从二十多岁的年轻人熬成了老头，茶馆一次比一次难开。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　1898年，裕泰生意兴隆，穷人在这里卖女儿，客人因为一句闲话被抓走。民国军阀混战时，王利发把茶馆改了样，勉强开张。抗战胜利后，特务、打手和人贩子的后代盯上了这间铺子，王利发送走家人，上吊死了。</p></div>
+<div class="primer"><p><strong>读法</strong>　这是剧本，人物一开口就带着身份和脾气。先认住王利发、常四爷、秦仲义三个人，其余的人来来去去，很多坏人到第三幕换成了儿子接班。全书很短，从头顺着读就好，附录里的快板可以最后看。</p></div>
+<table class="cast"><tr><th>人物</th><th>身份</th><th>在戏里做什么</th></tr><tr><td>王利发</td><td>裕泰掌柜，精明，有些自私，心眼不坏</td><td>想尽办法把茶馆开下去</td></tr><tr><td>常四爷</td><td>旗人，正直硬气</td><td>坐过牢，打过洋人，卖过菜和花生米</td></tr><tr><td>秦仲义</td><td>茶馆房东，起初是阔少</td><td>变卖家产办工厂</td></tr><tr><td>松二爷</td><td>常四爷的好友，胆小，爱鸟</td><td>没了钱粮以后挨饿</td></tr><tr><td>康顺子</td><td>穷农民康六的女儿</td><td>十五岁被卖给庞太监</td></tr><tr><td>刘麻子</td><td>说媒拉纤的人贩子</td><td>儿子小刘麻子子承父业</td></tr><tr><td>宋恩子、吴祥子</td><td>吃官饭的特务</td><td>换了朝代照样拿人要钱，儿子接着干</td></tr></table>
+<h3 class="marker">一座什么人都来的茶馆</h3>
+<p>开幕前有一段很长的舞台说明。大茶馆是喝茶、遛鸟、谈生意、说媒拉纤的地方，打群架的双方也常到这里请人调解。墙上到处贴着<span class="anchor">莫谈国事</span>的纸条。王利发高高坐在柜台里，父亲死得早，他年纪轻轻就当了掌柜。</p>
+<p>戏一开场就是几桩小事。相面的唐铁嘴想用一次相面换碗茶，王利发白送他一碗，劝他戒大烟。当差的打手二德子为一句闲话要打常四爷，被马五爷一声喝住。常四爷想请马五爷评理，对方起身就走。王利发低声告诉常四爷，这人信洋教、说洋话，连官面上都不惹他。</p>
+<p>人贩子刘麻子领着京郊农民康六进来。康六家里快饿死了，要卖十五岁的女儿，刘麻子只给十两银子，买主是宫里的庞总管。过一会儿庞太监坐下问价，开口就是“一个乡下丫头，要二百银子？”十两和二百两之间差着多少，不用人解释。</p>
+<h3 class="marker">房东要开工厂，乡妇要卖女儿</h3>
+<p>王利发对房东秦仲义百般奉承，秦仲义说要涨房租，他满口答应。他的生意经是父亲传下来的，“多说好话，多请安，讨人人的喜欢，就不会出大岔子！”</p>
+<p>这时一个乡妇带着头插草标的小女孩进来，二两银子就卖。秦仲义叫轰出去。常四爷要了两碗烂肉面，让母女到门外吃。王利发说这种事太多，谁也管不了。常四爷对松二爷叹道，大清国要完。秦仲义另有主意，他要卖掉房产田地开工厂，认定只有这样才能抵制外货、救国。</p>
+<p>庞太监带来消息，圣旨下来，谭嗣同问斩。茶客们有的不知道谭嗣同是谁，有的庆幸旗人的钱粮保住了，王利发赶紧请大家莫谈国事。</p>
+<p>两个穿灰大衫的特务宋恩子、吴祥子走过来，抓住常四爷那句“大清国要完”，说他跟谭嗣同一党。常四爷申明自己是旗人，照样被锁走，胆小的松二爷也被带去作证。康六领着女儿回来交人，康顺子昏了过去。幕落前只听见下象棋的茶客喊“将！你完啦！”</p>
+<h3 class="marker">改了良的茶馆</h3>
+<p>第二幕是十几年后的初夏。袁世凯死了，军阀连年打仗，北京的大茶馆只剩裕泰一家。王利发把后院改成公寓租给学生，前面换上小桌藤椅，墙上的大画换成外国香烟广告。“莫谈国事”的纸条保留着，字写得更大。</p>
+<p>伙计李三还留着辫子，掌柜娘子王淑芬劝他剪掉。李三回敬说“改良！改良！越改越凉，冰凉！”他一个人干几个人的活，二十多年没涨工钱。</p>
+<p>开张前一天，麻烦排着队上门。难民在门口哀求，巡警要裕泰交八十斤大饼，几个大兵闯进来要现大洋。王利发递钞票、说好话，才把人打发走。唐铁嘴穿上了绸夹袍，戒了大烟改抽白面，还感谢这个乱世让他生意兴隆。</p>
+<p>常四爷提着自己卖的鸡和咸菜来了。他为那句话坐了一年多牢，出来后当过义和团，如今靠卖青菜过活，身上反倒有劲。松二爷没了旗人的钱粮，穿得寒酸，仍提着黄鸟笼，宁可自己饿着也不让鸟饿着。</p>
+<p>宋恩子和吴祥子也来了，还穿灰大衫。有皇上时给皇上效力，有大总统时给大总统效力。他们要王利发按月孝敬，名目叫<span class="anchor">那点意思</span>。</p>
+<h3 class="marker">旧账找上门</h3>
+<p>康顺子带着十来岁的义子康大力回到裕泰。庞太监死了，侄子们把母子俩赶了出来。她冲上去要打刘麻子，手抖得打不下去。王利发犹豫着不想收留，王淑芬做主把人留下。康顺子说当初在这里被卖掉，如今就把这儿当娘家。</p>
+<p>刘麻子还在做买卖。老林和老陈是两个逃兵，又是把兄弟，想拿手里的现大洋合娶一个老婆。做过国会议员的崔久峰住在后面念经，他告诉王利发，军阀打仗背后是洋人，自己看透了，中国非亡不可。</p>
+<p>宋恩子、吴祥子认出两个逃兵，敲走他们一半现洋，放了人。这时执行军法的队伍经过，吴祥子报告正在盘查一个逃兵，军官指着刘麻子问是不是他，吴祥子就势说是。刘麻子喊冤，军官只说一个“绑”字。</p>
+<h3 class="marker">茶钱先付</h3>
+<p>第三幕在抗日战争胜利以后，国民党特务和美国兵在北京横行。裕泰破败了，藤椅换成条凳，“莫谈国事”的纸条更多更大，旁边添了一张“茶钱先付”。王利发的孙女王小花想吃一碗热汤面，家里连白面都没有。王利发后来说，二儿子在日本人占领时逃走，老婆想儿子想死了。</p>
+<p>当年的大力回来过一次，坐了一袋烟的工夫。这件事万万不能让外人知道。康顺子要跟他走，怕连累裕泰。他到底在做什么，剧中没有直说，只看家里人怕成这样，就知道当局容不得他。</p>
+<p>上一代的坏人都有了接班人。小刘麻子穿洋服夹皮包，打算把舞女、妓女、女招待全组织起来，开一个“拖拉撕”，请沈处长当董事长。小唐铁嘴自称天师，替公司取名<span class="anchor">花花联合公司</span>。庞太监的侄媳妇庞四奶奶等着丈夫在西山登基，要接康顺子回去当老太后，被康顺子一口回绝。</p>
+<p>正经谋生的人一个个走投无路。说评书的邹福远开一回书，只上了五个人。能办一二百桌满汉全席的明师傅，如今给监狱蒸窝头。小二德子受市党部指派打学生，一个五毛现洋，接着又要打罢课的教员。丁宝十七岁，父亲留下的小房被当作逆产没收，只好当女招待。</p>
+<h3 class="marker">王利发的最后一天</h3>
+<p>康顺子由周秀花陪着走了，王利发的大儿子王大拴去送。小宋恩子和小吴祥子上门，要他交出康大力，不交就拿金条。王利发叫儿媳带孙女赶紧追上去。他把身上所有的钱和一张三十年前的茶馆照片交给她们，自己留下。</p>
+<p>小刘麻子带来“好消息”，沈处长批准了他的计划，茶馆归他管，王利发得搬出去。王利发连声说好。这时常四爷挎着卖花生米的小筐进来，秦仲义也来了，衣服破旧不堪。三个老人坐下喝最后一次茶，撒起纸钱祭奠自己。</p>
+<p>两个朋友走后，王利发拿着纸钱往后面去。沈处长坐着汽车来视察，听小刘麻子汇报怎样把茶馆办成收集情报的据点，旁边修小舞厅和卧室。丁宝提议让老掌柜穿上制服看大门，小刘麻子进去叫人，回来报告，王利发吊死了。沈处长回答“好（蒿）！好（蒿）！”全剧终。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">老舍让三个性情完全不同的人在同一张桌边算总账，谁的路都没有走通。</p>
+<h3 class="marker">王利发的办法</h3>
+<p>王利发是全剧最会过日子的人。他对谁都客气，对有权的人加倍客气。房东涨租他说照办，巡警要钱他掏钱，大兵来了他再掏，特务要按月孝敬他也应下。这些场面单看都有点可笑，一个小生意人在夹缝里周旋，人人都能理解。</p>
+<p>他还肯变。卖茶不行就开公寓，公寓没了添评书，评书不叫座又想雇女招待。到最后他自己也说，“我变尽了方法，不过是为活下去！”他承认自己递过包袱行过贿，可没做过伤天害理的事。他想不通的是，“为什么就不叫我活着呢？”</p>
+<p>这一问是全剧的中心。第一幕里他相信多说好话就不会出大岔子，第三幕的回答是，守规矩、会变通都保不住他。他应付得了一个个上门的人，应付不了一个准许这些人随时上门的世道。每换一次政权，要钱的名目和人数只增不减。</p>
+<h3 class="marker">另外两条路</h3>
+<p>常四爷走的是硬气的路。他看不惯就说，敢打抱不平，靠力气吃饭，对国家有真感情。结果先坐牢，后卖菜，七十多岁卖花生米，给自己捡纸钱预备后事。他说“我爱咱们的国呀，可是谁爱我呢？”</p>
+<p>秦仲义走的是实业的路。他早年意气风发，认定开工厂能富国裕民。四十年心血，先被日本人以合作的名义拿去，胜利后又成了逆产，机器当废铜烂铁卖掉。他手里只剩几个小零件和一支钢笔管，反过来劝人有钱就吃喝嫖赌，千万别干好事。这是气极了的反话。</p>
+<p>三个人当年各有各的主意。秦仲义当年认定给穷人一碗面救不了国，常四爷嫌秦仲义说风凉话，王利发劝秦仲义别卖产业。第三幕里他们各自提起这些旧话，已经没有谁能说自己赢了。把顺从、硬气和抱负一齐堵死的，是他们共同面对的时代。</p>
+<h3 class="marker">坏人为什么代代不绝</h3>
+<p>与好人的下场对着的，是坏行当的兴旺。刘麻子被错绑砍了头，他儿子把零卖女人做成了公司。唐铁嘴的儿子当上天师，两个特务的儿子继续拿人要钱，二德子的儿子接着当打手。老舍用父子相承的写法告诉观众，人死了，养活这种人的土壤还在。</p>
+<p>规模也在变大。刘麻子做一桩买卖赚个元宝，小刘麻子要办的公司分四大部，背后有宪兵司令部的处长。二德子在茶馆里摔个盖碗，小二德子领了官方的差事打学生。恶从街面上的勾当变成有靠山、有编制的营生。王利发的好话对第一代还有点用，对这一代全不管用。</p>
+<h3 class="marker">不许谈国事的地方，处处是国事</h3>
+<p>老舍后来在《答复有关〈茶馆〉的几个问题》里解释过，他不熟悉政治舞台上的大人物，只认识一些小人物，想借他们在一间茶馆里的遭遇反映社会的变迁。剧本确实如此。戊戌变法、军阀混战、抗战和内战都没有正面上场，观众看到的是一碗面、一斤饼、一张房契。</p>
+<p>纸条上叫人莫谈国事，可国事天天走进门来抓人、收钱、要命。三幕里纸条一次比一次大，人活命的余地一次比一次小。读到这里，可以看出老舍要埋葬的是怎样的几个时代。</p>
+<p>附录里的快板把话说得更亮，结尾唱“苦水去，甜水来，谁也不再作奴才。”正剧停在死亡上，希望放在快板和那个没露面的康大力身上。我读下来，三幕正文的分量远远压过这几句唱词。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">老舍很少让人物长篇抒情，几句对话就把一个人、一个世道立住了。</p>
+<h3 class="marker">两碗烂肉面</h3>
+<p>乡妇瘫坐在地上哭，要二两银子卖孩子。秦仲义只说“轰出去！”王利发应声赶人。常四爷不议论，叫伙计端两碗面。</p>
+<p>面端走了，三个人各说各的。王利发夸常四爷积德，接着说这事谁也管不了。常四爷说大清国要完。秦仲义说完不完不在乎有没有一碗面，要紧的是开工厂。同一个场面，一个看到生意，一个看到亡国，一个看到实业救国的理由。</p>
+<p>到这一幕快结束时，母女端着空碗回来，小女孩还喊饿，又问“不卖妞妞啦？妈！不卖啦？”一碗面只管一顿。老舍用这个回场把常四爷的善心和它的限度都写了出来，自己一句话也不加。</p>
+<h3 class="marker">灰大褂的价钱</h3>
+<p>第二幕里特务向王利发要钱，是一段很精的对口戏。他们抱怨欠饷，说非天天拿人不可，原则是有错拿没错放。接着话锋一转，替王利发出主意。</p>
+<p>“那点意思送到，你省事，我们也省事！”王利发问那点意思得多少，吴祥子答“你聪明，还能把那点意思闹成不好意思吗？”</p>
+<p>从头到尾没有提钱字，也没有一句狠话。数目由挨敲的人自己定，定少了后果自负。两个特务一唱一和，客气得像老朋友，王利发只能赔笑。中国话里的人情客套在这里成了勒索的工具，观众会笑，笑完发冷。</p>
+<h3 class="marker">三个老头撒纸钱</h3>
+<p>全剧最好的一场在结尾。常四爷筐里有花生米，王利发沏来好茶，可谁也嚼不动。王利发说“好容易有了花生米，可全嚼不动！”这个小小的玩笑，把三个人一辈子的错位说尽了。</p>
+<p>接下来他们轮流诉说。秦仲义掏出工厂废墟里捡的零件，王利发数自己改过多少回良，常四爷讲松二爷饿死，棺材还是他化缘化来的。三个人说话像唱了三段独角戏，又彼此接得上，因为听的人都懂。</p>
+<p>然后常四爷照出殡的规矩喊起来，<span class="anchor">四角儿的跟夫</span>，本家赏钱一百二十吊，另外两人跟着喊，纸钱撒在茶馆里。活人给自己办丧事，照规矩把赏钱数目喊得又大又响。秦仲义说没的说了，走了。常四爷再喝一碗，走了。</p>
+<p>随后王利发也捡起纸钱往后走。小姑娘问为什么撒纸钱，他答“谁知道！”老舍没有给他独白，也没有把死写在台上。观众是从小刘麻子那句汇报里知道的。</p>
+<h3 class="marker">一声“蒿”</h3>
+<p>沈处长几乎只有一个字的台词。他看女招待说好，听汇报说好，丁宝求情说好，听到王利发吊死还是说好，而且带洋味儿读成“蒿”。前面小刘麻子已经交代过他这个习惯，等他出场，观众只等着听。</p>
+<p>这个字一路重复，原本像个滑稽的口头禅，到最后一次突然变得可怕。对接管茶馆的人来说，死一个老掌柜和摆一把椅子没有分别。全剧在这里停住，王利发一辈子的赔笑换来的就是这两声。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一部用极少的篇幅装下半个世纪的戏，它的长处和局限都来自这种压缩。</p>
+<h3 class="marker">好在哪里</h3>
+<p>我最佩服它的台词。李三一句冰凉，唐铁嘴说两大强国伺候他一个人，都只有几十个字，人和时代一起出来了。出场的有几十号人，很多只说几句话，却很少有面目模糊的。读剧本时可以出声念，京白的节奏会帮人分清谁是谁。</p>
+<p>结构也大胆。它没有一条贯穿到底的情节，靠一个地点和几个老熟人把三段时间串起来。读者对茶馆越熟，看它一点点失掉就越难受。很多场面彼此呼应，第一幕卖女儿的地方，第三幕有人要在这里开公司，不用旁白提醒。</p>
+<h3 class="marker">要留神的地方</h3>
+<p>第三幕比前两幕急。人物一拨接一拨上场交代处境，庞四奶奶、沈处长这些反面角色更接近漫画，笑料很足，分量比不上第一幕里不动声色的刘麻子和庞太监。父子同一副嘴脸的安排很醒目，也略嫌整齐。</p>
+<p>戏里的出路写得很淡。康大力长大后始终没有露面，他的事只在家里人的半截话里出现，想知道改变从哪里来，这个剧本回答得不多。它擅长写旧日子怎样把人磨垮，这一点写得十分扎实。剧本写成于二十世纪五十年代，读的时候记得这个背景，能明白快板里明亮的尾声从何而来。</p>
+<h3 class="marker">今天读什么</h3>
+<p>王利发最让人放不下的地方，是他太像普通人。他不是英雄，也递过包袱行过贿，收留康顺子时推三阻四，见了特务先请安。可他临到最后把钱和照片交给儿媳和孙女，自己守着铺子。</p>
+<p>他的遭遇提出的问题并不过时。个人的勤快和机灵很重要，可它们要在一个讲规矩的环境里才算数。常四爷那句只盼谁都讲理、谁也不欺侮谁，是全剧最朴素的愿望，也是三个老人都没能等到的东西。</p>
+<p>初读的人先看第一幕，那是写得最圆熟的一段，再一气读到结尾。有机会看演出更好，很多笑声和停顿，纸面上要自己补。</p>
+<p class="closing-quote">一间茶馆里容得下各色人等，到头来容不下一个只想好好开茶馆的人。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本解读依据老舍《茶馆》（人民文学出版社2012年8月叶浅予插图本）电子文本，人物表、三幕正文和附录快板均已读完。引号内文字照录该文本，个别口头禅如“蒿”依原书写法。</p><p>2. 书外材料有两项。剧本1957年发表于《收获》，1958年由北京人民艺术剧院首演；老舍在《答复有关〈茶馆〉的几个问题》中的说法为转述大意，所用电子文本未收该文。</p><p>3. 文本有两处疑似错字。第三幕人物表作“谢仁勇”，正文作“谢勇仁”；附录第三幕末尾作“老杨再上”，按内容应指数来宝的傻杨。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《茶馆》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E8%8C%B6%E9%A6%86#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>

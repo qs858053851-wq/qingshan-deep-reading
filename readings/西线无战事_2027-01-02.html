@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>西线无战事 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E8%A5%BF%E7%BA%BF%E6%97%A0%E6%88%98%E4%BA%8B#catalogue" title="把《西线无战事》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">西线无战事</div><p class="cover-sub">一个还没开始生活的年轻人，先学会了怎样不死</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[德]埃里希·玛利亚·雷马克</p><p><strong>译本</strong>姜乙 译 · 上海文艺出版社 2021年</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从一顿双份口粮讲到前线寂静的那一天</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">战争拿走的除了性命，还有回去的路</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">一只烤鹅、一间旧书房、一个弹坑</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">好在哪里，哪些地方可以存疑</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">小说用第一人称，让一个德国学生兵讲自己和同班伙伴在西线的日子。前线、营房、休假、医院轮换着出现，身边的人一个个减少。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　保罗·博伊默尔和同班同学被老师鼓动参军，在练兵场上受尽刁难，到前线学会靠本能活命。他休假回家，发现自己已经融不进去；在弹坑里亲手杀死一个法国兵；负伤住院后又回到前线。朋友们相继死去，他本人在1918年10月阵亡。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合想知道打仗时一天天怎么过的人。第一次读照原书顺序就好，第一章、第六章、第七章、第九章最要紧。</p></div>
+<table class="cast"><tr><th>人物</th><th>身份</th><th>在书里做什么</th></tr><tr><td>保罗·博伊默尔</td><td>叙述者，参军前写过诗和剧本</td><td>讲述全书的事</td></tr><tr><td>卡钦斯基（卡特）</td><td>四十岁的老兵</td><td>找吃的，教新人，是保罗最亲近的朋友</td></tr><tr><td>艾伯特·克罗普</td><td>同班同学，头脑最清醒</td><td>爱追问道理，后来和保罗一起负伤</td></tr><tr><td>米勒</td><td>同班同学，爱刨根问底</td><td>惦记一双军靴</td></tr><tr><td>加登</td><td>瘦钳工，饭量最大</td><td>和下士结下梁子</td></tr><tr><td>西摩尔史托斯</td><td>当过邮差的下士</td><td>在练兵场上折磨新兵</td></tr><tr><td>康托列克</td><td>保罗的老师</td><td>鼓动全班报名参军</td></tr></table>
+<h3 class="marker">一顿撑得过头的饭</h3>
+<p>故事开头是一件好事。连队从前线撤到后方九公里处，炊事员按<span class="anchor">一百五十人</span>的量做了饭，回来的却只有八十人。最后一天英国重炮突然猛轰，缺席的人不是躺在野战医院，就是已经合葬。剩下的人为双份的菜豆、面包和香烟欢天喜地。</p>
+<p>炊事员不肯把多出来的份额发下去，一群饿汉又推又骂，直到中尉出面才全部分掉。开篇这场争吵很像营地里的笑话，笑料的底子却是七十个没能回来的人。小说常用这种办法，先让人看见胃口和玩笑，再让人想起代价。</p>
+<p>饭后几个人搬来箱子当坐便，在开满虞美人的草地上围坐着打牌。保罗解释说，新兵时他们会为当众如厕害臊，现在这和吃喝一样自然。作者把舒坦写得很细，也让人看见舒坦下面压着什么。保罗说，死离他们很近，所以食物、花和夏天的风才显得那样新鲜。</p>
+<p>下午他们去野战医院看同学克默里西。他的腿已经截掉，本人还不知道，表也被人偷了。米勒看上了床下那双柔软的英国军靴，开口想要。保罗明白这并非冷血，靴子对将死的人已经没用，米勒正缺。前线教给他们的算法就是这样，只有实际的才算数。</p>
+<p>把他们送到这里的是老师康托列克。他在课上反复演说，带着全班去区司令部报名。有个叫贝姆的同学本来犹豫，最后还是去了，成了最早阵亡的人之一。保罗说，他们原以为这些长辈会领他们走进成人世界，可“我们见到的第一个死人，粉碎了我们的信念”。</p>
+<p>让保罗寒心的还有大人们的轻巧。当时连父母都会随口说出懦夫这个词，反倒是穷苦人看得明白，把战争当作不幸。保罗并不把账全算在康托列克一人头上，他说世上有成千上万个这样的人，都相信自己在做好事。</p>
+<p>如今康托列克还写信来，称他们是<span class="anchor">钢铁青年</span>。几个不到二十岁的人听了只觉得愤怒。保罗的回答是他们已经老了。</p>
+<h3 class="marker">练兵场上学到的东西</h3>
+<p>参军前保罗抽屉里放着一部刚开头的剧本和一叠诗稿。他说，年长的士兵有妻子、孩子和职业，战争对他们是生活中的一次暂停。他这一代只有父母，也许还有个姑娘，根还没扎下去就被卷走了。</p>
+<p>十周训练由下士西摩尔史托斯主持。他让保罗用牙刷刷营房，一早上重铺十四次床，半夜只穿衬衫跑上跑下。保罗发现，一颗擦亮的纽扣在这里比几卷哲学书要紧。他也承认，这套折磨让他们变硬，还生出一种可靠的团结，上了战场就成了战友情谊。</p>
+<p>克默里西很快撑不住了。他在病床上提起自己从前想当林务官，保罗编着装假肢、回乡疗养的话安慰他，他只是哭。最后他松口，让保罗把靴子带给米勒。这个十九岁半的人在学校里会做单杠大回旋，如今护理员只记得他是二十六床。</p>
+<p>医生忙着手术，护理员盯着那张床。人断气后，保罗走进夜风里，忽然跑起来，觉得自己活着，而且饿得厉害。随后他把靴子交给了米勒。</p>
+<p>新兵补充进来，比他们只小一岁，已经被他们看作孩子。老兵卡特端出一桶白豆炖牛肉。这个原先的鞋匠有第六感，在一个什么都没有的小镇上，半小时找来稻草，夜里又带回热面包和马肉。对这群学生来说，他比任何老师都管用。</p>
+<p>听说西摩尔史托斯也要调来前线，大家想起了开拔前夜的旧账。他们埋伏在他从酒馆回营的路上，用床单蒙住他的头，痛打一顿后溜走。这是学生们对练兵场的回敬。</p>
+<h3 class="marker">炮火、烤鹅和没有答案的问题</h3>
+<p>一天傍晚，连队去前沿架铁丝网。卡车驶进炮兵阵地，每个人的脸色和嗓音都变了。保罗把前线比作漩涡，而在炮火下，泥土是士兵唯一的朋友和母亲。一种比意识更快的本能接管了身体，人往往还没听清炮弹声就已经扑倒。</p>
+<p>回程前受伤的马在黑暗里长声嘶叫，农民出身的德特林几乎发狂，他说<span class="anchor">让动物上战场</span>是最卑劣的勾当。接着炮击落在一片公墓上，毒气随之而来，保罗钻进炸开的棺材里躲弹片。他后来说，每具破碎的尸体都救了他们一条命。</p>
+<p>同一夜还有一个新兵让人难忘。他起先吓得钻进保罗腋下，还失禁了，保罗像对孩子那样安慰他。毒气和炮击过后，人们发现这个小伙子髋骨被打碎，活不了几天。卡特想给他一枪，省得他受苦，周围人一多，只好作罢，去找担架。</p>
+<p>撤回后方，他们一边掐虱子一边谈和平后做什么。卡特想回家养老婆孩子，德特林惦记收庄稼，挖过泥煤的海尔宁愿留在部队。保罗和克罗普想不出来。他们从没有过职业，学校的问题早成笑话。克罗普脱口说出“战争把我们的一切都毁了。”</p>
+<p>日子里也有痛快事。西摩尔史托斯到了前线，加登当面骂他。克罗普请这位下士下次一起上前线，让他看看士兵是怎么去死的。审理案子的少尉贝尔廷克先训了下士，提醒他这里不是练兵场，然后罚加登三天禁闭，克罗普一天。</p>
+<p>一天夜里保罗和卡特偷来鹅，在一间小库房里慢慢烤熟，又给关在鸡舍里的两个人送去一份。</p>
+<h3 class="marker">夏天的大进攻</h3>
+<p>进攻传闻一起，连队提前开赴前线，路上经过一堵用新棺材垒成的墙。德特林说那是给他们预备的，没有人能反驳。战壕里，肥大的老鼠爬上睡着的人脸抢面包。</p>
+<p>接下来是连日炮击。饭送不上来，掩蔽壕像坟墓，没上过阵的新兵开始发狂，要冲到外面去，老兵只能把他打到安静下来。保罗在这里解释了士兵为什么信运气。他有一次刚离开一个掩蔽壕，那里就被炸碎。能活着的人，是扛过了上千次偶然。</p>
+<p>法国兵终于冲上来。保罗说他们成了野兽，手榴弹掷向的已经算不上人，只是追在身后的死亡。反攻时铁锹劈在脸上，刺刀扎进后背。打进对方阵地后，他们最惦记的是几听腌牛肉罐头。</p>
+<p>西摩尔史托斯也在这场进攻里露了怯。他只擦破点皮就缩在掩蔽壕角落装伤员，保罗又打又踹也弄不出去，最后一个少尉喊了声冲，他立刻爬起来跑到前头。练兵场上最凶的人，到这里不过是个新手。</p>
+<p>夜里放哨，保罗想起大教堂院子里的玫瑰，想起家乡小溪边那排白杨。这些回忆都很安静，安静得让他悲伤，因为他已经回不到那个世界。一个看不见的伤兵在两道战壕之间喊了两天多，谁也没找到他。</p>
+<p>增援的年轻人分不清各种炮弹的声音，成片倒下。有人过早摘下面具，不知道毒气在坑底停得最久。保罗估算老兵死一个，新兵要死五到十个。老兵抽空教他们听声音、扑弹坑，新兵听得很认真，炮一响又全做错。</p>
+<p>海尔背部被炸开。换防时连长在秋天的晨雾里让人报数，声音数到三十二就停了。出发时这个连是一百五十人。</p>
+<h3 class="marker">十七天假期</h3>
+<p>后方休整时，一张剧院海报上的姑娘让几个人看呆了，那是早已忘掉的和平年代。夜里他们带着面包和肝肠，游过运河去找三个法国女人。保罗盼着一场能把战争抹掉的爱情，事后却知道那主要靠一块面包。</p>
+<p>接着他得到十七天假。火车驶近家乡，他站在窗边念着路名。走上自家楼梯，听见姐姐喊母亲说保罗回来了，他靠在墙上，眼泪直流，一步也迈不动。母亲病着，把几个月里唯一一罐蔓越莓果酱留给他。</p>
+<p>家以外处处别扭。少校嫌他敬礼不周，让他退回去重走。啤酒桌上，一位校长大谈该吞并哪些土地，认定保罗只看见局部，不懂全局。父亲想听打仗的事。母亲问前线可怕不可怕，他答不可怕。</p>
+<p>去兵营看同学米特尔施泰特时，保罗撞见一件意外的事。康托列克也被征召，成了这位老同学手下的后备军，穿着大小全不合适的旧军装，在操场上来回奔跑。米特尔施泰特用老师当年训学生的腔调训他。讲台上的威严不到两年就散了架。</p>
+<p>他去看克默里西的母亲，对方追问儿子怎么死的，他发誓说当场就死了。最后一晚母亲坐在床边叮嘱他当心，给他备好两条羊毛衬裤。两个人都有许多话，一句也说不出。保罗把脸埋进枕头，认定自己根本不该回来。</p>
+<h3 class="marker">敌人长什么样</h3>
+<p>归队前他先到训练营，隔着铁丝网看守俄国战俘。那些人得了痢疾，在垃圾桶里找吃的，用长靴换面包，长着老实农民的脸。保罗想到，一纸不知谁签的命令就能把这些人变成敌人。他不敢往下想，又决定把念头留到战后，然后把纸烟掰成两截分给他们。</p>
+<p>训练间隙他独自看荒原上的桦树林，颜色一会儿一变。周日父亲和姐姐来看他，说母亲确诊了癌症，要动手术。父亲不敢问医生手术费多少，怕惹人不耐烦，家里又没有钱，只能靠他多加夜班。保罗心里发酸，认定这就是穷人的处境。</p>
+<p>回到连队，皇帝来视察。典礼过后，加登追问战争怎么打起来的，说德国的一座山总不会冒犯法国的一座山。卡特认为一定有人从中获利，普通的法国钳工和德国人一样，从来没人问过他们要不要打。这场讨论没有结论，很快被大家丢开。</p>
+<p>一次侦察中，休假回来的保罗在黑暗里忽然怕得动不了，趴在弹坑里爬不出去。让他缓过来的是身后战壕里战友压低的说话声，他说这声音比母爱和恐惧都强大。</p>
+<p>他打起精神往前爬，随后迷了路。进攻打响，一个法国兵跌进他藏身的弹坑，他想也没想就连捅几刀。那人到下午三点才死。保罗从信夹里知道他叫<span class="anchor">热拉尔·迪瓦尔</span>，是个排字工，有妻子和女儿。</p>
+<p>他向死者许诺要照顾他的家人。天黑爬回战壕后，卡特和克罗普劝他别放在心上，旁边一个下士正用带瞄准镜的步枪打人记分。保罗点头接受了。</p>
+<h3 class="marker">一张带蓝绸帐的床</h3>
+<p>之后八个人被派去看守一座撤空的村子和军粮库，过了三个星期左右的好日子。他们烤乳猪，煎土豆饼，炮弹打进厨房也舍不得放下锅。开拔时他们把大床、丝绒扶手椅和装在鹦鹉笼里的小猫一起搬上卡车，高高坐着抽雪茄。</p>
+<p>这点滑稽的阔气很快被打断。几天后去清理另一个村庄，他们遇到推着车逃难的村民，接着一颗榴弹落在队伍末尾。保罗和克罗普双双中弹，拖着伤腿跑出了炮火。在野战医院，保罗宁可疼死也不肯打麻药，怕醒来少了一条腿。</p>
+<p>伤员列车上，保罗看着雪白的床单不敢躺，因为身上有虱子。克罗普发烧要中途下车，保罗擦火柴烤体温计，装病跟着下去。在天主教医院里，他看到重伤员被推进叫作<span class="anchor">临终病房</span>的小屋，肺部中弹的彼得哭喊着说会回来，后来居然真的回来了。</p>
+<p>病友哈马赫还警告新来的两个扁平足，别让热衷开刀的主任医师拿他们做试验。两人拗不过上级，还是被推去动了刀。伤兵在医院里照样要提防权力。</p>
+<p>医院里也有热闹。头部受过伤的哈马赫持有免责证明，替大家认下扔瓶子的事。病友们还放哨、打牌，帮一个家在波兰的伤兵和两年没见的妻子亲热。另一面是克罗普被截掉整条腿。保罗在病区里走了一圈，认定只有医院能说明战争是什么。</p>
+<h3 class="marker">最后几个人</h3>
+<p>伤好后保罗又回到前线。德特林看见一棵开花的樱桃树，想起家里的果园，往家的方向走，被宪兵抓回，从此没了消息。米勒中弹死去，那双靴子传到保罗脚上。</p>
+<p>坦克开上来了，保罗觉得比起它，自己的胳膊像麦秆，手榴弹像火柴。军医把装着木腿的人也判作合格的笑话在全线流传。连长贝尔廷克带伤瞄准，打倒了逼近的火焰喷射兵，救了洞里的人，自己随即丧命，同学莱尔也死在这个弹坑里。</p>
+<p>1918年夏天，人人知道仗已经打输，谁也不说。对方有吃不完的罐头和数不清的飞机、坦克，德军补上来的是饿瘦的男孩。夏末，卡特小腿中弹，保罗背着他走向救护所，路上还约他战后见面。放下人时，卫生兵告诉他卡特已经死了，一小块弹片不知什么时候打进了后脑。</p>
+<p>秋天，保罗成了班里七个人中仅剩的一个。他因吸了毒气休息十四天，坐在花园里晒太阳，等停战。全书最后几行换成别人的口吻，说他在1918年10月倒下，那天整个前线很安静，战报上只写了一句西线无战事。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书反复追问的是，一个人为了在战场上活下来变成的样子，还能不能变回去。</p>
+<h3 class="marker">一代还没扎根的人</h3>
+<p>书前有一段题记，雷马克说本书既非控诉也非自白，“我只是试着描写被战争毁掉的一代人”，连躲过炮弹的人也算在内。这句话把范围划得很清楚。死亡只是毁掉一个人的方式之一，书里更用力写的是活着的人身上发生了什么。</p>
+<p>保罗的道理在第二章就摆了出来。年纪大些的人上战场，身后有一个已经建成的生活，打完可以回去接着过。十八九岁的人刚开始喜欢这个世界，还没有职业，没有家，就被要求朝它开枪。他们拿不出一个从前的自己可以返回。</p>
+<p>所以书里老有人问和平以后干什么。卡特、德特林有现成的答案，几个学生没有。米勒想到要回课堂，克罗普说上过战场的人没法把那些废话当真。保罗想象自己应该做点了不起的事，才对得起受过的苦，可他能想到的只有职业和工资，一想就厌烦。</p>
+<p>那场模仿老师的游戏很能说明问题。克罗普问一部戏剧的三重主题，又问扎马会战发生在哪年，大家笑成一团。他们在学校里学的东西，和眼下要用的点烟、生火、用刺刀完全接不上。旧知识已经作废，新本事只在战场上有用，中间缺掉的正是一个人谋生立身的那些年。</p>
+<h3 class="marker">权威一层层塌下来</h3>
+<p>保罗最早失去的是对长辈的信任。康托列克代表的那种权威，在他心里原本同见识和人性连在一起，第一个死人让它垮掉。之后换上来的权威是西摩尔史托斯，靠军衔和口令运转。卡特对此有一套解释，人手里一有点权力就要抓住它用，平时越不起眼的人用得越狠。</p>
+<p>后面的人物不断给这套解释添例子。街上的少校要保罗退回去重新敬礼，医院里的主任医师拿士兵的脚做手术，体检的军医把残缺的人送回前线。他们离炮火有远有近，共同点是能决定别人的身体往哪里去。</p>
+<p>所以米特尔施泰特折腾康托列克那一段，读着痛快，也有点发冷。学生一旦穿上军衔，用的还是老师那一套。保罗看得开心，作者把两个人的腔调写得一模一样，规矩本身并没有变。</p>
+<h3 class="marker">活命的办法也在改造人</h3>
+<p>前线要求人关掉一部分自己。听见炮弹要像动物一样扑倒，朋友死了要惦记他的靴子，冲锋时不能想对面是谁。书从来没有说这些办法错了。米勒拿靴子有道理，打昏发狂的新兵也有道理，不这样做的人活不下来。</p>
+<p>麻烦在于这些办法收不回去。第七章里保罗说得很明白，经历过的事并没有忘掉，它像石头沉在心底，一去细想就活不下去。于是休息时他们只能做肤浅的兵痞，吃、睡、说脏话。他预料到战争结束后这些石头会浮起来，到那时身边站着死去的战友，却不知道该去反对谁。</p>
+<p>战友情谊是这套改造里唯一正面的产物。它起于练兵场上一起挨整，到前线变成分鹅、背伤员、在黑夜里听彼此的呼吸。保罗说它英勇也平凡，带着死囚相依的味道。它能救人，也让人更难离开，因为休假回来的保罗只在这群人中间觉得有归属。</p>
+<p>正因为它是仅剩的东西，卡特的死才格外重。父母的世界回不去，学业接不上，女人只是匆匆一面。能证明自己还和别人连在一起的，只有身边这几个。作者把他们一个个拿走，卡特放在最后。到秋天保罗说自己如此孤独，书里已经没有可写的朋友了。</p>
+<p>到第十一章，他把这层意思说得更冷。他们像各国的硬币被熔掉，压上同一个印模。早年学的东西没了价值，思想休息时还在，一上战场就死了。适应看起来像平静，其实是绷到极紧换来的。</p>
+<h3 class="marker">回家那几天验证了一切</h3>
+<p>如果只有前线，读者还可以相信换个环境就好了。休假把这个指望拿掉。家里的蝴蝶标本、钢琴、果酱都在，母亲的爱也在，缺的是能接住它们的那个人。</p>
+<p>最难受的场面在他自己的房间。他坐在旧沙发上，看着书脊，等从前读书时那股向往重新涌上来。等了很久，什么也没有。他翻出做过记号的段落，看到的只是“词语，词语，词语”。他丢掉的东西别人拿不走，也还不回来。</p>
+<p>隔膜也来自后方的人。校长有地图和主张，父亲想要故事，德语老师说前线伙食不错。保罗手里的经验没法交给他们，他怕话一出口就大得控制不住。对母亲他只能撒谎，这是爱她的办法，也把两个人隔得更远。</p>
+<h3 class="marker">敌人变回了人</h3>
+<p>战场上能开枪，靠的是对面没有脸。俄国战俘让保罗第一次长时间地看敌人，他看见的是农民、是拉小提琴的人。迪瓦尔把这件事推到极处。保罗对着尸体说，先前那只是一个活在他头脑里的推论，现在他看见了这人的妻子和面孔。</p>
+<p>看俄国人那些夜晚，他还注意到自己一方也有人拿一块面包逗弄饿汉，慢慢切开自己吃给对方看。仁慈和残忍就隔着一道铁丝网。他想到认识一个人的名字和愿望，同情才会有落脚处，这个念头在弹坑里果然应验，名字成了钉进心里的东西。</p>
+<p>作者在这里没有给主人公一个干净的觉悟。保罗发誓要同毁掉他们的一切斗争，几小时后求生欲回来，他就知道自己什么也不会做。第二天战友一劝，他便觉得弹坑里说的是疯话。能看清敌人是人的那个自己，在战壕里待不住。</p>
+<h3 class="marker">它对战争起因说得很少</h3>
+<p>有一种常见读法，把这本书当作一篇反战宣言。书里确实有尖锐的话，比如第十章说几千年文明挡不住血流成河，那么一切都是谎言。可是战争为什么发生、该由谁负责，士兵们聊了几句就放下了，克罗普还说它像发烧，说来就来。</p>
+<p>这和题记是一致的。作者盯住的是一群被叫去打仗的人身上留下的后果。对掌权者、老师、校长的批评从具体的脸上长出来，很少升成理论。读者的愤怒主要来自看见一个个人怎样被用掉，而叙述者自己常常连愤怒的力气都没有。</p>
+<p>书里离政治最近的一次谈话很有意思。克罗普指出两边都说自己在保卫祖国，两边的教授和牧师都说自己对。保罗答不上来。德特林和卡特把矛头指向靠打仗成名发财的人。几个人说得很朴素，也很快承认改变不了什么，又去领回自己的破衣服。</p>
+<p>这也解释了书名。一个人死去，对他是全部，对战报是不值一提的一天。读者从第一页认识到最后一页的那个人，在末尾缩进一句公文里。作者没有加评语，把两种尺度放在一起就停了。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处场面，一处温暖，一处空白，一处让人喘不过气。</p>
+<h3 class="marker">半夜烤鹅</h3>
+<p>场面很小。保罗翻墙抓鹅，被看门的大狗按住，开了一枪才脱身。然后他和卡特躲进一间废弃库房，窗户遮严，轮流给鹅刷油，一个刷，一个睡。外面是空袭和机枪声。</p>
+<p>动手之前的经过一点也不诗意。他要把两只鹅摔晕，鹅扑腾得他东倒西歪，活像手里抓着两个气球，接着大狗扑到他身上，他趴着一厘米一厘米地摸枪。作者先把偷鹅写成一场笨拙的闹剧，读者还在发笑，库房的门一关，语气就沉了下来。</p>
+<p>保罗这样写两个人，“我们没说什么，但彼此的体贴比我想象的爱侣更为温柔。我们是两个人，两个微弱的生命火星。外面是黑夜和死神的地盘，我们坐在它的边缘，既危险又安全。”他接着承认，从前两人在思想上毫无共鸣，现在一只鹅摆在面前，话都用不着多说。</p>
+<p>这段话前后的写法值得细看。鹅要烤很久，时间忽然变慢。保罗半睡半醒，看见卡特举起勺子又放下，梦里出现一个穿军靴的小兵，在高远的天空下朝前走，除了向前什么都忘了。他醒来时脸是湿的，鹅正好烤好。温情和悲伤挨得很近，中间只隔一句报告火候的话。</p>
+<p>好在哪里？一个学生和一个老鞋匠，年纪和经历差得很远，这几个钟头里只剩下互相照看。作者没有让他们发议论，给的是鹅油滴落的声音、佝偻的肩膀、推让最好的那块肉。半梦半醒间，保罗觉得卡特的身影像故土一样盖在自己身上。</p>
+<p>吃完他们没有独占，切下一份用报纸包好，送到禁闭室，剩下的也全留给了加登。书里说的战友情谊，在这里看得见摸得着。到了第十一章，卫生兵问他们是不是亲戚，保罗只能重复说不是。读过烤鹅这一夜，就知道这个“不是”里装着多少东西。</p>
+<p>回营路上天快亮了，保罗又一次提到那个小小的士兵，这回他吃得饱饱的，身边走着卡特。第十一章背伤员的路上，他提起的正是这只鹅和自己当新兵时的眼泪。作者让一顿饭过了很久仍被记得，它是两个人能拿出来证明彼此交情的东西。</p>
+<h3 class="marker">旧书房里的等待</h3>
+<p>保罗的房间里有墙上的剪报、小铁炉、一架子用家教钱攒下的书。他按从前的姿势坐进沙发角落，开着小窗，看得见街尽头的教堂塔楼。一切原样，他觉得这四面墙还在守着他。</p>
+<p>书的来历交代得很细。那是他当补习教师挣钱陆续买下的，古典作品为了可靠总买全集，一本蓝色亚麻布精装只要一马克二十芬尼。他老老实实读过，多半并不喜欢，更想读新作品。这些琐事让人相信，坐在沙发上的确实是个爱书的穷学生。</p>
+<p>然后他开始等。他想要的东西很具体，是当年走向一本书时那种冲动。他写道，“我坐着，等待着。”隔几段又写一遍“我等待着，等待着。”两句之间插进克默里西的母亲、同学、烤土豆，念头不断跑到别处，他一次次把它们赶开。</p>
+<p>接下来的句子越来越短。“什么都没有。”他慌了，一本接一本地翻，书堆起来又放回去，站在它们面前像站在法庭上。结尾是他安静地走出房间。</p>
+<p>这一节妙在他失败得很安静。他没有砸东西，也没有哭，只是把书慢慢插回架子。前面在楼梯上，他因为回到家而泪流不止，眼前这间屋子却让他一滴泪也流不出。往昔转身走开，他像被判了刑一样坐着，还得提醒自己仍是个士兵。</p>
+<p>这一段没有炮声，没有血。作者靠的是句子的节奏，长长的回忆和陈设之后，接几个极短的段落，读者能感到那股劲忽然泄掉。前线拿走的东西，在最安全的地方才显出来。他怕的念头也很准确，自己再也找不到回去的路了。题记说有些人躲过了炮弹仍被毁掉，在这间屋子里看得最清楚。</p>
+<h3 class="marker">弹坑里的一天</h3>
+<p>这是全书写得最慢的一段。别处一页可以过去几个星期，这里从天亮到下午三点，时间按呼噜声一下一下地走。保罗捅了人，爬到最远的角落握着刀盯住他，想走，机枪贴着地面扫，走不了。</p>
+<p>开头是纯粹的本能。天快亮时他蜷在泥水里，早就想好有人跳进来就刺喉咙。人一落下，他什么也没想就捅了过去。第二章以来练出的本事在这一刻完全奏效。麻烦在于这次他走不掉，必须留下来看本能做成了什么。</p>
+<p>人没有马上死。保罗挪过那三米，看见对方的眼睛里全是恐惧。他低声说不，抬手拂一拂那人的额头，舀泥水喂他，剪开衬衫包扎。他心里还盘算着，万一被俘，对方的人看见他帮过忙就不会枪毙他。自保和怜悯混在一起，作者照实写下来。</p>
+<p>人死后，他对着尸体说话。“假如我们扔掉武器，脱去军装，你怎会是我的敌人？”他请对方从自己这里拿走二十年，因为他不知道余生该怎么办。随后他打开信夹，明知名字一旦知道就拔不出来，还是念出了姓名和职业。</p>
+<p>整段话用的是“你”。他说彼此的母亲同样担惊受怕，彼此同样怕死，还说要写信给对方的妻子。这些话没有人听见，语气越恳切，越显出来得太迟。信夹里的照片是一个女人和一个小姑娘站在爬满常春藤的墙前，他看完知道自己根本没法写那封信，只能盼着将来匿名寄钱。</p>
+<p>接下来几行是“我杀了排字工热拉尔·迪瓦尔。”他胡乱想着自己以后也要当排字工。那个整天找不到职业可想的人，忽然给了自己一个职业，是从死者身上接过来的。</p>
+<p>照片和姓名的出现也有次序。先是一张业余拍的照片，再是几封他只能读懂零星词句的法文信，每认出一个词都像挨了一刀，最后才是本子上的姓名。死者从一个身体，到一个丈夫和父亲，再到一个有名有业的人，一步步变得具体。保罗的负担跟着一步步加重。</p>
+<p>最狠的一笔在后面。天色暗下来，他想的只是爬回去，死者对他已经无足轻重。作者让这场忏悔完整发生，又让它在几小时里退潮。读者很难责怪他，这正是让人难受的地方。</p>
+<p>回到战壕，卡特让他看狙击手怎样记分。那个下士因为打得准，很可能得勋章或升中士。保罗起初说自己不会干这种事，过一会儿就解释说，弹坑里的激动只是因为陪那人躺得太久，战争毕竟是战争。步枪接着响起来，这一章就停在枪声上。这声响把刚刚发过的誓盖了过去。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这部小说最有力的地方是具体，可存疑的地方是它替一代人下的结论。</p>
+<h3 class="marker">说服人的地方</h3>
+<p>它把战争写成由吃饭、排泄、虱子、老鼠、靴子和体温计组成的日子。一百五十份口粮分给八十人，比任何伤亡数字都难忘。那双军靴从克默里西传给米勒，再传给保罗，保罗还答应死后给加登。一件好东西一路换主人，不用解释读者也懂。</p>
+<p>我也信服它的诚实。叙述者会打人，会抢罐头，会在杀人之后很快恢复如常。同一个人既能在烤鹅时那样温柔，又能在冲锋时什么都不认。作者没有替他修饰，读者因此相信那些温柔也是真的。</p>
+<p>章节的编排同样有力。紧张的段落后面常跟着一顿好饭、一张海报或一个荒唐笑话，读者刚松口气，下一页又有人少了。看守村庄的快活日子接着截肢和临终病房，这种落差比一路惨到底更接近叙述者说的那种活法。</p>
+<h3 class="marker">可以存疑的地方</h3>
+<p>保罗常常用“我们这代人”说话，口气很满。年长者有根、战后能回去的说法，书里自己就有反证。卡特有老婆孩子，德特林有果园，一个死在路上，一个在逃回家的途中被捕。他们有可回的地方，照样回不去。</p>
+<p>译后记提到，雷马克1917年上前线，负过伤，战后重新站稳了脚跟，成了成功的作家，和主人公预想的无根无望并不相同。所以第十二章那种结局，适合读作一个身在其中的年轻人的判断。它说出了当时的真实感受，未必能算作每个幸存者的命运。</p>
+<p>另外，女人在书里大多只有两种位置，母亲姐妹和护士，或者士兵欲望里的身影。法国女人饿着肚子换面包，她们怎么想，叙述者既听不懂也没有追问。训练营、守村和医院几章节奏松一些，有些笑话重复着同一种味道，不过抽掉它们，前线的段落会失去对照。</p>
+<h3 class="marker">今天还在回答什么</h3>
+<p>它对一个问题仍然说得很清楚，人从极端环境里活着出来，代价并不随着危险结束而结清。保罗在假期里答不出母亲的问题，在书架前等不来从前的自己，这些场面不限于那一场战争。</p>
+<p>它回答不了的是怎样阻止战争。加登和卡特问到了掌权者和获利的人，问题开了头就停住。想了解起因和政治，需要另找书。想知道它出版后的遭遇，可以看书末译后记，里面说小说1929年出单行本，1933年在德国被公开焚毁。</p>
+<h3 class="marker">怎么读</h3>
+<p>时间紧的话，先读第一章、第六章、第七章和第九章，日常、炮火、回家、面对面杀人都在里面，第十二章很短，务必读。怕血的读者要有准备，第六章和第十章对伤口的描写很直接。</p>
+<p>姜乙的译文短句多，口语和脏话保留得利落，注释能解决大部分军衔缩写和典故。书末另附一段雷马克未发表的手稿，写保罗和同学当初怎样被康托列克带去报名，读完正文再看，贝姆那句想先问问父亲的话格外刺心。</p>
+<p class="closing-quote">他学会了躲炮弹的全部本事，没有人教他躲过之后怎么活。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本解读依据姜乙译《西线无战事》（上海文艺出版社，果麦文化出品，2021年1月第1版）电子文本，读了题记、十二章正文和译后记。引号内文字照录该译本。</p><p>2. 成书、焚书和雷马克经历的信息取自该版译后记。译后记所附手稿不属于小说正文。</p><p>3. 电子文本中第九章有一处把德特林印作“特德林”，人名按通行写法处理。</p><p>4. 对场面写法的分析，以及对“一代人”结论的保留，是解读者的读法。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《西线无战事》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E8%A5%BF%E7%BA%BF%E6%97%A0%E6%88%98%E4%BA%8B#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
