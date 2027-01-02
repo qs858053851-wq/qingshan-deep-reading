@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>春秋公羊传 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%98%A5%E7%A7%8B%E5%85%AC%E7%BE%8A%E4%BC%A0#catalogue" title="把《春秋公羊传》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">春秋公羊传</div><p class="cover-sub">一部编年史为什么偏要这样写</p></div>
+<div class="cover-meta"><p><strong>著者</strong>公羊高（传）</p><p><strong>译本</strong>黄铭、曾亦 译注（所用电子文本未注明出版社）</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">《春秋》记事极简，《公羊传》追着它一个字一个字地问为什么。问出来的是一套评判是非的办法，用在从鲁隐公到鲁哀公的十二位国君身上。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　《春秋》按年记下鲁国十二公的二百四十二年。公羊传认定这些字句是孔子有意斟酌过的，于是逐条发问，为什么写、为什么不写、为什么换了个称呼。答案合起来，讲的是天下无人主持公道时，是非该怎么判。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合想知道中国古人怎样用历史评理的读者。第一次读，可从隐公元年、桓公十一年、僖公二十二年、宣公六年和十五年、哀公十四年读起。</p></div>
+<table class="cast"><tr><th>词</th><th>白话意思</th></tr><tr><td>经与传</td><td>经是《春秋》原文，常常一条只有几个字。传是解说，以一问一答追究经文。</td></tr><tr><td>书法</td><td>史书下笔的规矩。称名还是称字，记不记日期，都可能带着褒贬。</td></tr><tr><td>讳</td><td>对尊者、亲人、贤者的丑事换个写法，但留下让人看破的痕迹。</td></tr><tr><td>权</td><td>遇到常规走不通时的变通，传里给它划了很严的界限。</td></tr><tr><td>实与而文不与</td><td>事情上认可，字面上不认可。</td></tr><tr><td>三世</td><td>传里说所见、所闻、所传闻三种时代用辞不同。</td></tr></table>
+<h3 class="marker">一句话拆成许多问题</h3>
+<p>开篇第一条经文是“元年，春，王正月。”传立刻追问，元年是什么，春是什么，王指谁，为什么先说王再说正月。问到最后一个，答案是“大一统也。”意思是一年的开端由王来定，诸侯的政事要从这里接下去。</p>
+<p>这一条还少了几个字，没写隐公即位。传解释说，隐公年长而贤，可他的弟弟桓公母亲地位更高，照礼该立桓公。隐公是为弟弟暂时守着这个位子。经文不写即位，是在成全他这份心意。</p>
+<p>全书都照这个路数走。平常的事不记，记下来的多半有缘故。该有的字没有，不该有的字多出来，传都要追问。注释者沿着汉代何休的解说，还把日期的有无也读成褒贬。</p>
+<p>传的问法有固定的几种。“何以书”问为什么记，“何以不言”问为什么不说，“曷为”问何以这样说。答话常常很短，一个“讥”字，一个“贬”字，有时是“记异也”。问答层层追下去，直到露出一条可以用在别处的规矩。</p>
+<h3 class="marker">隐公 一个想让位的人</h3>
+<p>郑庄公打败弟弟段，经文用了“克”字。传说克就是杀，用这个字是要放大郑伯的恶，母亲想立小儿子，哥哥把他杀掉，其实不给他君位就够了。宋国那边，宣公把位子传给弟弟缪公，缪公又赶走自己的儿子，把国还给侄子，结果两代人争杀。传的评语是，这场祸是宣公开的头。</p>
+<p>这一篇里已经能看到传关心什么。周大夫尹氏的丧事记下来时只称氏，传说这是讥刺世卿，官位父子相传不合礼。隐公跑到远处的棠地看捕鱼，记一笔讥他走得远。用了六列舞队的仪式也记下来，理由是僭越了等级。</p>
+<p>隐公自己也死在让位上。公子翚劝他索性长做国君，他回答说正在修养老的地方，准备退下来。翚怕这话传到桓公耳朵里，反过去说隐公不肯还政，同桓公合谋弑了隐公。经文不记隐公下葬，传说国君被弑而凶手没被讨伐，就不写葬，等于说他手下没有臣子。</p>
+<p>传对僭越分得很细。诸侯里有人僭用三公的规格，还可以说出口；僭用天子的，就连说都不便说，经文只好绕开。所以读这部书要同时看写出来的和没写出来的。</p>
+<h3 class="marker">桓公 弑兄者在位</h3>
+<p>桓公靠弑兄上台，照例不该写即位，经文偏写了。传说这是“如其意也”，他想要这个位子，就照他想要的写出来。同一篇里，宋国的孔父在朝堂上正色站着，想弑君的人就不敢动手，只好先攻他家。传称他“义形于色”。</p>
+<p>宋国送来一只郜国的鼎，桓公收进太庙。传解释为什么仍叫郜鼎，器物跟着原来的名字，土地跟着现在的主人。宋国当初得鼎不义，拿多久也不算它的。传打的比方很不客气，“若楚王之妻媦，无时焉可也。”楚王娶自己的妹妹，任何时候都不能算对。</p>
+<p>最要紧的一条是郑国的祭仲。他被宋人扣住，被逼赶走太子忽，改立公子突。传认为不答应就会君死国亡，答应了还能慢慢把忽接回来，所以称赞他“知权”。一个被人胁迫改立国君的大臣竟受褒奖，很出人意料。</p>
+<p>传怕人借口变通胡来，紧接着设限。行权只能用在不如此就有人死、国要亡的关头，可以委屈自己，不可以害别人。“杀人以自生，亡人以自存，君子不为也。”</p>
+<p>后来的经文接着记突、忽两人出出进进。传在一处叹道“祭仲存则存矣，祭仲亡则亡矣。”郑国两位公子的进退，竟系在一个大夫身上。传又细分“归”和“复入”，用一个动词标出谁出去时有罪、回来时有罪。</p>
+<h3 class="marker">庄公和闵公 仇与亲</h3>
+<p>桓公后来死在齐国。传说他的夫人在齐侯面前进谗，齐侯派人在他上车时下了毒手。到庄公四年，经文记纪侯出走，传却赞起同一个齐襄公来，因为他灭纪是报九代以前的仇。传问九世还能复仇吗，答“虽百世可也。”</p>
+<p>庄公篇里也有干脆利落的人。宋国的仇牧听说国君被南宫万杀了，赶到门口，提剑喝骂，当场被打死，传称他不畏强暴。庄公与齐桓公在柯地会盟，曹子手持剑逼齐国归还土地，桓公答应后并不反悔，传说桓公的信义从这里传遍天下。</p>
+<p>鲁国同齐国的关系尤其别扭。桓公的夫人是齐女，参与了害死丈夫的事。经文说到她奔齐，用避讳的“孙”字，又去掉她的姓，传说是贬她。天上那场星雨也记在庄公篇，孔子改定原史书的字句，传把新旧两种写法都留了下来。</p>
+<p>庄公临终时，弟弟公子牙图谋拥立另一个弟弟庆父。季子端来毒药让牙喝下，许诺他的后代仍能在鲁国立足，对外就像病死一样。传的理由是<span class="anchor">君亲无将，将而诛焉</span>，对国君和父母，起了那个念头就该诛。</p>
+<p>到了闵公元年，庆父果然已经弑了继位的子般。季子没有追究到底，只把动手的仆人邓扈乐当作凶手处死。传说这是亲亲之道，也就是对亲人留余地。前后两件事放在一起，一严一宽，传都替季子说了话。</p>
+<h3 class="marker">僖公 霸主的时代</h3>
+<p>周王管不了事，齐桓公出来救邢、救卫、伐楚。传形容当时南北夷狄交侵，“中国不绝若线。”诸侯没有资格擅自分封别国，经文在字面上不认可桓公这么做；可是上面没有天子，下面没有方伯，能救就该救。这就是实与而文不与。</p>
+<p>楚国是桓公最大的对手。召陵之盟楚人服了，传高兴地记下“楚有王者则后服，无王者则先叛”，把这件事看作王者的事业。阳谷大会上桓公立下几条约定，不要堵断水流，不要囤积粮食不给人，不要改换继承人，不要把妾当妻。</p>
+<p>霸业也会变质。葵丘之会桓公自矜功劳，九国离他而去。晋献公用良马和白璧向虞国借道灭郭，回头把虞也灭了，虞公抱着宝物牵着马出来投降。晋国的荀息答应献公保护幼主，后来以死守约，传说他没有食言。</p>
+<p>宋襄公想接着称霸。他赴会不带兵车，被楚人扣住。后来在泓水边，楚军渡河时他不肯打，过了河没排好阵他也不肯打，结果大败。传却大大称赞他临大事不忘大礼。同一篇里还有陨石和倒飞的鹢鸟，传从记字的先后讲到人的听和看。</p>
+<p>秦国的故事也很动人。秦伯要远道偷袭郑国，两位老臣劝不住，哭着送自己出征的儿子，嘱咐他到殽山险处等父亲收尸。晋人联合姜戎果然在那里截击，秦军连一匹马一只车轮也没回去。传借此说明经文为什么用对待夷狄的称呼记秦。</p>
+<p>晋文公的霸业同样被掂量过。他召周王到河阳来见，以臣召君不像话，经文写成“天王狩于河阳。”好像周王是自己出来打猎。传说这是不认可第二次召天子。僖公篇还借郊祭讲明天子祭天、诸侯祭土，鲁国行郊祭本身就不合礼。</p>
+<h3 class="marker">文公和宣公 弑君与讨贼</h3>
+<p>僖公以后进入传所说的所闻世。文公时周王的大夫毛伯来要钱，传讥刺说王者不该向人索求。其中一段解释新君为何三年不称王，说做儿子的不忍心马上顶替父亲。</p>
+<p>文公篇还有一场祭祀次序之争。文公把父亲僖公的神主排到闵公前面，传讥他先祭父亲而后祭祖。子对父的私情不能盖过宗庙里的次序。三年之丧也在这里讲，传认为那份哀痛是人心本来就有的，并非硬加给人的。</p>
+<p>宣公篇最长的一节是赵盾。晋灵公暴虐，赵盾几次险些被杀，他逃出宫后赵穿弑了灵公。史官记下的却是赵盾弑君。赵盾喊冤，史官说他回国后不讨凶手，这就是弑君。</p>
+<p>同一时期，楚庄王崛起。他攻下郑国，见郑伯赤着上身来降，就退兵；又在邲水大败晋军，看着敌兵争船逃命，下令放他们走。经文写法上抬高楚王、压低晋国。鲁国这边则开始按亩收税，传讥这是坏了古时的税法。</p>
+<p>税的事传讲得很干脆。古时抽十分之一，抽多了是夏桀的做法，抽少了是蛮貉的做法。按亩收税那年冬天闹了蝗子，传反说该庆幸，天用灾害提醒国君改过，这是还肯管他。这种天人相应的看法在书里常见，日食、地震、大水都记。</p>
+<h3 class="marker">成公和襄公 权力往下掉</h3>
+<p>成公二年齐晋在鞌开战，齐顷公被追急了，车右逢丑父同他换位，让他借取水逃走。</p>
+<p>晋军主帅郤克发现上当，下令按军法斩了逢丑父。齐国派使臣求和，郤克要齐君的母亲作人质、田垄一律改成东西向。使臣回答田地和礼器都好商量，国母不能交，不行就再打，打三次全输了齐国都归你。郤克这才结盟。</p>
+<p>成公十五年经文把吴国和中原诸侯分开书写，传解释为《春秋》先以鲁为内、诸夏为外，再以诸夏为内、夷狄为外，王者统一天下要从近处做起。</p>
+<p>襄公十六年，诸侯都在场，结盟的却是大夫。传说盟约的信用已经握在大夫手里，国君像旗边挂着的飘带。晋国的士匄领兵伐齐，听说齐侯死了就撤军，传称赞他不伐丧。</p>
+<p>吴国的季札是这一段的亮色。三个哥哥约定兄终弟及，好把国君之位传到他手上，他始终不受，退居延陵。宋伯姬遇到火灾，因为傅母没到齐，不肯夜里下堂，被火烧死。传称她贤，今天读来很难跟着点头。</p>
+<p>这几十年里传文还记下一件事。襄公二十一年，传文里插进一句“庚子，孔子生。”传认定的《春秋》作者，在自己要记的年代里露了面。注释者指出这是公羊经师补记的。</p>
+<p>经文在这一段还记了不少大夫的行动。有的领兵出境后顺手多做一件事，传就问“大夫无遂事，此其言遂何？”办事只能照君命。可传也留了口子，出了国境，遇到能安定社稷、有利国家的事，大夫可以自己做主。</p>
+<h3 class="marker">昭公 定公 哀公 孔子看得见的年代</h3>
+<p>鲁昭公想除掉专权的季氏。子家驹劝他说诸侯僭用天子礼制已经很久，昭公反问自己哪里僭越了，子家驹一件件数给他听。昭公不听，兵败出逃。经文不写逐季氏，只写一个月里又祭了一次求雨。</p>
+<p>他逃到齐国，齐景公带着饮食来慰问，几次请他收下衣服器物，他再三推辞，说到后来放声大哭，大夫们也跟着哭。他们用车上的皮革当席子，以诸侯相遇的礼相见。传引孔子的评语，说他的礼节和言辞很可观。一个失国的人这时倒处处合礼。</p>
+<p>这一代的国际风波也不少。楚灵王诱杀蔡侯。蔡侯本是弑父的人，杀他似乎正当，传却说怀着灭人国家的坏心去讨伐不义之人，君子不认可。楚公子比的遭遇也很冤。他在胁迫下被立为国君，楚灵王因此众叛亲离自缢。经文仍把弑君记在公子比名下。传说他“宜乎效死不立。”宁可死，也不该坐上那个位子，免得后来的乱臣让别人替自己弑君。</p>
+<p>传说定、哀两代多用隐晦的话，当事人照着传文去问，也未必知道是在责备自己。定公篇记阳虎偷走国宝、孔子主张拆掉大夫私邑的高墙。定公四年伍子胥借吴兵攻楚，传正面讨论儿子能否向国君复仇。哀公年间齐国的陈乞把公子阳生装进大口袋抬到大夫们面前，逼着众人拜新君，传说这是使诈。</p>
+<p>全书停在哀公十四年，有人打柴时打到一头麟。麟本该在圣王出现时才来。孔子用袖子擦脸，泪水沾湿衣襟，说自己的道走到头了。传接着回答为什么从隐公写起、到这里收笔，说这部书是要拨乱反正，等后世的圣人取法。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">传反复追问的是一件事，规矩彼此打架、上面又没有人裁决的时候，一个人该怎么做，史书又该怎么写。</p>
+<h3 class="marker">裁判缺席的世道</h3>
+<p>“上无天子，下无方伯”这两句话在书里一再出现。方伯是受命统领一方的诸侯。本来诸侯有罪，方伯抓起来送到京师，天子定罪。这条链子断了以后，灭国的没人管，弑君的没人讨，受了冤的没处告。</p>
+<p>传的办法是让史书来当裁判。一个人称名还是称字，一件事记成会盟还是记成交战，都算判词。判词没有兵力撑着，靠的是让读的人明白是非在哪里，让后来掌权的人照着做。所以它对字眼计较到近乎苛刻。</p>
+<p>开头那句“大一统”要放在这里看。后人常把它理解成疆土归一，传在这一条下说的是历法和政令从王开始，诸侯即位要接在王的正月后面。名义上有一个最高的源头，后面每一次称呼、每一次贬低才有依据。</p>
+<p>有一个例子能看出这份计较。天上落星如雨，原来的史书写的是星像雨一样落到离地不到一尺又回去了，孔子改成“星霣如雨”。传特意把改前改后并排摆出来。改掉的是无法确认的部分，留下的是看见的部分。</p>
+<p>常事不书也是同一个道理。年年照例做的祭祀、聘问不记，一记就说明出了岔子，太勤、太晚、用错了规格。读经的人看到一条平淡的记录，先要问它凭什么占了一行字。空白因此也有了分量。</p>
+<h3 class="marker">认了实情 不认名分</h3>
+<p>最能说明难处的是桓公救邢、庄王讨陈。齐桓公替亡国的邢重建城邑，楚庄王诛杀弑君的陈国大夫，两件事都做得对。可分封和讨伐本是天子的权力，诸侯做了，就是越位。</p>
+<p>传不肯在两头里丢掉一头。它把这叫作<span class="anchor">实与而文不与</span>。事情该做，就认可做事的人；名分乱了，就在字面上记一笔。到定公元年，晋国大夫抓了不肯筑城的宋国大夫送往京师，传仍用同一句话，说大夫没有资格抓人。</p>
+<p>这样一来，一件事可以同时得到两个评价。读者不必把做对事的人说成完人，也不必因为他坏了规矩就说他做错了。这是全书思路里很见功夫的地方。</p>
+<p>晋国的赵鞅又是一例。他调自己封地的兵驱逐国君身边的恶人，事后回到晋国。经文先记他反叛，再记他归来。传说目的虽是清君侧，可他动兵没有君命，仍要称作叛。注释者概括为诛意不诛事，先守住名分，再看用心。</p>
+<h3 class="marker">看心思 也看身份</h3>
+<p>规矩之外，传很看重人的心思。许世子给父亲进药，父亲吃药死了。经文写他弑君，传说这是责备他照顾不周到；后面又记下许君下葬，等于宽赦他没有杀人的本意。赵穿动手、赵盾担名，走的是反方向，手上没有血的人，因为该做的事没做而担了罪。</p>
+<p>心思也能让人加罪。公子牙还没动手就被处死，因为对国君起了念头便同动手一样。</p>
+<p>对好人的心思，传还肯延续到子孙身上。曹国公子喜时让过国，后来他的后人带着封邑叛逃，经文替他遮掩。理由是“君子之善善也长，恶恶也短。”罚恶只罚本人，赏善可以惠及后代。</p>
+<p>可同一个念头落在亲人身上，处置又要拐弯。季子毒死兄长，要让他像病死；查庆父的罪，查到仆人就停手。君臣之义要求不放过，亲人之情要求留脸面，传两样都要。</p>
+<p>这两样并不总能两全。蒯聩被父亲卫灵公赶走，灵公定下由蒯聩的儿子辄继位，灵公一死，蒯聩靠晋国的兵回来争位。传站在辄一边，理由是不能用父亲的命令推掉祖父的命令。至于儿子把父亲挡在门外心里如何过得去，传没有往下说。</p>
+<p>卫国大夫石曼姑带兵包围蒯聩占据的戚邑，传认为他受过灵公的命，可以这样做。经文又把齐国大夫排在前头，注释者认为这是因为儿子不能下令抗拒父亲。能说的道理说到这里，经文靠排列名字来分担，留下的难处并没有消失。</p>
+<h3 class="marker">复仇和变通都有边界</h3>
+<p>有人读到赞齐襄公复九世之仇、赞祭仲知权，就以为公羊传什么都能通融。文本本身不支持这种读法。复仇只限诸侯一类，传明说大夫之家不可。齐襄公受称赞的也只是灭纪这一件事，他别的行为没有因此洗白。</p>
+<p>伍子胥那一段限得更清。父亲没有该杀的罪而被杀，儿子可以复仇；父亲有罪受诛，儿子再报复，就是你来我往的刀兵。复仇还不许斩草除根。伍子胥自己先拒绝过吴王为他一个人兴兵，等到楚国另有侵害别国的事，才同意出兵。</p>
+<p>祭仲的权同样带着条件。宁可自己背恶名，也不能靠害人换成功。传给变通留的门很窄，门槛是人命和国家存亡。</p>
+<p>柯地会盟也能对照着看。曹子持剑逼出来的盟约，照理可以不认，齐桓公还是认了。传没有追究曹子手里的剑，它称道的是被胁迫的一方守了信。变通的人要受限制，守常的人吃了亏，反而可能赢得天下。</p>
+<h3 class="marker">改不改一个错字</h3>
+<p>昭公十二年有一条经文写着“伯于阳”。传说这指的是公子阳生，字抄错了。孔子说自己知道实情，旁人问为什么不改，他反问，那些你不知道的地方又怎么办。注释者说得很明白，错的是字形，孔子仍照旧文保留。</p>
+<p>传接着记下孔子的话，会盟的次序照齐桓、晋文排定的写，主会者排的照主会者写，“其词则丘有罪焉尔。”史实和次序尽量不动，褒贬放在措辞里，措辞的责任由他自己担。</p>
+<p>这段话把书的两层分开了。事情是史官传下来的，判断是作者加上去的。加了判断就要认账。读《公羊传》时这个区分很有用，可以问一句哪部分是发生过的事，哪部分是对这件事的评价。</p>
+<h3 class="marker">夷夏是可以走动的</h3>
+<p>书里把中原称为中国，把周边称为夷狄，界限分得很重。可这条线会移动。楚庄王守信退兵、放走败兵，经文就抬高他。吴国为蔡国出头，经文称他为吴子；进了楚都之后君臣各占人家的宫室，马上降回去。昭公二十三年鸡父之战，传干脆说中原诸国“亦新夷狄也。”</p>
+<p>吴国还有季札这样的人，经文为了褒奖他而称吴王为“吴子”。传同时写下“许夷狄者，不壹而足也。”认可是一步一步给的。中原大国做了不像样的事，也会被当夷狄来写。</p>
+<p>这是一种读法，传评定高下时，看的常常是做事合不合礼义，出身只是起点。它仍然带着那个时代的偏见，可它给了两边升降的余地。</p>
+<h3 class="marker">越靠近自己 话越难说</h3>
+<p>传说“所见异辞，所闻异辞，所传闻异辞。”远代的事可以直说，孔子亲眼见到的时代，牵涉在位者和他们的父亲，话就要绕。注释者依何休之说，把三世看成从衰乱走向太平的次序。传本身说的主要是用辞随远近而变。</p>
+<p>绕着说并不等于遮掩到底。昭公娶了同姓的吴女，违了礼，经文不写她姓什么，只写“孟子卒”。传马上点破是避讳娶同姓。讳过的地方留着缺口，懂的人一看就知道。</p>
+<p>所以结尾的麟很要紧。前面十二公的判词都是在没有圣王的条件下作出的。麟来得不是时候，孔子知道自己等不到那个人了，只能把尺度写在书里交给后人。全书最后说，君子做这件事，心里也是快乐的。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">公羊传以问答说理，遇到好故事也会放开来写。下面三处，一处写一个臣子怎样认出陷阱，一处写两个敌人互相交底，一处写一位老人看见一头兽。</p>
+<h3 class="marker">宫门里抬出的簸箕</h3>
+<p>晋灵公在台上用弹丸打大夫取乐。赵盾退朝时看见有人扛着簸箕从宫里小门出来，叫人，那人不答应，只说你是大夫，想看就自己过来看。赵盾走近一看，<span class="anchor">赫然死人也</span>。那是厨子，熊掌没煮熟，被国君打死肢解了。</p>
+<p>灵公知道被撞见，派勇士去杀赵盾。勇士一路进门无人阻拦，从门缝里望见这位重臣正在吃鱼和水泡饭。他说“子诚仁人也。”接着说不忍杀他，也没脸回去见国君，就自刎了。传没有写他的名字。</p>
+<p>这一段几乎全靠动作推进。勇士进大门没人，进内门没人，上堂没人，传把三层空门一层层写过去，赵盾的不设防和节俭就不用议论了。勇士自己把这三层又说了一遍，等于替读者下了评语，随后用命兑现。</p>
+<p>后来是宫中埋伏。护卫祁弥明在堂下喊赵盾退席，踢断了扑来的猛犬。赵盾说君的狗比不上我的臣。伏兵里又跳出一个人抱他上车，原来赵盾曾在桑树下给过他饭吃。赵盾问名字，他只催人快走。</p>
+<p>赵盾再拜稽首、趋出的动作，猛犬被踢断下巴的一瞬，都写得很实。灵公那句请看宝剑是圈套，祁弥明在堂下一喊就破了。恩人不肯报名，只问“吾君孰为介”，意思是国君的甲士为谁而来，上车要紧。一饭之恩就这样还了。</p>
+<p>这一长段写得像小说，作用却在后面。读者已经确信赵盾是个好人，史官那句“人弑尔君，而复国不讨贼，此非弑君如何？”才显得重。好人身居其位，也要为没做的事负责。传先让你喜欢他，再让你接受对他的判决。</p>
+<p>结局只用两句话交代，赵穿借百姓不满起兵弑了灵公，迎赵盾回来一起立于朝。史官追究的正是这以后的事。他回到原位，凶手就在身边，他什么也没做。前面所有惊险都解释不了这个沉默。</p>
+<p>这一节里传很少自己下评语，多半让当事人开口。赵盾喊天喊冤，史官回了一句话就把他堵住。两人各说各理，读者听完，知道赵盾并没撒谎，也知道史官并没冤枉他。</p>
+<p>这个判决也接回全书开头那个问题。当时没有哪个天子来审晋国的案子，赵穿照样在朝。能留下一句公断的只有史官的竹简。传替这句公断辩护，等于承认记事的人有权过问掌权的人，哪怕那个人是个忠厚长者。</p>
+<h3 class="marker">两个在土堆上交底的人</h3>
+<p>宣公十五年楚庄王围宋，军中只剩七天口粮。他派司马子反登上土堆去探城里，宋国的华元也爬上来相见。子反问城里怎样，华元答得直白，说人们已经“易子而食之，析骸而炊之”。子反奇怪他为什么把实情告诉敌人。</p>
+<p>《春秋》在这里只记了一句，夏五月，宋人同楚人讲和。照例，鲁国以外两国讲和是不记的。传就从这个多出来的记录问起，答案是要称道他们自己把仗停了下来。一句经文，后面站着一整个故事。</p>
+<p>华元说：“君子见人之厄则矜之，小人见人之厄则幸之。吾见子之君子也，是以告情于子也。”子反听完，把楚军也只有七天粮的底细告诉了他。回去后庄王大怒。子反说区区宋国还有不骗人的臣子，楚国难道没有吗。</p>
+<p>华元这番话的底气很特别。他赌的是对方的人品。城里到了吃孩子的地步，把这个告诉敌将，等于把城交到他手里。子反听懂了，回敬的方式是也交出自己的底。两个人没有立盟约，作了个揖就分开。</p>
+<p>接下来君臣像在赌气。庄王说扎下营来，打下宋再走。子反说那您留着，我回去。庄王说你走了我跟谁在这里，我也跟你回去。围就这样解了。这几句短对话没有一个评语，庄王的脾气和气量都在里面。</p>
+<p>庄王并非圣人，他刚说过打下宋才回。可他肯被臣子拿一句“有不欺人之臣”顶住。注意子反的理由，他没讲百姓的苦，也没讲军粮的账，只讲体面，小国的臣子不骗人，大国也不能骗。这句话打中了一个想称霸的人。</p>
+<p>同一个庄王，前几年在郑国城下说过君子重礼轻利，要那国的人归服，不贪它的土地。把两段合起来看，传写他用的笔很一致，几句口语，一个决定。经文称谓上的抬举有了人的模样，读者知道这个称呼是凭什么挣来的。</p>
+<p>这个故事的力量还在于对称。两个使臣都爬上土堆，一个说出城里在吃人，一个说出军粮只剩七天。谁都没有吃亏，城里的人活了下来。传写战争常用几个字打发，在这里却让两个人一问一答，把话说足。</p>
+<p>传最后却给两人记了一笔贬。他们是大夫，擅自讲和，所以经文只称“人”。一面称赞他们让两国停了战，一面不放过越权。实与而文不与的道理，在这里落到两个活人身上。注释者也指出，鲁国以外的讲和照例不记，记下来本身就是表扬。</p>
+<h3 class="marker">打柴人打到的麟</h3>
+<p>哀公十四年的经文只有几个字，说西边打猎获麟。传先纠正场面，动手的是砍柴的人，身份很低，却用了天子诸侯才配用的打猎字眼，因为要抬高这件事。有人来报告，说看见一只像獐子、长着角的东西。</p>
+<p>孔子连问两声为谁而来，然后<span class="anchor">反袂拭面，涕沾袍</span>。传在这里插进两件旧事。颜渊死时他说天要亡我，子路死时他说天要断绝我。麟死了，他说“吾道穷矣。”三声叹息排在一起，一声比一声重。</p>
+<p>麟在传里的意思很清楚，是仁兽，“有王者则至，无王者则不至。”问题就出在这里。没有王者，它却来了，还死在打柴人手上。祥瑞落错了时代，孔子从它身上看到自己的处境。</p>
+<p>传在这里还回答了一串问题。为什么从隐公写起，因为那是孔子祖父辈还能听说的事。为什么到哀公十四年停下，答“备矣”，该讲的王道讲完了。全书的起点取决于记忆能达到多远，终点取决于道理是否说全。</p>
+<p>一部处处讲分寸、连哭都要讲礼数的书，到末尾让孔子哭得用袖子擦脸。前面那些冷硬的判词，忽然有了一个下判词的人。他盼的世道没有来，手里只剩一套尺度。</p>
+<p>前面昭公失国时也放声大哭过，那一次孔子称赞他的礼节和言辞。这一次哭的是孔子本人，没有宾主，没有应对的辞令，只有一个老人对着一头死兽。传的笔在这里最朴素，动作只有两个，转袖擦脸，泪湿衣襟。</p>
+<p>传随后的口气又平下来。为什么写《春秋》，它说拨乱反正没有比这部书更切近的，又加一句不确定是不是如此，也许只是君子乐于称道尧舜之道。问了一路为什么的书，在最大的问题上给自己留了余地。</p>
+<p>回头看开头，第一条问的是王正月指谁的历法，最后一条问的是王者在不在。十二公的问答被这两头夹住。中间那些弑君、灭国、逃亡，都是在王缺席的时候发生的，麟一出现，缺席这件事再也不能装作看不见。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一部读起来费劲、想起来很值的书。它教人在两难里把两头都看清，也有让人难以接受的地方。</p>
+<h3 class="marker">让我信服的</h3>
+<p>第一是不肯图省事。实与而文不与承认一件事可以做得对而名分上有亏，评价赵盾、子反、齐桓公时都用得上。今天看公共事件，常见的毛病是认定一个人好，就替他的每一步辩护。这部书提供了另一种习惯。</p>
+<p>第二是给自己的主张设限。讲复仇先问父亲该不该死，讲变通先问会不会害别人。不知道的事，它有时直说“无闻焉尔。”一部好下断语的书肯这样说，可信了几分。</p>
+<p>第三是它肯写人。讲义理的书很容易只剩条文，公羊传里有毒药前的叮嘱，有土堆上的两句实话，有堂下那一声呼喊。道理从具体处境里逼出来，读者可以不同意结论，却很难说问题是假的。</p>
+<p>第四是它容许分歧留在书里。传里常引子沈子、鲁子这些经师的话，有时两种解释并列，用一个“或曰”带出。读者看到的是一代代人接着问下去，问到的地方有深有浅。</p>
+<h3 class="marker">我有怀疑的</h3>
+<p>讳的办法代价很大。替尊者、亲者遮一层，懂例的人看得出来，不懂的人就被瞒过去了。鲁国灭了别国写成取，抓了别国君主写得像别人干的。注释者说避讳而不抹掉事实，可事实要靠一整套规矩才能读回来。</p>
+<p>从一个字推出大义，有时也推得太远。日期写不写、月份记不记，很多解释要靠经师和注家补出，缺了这套例，读者无从核对。同一种写法遇到相反的例子，往往再立一条说法接住。</p>
+<p>价值上的距离也得认。父子君臣的高下在书里是不能动的前提。宋伯姬守着夜不下堂的规矩死于火中，传称她贤。复百世之仇的话，离开诸侯以国相承那个前提，很容易被拿去点燃无尽的报复。读这些地方，理解它为什么这样说就够了，不必照收。</p>
+<p>还有一处张力读者自己会碰到。同一个齐襄公，害死过鲁桓公，又在庄公篇里因复仇受褒，经文还为他避讳。传的回答是就事论事，称赞只给那一件事。道理讲得通，可被他害死的恰是鲁国的国君，读来总有些别扭。</p>
+<h3 class="marker">怎么读</h3>
+<p>不要从头一条一条硬啃。许多经文只记天象、婚丧和会盟，初读会觉得琐碎。先读祭仲、公子牙、泓之战、赵盾、宋楚讲和、伍子胥、获麟这几处，抓住问法，再回头看隐公、桓公两篇怎样立规矩。注释很详细，遇到称呼和日期的讲究时再查。</p>
+<p>读的时候可以自己先答一遍。看到一条经文，想想换作自己会怎么记，再看传怎么问。答得不一样的地方最值得停下来。前言说没有传，经文不过像一本流水账，这话亲手试过几条就能体会。</p>
+<p>它答不了今天的制度该怎么设计。它能帮人练一种判断的细致，看一个人做了什么，本心如何，处在什么位置，又越过了哪条线，几样分开掂量，然后才开口。</p>
+<p class="closing-quote">天子不在，是非还得有人记清楚。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本解读依据黄铭、曾亦译注本的电子文本。读了前言、十二公的题解、经、传和注释；白话译文与经传重复，未逐段通读。所用文本没有版权页，未注明出版社。</p><p>2. 文本有缺字，主要是个别生僻字脱落；少数段落标记错乱，有的译文标成了传。引文按原文照录，仅删去注码。孔子生年一条，传文系在襄公二十一年，该书题解作襄公二十二年，正文从传文。</p><p>3. 三世划分、日月例和部分史事背景出自该书注释与题解，注释多依何休之说。公羊高至公羊寿口传、汉景帝时著于竹帛的传授经过见前言。</p><p>4. 书外材料只有对今天读者处境的议论，属解读者个人看法。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《春秋公羊传》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%98%A5%E7%A7%8B%E5%85%AC%E7%BE%8A%E4%BC%A0#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>

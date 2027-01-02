@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>吕氏春秋 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%90%95%E6%B0%8F%E6%98%A5%E7%A7%8B#catalogue" title="把《吕氏春秋》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">吕氏春秋</div><p class="cover-sub">十二纪、八览、六论，给一个快要统一的天下准备的治理之书</p></div>
+<div class="cover-meta"><p><strong>著者</strong>吕不韦 主持编纂</p><p><strong>译本</strong>陆玖 译注，中华书局，中华经典名著全本全注全译丛书，2011年</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从四季月令、养生教乐、用兵丧葬，一路讲到君道、辩说、气节和种田</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">天下到手以后，君主靠什么守得住</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">认错一只手、刻舟求剑、堵河与堵嘴</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">一部眼界开阔、也自相龃龉的书</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">秦相吕不韦召集门客合编此书，想把治身、治国、顺应天时这几件大事收进一个框架里。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　全书一百六十篇。十二纪按十二个月排开，讲天子该怎样顺着时令过日子、办政事；八览和六论从各个角度讲怎样做君主、用人、听话、用民，最后四篇落到农田。贯穿其间的念头是，人事要合乎天地，君主要先管好自己，再让贤能的人去做事。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合想看先秦各家思想怎样被放到一张桌子上的人。第一次读不必从头啃月令，可以先读《贵公》《察今》《任数》《达郁》《疑似》，尝到味道再回头。</p></div>
+<table class="cast"><tr><th>名目</th><th>白话意思</th></tr><tr><td>十二纪</td><td>春夏秋冬各三个月，每月开头一段时令政事，再配论文</td></tr><tr><td>八览、六论</td><td>按话题编排的两大组文章，故事尤其多</td></tr><tr><td>贵生</td><td>看重生命，欲望要有节制，外物是用来养人的</td></tr><tr><td>因</td><td>顺着已有的条件和人心办事，少凭自己的聪明硬做</td></tr><tr><td>义兵</td><td>用战争去讨伐暴君、救出百姓，书里反对一概废兵</td></tr></table>
+<h3 class="marker">照着天地和四季搭起来</h3>
+<p>书的编者很清楚自己在搭一座什么房子。十二纪之后有一篇《序意》，开头记着年份“维秦八年”，接着是有人向文信侯吕不韦请教十二纪。他引了黄帝教导颛顼的话，说有大圜在上、大矩在下，能效法它们，就可以做百姓的父母。</p>
+<p>他又解释，十二纪是用来“纪治乱存亡也，所以知寿夭吉凶也”的。办法是上看天、下看地、中间看人。这一篇今天已经残缺，后半截混进了别处的故事，可编书的用意还看得清。</p>
+<p>结构也因此分外整齐。十二纪每纪五篇；八览每览八篇，只有第一览缺了一篇；六论每论六篇。先秦子书里，这样按图施工的很少见。</p>
+<h3 class="marker">春天先讲怎么活着</h3>
+<p>正月的篇首写天子穿青衣、乘青马拉的车，亲自到籍田推犁，天子推三下，三公推五下，卿、诸侯、大夫推九下。这个月禁止伐木，不许捣毁鸟巢，也不可起兵。月令最后收在三句告诫上，“无变天之道，无绝地之理，无乱人之纪”。</p>
+<p>春天主生，跟在月令后面的文章便多谈养生。《本生》说外物是养性命的，世上糊涂人却拿性命去换外物。出门坐车、进门乘辇，书里叫它招来瘫病的器械；肥肉厚酒叫烂肠的食物；美色和郑卫的音乐叫砍伐性命的斧子。</p>
+<p>《情欲》还拿楚国名臣孙叔敖作例。楚庄王只顾打猎作乐，国事全压在他身上，他日夜操劳，顾不上养自己的身体，换来楚庄王的功业记进史册。世人羡慕他得遇明主，书里却说，这是楚国的幸运。</p>
+<p>养生很快通向治天下。《贵公》里有一句响亮的话，“天下，非一人之天下也，天下之天下也”。《去私》举祁黄羊荐人，先荐仇人解狐，再荐自己的儿子，两次都称职。又讲一位墨家首领的儿子杀了人，秦惠王已经下令赦免，父亲仍按墨家的法把儿子处死。</p>
+<p>《贵生》写越国王子搜躲进山洞，被越人用艾草熏出来。他怕的是做君主招来的祸患，书里认为这样不肯为国家伤害生命的人，恰好可以把国家交给他。《当染》借墨子看人染丝时的叹息，提醒君主和士人当心自己受谁熏染。《尽数》则留下了那句熟话，“流水不腐，户枢不蝼，动也”。</p>
+<p>季春几篇转向用人。《先己》记夏后相打了败仗，不肯立刻再战，先检讨自己德薄，一年后对方归服。《论人》给出考察人的办法，比如发达时看他礼敬谁，富了看他养什么人，穷困时看他不肯接受什么。《圜道》则说天道圆、地道方，君主要像天一样周流无碍，臣子各守一份固定的职责。</p>
+<p>同在春天的《功名》用了一串比方。善钓的人能从深水里钓出鱼，靠鱼饵香；鱼归深水，鸟归茂林，豪杰归向贤明的君主。想做天子的人，要紧的是弄清百姓正往哪里跑。天下太热，他们奔向清凉，太冷就奔向温暖。</p>
+<h3 class="marker">夏天讲读书和音乐</h3>
+<p>夏天万物生长，四月那几篇讲教和学。《劝学》认为忠孝显荣都要从懂得理义来，懂理义要靠学。《尊师》开出一长串名单，神农、黄帝直到越王句践都有老师；子张出身鄙野，颜涿聚本是大盗，跟了孔子也成了名士。</p>
+<p>《诬徒》对老师很不客气，批评他们喜怒无常、固执己见、巴结有钱有势的学生，好老师应当“视徒如己，反己以教”。《用众》拿齐王吃鸡打比方，要吃几千个鸡掌才满足，学者也要这样博取众人的长处。</p>
+<p>五月、六月那几篇讲音乐。《大乐》说音乐“生于度量，本于太一”，又说亡国并非没有音乐，只是那音乐不让人快乐，就像落水的人也会笑。《侈乐》批评桀纣把鼓钟造得越来越大，《适音》主张声音要大小清浊适中，听的人心境也要平和。</p>
+<p>书里还分别交代四方音调的来历。夏王孔甲从民家抱回一个孩子，说做了我的儿子看谁敢害他。孩子长大后却被斧子砍断脚，只能去守门。孔甲叹命，作了《破斧》之歌，这就是东方之音的开头。</p>
+<p>接下去是一批古老传说。葛天氏的乐舞是三人手握牛尾、踏着脚唱八段歌；黄帝派伶伦到嶰谿取竹，听凤凰鸣叫定出十二律；涂山氏的女子派人去等大禹，自己唱出“候人兮猗”，成了南方音调的开端。《音律》还用三分增减的方法推算律管。</p>
+<p>《制乐》和《明理》把政治和天象连在一起。宋景公时火星停在心宿，子韦劝他把灾祸移给宰相、百姓或年成，景公一概不肯，说宁愿自己死。子韦向他道贺，当晚火星果然移开了。《明理》反过来铺陈乱世的怪象，云像犬马，太阳月亮成群出现，马长出角。</p>
+<h3 class="marker">秋天论兵，冬天论死</h3>
+<p>秋属金，主肃杀，七月到九月讲战争。《荡兵》的立场很干脆，“古圣王有义兵而无有偃兵”。有人吃饭噎死，就要禁掉天下的食物吗？战争像水火一样，用得好是福，用得不好是祸。《怀宠》规定义兵入境不毁庄稼、不掘坟墓、不烧房屋，攻下一国只惩办该惩办的人。</p>
+<p>《简选》《决胜》《论威》谈练兵和士气。《爱士》讲秦穆公走失的马被一群乡野人吃了，他反而怕他们吃马肉伤身，赐了酒。一年后韩原之战，这三百多人拼死把他救出来。《顺民》写商汤遇上五年大旱，到桑林以自身为祭品求雨。</p>
+<p>《精通》认为骨肉之间气息相通。周人申喜与母亲失散，一天听见门外乞丐唱歌，心里难过得变了脸色，叫进来一问，正是母亲。书里借这类事说明，君主若真有爱民之心，不必多下号令，百姓也感受得到。</p>
+<p>冬主收藏，十月起讲丧葬。《节丧》《安死》反对厚葬，理由很实在，陪葬越多，盗墓的人越惦记。自古没有不亡的国，也就没有挖不开的大墓。《异宝》里宋国人献玉给子罕，子罕说你以玉为宝，我以不接受为宝。</p>
+<p>《安死》打了个辛辣的比方。有人在坟头立块石碑，写明里面珠玉宝器很多，挖开能富几代，人人都会笑他糊涂；厚葬的人做的正是同样的事。《异用》又写汤见人张网四面，撤掉三面，只留一面，四十国因此归附。</p>
+<p>冬天的闭藏又连到人的操守。《至忠》里文挚为了治好齐王的病故意激怒他，结果被放在鼎里煮死。《士节》里北郭骚受过晏子接济，晏子受猜疑出走，他便以自刎替晏子辩白。《诚廉》写伯夷、叔齐不肯认同周人的盟誓手段，饿于首阳。</p>
+<h3 class="marker">八览从开天辟地讲到守住胜利</h3>
+<p>《有始览》开篇铺开九野、九州、八风、六川，说天地万物好比一个人的身体。《应同》认为同类相召，挖巢打卵，凤凰就不来；国家自己先乱了，外敌才会招来。《去尤》说一个丢了斧头的人看邻家孩子处处像贼，找到斧头以后再看，就全不像了。</p>
+<p>《孝行览》把孝看作根本。《本味》借伊尹向汤谈天下至味，从水火调和一直说到各地珍品，最后归到一句，想吃全这些先得做天子，做天子先得懂得道。《首时》《慎人》《遇合》《必己》反复掂量时机和人的努力，孔子困在陈蔡之间仍在弹琴唱歌。</p>
+<p>这一览里好故事很多。伯牙弹琴，钟子期一听就知道他想着高山还是流水，子期死后伯牙摔琴不弹。《义赏》写晋文公打城濮之战，用了咎犯的诈术取胜，行赏时却把劝他守信的雍季排在前头，因为一个管眼前，一个管百年。</p>
+<p>《慎大览》告诫强者。《慎大》里赵襄子的军队一天攻下两城，他端着饭团面有忧色，因为赵氏没有积下相称的德行。《权勋》讲虞君贪图良马美玉，借道给晋国去灭虢，回头自己也亡了。《贵因》说禹治水靠水势，武王伐纣靠民心。《察今》则主张法令要随时势改变。</p>
+<p>《顺说》讲劝人要借对方的势。宋康王开口就说只喜欢勇力，厌听仁义。惠盎不同他硬顶，从刺不进、打不中讲起，一步步引到让天下人都愿意爱他、帮他，康王句句想听，最后无话可答。《报更》写赵盾救过一个饿汉，后来遇刺时正是此人挺身相护。</p>
+<h3 class="marker">识人、君道和说话</h3>
+<p>《先识览》讲看得早。国家将亡，掌图书法典的史官先走。《知接》写管仲临终劝齐桓公赶走易牙、竖刁等人，桓公赶走三年又召回来，最后被堵在宫墙里饿死。《察微》从吴楚边境两个采桑女子的争闹，一路写到两国开战。</p>
+<p>《乐成》说办大事起初难得众人理解。子产治郑，百姓先编歌谣说谁去杀子产自己愿意帮忙，三年后改唱子产若死谁来接替。史起引漳水灌邺田，邺人恨得要惩治他，水通以后又唱歌称颂。</p>
+<p>《审分览》是君道最集中的一组。《审分》说人跟千里马赛跑一定输，坐在车上驾驭它就赢了；君主抢着干臣下的活，等于下车和马赛跑。《君守》《任数》《勿躬》《知度》都劝君主安静少做，辨清名分，叫百官尽力。《不二》《执一》又要求号令归一。</p>
+<p>《勿躬》列出二十种发明的创始人，说圣王样样都干不了，却能让干这些事的人各尽其巧。管仲向桓公推荐五个人分管农耕、礼仪、进谏、军事和司法，自认每一项都不如他们。《慎势》引慎子的话，一只兔子百人追，因为归属未定；满市场的兔子没人抢。</p>
+<p>《审应览》盯住言辞。《重言》写周成王拿桐叶同弟弟开玩笑，周公认为天子没有戏言，弟弟于是受封。《淫辞》《不屈》对名家的巧辩很警惕。《离谓》里洧水淹死了富人，捞到尸体的人要价很高，邓析先劝家属别急，又劝捞尸人别急，两头的话都说得通。</p>
+<p>《离俗览》讲怎样使唤百姓。《上德》认为严罚厚赏是衰世的政治。《用民》打比方说威严像盐，要附在食物上才有用，它该附着的是爱和利。《为欲》认为百姓毫无欲望就无法驱使，《贵信》里曹翙持剑逼齐桓公订盟，管仲劝桓公照样守约。</p>
+<p>这一览也记了不少守义到底的人。墨家首领孟胜替楚国的阳城君守封地，守不住，便以死践约，随他赴死的弟子有一百八十人。石渚为官时追捕杀人者，追到的竟是父亲，他放了父亲，回朝请死，楚王赦免他也不肯接受。</p>
+<p>《恃君览》追问君主从哪里来。人的爪牙不足以自卫，靠合群才制服禽兽，群居要有人主持。书里紧接着划出界线，“置君非以阿君也，置天子非以阿天子也”。这一览后面就讲排除壅塞、防止骄横和观察征兆。</p>
+<p>《知分》写楚人次非过江，两条蛟龙缠住船，他拔剑跳下去把蛟杀掉，全船得活。《召类》里宋国的司城子罕容忍邻居的墙凸到自家院前，因为那是一户靠做鞋传了三代的工匠。楚国使者看在眼里，回去劝楚王别打宋国。</p>
+<h3 class="marker">六论继续补说</h3>
+<p>《开春论》看重会说话的人。魏国要在大雪里下葬先王，群臣劝不动太子，惠施搬出周文王改葬的旧事，太子便改了日子。《爱类》写墨子走了十天十夜赶到楚国，把公输般的攻城办法一一挡回去。</p>
+<p>《审为》问什么是目的，什么是手段。砍掉脑袋去换一顶帽子，人人说是糊涂，为利伤身也是一样。《察贤》比较两位地方官，宓子贱弹着琴就把单父治好了，巫马期披星戴月也治好了，前者靠任用人，后者靠卖力气。</p>
+<p>《慎行论》辨别义和利。《疑似》说最迷惑人的是相像的东西，玉匠怕像玉的石头，君主怕夸夸其谈、似乎通达的人。《察传》举了两个传话的例子，丁家打井省出一个劳力，传成从井里挖出一个人；史书上的“己亥”被念成“三豕”。</p>
+<p>《贵直论》《不苟论》几乎全在讲听直话和守本分。葆申按祖训打了楚文王一顿荆条，文王改过。齐宣王拉弓不过三石，左右都奉承说有九石，他一辈子信以为真。《博志》里农家子宁越立志苦学，别人休息他不休息，十五年后做了周威公的老师。</p>
+<p>赵简子攻卫，躲在盾牌后面击鼓，士兵不肯上前，他埋怨士兵不行。烛过摘下头盔直言，只有无能的君主，没有无用的士兵，并数出晋国几代君主用的是同样的兵，有人打胜，有人大败。简子于是站到箭石能及的地方，一通鼓响，全军登城。</p>
+<p>《似顺论》提醒人，事情常常看着反了其实是顺的。《别类》说两种软的东西合起来可能变硬，治半身不遂的药加倍也救不活死人。《分职》《处方》重申各守其位，《慎小》说人不会在高山上绊倒，倒常绊在小土堆上。</p>
+<h3 class="marker">最后落到一块田里</h3>
+<p>《士容论》先画出理想的士，又在《务大》里说个人的荣辱系在国家安危上。随后话题一转，整整四篇谈农业。《上农》认为种地的人朴实、财产难以搬走，国家有难时不会轻易逃亡，所以重农关系到守和战。</p>
+<p>其中有个小寓言。齐国有人善于相狗，邻居托他买一条捕鼠的狗。狗养了几年也不抓老鼠。相狗人说它的志向在獐鹿野猪，要它捕鼠，就把后腿绑起来。邻居照办，狗果然抓起了老鼠。</p>
+<p>《任地》《辩土》《审时》写得具体。耕柄多长，垄沟多宽，苗要成行通风，间苗时去弱留强，都有交代。《审时》逐一比较禾、黍、稻、麻、豆、麦种得早、种得晚和恰逢其时的样子。其中一句总括得好，“夫稼，为之者人也，生之者地也，养之者天也”。</p>
+<p>全书从天子正月推犁开始，到农夫辨别麦穗结束。今天读到的最后一句话引黄帝说，四时不正的时候，把五谷种好就是了。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">秦国眼看要吞并天下，这部书着急的是另一件事，拿到手以后怎么守得住。</p>
+<h3 class="marker">打赢之后才是难处</h3>
+<p>《慎大》里有一句话，可以当作读全书的入口，“胜非其难者也，持之其难者也”。放在编书的年代看，分量很重。译注者的前言说，那时秦国统一已成大势，主持此书的吕不韦身为相国，要考虑的是往后用什么治国。</p>
+<p>书本身没有直说这是写给哪一位君主的。可是一百六十篇里，“主”该怎样修身、用人、听话、使民，几乎无处不在。把它读成一部写给未来天下之主的长篇劝告，大体说得通。这是一种读法，依据就在它反复操心的对象上。</p>
+<p>它给出的回答分好几层递进，从天地讲到一个人的身体，再从身体讲到朝廷、百姓和时势。每往外走一步，问的还是同一件事，什么会让一个看起来很强的局面从里面坏掉。</p>
+<p>这件事书里用一个字概括过，就是“公”。《贵公》说历代得天下的人很多，“其得之以公，其失之必以偏”。偏，指君主只照着自己的喜好、亲信和眼前利益办事。后面讲养生、用人、纳谏，处理的其实都是一个偏字。</p>
+<p>《序意》还把这个意思落到感官上。私心去看，眼睛就瞎了；私心去听，耳朵就聋了；私心去想，心就狂乱。三样私心同时发作，智慧没法公正，灾祸就一天天多起来。天、地、人各得其所，君主反而可以无为而行。</p>
+<h3 class="marker">先管住自己的身体</h3>
+<p>按一般的想法，天下之主最不缺的就是享受。书却偏从享受下手。《重己》说房屋太大、高台太高、衣服太热、味道太杂，都会让气血不通，所以古代圣王的园林、宫室、饮食、音乐都只求够用。</p>
+<p>《情欲》承认欲望是天生的，神农、黄帝和桀、纣在想听好声、想看美色上并没有两样，差别在于能不能节制。《情欲》又说，俗主放纵下去，百姓怨恨，自己也拦不住病痛和祸乱。养生在这里早已越出个人保健，一个管不住胃口的君主，会把全国的力气填进自己的胃口。</p>
+<p>音乐几篇是同一个道理放大来讲。夏桀、殷纣的乐器越造越大，书里的评语是他们失掉了快乐本身，“乐愈侈，而民愈郁，国愈乱，主愈卑”。适中的声音和平和的心，既养一个人，也养一国的风俗。</p>
+<p>《先己》把这条线说到头。汤问怎样取天下，伊尹回答，一心想着取天下，天下反倒取不到，要取先取自身。《执一》记楚王问怎样治国，詹子说只听说过修身，没听说过治国。根子扎在身上，往外才是家、国、天下。</p>
+<p>《论人》把这条次序说得很清楚，上等的办法是向自身求，次一等才是向别人求。君主能节制耳目嗜欲，放下机巧心思，看人看事才准。反过来说，心里装满欲望的人拿着考察人的办法，也只会挑中顺着自己的人。</p>
+<h3 class="marker">能干的君主反而危险</h3>
+<p>身体理顺了，下一步是怎样处在群臣之上。《吕氏春秋》的主张初听有点怪，君主最好不要显得能干。《知度》说，君主自以为聪明，把别人当笨人，笨人就来请示，聪明人就只发指令，请示越多，君主越答不过来。</p>
+<p>《任数》里有个小故事。韩昭釐侯嫌祭祀用的猪太小，叫人换一头，官员送来的还是原来那头。他一眼认出，随从问他凭什么，他说凭猪耳朵。申不害听了反而不以为然，说“何以知其聋？以其耳之聪也”。耳朵听得见的事太有限，隔着帷墙，眼睛也看不到外面，靠一个人的耳目管天下远远不够。</p>
+<p>所以书里说“因者，君术也；为者，臣道也”。因，就是顺着事情本身和众人的长处走。《分职》举的例子很明白，造宫室要靠巧匠，房子盖好了，人们说这是某王的宫室。君主无智无能无为，才能让有智有能的人做事。</p>
+<p>这套说法借了道家的清静，也借了法家的名分和权势，《审分》《慎势》的口气尤其硬。但它同时要求君主敬重贤士。《下贤》说齐桓公一天三次去见布衣小臣稷都没见到，仍不肯罢休。君主放下手里的具体事，腾出来的力气要用在找人上。</p>
+<p>这样安排，还有一层防人的考虑。《君守》说奸邪要得手，必定有个凭借，凭借就是君主爱自己动手。臣下丢开本职去迎合他，事情办错了，君主也无从责问。手伸得越长，能替他负责的人越少。</p>
+<h3 class="marker">最怕的是堵住</h3>
+<p>找到了贤人，还要听得进。全书最让它不安的一种病叫“壅塞”。《达郁》从人体讲起，精气郁结就生病，水不流就污浊，树郁结就生虫，接着笔锋一转，“国亦有郁。主德不通，民欲不达，此国之郁也”。</p>
+<p>这个念头早在春天那几篇就埋下了。《尽数》说形体不动，精气不流，郁在头上、耳朵、眼睛、脚上，各生各的病。讲古乐时，阴康氏的百姓筋骨蜷缩，才造舞蹈来舒展。从身体到国家，书里用的是同一副眼光。</p>
+<p>国家的堵塞往往从君主爱听什么开始。《贵直》说，想听到别人的过错却讨厌直话，就像堵住水源又想要水。《自知》里范氏灭亡时，有个百姓想偷钟，钟太大背不走，用锤子砸，响声一起，他赶紧捂住自己的耳朵。</p>
+<p>书里因此把敢说话的人看得极重，又很清楚他们要冒多大风险。狐援为齐国哭了三天，被湣王处斩。《直谏》开头就说“言极则怒，怒则说者危”。君主能不能容人把话说尽，关系到国家存亡。</p>
+<p>书里又不肯把一切言辞都放进来。《离谓》《淫辞》里，言辞和本意分了家，赏罚跟着乱；子产杀邓析，书里是赞成的。它要的是能反映实情的话，提防的是能把黑说成白的本事。界线由谁划，又回到君主是否清明。</p>
+<h3 class="marker">民心和时势</h3>
+<p>往外再走一步，是百姓。《用众》说天下没有纯白的狐狸，却有纯白的狐皮衣，那是从许多狐狸身上取来的，君主之所以能立，也靠众人。《顺民》把话说得更白，“先王先顺民心，故功名成”。</p>
+<p>用民的办法，书里并不天真。《用民》讲赏罚，《为欲》讲利用欲望。可是《适威》也警告，驾车能手东野稷进退旋转分毫不差，却把马力用到了头，颜阖一看就知道马要垮。李克对魏武侯说吴国屡战屡胜反而灭亡，因为百姓疲惫、君主骄傲。</p>
+<p>最后还有时间。《首时》说水结成硬冰时后稷也不下种，《察今》说时势变了法令要跟着变，《审时》连麻和豆种早种晚的样子都分得清。治身、任贤、用民，做法都对，时候错了仍然收不到庄稼。</p>
+<p>前言把这套思想概括为儒家为主导、经过改造的道家为基础、兼采各家。若从书的内部看，把它们拴在一起的，是一个很朴素的担心。天地靠流转和秩序长久，人的身体、朝廷和国家一旦只进不出、只说不听、只守旧不应变，强盛本身就会变成负担。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处细读，一处讲眼睛会骗人，一处讲时间会走，一处讲嘴堵不住。</p>
+<h3 class="marker">孔子望见颜回偷饭</h3>
+<p>《任数》末尾写孔子困在陈、蔡之间，连野菜汤里都没有米粒，七天没吃到粮食，只好白天躺着。颜回讨来一点米下锅，饭快熟时，孔子远远望见他从甑里抓了一把塞进嘴里。老师看在眼里，一声不响。</p>
+<p>饭端上来了，孔子装作没看见刚才的事，起身说梦见了先君，要把干净的饭先供上。颜回连忙说不行，刚才有烟灰掉进甑里，丢掉不吉利，他便抓起来吃了。孔子这才叹道“所信者目也，而目犹不可信；所恃者心也，而心犹不足恃”。</p>
+<p>这段写得好，在它一句心理描写也没有。孔子的怀疑全藏在那个梦里，他不质问，只设了一个颜回绕不过去的局。颜回的回答也不知道自己在洗冤，老老实实只说烟灰。误会解开时，尴尬的人是老师。</p>
+<p>挑孔子和颜回来演，是极重的一笔。天下最懂人的老师，对最信得过的学生，亲眼所见照样看错。那么坐在深宫里、隔着许多层人听事的君主呢？《任数》前面劝君主少靠自己的耳目心智，道理讲了一大套，到这一碗饭才叫人服气。</p>
+<p>书里别处也有看走眼的故事。丢斧的人怀疑邻家孩子，是心里先有了成见；黎丘丈人刺死儿子，是被假象骗怕了。孔子这一回更难防，他没有成见，看到的动作也是真的，错在一个动作后面可以有两种缘由。</p>
+<p>它的结尾停在“知人固不易矣”。书里并没有因此叫人什么都别信，《论人》另有八观六验。两处合起来看，意思是一次撞见算不得考察，人要放在贫富穷达里长久地看。</p>
+<p>这个故事在全书的位置也值得留意。它出现在一篇讲君术的文章末尾，前面有申不害的议论，口吻冷峻，带着法家的气味。主角换成孔子和颜回，气氛一下子温和下来，道理却没有打折扣。不同门派的材料就这样接在一条思路上，这正是此书常用的编法。</p>
+<h3 class="marker">刻舟求剑原来是讲法令的</h3>
+<p>刻舟求剑这个成语人人会说，它在书里的位置常被忘掉。《察今》开口就问君主为什么不照搬先王的法令，回答是先王之法经过历代增减，语言和情势都变了，照搬不得。该学的是它背后的用意，“故择先王之成法，而法其所以为法”。</p>
+<p>接着是三个故事。楚人要偷袭宋国，先在澭水里立标记探路，后来河水暴涨，他们还照着旧标记夜里涉水，淹死一千多人。渡江的人剑掉进水里，忙在船帮上刻个记号。还有人在江边拉着哭闹的婴儿要往水里扔，理由是孩子的父亲很会游泳。</p>
+<p>刻舟那一段只有几句。“舟已行矣，而剑不行，求剑若此，不亦惑乎？”妙处在把看不见的时间换成了看得见的船。记号刻得再认真，也只记住了船上的位置，水底的剑早就不在下面了。作者紧跟着点破，时代已经迁移，法却不动。</p>
+<p>涉澭水那一则还多一层意思。标记刚立下时确实管用，书里说“向其先表之时可导也”，楚人的办法本来没错。旧法之所以迷惑人，正因为它曾经灵验。水涨了，标记还立在原处，看上去和昨天一样可靠。</p>
+<p>三个故事一个比一个荒唐，错法却各不相同。涉水错在情况变了不知道，刻舟错在认错了参照物，投婴错在把上一代的本事安到下一代身上。反复换着打，读者很难再说自己守的那条旧规矩是例外。</p>
+<p>同一篇也防着另一头。它说治国没有法会乱，守法不变也会乱，变法要像良医用药，病变了药跟着变。又说看堂下的影子可知日月运行，见瓶里结冰可知天下已寒。变的根据在眼前的实情里，要看得见细处才变得对。</p>
+<p>放回全书看，《察今》同十二纪并不打架。月令要人按时节做事，春天禁伐木，秋天才用刑；变法要人按世道做事。两者都承认时间在走，做对的事要挑对的时候。这也是书里所说“因”的意思，顺着正在发生的变化走。</p>
+<p>它对付的也是一种很有面子的固执。照搬先王听上去稳妥又恭敬，反对的人容易落个轻慢古人的名声。书里换了个问法，先王为什么立法，是为了人。自己也是人，眼前也是人，照着这个用意去想，改法反倒更像继承。</p>
+<h3 class="marker">把嘴堵上就像把河堵上</h3>
+<p>《达郁》里周厉王暴虐，国人议论纷纷。召公报告说百姓受不了了，王派卫国的巫师去监视，抓到议论的就杀。从此没人敢开口，路上相见只用眼睛示意。王很得意，说自己能止住议论了。</p>
+<p>召公的回答是全书最有力的段落之一。“是障之也，非弭之也。防民之口，甚于防川。川壅而溃，败人必多。”治水的人要疏导让它流走，治民的人要开导让他们说话。公卿进谏，学者献诗，平民辗转传话，最后由王斟酌。厉王不听，三年后被国人流放到彘。</p>
+<p>这段的力量首先在次序。王眼里的成功，是街上安静了。召公偏说安静正是危险，声音没有消失，只是蓄在堤后面。王越得意，读的人越紧张，因为水位看不见，垮的时候却是一下子的事。</p>
+<p>召公还给说话排出了一整套通道，从诗歌到街谈都算数。进言因此成了治国的日常水利，平时就得开渠，单靠几位不怕死的忠臣远远不够。故事放在从人体气血讲起的一篇里，防川便同时是养生的道理，身和国在这里扣在了一处。</p>
+<p>召公这番话还替君主着想。堵住议论，先吃亏的是王自己，他从此听不到哪里快要决口。广开言路并不要求王句句照办，献上来的话还要由他斟酌取舍。书里替君权留足了位置，只要求它别把自己的耳朵封死。</p>
+<p>《达郁》里还有一个照镜子的小故事。列精子高打扮好了问侍从自己怎么样，侍从说漂亮。他走到井边一看，分明是个丑男人。他叹息说，侍从因为齐王听自己的话就这样奉承，齐王本人听到的奉承又会到什么地步。书里的结论是，镜子照人功劳小，贤士照人功劳大。</p>
+<p>把这两个故事叠起来看，《达郁》讲的是一件事的两面。厉王是不许别人说，齐王是听惯了好话。一个靠刀，一个靠笑脸，结果一样，君主再也见不到自己的真实模样。比起止谤，后一种堵塞更难发现，因为它让人舒服。</p>
+<p>厉王的故事别的古籍也有记载，《吕氏春秋》的用法有它自己的味道。周鼎上铸着被马踩住的鼠，本篇解释说是因为它“不阳”，见不得光。一个靠监视换来安静的国家，正是把一切都逼到了暗处。</p>
+<p>紧跟着的管仲一节换了个轻松的场面。桓公喝酒喝到天黑，叫人点灯，管仲说自己只占卜过白天，没占卜过夜里，请国君回去。一场堵水的大祸和一盏没点成的灯放在一篇里，可见作者认为壅塞要从很小的放纵防起。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这部书最可贵的是看见了强者的病从哪里起，最单薄的是拿这种病没有硬办法。</p>
+<h3 class="marker">说服人的地方</h3>
+<p>我信服的，首先是它对<span class="anchor">郁</span>的警惕。一个身体、一个朝廷，坏事往往先从不流通开始。齐宣王拉三石的弓，以为自己拉了九石，没人说破，他就一直这么信着。这样的故事放到任何一个有上下级的地方，都还认得出来。</p>
+<p>其次是它肯讲认识的难处。丢斧的人看邻家孩子处处像贼，抢金子的人说只见到金子没见到人，黎丘丈人酒醉后错把真儿子当鬼刺死。书里一再说明，人看错事常因心里先装了东西。讲治国之前先讲怎么看错，很清醒。</p>
+<p>我还看重它的胸襟。老子、孔子、墨子、关尹、孙膑各贵一端，《不二》把十家并列，都称作天下豪士。书里取儒家的孝与教，取墨家的节葬，取道家的贵生，遇到墨家废兵的主张又毫不客气地反驳。取舍未必都对，态度是敞开的。</p>
+<p>再就是耐读。<span class="anchor">流水不腐，户枢不蝼</span>，<span class="anchor">竭泽而渔，岂不获得？而明年无鱼</span>，许多道理靠一个画面就立住了。六论末尾那几篇农书又提醒人，空谈天地的书，也肯弯下腰说垄沟该挖多宽。</p>
+<h3 class="marker">叫人存疑的地方</h3>
+<p>第一，天人感应一类的话要分开看。《应同》用五行轮替解释朝代兴起，宋景公三句善言便让火星移走，子韦还算出延寿二十一年。同一部书又说“祸福之所自来，众人以为命”，主张治乱由人。两种声气并排放着，读时不必强行调和。</p>
+<p>第二，它指望君主自己肯听。君主该节欲、该求贤、该容直言，可是他偏不肯呢？书里能给的是再讲一个亡国故事，或者等一个像葆申那样敢动荆条、随后自请死罪的臣子。对权力的约束，几乎全压在君主的自觉和忠臣的胆量上。</p>
+<p>第三，内部有缝。《义赏》主张礼义高于一时功利，紧跟着的《长攻》又承认有人办事不尽合理，照样因为有功而受称道。《上德》看不起严罚厚赏，《用民》又说民不肯出力是赏罚不足。义兵只诛暴君的理想，落到大国手里由谁来认定，书也没有回答好。</p>
+<p>最后说重复和残缺。《务大》与《谕大》大段相同，《召类》几乎接着《应同》再讲一遍，吴起望西河落泪的故事出现两次。《序意》混进了赵襄子和豫让的事。众人合编的痕迹很明显，一气读完会累。</p>
+<h3 class="marker">今天还能回答什么</h3>
+<p>它能回答的，是一个组织变强以后怎样防止自己耳朵变聋，领头的人怎样少逞能、多找对人，旧办法什么时候该换。它回答不了的，是当掌权者不愿被纠正时，别人凭什么纠正他。书里的臣子能劝、能走、能死，却少有别的办法。</p>
+<p>编书人自己的结局也叫人感慨。译注者前言记载，秦王政亲政后第二年免去吕不韦的相位，后来又把他迁往蜀地，吕不韦饮鸩自杀。一部反复讲进言和容言的书，没能保住主持它的人。不过书中道理对不对，不能只凭这个结局来判。</p>
+<h3 class="marker">怎么读</h3>
+<p>赶时间的人，可以读本生、重己、贵公三篇看它怎么谈人，读任数、知度、分职看君道，读达郁、自知看纳谏，读察今、首时看变通。对古代农学有兴趣，直接读最后四篇。十二纪开头的月令和律数很密，不妨跳过，用时再查。</p>
+<p>这个译本原文、注释、白话齐备，入门方便。所用电子文本有个毛病，一些生僻字整个脱落了，读到句子忽然不通，要对照纸本，别急着猜。</p>
+<p class="closing-quote">能打下天下的人很多，肯在得胜以后让人把话说完的人少。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据陆玖译注《吕氏春秋》（中华书局，中华经典名著全本全注全译丛书，2011年版）电子文本。通读了各篇题解和原文，注释与白话译文只在需要时查看；各篇题解是译注者的意见。</p><p>2. 吕不韦的身份、结局和成书背景取自该书前言。前言把成书系于秦王政六年（前239），与《序意》开头所记“维秦八年”不一致，本文没有裁定，只引篇中原话。</p><p>3. 电子文本有生僻字脱落，例如《去私》中墨家钜子的名字缺字，引文已避开残缺处。《序意》原篇残缺错简。</p><p>4. 书外材料有两处，周厉王止谤的故事别的古籍也有记载，刻舟求剑今天是常用成语。各处评价和读法是解读者的看法。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《吕氏春秋》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%90%95%E6%B0%8F%E6%98%A5%E7%A7%8B#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>

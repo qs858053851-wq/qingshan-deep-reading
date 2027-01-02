@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>忏悔录 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%BF%8F%E6%82%94%E5%BD%95#catalogue" title="把《忏悔录》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">忏悔录</div><p class="cover-sub">一个人把自己从头到尾交给读者评判</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[法]卢梭</p><p><strong>译本</strong>黎星 译（第一部，范希衡校） 范希衡 译（第二部） 人民文学出版社 名著名译丛书 2016年10月第1次印刷</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从日内瓦的童年到被逐出圣皮埃尔岛</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">他为什么要连丑事也写出来</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">丝带、长春花和一身胡子进宫</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">这份自白哪里可信，哪里要存疑</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">一个没受过正规教育的钟表匠儿子，从学徒、仆人、流浪者一路走到名震欧洲，又被多处驱逐，他回过头来，要把这一路上的自己原样写出来。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　全书分两部十二章。第一部写童年和青年，重心是他同华伦夫人的生活；第二部写他在巴黎成名、交友、决裂、遭禁和逃亡。贯穿始终的是他的一个请求，请读者看清全部事实以后再判断他是什么人。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合想看一个人怎样认识自己的读者，可以从第一章读起，先不理会第二部里密集的人名和恩怨。</p></div>
+<table class="cast"><tr><td>人物</td><td>身份</td><td>同卢梭的关系和所做的事</td></tr><tr><td>华伦夫人</td><td>改宗天主教、领撒丁王年金的年轻贵妇</td><td>收留他，他叫她妈妈，后来又成为他的情人</td></tr><tr><td>戴莱丝</td><td>在旅馆做洗缝活的女工</td><td>同他相伴多年，生下五个孩子，后来同他结婚</td></tr><tr><td>玛丽永</td><td>他做仆人时同一户人家的厨娘</td><td>被他诬赖偷了丝带</td></tr><tr><td>狄德罗</td><td>作家、《百科全书》的主事人之一</td><td>早年挚友，后来决裂</td></tr><tr><td>格里姆</td><td>旅居巴黎的文人</td><td>先是朋友，后来被他看作排挤自己的主谋</td></tr><tr><td>埃皮奈夫人</td><td>富裕的女主人</td><td>为他修了乡间住所退隐庐，后来把他请出去</td></tr><tr><td>乌德托夫人</td><td>埃皮奈夫人的小姑子，另有情人圣朗拜尔</td><td>他一生中热烈爱过的人</td></tr><tr><td>卢森堡元帅夫妇</td><td>显贵邻居</td><td>庇护他，在逮捕令下达时帮他离开</td></tr><tr><td>元帅勋爵</td><td>普鲁士国王任用的苏格兰人</td><td>流亡中像父亲一样照应他</td></tr></table>
+<h3 class="marker">日内瓦的孩子</h3>
+<p>开卷第一页他就立下约定，要做一件前无古人的事，把一个人的真实面目赤裸裸地摆出来，<span class="anchor">这个人就是我</span>。他甚至设想末日审判时拿着这本书走上前去，请上帝让众人来听，再看看谁敢说自己比他好。</p>
+<p>1712年他生在日内瓦，父亲是钟表匠，母亲生下他就去世了。父子俩常常通宵读母亲留下的小说，天亮听见燕子叫，父亲才不好意思地催他去睡。后来换读外祖父的藏书，普卢塔克笔下的古人让这个孩子爱上了自由和共和。</p>
+<p>父亲同人起了纠纷，离开日内瓦，他被送到乡下的牧师家寄读。三十岁的朗拜尔西埃小姐体罚过他，他坦白说，这件事决定了他此后一生的性趣味。另一回，一把梳子断了齿，大人认定是他弄的。他没有做过，挨了重罚，同表兄在床上一遍遍喊<span class="anchor">刽子手！刽子手！刽子手！</span>从此两个孩子学会了隐瞒和说谎。</p>
+<p>他记下的童年并不全是苦。牧师家的乡间生活、表兄的友情、在胡桃树下偷偷挖暗渠给自己种的树引水，他写起来兴致很高。十一岁前后他同时喜欢着两位姑娘，一位像母亲一样管着他，另一位让他心慌意乱，他后来分析这是两种完全不同的爱。</p>
+<p>回城以后他去给一个镂刻师当学徒。师傅粗暴，他学会了撒谎、偷懒和偷东西，挨打挨多了，反倒觉得可以接着偷。他把能抵押的都抵给租书的女人，不到一年读光了她的书。十六岁那年，他散步回来晚了，第三次被关在城门外，当场发誓再也不回师傅那里。</p>
+<p>他说自己本来可以当一个手艺好、安分的市民，在家人朋友中间过完一生，只要遇上一位和善些的师傅。城门一关，这条路就断了。表兄赶来送他一点东西，两人从此再没有见面。</p>
+<h3 class="marker">从安讷西到都灵</h3>
+<p>一位神父打发他去安讷西找华伦夫人。他以为会见到一个面目可憎的老信徒，看到的却是一位二十八岁、目光温柔的女子。那是1728年，他十六岁半。照顾他的人安排他去都灵的教养院改信天主教，他步行七八天，一路快活极了。</p>
+<p>进了教养院，铁门在身后上了两道锁。他看着周围的人，觉得这场改宗同出卖信仰差不多，可还是顺从了。仪式一完，他拿着二十多个法郎被打发出门，什么前程也没有。他在都灵游荡，住一个苏一夜的地方，还在一位店主妇脚边度过了两分钟让他记了一辈子的时光。</p>
+<p>这一路上他见识了不少难堪事，同住的人里有猥亵他的，他向管事的人说起，反被劝他别声张。他还在镜子里被那位店主妇看见跪在脚边，丈夫一回来，他就被赶走了。</p>
+<p>后来他在一户贵妇人家当仆人。主人去世后清点东西，少了一条旧丝带，是他拿的。被追问时，他说是厨娘玛丽永给的。当面对质，他咬定不改，两个人一起被辞退。这件事他瞒了几十年，连最亲近的人也没有告诉。</p>
+<p>接着他进了古丰伯爵家。伯爵家的人发现他有才，神父亲自教他拉丁文，眼看有了出头的路。</p>
+<p>有一次他很得意。席间没人解得开纹章上一句古法语的题词，他讲清了意思，满座吃惊，他喜欢的那位小姐也多看了他一眼。</p>
+<p>他偏偏在这时候迷上了一个从日内瓦来的浪荡少年，带着一个会喷水的玩具离开都灵，指望靠它走遍天下。喷水器半路就坏了，他又回到安讷西，华伦夫人叹了一声可怜的孩子，把他留下。</p>
+<h3 class="marker">跟着妈妈长大</h3>
+<p>他叫她妈妈，她叫他孩子。这几年他什么都试，进过神学院，因为读不出成绩被送回来；跟乐师学过音乐；有一天清晨出城看日出，遇上两位骑马过河的小姐，帮她们牵马，在果园里爬树扔樱桃，到头来只吻了一次手。</p>
+<p>华伦夫人热心炼药、办作坊，花钱没有节制，他帮她抄药方、挑药草，没有一件合他的口味，日子却过得称心。他也讲自己脑子慢，心里什么都感觉到，嘴上什么也说不清，写一页东西要在心里改上好几遍。</p>
+<p>华伦夫人去了巴黎，他便四处漂泊。他化名冒充音乐教师，给人家开了一场自己谱曲的音乐会，难听得满座哄笑。他徒步去过巴黎，路上一个农民怕税吏，把面包和火腿藏起来才敢拿给他吃，他说自己对压迫者的恨就是从这时生根的。他喜欢走路，觉得只有独自步行时才最像自己。</p>
+<p>回到尚贝里，他在土地登记处做过一阵文书，又辞掉去教音乐。华伦夫人为了让他避开青年时代的危险，郑重提出由她来做他的情人，还给他八天考虑。他应允了，事后却觉得像犯了乱伦罪。那时她身边还有管家阿奈，三个人相安无事地过着，直到阿奈上山采药得病死去。</p>
+<p>这一段里他迷上过象棋，炼密写墨水时爆炸伤了眼睛，还为了学作曲去贝藏松，行李却在关卡被扣。他读伏尔泰的书，开始想弄明白各种学问。</p>
+<p>大约在1736年，他们搬到城外的沙尔麦特。他在这里养病、读书、种园子、看鸽子落到肩上，说一生短暂的幸福就从这里开始。病总不见好，他去蒙佩利埃求医，路上同一位拉尔纳热夫人有了一段情。回来时，一个理发师出身的青年已经顶了他的位置。</p>
+<p>二十五岁的他觉得自己还一无所知，排了一张作息表，清晨祷告散步，早饭后读哲学，再学几何、代数和拉丁文，夜里看星星，被邻居当成巫师。他读每一个作者时先全盘接受，以后再比较。他说只有把自己当成已经死去的人以后，才开始活着。</p>
+<p>妈妈待他冷淡下来。他去里昂当过一年家庭教师，偷过酒，也管不住两个学生。再回沙尔麦特，从前的日子回不来了。他琢磨出一种用数字记谱的办法，觉得能靠它在巴黎立足，带着方案离开了萨瓦。第一部写到这里停笔。</p>
+<h3 class="marker">巴黎和威尼斯</h3>
+<p>第二部开头，笔调明显沉了下来。他说这时记忆衰退，满心苦楚，周围的墙壁仿佛长着耳朵。这一部各方面都不如第一部，唯一相同的是力求真实，前一部写得愉快，后一部写的尽是灾难和背叛。他带十五个金路易和一部喜剧到巴黎，记谱法拿到学士院宣读，得到的评语是既不新颖又无用处。靠朋友引荐，他去威尼斯给法国大使当秘书。</p>
+<p>他办事认真，替大使处理密函和公务，还得罪人地废掉了一笔向法国人收的护照费。大使吝啬又傲慢，扣他的钱，扬言要把他从窗口扔出去。他反手插上门，要两个人当面解决，然后离开。回到法国申诉没有结果，他说这在心里撒下了反对当时社会制度的愤慨种子。</p>
+<p>在巴黎的小旅馆里，他认识了洗缝女工戴莱丝。别人欺负她，他护着她。他事先声明永远不抛弃她，也永远不娶她。她学不会看钟和算账，遇到难事时却很有主意。他写歌剧、改剧本，收入微薄，还要养活她一大家人。</p>
+<p>他同时结交了狄德罗，又认识了后来的格里姆。他给贵妇写情书被退回来，病中写歌剧，作曲名家拉摩说他抄袭。这几年他在上流社会边缘打转，后来靠给一位富人当出纳过日子。</p>
+<p>那时他常去一处包饭的饭桌，同桌的人以给育婴堂添人口为乐。戴莱丝生了孩子，他照着这种风气把孩子送进育婴堂，第一个还放了记号卡片，第二个连记号也忘了放。</p>
+<h3 class="marker">一个题目改变了人生</h3>
+<p>1749年夏天，狄德罗被关在范塞纳堡，他步行去探望，路上读杂志，看到第戎学院的征文题目，问科学与艺术的进步是败坏风俗还是改善风俗。他说一看见题目就像换了一个人。次年文章得奖，他一下子出了名。</p>
+<p>名声到手，他决定照自己的主张活。他辞掉出纳的好差事，以抄乐谱为生，去掉佩剑和白袜子，卖了表，心里高兴地说<span class="anchor">我以后不需要知道钟点了</span>。同一时期，戴莱丝后来生的三个孩子也送进了育婴堂，前后一共五个。他当时自认为这是让孩子长成工人农民，后来悔恨过。</p>
+<p>他说害羞让他愤世嫉俗，不懂礼节就装作蔑视礼节。他蓄着胡子、穿得随便，上门来看他的人却越来越多，他觉得自己像是被人花几个钱观看。</p>
+<p>他又写出短歌剧《乡村卜师》，在宫廷首演大获成功。国王要召见，多半还会给年金。他怕自己的泌尿毛病在长廊里发作出丑，又怕拿了钱从此不能说真话，第二天一早就走了。狄德罗为这事同他争吵。他还写了论人类不平等起源的文章，劝人看清自己的痛苦出在自己身上。</p>
+<p>后来他参加了一场法国音乐和意大利音乐的争论，写小册子贬法国音乐，乐队的人恨他到扬言要害他。他回日内瓦重新改宗新教，恢复公民权，途中见到穷困潦倒的华伦夫人。他请她来同住，她舍不得那份年金，不肯。她把最后一只戒指戴到戴莱丝手上。他本该抛下一切跟她走，却没有走，他说这个内疚最强烈、最抱恨终身。</p>
+<h3 class="marker">退隐庐里的夏天</h3>
+<p>1756年4月，他搬进埃皮奈夫人为他修的退隐庐，听见夜莺，觉得心愿终于实现。他在森林里散步构思，快四十五岁了，忽然痛感自己还没有真正爱过就要老去。现实里找不到对象，他便在想象里造出几位可爱的人物，这就是小说《朱丽》的开端。</p>
+<p>想象正热的时候，乌德托夫人骑着马、扮着男装来访。她有情人，并且忠于那个情人，他明知如此，还是陷了进去，把她当成了自己的朱丽。月下树丛里的长谈之后，她仍然回答心里装不下两次爱情。</p>
+<p>他同戴莱丝的关系也在这里交代。他说从没对她燃起过爱情，却离不开她，恨不得把两个灵魂放进一个身子里。她的母亲在背后同别人串通，让这个小小的家常常不得安宁。</p>
+<p>风声很快传开。他怀疑埃皮奈夫人挑拨，写信指责，又道歉和好。狄德罗在剧本里写下只有恶人才孤独，他认定这话冲着自己。埃皮奈夫人要去日内瓦，朋友们逼他陪同，他拒绝了，同格里姆彻底闹翻。1757年12月15日，他在冰天雪地里搬出退隐庐。</p>
+<h3 class="marker">成书，决裂，逮捕令</h3>
+<p>搬到蒙莫朗西后，他在一座四面通风的碉楼里，用三个星期写成反对在日内瓦办戏院的公开信，也在信中同狄德罗绝交。卢森堡元帅夫妇住在附近，待他极好。他给夫人朗读《朱丽》，也写信预言这样悬殊的友情不会长久。</p>
+<p>那时他相信格里姆等人在暗中联手，人人都对他有一套说法。狄德罗向乌德托夫人的情人透露了他托付的秘密，这让他下定决心绝交。</p>
+<p>《朱丽》出版时轰动巴黎，一位王妃本要去舞会，翻开书读到天亮，马车也卸了。接着《社会契约论》和《爱弥儿》付印。印刷一耽搁，他就疑心耶稣会在搞鬼，自己也承认那阵子想象力发了狂。</p>
+<p>元帅夫人曾帮他打听送进育婴堂的大孩子，事隔十二年或十四年，靠当年那个卡片也没有找到。《爱弥儿》出版后，私下称赞的人多，公开说话的人少。</p>
+<p>1762年6月的一个深夜，他读完《圣经》里的一卷刚要睡，信使赶来，清早七点就要来抓人。他本想留下，又怕连累元帅夫人，于是同意走。同戴莱丝拥抱，向元帅交还花园钥匙，下午坐车上路。进入瑞士伯尔尼邦时，他下车趴在地上亲吻土地。</p>
+<h3 class="marker">一路被赶</h3>
+<p>自由没有维持几天。日内瓦下令通缉、焚书，伯尔尼赶他走，他转到普鲁士国王治下的莫蒂埃，穿起亚美尼亚长袍，编带子，坐在门口同邻居聊天。元帅勋爵待他如子。这期间华伦夫人去世，他想起她的穷苦，写得十分伤痛。</p>
+<p>在莫蒂埃，慕名而来的人络绎不绝，其中有个匈牙利青年，他待如知己，后来发现对方一直在撒谎。庇护过他的卢森堡元帅也在这期间去世，他称这是自己在法国唯一真正的朋友。</p>
+<p>他放弃日内瓦公民权，又写《山中来信》反击，牧师和乡民的敌意越来越大。九月初一个集市之夜，石头砸破他家的窗户，领主赶来一看，惊呼这简直成了采石场。他只好离开，住到比埃纳湖中的圣皮埃尔岛上。</p>
+<p>岛上的日子是全书后半部最舒展的一段。他采植物，摘苹果，独自划船到湖心随水漂流，坐在沙滩上看浪。他甚至盼望当局判他在岛上终身监禁。命令还是来了，限二十四小时离境。他动身时打算去柏林，实际去了英国，这一段他没有写。</p>
+<p>书末附了一笔。1771年他把书读给几位贵人听，最后声明自己说的都是真话，谁读过他的为人还认定他是坏人，那人自己才该死。满座默默无言，只有一位伯爵夫人微微颤抖。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">卢梭要的是被人完整地认识，他相信只要事实和感情都摊开，读者会看到一个有许多过失、心地却好的人。</p>
+<h3 class="marker">把最难开口的说出来</h3>
+<p>忏悔这个名字容易让人以为全书是认罪书。开篇的话确实像，善恶都要照实写，连卑鄙龌龊也不略过。可他马上又请来众人比一比，看谁敢说自己更好。认罪和自辩从第一页起就绑在一起。</p>
+<p>他对难处分得很细。讲完挨体罚生出的癖好，他说，最难开口的是<span class="anchor">又可笑又可耻的事</span>，比罪行还难。偷一条丝带有罪名可认，一个成年人在女人面前手足无措、内急时不敢觐见国王，只会招人笑话。他偏要写后面这些，因为少了它们，别人就无从知道他为什么那样行事。</p>
+<p>早期的一份手稿序言讲得更直白，收在书末附录里。他说蒙田那类人让人看到自己的缺点，只挑可爱的那些。他要拿出另一面，好让读者在认识自己时，手边有一个真实的他人可以比较。正文里谈到决定写回忆录时，他又讥笑蒙田的假天真，顺手加上一句，任何人心里都藏着一点可憎的恶习。</p>
+<p>同一篇序言里，他对自己的了解也有信心，理由是他走过各个阶层。当过学徒和仆人，也和王公一起吃过早饭。他觉得贵人只认识贵人，小人物只认识小人物，自己两头都见过，能看出人身上共有的东西。所以写自己，在他看来也是写人。</p>
+<h3 class="marker">事实可以错，感情不会错</h3>
+<p>写到第二部，他承认资料落到别人手里，记忆也衰退，事情可能张冠李戴，日期可能颠倒。他把依靠放在另一处，说自己只有一个可靠的向导，就是一连串的感情，还说向读者许诺的正是心灵的历史。</p>
+<p>这个办法解释了全书的写法。一朵长春花可以写上一段，一场政局却几笔带过。他觉得事情只是引子，要紧的是当时心里起了什么波动。第四章末尾他也说过，判断他是什么样的人是读者的事，他只管把一切都讲出来。</p>
+<p>这也解释了他为什么愿意写小事。师傅的打骂、一顿樱桃午餐、一个军官在咖啡馆撒谎时他替人家脸红，单看都不值一提。在他看来，性格就是从这些地方长出来的。</p>
+<h3 class="marker">好心人怎样做出坏事</h3>
+<p>顺着这条感情的链子，书里反复出现一种情形。一个天性温柔的人，在压力、羞怯或坏风气面前做出了坏事。挨冤枉之后孩子们开始说谎，当学徒时受虐待使他学会偷，丝带事件里他最怕的是当众丢脸。</p>
+<p>他对这类过错的分析总有一个共同点。起因多半很小，一时害臊、一点口腹之欲、一句不敢开口的实话，后果却拖很长。他说自己对金钱既极端吝惜又无比鄙视，看见喜欢的小东西宁愿偷偷拿走，也不愿开口向人要。这类矛盾他不调和，照实并排摆出来。</p>
+<p>他由此把眼光投向社会。威尼斯的官司让他看到，真正的公道常被一套表面秩序牺牲掉，结果总是强者得利。路上那个藏面包的农民，让他记住了压迫。得奖的论文和论不平等的文章，都同这种体会相连。他把自己的经历当成证据，说人本来的样子和社会把人弄成的样子有很大距离。</p>
+<p>这套看法有它动人的地方，也留下一个缺口。环境能解释一件事怎样发生，替不了当事人的责任。他自己也感到了这一点，丝带的回忆几十年不散，他说想摆脱这个重负正是写书的重要原因。</p>
+<p>他的论文和他的生活也互相校正。得奖之后他决心抄乐谱为生、卖掉表，是想照自己说过的话去做。他后来还说，人要在乡下才能学会爱人类，在城市里只会鄙视人类。退隐庐、沙尔麦特和圣皮埃尔岛，一次次成为他心里干净生活的样子，城市和沙龙则是使人变形的地方。</p>
+<h3 class="marker">感情和德行</h3>
+<p>书里还有一个常常回来的念头，就是他的心肠同他的行为对不上。谈到孩子时他说，自己对人亲切，热爱正义，不记仇也不害人，这样一个灵魂怎么会同践踏义务的行为并存。他给出的答案是推理出了错，心并没有坏。</p>
+<p>类似的说法在别处一再出现。丝带事件里起作用的是羞耻。评论华伦夫人时他说，把她引上歧路的是推理，她本来的感情倒是可靠的。这句话也可以拿来看他自己。作者想让读者接受的，大概是看人要看到行为背后那股冲动从哪里来。</p>
+<p>这也是他对书里许多人不肯原谅的地方。他认为朋友们掌握了他的秘密，却拿来做武器，他们的冷静算计比他的软弱更可恶。这个对比帮他保住了好人的自我形象。</p>
+<h3 class="marker">常见的误读</h3>
+<p>把这本书当作一份可以查证的生平记录，是最容易走偏的读法。他自己说事实可能记错，很多场面又是几十年后的追忆。反过来，只当它是一个疑心重的人的诉苦，也会错过第一部里那些毫不设防的段落。</p>
+<p>书里给出的是一个人怎样记得自己。长春花那样的回忆，丝带那样的悔恨，都是记忆挑出来的东西。读者能判断的，是这些挑选和解释本身透露了什么。</p>
+<p>开头那句“大自然塑造了我，然后把模子打碎了”常被单独拿出来，当作自我夸耀。放回全书看，它更像一个求解的前提。既然他同别人不一样，旁人拿自己的心去猜他就会猜错，他只好把一切摆出来。</p>
+<h3 class="marker">忏悔还是辩护</h3>
+<p>最能看出张力的是五个孩子。他说当时觉得这样做合情合理，后来悔恨过，又说自己的过失是疏忽了义务，并无害人之心，接着转向泄露秘密的朋友，认为他们的背叛更恶劣。末了他声明自己写的是忏悔录，不是辩护书，说公道话留给读者。话说得漂亮，前面那几页却分明在辩护。</p>
+<p>第二部里这种倾向越来越重。他认定格里姆、狄德罗等人合伙要毁掉他，说有人在他周围筑起一道阴影之墙。到第十二章，他看得见打在身上的手段，看不见背后操纵的手。读者跟着他走，常常分不清哪些是事实，哪些是他的疑心。</p>
+<p>有一件事很能说明问题。他开始写回忆录，又把这事对人说得毫无遮拦，随后认定正是这件事引来一场要把他赶出瑞士的风暴。写自己和被人围攻，在他心里已经连成一件事。他越觉得别人在编造另一个卢梭，就越要把自己写得详细。</p>
+<p>这里可以有一种读法，他后来写的已经不只是过去，更是在替眼前这个被通缉、被驱逐的自己向后人申诉。所以前半部像在回味，后半部像在应诉。两种写法出自同一个念头，就是不肯让别人替他决定他是谁。</p>
+<p>书的结尾把这个念头推到极端。他读完全书，宣布仍认他为坏人的人该死，听众一言不发。一个请读者下结论的人，到最后自己先替读者下了结论。这个场面大概是全书最诚实也最尴尬的一刻。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处地方，可以看出他怎样用细节认识自己。</p>
+<h3 class="marker">一条旧丝带</h3>
+<p>事情发生在维尔塞里斯夫人去世以后。家里乱哄哄的，一条用旧的银色和玫瑰色相间的小丝带不见了，是年轻的卢梭拿走的。他被当众追问，一慌，说是厨娘玛丽永给的。当面对质的场面，他一点不替自己遮掩。姑娘被叫来，众人围着，他硬说丝带是她偷的。</p>
+<p>“她愣了，一言不发，向我看了一眼，这一眼，就连魔鬼也得投降，可是我那残酷的心仍在顽抗。”</p>
+<p>后来姑娘哭了起来。</p>
+<p>“唉！卢梭呀，我原以为你是个好人，你害得我好苦啊，我可不会像你这样。”</p>
+<p>事情的了结很草率。主人家来不及细查，把两个人一起辞退，临走只留下一句话，说罪人的良心一定会替无罪者复仇。卢梭写道，这句预言没有一天不在他身上应验。</p>
+<p>接下来最难得的是他解释原因。他说自己没有害人之心，正在想着她，想把丝带送给她，所以脱口就推到她身上。后面一段更要紧。</p>
+<p>“我不太害怕惩罚，我只害怕丢脸；我怕丢脸甚于怕死亡，甚于怕犯罪，甚于怕世界上的一切。当时我真想找个地缝钻进去，把自己闷死在地下。”</p>
+<p>他说人越多越不敢改口。如果主人把他单独叫到一边好言相问，他会立刻跪下认错。这话把责任分了一部分给当时的场面，听上去像求情，也像他对自己最诚实的判断。他那时刚过完童年，怕的是被所有人认定为小偷和撒谎的人。</p>
+<p>这一段的力量在于两样东西并排放着。姑娘的话很朴素，没有一句骂人的词。他的分析很细，细到让人怀疑是在为自己开脱。作者没有把这两样调和起来，只说从此憎恨撒谎，又请读者允许他以后不再提。读者记得住的，还是那个被无辜辞退、下落不明的姑娘。他对自己动机挖得越深，这个空缺越显眼。</p>
+<p>它同全书的关系也最紧。他说从未向任何朋友讲过这件事，连华伦夫人也没有，只含糊说过做过一件残忍的事。四十年里它压在心上，写书是把这个重担放下的办法。开卷那句要把真实面目赤裸裸揭露在世人面前的话，在这里兑现得最彻底，因为这一回他说出来的东西对自己毫无好处。</p>
+<p>写法上，他让叙述跟着当时的场面走，先是物件，再是谎话，再是对质，最后才是几十年后的分析。事件短，解释长。读到解释时，那个姑娘的哭声还没有散。</p>
+<h3 class="marker">路边的长春花</h3>
+<p>他想说明沙尔麦特的回忆有多牢，只举了一件小事。第一次去那里过夜，华伦夫人下了轿步行，看见篱笆里一点蓝色。</p>
+<p>“瞧！长春花还开着呢！”</p>
+<p>他随后补上一句。</p>
+<p>“对于那棵花，我当时只是漫不经心地瞥了它一眼，从那以后，差不多三十年过去了，我既没再遇见这种花，也不曾注意到这种花。”</p>
+<p>1764年，他同朋友贝鲁上山采标本，忽然看到树丛里的花，高兴地叫出来<span class="anchor">啊！长春花！</span>贝鲁看他激动，却不明白缘故。</p>
+<p>这段写得极省。花没有描写一句，感情也没有形容，只有两声惊叹隔着三十年对上。那一眼当时毫不在意，日后却带回了整个时期。他在前面说过，那种幸福不在任何可以指明的事物里，完全在自己身上。长春花正好给这句话一个实物。</p>
+<p>前后两个场景都很普通。第一次是搬去乡下的路上，一个人走在轿子旁边；第二次是中年人上山采标本。中间隔着他成名、决裂、逃亡的全部动荡。他没有一一提起这些，读者却能自己补上，那声叫喊里有多少失去的东西。</p>
+<p>它也说明他所谓感情之链怎样运转。记忆不是按日历排的，一件东西碰上去，一段日子就整个回来了。全书许多回忆都由这种触发写成，事实也许记错了时间，那股滋味是可信的。</p>
+<p>同别处比一比更清楚。写逮捕、写决裂，他反复解释、举证、推测别人的动机，句子越拖越长。写这朵花，一句解释也没有。他最有说服力的地方，常常是不打算说服任何人的地方。这处细节同全书的心愿相连，他希望别人明白他，可有些感受只能靠一件小东西递过去。</p>
+<h3 class="marker">一身胡子走进王宫</h3>
+<p>演出那天早晨有件小事。他在咖啡馆听一个军官绘声绘色地讲彩排见闻，没有一句是真的，那人连眼前的作者都不认识。他反倒替对方脸红得满身是汗，悄悄溜了出去。</p>
+<p>一个替别人的难堪都受不了的人，到了晚上要在众目睽睽下坐着。《乡村卜师》开演前，他穿着平日的便服，满脸胡须，假发蓬乱，坐进国王对面的大包厢。四周全是贵妇，只有他一个男人。灯一亮，他开始发慌，于是在心里同自己辩论。</p>
+<p>“我坐的是我该坐的地方，因为我是在看我的剧本演出，我是被邀请来的，我也正是为此而写这个剧本的，而且严格说来，谁也不比我自己更有权享受我的劳动和才能的成果。”</p>
+<p>接着他又给自己辩解衣着，说同平时一样，既不更好也不更坏，胡子是大自然给的。最后一句是“我应该学会经得起笑骂，只要这笑骂不是我应该受到的。”他也老实承认，这股勇气多半来自骑虎难下。</p>
+<p>这段自言自语写得像一场小小的法庭辩论，一个人同时当控告者和辩护人。越辩越硬，硬得有点滑稽。他把这个过程原样记下，读者能看见自尊是怎样现场搭起来的。</p>
+<p>文字节奏也值得留意。心里的话一条接一条，理由越排越多，像在给自己壮胆。到开场时忽然收束成一个发抖的动作。思想和身体不一致，正是他最擅长写的地方。</p>
+<p>结果人们待他很客气。他本来准备好对付讥嘲，一见亲热反倒垮了，开场时像小孩一样发抖。第一场过后包厢里窃窃赞叹，他感动得流泪，同时坦白自己浑身火热，想去吻那些落泪女人的眼泪，还说要是在场的全是男人，他绝不会这样。</p>
+<p>一个宣称鄙视时俗的人，在掌声面前这样柔软。他把胡子的骄傲、发抖的胆怯和那点虚荣一起写下，谁也没有盖过谁。第二天一早他因怕觐见出丑而走掉，也失去了年金。他事后给出的理由是有了年金，真理、自由和勇气都要完蛋。两种动机都写在那里，让读者自己掂量。</p>
+<p>这一处也接上了他开卷的请求。要别人看见他本来的面貌，就得连走进大厅时那点硬撑、被人善待时的慌张一起交出来。换成只想塑造英雄形象的人，多半会停在拒领年金那一步。他偏偏先交代自己怕尿急出丑，再谈自由。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一本写自己写到难堪处的书，可信的地方和要存疑的地方往往紧挨着。</p>
+<h3 class="marker">好在哪里</h3>
+<p>它最让我信服的是具体。母亲的小说、燕子的叫声、床上两个孩子的喊声、路边的蓝花，都落到感官上。心理活动写得细，一个念头怎样转弯，他追得很紧。两百多年后读，仍能认出自己身上的东西，例如怕丢脸胜过怕做错事。</p>
+<p>它的章节也能看出一个人的变化。早年的卢梭什么都想试，后来的卢梭处处提防。同一支笔写樱桃园和写阴影之墙，温差大得惊人，这个落差本身就是很有说服力的材料。</p>
+<p>他也敢写不体面的事。童年的癖好、把发病的朋友丢在街头、偷酒、尴尬的病痛，他都没有绕开。卢梭那句让读者自己做结论的话，多半是做到了，材料给得足，读者可以得出同他不一样的判断。</p>
+<h3 class="marker">要留神的地方</h3>
+<p>自辩常常夹在忏悔里。同埃皮奈夫人一伙的纠葛，他总结为别人造孽、自己吃苦。对五个孩子，篇幅远少于对一段恋情的回味，理由又说得过于顺当。书末附录里，序言作者莫洛亚批评他对弃子一笔带过。正文里他回过这个话题不止一次，分量仍嫌轻。</p>
+<p>阴谋的部分更要小心。他自己承认出版前的恐惧是想象发狂，译本脚注指出，卢森堡夫人的信证明友情是忠实的，他对两位夫人的指责也缺少根据。日期也有对不上的地方，他自己事先打过招呼。读第二部时，宜把他的感受当作真实，把他对别人动机的判断当作一面之词。</p>
+<p>另一个薄弱处是篇幅的分配。第二部大量抄录书信、追究谁在何时说了什么，读起来像在翻案卷。他要洗清自己，代价是节奏拖沓。他的思想著作怎样写成、说了什么，交代得很少，想了解《社会契约论》或《爱弥儿》的内容，得直接读原书。</p>
+<p>还有一点要提醒，有些叙述今天读来很不舒服。在威尼斯，他同朋友给一位母亲出钱，包下她十一二岁的女儿，后来说自己只生出了慈父般的感情。他写得坦率，坦率并不能让这样的事变得可以接受。</p>
+<h3 class="marker">今天读它</h3>
+<p>人人都在向别人描述自己，也都喜欢挑可爱的缺点讲。他提出的问题仍然有效，敢不敢讲那个又可笑又可耻的版本。他的例子也提醒人，讲得再坦白，仍可能替自己开脱，坦白和公正是两回事。</p>
+<p>它对怎样对待他人也有用处。丝带事件说明，一个人怕丢脸的时候能做出多伤人的事，而在众目睽睽下逼供，常常把人推得更远。这个观察今天照样成立。</p>
+<h3 class="marker">怎么读</h3>
+<p>建议从第一部读起，第一到第六章故事连贯，笔调轻快。第二部先看第八、第九章，成名和爱情都在这里。第十章以后人名多，恩怨绕，抓住逮捕、流亡和圣皮埃尔岛即可。中文本两部分别由黎星和范希衡翻译，脚注值得看，个别地方要同正文对照。卷首长序是译本序，读完原书再看，判断会更自在。</p>
+<p>这本书停在离开圣皮埃尔岛的时候，作者说过的第三部没有写成，想了解他后半生要另找传记。它适合耐得住自言自语、对人怎样认识自己有兴趣的读者。想看一部客观可靠的时代史，或受不了反复诉苦的人，会读得吃力。</p>
+<p class="closing-quote">他把裁判席留给读者，又忍不住坐上去替自己说话。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本解读依据人民文学出版社名著名译丛书《忏悔录》（黎星、范希衡译，据法国一九四九年勃达斯版译出，2016年10月第1次印刷），读过正文两部十二章、译本序、书末附录的手稿本序言和莫洛亚序。</p><p>2. 引文照录中文本，原书注码已删去。译本序为柳鸣九所作，莫洛亚的看法属评论者意见，均非卢梭本人的话。</p><p>3. 赴巴黎的年月，正文作1741年秋，脚注另有1742年7月一说。脚注称卢森堡元帅卒于1761年，正文却把这件事放在1762年出逃以后。他对朋友和当事人的指控，多数只有他一方的叙述。</p><p>4. 逮捕和流亡的年份参照书中注释与序言，正文叙述里常只写月日。本文未引用书外材料。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《忏悔录》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%BF%8F%E6%82%94%E5%BD%95#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>

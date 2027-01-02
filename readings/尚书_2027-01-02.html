@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>尚书 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%B0%9A%E4%B9%A6#catalogue" title="把《尚书》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">尚书</div><p class="cover-sub">天命会转移，掌权的人靠什么守住它</p></div>
+<div class="cover-meta"><p><strong>著者</strong>上古政事文献汇编（撰者不一）</p><p><strong>译本</strong>王世舜、王翠叶 译注 · 中华书局 2011 年版</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从尧舜交班到秦穆公认错的五十三篇文字</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">一个政权得到了天命，怎样才不会丢掉</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">周公谈怨言，秦穆公谈人才，一场大风吹开旧匣子</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">值得相信什么，又要在哪里留神</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">这是一部上古的政事档案汇编，里面大多是君王和大臣在紧要关头说的话。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　《尚书》从尧让位给舜讲起，经过夏、商、周，收到秦穆公战败后的悔过。誓师、迁都、平叛、告诫、断案，一篇一事。贯穿其中的是一件让掌权者睡不安稳的事，上天给的大命随时可能收回。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合想知道中国人早期怎样谈论政治的读者。原文极难，可以先读每篇的题解和译文。第一次读建议从《无逸》《召诰》《秦誓》进去，再回头按朝代顺序看。</p></div>
+<table class="cast"><tr><th>人物</th><th>身份</th><th>在书里做了什么</th></tr><tr><td>尧、舜、禹</td><td>相传的三代首领</td><td>选人、让位、治水</td></tr><tr><td>皋陶</td><td>舜的大臣</td><td>主管刑罚，讲知人和安民</td></tr><tr><td>盘庚</td><td>商代的王</td><td>不顾臣民抵触，坚持迁都</td></tr><tr><td>武王</td><td>周的开国君主</td><td>伐纣，向箕子请教治国大法</td></tr><tr><td>周公</td><td>武王的弟弟</td><td>代年幼的成王主政，平叛、营建洛邑</td></tr><tr><td>伊尹、傅说</td><td>商代名臣</td><td>在古文各篇里教导君王</td></tr></table>
+<h3 class="marker">手里这本书是怎么来的</h3>
+<p>《尚书》各篇最早出自史官之手，作为政府档案保存下来，相传经过孔子编订。秦代焚书之后，留下来的只是残本。按译注者前言的说法，流传到今天的有两套文字，一套是伏生所传的今文二十八篇，一套是孔安国名下的古文二十五篇。</p>
+<p>王世舜、王翠叶的这个译注本把两套分开，今文在前，古文在后，各自按虞、夏、商、周排列。每篇先有题解，再是原文、注释和白话译文。古文部分是否可靠，历来争议很大，读的时候最好记着它和今文分属两批。</p>
+<p>篇题里常见几种体裁。典记事迹和制度，谟像会议记录，誓是开战前的动员，诰是发布训话，命是任命和册封。弄清这几个字，五十三篇就有了大致的模样。</p>
+<p>读法上还要分清一点。书里的话大多是当场对人说的，有称呼，有叹词，有威胁和许诺。它没有把道理排成章节，一个观念往往要在几次告诫里反复露面，意思才慢慢清楚。</p>
+<h3 class="marker">尧怎样把天下交给舜</h3>
+<p>开篇的《尧典》先说尧的品德，“允恭克让”，恭敬而肯推让。他派羲、和两族观测日月星辰，用鸟、火、虚、昴四组星象确定四季，以三百六十六日为一年，靠置闰来调整，让百姓按时耕作。</p>
+<p>接着是用人。有人推荐尧的儿子丹朱，尧说他言语虚妄又好争讼。有人推荐共工，尧说这人话说得好听，行事却两样。洪水泛滥，众人举鲧，尧不放心，在四方诸侯之长坚持下让他一试，九年没有成效。</p>
+<p>尧在位七十年后寻找继位的人。大家提到一个民间的单身汉舜，父亲顽固，母亲说话不实，弟弟傲慢，他却能同他们相处下去。尧把两个女儿嫁给他，观察他治家，又让他处理政务、接待诸侯、进山经受风雨。舜考验过关，还推辞说德行不够。</p>
+<p>舜接位后巡视四方，划定十二州，制定刑罚，流放共工、驩兜、三苗和鲧。尧去世，百姓像死了父母一样，三年不奏音乐。舜又任命禹治水土、弃管农事、契管教化、皋陶管刑狱，一共二十二人，多数受命时都要推让一番，每三年考核一次政绩。</p>
+<p>舜还叮嘱各人做事的分寸。对管教化的契说要宽厚，对管刑狱的皋陶说要明察、公允。让夔主持音乐、教导年轻人时，留下了“诗言志，歌永言”这句话，要求他们正直而温和，刚强而不欺人。</p>
+<p>《皋陶谟》是舜、禹、皋陶的一场议事。皋陶说治国“在知人，在安民”，禹叹道这连尧都觉得难。皋陶列出九种德行，都是一对一对互相牵制的，比如“宽而栗，柔而立”，宽和还要严肃，温和还要有主见。</p>
+<p>舜对身边大臣提了一个要求，“予违汝弼，汝无面从，退有后言”，我有错你就纠正，别当面顺从背后议论。禹讲自己治水，娶亲才几天就出门，儿子出生哇哇大哭，他也顾不上照看。会议在歌声里结束，皋陶的歌里带着警告，君王琐碎，大臣就会懈怠。</p>
+<p>舜又告诫众人不要像丹朱那样傲慢游荡，丹朱没有水也要人推船取乐，结果断了后嗣。夔敲起石磬，乐声响起，据说百兽起舞、凤凰飞来。这个开端是一幅理想图景，有分工，有争论，也有彼此提醒。</p>
+<h3 class="marker">大禹之后的夏代</h3>
+<p>《禹贡》像一份远古的地理总账。禹沿着山路立木为记，把天下分成冀、兖、青、徐、扬、荆、豫、梁、雍九州，逐州记下治水情况、土色、田地等级、赋税等级、贡品和进贡水路。然后写疏导山脉和河流，末尾附有五百里一圈的五服制度，题解认为这一段出于后人假托。</p>
+<p>细看等级会发现，田好和赋重并不对应。雍州的田排第一，赋排第六。冀州的田排第五，赋却是第一等。</p>
+<p>贡品里能看到各地的面貌。兖州贡漆和丝，青州贡盐和海产，扬州贡金属、象牙和橘柚。全篇收束时说九州水土已经整治，四海道路相通，舜赐给禹一块黑色的玉圭，表示大功告成。</p>
+<p>《甘誓》很短，是大战前的命令，题解认为征讨有扈氏的多半是禹的儿子启。罪名是轻慢五行、废弃正道。军令干脆，听命的在祖先神位前受赏，不听命的在社神前受罚，还要罚作奴隶。题解把这一战看作天下由公转私的关口。</p>
+<h3 class="marker">商人灭夏、迁都和亡国</h3>
+<p>《汤誓》是商汤伐夏的动员。士兵有怨气，嫌国君撇下农事去打夏国。汤回答说自己不敢作乱，是夏王有罪，上天要诛灭他。他还引夏人的咒骂，“时日曷丧，予及汝皆亡”，宁可同这个太阳一起灭亡。末尾照样是赏与罚。</p>
+<p>《盘庚》三篇写一次艰难的迁都。臣民不愿住到新地方，贵族还在散布流言。盘庚把迁徙比作砍倒的树发出新芽。他对官员又劝又责，用人要用旧臣，但流言像<span class="anchor">“若火之燎于原”</span>，他手里握着生杀之权。对不肯走的民众，他话说得更狠。</p>
+<p>他用乘船作比，上了船却不肯渡，只能等船朽烂，大家一起沉没。他说从前的先王迁都，看的都是百姓的利益，又说违抗的人连祖先在天上也不会救他。劝说、利害和鬼神全用上了，最后还说违命作乱的要连后代一起灭掉。</p>
+<p>盘庚也把责任分得很清楚，国家好是大家的功劳，“邦之不臧，惟予一人有佚罚”。迁定之后，他安顿住处、摆正宗庙朝廷的位置，告诫官员不要聚敛财货。题解指出三篇的先后可能因竹简错乱而颠倒。</p>
+<p>之后三篇短文记下商朝的下坡路。《高宗肜日》里，祭祀时野鸡在鼎耳上鸣叫，祖己借机劝王端正行为，敬重百姓。《西伯戡黎》里周人攻下黎国，祖伊赶去报警，纣王回答<span class="anchor">“我生不有命在天”</span>，认定天命在自己手上。</p>
+<p>《微子》是亡国前夜的对话。纣的哥哥微子看到上下都在作恶，国家像涉大水找不到渡口，问父师、少师该怎么办。父师说百姓连祭神的牲畜都偷了，劝王子出走，自己则不打算逃。</p>
+<h3 class="marker">周人开国与一份治国大纲</h3>
+<p>《牧誓》是甲子日黎明在牧野的誓师。武王数纣的过错，听妇人的话，不祭祖先，不用同宗，反而重用四方逃来的罪人。军令很具体，向前六步七步就要停下看齐，刺击几下也要停下整队，投降的敌军不可截杀。</p>
+<p>《洪范》记武王向殷朝旧臣箕子请教。箕子说鲧用堵的办法治水，上天发怒不传大法，禹继起才得到九类治国要道。从水火木金土五行，到君王的容貌言行视听思考，再到政务、历法、用人刑赏、占卜、天象征兆、祸福，一项项排开。</p>
+<p>其中分量最重的是君王应立的最高准则，要求不结私党，不欺负孤苦的人，<span class="anchor">“无偏无党，王道荡荡”</span>。同一篇又规定赏罚和美食只属于君王。决断大事要先自己想，再问卿士、庶民和龟卜占筮，几方的意见怎样组合算吉，写得很细。</p>
+<p>书中把统治同天气连在一起，君王恭敬则雨水应时，狂妄则大雨不停，安逸则炎热不退。末尾列五种福气和六种灾祸，长寿、富贵、康宁在前一边，短命、疾病、忧愁、贫穷在另一边。这套框架后来对中国思想影响很深。</p>
+<p>《金縢》讲周公的忠诚。武王病重，周公设坛向三代先王祈祷，愿意自己代死，祝辞收进金属绳捆束的匣子。武王去世后流言说周公要对小国王不利，成王起了疑心。直到一场风雷吹倒庄稼，成王打开匣子，才明白过来。</p>
+<h3 class="marker">平叛之后怎样管人</h3>
+<p>周公摄政时，管叔等人联合纣的儿子武庚起兵。《大诰》是东征前的动员，难处在于自己人反对，他们说困难大、民心不安，叛乱者里还有长辈。周公搬出文王留下的大龟占得吉兆，又打比方，父亲定好屋基，儿子不肯盖房，父亲耕好了地，儿子不肯播种，说得过去吗。</p>
+<p>叛乱平定，弟弟康叔受封去治理殷人旧地。《康诰》的要点是“明德慎罚”。故意犯罪、不肯悔改的，罪小也可杀。偶然失足又肯认罪的，罪大也不该杀。囚犯的供词要琢磨五六天到十天。不孝不友和另搞一套收买人心的官员，则严惩不赦。</p>
+<p>周公先请康叔记住父亲文王不欺侮鳏寡的作风，又要他到殷地访求老人，了解前代的治国办法。治民要像医治自己身上的病，像护理婴儿。杀人和割鼻割耳不可凭个人好恶，要按天意和成法办。</p>
+<p>《酒诰》认为殷人亡于沉湎饮酒。周公规定只有祭祀等场合可以喝，农事完毕孝养父母也可以喝，但要节制。聚众饮酒的抓来处死，殷朝遗留的官员和工匠犯了，先教育。文中引古语，人不要拿水当镜子，要拿民众当镜子。</p>
+<p>《梓材》劝康叔宽大，不滥杀，照顾孤寡和地位低微的妇人。治国好比种田要接着修水渠，盖房要接着抹屋顶，做木器要接着上漆，前人打下底子，后人得做完。</p>
+<h3 class="marker">营建洛邑与周公交权</h3>
+<p>《召诰》写召公主持营建东都洛邑，并向成王进言。夏和殷都曾得到天命，都因不敬重德行而早早丢掉，年轻的王要赶快敬德。《洛诰》是周公同成王的对答，周公要归还政权，成王恳请他留守洛邑，周公答应。篇末记下一笔，他担当文王、武王的大命共七年。</p>
+<p>两篇里能看到营建的实际步骤。召公先占卜选址，带殷人在洛水边打地基，周公随后来巡视，用牛羊猪祭祀，再向各邦发布开工命令。周公在《洛诰》里还提醒年轻的王，诸侯进贡若只有东西没有礼数，就等于没有进贡。</p>
+<p>洛邑建成，一批殷人被迁来。《多士》告诉他们，周灭殷同当年商汤灭夏是一个道理，你们祖先的典册里就记着。顺从的仍有土地和安宁，不顺从的要受罚。《多方》对四方诸侯和殷人说得更重，屡次作乱，就一再讨伐，同时也许诺安分耕作可以进朝做官。</p>
+<p>周公留给成王和同僚的话最耐读。《无逸》要他知道种田的艰难，别贪安逸。《君奭》写给召公，说天难以信赖，事情在人，二人要同心撑住局面。《立政》专谈用人，设好政务、理民、司法的官员，不要任用小人，君王不要插手具体案件。</p>
+<p>《立政》回顾夏商的兴亡，说桀和纣都亲近行为暴虐的人，文王和武王则能看清官员的内心。它最后嘱咐王整顿军队，同时把案件交给专门的官员，末尾叮嘱太史和司寇苏公谨慎断狱，用刑适中。</p>
+<h3 class="marker">从康王即位到秦穆公悔过</h3>
+<p>《顾命》记成王临终托付，召公、毕公辅佐康王即位，陈列的玉器、舞衣、大鼓、弓箭和执兵器卫士的站位写得一丝不乱。仪式一结束，康王脱下礼服，换回丧服。</p>
+<p>《吕刑》作于穆王时。它从苗人滥用酷刑招祸说起，要求审案听双方陈述，有疑点就减等，可以用铜赎罪。五刑条目合计三千条，仍然很重，但它反复叮嘱办案的人要怀着哀怜，不可收受钱物。</p>
+<p>审案的程序写得很具体。原告被告到齐，法官从五个方面核对供词，事实相符才用五刑，不够就改用罚金，再不够按过失宽免。仗势欺人、挟恩怨、畏权贵、贪财枉法的办案者，同犯人一样受罚。</p>
+<p>末三篇的声音已经离开周初。《文侯之命》里周王感叹国家遭难，赏赐晋文侯弓箭和马，题解认为这位王是东迁后的平王。《费誓》是鲁公征讨淮夷、徐戎前的军令，连走失的牛马不许离队去追都管到了。《秦誓》是秦穆公打了败仗后的自责。</p>
+<p>从开篇到这里，书里的场面越来越小，先是天下共主选接班人，最后是一位诸侯检讨自己用错了人。不过开头挂心的事一直没换，手里有权的人靠什么分清好坏，又怎样不让自己闭上耳朵。</p>
+<h3 class="marker">另外那二十五篇古文</h3>
+<p>虞、夏部分有三篇。《大禹谟》讲舜传位给禹，主张“德惟善政，政在养民”，最后用文德感化苗人。《五子之歌》借太康五个弟弟之口批评他游猎失国。《胤征》写胤侯讨伐酗酒误了历法、连日食都不知道的羲和。</p>
+<p>《大禹谟》里有后来极为有名的四句，“人心惟危，道心惟微，惟精惟一，允执厥中”。《五子之歌》说做百姓的君主，要像用朽烂的缰绳驾六匹马那样害怕。《胤征》则规定每年初春有人摇着木铎走上大路，让官员和工匠进谏。</p>
+<p>商代部分以大臣教君王为主。《仲虺之诰》开解灭夏后心怀惭愧的汤，《汤诰》向四方交代伐夏理由。《伊训》《太甲》三篇和《咸有一德》写伊尹教导太甲，太甲不听，被安置到祖墓旁的桐宫反省，改过后接回。《说命》三篇写武丁梦见贤人，在筑墙的苦役中找到傅说。</p>
+<p>这几篇里君臣关系很特别。太甲悔过时向伊尹行大礼，承认<span class="anchor">“天作孽，犹可违；自作孽，不可逭”</span>。武丁请傅说早晚教导自己，说自己若是金属，傅说就是磨石，要过大河，傅说就是船。傅说答道，懂得不难，难在做到。</p>
+<p>周代部分，《泰誓》三篇是伐纣途中的誓词，《武成》记灭商后放回牛马、散发钱粮。《旅獒》劝武王别收名犬一类的玩物。《微子之命》《蔡仲之命》分封两位旧人之后。《周官》列官职职掌，《君陈》《毕命》安排继续治理殷民，《君牙》《冏命》是穆王任官的册命。</p>
+<p>《泰誓》说纣有臣子亿万，心也有亿万条，周只有三千人，却是一条心。《武成》追述牧野之战，商军前排倒戈，血流得能漂起木杵。《旅獒》里召公提醒武王，玩物丧志，堆九仞高的土山，只差一筐也算没成。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">全书反复追问的是，一个政权得到了天命，凭什么认为它不会被收走。</p>
+<h3 class="marker">打天下的人都说自己奉天命</h3>
+<p>开战前的几篇誓词口气很像。启说上天要断绝有扈氏的大命，汤说夏王有罪、天命诛他，武王说自己恭行上天的惩罚。这套说法能鼓舞士气，也有一个麻烦。天既然能从夏拿走交给商，就能从商拿走交给别人。</p>
+<p>纣王没有想到这一层。祖伊告诉他百姓盼着殷朝灭亡，他答的是自己生来有命。祖伊回去以后说，罪过已经多到上天都知道了，怎么还能向天要保证。在这两个人之间，书把两种对天命的理解摆到了一起。一种当它是到手的产业，一种当它是随时要重审的委任。</p>
+<p>灭国之后还要向被征服者解释。《多士》对殷人说，成汤当年取代夏，靠的是同一个道理，周这个小国并不敢自己来夺殷的大命，是殷的后王丢了德行。《多方》也说上天本来没有存心舍弃夏和殷。这套解释给了胜利者理由，同时给胜利者套上了条件。</p>
+<p>解释背后是一套很清楚的次序。夏的后王放纵，天命转给汤。商从汤到帝乙都能明德慎罚，所以长久。末代君王抛弃这些，天命再转给周。《多士》《多方》《立政》反复讲这段历史，对殷人是劝降，对周人自己是预警。</p>
+<h3 class="marker">胜利者的不安</h3>
+<p>周人打赢以后，书里的语气没有变得轻松。召公对成王说，接受大命是无限的美事，也是无限的忧患。他把夏和殷并排拿来看，说自己不敢断言它们的国运本来能有多长，只知道它们因为不敬德而早早失掉。</p>
+<p>这个推理对周人自己很不客气。如果前两朝可以这样丢掉天下，第三朝没有理由例外。所以周初文字里总在说鉴戒。《酒诰》说殷既然坠失大命，周人怎能不拿它好好对照。《无逸》末句也是要继位的王看清这些事。</p>
+<p>书里的君王因此很爱占卜。盘庚说迁都合乎卜兆，周公靠大龟决定东征，《洪范》把龟甲蓍草列入决断大事的程序。可占卜回答的是眼下这一件事能不能做，回答不了这个政权还能持续多久。后一个问题只能靠平日的行事去应对。</p>
+<h3 class="marker">天意要到人间去看</h3>
+<p>天意看不见，拿什么判断它还在不在。《皋陶谟》给过一个回答，“天聪明，自我民聪明”，上天的听和看，借的是民众的听和看。到了《康诰》，周公说得更实在，“天畏棐忱，民情大可见”，上天是否诚心帮你，从民情里看得出来。</p>
+<p>于是民众的怨气成了要紧的信号。周公告诫康叔，可怕的怨恨不在大小，要紧的是你当不当回事。古文《泰誓》有一句后来广为流传的话，“天视自我民视，天听自我民听”，意思同这条线相接。</p>
+<p>这个转折不是一下子完成的。盘庚时代的话里，惩罚来自上帝和祖先，民众主要是听命的一方。祖己借一只野鸡劝王敬民，祖伊说百姓已经盼着殷亡。到了周初，民怨被当成判断天意的依据，一篇一篇说得越来越明白。</p>
+<p>题解作者认为，周公真正敬畏的是民情，天命倒在其次。我觉得这个判断抓到了要害，只是需要加一个限度。民情在书里是君王用来校正自己的依据，民众并没有因此得到发言决定的位置。</p>
+<h3 class="marker">从靠天转到靠人</h3>
+<p>《君奭》把这条思路推得最远。周公对召公说“天不可信”，接着说只有把文王的德行延续下去，上天才不会舍弃文王接受的大命。他还说民众不会无缘无故生怨，关键在人。随后历数伊尹到甘盘、虢叔到南宫括，说明王身边要有可靠的大臣。</p>
+<p>《多方》又从另一面说，圣明的人不把天命放在心上会变得狂悖，狂悖的人肯放在心上可以变得圣明。题解认为这一篇神权气味最浓。即便如此，它也承认结局取决于人怎样做。天给了纣五年时间等他回头，他没有用。</p>
+<p>把《君奭》和《大诰》放在一起读，能看到周公的两副面孔。对内部同僚，他强调天难信赖。说服反对东征的人时，他抬出大龟和吉兆。题解说在周公那里宣扬神学只是手段，这是译注者的看法。较稳妥的说法是，两种话他都用，看听的人是谁。</p>
+<p>再往下看到《秦誓》。穆公的话里几乎不再谈天，只谈自己听了谁、疏远了谁，说国家动荡和安宁都系在一个人身上。这篇排在今文末尾，顺着读下来，开头要观测天象的君王，到这里开始观察自己。这是一种读法，原书并没有这样声明。</p>
+<h3 class="marker">落到制度和日常上</h3>
+<p>敬德如果只停在口头，守不住任何东西。书里把它拆成几件可做的事。一是君王知道劳苦，《无逸》列出几位长久在位的王，都了解百姓怎样过活。二是听得进逆耳的话，从舜不许面从，到盘庚不许隐瞒劝诫，都在讲这个。</p>
+<p>三是用对人。《立政》称赞文王不代替主管官员发令，诉讼的事由负责的人决定。四是慎用刑罚，《尧典》已有“惟刑之恤哉”，《吕刑》要求疑案从轻，并提醒轻重要随时世调整。</p>
+<p>做事情还要分清自己和职位。皋陶说百官的职务是替天办事，不能让无能的人占着。《洪范》要求君王任用有才有为的人，不因贵贱偏私。认错也算在其中，盘庚说国家治理不好是他一人的过失，《汤诰》里的汤更说四方有罪，责任在他一人。</p>
+<p>这些事情有一个共同点，都要求手里有权的人限制自己。少喝一点酒，少打几天猎，别急着发怒，别替法官拿主意，别把亲近的人塞进官位。单看每一条都很平常，难处在于能够监督君王照做的人很少，他随时可以停下。</p>
+<p>古文各篇把这些意思说得更整齐。“民惟邦本，本固邦宁”出自《五子之歌》，“皇天无亲，惟德是辅”出自《蔡仲之命》。它们好记好引，影响很大。读的时候要记得，这批文字的年代可疑，不能拿它们证明虞夏时人已经这样说话。</p>
+<p>这些句子还把原有的意思往前推了一步。今文里民情是天意的信号，古文《泰誓》里索性说“民之所欲，天必从之”。译注者在前言里认为这是以民意决定做君的资格。读到这里可以看出后世儒家熟悉的那条思路已经很完整。</p>
+<h3 class="marker">别把它读成温和的书</h3>
+<p>常见的读法是从《尚书》里摘出敬德保民的句子，当作一部仁政读本。书本身要硬得多。盘庚威胁灭掉作乱者的后代，《酒诰》对聚饮的周人下杀令，《召诰》说到治民时也要求敢于用刑杀。</p>
+<p>周人对殷遗民给田给官，同时反复申明惩罚。安抚和威胁写在同一段话里。书关心的首先是政权怎样延续，善待百姓在这里既是德行，也是保命的办法。这是一种读法，依据是每次讲到爱民，旁边几乎都站着那个担心，大命会丢。</p>
+<p>同样的两面也在刑罚里。《尧典》要求慎用刑罚，《甘誓》《汤誓》却威胁把不听命的人罚作奴隶。把这些放在一起看，能知道当时说的德政是在惩罚有分寸、君王肯自省的意义上成立的，离后来人想象的温柔还很远。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">有三处能让人隔着漫长的年代，听见说话人的处境。</p>
+<h3 class="marker">有人告诉你百姓在骂你</h3>
+<p>《无逸》记的是周公对成王的告诫，题解提到有学者认为它写定得较晚。他先数殷代的三位王和周的文王，说他们在位长久，都懂得种田人的难处。往后的王生来就享福，在位多的十年，少的只有三四年。然后他设想了一个每个掌权者都会遇到的时刻，身边有人来报，外面在骂你。</p>
+<p>原文是“厥或告之曰：‘小人怨汝詈汝！’则皇自敬德。厥愆，曰：‘朕之愆。’允若时，不啻不敢含怒。”</p>
+<p>字面很直白。那四位王听到这种话，反而更加检点自己，确有过错就说是我的过错，做到的不只是忍住怒气。译文还补出一层，他们愿意听到，好借此知道政事的得失。</p>
+<p>周公接着写相反的情形。不听劝告的君主，别人编造的话也信，既不想想做君的法度，也不放宽胸怀，于是乱罚无罪，杀害无辜。结果是<span class="anchor">“怨有同，是丛于厥身”</span>，原本分散的怨恨汇到一处，全堆在他身上。</p>
+<p>这里还藏着一个麻烦。爱骂人的君主不只听不进忠告，还特别容易被挑拨。谁想整倒别人，只要来报一句对方在背后骂王，就能借君王的手办事。周公用“诪张为幻”指这种欺诈迷惑，它在不肯听劝的地方长得最快。</p>
+<p>这段的好处在于它从一件很小的事入手。它不问怨言是否公道，只看听的人第一个反应是什么。怒气一起，追查、处罚就跟着来，本来可以当作消息用的话变成了罪状，下一次便没有人再报了。周公没有写后半截推理，他用两个君王的不同结局让读者自己接上。</p>
+<p>文章的节奏也帮了忙。周公每一段都以叹息起头，先举先王，再转到眼前的王。四个名字连着点出，像在年轻人面前摆出四张面孔，然后才说骂声。有了榜样在前，后面那个乱杀无辜的形象就显得格外难看。</p>
+<p>最后一段只有一句话，要继位的王以这些事为鉴。说完就停，没有再许诺享国多少年。前面已经用几组年数把后果摆清楚，中宗七十五年，高宗五十九年，祖甲三十三年，文王五十年，读的人自己会算。</p>
+<p>它也把全书的问题落到了一个可以检查的地方。天命太远，德行太虚，而一个人听见骂声时脸色怎样，旁人都看得见。题解称这一篇是《尚书》中的杰作，我同意，理由就在这里。</p>
+<h3 class="marker">一个没有别的本领的大臣</h3>
+<p>全书今文部分收在《秦誓》。按《左传》的记载，秦穆公不听蹇叔劝阻，派兵远袭郑国，结果惨败。誓词里他对部下引古话说，责备别人不难，受人责备还能像流水一样顺从，才是难事。</p>
+<p>他检讨自己讨厌那些肯照古训提意见的老成人，反倒亲近顺着自己的人。接着他描画了理想中的大臣，“如有一介臣，断断猗无他伎，其心休休焉，其如有容。人之有技，若己有之”。</p>
+<p>这个人诚实专一，说不上有什么本事，长处只是心宽。别人有才，他像自己有才一样高兴。别人品德好，他从心里喜欢，胜过嘴上称赞。穆公说用这样的人，子孙百姓才保得住。反过来，见人有才就嫉恨、见人贤良就压住的人，用了就危险。</p>
+<p>原文接着写了反面，“人之有技，冒疾以恶之”。正反两段句式几乎一样，只把喜欢换成嫉恨，把推举换成阻挡。读起来像在照两面镜子，差别全在听到别人长处那一刻心里起了什么念头。</p>
+<p>写法上妙在把无能放在开头。读者以为要听一个多才的贤相，听到的却是一个肯让别人发光的人。穆公刚因为不听老人的话打了败仗，他体会到的缺口不在谋略，在于谁能让好意见走到君主面前。</p>
+<p>誓词里还有三种人排着队。白发的良臣力气衰了，他仍要亲近。善射善驾的勇士，他不能只因本事就满足。最要疏远的是能说会道、让君子也改了主意的人。他打仗前偏偏没有听老人，这份排序是用代价换来的。</p>
+<p>穆公还交代了自己的心境，“我心之忧，日月逾迈，若弗云来”。一个打了败仗的国君，担心的是改过的时间不够。这几个字让整篇誓词有了温度，他不像在发布制度，更像一个人把懊悔当着部下说出来。</p>
+<p>末句说国家动荡由于一个人，国家安宁也可能靠一个人的善。依原文和全篇的意思，这个人指向君主用人的得失。今文从尧挑人写起，到穆公反省自己怎样用人收束。</p>
+<h3 class="marker">一场风吹开的匣子</h3>
+<p>《金縢》是书里最像故事的一篇。周公向太王、王季、文王祈祷，口气像在谈条件。他说自己多才多艺，能事奉鬼神，长孙不如他，请让他代替。末了还说，你们答应，我带着璧和珪去死，等候吩咐。不答应，我就把璧和珪收起来。</p>
+<p>这段祝辞的古怪之处，正是它可信的地方。它少有歌功颂德，很快就谈起交换，把自己的才艺当筹码。史官照录下来，读者看到的是一个焦急的弟弟。</p>
+<p>祝辞还解释了为什么值得救长孙。武王在上帝那里受命治理四方，三王的子孙靠他才能在人间立住。周公请求的表面是一条人命，背后是刚到手的政权。商亡才两年，主事的人一旦去世，局面很难说。</p>
+<p>祝辞锁进匣子，武王次日病好。后来武王去世，流言四起，周公东征，写了一首《鸱鸮》送给成王，成王不以为然，却也不敢责备。这一句很有分量，君臣之间的猜疑只用几个字就写出来了。</p>
+<p>转机来自天气。庄稼将收未收，雷电大风把禾苗吹倒，大树拔起，国人惊恐。王和大夫穿上礼服开匣，读到周公当年愿意代死的话。史官说确有此事，周公叫我们不许声张。成王捧着册书哭了，出郊迎接，风向反转，倒伏的庄稼又立起来。</p>
+<p>叙事节奏在这里忽然放快。前半篇一步步写筑坛、占卜、收藏，很慢。风雨一来，禾倒、树拔、人惊、开匣、追问、流泪，接连发生。史官那句不敢说，让读者明白这些年一直有人知道真相，只是没有开口。</p>
+<p>今天的读者不会相信风能认错。题解也批评其中的天人感应，并记下前人对成篇年代的怀疑。撇开这些，故事抓住了一件很真的事。忠诚在当时无法自证，说出来像表功，只能封存起来，等别人在恐惧中自己去翻。</p>
+<p>它同《无逸》还可以对着读。《无逸》要君王听见怨言先检点自己，《金縢》里的成王听见流言却先起了疑心，靠一场天灾才回头。周公后来反复叮嘱这位年轻人别轻易动怒，背后或许有这段经历。这层联系是我的推想，原书没有说。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一部需要耐心的书，回报在于能看到掌权者怎样在害怕中思考。</p>
+<h3 class="marker">我信服的地方</h3>
+<p>最打动我的是周初那几篇的清醒。刚打了胜仗的人，反复对自己人说胜利靠不住，前朝也有过天命。政治文字里这种语气不多见。《无逸》和《秦誓》把大道理压到可以对照的行为上，听到骂声怎么办，别人比自己强怎么办，今天照样问得到人身上。</p>
+<p>《康诰》《吕刑》关于刑罚的话也经得起看。区分故意和过失，供词要放几天再定，有疑从轻，审案要听两边。条文本身很严酷，这些原则却给后来留下了讲道理的余地。</p>
+<p>书里对迁都、东征这样的大事也不回避反对意见。盘庚面对不肯走的人，周公面对劝他收兵的人，都得一条条把理由讲出来。虽然话里带着威胁，读者仍能从反驳中还原出当时的阻力。</p>
+<h3 class="marker">要打折扣的地方</h3>
+<p>书里说话的几乎都是君王和大臣。百姓常被提到，要爱护，要敬畏，要管束，他们自己的声音只在别人引述时出现，比如夏人咒太阳的那一句。把“民”的分量读成后世意义上的民权，会超出文本。</p>
+<p>事后的编织也很明显。尧舜的故事是后人依据传闻整理的，题解开头就说了。禅让、推让写得过于整齐，适合当作古人的理想看。桀、纣的罪状出自打败他们的一方，同样要留一点余地。</p>
+<p>它还有回答不了的问题。君王听不进话时怎么办，书里给的办法是大臣进谏、上天示警，再往后就是换朝代。伊尹放逐太甲是个例外，这个故事又出在可疑的古文里。怎样不靠流血约束掌权者，《尚书》没有答案。</p>
+<p>古文二十五篇的问题更大。清代阎若璩等学者考辨以来，学界多认为它是晚出的伪作。译注者在前言和题解里为它辩护，认为十六字心传那样的思想拼凑不出来。这个理由我不觉得够，思想完整深刻，并不能说明文字写于何时。</p>
+<h3 class="marker">读这个译本要注意什么</h3>
+<p>题解信息量大，常给出几家年代意见再说自己的倾向，很有用。其中用阶级、奴隶、专制一类框架下的判断，带着译注者的立场，可以参考，不必照收。</p>
+<p>译文偏于疏通，有时比原文多说一些。例如《康诰》讲文王的影响扩大，译文写到天下三分之二，原文并没有这个数。遇到吃紧的句子，回头看一眼原文和注释。</p>
+<h3 class="marker">从哪里读起</h3>
+<p>想抓主干，读《尧典》《西伯戡黎》《召诰》《康诰》《无逸》《君奭》《秦誓》。喜欢故事和场面，加上《盘庚》《金縢》《顾命》。《禹贡》适合对着地图慢慢查，《顾命》里的陈设清单、《周官》的职掌可以快翻。古文里《大禹谟》《说命》名句多，记得它们的身份再读。</p>
+<p>它适合对早期政治观念、中国成语典故出处有兴趣的人。指望读一个连贯故事的人会失望，篇与篇之间常有几百年的空白。</p>
+<p>读完留下的印象，是一群握着大权的人不断提醒彼此，手里的东西是暂时的。他们有没有做到是另一回事，把这份担心写下来并传下去，已经让后来的人多了一把量人的尺子。</p>
+<p class="closing-quote">听见有人说百姓在骂你，先别急着发火，这是《尚书》留下的一门功课。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本解读依据王世舜、王翠叶译注《尚书》（中华书局，版权页记 2011 年 12 月）电子文本，通读前言与五十三篇的题解、原文、译文，注释只作查核。引号内文字照录该本。</p><p>2. 版权页所记出版年与前言落款的 2018 年 12 月不一致，所用电子文本的版次有待核对。各篇写作年代多有争议，文中关于某篇作于何王之时的说法，多依该本题解。</p><p>3. 古文二十五篇晚出之说与阎若璩的考辨属书外学术常识，该译注本持不同意见。《秦誓》的战事背景出自题解所引《左传》，原文本身未载。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《尚书》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%B0%9A%E4%B9%A6#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
