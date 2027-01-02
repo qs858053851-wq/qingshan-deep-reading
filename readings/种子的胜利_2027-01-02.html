@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>种子的胜利 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   种子的胜利";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E7%A7%8D%E5%AD%90%E7%9A%84%E8%83%9C%E5%88%A9#catalogue" title="把《种子的胜利》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">种子的胜利</div><p class="cover-sub">一粒种子怎样占领陆地，又怎样走进人的生活</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[美]索尔·汉森</p><p><strong>译本</strong>杨婷婷 译，中信出版社 2017年1月第1版电子书</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">一位研究雨林种子的生物学家，沿着营养、结合、耐力、防御、传播五件事，追问种子凭什么遍布世界。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　种子自带口粮，能结合双亲基因，能休眠等待时机，会保护自己，也会远行。植物靠这五样本事成了陆地上的主角。人类借走这些本事，得到面包、棉布、咖啡和药，历史也跟着改了方向。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合对自然和日常事物好奇的人，不需要植物学底子。先读引言和第一章认识种子的构造，再按兴趣挑章节，每章大体能单独读。</p></div>
+<table class="cast"><tr><th>概念</th><th>白话解释</th></tr><tr><td>胚胎、种皮、营养组织</td><td>种子里的植物婴儿、装它的盒子、婴儿带的午餐</td></tr><tr><td>休眠</td><td>种子成熟以后、发芽以前的停顿</td></tr><tr><td>协同进化</td><td>一种生物变了，同它打交道的生物跟着变</td></tr></table>
+<h3 class="marker">从一粒砸不开的种子说起</h3>
+<p>索尔·汉森读博士时研究中美洲雨林里的香豆树。这种大树的种子外壳硬得出奇，他在办公室里用管道扳手夹，用锤子敲，抬起笨重的办公桌拿桌脚去砸，吵得隔壁上课的教授冲进来发火。最后靠木槌和石凿才打开。</p>
+<p>他由此想到，种子何必这么结实。对一棵树来说，下一代值得投入全部本钱。多年后，他的小儿子诺亚迷上了种子，见到就举起来喊大人看，这个选题就定了下来。</p>
+<p>书里开出的问题很直接。种子植物如今占所有植物的九成以上，可蕨类、木贼这些靠孢子繁殖的植物曾经称霸一亿多年。种子靠什么后来居上，又为什么对人这么重要。</p>
+<h3 class="marker">盒子里带着午餐的婴儿</h3>
+<p>种子研究者卡罗尔·巴斯金给了作者一个好记的说法，种子是<span class="anchor">盒子里的植物婴儿</span>，身边带着午餐。胚胎是婴儿，种皮是盒子，淀粉、油脂之类的储备是午餐。牛油果核掰开后那两大瓣，就是已经把午餐吸收进身体的子叶。</p>
+<p>作者在自家果园的小棚屋里泡了一打牛油果核。等了29天，三号果核重了约2.8克，说明它开始吸水。接着根猛长，几小时能长到三倍。根细胞事先就备好了，像没充气的长条气球，灌进水便迅速伸长。</p>
+<p>午餐装什么，决定了人能从种子里得到什么。草籽装的主要是淀粉，小而多，发芽快，适合在开阔地上抢时间。人肠道里的酶很容易把淀粉拆成糖，于是小麦、水稻、玉米这些草成了主粮。谷物提供人类一半以上的热量，占去七成耕地。</p>
+<p>草和文明缠得很深。叙利亚一处古遗址里，早期居民吃过120种种子，定居种地以后缩到少数几样。古罗马靠发放小麦安抚民众，粮食一断，帝国跟着不稳。作者还讲到黑死病随谷物贸易扩散，阿拉伯之春前夕突尼斯小麦涨价。</p>
+<p>作者回到自己做过植物调查的爱达荷州帕劳瑟丘陵。这里的原生草原几乎全开成了麦田，一个合作社经理带他看仓库，一座库里就堆着约值1800万美元的软质小麦。为了把粮食运出海，美国在蛇河下游修了四座大坝。后来有人为救鲑鱼主张拆坝，坝到底留了下来。</p>
+<p>哈佛大学的理查德·兰厄姆则认为，人是会做饭的类人猿。小麦、燕麦煮熟以后，能被消化吸收的部分多出约三分之一。遗址里79万年前烤过的草籽提示，人吃谷物的历史可能远早于种地。这个观点书里说明仍有争议。</p>
+<p>别的种子另有装法。一根椰子扁桃仁糖果棒里，可可脂是脂肪，椰肉富含油，扁桃仁存着不少蛋白质，甜味来自玉米糖浆。印度的瓜尔豆把能量存进一种特别能抓水的物质里，后来成了石油开采中水力压裂的原料，价格几年涨了15倍以上。</p>
+<p>钻井公司把这种豆胶掺进高压注入地下的液体里，用来撑开岩缝取油气。原先拿瓜尔豆喂牛的印度农民，一下子买得起摩托车、盖得起新房。作者从一根糖果棒查起，查到了能源市场，想说的是种子装午餐的办法有多杂，人能派的用场就有多杂。</p>
+<p>为什么装法这么多。种子专家德里克·比利说，他常拿这个问题考博士生，“至今为止还没有人回答出来！”同样在树荫下或旷野里，不同植物用的办法可以完全不同。</p>
+<h3 class="marker">有性繁殖离开了泥水</h3>
+<p>孢子植物繁殖很麻烦。蕨类的孢子先长成一个指甲大不到的小植物，精子还得在湿土里游过去找卵子。种子植物让花粉随风或随虫飞走，受精的胚胎带着口粮留在盒子里，干旱地方也能办成。</p>
+<p>课本原来说，种子植物要等到气候变干才兴起。史密森尼博物院的古植物学家比尔·迪米凯莱从煤矿和野外化石里看出另一幅图景。煤层多来自沼泽，沼泽里的东西容易变成化石，高处山坡上的植物很难留下痕迹，这叫<span class="anchor">埋存偏好</span>。种子植物很可能早已在高地繁盛，气候一变，它们早就在那儿了。</p>
+<p>后来一支种子植物用叶状组织把胚珠裹起来，这就是开花结果的被子植物。裹上以后风不容易送到花粉，花瓣、花蜜和香气便派上用场，昆虫成了媒人。开花植物由此迅速铺开，快得让主张缓慢渐变的达尔文感到难解。</p>
+<p>孟德尔能发现遗传规律，也靠种子。他可以亲手给豌豆授粉，再一粒粒数后代是圆是皱。他做了8年，种过一万多棵，看出性状按独立的单位传下去。可论文发表后几十年少有人理会。作者照他的办法杂交两种豌豆，收获的第一代果然全是圆的。</p>
+<p>他是趁着自家这一茬体会到修道士的耐心的。豌豆还没收完，大鼠咬破铁丝网搬进了棚屋地板下，偷走大半。次年他种下杂交出来的种子，数了1218粒，圆皮与皱皮大约是2.45比1，离孟德尔著名的3比1不远。</p>
+<h3 class="marker">睡上两千年再醒来</h3>
+<p>种子的第三样本事是等。休眠让它跨过寒冬、旱季和大火，挑合适的时候发芽。有的要先冻一冬，有的要等大火的热和烟，沙漠里的种子还得分清一阵急雨和能养活幼苗的雨季。巴斯金夫妇把休眠分出15类。</p>
+<p>最动人的例子在以色列。公元1世纪，马萨达要塞的守军宁死不降，仓库里的海枣被埋进废墟。考古学家挖出种子，在架上又放了几十年。2005年春天，农业专家种下的一粒发芽了，长成一棵起名玛士撒拉的雄树。</p>
+<p>土壤里也藏着大批等待的种子。1666年伦敦大火后，次年春天焦土上开出成片野花。美国植物学家毕尔1879年埋下20瓶草籽，每隔一段时间挖一瓶试种，埋了120年的两种种子仍能发芽。</p>
+<p>人把这项本事用在种子库里。俄国植物学家瓦维洛夫建起当时世界上最大的一座，自己却在斯大林时代入狱饿死。列宁格勒被围时，守库人员有人饿死，也没有动那几千包粮种。如今全世界的种子库已超过一千个。美国国家种子库把样本冻在零下18摄氏度或更冷的液氮里，一粒水稻在野外活三五年，在这里能活200年。挪威北极地带还有一座藏在山体里的国际种子库。种子仍会慢慢变质，得定期发芽检查，可经费总是不够。</p>
+<p>作者还走访了一个由园丁组成的种子交换组织。创办人认为库房只是冻住品种，年年种下去，植物才能继续适应环境。</p>
+<h3 class="marker">种子怎样保护自己</h3>
+<p>啮齿动物出现后，一场较量开始了。牙越利，壳越厚。可香豆树并不想让谁都咬不开。松鼠咬穿它要八分钟到半小时，小老鼠嫌不划算，大个头的刺豚鼠和松鼠才愿意拖走，埋进许多小坑，这叫<span class="anchor">分散贮食</span>。忘掉的那几粒，就成了下一代。</p>
+<p>硬壳只是一招。辣椒的辣味来自辣椒素，女研究者诺艾尔·马赫尼基在玻利维亚发现，潮湿多虫的地方辣椒全是辣的，越干的地方越不辣。辣味主要用来抵挡杀死种子的真菌，代价是植物更怕旱。鸟尝不出辣，正好替它运种子。</p>
+<p>哥伦布本想找亚洲的胡椒，带回的辣椒后来传遍世界。香料曾经贵到左右贸易和航海，它们的滋味多半是植物对付敌人练出来的。</p>
+<p>那时香料的利润高得惊人。荷兰东印度公司头50年里毛利率从没低于300%。1674年，荷兰人把曼哈顿让给英国，换到一座出产肉豆蔻的小岛。等到人们学会把这些植物移栽到别处，价格一落，争夺才平息。</p>
+<p>咖啡因也是防虫药，还会妨碍细胞分裂，所以咖啡豆发芽时要先把根和芽顶到豆子外面去。它渗进土里，能压住别的幼苗。花蜜里那一点点咖啡因，则让蜜蜂记住这朵花，回访的概率高到三倍。</p>
+<p>1723年，一位法国海军军官在横渡大西洋时断了风，船上限量供水，他把自己那份分给一株咖啡树苗。树活了下来，马提尼克岛后来长出近两千万棵。对人来说，咖啡因挡住了大脑里催人犯困的物质。欧洲人从早晨喝啤酒汤改喝咖啡，咖啡馆成了谈生意、办社团、议论政治的地方。作者认为这股清醒劲儿同启蒙运动、工业时代和今天的科技业都有关系。</p>
+<p>再往上是要命的毒。1978年，流亡伦敦的保加利亚作家马可夫在滑铁卢桥附近被人用伞形武器射入一颗极小的弹丸，不久便死在医院。调查者起初连弹丸都当成X光片上的污点。毒物是蓖麻籽里的蓖麻毒蛋白。同样来自种子的许多毒素，剂量拿准了就是药。</p>
+<p>香豆树种子含的香豆素，后来变化出常用的抗血栓药和灭鼠药。作者的论文导师史蒂夫同他一起研究香豆树，癌症复发，在他答辩前几周去世。这类药正是癌症治疗中常要用到的。</p>
+<h3 class="marker">搭蝙蝠、搭洋流、搭风</h3>
+<p>作者和助手在一片棕榈叶下捡到三十几粒香豆种子，半英里内没有母树。这是大果蝠干的。它只啃壳外那层薄果肉，为了躲猛禽和蛇，总把果子带到别处吃。将近两千次抬头核对后，作者确信蝙蝠能把零散树木连成一片，香豆树在破碎的雨林里还有希望。</p>
+<p>果肉本来就是植物付给搬运者的报酬。一头棕熊几小时能吞下上万个蓝莓，一天替它们撒出几十万粒种子。人类把苹果带到南极以外的各大洲种植，干的是同一件事。</p>
+<p>风和水送得更远。达尔文在加拉帕戈斯群岛采到一种棉花，后人查明它的祖先从九百多公里外的南美漂来。棉籽的长毛裹住气泡，能漂两个半月以上。</p>
+<p>正是这身毛改写了近代史。印度棉布风靡欧洲，英国人发明纺纱机器仿造，工厂时代由此开始。惠特尼的轧棉机让美国南方的棉花出口猛增，奴隶贸易跟着复苏，分歧一路积到南北战争。</p>
+<p>作者和儿子用梯子和卷尺做过比较，蒲公英飘出约9米，杨絮飘出约35米。种子的翅膀还启发过飞机。爪哇黄瓜的种子薄如纸，下降极慢，奥地利人埃特里希照它造出单翼机，书中说隐形轰炸机的飞翼外形也由此一脉传下。</p>
+<h3 class="marker">胜利并不保证永远</h3>
+<p>结语里，作者说到妻子的祖父种下过北美第一个四倍体西瓜，由它能杂交出无子西瓜。无子意味着农民每年要重新买种，这引向转基因和专利的争论。作者没有裁断，只说种子值得大家争论。</p>
+<p>他还提醒，兰花是种类极多的一个家族，种子却小得像灰尘，没有午餐，也几乎没有防御。种子今天占上风，以后未必。全书收在春天的一小块地上，父子俩撒下从亡母花园收来的花籽，孩子又添了四粒爆米花玉米。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">种子的每样本事都是植物为后代备下的，人类的文明有很大一部分建在借用它们之上。</p>
+<h3 class="marker">一个问题分成两半</h3>
+<p>汉森问的是种子为何成功，以及它为何对人要紧。两半的答案是同一套东西。一粒种子要活下来，得有吃的，有好基因，能等，能自保，能离家。人看中的恰好也是这些。</p>
+<p>面粉是草给幼苗的口粮，咖啡因是防虫药，辣味用来抗真菌，棉绒是飞行器具。作者一再把读者从用途拉回原意，让人看到手里的日用品原先是干什么的。餐桌上一件平常东西，背后常有几百万年的攻防。</p>
+<p>借用常常要绕过植物的本意。可可脂原是树苗在暗处慢慢用的口粮，到了人嘴里成了入口即化的巧克力。蓖麻毒蛋白在发芽时会拆开，给幼苗当养料，进到动物身上才显出杀伤力。香豆素让调香师喜欢，后来却成了药和鼠药。植物没有打算给人什么，人是在读懂它的安排之后才用上的。</p>
+<h3 class="marker">办法很多，没有标准答案</h3>
+<p>作者起初以为，自然选择早该挑出储存能量的最好办法，差的都淘汰了。比利告诉他并非如此，淀粉、油、蛋白质在植物界像是随手分派的，例外层出不穷。作者于是承认自己想错了。进化只要求行得通，给它时间，它给出的是许多种解法。</p>
+<p>每一种解法都有账要付。草靠数量，单独一株幼苗几乎经不起一个夏天。辣椒多造辣椒素，就要少结些种子，旱地上划不来。结果实很费肥料和水分，所以甜美的季节总是短的。种子没有哪项本事是白得的，植物只在划算的地方下本钱。</p>
+<p>这一点贯穿全书。被子植物靠花和果繁盛，松杉仍覆盖着广大林地。硬壳是一种防法，辣味是一种，剧毒又是一种。连比利也说，蓖麻毒蛋白强到那个地步，可能只是储存蛋白碰巧带毒。遇到解释不了的地方，书就照实说不知道。</p>
+<p>书名里的胜利也要这样理解。它指眼下分布最广、种类极盛，并不表示种子站在进化阶梯的顶端。结语拿兰花作反例，意思很清楚，复杂只是一种走法。</p>
+<h3 class="marker">谁也不是单独在变</h3>
+<p>读过几章会发现，种子的故事总要牵出另一个角色。作者说啮齿动物和种子的关系像一支<span class="anchor">方块舞</span>，舞伴不断交换，旁人也在踩脚。香豆树的硬壳要靠松鼠和刺豚鼠来搬才有用，周围的蛇和猫头鹰又决定了它们搬多远。</p>
+<p>辣椒也一样。真菌、昆虫、鸟、降雨一起决定它辣不辣，换个地方，同一套化学防御就从好处变成负担。香豆树离开了大型啮齿动物，幼苗全挤在母树脚下。一样适应是好是坏，要看舞在哪里跳。</p>
+<p>人也在场子里。有学者推测，咬坚果的习惯影响过古人类的面部骨骼。理查德·兰厄姆认为用火烹煮让祖先从食物里得到更多能量，草籽这类东西才大有可为。往后，人挑大粒的种子播下去，作物被人改变，人的生活也被作物牵着走。</p>
+<p>这种彼此改变在农业里看得最清楚。阿布胡赖拉的居民原先吃上百种种子，种地以后只守着几样，村子长成几千人的城镇。收成差的时候，政权就跟着虚弱。作者说得很干脆，“没有一个帝国会因为缺少羚羊而衰落。”人把命运押在了几种草的种子上。</p>
+<p>到了现代，这支舞还在跳。小麦决定大坝修不修、拆不拆，咖啡填进办公室的长日子，压裂井让沙漠里的瓜尔豆突然值钱。说人类驯服了种子，只说对了一半。</p>
+<h3 class="marker">靠得太近反而看不见</h3>
+<p>这也解释了书为什么从一个孩子写起。书里好几次回到同一种情形。人天天吃、天天穿，很少想到那是种子。作者自己研究香豆树多年，写完论文才发现并不明白种子怎样工作。专家对休眠为何能持续、种子怎样读懂天气，答案同样有限。</p>
+<p>所以这本书的态度带着惊奇。诺亚见到种子就喊大人看，作者把这个动作当成写作的起点。他想让读者对早餐、对衣服、对路边的草重新多看一眼。</p>
+<p>惊奇之外还有一层担心。农作物品种越种越少，气候在变，种子库是补救。克里斯蒂娜·沃尔特斯说它是“一种赢得时间的方式”。争取来的时间要靠田地和野外栖息地的保护来兑现，靠一代代人把种子种下去。这是书里较为明确的主张。</p>
+<p>担心的根子在人自己身上。过去品种保存在农民地里，一季一季种下去，自然不会丢。大规模种植只认少数高产品种以后，多样性才需要锁进库房。作者点破这层讽刺，克里斯蒂娜也同意最好的保护是留在田里和野外，只是眼下常常做不到。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处场面各写了种子的一个侧面，数量、飞行和生死。</p>
+<h3 class="marker">柴堆上长出的草地</h3>
+<p>作者家靠烧柴取暖。他讨来一堆别人院里清出的原木，发现它们绿了，裂缝里全是刚发芽的草。他没有烧，留着看结果。半年后盛夏再去，</p>
+<p>“几乎每一棵小草都在炎热的环境下枯萎了，在根系还没来得及向下生长并接触到稳定的水源时，它们就耗尽了那一丁点儿午餐。”</p>
+<p>接着他在靠底部的一根开裂木头上找到一丛活着的绒毛草，根穿过裂缝扎进了土里。</p>
+<p>写法也很朴素。他交代自己为什么盯上木柴，抱怨老房子漏风，说到处向人讨木料，读者跟着他搬搬劈劈，草是顺带看见的。等半年后的结果摆出来，开头那些家常话全成了实验记录。一个生物学家休假时也闲不住，观察就从过日子里长出来。</p>
+<p>他顺手数过车道边一株看着最瘦弱的本特草，有965粒种子，而一棵长势很好的牛油果树一年大约结150颗。这一段妙在先让人以为那片绿意是生机，半年后才看清账面。一堆幼苗几乎全军覆没，换来一丛活口，而这一丛又能结几百粒种子。草的办法就是以量取胜。讲道理只需一句话，作者让读者自己等了六个月。</p>
+<p>它也回答了全书的问题。种子的成功从不靠每一粒都活。牛油果给孩子厚实的午餐，草给很少的午餐和很多的兄弟姐妹，两条路都走得通。</p>
+<h3 class="marker">看着一粒种子飞走</h3>
+<p>爪哇黄瓜种子有手掌大，薄得像树叶。作者想让它和棉籽、蒲公英比飞行距离，爬上梯子放，还没上学的诺亚拿着小旗子插落点。它一次次栽进草里，儿子直说不好。最后一次，一阵风把它托了起来。</p>
+<p>种子越过果园栅栏，一只燕子飞来绕着它看了两圈，它接着升过林梢，撞上更快的气流。父亲冲儿子喊，再也看不到它了。</p>
+<p>“我们看着那粒种子飞翔，为看到一个美丽的物体做着它该做的事情而感到喜悦。我们站在那里，仰望天空，笑个不停，直到它从视野中消失”</p>
+<p>书里刚写完隐形轰炸机和它的杀伤力，作者说飞翼本是为了传播生命。紧接着就是这场游戏。皮尺和旗子都忘了，比赛也不比了，一个科学实验变成父子俩仰头看天。</p>
+<p>“做着它该做的事情”这几个字分量很重。爪哇黄瓜的这片薄翅经过漫长的进化，目的只是离开母株远一点。人可以照它造飞机，可它原来的事情就在眼前发生着。注释里作者又担心起来，怕自己给当地放出了一个外来物种，这份较真也很可爱。</p>
+<p>这场放飞还藏着一个关于知识的小道理。书上写爪哇黄瓜种子是效率极高的翼型，梯子上试出来的却是一次次摔落。只有风对了，本事才显出来。风送的种子多数落在母株附近，离得越远越稀，书里把这种分布叫种子雨。极少数走得极远，而改变海岛面貌的正是那极少数。</p>
+<h3 class="marker">睡着的种子算不算活着</h3>
+<p>卡罗尔·巴斯金认为休眠种子仍在极缓慢地新陈代谢。种子库的克里斯蒂娜看法不同，她认为干透的种子里也许只有化合物在慢慢分解，像药品过期。作者追问没有代谢怎么算活着，她答道，</p>
+<p>“我会用一个问题回答这个问题，”她立即说，“新陈代谢能够定义生命吗？如果种子是活的，但没有发生新陈代谢，那么或许我们需要重新思考，活着的定义是什么，活着意味着什么。”</p>
+<p>两位研究种子几十年的人，在最基本的事上说法不一，作者没有替任何一方裁决。他接着写，要知道一粒种子是否还活着，唯一的办法是种下去。国家种子库里的种子也一样。</p>
+<p>她是整天同液氮罐、发芽盘打交道的人，回答时却先承认定义可能有问题。书里的专家大多这样，比利说凡事总有例外，卡罗尔说有很多过程还不懂。作者把这些迟疑原样记下来，读者因此知道哪里是已经查清的，哪里还空着。</p>
+<p>这一笔把科学问题落回一个园丁的动作。马萨达那粒两千年的海枣，在被种下之前谁也说不准它的死活，种它的专家原以为它早死透了。种子的可贵有一半在这份说不准里。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一本会让人重新看待早餐的好书，读到历史推论时宜放慢一些。</p>
+<h3 class="marker">好在哪里</h3>
+<p>我最信服的是作者亲手做过、亲眼看过的部分。香豆树和果蝠那条线有多年野外调查和基因比对撑着，辣椒与真菌那一章有一步步的实验。种豌豆、解棉铃、敲种壳这些家里的小试验，让抽象道理有了手感。一粒干豌豆大小的棉籽裹着两万多根纤维，这种事看过一遍就忘不掉。</p>
+<p>结构也清楚。五种本事各管一段，读到哪里都知道自己在回答什么。作者把请教过的人写得有声有色，读者能看出一个结论是谁得出的、还有谁不同意。迪米凯莱的高地假说、兰厄姆的烹饪假说、斯特雷特的硬食物假说，书里都交代了争议。</p>
+<h3 class="marker">哪里要留神</h3>
+<p>讲到人类历史时，步子有时迈得大。从谷物到帝国兴衰，从咖啡到启蒙与工业，每条线都说得通，篇幅却容不下别的原因。作者自己也提醒过，阿拉伯之春起因不止一个，说咖啡造成了革命就言过其实。读这些段落，把种子当作原因之一较稳妥。那些写得最热闹的段落，如马可夫遇刺和香料航海，读来痛快，离种子本身的道理反而远一些。</p>
+<p>转基因是另一处缺口。作者开头就声明只做简要介绍，结语点出争议便停住。想弄清它的风险和收益，得另找书。各章篇幅也不均，种子结合那部分化石和遗传史较密，初读可能慢下来。</p>
+<p>中译本读来顺畅，个别换算有误，例如注释里把一种3英尺长的蚯蚓折成约7.6厘米。要引用书里的数字，最好核对一下。章后注释有不少正文装不下的趣事，作者本人建议别跳过。</p>
+<h3 class="marker">怎么读</h3>
+<p>时间少就读引言、第一章、第八章、第九章和第十三章，营养、防御、传播都能尝到。喜欢历史的加读第二章和第十章，关心粮食安全的读第七章。想要系统植物学知识的读者，这本书只能当入门。</p>
+<p>读完不妨做一件书里做过的小事。挑几粒豆子或果核泡在水里，记下哪天重了、哪天裂开。作者等了29天才看到牛油果的动静，那种等待本身就能让人明白他在惊叹什么。</p>
+<p class="closing-quote">一顿寻常早饭里，往往装着许多植物留给孩子的口粮。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本解读依据索尔·汉森《种子的胜利》中文版（杨婷婷译，中信出版社2017年1月第1版电子书），读了前言、引言、全部十三章及章后注释、结语；附录、词汇表和参考文献只作查看。引号内文字照录中文版。</p><p>2. 书中的数据、研究进展和“目前”“如今”一类说法反映作者写作时的情况，之后可能已有变化。列宁格勒在中文版中写作圣彼得堡。</p><p>3. 历史推论和尚有争议的科学假说按作者的叙述转述，未另行查证。第四部分的评价是解读者的看法。中文版个别单位换算有误，书中数字如需引用宜核对原版。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《种子的胜利》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E7%A7%8D%E5%AD%90%E7%9A%84%E8%83%9C%E5%88%A9#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
