@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>乌合之众 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E4%B9%8C%E5%90%88%E4%B9%8B%E4%BC%97#catalogue" title="把《乌合之众》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">乌合之众</div><p class="cover-sub">人一旦结成群体，会变成什么样</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[法]古斯塔夫·勒庞</p><p><strong>译本</strong>董强 译（作家榜经典文库）</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">勒庞要回答三件事，人进了群体会变成什么样，群体的信念从哪里来，陪审团、选民、议会这些具体的群体又怎样做决定。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　人在群体里会丢掉一部分自己，智力下降，情绪放大，容易受暗示。能带动群体的是画面、词语和有威望的人，道理很少管用。群体可以残暴，也可以英勇。勒庞认为现代正是群体掌权的时代，而决定一个民族长远走向的，是世代积累下来的性格。</p></div>
+<div class="primer"><p><strong>读法</strong>　想知道群体心理是怎么回事，先读第一篇四章，再读第二篇第三章讲领袖和威望的部分。书名是中文译名，译者序里说原题直接就是《群体心理学》。</p></div>
+<table class="cast"><tr><th>书里的词</th><th>白话意思</th></tr><tr><td>心理群体</td><td>情感和想法朝着同一方向的一群人，人数可多可少，不一定聚在一处</td></tr><tr><td>暗示</td><td>一个念头不经检验就进入脑子，还推着人去行动</td></tr><tr><td>威望</td><td>让人来不及评判就先服了的迷惑力</td></tr><tr><td>种族</td><td>书中大致指长期历史里形成、靠遗传延续性格的一个民族</td></tr></table>
+<h3 class="marker">群体时代来了</h3>
+<p>引言开门见山。勒庞认为，文明的大变动表面上看是入侵和改朝换代，底下其实是人的观念和信仰变了。他所处的十九世纪末正是这样的关口，旧的宗教、政治和社会信仰在瓦解，科学和工业又造出了全新的生活条件。</p>
+<p>旧东西倒下以后，站起来的力量是群体。不到一百年前，国家大事还由君主之间的对抗决定，如今群体的声音占了主位。工人组成工会和联合会，规定工时和工资，向议会派代表。勒庞预言“群权神授”会取代君权神授。</p>
+<p>他对此很悲观。在他看来，文明向来由少数知识精英创造，“群体的力量，只是摧毁。”可它的到来又挡不住，政治家想不被它吞掉，就得懂它。他举了收税的例子，藏在日用品价格里的间接税数目再大，人们也能忍受。改成按收入一次收取，哪怕只有前者的十分之一，也会引来抗议。</p>
+<h3 class="marker">一群人怎样变成另一种东西</h3>
+<p>勒庞先划清界线。广场上偶然聚着的上千人，并不算他说的群体。受到某种刺激，情感和想法转向同一处，有意识的个性退下去，这时群体才算形成。十来个人可以构成，分散在全国的人遇上大事也可以构成。</p>
+<p>形成以后，它像化学反应生成的新物质，带着成员各自身上没有的特点。个人之间的差别主要在智力和教养上，本能和情感却相差无几。一个大数学家和他的鞋匠，性格与信仰可能很接近。结成群体后，拿得出来的正是这点共同的东西，于是他下结论说，在群体里<span class="anchor">异质性淹没在同质性之中</span>，加在一起的是平庸，智力并不会累加。</p>
+<p>变化有三个原因。人多让人觉得力量无穷，匿名又让责任感消失。情绪和行为会互相传染。最要紧的是暗示，勒庞把群体中的人比作被催眠者，意志停了工，别人给什么念头就照着做。他说“群体中的个体是沙子中的一粒，可以被风随意吹起。”</p>
+<p>所以陪审团会作出每个陪审员单独时反对的判决，平日温和的国民公会议员会把无辜者送上断头台。反过来，吝啬鬼也可能变得慷慨，懦夫变成英雄。1789年8月4日晚上，贵族们在热情中表决放弃特权，让他们一个个单独表态，决定一定通不过。</p>
+<h3 class="marker">冲动、轻信、走极端，也能高尚</h3>
+<p>群体几乎只受无意识引导，刺激一换，情绪跟着换，能在瞬间从血腥残忍跳到慷慨英勇。它用画面思考，一个画面引出另一个画面，彼此可以毫无逻辑。据说十字军战士都看见圣乔治出现在耶路撒冷的城墙上，勒庞认为起初只有一个人看见，其余人是被传染的。</p>
+<p>学者聚在一起，遇上专业以外的事也一样。心理学家达维请包括华莱士在内的一批杰出人士观察几种神异现象，还让他们检查道具。这些人写报告证明只有超自然力量才能办到，达维随后公布，用的是最普通的骗术。</p>
+<p>军人也会集体看走眼。巡航舰美雉号出海寻找一条失散的小船，瞭望的水手喊远处有船遇难，全舰官兵都看见一只载满人的筏子，还看见有人伸手、听见呼喊。救援小艇靠近后，水面上只有几根带叶子的树枝。勒庞因此怀疑历史记载，连滑铁卢这样的大战，他也认为许多公认的细节靠不住。</p>
+<p>群体的情感既简单又夸张。一点反感在个人身上翻不起浪，进了群体就成了强烈的恨。它容不得讨论，对强大的权威却很顺从。勒庞还认为它骨子里保守，口号和制度名称可以闹着换，过一阵又回到老样子。</p>
+<p>道德上他给出了另一面。九月大屠杀的凶手自动把受害者的钱包首饰交到委员会桌上，1848年冲进杜伊勒里宫的穷人没有拿走珍宝。为信仰和祖国送命的事，个人很少做得出来，群体常做。</p>
+<h3 class="marker">画面、推理和信仰</h3>
+<p>观念要被群体接受，先得变得极简单，变成画面，再沉进无意识成为情感。群体的推理只抓表面相似，工人受了老板剥削，就认定天下老板都在剥削。它能被打动的是鲜明的画面，统计数字进不了它的脑子。拿破仑对法官们说，自己在埃及靠扮作穆斯林站稳脚跟，在意大利靠拥护教皇赢得教士。</p>
+<p>他把观念分成两种。根本的理念像缓缓流动的大河，以前的宗教、当时的民主和社会理念都是；一时的迷恋像水面的浪花，看着热闹，分量很轻。观念高不高明并不重要，他认为中世纪基督教和十八世纪民主思想从哲学上看都有大错，作用却极其巨大。</p>
+<p>看戏是他常用的例子。剧场里几百人同时哭笑，演反派的演员散场时要有人保护，免得观众为一桩虚构的罪行动手。勒庞还说，观念进群体很慢，出来同样慢，所以群众往往比学者落后好几代，政治家明知某些原则有错，也得照着办。</p>
+<p>群体的信念最后总带上宗教的样子，崇拜一个高高在上的对象，盲目服从，不许讨论，急于传教，把不信的人当敌人。对象可以是神，也可以是英雄或政治主张。勒庞说拿破仑当了十五年的神，还说大革命的恐怖、圣巴特罗缪之夜的屠杀都出自群体的宗教情感，一个国王或几个领袖造不出来。</p>
+<h3 class="marker">信仰从哪里长出来</h3>
+<p>第二篇把成因分成远近两层。远的像翻土备耕，有种族、传统、时间、制度和教育。种族排第一。传统要靠时间慢慢改，大革命赶走教士、摧毁教堂，没过几年宗教崇拜又恢复了。勒庞认为一个民族既离不开传统，也得一点点改掉过时的传统。</p>
+<p>制度在他眼里是结果。英国是君主立宪，他却认为那是世界上最民主的国家，南美一些国家有共和国的宪法，照样陷在独裁里。教育一章火气最大，他批评法国式教育只让人背书，造出大批看不起原来出身、又找不到公职的不满者。他大段引用历史学家丹纳，主张像英美那样在车间、医院和工地里学本事。</p>
+<p>时间在这几项里分量很重。信仰靠它积累力量，也靠它耗尽力量，一个时代的主张早在很久以前就埋下了根。对于当时让人不安的群众要求，勒庞也指望时间慢慢把平衡找回来。</p>
+<p>近的成因是点火的东西。词语和口号排在首位，民主、自由、平等这些词含义模糊，力量反而大。精明的政府会给招人恨的旧事物换名字，地租改叫土地税。其次是幻想，他断言“群体从未渴望真理。”经验能打破幻想，代价极高。理性排在最后，几乎没有作用。</p>
+<p>同一个词换个地方，意思可以相反。勒庞说民主在拉丁民族那里指国家引导一切，在英美人那里指个人放手发展、国家尽量退开。至于经验，一代人吃的亏下一代未必记得，法国为证明不能单凭理性重建社会，付出了二十年屠杀和几百万条人命。</p>
+<p>勒庞对理性讲得很短，也很干脆。演说家若想靠三段论说服人群，群体不但跟不上，根本就不听。要影响他们，得先看清眼下是什么情绪在推着走，装作同意，再用简单的联想一点点拨过去，边说边看反应。事先写好的严密讲稿因此派不上用场。</p>
+<h3 class="marker">领袖和威望</h3>
+<p>勒庞说<span class="anchor">群体是不能没有主人的羊群</span>。领袖多半是行动家，先被一个念头迷住，再去传给别人。他们靠三样手段，一口咬定，反复地说，让它传染开。广告说某牌巧克力最好，读到一百次，人就忘了是谁说的，只当是事实。念头常常先在下层传开，再爬上上层，连利益受损的人也会信。</p>
+<p>群体一没了领头的人就散。他举巴黎公车职员罢工的例子，只抓了两个带头者，罢工就停了。模仿是传染的另一面，衣着、文风、看法都在互相抄，走得太超前的人反而没人跟得上。</p>
+<p>比手段更深的是威望。一种来自头衔、财富和制服，一种是个人身上的魔力。奥日罗等将领本想给新来的小个子司令一点颜色看，见面后却一句话也说不出。威望靠成功撑着，失败一来就垮。开通苏伊士运河的雷赛布在巴拿马失手，上了法庭，死后灵车经过时人群很冷漠。</p>
+<p>领袖本身也分两种。一种胆子大、精力足，能在危急时带人冲锋，刺激一过就软下来，拿破仑手下的内伊和穆拉属于这类。另一种意志能长久撑住，少得多，影响也大得多，他举的是圣保罗、穆罕默德、哥伦布和开运河的雷赛布。</p>
+<h3 class="marker">信念也分深浅</h3>
+<p>第二篇末章把信仰和意见分两层。深层是能支撑一种文明几百年的大信仰，很难立起来，立住了极难拔掉，一旦开始被人讨论就走向衰亡。浅层是流行的看法和风潮，像盖在岩石上的沙。1790到1820年间，法国群体先拥护君主立宪，转向革命，又拥戴皇帝，最后回到君主立宪。</p>
+<p>勒庞认为当时浮动的意见空前地多，一是老信仰管不住了，二是群体力量大了，三是报纸每天端出互相打架的说法。政府和报纸从引导舆论变成追随舆论，人们对跟自己利益无关的事越来越冷淡。</p>
+<h3 class="marker">陪审团、选民和议会</h3>
+<p>第三篇先分类。街头人群和陪审团、议会成员混杂，叫异质群体；派别、军人教士这样的等级集团和阶级，叫同质群体，本书只细讲前一类。所谓犯罪群体，他举攻陷巴士底狱后的场面，一个厨师在众人鼓动下割了监狱长德洛奈的头颈，还以为自己立了功。九月屠杀的人也是这样。</p>
+<p>分类里还有一条根本法则。一群英国人和一群混杂着俄国人、法国人、西班牙人的人，表现很不一样，法国人群看重平等，英国人群看重自由。民族性格越强，群体的毛病就越受约束。至于犯罪群体，他认为叫法并不准确，这些人是受了暗示，心里以为在尽职。</p>
+<p>九月大屠杀是他讲得最细的例子。约三百名以店主和手工匠人为主的参与者自设法庭，贵族和教士不经审问就处死。杀完了所谓国家公敌，又有人提议把监狱里的老乞丐和少年犯一起解决，死者里有五十多个十二到十七岁的孩子。</p>
+<p>陪审团无论由学者还是小商贩组成，判决都差不多，受情感和威望左右。他举律师和法官的回忆说，陪审员见到哺乳的女子就心软，对危及自身利益的罪行毫不留情，对被抛弃女子的报复却很宽容。勒庞仍主张保留陪审团，因为法官冷硬又少受约束，普通人反而懂得体恤。选民吃威望、许诺和对对手的诋毁，会场上常常骂成一团。他仍不赞成废除普选，认为限定只让有学问的人投票，结果不会更好。</p>
+<p>议会在地方利益上寸步不让，在一般问题上摇摆不定，由少数有威望的领袖牵着走。它的两个危险是为讨好选民花钱无度，以及法律越立越多、自由越来越少。即便如此，他仍认为议会是当时找到的最好的治理办法。</p>
+<p>议会里偶尔也有清醒的时候。成员多数时间还是各自独立的人，专家在书房里拟好的技术性法律往往质量很高，一堆临场加上的修正案才把它们改坏。到了情绪沸腾的时刻，议员又和街上的人群没什么两样，会投票赞成明明危害自己的措施。</p>
+<p>全书末尾把视野拉长。一群来历不同的人靠共同理想熔成民族，走出野蛮，建起文明。理想一旦褪色，人们又散成只顾自己的个人，变回开头那种群体。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">全书追问的是，理性既然管不住成群的人，那么真正管住他们的是什么。</p>
+<h3 class="marker">一个让人不舒服的起点</h3>
+<p>十八世纪以来的一种信念是，人讲道理，社会可以照着道理重新设计。勒庞从头到尾在拆这个信念。他的问法很实际，先不管人应当怎样决定，只看一群人实际上怎样决定。序言里他说自己要用观察的办法，把舆论、理论和教条放到一边。</p>
+<p>观察的结果是，理性在人身上只占很小一块。我们有意识的行为底下，垫着遗传来的无意识。一个人独处时，还能用那一小块理性管住冲动。进了群体，这层约束松开，底下的东西浮上来。群体的种种毛病和美德，都从这里生出。</p>
+<p>所以他不把群体单单看成坏人堆。犯罪是它，舍身也是它，差别在给了什么暗示。他批评只研究犯罪群体的学者，说群体的道德可以比个人低很多，也可以高很多。低下的是判断力，情感和行动的幅度却可能很大。</p>
+<h3 class="marker">大革命反复出现</h3>
+<p>法国大革命是勒庞一再回去查看的现场。讲性格转变，他用它说明和气的公证人也能在风暴里变得激烈。讲观念，他说哲学家的主张花了很久才进入人心，一旦进去便让整个欧洲流血二十年。讲信仰，他把恐怖时期的雅各宾党人和宗教裁判所的信徒放在一起。</p>
+<p>到了议会一篇，这场革命又回来了。国民公会的议员投票赞成自己厌恶的法令，把丹东送上断头台，明知明天可能轮到自己。同一件事从个人、观念、信仰、制度几个角度被反复解释，勒庞要说的是，理性的口号可以由很不理性的力量推着走。</p>
+<p>他因此批评历史学家丹纳只看见血腥和疯狂，像博物学家记录标本，却没有进到群体的心理里去。在勒庞看来，那些暴行背后是一种新宗教，信的人确信自己全对。确信到这个程度，铲除异己就显得理所当然。</p>
+<h3 class="marker">打动人的是什么</h3>
+<p>接下来的问题是，道理进不去，什么进得去。答案贯穿第二篇，是画面、词语、断言、重复和威望。它们有一个共同点，都绕过了检验。画面让人觉得亲眼看见，词语模糊得人人能装进自己的盼望，重复让人忘了出处，威望让人不敢发问。</p>
+<p>这条线索一直延伸到第三篇。律师对付陪审团，要盯住两三个有影响力的人，先让他们高兴。候选人对付选民，要许诺、要咬定对手是混蛋。议员演说成不成，几乎只看威望。场合从刑事法庭换到议会大厅，起作用的东西没有换。</p>
+<p>这层道理在讲威望时说得最透。读者都知道荷马史诗里有让人发闷的地方，可没人敢说。万神庙已是废墟，人们看它时却总带着成串的历史记忆。勒庞的意思是，人们自以为在评判，其实常常在重复学校里听来的话。迷信威望的不只是街上的人群。</p>
+<p>勒庞并不认为这只是愚昧者的事。学生开会照样打断和咒骂，院士在普遍问题上的集体意见，他说未必胜过挑水工。受过教育、身份体面，并不能让人在群体里免疫。这也是全书最刺人的地方，读者没法站在群体外面看热闹。</p>
+<h3 class="marker">非理性也造出了文明</h3>
+<p>如果书只说到这里，结论该是消灭幻想、启蒙大众。勒庞偏偏走向另一边。他认为人类靠幻想走出野蛮，神庙、艺术和伟大的国家都由幻想推动。荣誉、忍让、信仰和对祖国的爱，多半不是推理推出来的。</p>
+<p>群体的不宽容也是如此。从哲学上看值得批判，放在一个民族的生活里，守住共同信仰却是它的一种美德。他举的理由是，罗马靠对罗马的崇拜成为世界的主人，这个信念一消失，罗马也就亡了。普遍信仰能给思想指方向，给人义务感。</p>
+<p>他对社会主义的分析也出自这里。他认为它在当时壮大，是因为别的幻想都成了废墟，只剩它还在向人许诺幸福，科学证据拦不住。但它有个弱处，宗教的幸福许在来世，无人能验证，社会主义许在地上，一旦试行失败，威望就会流失。</p>
+<p>于是他的态度成了两面。他看不起群体的智力，又承认没有群体的热情，历史上几乎没有大事可写。他觉得宗教传说荒诞，又说荒诞从来挡不住一种信仰成功。真假和效力在他这里是两本账。他最关心后一本。</p>
+<h3 class="marker">最后起决定作用的是民族性格</h3>
+<p>画面和领袖能掀起风浪，却不能让河流长久改道。违背一个民族根本信念和性格的意见，闹一阵就过去。法国政党看上去水火不容，他认为理想其实相同，都盼着国家出面。同样叫民主，在拉丁民族那里指国家包揽，在英美那里指个人放手去做。</p>
+<p>这就解释了他为什么既怕群体，又劝人别乱改制度。序言里说得很清楚，“制度与法律产生自灵魂，因此，它们无法改变灵魂。”靠一场革命、一部宪法把社会推倒重来，在他看来正是群体式的幻想。种族性格越强健，群体的特征就越不明显。</p>
+<h3 class="marker">一经讨论就失灵</h3>
+<p>全书还有一处前后呼应很值得留意。讲威望时他说，神灵、英雄和教理要人不加讨论地接受，一旦被讨论，威望就开始流失。讲信仰时他又说，一种大信仰被人掂量价值的那一天，就注定走向消亡。个人的威望和文明的支柱，怕的是同一件事。</p>
+<p>这让他对自由讨论的态度很矛盾。讨论能磨掉谬误的光环，他称这是科学和分析的力量。可意见全被磨掉棱角以后，人们变得冷漠，什么都不信，他又把这看成衰败的迹象。更让他担心的是，冷漠之中若有一种看法重新赢得威望，很快就会专横起来，自由讨论会长期消失。</p>
+<p>这里能读出他的政治立场。他对社会主义、群众掌权和激进改革都很警惕。他写的虽是心理学，指向的是一个保守的劝告，改变要慢，要顺着已有的性格走。这一层他说得相当直白，并非藏在字缝里。</p>
+<h3 class="marker">一种常见的误读</h3>
+<p>这本书常被当成操纵人心的手册来读。里面确实有不少给政治家的建议，他赞拿破仑懂群体，也说不懂群体的人治不了国。可他同时写明，领袖很少能超前于舆论，多半只是顺着群众的错误走。能操纵群体的人，自己也被某种念头或群众的情绪牵着。</p>
+<p>他最后担心的事比谁操纵谁更远。旧理想磨光，新理想还没立住，个人各顾各的利益，什么都不信，又什么都指望国家来管。这时群体重新出现，文明只剩外墙。勒庞把自己的时代放在这条下坡路上，用的是一个医生宣布病情的口气。</p>
+<p>这样看，全书的问题层层往下走。起初问的是一群人为什么变了样，接着问什么力量能推动他们，最后问一个民族靠什么才不至于永远是一群人。勒庞给的答案是传统、共同的理想和缓慢养成的性格。他相信这些东西能约束群体，又看见它们正在他眼前松动。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">这本书的论断很硬，最耐读的却是几个场面。</p>
+<h3 class="marker">认尸的母亲</h3>
+<p>勒庞要证明目击者越多未必越可靠，讲了一件旧事。一个孩子的尸体被另一个孩子认了出来，但认错了。第二天一名看门的女子赶来，尖叫说是自己的儿子。她翻看遗物，看见额头上一道伤疤，于是完全确定。</p>
+<p>书里照录了当时的记述，“这位女子是福尔街上的看门人，名字叫夏汪德莱夫人。她的小叔也被叫来了，他毫不犹豫地说：‘就是他，可怜的小菲利贝尔。’”接着邻居和小学老师也认了。六个星期后身份查清，死者是一个波尔多的孩子。</p>
+<p>这段写得好在不加渲染。认错的恰恰是最不该错的人。一个孩子起头，母亲看到伤疤，其他人跟着母亲，每一步都有看得见的理由。勒庞的解释是，念头一旦形成，人看到的就是心里唤起的形象，眼前的东西反倒看不清了。暗示在这里没有演说家，也没有暴徒，在悲痛的亲人中间就完成了。</p>
+<h3 class="marker">流感和铁塔</h3>
+<p>讲想象力时，勒庞做了一组对比。巴黎一场流感几个星期里死了五千多人，公众没什么震动，因为它只是每周的统计数字。他接着假设，如果同一天在广场上当众死五百人，比如埃菲尔铁塔倒了，冲击会大得多。</p>
+<p>他又添一个例子。一艘邮轮失去消息，大家以为沉了，整整一个星期人心惶惶。官方统计却显示，同一年有一千条海船下落不明，没人放在心上。结论是，“并非事实本身震撼群体的想象力，而是群体如何在脑海里再现这些事实。”</p>
+<p>这一段不用任何术语，把数目和画面摆在一起，读者马上能拿自己核对。书里许多大话今天听来可疑，这一处仍然很准。它也解释了全书为什么反复讲意象，事情要先变成一幅能看见的图，才能推动许多人。</p>
+<p>报纸和屏幕上的事情大多也遵循这条规律，一张照片能引起的反应，一张表格往往引不起。勒庞把它当作统治者的本事来讲，掌握了制造画面的办法，就掌握了群众。读的人也可以反过来用，遇到让自己心跳加快的画面，去找一找背后的总数。</p>
+<h3 class="marker">两个不讲道理的辩护</h3>
+<p>普法战争时巴黎被围，年轻的勒庞亲眼见到一位V元帅被愤怒的人群押到政府门前，罪名是偷画防御地图卖给敌人。政府里一位著名演说家出来应对。勒庞以为他会指出元帅正是参与修筑工事的人，地图在书店就能买到。</p>
+<p>那人说的完全是另一套。他高喊“正义一定会来临！正义会毫不留情！”又说要把罪犯关押起来。人群满意地散了，十五分钟后元帅回到家里。勒庞认为，当场讲逻辑，元帅会被撕碎。</p>
+<p>第二个场面在法庭。律师拉修对着一个顽固的第七号陪审员论证了四十五分钟，毫无进展。他忽然停下，请庭长让人拉上窗帘，说<span class="anchor">第七号陪审员</span>被太阳晒得睁不开眼。那人脸红了，笑了笑，道了谢，后来站到了辩护人一边。</p>
+<p>两件事一大一小，手法相通。先接住对方当下的情绪和感受，理由放在后面，甚至不用理由。勒庞把它们放在脚注和轶事里，比正文的断语更让人信服。</p>
+<p>拉修那一招还有个细节值得琢磨。窗帘的事与案情毫无关系，可它让那位陪审员觉得自己被看见、被照顾了。勒庞在前文说过，能取悦一个人，他就几乎已经被说服，会把取悦者给出的任何理由都当成好理由。一句体贴的话做到了四十五分钟论证做不到的事。</p>
+<h3 class="marker">杀人者的道理</h3>
+<p>九月大屠杀里最让人发冷的是那套推理。杀人者认定监狱里一定藏着敌人，点到一个下毒犯留下的遗孀。勒庞照录了他们的想法，“她一定对自己被关押十分愤怒。只要有机会，她一定会在巴黎纵火。这话她一定说过。她就是说了。除掉她。”</p>
+<p>几句话走得极快。先是一定会恨，接着一定会放火，再接着一定说过，最后干脆当她说过。猜测每往前一步就硬一分，到头来成了罪证。勒庞此前说群体只会把表面相关的东西连起来，这里看得见连接的过程。</p>
+<p>同一批人还保持着某种公正感和清廉。有看守让囚犯二十六个小时没水喝，一名卫兵气得要杀他。犯人被判无罪，在场的人热情拥抱他。受害者的钱和首饰被交到委员会桌上。温情、规矩和屠杀挤在同一批人身上，读者很难再用天生恶人来打发这件事。</p>
+<p>事情过去一个星期，这些人去向当局讨赏，坚决的还要勋章。作者没有多加评语。他要读者看到，暗示最可怕的地方是让人作恶时心里踏实。</p>
+<h3 class="marker">从野蛮到野蛮</h3>
+<p>全书结尾把群体心理放进了几百年的时间里。开头是一群偶然凑在一起的人，血统、语言、信仰各异，只服从一位首领，勇敢又脆弱。时间让他们通婚、共处，再找到一个理想，罗马的崇拜也好，雅典的强大也好，于是有了民族和文明。</p>
+<p>接着时间开始拆它。理想暗淡，宗教和政治的建筑跟着摇晃，人们什么都要别人领着走。勒庞用一句话收住，<span class="anchor">追随一个理想，从野蛮走向文明</span>，一旦理想失去力量，就败落消亡。</p>
+<p>这几页写得像一部缩写的史诗。前面讲的是街头、会场和法庭，到这里忽然看出，他怕的是一个民族整个退回人群状态。文字从列例子转为一路推下去，气势足，证据也最薄。读时可以欣赏它的完整，同时记住这是一个推想。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">观察常常敏锐，证明往往不够，偏见也很显眼，三样要分开看。</p>
+<h3 class="marker">说服我的地方</h3>
+<p>匿名让责任变轻，情绪在人群里传得快，反复出现的说法渐渐被当成事实，一个画面胜过一串数字，这些观察今天仍能在身边对上。他对有学问者的提醒尤其值得听。聪明人聚在一起讨论专业以外的事，并不会自动变得清醒。</p>
+<p>书的结构也帮了论点。第一篇立下心理特征，第二篇找来源和手段，第三篇放到法庭、选举和议会里检验，层次清楚。每提出一条，马上跟一个看得见的场面，初读的人很容易记住。</p>
+<p>他把群体的高尚和残暴放在同一套机制里讲，也比单纯咒骂群众有见识。杀人者事后跑去要奖章那一节很能说明问题，在暗示之下作恶的人，可以真心以为自己在尽义务。法律上的罪和当事人心里的感受，会差得很远。</p>
+<h3 class="marker">我存疑的地方</h3>
+<p>最大的问题是证据。书里多是挑来的轶事和历史掌故，少有反面情形的比较。群体冲动，可以证明它受暗示；群体顽固，又归给种族遗传。怎样的结果都解释得通，也就很难检验。催眠是核心比方，可传染为什么发生，他自己承认还没有得到解释。</p>
+<p>他对自己的方法又很有信心，说是运用完全科学的手段。同一篇序言里他也承认，从观察得出的结论常常还不成熟，看得见的现象背后还有看不清的东西。这份谨慎在序言里很清楚，到了正文那些斩钉截铁的句子里就少见了。</p>
+<p>第二是偏见。他写“群体在哪儿都很女性化”，把群体的毛病同野人、儿童和女人连在一起，对民族性格也按拉丁和盎格鲁-撒克逊排了高下。这些是十九世纪末的成见，不能当作结论接受。他的种族理论撑着全书后半的不少判断，这根柱子今天靠不住。</p>
+<p>书里还有几处前后不太合拢。引言说群体只能摧毁，后面又说它能为理想献身，能推动文明的大事。他说群体极其多变，又说极其保守。勒庞用表层和深层来调和，这个办法有道理，可哪些算表层，往往要等事情过去才知道。</p>
+<p>数字也要留神。他引一位法官的材料，说五十年间每十万人的犯罪数从227变成552，增长133%。按这两个数算，增幅约是143%。即便数字无误，单凭教育普及和犯罪增多同时发生，也推不出前者造成后者。</p>
+<h3 class="marker">今天还能回答什么</h3>
+<p>它能回答为什么有些话没有根据却传得开，为什么会场上讲理的人常常没人听。它回答不了人群在什么条件下能保持清醒。书还绕开了一大块。勒庞自己说只研究成分混杂的群体，派别、军队、阶级这些有长期组织的群体只给了分类，没有展开。而今天许多让人困惑的集体行为，恰恰发生在有组织、有规矩的团体里。书里有一条窄路，他说议会在多数时候成员仍是个人，专家独自拟好的技术性法律能做得很好，可惜只点到为止。怎样设计讨论和表决，让人不被裹走，要到别处去找。</p>
+<p>如果想用上这本书，有一个小办法。下次在群里看到一条让人立刻想转发的消息，先问三件事，原始出处是谁，除了画面还有什么证据，自己是不是只因为看了很多遍才觉得它真。问完再决定发不发。</p>
+<h3 class="marker">怎么读</h3>
+<p>最值得读的是第一篇第一、二章和第二篇第三章，篇幅不大，全书的骨架都在。第二篇第一章的教育部分和第三篇的议会掌故带着很浓的法国时事色彩，可以快读。勒庞的句子喜欢用永远、从不、唯一，读到这些词时放慢一点，想想有没有例外。</p>
+<p>这本书适合想理解舆论和集体情绪的人，也适合愿意边读边反驳的人。想找经过实验检验的心理学知识，它给不了。董强的译本句子清楚，还附了不少人物和历史注释，对不熟悉法国大革命的读者很有帮助。</p>
+<p>书名也要留个心眼。译者序解释说，乌合之众是一个明确带贬义的汉语成语，原书题目里并没有这层意思，沿用它是尊重读者的习惯。带着书名去读，容易以为作者只在骂人群，而书里明明写了群体能达到个人达不到的忠诚和无私。</p>
+<p class="closing-quote">看见别人在群体里糊涂很容易，书里真正难的一课，是承认自己进去以后多半也一样。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本解读依据董强译《乌合之众》（作家榜经典文库电子文本）写成，译者序、两版序言、引言、三篇正文和脚注均已读过。译者称所据为1902年第六版，与1895年初版一致。引号内文字照录该译本。</p><p>2. 犯罪率增幅原文作133%，按所给两数计算约为143%，本文照引原数并指出差异；未核对法文原版，不能确定差错出在哪一环。</p><p>3. 所用文本未见版权页，出版社与书号未能核实。</p><p>4. 第四部分对作者证据、偏见和适用范围的评价，以及种族理论今天不能成立的判断，是书外的看法，不是原书内容。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《乌合之众》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E4%B9%8C%E5%90%88%E4%B9%8B%E4%BC%97#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>

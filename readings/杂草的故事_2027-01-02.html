@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>杂草的故事 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%9D%82%E8%8D%89%E7%9A%84%E6%95%85%E4%BA%8B#catalogue" title="把《杂草的故事》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">杂草的故事</div><p class="cover-sub">那些不请自来的植物，和给它们定罪的人</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[英]理查德·梅比</p><p><strong>译本</strong>陈曦 译 · 译林出版社</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从伊甸园的荆棘到伦敦奥运工地，十二章怎么讲</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">一株植物凭什么被叫作杂草，责任在谁</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">一幅画、一个趴在树林里的诗人、一场花园里的清剿</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">好在哪里，哪些地方要打个问号</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">英国博物学作家理查德·梅比追问一件寻常事，人凭什么把某些植物叫作杂草，这个标签又怎样改变了植物和人自己。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　梅比从自己年轻时在伦敦郊外荒地上的见闻讲起，沿着轰炸废墟、《创世记》、中世纪草药书、帝国植物园、风景画、自家花园一路讲到科幻小说和入侵物种。他发现杂草总是跟着人走，人越是翻土、运货、打仗、除草，它们越兴旺。结论是不妨少一点敌意，多看一眼它们在做什么。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合喜欢植物、历史和随笔的人。第一次读，先读第1、2章建立问题，再跳到第11、12章看结论，中间各章可按兴趣挑着读。</p></div>
+<h3 class="marker">办公室窗外的荒地</h3>
+<p>梅比二十五六岁时在企鹅出版集团的教育部做编辑，办公室在希思罗机场北面。窗外是运河、废车场和垃圾堆，长满从各处来的植物，有日本的虎杖，有来自中国的醉鱼草。他午休时常去那里散步，觉得这些植物能把废墟变得生气勃勃。按多数人的标准，它们却是最糟的那类杂草，有的有毒，有的已被政府列入黑名单。</p>
+<p>杂草最常见的定义是“出现在错误地点的植物”。梅比承认它管用，又指出它太粗。梣树长在温带树林里再合适不过，可一旦妨碍了值钱的树木，护林人就叫它杂树。早期移民把一株苏格兰蓟草当作故乡纪念品四处炫耀，二十多年后它遍布澳大利亚，成了要立法拔除的东西。</p>
+<p>他找到一个更接近生态学的共同点，杂草没有共同的血缘，行为却相似，“哪里有人类，它们就在哪里欣欣向荣”。它们也并非只有害处，人类最早的蔬菜、药材和染料里就有它们。严重的情况同样摆在那里，越南雨林被美军喷洒橙剂后长满丝茅，烧了又长。梅比说自己这本书在某种程度上是一种辩解，请人冷静些看待这些植物。</p>
+<p>第1章题目里的贯叶泽兰也有意味。它的英文名可以拆读成到处都有的草，一位美国诗人登山时，正撞见志愿者把它当墨西哥来的入侵物种拔除。</p>
+<h3 class="marker">轰炸废墟和冰川时代</h3>
+<p>1945年5月1日，邱园（英国皇家植物园）园长爱德华·索尔兹伯里站在伦敦一座被炸毁的教堂废墟里演说。轰炸遗址上已经长出一个新的植物世界，他一共记录了126种。千里光、繁缕、荨麻遍地都是，紫色的柳兰几乎铺满所有废墟，伦敦人叫它<span class="anchor">炸弹草</span>。</p>
+<p>有人说杂草完全是人类造出来的，没有农田就活不下去。梅比不同意。考古学家在伦敦地下旧石器时代的土层里，已经发现了匍枝毛茛、繁缕、萹蓄的化石。海岸、火山、泛滥的河滩这些动荡的地方，本来就是它们的老家。人类做的事，是给它们开辟了无数个新的动荡之地。</p>
+<p>第2章题目里的秋侧金盏花走过一个完整的来回。它跟着新石器时代移民的种子进了英国，16世纪被园艺家唤作“红宝石玫瑰”，后来在街头当花束卖，到19世纪末因筛种技术进步基本绝迹，1971年修公路翻动旧农田才又冒出来，如今上了受特别关注的物种名单。</p>
+<p>它们最厉害的本事是等。酸模种子过了60年还能发芽，一座罗马遗址出土的黄木犀草种子有近2000年历史，仍然完好。梅比还讲了一位萨里郡牧师，他在虞美人丛里发现一朵带白边的花，逐年留种，培育出著名的<span class="anchor">雪利虞美人</span>。由此可见杂草种子里藏着多少变化，人每筛掉一批，都可能替漏网的那批腾出地方。</p>
+<h3 class="marker">从伊甸园到丢勒</h3>
+<p>《创世记》里，亚当被逐出园子，大地从此长出“荆棘和蒺藜”。梅比认为这段话给了杂草一个道德上的罪名。故事很可能取材于美索不达米亚，那里的人刚从采集转向农耕，劳作辛苦，杂草又越除越多。野燕麦甚至能随作物改变自己，混进冬大麦就长成丛状，混进春大麦就蹿得又高又直。</p>
+<p>吃与用的历史也在这里展开。丹麦沼泽里发现的两千年前的托兰人，最后一餐里有大量萹蓄种子，可能是祭典食物。到了中世纪，杂草有了成串的魔鬼绰号，仲夏节的篝火里又要烧它们祈福。车前草被称作<span class="anchor">百草之母</span>，人们看它越踩越旺，便拿来治压伤。同一株植物，在田里是祸害，在病房里是良药。</p>
+<p>草木之间还有看不见的较量。菟丝子几乎没有根，要缠住别的植物吸养分。现代实验发现，它能靠气味找寄主，研究者把番茄的气味物质涂在橡皮上，它就朝橡皮伸过去。</p>
+<p>1503年，德国画家丢勒画了《大片草地》，主角是车前草、早熟禾和蒲公英。此前的草药书插图大多从旧本子上一遍遍照抄，花是硬杆顶着一团，根像随便改过的胡萝卜。丢勒把杂草当作值得细看的生命。梅比认为它是欧洲第一幅真正的博物学植物画。</p>
+<h3 class="marker">草药书和一朵三色堇</h3>
+<p>观察植物的兴趣起来后，又出现了“药效形象说”，认为上帝把用途写在植物外形上，核桃像脑子，就能治头病。17世纪的草药书作者里，卡尔佩珀最出格。他把植物分给各个星宿掌管，却坚持穷人也该懂药。他把医学院垄断的《药典》译成英文，又出版只卖3便士、专用本土植物的《英国医生》。</p>
+<p>三色堇是一种农田杂草，花像一张小脸，英国俗名里有一个叫“徒劳的爱”。莎士比亚在《仲夏夜之梦》里让精灵把它的汁液挤在熟睡者眼皮上，恋人们由此乱了套。两百年后，做过除草工的诗人约翰·克莱尔写杂草，写的是植物本身和它们的邻居关系，很少拿它们当象征。</p>
+<p>同一时期的农业记录给出另一种眼光。1748年，一个芬兰年轻人到英国乡间考察，发现上好的饲草里多半是阔叶植物，草类只占少数。当地人还把荆豆和蕨菜当燃料。梅比家附近的公地直到20世纪20年代还给它们设休养季，8月31日半夜钟声一响，大家冲出去收割。杂草在那里是公共财产。</p>
+<h3 class="marker">跟着帝国和铁路走</h3>
+<p>帝国扩张时，植物园是调运植物的中心，邱园就把提炼奎宁的金鸡纳树传往各地。植物跟着货物乱跑。西西里火山上的牛津千里光进了牛津植物园，翻墙出去，沿铁路碎石一路扩散。有位植物学家和它的种子同坐一节车厢，走了20英里。丹麦岩荠原本只长在海边，靠着公路上冬天撒的盐一路进了内陆。邱园逃出的秘鲁小草牛膝菊，英文俗名意为英勇的士兵，在马拉维的名字意思是“我丈夫在睡觉”。</p>
+<p>欧洲人到美洲时，衣袖、谷种和牲畜蹄子里带着杂草。车前草紧跟白人脚步，美洲土著叫它“英国人的脚”。欧洲草类早已适应大群牲畜啃食，本地草类招架不住。这场交换很不对等，到20世纪末，北美危害最大的500种农业杂草里有258种来自旧大陆，美洲植物到了英国却很少成为农田祸患。</p>
+<h3 class="marker">画框、花园和路边草地</h3>
+<p>牛蒡叶子宽大凌乱，从17世纪起常出现在风景画的角落，画家斯塔布斯甚至画出了它枯黄生锈的样子。它的刺果后来启发瑞士人德梅斯特拉尔发明了尼龙搭扣。评论家拉斯金却认为牛蒡存在的最大目的就是长叶子装点庭院，美是上帝给人看的。园艺家鲁宾森倡导“野趣园”，推荐虎杖、聚合草等外来植物，其中不少后来翻墙成了野草。</p>
+<p>梅比接着写自己在诺福克的花园。他家路边草地一年只修两次，邻居向区委员会投诉，趁他度假替他割了。他由此谈到美国的草坪约定，水牛城一位学者把前院养成野花草甸，因拒不修剪，被罚超过2.5万美元。作家梭罗在瓦尔登湖边锄豆锄到着魔，第二年索性不种了。</p>
+<p>花园里的杂草让梅比看清，它们跟主人的生活方式有关。碎石地上冒出一株地中海的小花蓝蓟，他猜是去普罗旺斯度假时鞋底带回来的。他对多数杂草手下留情，唯独宽叶羊角芹逼得他的伴侣波莉动了大手术，给它起外号叫<span class="anchor">格雷尔达</span>。</p>
+<h3 class="marker">战场和废墟上的花</h3>
+<p>第一次世界大战中，士兵把野花移栽进壕沟，索姆河战场在几十万人丧命的半年后开满虞美人。加拿大军医麦克雷写下《在佛兰德战场》，虞美人从此成为英国人纪念阵亡者的标志。第二次世界大战换成了柳兰。这种花在19世纪还被描述为稀罕羞怯的林地植物，后来却占遍城市废墟和铁路路堤。</p>
+<p>它为什么性情大变，梅比列出几种解释。有人推测存在两个变种，可结构和DNA检测都没找到差别。另一种看法是它本来适应冰期后开阔混乱的大地，这套本性被人类的砍伐和焚烧重新唤醒。小说家麦考利在空袭中失去住所和全部藏书，后来在废墟间采集杂草，写出《世界是我的荒野》，让荒草替失去的文字说话。</p>
+<h3 class="marker">超级杂草</h3>
+<p>20世纪多了一种杂草焦虑。1951年的科幻小说《三尖树时代》里，会行走、会蜇人的植物趁人类大多失明时捕食人类。梅比指出，它的每样本事几乎都取自真实杂草。现实里有大猪草，汁液见光会灼伤皮肤，孩子拿它的空茎做望远镜而受伤。可它19世纪是被园艺界当珍品分送种子的。</p>
+<p>更大的麻烦在别处。澳大利亚有超过2500种外来杂草，美国南部的葛藤覆盖了200万英亩林地。英国最棘手的是虎杖，截至2010年初每年清除费用超过1.5亿英镑。梅比说虎杖确实要认真对付，同时引用一项研究，按100平方公里的方格统计，虎杖分布达83%，换成4平方公里的细格只剩29%，乡村保护区里更少见。</p>
+<p>他年轻时还参加过垃圾场里的“外来植物搜捕行动”，见过荞麦、西瓜、大麻从废物里冒出来。其中绝大部分活不过几周。能站稳脚跟的，多半先进了花园，被人一手一手地传开，再逃出去。</p>
+<h3 class="marker">废棚屋长成了树林</h3>
+<p>最后一章，梅比走进埃塞克斯郡一处废弃的流动人口暂住区。最初几年草坪草和杂草疯长，随后李树、苹果树围上来，栎树、梣树紧跟着露头。不到30年，这里已像一片新生林地，一根爬满藤蔓的“树干”其实是旧电线杆。在温带的英国，杂草占领荒地几乎从来不是永久的。</p>
+<p>城市里的杂草另有一番面貌。谢菲尔德、布里斯托尔等地的荒地各长出不同的植物群落，有艺术家给它们做明信片，有人在人行道上喷出它们的名字。伦敦东部野生植被最集中的一带被奥林匹克公园铲平，梅比只能从火车上远看杂草在工地上冒出来，想到它们像大地的免疫系统，哪里受伤就去哪里修补。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书反复问的是同一件事，一株植物怎样变成了罪犯，而定罪的人在其中做了什么。</p>
+<h3 class="marker">标签是人贴上去的</h3>
+<p>梅比开篇就说得很直白，“植物之所以成为杂草，是因为人类赋予了它们这个标签”。这句话不等于说杂草的危害是想象出来的。它们让粮食减产，有的能毒死人，虎杖能顶开水泥板。他要追问的是，同样的习性为什么在一处受欢迎，在另一处挨除草剂。</p>
+<p>藜的身世最能说明问题。它原本长在海边，后来是农夫的堆肥原料和食粮，中世纪时英国一些村庄用它命名；再后来口味变了，它成了甜菜田里的祸害，直到当了现代饲料才挽回一点地位。植物没换，换的是人要什么。</p>
+<p>千里光是反过来的例子。克莱尔写十四行诗赞美它装点荒地，英国2003年却专门为它立法，要求土地所有者防止蔓延，因为牲畜吃多了会伤肝致死。梅比追查后发现，中毒大多来自混进干草或喷药后枯萎的千里光，动物认不出来了。植物的毒性一直都在，出事的方式同人怎样割草、打药连在一起。</p>
+<p>评判的尺子常常和植物本身无关。杰出的园艺家贝丝·查托第一次在皇家园艺学会展出臭嚏根草时，差点被取消资格，只因她的花采自野外。草坪上的一朵榕叶毛茛，移到草甸上人人喜爱，留在草坪上就得铲掉。梅比的说法是，“杂草不仅指那些出现在错误地点的植物，还包括那些误入错误文化的植物”。</p>
+<h3 class="marker">人亲手培育的对手</h3>
+<p>往下一层，人给杂草定罪，也在造就杂草。索尔兹伯里从自己裤脚卷边的碎屑里种出二十多种、300株植物。牛津千里光靠火车气流赶路，丹麦岩荠靠冬天撒在公路上的盐深入内陆。虞美人在翻耕和战火后醒来。杂草利用的是人的运输、饮食、包装和战争。</p>
+<p>除草这件事更耐人寻味。中世纪农民用钩子除草，长得深或结籽早的种类反而占了便宜。东南亚育种者培育带紫色的水稻，好把杂草认出来，几年后杂草也变紫了。1990年，华盛顿发现一批千里光能抵抗常用除草剂西玛津。梅比看得很清楚，化学药剂和徒手拔草本质相同，都在替能逃脱的那一批做筛选。</p>
+<p>柳兰的故事把这层意思推得更远。如果那个推测成立，人类砍林、焚烧、轰炸，等于替它重建了远古的家园，把沉睡的本性叫醒。杂草身上那股让人害怕的劲头，有一部分是人递过去的钥匙。</p>
+<p>花园是看清这件事最近的地方。梅比起初以为杂草是偶然闯进来的，后来发现，挖土割草的方式、走哪条小路、去哪里度假，都在决定谁会出现。他说在某种程度上是主人“造就”了它们。书末那句话由此而来，“杂草就是我们培育出来的最成功的作物”。</p>
+<h3 class="marker">用谁的眼睛看</h3>
+<p>书里有两种看法一直对着。拉斯金认为植物的价值在于给人看，长得粗野、四处乱闯就是品行不端。他的话古怪，梅比却认为它“误打误撞地提炼出了人类对杂草态度的中心思想”，也就是一切按人的标准评判。药效形象说以为蒲公英的黄色是写给病人看的说明书，是同一种思路。</p>
+<p>另一边是丢勒和克莱尔。他们蹲下来，从泥土的高度看一丛草，看见叶子、虫子和彼此依靠的关系。梅比年轻时在荒地上的欢喜也属于这一路。他没有要求人放弃自己的标准，他自己照样拔草。他要的是拔之前先认得它，知道它从哪里来，在这块地上干什么。</p>
+<p>认得它还有一个实在的理由。机械和化学药剂普及以后，人不用弯腰就能对付杂草，也就懒得了解它们了。从前的农民把杂草当麻烦，同时知道哪种能吃、哪种能治病、哪种说明土地肥沃。如今剩下的多是见了就喷的直觉反应。</p>
+<h3 class="marker">野性没有退场</h3>
+<p>农业出现后，世界被分成两半，一半驯化，一半野生。杂草让这个分法失灵。它们离不开人，又不听人的安排，麦田里、墙缝里、草坪上都能长。梅比借诗人霍普金斯的话说出自己的偏爱，“让野性与潮湿留下”。</p>
+<p>末日小说在他看来正好照出这种两面。三尖树是摧毁文明的植物，《伦敦之后》里淹没田野的杂草却只是森林重生的第一步。底特律衰落后野草占了大片土地，一些居民在废弃街区办起农场。杂草到来时，往往是某种秩序已经先垮了。丝茅之前有橙剂，炸弹草之前有轰炸。</p>
+<p>由此走到书末最重的一句话，“如今的我们只知道归罪于杂草，而不再归罪于我们自己”。梅比的主张是带条件的接纳。该控制的控制，虎杖、粉绿狐尾藻这类就不该留；其余的，先问它在修补什么。他借水手脖子上挂着自己射死的信天翁作比，遇到的杂草，多半是人自己招来的。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">全书最好看的地方，是作者蹲下身子的时刻。</p>
+<h3 class="marker">一铲草皮里的世界</h3>
+<p>梅比写《大片草地》，先让读者看清画里有什么。近处三丛宽叶车前，周围是早熟禾，两朵蒲公英已过花期，最高的草茎伸出画面上缘，像大树一样罩着下面的矮个子。画里没有花坛，没有人物，也没有任何讲故事的东西。他对这幅画的概括很短。</p>
+<p>“这是倾注了敬意与关切画出的一丛杂草，仿佛画笔下的它们是天堂里的花。”</p>
+<p>接着他讲视角。丢勒让人从下往上看，泥土几乎填满画的底部，根扎在哪里看得清清楚楚。人平时低头看草，草是脚下的一层绿；视线降到和草一样高，同一丛东西就有了上下层次，有了邻里。从潮湿的泥到快要飞散的种子，梅比说它们连成一个小生态系统。</p>
+<p>他还留意到那些不起眼的细节。蒲公英是开过了的，花柱歪向左边；全画唯一不算常见的虎儿草茴芹躲在最后面，只露出一点。画家没有替任何一株安排主角的姿态，连少见的那种也只是邻居之一。</p>
+<p>这段写得好，在于他把一个观念变成了身体动作。前面那些定义之争，争的是植物该不该在那里。丢勒的画不回答这个问题，只要人趴低一点。放在草药书几百年的照抄旁边看，分量更清楚，那些画师画了无数遍植物，却很少走出门看一眼。古代药物学家迪奥斯克利德斯早就叮嘱过，认草药要从发芽看到凋零，后来的抄书人大多把这话丢下了。</p>
+<h3 class="marker">趴在树林里的除草工</h3>
+<p>克莱尔自己干过除草的活，知道杂草不除庄稼就长不好。他写除草人拔蓟草、任它在太阳下枯死，也写女人们想起自己的童年，停下钩子放过几朵花。他站在劳动里面写杂草，喜爱和清除同时发生在一个人身上。梅比引过他的一则日志。</p>
+<p>“以前每到星期天，”他写道，“我总是喜欢躲在树林里，而不是去教堂。我舒服地猫在叶子中间，躺在长满青苔的岸上，树下的蕨菜长着冷杉一样的叶子”</p>
+<p>日志接着说，他就这样静静待着，花好几个小时看小虫在草茎上爬上爬下。用词平常，没有抒情的大话，动词是躲、猫、躺。梅比顺着指出，在这种注视下，一片杂草丰富得像森林，一棵高大的野草有了大树的威严。比例变了，轻重也跟着变。</p>
+<p>他对名字也较真。当地人把一种红门兰叫作“杜鹃”，书上和莎士比亚评论家另有说法，他在信里顶了回去，认为在植物叫什么这件事上，“粗人总是最有发言权的”。他说的粗人包括他自己。在他那里，粗鄙意味着平常、低微、不做作，正是他看重杂草的地方。</p>
+<p>更动人的是后面发生的事。1809年起，克莱尔家乡开始圈地，公地和荒野被翻掉、围起，他童年用锦葵种子当奶酪、牛蒡叶当桌布的地方没了。他那些杂草诗于是成了挽歌。读到这里才明白，替杂草说话，有时是在替一种公共的生活说话。</p>
+<h3 class="marker">花园里的大清洗</h3>
+<p>宽叶羊角芹的根任何一点碎屑都能长成新草。梅比的伴侣波莉恨透了它，把俗名缩成一个女人名格雷尔达。最后两人决定把花带减掉一半，挖出全部花株，由她动手清洗。书里这样记她的做法。</p>
+<p>“她将土地挖到2英尺（约合61厘米）深，在其中筛找细小的白色地下茎。她把每一株花的根都在水中浸洗，然后用小刀和叉子一点点清理”</p>
+<p>缠着的草根清干净后一把火烧掉，花再种回去。作者拿梭罗锄豆来比，说那份苦差和这一场相比轻松得很。第二年春天，羊角芹还是零星冒了出来。梅比没有懊恼，他小心挖起一棵，拿到显微镜下看新芽从哪里生出，发现它从残根尖端的小球上再生，样子像一个正在四处探寻的精子。</p>
+<p>同一座花园里，他对别的杂草另是一副心肠。艾草和荨麻也许是两百年前大麻地里那些草的后代，年年按时出现。梅比说它们是“草做的时钟和沙漏”，守时得让园丁心烦，也提醒人生活还在继续。</p>
+<p>一个主张对杂草宽厚的人，家里照样有一场毫不留情的清剿。他把它原样写出来，这让前面的辩护可信了许多。清剿完了他还要凑近看看对手怎么活下来的，这份好奇正是全书想教给人的东西。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一本见闻扎实、心肠偏向弱者的书，偏心处也看得出来。</p>
+<h3 class="marker">好在哪里</h3>
+<p>最大的好处是具体。梅比讲观念，总落在一株认得出的植物、一个地点或一件亲身经历上。邱园标本、诺福克的撒盐公路、垃圾场里的哨子声，都让人和杂草纠缠在一起这个判断站得住。他也肯拆自己的台，写自己拔草，写自己的偏爱可能经不起推敲。</p>
+<p>我最信服的是除草筛选杂草的那条线。它从野燕麦一直通到抗药的千里光，证据一环接一环，今天读来仍然切题。把气候变化考虑进来以后，他提出不必单凭出身驱逐植物，要看它在当地做了什么，这个想法也值得认真对待。</p>
+<h3 class="marker">要打个问号的地方</h3>
+<p>宽容的主张在英国比在别处容易成立。梅比自己列出澳大利亚的2500种外来杂草和佛罗里达疯长的树木，也承认那里不能掉以轻心，但回答多停在努力寻找相处办法上。谁来判断哪一种该留、代价由谁付，他没有细谈。虎杖的分布数据能说明恐慌被放大，说明不了身边长了虎杖的人家可以不管。</p>
+<p>“免疫系统”这个比喻很漂亮，也要小心用。杂草覆盖伤地、稳住土壤，书里有例子；可丝茅让越南那片林地几十年长不回来，葛藤能把整片树林闷死。有些杂草是在修补，有些挡住了修补。梅比自己说过杂草并无目的，读这个比喻时应当记着这句。</p>
+<p>结构上，各章用植物做题目，内容却常常走远。第5章题为夏枯草，主角其实是风茄、药效形象说和几位草药书作者。第5到第8章旁枝很多，爱掌故的人会读得开心，想看论证的人会觉得散。视野也以英国为中心，美国和澳大利亚以外的地方多半一笔带过。</p>
+<h3 class="marker">怎么读</h3>
+<p>时间紧就读第1、2、11、12章，问题、证据和结论都在里面。喜欢文学和绘画的，加上第4、6、8章；有院子或阳台的，第9章最亲切。书末附有植物名称词汇表，遇到生僻俗名可以翻一翻。这个中译本读来顺畅，个别年份和数字有可疑处，引用前宜对照英文原版。</p>
+<p>读完以后可以做一件小事。挑一棵脚边叫不出名字的草，蹲下看几分钟，查清它是谁，再决定拔不拔。梅比写了一整本书，要的起点大概就是这几分钟。</p>
+<p class="closing-quote">杂草长在人翻过的地方，认清它们，也是认清自己翻过些什么。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本解读依据理查德·梅比《杂草的故事》中译本（陈曦译，译林出版社，ISBN 9787544729352）正文十二章通读写成，植物名称词汇表、致谢和注释未细读。引号内文字照录中译本。</p><p>2. 译本有几处疑似笔误或误译，如丹麦岩荠一节的“1933年”从前后文看可能应为1993年，越南橙剂的用量单位也存疑，本文均未采用。其他数字按中译本转述，未与英文原版核对。</p><p>3. 文中数据是原书写作时（约2010年）的情况。对书的评价和读法建议是解读者的看法。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《杂草的故事》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%9D%82%E8%8D%89%E7%9A%84%E6%95%85%E4%BA%8B#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>

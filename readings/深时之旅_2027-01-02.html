@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>深时之旅 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%B7%B1%E6%97%B6%E4%B9%8B%E6%97%85#catalogue" title="把《深时之旅》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">深时之旅</div><p class="cover-sub">我们在地下埋了什么，又给后人留下什么</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[英]罗伯特·麦克法伦</p><p><strong>译本</strong>王如菲 译 · 文汇出版社 2021</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">一个写了多年高山的英国作家转身向下走，到洞穴、矿井、暗河、冰川和核废料处置库里，看人类在地下藏了些什么。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　麦克法伦走访英国、欧洲大陆和北极圈内外的地下空间，每一处都有熟悉它的人带路。从万年前的洞穴墓葬，到准备封存十万年的核废料坟墓，他反复问同一件事，活着的人会给后代留下什么。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合喜欢自然、历史和实地见闻的读者。每章可以单独看，第一次读可以从开篇、伦敦森林一章、格陵兰两章和芬兰一章进入，再回头补其他。</p></div>
+<table class="cast"><tr><th>地方</th><th>带路的人</th><th>在那里看什么</th></tr><tr><td>英国门迪普、伯毕、艾坪森林</td><td>诗人肖恩，矿场安全专家尼尔，植物科学家梅林</td><td>墓葬、暗物质、树下的真菌网络</td></tr><tr><td>巴黎、意大利和斯洛文尼亚</td><td>探险者丽娜，译者卢西恩</td><td>地下墓穴、暗河、战争坑洞</td></tr><tr><td>挪威、格陵兰、芬兰</td><td>渔民比约纳尔，向导马特和海伦，帕西</td><td>岩画、海底石油、冰川、核废料</td></tr></table>
+<h3 class="marker">出发之前</h3>
+<p>全书从一棵老白蜡树开裂的树干写起。人钻进去，顺着迷宫走到一间石室，石壁上浮现出不同年代的地下场景，有三万五千多年前洞壁上的手印，有喜马拉雅山洞里冥想的女子，也有被洪水困住的泰国足球队。作者从中归纳出人类一再做的三件事，埋藏珍贵的东西，取出有价值的东西，丢掉有害的东西。</p>
+<p>他的说法是，“地下世界长久地安置着我们所恐惧和想要丢弃的，也安置着我们所深爱和想要保存的。”</p>
+<p>书里的时间单位叫“深时”。按作者的解释，“深时就是地球那令人眩晕的漫长历史”，要用世和宙来计量。他同时指出，人类已经进入自己在改变整个星球的“人类世”，冻土在融化，本该埋着的东西自己露了出来。</p>
+<p>向下走这件事本身也让人抵触。作者十岁时读到两个孩子在矿道里被岩石越卡越紧的故事，胸口发闷，书却放不下。他要写的正是这种又怕又想看的地方。全书按英国、欧洲、北方分成三部分，每部分前有一间石室，用几则古今地下故事开路。</p>
+<p>上路前他收到两件东西。一件是天鹅蛋大小的<span class="anchor">铜匣子</span>，里面封着匣主写下自己全部恶念后烧成的灰，主人请他放到能到达的最深处。另一件是鲸鱼肋骨雕的猫头鹰，给他当护身符。</p>
+<h3 class="marker">坟墓、暗物质和树根</h3>
+<p>第一站是英国西南部的门迪普丘陵。1797年两个年轻人追野兔，搬开石头发现一个藏骸洞，里面的人骨已有一万多年。那时的采集狩猎者寿命短、常挨饿，却费力把死者抬上山腰安放。作者写道，“尽管活着的人才是最需要我们殷切关照的，但对待逝者，我们总是比生者更温柔。”</p>
+<p>他跟着诗人肖恩钻洞，在一堆随时可能移位的塌落巨石里爬进爬出，回到地面后明白了“要想理解光，得先把自己埋入深深的黑暗”。中间还插入1959年的一场事故，二十岁的大学生尼尔·莫斯卡死在竖井里，遗体至今封在原处。</p>
+<p>门迪普到处是埋和挖的痕迹。古坟、铅矿、采石场挤在一片丘陵上，连一把忘在树上的镰刀也被树干慢慢吞了进去。石灰岩本身又是无数古海洋生物的遗骸压成的，人把死者葬进去，等于葬进另一座更老的墓地。</p>
+<p>第二站是约克郡伯毕的盐矿深处。天文学家推算，宇宙里看得见的物质只占百分之五左右，暗物质约占百分之二十七。青年物理学家克里斯托弗要躲开地面的各种干扰，才能在一个叫<span class="anchor">时间投影室</span>的金属仓里守候暗物质粒子。同一座矿里开采的钾盐则运往各地农田当肥料。矿场安全专家尼尔开车带他穿过海底下的巷道，盐层在慢慢合拢，报废的采矿机就丢在里面，将来会被封成化石。</p>
+<p>作者问他想到自己被无数粒子穿过是什么感觉，他想了很久，说“最让人惊奇的依然是，我竟能够像现在这样握住爱人的手。”也是在这一章，作者把问题正式提了出来，借免疫学家索尔克的话问“我们能成为好的祖先吗？”</p>
+<p>第三站是伦敦边上的艾坪森林。生态学家西马德发现，砍掉纸皮桦后，旁边的花旗松反而枯死，原因是土里的菌丝把不同的树连在一起输送养分，这张网后来被叫作<span class="anchor">木维网</span>。年轻的植物科学家梅林带作者在林中走了一天，讲树和真菌已经合作了几亿年。</p>
+<p>西马德团队给树注入带放射性标记的碳，再追踪它的去向，看见碳从根尖进入菌丝，又进了另一棵树。在一块三十平方米的试验地里，最老的一棵树同多达四十七棵树连着。花旗松从纸皮桦那里拿到的碳比送出去的多，难怪离了邻居就长不好。</p>
+<p>梅林提醒他，别急着把森林说成互相照顾的大家庭，也别说成讨价还价的市场。两种比喻都是拿人的社会去套树。他的话是“树木不仅制造氧气，还制造意义。”作者由此想到，人需要一种承认万物有生命的语言。</p>
+<h3 class="marker">巴黎脚下和地下暗河</h3>
+<p>第二部分进入欧洲大陆。巴黎南部地下有两百多英里采石留下的通道，从1786年起，城里墓地的六百多万具遗骸搬了进去。作者跟着化名丽娜的探险者在里面过了几天，蹚水、钻墙洞、睡石室，在火车轨道下方爬过一条只有十八英寸高的窄缝。</p>
+<p>一处竖井里，几百具人骨从土墙上露出来，四周岩层又嵌满贝类化石，他觉得“死者之城先于生者之城而存在”。这一章还写本雅明为城市无名者作记录的《拱廊计划》，写非法闯入下水道和大桥内部的城市探险者，也写出穷人怎样被挤到城市下层。</p>
+<p>在意大利和斯洛文尼亚交界的石灰岩高原，一条河钻进地下，走二十多英里才重新露面。译者卢西恩和妻子接待了作者。守了这条河几十年的老人塞尔吉奥领他下到深渊底部，那里有黑色沙丘，有“一条有生命的河，完整而有力”。</p>
+<p>古典神话里的冥河，很多就来自这类石灰岩地貌，河会突然钻没，又在别处冒出来。卢西恩说这里的故事也一样，会整个消失，再从想不到的地方露头。他还带作者看了藏在铁路边的密特拉地下神庙，罗马士兵曾在那里供奉从岩石中出生的神。</p>
+<p>同一章讲到前人为这条暗河付出的代价，洞穴探险者摔死，深潜者溺亡，活着的人仍继续向里走。作者原先把这看作赴死的冲动，后来读到潜水者描述水下的平静，又在布达佩斯亲自下过一次水，理解多了一层。</p>
+<h3 class="marker">树上的记号和洞里的人</h3>
+<p>第六章的气氛忽然沉下来。斯洛文尼亚高地的林子里有个深坑，树干上刻着纳粹卐字，又被人划掉。二战末期和战后，交战各方都曾把俘虏和平民推进这类石灰岩裂缝。这个坑大概在1945年5月吞掉了四十到八十人，详情至今有争议。</p>
+<p>坑边金属牌上钉着一首诗，反复说一个意思，“而无论如何，这些人和你我一样。”作者认为这是一首逼人设身处地的诗。</p>
+<p>接着两人翻越尤里安阿尔卑斯山，山体里还留着一战挖出的地道和射击口。作者没有让这片风景停在罪行上，他说“但只依靠那段黑暗的历史去解读一个地方，相当于剥夺了它未来的可能性”。</p>
+<h3 class="marker">海边的红色小人和海底的油</h3>
+<p>第三部分向北。挪威罗弗敦群岛的海蚀洞里有两三千年前画的<span class="anchor">红色舞者</span>。作者冬天独自翻越险峻的山脊，遇上雪崩风险和冰缝，走到洞里看见了那些小人，当场痛哭。</p>
+<p>往北到安多亚岛，主角换成六十岁上下的渔民比约纳尔。这里有全世界数一数二的真鳕渔场，海床下又有石油。勘探船用气枪向水下发射声波探油，鱼群和鲸离开了。比约纳尔成了抗争的带头人之一，写文章、敲门、上电视辩论，把自己熬进了精神病房，开采一度被挡住。</p>
+<p>作者临走时，比约纳尔指着岸边一根生锈的管子说，“他们搞了三年探测，我就斗争了整整三年。现在他们又回来了。一切都回来了。”章里还写满滩的塑料垃圾，提醒读者那些东西原先都是石油。</p>
+<h3 class="marker">正在融化的冰</h3>
+<p>两章格陵兰紧接着写冰。冰层记录着火山喷发、森林大火和古代空气的成分，作者的说法是“冰有记忆，它的记忆是蓝色的。”研究冰芯的马尔瓦尼让他看到，每个小气泡都存着降雪那一刻的大气。</p>
+<p>可这份档案正在消失。当地猎人吉奥指给他看，自己小时候冰川还在哪里，如今村里已听不见冰崩。他断言“十年之内，没有雪，没有冰，没有狩猎，没有狗。”冰下封存的旧军事基地废料、冻土里的炭疽病菌，也在往外露。</p>
+<p>作者和同伴登山扎营，目睹一次巨大的冰崩，又用绳索下到冰川上的融水竖井里。冰的浩大让人类显得渺小，融化的速度又让人无法心安，他写道“冰似乎是一种我们有能力摧毁，却无法理解的东西。”离开前，村里青年从海里捡到一根像鱼叉的东西，吉奥说那是探冰杖，用来“判断能否安全前进，同时也在探测不久的将来”。</p>
+<p>下竖井时最险。他被瀑布般的融水打得来回摆荡，在六十英尺深处爬上一根冰尖喘气，周围只剩蓝色。回到冰面后的很多天里，他总觉得自己连骨头都是蓝的。</p>
+<h3 class="marker">十万年的坟墓和一汪泉水</h3>
+<p>最后一章在芬兰的奥尔基卢奥托岛。基岩一千五百英尺深处正在建<span class="anchor">翁卡洛</span>，名字意为隐藏之地，用来封存高放射性核废料，设计目标是十万年无须维护。废料裹进锆、铁、铜、膨润土和岩层，层层嵌套。作者想起伯毕用相似的嵌套屏蔽干扰、追溯宇宙起源，这里则“以此来保证当下不会危及未来”。</p>
+<p>陪同的帕西热情地讲解铜罐和游客中心，一尊会掉胡子的爱因斯坦模型也在场。难题还有怎样警告后人。美国为新墨西哥州的处置库设想过尖刺石林、多种文字的石板，也有人建议编成神话代代相传。作者读着芬兰史诗《卡勒瓦拉》，发现里面早有掘出地下之物招来灾祸的故事。</p>
+<p>尾声回到离家不远的九泉森林。作者带四岁的小儿子看泉水从白垩里涌出，想到脚下几千年的挖掘和埋葬，也想到树间看不见的真菌网。他写道，“在这宇宙中，我们很渺小，可我们在一起。”</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书追问的是，当我们把时间尺度拉长到几万年、几百万年，今天的所作所为意味着什么。</p>
+<h3 class="marker">看得远，为什么反而要当心</h3>
+<p>面对地质时间，人很容易泄气。物种有生有灭，山会磨平，人类迟早消失，那眼前的破坏又算什么。麦克法伦在开篇就把这条路堵上了。他承认深时能给人一种危险的安慰，随即主张“深时应当是一种更加激进的视角，促使我们采取行动，而不是变得无动于衷。”</p>
+<p>理由是时间拉长后，人会看见自己处在一条传递的链子上。脚下的石灰岩是古代海洋生物的遗骸，矿工挖的钾盐来自蒸发掉的古海，农田又靠它长庄稼。我们一直在用前人和前物留下的东西，也一直在给后面的留东西。</p>
+<p>这种看法还会反过来改变眼前的东西。用深时去看，冰川在呼吸，岩层在起落，石头像有脉搏。世界不再是任人取用的死物。作者在门迪普钻洞时就已经觉得，石头更像一种暂时停住的液体，人的牙齿和骨头里也有矿物。</p>
+<h3 class="marker">埋下去的会回来</h3>
+<p>全书的场景常常是某样东西从地下冒出来。纪念旱灾的饥饿石露出河床，冻土里的病菌复活，冰川吐出百年前的士兵，冷战基地的废料快要重见天日。扉页引过一句地球物理学刊物里的话，<span class="anchor">虚空浮上了表面</span>。作者在冰川竖井边又想起它。</p>
+<p>浮上来的还有历史。斯洛文尼亚坑洞里的死者被两国政治沉默了几十年，后来又成为左右两派争夺的话题，树上的记号刻了又划。地下藏得住骸骨，藏不住后果。作者对那首诗的重视说明，他认为处理过去要先承认死者是和自己一样的人。</p>
+<p>到了海边垃圾堆，这层意思落到每个人身上。塑料、碳排放和放射性物质是普通生活的副产品，它们比造出它们的人活得久。作者提到学界对“人类世”的批评，一个笼统的我们会抹掉谁获利、谁受害的差别。他仍保留这个词，因为它逼人从整个物种的角度反省。</p>
+<p>取东西的一面同样沉重。伯毕取钾盐，挪威取石油，格陵兰因为冰退了而招来矿业公司。作者并不认为一切开采都该停下，书里的公路、手机、粮食都离不开它。他盯住的是那种急着打开封存之物、不算后果的习惯。</p>
+<h3 class="marker">留下记忆，也留下伤害</h3>
+<p>地下也是保存的地方。门迪普的方解石留住了中石器时代的骨头，石灰岩洞留住了岩画，冰留住了空气，种子库留住了作物。麦克法伦对这类保存充满感情，书里反复出现手的形象，洞壁手印、红色舞者张开的手臂、从冰臼里把他拉出来的同伴。</p>
+<p>他在开篇自述，过去的书里核心形象是走路的脚，这一本是伸出去的手。手的意思是和看不见的人打招呼，其中有死去的，也有还没出生的。所以石壁上的小人让他落泪，核废料坟墓墙上一个无意留下的手印也让他停住。</p>
+<p>真菌网络给了这种联系一个活的样子。树木之间既争又帮，作者不肯把它说成温情故事，可他相信一点，在动荡的未来里，靠各顾各是过不去的。合作的对象也包括人以外的生命。</p>
+<p>语言是这条线索的另一头。帕塔瓦米人的语言里，山、风和河湾都按活物来说。格陵兰那几周，作者常常写不出字，景物太大，现成的词又太小。他认为要对后代负责，先得有办法说出正在失去什么，也说得出还能指望什么。</p>
+<h3 class="marker">好祖先是什么样</h3>
+<p>读这本书容易以为它在劝人敬畏自然、远离人类。其实作者一路都在找人，书里没有给出方案，给的是几种人。克里斯托弗在盐矿里守一个可能永远等不到的信号。比约纳尔为一片渔场拼到崩溃。马尔瓦尼一钻一钻取冰，想弄清气候的来龙去脉。翁卡洛的工程师为永远见不到的人挖坑、填土。</p>
+<p>翁卡洛让作者自己也感到意外。他下去时觉得那是到过的最黑的地方，在灰扑扑的工作间里却生出感动。一群普通人承认麻烦是自己造的，按部就班把它处理掉，照顾的对象远在人类时代之后。这是书中对“好的祖先”最具体的回答。</p>
+<p>这里有一层我的读法。开篇的铜匣子装着一个人的恶，要找最深处安放；核废料装着人类最难办的东西，也要找最深处安放。作者在翁卡洛想象把手伸进岩壁的钻孔，收回来时重担卸下、承诺兑现。书里用的是“我想象着”，匣子的归宿写得含蓄，私人的恶和集体的毒在这里叠到了一起。</p>
+<p>泉水边的结尾把大尺度收回到一个孩子身上。十万年很难感受，一个四岁孩子将来要活的世界很容易感受。深时的责任最后落在牵着手的人身上。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处都发生在身体到了极限的时候，写法却各不相同。</p>
+<h3 class="marker">石壁上起初什么都没有</h3>
+<p>作者翻过雪山，沿荒岸跋涉，顶着狂风和冰雹露营，终于走进库尔赫拉伦岩洞。按常理接下来该是震撼登场，他写的却是石头上没有任何人影。他再看，还是没有。千里迢迢赶来，读者跟着他一起失望。</p>
+<p>等眼睛适应了昏暗，小人才一点点出来。“一条线闪过，显然不只是石头本身的纹理。它跟另一条线相交，随后是第三条。”接着是第二个、第三个舞者，一共十几个。水汽模糊了边缘，光线和疲劳让它们像在跳动。作者把这几样都算作画面的一部分，看的人也在参与完成这幅画。</p>
+<p>这段的写法是先放慢，再放开。进洞后的明暗、石头的颜色、手掌贴上岩石的冷，一样样交代，“什么都没有”单独成行。等小人出现，句子忽然长起来，数量从一个涨到十几个，节奏跟着眼睛走。</p>
+<p>然后他哭了，“此时此刻，我远离了所有人类，却与这些慷慨的身影如此之近。”他用“慷慨”形容两千多年前的画者，意思是他们留下的东西白白送给了后来人。这一章前面还插了一段作者想象的作画场面，一队人磨颜料、落笔，指尖画出的线一路穿到考古学家发现它的那一天，再穿到作者进洞的这个冬天。</p>
+<p>这一段回答了隔着深时人能不能彼此相认。画者的名字、语言和信仰全都不可知，一条红线却让两头接上了。</p>
+<h3 class="marker">冰里冲出一座城</h3>
+<p>格陵兰的营地对着冰川的崩解面。休息日的下午，一声脆响，公共汽车大小的冰块掉下来。好戏在后面。白色货运火车似的冰流冲出来，拖出一节节车厢，车厢后是带塔楼和扶壁的蓝色教堂，教堂后是一座白色城市，整座塌进峡湾，激起四五十英尺的浪。</p>
+<p>最后从水下升起一座发亮的黑色尖锥。这是埋在冰川深处、失去了颜色的老冰。作者写它“来自时间深处”，又说这场坠落“花了三分钟又十万年终于平息”。三分钟是观看的时间，十万年是冰攒下来的时间，一句话把两种尺度并在一起。</p>
+<p>更耐读的是事后的反应。欢呼变成害怕，他胃里翻腾。他平时喜欢山的冷漠，这块黑冰的陌生却让他不适。前面用火车、教堂、城市打比方，到这里比方不够用了，他引加缪谈物质的“稠密”，承认有些东西语言接不住。</p>
+<p>这场冰崩也有两面。作者隔着一英里看得又叫又跳，可崩解加快正是海面上涨的原因之一。同一趟旅行里他还听猎人说，另一座冰川退得太远，村里已经听不到它的动静。写得越壮美，读者越难只当风景看。</p>
+<p>第二天他在水潭边发现一块深蓝色的小冰山，是那座黑冰留下的。他几乎抱不动，跌跌撞撞搬回帐篷旁。阳光照进去，里面的银色气泡清清楚楚。两天后它化完了，黑色岩石上留下一道瘢痕。来自时间深处的东西，到了手里很快就没了。</p>
+<p>全书关于人类世难以言说的讨论，在这里有了一个看得见的场面。浮上来的东西确实壮丽，它浮上来的原因又和人有关。</p>
+<h3 class="marker">泉水边的手掌</h3>
+<p>回到地面那一节很短，文字忽然变得很平常。骑车、停车、牵手走几百码，看水从九个泉眼里冒出来。儿子说水是黑色的，父亲愣了一下才明白，水太清，看见的是铺满落叶的池底。走过盐矿、冰川和处置库的人，在这里跟着四岁孩子重新学看东西。</p>
+<p>离开时孩子沿着树篱隧道往前跑，跑进强光里不见了。“那一瞬间，他终将死亡的念头突然击中了我”。树叶像全部落下，颜色消失，又马上回来。</p>
+<p>他写儿子时不解释情绪，只按先后记动作。跑，进光里，看不见；叶落，色失，复原；追，跪，抬手。那个可怕的念头来去只有一句话的工夫，做父母的大多认得这种瞬间。</p>
+<p>他追上去跪下，“他举起一只手，手指张开。我向他伸出手去，与他掌心抵着掌心”，奇怪的是那触感像石头。</p>
+<p>全书写过许多手，古人的手印，隔着岩石想象中的手，探冰臼时拉人的手。最后这只手是活的、暖的、就在面前，摸上去却像石头。孩子有一天也会成为地下世界的一部分。作者没有解释，写到触感就停笔，让读者自己接上前面几百页。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">一本好看也耐想的书，它的长处在现场，短处多出在抒情和议论上。</p>
+<h3 class="marker">好在哪里</h3>
+<p>我最信服的是它把抽象问题交给身体去经验。地质时间、暗物质、核废料半衰期，单讲数字很快就麻木了。作者让人先感到岩石压着后背、冰水打在头上，再去谈这些，道理就有了重量。</p>
+<p>其次是带路的人写得好。养蜂的诗人、开车飞快的矿场安全专家、戴浣熊帽的渔民、说话只用几个词的深渊看门人，每人都有自己同地下打交道的理由。他们让这本书避开了一个人对着风景感慨的单调。</p>
+<p>结构也用心。伯毕的嵌套屏蔽在翁卡洛重现，开篇的手掌意象在泉水边收束，题词里的话在冰川上回响。读到后面常能认出前面的东西。</p>
+<p>它对黑暗的态度也难得。书里有幽闭、坑杀和辐射，作者没有回避恐惧，同时记下地下的笑声、歌声和分享的食物。旗帜厅里的聚会、格陵兰营地里的合唱，让“向下”不只通往死亡。</p>
+<h3 class="marker">有保留的地方</h3>
+<p>抒情有时过满。很多章节写到高处，石头、光、时间、幽灵轮番出现，单看动人，连着看会腻。挪威和斯洛文尼亚的段落里，景物与心境对应得太齐整，我会怀疑其中有多少是事后的编排。</p>
+<p>议论部分弱于见闻部分。作者知道“人类世”的说法会模糊责任，也写出了贫富在地下的分层，可多数时候仍用一个大大的我们说话。核废料、石油、塑料各自该由谁决定、谁买单，书里谈得少。书中指出合作的方向，离具体办法还远。</p>
+<p>对冒险本身也值得想一想。作者批评过一些城市探险者自我标榜、漠视地下劳动者。他自己的独行翻山和下冰臼同样写得很有英雄气，读者欣赏文字即可，不宜当作可以仿效的行程。</p>
+<h3 class="marker">怎么读</h3>
+<p>时间有限，先读艾坪森林、格陵兰两章和芬兰一章，再补尾声，主要的问题就抓住了。对战争记忆有兴趣的读者别漏掉斯洛文尼亚一章。巴黎一章很长，城市探险的枝节可以快读。想看故事多于思考的人，挪威两章很合适。</p>
+<p>中译本文字流畅，脚注对单位和典故有交代。个别数字要留心，伯毕海床地层的年代在一处印作两百五十万年，章首写的是两亿五千万年，应以后者为准。书中距离多用英尺、英里，可以顺手换算。</p>
+<p>适合愿意慢下来读的人。想要一本条理分明的气候或地质读物，它会显得绕。我会记住的是书里那个问法。做决定时多问一句，将来挖出这件东西的人会怎样看我们，这个习惯很小，却用得上。</p>
+<p class="closing-quote">他下到很深的地方，带回来的问题落在身边人的手掌上。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本解读依据《深时之旅》中文版（王如菲译，文汇出版社2021年7月，原名Underland，2019年）。正文从开篇到尾声分段通读，致谢看过，注释、参考文献和索引未细读。</p><p>2. 事实、数字和引文只取自这个中文版，单位照原书。部分数字是书中人物或所引研究的说法，未另行核实。</p><p>3. 书中伯毕海床地层年代前后两处不一致，本文未采用后一处数字。铜匣子最终是否留在翁卡洛，原书以想象口吻写出，第二部分对它同核废料关系的理解是解读者的读法。</p><p>4. 第三、第四部分的评价是解读者个人判断，没有引用书外书评或作者访谈。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《深时之旅》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%B7%B1%E6%97%B6%E4%B9%8B%E6%97%85#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
