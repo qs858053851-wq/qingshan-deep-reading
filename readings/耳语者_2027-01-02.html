@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>耳语者 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E8%80%B3%E8%AF%AD%E8%80%85#catalogue" title="把《耳语者》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">耳语者</div><p class="cover-sub">斯大林时代苏联的私人生活</p></div>
+<div class="cover-meta"><p><strong>著者</strong>奥兰多·费吉斯</p><p><strong>译本</strong>所用电子文本未注明译者，收入理想国译丛</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">一本从普通人家里的抽屉和床垫下面写出来的苏联史。它问的是，在随时可能被人告发的年月，夫妻、父母和孩子怎样说话，心里又怎样想。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　从1917年革命后长大的那代人写起，经过农村集体化、大恐怖、卫国战争，写到斯大林死后的归来与回忆。千万普通人学会了沉默、隐瞒和迎合，这些习惯比斯大林本人活得久，还传给了下一代。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合想知道高压年代里家庭日子怎样过的人，先读引言，再顺着戈洛温娜一家和西蒙诺夫两条线往下读。</p></div>
+<table class="cast"><tr><th>人物</th><th>身份与关系</th><th>做了什么</th></tr><tr><td>安东尼娜·戈洛温娜</td><td>富农的女儿，后来当医生</td><td>隐瞒出身几十年</td></tr><tr><td>尼古拉与叶夫多基娅</td><td>安东尼娜的父母，北方农民</td><td>被打成富农，一家离散</td></tr><tr><td>库兹明</td><td>受过戈洛温家接济的同村青年</td><td>带人整垮戈洛温家，多年后求饶恕</td></tr><tr><td>西蒙诺夫</td><td>贵族出身的诗人、作家</td><td>成为斯大林的得力文人，晚年自责</td></tr><tr><td>热尼娅·拉斯金娜</td><td>犹太家庭的女儿，西蒙诺夫的前妻</td><td>独自带大儿子阿列克谢</td></tr><tr><td>依达·斯拉温娜</td><td>法学家的女儿</td><td>父母相继被捕，渴望重新被接纳</td></tr></table>
+<h3 class="marker">八岁的流放者</h3>
+<p>安东尼娜·戈洛温娜的父亲在集体化中被当作富农抓走，判了三年劳改。母亲只有一小时收拾行装，带着三个孩子去了西伯利亚阿尔泰。安东尼娜那年八岁。</p>
+<p>从流放地回来后，老师当着全班骂她是人民公敌、穷酸的富农。她后来回忆那种感觉，<span class="anchor">我们是富农，政府可以生杀予夺</span>，没有任何权利，只能一声不吭地忍着。</p>
+<p>一家人1934年底才在小城佩斯托沃团聚，挤在一间小屋里。屋里那张铁床是旧家唯一剩下的东西，被赶走那天由一位邻居搬去代为保存。</p>
+<p>十八岁时她伪造文件，瞒掉出身去读医，此后在列宁格勒的研究所工作了四十年。两任丈夫都和她过了二十年以上，很长时间里谁也不知道她的底细。</p>
+<p>费吉斯用这个故事开篇，然后提出全书的问题。斯大林统治下的人怎样过私人生活，他们真实的想法和感受是什么。他说俄语里有两个词都指耳语者，一个是怕人偷听而压低嗓子的人，一个是背地里向当局打小报告的人。</p>
+<p>按他的估计，从1928年到1953年，大约有2500万人受到这个政权迫害，约占总人口的八分之一。枪决的、进劳改营的、流放的都算在内，饿死和战死的还不算。</p>
+<h3 class="marker">家成了要改造的东西</h3>
+<p>故事从革命后的一代讲起。布尔什维克认为小家庭是私心的窝，个人生活应当交给集体。城市缺房，政府让富裕人家腾出房间给别人住，顺带指望大家挤在一起能挤出共产主义的习惯。</p>
+<p>书里有个党内爱讲的故事。1917年10月，一个叫德拉布金娜的姑娘碰上多年未见的父亲，对方认不出她，她只好说自己是他女儿，要三卢布吃午饭。父亲大概只听见了要钱，掏出钞票就走开了事。列宁很喜欢听。</p>
+<p>法律也在松动旧家庭。1918年起结婚离婚只需登记一下，到1926年，苏联的离婚率是法国或德国的3倍。</p>
+<p>党员夫妇忙着开会办公，孩子常常自己长大。一个叫马克斯娜的女孩四岁就当家，她后来说：“从来没人告诉我该怎么办，是我把自己带大的。”</p>
+<p>家里真正管孩子的，往往是祖母和保姆。她们藏着圣像，讲旧日的规矩。孩子在学校学到的是另一套，少先队员甚至被教导，对学校和国家的爱应当超过对家人的爱。</p>
+<p>党员受到监督，告发身边人被说成公民美德。很多家庭很早就明白，外面要说外面的话。一位神父的女儿回忆：“我们长大的地方，满屋子都是耳语者。”</p>
+<p>理论上，同志之间互相盯着，人人就能认清自己、改正自己。费吉斯看到的结果正相反，大家学会了处处表现得合格，把真实的想法收起来。孩子天真爱说话，成了家里最大的风险，大人只好连他们一起防。</p>
+<p>出身不好的人忙着改头换面。西蒙诺夫的母亲出自贵族奥博连斯基家，继父是个旧军官。他十几岁时放弃中学，进工厂技校学手艺，好给自己挣一个无产者身份。</p>
+<h3 class="marker">村子被拆开</h3>
+<p>1928年起，国家转向高速工业化和农业集体化。加入集体农庄名义上自愿，实际靠压力和指标。谁算富农没有客观标准，有个村主席对被点到的人解释，上头要17家，你们正好被选上了。</p>
+<p>1930年1月，中央定下第一批配额，6万人送劳改营，1.5万户流放，指标逐级下派，不少地方还主动超额。有的村子开大会推选谁是富农，有的干脆抽签，孤寡老人最容易被推出来。</p>
+<p>戈洛温家就这样倒了。父亲尼古拉是勤快的农民，开着皮革作坊。他不肯入社，说在集体农庄里大家会再次变成农奴。库兹明从小受过他家接济，这时带着共青团整他。他那伙人还朝窗里开枪，打死了尼古拉的弟弟。</p>
+<p>被赶走那天，村里人排成两行看着。安东尼娜记得没人拥抱、没人道别，因为同情富农是不允许的。母亲叶夫多基娅却向大家鞠躬划十字，请乡亲原谅自己有过的冒犯。</p>
+<p>据书中数字，1929到1932年至少有1000万人被赶出家园。很多孩子同父母失散，流落街头，或进了孤儿院。在戈洛温母子去的那个定居地，第一个冬天营房被雪压塌，尸体冻成垛，开春推进河里。</p>
+<p>接着是饥荒。1932年收成极差，书中引的1930到1933年死亡估计在460万到850万之间。政府又实行国内护照，把逃荒和出身可疑的人挡在城外。很多幸存者靠改名换姓、编造来历活下来。</p>
+<p>家里人也会互相抛弃。诗人特瓦尔多夫斯基的父亲从流放地逃出来找这个儿子，儿子转身叫来了警察。当时还树起一个榜样，叫帕夫利克，一个据说揭发了亲生父亲的男孩。</p>
+<h3 class="marker">挤在一间屋里盼着明天</h3>
+<p>三十年代，很多农民涌进城市。莫斯科人均居住面积1930年是5.5平方米，到1940年只剩4平方米出头。共用公寓里几户到几十户合用厨房厕所，有一家十个人住在12.5平方米里。</p>
+<p>隔墙什么都听得见，邻居为一点小事就可能告发。一个妻子抱怨沙皇时代日子还好些，嗓门越来越大，丈夫赶紧拦她：“嘘，请用耳语。不然我们都要去坐牢了。”</p>
+<p>可是很多人同时真心相信好日子就要来。报纸、学校和小说都在描绘快要到达的共产主义。一个小女孩摔了瓷娃娃，妹妹安慰她：“共产主义来临时，我们就能得到这个瓷娃娃了。”</p>
+<p>眼前的苦被说成必要的代价，抓人也一样。当时流行一句话，不打破鸡蛋没法煎蛋。</p>
+<p>住房本身也成了把柄和诱饵。人们为几平方米假结婚、告状、忍受一切。一个铁道学院的女学生付500卢布同一个经熟人找来的士兵登记，母女俩才有了8平方米的落脚处。</p>
+<p>西蒙诺夫正是在这股风里出头的。1934年他去白海运河工地采风，那条运河靠囚犯挖成，死人极多。他却相信自己看到了劳动怎样把罪人改造好，写诗歌颂。这首诗让他进了文学院。</p>
+<p>富裕起来的是新精英，他们住独用公寓，有郊外别墅。1936年以后，官方又回头提倡稳固家庭，收紧离婚，禁止堕胎。</p>
+<h3 class="marker">半夜的敲门声</h3>
+<p>1937到1938年是大恐怖。书中说至少130万人因危害国家罪被捕，至少681692人被枪决。最大的一场行动针对的就是刚服完刑回来的富农。</p>
+<p>费吉斯认为根子在斯大林对战争的恐惧上，他要提前除掉一切可能在战时倒戈的人。指标一层层压下去，办案的人宁多勿少。</p>
+<p>党和军队自己也没有幸免。老共产国际干部皮亚特尼茨基在全会上表示异议后被捕。他的妻子朱莉娅在日记里问自己，丈夫到底是一个真正的革命家，还是歹徒。她后来也进了劳改营，病重时被扔在羊圈里死去。</p>
+<p>人们夜里听着楼梯上的脚步，床边备好衣物干粮。很多忠诚的党员相信只有真正有罪的人才被抓，轮到自己家时完全懵了。依达·斯拉温娜的父亲被带走前还嘱咐她，历史总会有错误，要做个优秀的共青团员。</p>
+<p>开口变得极其危险。作家巴贝尔说，只能夜里蒙上毯子同妻子讲心里话。作家普里谢维恩在火车上碰到朋友，两个小时里彼此只敢应声说是。</p>
+<p>告发的人有自愿的，有被逼的，也有为了占一间房子的。西蒙诺夫拒绝当举报人，随后为了证明自己可靠，在公开会议上攻击朋友。他临终那年在回忆录里说：“让我们直面那个时代吧，你不能原谅的，不但有斯大林，还有你自己。”</p>
+<p>被捕者的家人跟着遭殃，房子被收走，亲戚朋友躲开。邻居分走房间，学校里的孩子被要求用纸贴住课本上倒台元帅的脸。</p>
+<p>夫妻、亲子之间的信任也裂开了。有妻子宣布同丈夫断绝关系，有孩子写信宣布不认父亲。也有人冒险伸手，依达靠几位同学和家长轮流收留才活下来，每家只敢留她几天，怕邻居起疑。</p>
+<h3 class="marker">想回到大家中间</h3>
+<p>父母进了劳改营，孩子常被送进儿童之家，有的被改了名字。撑住许多家庭的是祖母和外祖母，她们变卖东西、打零工，把孙辈拢在身边，费吉斯称之为苏联历史上很了不起的事迹。</p>
+<p>让人意外的是，很多这样的孩子长大后更想当一个好的苏维埃人。依达被逐出学校的游行队伍后，又受邀参加体操表演。她回忆：“我想在破碎的世界中重返完整。我再次感到，自己从属于一个庞大的‘我们’。”</p>
+<p>有人加入共青团时当众同父母划清界限，有人在履历上编一个干净的来历。对他们来说，相信这个制度比怀疑它好受，也安全。</p>
+<p>劳改营里的母亲则靠一点点信件和包裹维系孩子。有些孩子多年后见到母亲，只当是个穿冬衣的陌生农民。</p>
+<p>布舒耶娃带着婴儿进了阿克莫林斯克劳改营，另两个女儿先进孤儿院，几年后才接到身边。安吉丽娜两岁就离开母亲，在车站见到穿棉袄毡靴的她，吓得直往后缩，说那是一个农民伯伯。</p>
+<h3 class="marker">打仗反倒松了一口气</h3>
+<p>1939年西蒙诺夫娶了热尼娅·拉斯金娜，有了儿子阿列克谢，不久又撇下母子去追求女演员谢罗娃。战争初期他写给她的《等着我吧》传遍军营，他也从此名利双收。</p>
+<p>1941年的溃败里，他在什克洛夫镇劝惊慌的犹太人留下，说德军到不了。几天后德军占了那里，约6000名犹太居民遇害。多年以后他才承认，军队的混乱出自大清洗。</p>
+<p>战争头几个月谣言和怨言一起冒出来，很多人因为说了几句前线不利就被抓。军队靠宣传，也靠强制，后退者要受严厉处罚。列宁格勒被围困，书中说死于疾病和饥饿的也许有100万人。</p>
+<p>战争极其残酷，书中引的估计是2600万苏联公民丧生。可很多人回忆，那几年反而自由。军情紧急，人们顾不上害怕，开始自己拿主意、互相说实话，出身不好的人也有了上学和立功的机会。</p>
+<p>诗人阿赫玛托娃后来感叹，最美好的岁月竟是战争年代。老兵作家康德拉季耶夫看得更苦，他说我们拯救了祖国，同时也拯救了斯大林政权。</p>
+<h3 class="marker">面具戴久了</h3>
+<p>胜利没有带来放松。房子毁了，农村缺男人，乌克兰又闹饥荒。戈洛温这样的受害人家仍背着污点，新起的专业阶层则学会了按规矩表态。一名工程师总结成功之道，是闭上嘴，戴上面具。</p>
+<p>西蒙诺夫当上大刊物主编和作家协会要员。1949年反犹浪潮里，他对朋友博尔切戈夫斯基说：“如果你来，我会觉得，必须以更强烈的词句来谴责你。”他开除了犹太编辑，热尼娅一家有人被判25年时，他也没有伸手。</p>
+<p>受过打击的家庭继续小心过日子。很多孩子不知道亲人为什么不在，父母编一个说法，他们就照着填表。诚实可能毁掉前途，撒谎反而是爱护。</p>
+<p>1953年3月斯大林去世。很多人痛哭，很多人害怕以后更糟。一个小女孩发现外祖母躲在屋顶上流泪，老人说是因为高兴，斯大林杀了她的儿子、兄弟、丈夫和父亲。孩子这才第一次知道家里的事。</p>
+<h3 class="marker">回来以后</h3>
+<p>大批囚犯回家了，团圆往往很难。父母认不出子女，有人带回一身病和虱子，有人的父亲带着新妻子回来。还在信里热络的父女，见了面无话可说。很多人绝口不提营里的事，怕连累孩子。</p>
+<p>1953年的大赦放出约100万人，占古拉格总人口的四成，政治犯大多不在其中。他们要一件件申诉，到1955年4月，复审过的案子里只有4%放人。1956年赫鲁晓夫在党代会上批判斯大林，平反才大量展开。</p>
+<p>宽恕也有。库兹明来求饶恕，戈洛温夫妇信教，原谅了他，还让他搬来做邻居。安东尼娜不赞成，母亲说真正的基督徒应当原谅敌人。三个人后来葬在同一块墓地。</p>
+<p>西蒙诺夫承认斯大林的错误，却舍不得否定他。他50岁时当众说自己做过许多惭愧的事，晚年帮受压的作家出书，可1979年仍参与整治一本文学刊物，连女儿未婚夫也一起指控。</p>
+<p>沉默一直拖到苏联解体前后。有人六十多岁才知道父亲的下场。安东尼娜到九十年代中期才敢告诉女儿自己是富农出身。与此同时，也有不少受过害的老人怀念斯大林时代的秩序和青春。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">费吉斯不打算解释恐怖怎样起源。他要看的是，这套统治怎样住进人的心里，让受害的人自己也帮着它运转。</p>
+<h3 class="marker">从管住嘴到管住自己</h3>
+<p>引言借一位俄罗斯历史学家的话点明主旨，斯大林制度真正持久的遗产，是<span class="anchor">潜入我们内心的斯大林主义</span>。全书几百页家事，都可以看作给这句话找证据。</p>
+<p>起点很朴素，是怕。二十年代党鼓励互相监督，人们发现只要表面合乎理想，真实的自己可以藏在暗处。这时里外还分得清，家里一套，外面一套。</p>
+<p>三十年代，这道界线开始难守。共用公寓让私下没有地方可去，学校把孩子变成家里的外人，大人连在孩子面前也要小心。父母为了保护子女，干脆不传家史和信仰。沉默本来用来对外，结果把家里人也隔开了。</p>
+<p>旧的价值也没有马上消失。安东尼娜说自己从没真正相信党，可作为苏维埃医生又感到自豪。费吉斯推测她过着双重生活，公开时守苏维埃的规矩，私下仍被基督徒农民的价值观牵着。很多人都是这样两头拉扯。</p>
+<p>大恐怖把它推到极端。普里谢维恩在日记里担心，人们太善于藏话，可能会失去讲真话的能力。</p>
+<p>人人戴着面具，就没人知道别人面具后面是什么。邻居看着像好公民，也可能是敌人，告发于是显得有道理。不信任和告发互相喂养，这套机器并不需要每个人都狂热。</p>
+<h3 class="marker">怕和信常常长在一起</h3>
+<p>如果只是害怕，事情会简单得多。书里反复出现的是另一种人，他们受了苦，却更用力地去相信。</p>
+<p>一个原因是相信能止痛。一位富农的孩子说得很直白，相信斯大林的正义让处罚更容易接受，也带走了恐惧。承认父母无辜，等于承认自己投身的事业在害人，很多人承受不起。</p>
+<p>另一个原因是想有归属。依达走回游行队伍时的喜悦是真的，安东尼娜盼着戴红领巾的心情也是真的。被踢出去的人最想回来，而回来的价钱常常是同过去一刀两断。</p>
+<p>西蒙诺夫的经历把这几条线串在了一起。少年时他看见亲戚被抄家，并不害怕，当成例行公事。1934年他相信劳改能改造人，也相信自己的贵族出身能靠文章洗掉。1937年有人怀疑他，他马上用攻击别人来证明忠诚。</p>
+<p>每一步单看都不大，有理由，也有好处。他晚年说自己已经习惯了邪恶，习惯两个字很准。他没有哪一天决定做坏事，只是一次次把疑虑咽下去，直到咽下去不再费力。</p>
+<p>还有现成的说辞。打鸡蛋那句话让人可以一边惋惜被抓的熟人，一边觉得大局没错。费吉斯说，多数人接受这套思想，起因是羞耻和恐惧，谈不上向往。可一旦接受，它就成了过日子的支柱。</p>
+<p>还有一种办法是把自家人和别人分开看。西蒙诺夫1931年看着继父被带走，认定那是误会，同时相信别的被捕者多半有罪。这样一来，亲身经历的冤案不会动摇整个信念，反而显得只是个例外。</p>
+<h3 class="marker">家里传下去的东西</h3>
+<p>书里的家庭并不只是被动挨打。许多孩子靠祖母和外祖母保住了另一套是非。德利巴什的外祖父母直接告诉她，父母是无辜的好人，受了不公的惩罚。这种话只能在门里说，却给孩子留下一块不归国家管的地方。</p>
+<p>可那块地方很脆弱。德利巴什后来还是入了团，她回忆：“当我加入共青团，成为‘我们’中的一员，当我与同代人打成一片，成为他们的领袖，我就不再害怕了。”长辈给的真话抵不过想活得像个正常人的愿望。</p>
+<p>有些夫妻靠同样的遭遇认出彼此，又不敢告诉女儿。一位丈夫认为这种团结一心比爱情更要紧，他说：“爱情会远去，但团结一心就只会紧紧相连。”直到1992年读到赔偿受害者的法令，他们才向女儿说出自己的历史。</p>
+<h3 class="marker">打仗时露出的另一种可能</h3>
+<p>战争那几年是一个很好的对照。危险来自敌人，人们反倒敢说话、敢担责。一位科学家说，战时半夜被安全人员叫醒，他一点也不怕，换在三十年代早吓个半死。</p>
+<p>这段记忆后来也被争夺。政权用胜利证明制度正确，勃列日涅夫时代更把纪念办得隆重。老兵记得的却还有另一层，就是自己拿过主意、互相信得过。同一场战争，既能给体制添光，又藏着对它的质疑。</p>
+<p>可见恐惧和顺从并非俄罗斯人天生如此，环境一松，人很快就变了样。战后希望落空，面具又戴回去。这时抓人少于大恐怖时期，配合却更自觉。费吉斯把这类尽心办事的技术人员和官员叫作<span class="anchor">普通的斯大林主义者</span>。</p>
+<p>西蒙诺夫是他们的代表。1949年他如果装病或不发言，顶多丢掉职位，并没有坐牢的危险。作者明确认为他有选择余地。被他伤害的朋友也说，那主要是野心和奴性。</p>
+<p>这一点很要紧。体制靠暴力立起来，后来靠许多并未被枪指着的人一天天维持。</p>
+<p>书里另一些参与者说法也类似。有位当过举报人的老人坚持自己是被逼的，又认为举报的是真间谍，毫无悔意。有个前看守说起看管囚犯的事，反问自己又能做什么。费吉斯很少替他们下判决，他让这些话并排摆着，读者能看见服从可以有多少种理由。</p>
+<h3 class="marker">斯大林死后还在</h3>
+<p>恐怖停了，习惯没停。归来的人不敢讲，子女不敢问。书里一对母女在战后同住了12年，女儿回忆母亲太害怕，不敢告诉她，她也太害怕，不敢提问。</p>
+<p>沉默的代价落在关系上。父母把受过的苦藏起来，本意是保护孩子，结果孩子不认识父母。等到可以开口的时候，有些人已经去世，有些人除了官方的说法，想不出别的话来讲自己的一生。</p>
+<p>赫鲁晓夫批判斯大林以后，很多人仍然小声说话。有人受访时看见录音设备就紧张，有人直到2004年还感到害怕。当年学会的东西没有一纸文件能撤销。</p>
+<p>记忆本身也被改过。有些幸存者更愿意记住建设、胜利和集体，因为那让受过的苦有个意义。诺里尔斯克是囚犯建起来的城市，一些老人却以它为荣。怀念斯大林的情绪里，混着青春和晚年的不安。</p>
+<p>西蒙诺夫写过几行诗，意思再清楚不过：“主编可以要求删除我诗句中的斯大林，但无法帮助我赶走我灵魂中的斯大林。”</p>
+<p>费吉斯下了一个很重的判断：“造就一个坚忍、被动已成规范的社会，就是斯大林的持久成就。”有人把这种忍耐当美德，他看到的是忍耐的另一面，认命。</p>
+<p>从戈洛温娜一家往外看，可以得出一种读法，这是从全书推出的概括。压迫最深的后果，是让人把自我保护当成了自己的性格，危险过去很久，身体还在照旧行动。德利巴什的女儿对家史一无所知，却从小害怕同官方打任何交道，她管这叫<span class="anchor">遗传的恐惧</span>。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">下面三处都很短，都是极私人的时刻。一次是夜里隔门偷听，一次是一封回信，一次是荒路上的一句话。</p>
+<h3 class="marker">门外的女儿</h3>
+<p>大恐怖里，很多党员靠相信自己清白来安慰自己。艾莱娜·邦纳记得一个夜晚，她的父母都是忠诚党员，刚有一位亲近的朋友被捕。她半夜醒来，走到父母门口。</p>
+<p>她听见的是这样的场面：“饭厅里漆黑一团，但父母房内仍有声息。我走近他们的门口，能听到母亲在抽泣。然后，她开始讲话，复又哭起来，我以前从没见过她哭。”</p>
+<p>母亲停下哭泣追问：“你相信这个噩梦吗？”她数着朋友的名字，“你相信，阿克斯他……你相信帕维尔他……”，话都只说半句，最后轻声说：“我知道，你其实也不信。”父亲用一种陌生的、哀求的声音叫着母亲的昵称，回答：“我怎么敢不信呢？”停了一会儿又说：“毕竟，他们还没来逮捕你我。”</p>
+<p>这段好在全用声音。女儿看不见屋里，只听见父亲下床踱步，朝窗五步，朝床五步，像钟摆，接着一根火柴擦亮。一个人拿不定主意的样子，不用任何心理描写就出来了。</p>
+<p>母亲的话也值得听。她先发火，说自己认识那位朋友的时间是认识丈夫的三倍。熟人是不是敌人，本来可以凭几十年的交情判断，可这点凭据在逮捕令面前不作数了。她那些说不完的半句话，缺的正是敌人两个字，谁也不愿把它安到朋友头上。</p>
+<p>回忆还保留了孩子的动作。她听见父亲起身，立刻从门口跳开，怕被发现。十几岁的人已经知道，偷听到这种话是件危险的事，连在自己家里、对着自己父母也一样。</p>
+<p>父亲说的是不敢不信。他把能不能相信变成了敢不敢相信，等于承认信念已经由恐惧撑着。后一句更叫人难受，只要还没轮到自己，就还能把这套说法维持下去。</p>
+<p>门外的孩子听懂了。她由此知道快轮到自家了，也知道大人嘴上说的和心里想的可以是两回事。耳语家庭的孩子，就是这样上的第一课。</p>
+<p>这个场面也照出忠诚党员的困境。他们的信念是真的，怀疑也是真的。一旦承认朋友冤枉，就得承认自己信的东西在杀自己人。夫妻俩把门关上才敢讨论，可门挡不住一个醒着的孩子。</p>
+<h3 class="marker">一封故意认罪的信</h3>
+<p>丽莎小时候跟着母亲讨饭，革命后进工厂、入了党，过上好日子，打心眼里感激苏维埃。丈夫和她先后被捕。十五岁的女儿卓娅写信到狱里。</p>
+<p>这个出身很要紧。对丽莎来说，女儿穿上丝绸裙子站起来唱歌，是她亲身从街头走到体面日子的证明。她说过愿为苏维埃政府献出生命，也说过若早知丈夫背叛，会亲手掐死他。写这封回信的人，本来就是信的。</p>
+<p>信里写道：“亲爱的妈妈，我现在15岁了，计划加入共青团，我想知道你是否有罪。我一直在想，你怎么可以背叛我们的苏维埃政权？毕竟，我们过得很好，你和爸爸都是工人。”</p>
+<p>她还记得妈妈做的丝绸裙子和买来的糖果，说当初要是只让她们穿棉布裙就好了。接着她摆出两条路。妈妈无辜，她就不入团，永远记恨抓人的人。妈妈有罪，她就不再写信。末了她说：“妈妈，告诉我真相。我宁可你是无辜的”。</p>
+<p>丽莎当时只剩一页信纸。她想了一会儿，用大写字母写道：“卓娅，你是正确的。我有罪。加入共青团。”接着告诉女儿，这是最后一封信，祝她和妹妹快乐。</p>
+<p>写完她把头撞在桌上哭，对难友说还是让女儿恨自己吧。入不了团，女儿就成了异己分子，会反过来恨这个政权。据难友回忆，从那以后丽莎不再提女儿，也没有再收到来信。</p>
+<p>最难受的是句子的顺序。她先肯定女儿，再认下罪名，然后叫她入团。每一句都在把女儿推向安全的一边，把自己留在另一边。</p>
+<p>难处全在孩子提出的条件里。卓娅把决定权交给母亲，而说实话会毁掉女儿的前途。丽莎于是给出对自己最不利的回答。一句解释也没有，因为任何解释都可能让女儿看出破绽。来信长而乱，回信短而硬，这个对比本身就在说话。</p>
+<p>卓娅的信也值得细看。丝绸裙子和糖果原是日子变好的证据，到了这时却成了嫌疑，女儿怀疑那些是敌人的钱买来的。学校教的那套逻辑，已经能让孩子回头审查自己的童年。</p>
+<p>书里有不少孩子主动背弃父母，这一回却是母亲替孩子安排好了背弃。母爱还在，可它只能用断绝关系的方式表达。国家没有进屋拆散她们，母亲自己动了手。</p>
+<p>把这封信同前面的安东尼娜放在一起看，孩子进入苏维埃社会的那扇门，常常要用切断来历来换。有人自己动手切，有人由父母代劳。卓娅后来过得怎样，这个故事没有交代，读者只能停在那一页信纸上。</p>
+<h3 class="marker">荒路上的一句话</h3>
+<p>安东尼娜老了以后，回到当年流放的西伯利亚定居地。路上遇见一个年纪相仿的当地女人，对方很自然地说自己是富农的女儿，1930年被送来的，口气里还带着自豪。</p>
+<p>她是专程旧地重游。定居地早已没有人住，从路上还能望见营房的废墟立在高高的铁丝网后面。童年最苦的三年就在那里，而让她开口的，偏偏是废墟旁一场偶然的闲谈。</p>
+<p>她后来讲起当时的震动：“我感到震撼，从未听人公开说出自己是富农的女儿，像我一样。我从没想到，说出这些话语，可以不带一丝羞耻。更何况，这个女人讲出时明显感到自豪。”</p>
+<p>对方说话时，安东尼娜下意识朝四周张望。过后她问自己：“我到底怕什么？”她为自己的胆怯感到羞耻。定居地早就撤销了，并没有人在监听这条路。</p>
+<p>等那人走开，路上只剩她一个。她大声说：“我是个富农的女儿。”这句话她在脑子里对自己说过一千遍，出口还是头一回。然后她走到河边，用河水洗了洗，为父母祈祷。</p>
+<p>这段叙述的力量在于顺序。先是别人随口说出禁忌，再是身体抢在脑子前面去找偷听者，然后才是羞耻和开口。讲的人把自己最不体面的那一下张望也留下了，整段因此可信。</p>
+<p>费吉斯把正文停在这里，几乎不加评语。场面小得很，没有听众，也没有谁道歉。可正因为旁边没人，才看得清那个偷听者早就搬进了她自己心里。</p>
+<p>这和戈洛温家离村那天正好对照。那天全村人站在两旁，没有一个敢出声。安东尼娜回忆：“没人拥抱我们，没人说再见。”几十年后轮到她出声，身边却一个听众也没有。</p>
+<p>在此之前，她对丈夫、同事、朋友和女儿隐瞒了几十年。对着空路说话，看上去什么也没改变，可那是她为自己做的事。她接着想到父母，洗净和祈祷像是把这件事先告诉了他们。</p>
+<p>开头那个八岁女孩被迫学会不出声，结尾的老人终于出了声。两头一合，书名也落到了实处。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这是一部分量很重、也很好读进去的书。它最强的地方是材料，需要留神的地方也出在材料上。</p>
+<h3 class="marker">哪些地方站得住</h3>
+<p>它让人信服，靠的是家里的东西。信件、日记、照片藏了几十年，研究者同纪念学会一起收集，再请家里的老人解释，还同档案互相核对。很多家庭跨几十年跟到底，能看见一个选择后来长成什么样。</p>
+<p>它对人也公道。受害者里有信斯大林的，加害的链条上有被逼的，西蒙诺夫既做过亏心事，也肯审问自己。书里很少把人简单分成好坏。</p>
+<p>写法也值得称道。概括的判断紧跟着具体的人，数字紧跟着一间屋子、一封信。读者很少需要相信作者的一面之词，多半能自己从原话里听出滋味。</p>
+<h3 class="marker">哪些地方要打折扣</h3>
+<p>第一是记忆。许多事是几十年后讲的。作者自己也提醒，受访者会把读过的劳改营回忆录当成亲身经历。他做过核对，可内心感受这类东西，很难再找旁证。</p>
+<p>第二是样本。团队电话访问了一千多人，再挑出若干家庭，条件之一是必须留有档案。作者提到，电话里接触的人绝大多数没有私人文件，在彼尔姆尤其难找。有东西可存的家庭，未必能代表沉默得最彻底的那些人。识字少的农家，声音想必更弱。</p>
+<p>第三是结论的口径。书里给出的多是个案，说服力很强，却数不出各种态度各占多少。多数人出于羞耻和恐惧才接受体制，这个判断合理，但更像从许多故事里得出的看法。</p>
+<p>第四是篇幅。西蒙诺夫占得很多，他的文坛往来写得细，有几段读起来像另一本传记。他是名人和得利者，拿他代表普通的斯大林主义者，要记得这层距离。中间几章案例一个接一个，人名多，容易串。</p>
+<p>没有受过波及的家庭和真心快活的人，书里写得少。作者说前者在统计上极少。</p>
+<p>重心还在俄罗斯人和城市读书人身上。被整族驱逐的少数民族着墨很少，想了解那部分得另找书。1917到1925年前后出生的一代是主角，更年长的人怎样看这一切，多从子女嘴里转述。</p>
+<p>中文读起来大体顺畅，个别句子翻译腔重，还有混进正文的乱码和时间记录，引用时最好核对纸书。</p>
+<p>我的总评是，这本书值得花时间。它没有提供一个关于极权的漂亮理论，给的是几百个具体的选择。读完再看那些告发、背弃和沉默，很难轻易说换作自己一定不会。</p>
+<h3 class="marker">怎么读</h3>
+<p>时间不多的话，读引言、写大恐怖的第四章，再读最后两章归来和记忆。人名容易混，可以先记住戈洛温娜和西蒙诺夫两家，别的故事当作它们的旁证来读。想看一个普通人怎样变成体制的帮手，就把西蒙诺夫的段落连起来读。附在前面的导读出自许知远，可以后看。</p>
+<p>想了解政治斗争和高层决策的人，这本书给得不多。想知道一张饭桌上什么话能说、什么话不能说，它几乎无可替代。</p>
+<p class="closing-quote">能放心地对身边人说一句实话，这件平常事在书里要用几代人去换。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据的是一份中文电子文本，收入理想国译丛，未注明译者。引语、数字和人物经历都取自书中，没有另补书外材料。</p><p>2. 通读了引言、九章正文和后记。书末注释与参考文献没有细读，卷首许知远的导读不算费吉斯的文字。</p><p>3. 电子文本有少量乱码、错字和混入正文的时间记录。译名和个别细节在书内偶有出入，以上下文较一致的说法为准。</p><p>4. 书中伤亡和迫害数字是作者采用或引用的估计，本文照录，未另行核对后来的研究。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《耳语者》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E8%80%B3%E8%AF%AD%E8%80%85#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>

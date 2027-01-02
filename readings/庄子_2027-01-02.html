@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>庄子 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%BA%84%E5%AD%90#catalogue" title="把《庄子》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">庄子</div><p class="cover-sub">在一个人人要分高下、辨是非、讲用处的世界里，怎样保住自己</p></div>
+<div class="cover-meta"><p><strong>著者</strong>庄周及其后学</p><p><strong>译本</strong>方勇 译注　中华书局《中华经典名著全本全注全译丛书》2015年第2版</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从大鹏起飞到天下学术的分裂，三十三篇按顺序讲一遍</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">是非、用处、生死，三道关口上的同一个问题</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">庖丁的刀、濠水上的鱼、惠子的墓</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">哪些地方说服人，哪些地方要打个问号</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">全书三十三篇，分内篇七、外篇十五、杂篇十一。它几乎不摆定理，多用故事说话，大鱼、厨子、木匠、骷髅和孔子轮番登场，追问人怎样活得不伤本性。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　世人忙着争是非、求名利、讲有用，结果把自己赔了进去。庄子一派劝人放下成见和得失心，顺着事物本来的样子走，连生死也当作四季轮换。能做到这一步的人，书里叫真人、至人，他的自在叫逍遥。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合心里绷得太紧、又不满足于几句安慰话的读者。先读内篇七篇，再挑《秋水》《达生》《山木》《外物》《天下》，其余随兴翻。</p></div>
+<div class="primer"><p><strong>怎么看这本书里的人</strong>　书中的孔子、老聃、黄帝常常是借来说话的角色。孔子有时挨训，有时替庄子讲道理，不能当史实看。《寓言》篇自己说得明白，全书“寓言十九”，借别人的嘴讲自己的话。</p></div>
+<h3 class="marker">一条大鱼和一只大鸟</h3>
+<p>《逍遥游》开篇，北海有条叫鲲的鱼，大得不知几千里，化成叫鹏的鸟，击水三千里，乘风升到九万里，飞往南海。知了和小斑鸠笑它，自己蹿上树枝就够了，何必跑那么远。庄子说小的见识够不着大的，就像朝生暮死的菌子不知道一个月有多长。</p>
+<p>可大鹏也得靠厚厚的风托着，列子能乘风走上十五天，同样离不开风。他们都“犹有所待”。真正的自在要顺着天地之气游于无穷，所以说“至人无己，神人无功，圣人无名”。随后尧要把天下让给许由，许由不接，说小鸟在深林筑巢只占一根树枝。</p>
+<p>文章还排出几层高下。最下面是才智够做一个官、品行能合一国之君心意的人。比他们高的是宋荣子，全世界夸他也不更起劲，全世界骂他也不沮丧。可在庄子看来，宋荣子守住了内外和荣辱的分界，还没有到头。</p>
+<p>篇末是庄子和好友惠子的对话。惠子种出一个能装五石的大葫芦，嫌它没用，砸了。庄子说为什么不把它绑在身上浮游江湖。惠子又说有棵大樗树，木匠看都不看。庄子说那就把它种在“无何有之乡，广莫之野”，在树下闲躺，没人来砍。</p>
+<h3 class="marker">是非是怎么吵起来的</h3>
+<p>《齐物论》从南郭子綦靠着几案出神讲起。他说自己刚才“吾丧我”，把那个固执的“我”忘掉了。接着他描写大风吹过山林，各种洞穴发出各样声响，再转到人身上。人心整天钩心斗角，形体和精神一起耗下去，庄子叹这是大悲哀。</p>
+<p>吵架的根子在“成心”，也就是每个人先装好的一套看法。从这边看是对的，从那边看就错了，儒家和墨家互相否定，正是如此。庄子主张“莫若以明”，站到圆环中心去看两边。养猴人给橡子，早三晚四猴子发怒，早四晚三就高兴，总数一个没变。</p>
+<p>言语本来要表达意思，可各家一旦只求压倒对方，“道隐于小成，言隐于荣华”。辩论也分不出真假。你赢了我，未必你就对。找第三个人来评判，他赞同你、赞同我、两边都不赞同或都赞同，同样评不了。</p>
+<p>再往下是著名的一句“天地与我并生，而万物与我为一”。王倪三次被问都说不知道，人睡湿地会腰疼，泥鳅却不会，谁知道哪里才是正经住处。长梧子说人在梦里不知是梦。篇末庄周梦见自己是蝴蝶，醒来分不清谁梦见了谁，这叫“物化”。</p>
+<h3 class="marker">在刀口底下过日子</h3>
+<p>《养生主》很短，开头说生命有限而知识无限，拿有限追无限，会累垮。接着是庖丁解牛，讲顺着牛体本来的缝隙下刀。又讲泽地里的野鸡走十步才啄到一口，也不愿关在笼里。老聃死后，秦失吊唁只哭三声，认为来是应时，去是顺命。</p>
+<p>《人间世》写的是乱世怎么和有权的人打交道。颜回想去劝卫国暴君，孔子说你去了多半送命，先得做到“心斋”，清空成见和求名之心，让心像空房间一样等着事情进来。叶公出使齐国，早上受命晚上就要喝冰水，孔子教他传话不添油加醋，做不了主的事要“知其不可奈何而安之若命”。</p>
+<p>颜阖要去教一位天性残暴的太子，蘧伯玉告诫他，表面要随和，心里别被带走。螳螂举起胳膊挡车轮，是高估了自己。养虎的人不给它活物和整只的食物，怕它扑杀撕咬时发起凶性。顺着对方的脾气，才保得住自己。</p>
+<p>后半篇转到树和残疾人。匠石不理一棵大得能遮几千头牛的栎树，夜里树托梦说，果树因为有用被人折断，自己求没用求了很久。支离疏身体畸形，征兵时大摇大摆，领救济时有他一份。楚狂接舆唱给孔子的歌里说，当今之世能免受刑罚就不错了。</p>
+<h3 class="marker">丑人、真人和浑沌</h3>
+<p>《德充符》请出一批断脚的、貌丑的人。兀者王骀收的学生和孔子一样多。申徒嘉被同学子产嫌弃，反问他怎么只盯着形体。哀骀它奇丑，男男女女却舍不得离开他。篇末庄子对惠子说，所谓无情，是“不以好恶内伤其身”。</p>
+<p>《大宗师》讲以道为师。古时的真人睡着不做梦，不贪生也不怕死。泉水干了，鱼靠唾沫互相润湿，“不如相忘于江湖”。子来快死时说，造化像铁匠，把我打成什么都行。子桑户死了，朋友对着尸体弹琴唱歌。颜回忘掉仁义礼乐，最后达到“坐忘”。</p>
+<p>女偊说学道有次第，先能把天下置之度外，再忘掉外物，再忘掉生死，然后心里豁然明朗。书里把这种在万物纷扰中保持的安宁叫“撄宁”。末尾子桑在连日大雨里又病又饿，弹琴问是谁让自己穷到这地步，只能归给命。</p>
+<p>《应帝王》谈治理。无名人的回答是心要淡泊，顺着万物自然，不掺私心。神巫季咸给人看相，被列子的老师壶子接连换出的几种气象吓跑。最后，南海和北海两位帝王为报答中央之帝浑沌，替他开窍，<span class="anchor">日凿一窍，七日而浑沌死</span>。好心的改造要了他的命。</p>
+<h3 class="marker">伯乐的鞭子和大盗的口袋</h3>
+<p>外篇开头几篇火气很大。《骈拇》说仁义像多长出来的脚趾，野鸭腿短，接长了它要发愁。《马蹄》说伯乐烙马、削蹄、套笼头，马死了十分之二三，再训练奔跑，死了一大半。治天下的人犯的是同样的错。</p>
+<p>《胠箧》打了个比方。人怕小偷，把箱子捆紧锁牢，大盗来了连箱子扛走，唯恐你捆得不结实。田成子夺了齐国，连同圣人的那套制度一起夺走。于是有了“彼窃钩者诛，窃国者为诸侯”。作者由此喊出弃绝圣智，回到老死不相往来的古朴时代。</p>
+<p>《胠箧》里还有一段妙问。强盗的徒弟问盗跖，做强盗也有道吗。盗跖说当然，猜得出屋里藏着什么是圣，带头进去是勇，最后出来是义，懂得能不能下手是智，分赃公平是仁。道德的名目，坏人一样用得上。</p>
+<p>《在宥》主张对天下宽放不干预。崔瞿问怎样安定人心，老聃答千万别去搅动它。黄帝向广成子请教治天下，挨了批评，退下闲居三个月，改问怎样修身，才得到指点。云将向鸿蒙求教，鸿蒙拍着大腿蹦跳，只说不知道。</p>
+<h3 class="marker">天道搬到朝廷上</h3>
+<p>《天地》里，子贡见老人抱着瓮一趟趟浇菜，劝他用桔槔省力。老人说有机械就会有机巧的事，有机巧的事就会有机巧的心。华地守关人祝尧长寿、富有、多子，尧都推辞，守关人说儿子多了各给职事，钱多了分给别人，哪来的麻烦。</p>
+<p>《天道》的调子和前几篇不同，主张君主无为，臣下必须有为，还讲尊卑先后的次序。其中轮扁造车轮的故事很有名。老匠人对齐桓公说，下手快慢的分寸心里有数，嘴上传不给儿子，您读的圣人书不过是古人的糟粕。</p>
+<p>《天运》借师金之口说，礼法要随时代变，在鲁国照搬周制，好比在陆地上推船，丑女学西施皱眉只会吓跑邻居。</p>
+<p>孔子五十一岁去见老聃，说自己从制度里求道五年，从阴阳里求了十二年，都没得到。老聃说道没法当礼物送人，心里没有接应它的地方就留不住。仁义像先王留下的旅舍，可以住一晚，不能长住。</p>
+<p>《刻意》列出隐士、讲学者、功臣、钓者、练气者五种人，认为都不如恬淡养神。《缮性》说越想用俗学修复本性，离本性越远。</p>
+<h3 class="marker">河伯看见了大海</h3>
+<p>《秋水》里，黄河涨水，河神以为天下的美都在自己这儿，走到北海才知道渺小。海神说井蛙不可以语海，夏虫不可以语冰，中原在四海之内也像粮仓里一粒米。问答层层推进，归到不要用人为毁掉天然，牛马有四脚是天然，穿牛鼻是人为。</p>
+<p>后面接着几则短故事。邯郸学步的少年没学会别人的走法，连自己的也忘了。楚王派人请庄子做官，庄子说神龟宁可<span class="anchor">曳尾于涂中</span>，也不愿死后供在庙堂。惠子在梁国当相，怕庄子来抢，庄子说凤鸟看不上猫头鹰嘴里的死老鼠。</p>
+<p>《至乐》问世上有没有真正的快乐。庄子妻子死了，他敲着瓦盆唱歌，对惠子解释说，起初也难过，后来想明白人由气聚而成，现在又变回去，和四季运行一样。他枕着骷髅睡觉，骷髅托梦说死后没有君臣劳役，给多少好处也不肯复活。</p>
+<p>同一篇里，海鸟飞到鲁国郊外，鲁侯把它迎进庙里，奏乐敬酒，摆上牛羊猪肉。鸟又怕又愁，三天就死了。庄子说这是拿养自己的办法养鸟。爱一个生命，先得知道它要什么，这个故事到《达生》里又讲了一遍。</p>
+<h3 class="marker">手艺人的专注和处世的难题</h3>
+<p>《达生》满是能工巧匠。驼背老人粘知了像从地上捡，靠的是“用志不分”。赌瓦片的手很巧，赌黄金就发慌，外物看得重，心里就笨。斗鸡训练到像木头鸡一样，别的鸡掉头就跑。梓庆做钟鼓架子前斋戒，先忘赏赐，再忘毁誉，最后连自己的四肢形体也忘了。醉汉从车上摔下来受伤却不死，书里说是因为他心里没有惊惧。</p>
+<p>《山木》里，大树因无用活下来，主人家不会叫的鹅却因无用被杀。弟子问怎么办，庄子笑说处在材与不材之间，随即又说这还不够，要顺着道浮游。他在园中见螳螂捕蝉、异鹊在后，自己看得入神被守园人追骂，三个月不痛快。</p>
+<p>市南宜僚劝鲁侯抛开国君的包袱。他说乘船过河，一只空船撞上来，脾气再急的人也不发火；船上要是有人，喊三声没回应，就要开骂了。人能把自己变成空船在世上行走，谁还能伤他。</p>
+<p>《田子方》反复讲真，书里的孔子对颜回说，“哀莫大于心死”。宋元君招画师，别人恭恭敬敬，有一位回屋脱衣叉腿坐着，国君说这才是真画家。《知北游》里，东郭子问道在哪儿，庄子说在蝼蚁，在杂草，在瓦片，在屎尿。又说“天地有大美而不言”。</p>
+<h3 class="marker">杂篇里的大小寓言</h3>
+<p>《庚桑楚》写一位老聃弟子不愿被乡民供奉，他的学生又去向老子求养生之法，老子叫他学婴儿，整天哭嗓子也不哑。《徐无鬼》靠谈相狗相马逗笑了魏武侯，因为国君太久没听到家常的真话。牧马童子教黄帝，治天下只要去掉害马的东西。</p>
+<p>《则阳》里，戴晋人说蜗牛两只角上各有一国，为争地伏尸几万，梁王听完觉得自己的战争也不大了。</p>
+<p>同一篇里蘧伯玉活到六十岁，变了六十次看法，起初认定对的，后来又否掉。长梧地方的守关人说，种田马虎，收成也马虎。庄子接着说，对待自己的身心马虎，欲望就像杂草一样长出来，最后百病俱发。</p>
+<p>《外物》开头说忠臣未必受信任，苌弘死在蜀地，血藏了三年化为碧玉，可见善恶没有保准的回报。庄周借粮，监河侯许诺等收到封地税金就借他三百金，庄周说等那时只好到干鱼铺找我了。</p>
+<p>《外物》结尾说捕到鱼就忘了鱼篓，领会意思就忘了言语。《寓言》交代全书文体，寓言之外还有借长者之口的重言、随事变化的卮言。篇末阳子居去见老子时旅店人人让座，受教回来，别人敢同他抢座位了，架子没了。</p>
+<h3 class="marker">辞让、骂孔子和说剑</h3>
+<p>《让王》收了一串不要天下、不要官禄的人，许由、子州支父推掉帝位，跟着楚王逃难的屠羊说在复国后只肯回去宰羊，原宪说自己是穷，不算病。末尾几位为守节投水或饿死。</p>
+<p>周人的先祖大王亶父被狄人逼迫，对方要的是土地。他不肯为争养人的土地去害所养的人，拄着拐杖走了，百姓一路跟着他。子华子劝韩国国君，两条胳膊比天下重，身子又比胳膊重，何苦为一小块边地愁坏身体。</p>
+<p>《盗跖》里孔子去劝大盗改邪归正，盗跖痛斥历代圣王忠臣，说人活百岁算高寿，一个月里开口笑的日子不过四五天。孔子反被骂作“盗丘”，吓得出门三次抓不住缰绳。《说剑》像短篇小说，赵文王沉迷斗剑，庄子说剑有天子、诸侯、庶人三种，王爱的是最下等那种。《渔父》里一位老渔翁批评六十九岁的孔子多管闲事，教他守住真性。</p>
+<h3 class="marker">临终和回望</h3>
+<p>《列御寇》里，曹商出使秦国得了一百多辆车，回来笑庄子穷。庄子说替秦王舔痔疮能得五辆，你治得越下贱，车越多。庄子快死时弟子想厚葬，他说天地就是棺椁，日月星辰就是陪葬。弟子怕乌鸦啄食，他说给乌鸦蝼蚁吃都一样。</p>
+<p>《天下》是一篇先秦学术评论。作者叹原本完整的“道术”被各家割成碎片，依次评墨翟，评宋钘、尹文，评彭蒙、田骈、慎到，推崇关尹、老聃。写到庄周，说他“独与天地精神往来”，又能同世俗相处。最后批评惠施追着万物跑，回不了头。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">三十三篇出自不止一人之手，说法有出入，反复叩问的事却很集中。活在一个争胜负、抢名利、动刀兵的世界里，人怎样才能不把自己赔进去。</p>
+<h3 class="marker">先看人是怎样赔进去的</h3>
+<p>庄子一派看人，最先看到的是消耗。《齐物论》说人一旦有了形体，就同外物互相砍磨，跑得停不下来，忙一辈子看不见成果，也不知道归宿。形体在老化，心也跟着老化。人还活着，里面那个能感受、能应变的东西已经磨钝了。</p>
+<p>磨损人的名目很多。《骈拇》说小人为利送命，士为名送命，大夫为家族送命，圣人为天下送命，名声有高下，伤害本性却一样。臧和穀两个人放羊，一个读书丢了羊，一个赌博丢了羊，羊总归是丢了。把读书人和赌徒摆在一起，正是要拆掉为了好名目就值得的念头。</p>
+<p>身处那个时代，这种担心很实际。《人间世》里的人一接差事就担心性命，《则阳》里有人扶正受刑者的尸体，脱下朝服盖上，放声痛哭，责问当政者先立起荣辱、聚起财货，再来惩罚为此铤而走险的人。所以书里讲养生、讲全身，并不只是修身养性的雅事。</p>
+<p>更深一层的损耗在心里。《庚桑楚》说最伤人的兵器是心志，名剑也排在它后面。人为贵富显名焦虑，为好恶喜怒起伏，这些东西堵在胸中，人就静不下来。外面的刀斧躲得过，自己心里那把未必躲得过。</p>
+<h3 class="marker">第一道关是我对你错</h3>
+<p>《齐物论》找到的病根是“成心”。每个人都从自己站的地方看世界，看出的对错当然不同。作者并不想在儒墨之间当裁判，他怀疑裁判本身就立不住。人、泥鳅、猴子对住处的判断各不相同，梦里的人也以为自己醒着，凭什么认定我这一刻看到的就是定论。</p>
+<p>顺着走下去，就到了“以道观之，物无贵贱”。《秋水》里河神先以为自己最大，见了海才知道小；接着又想认定天地大、毫毛小，海神连这个也否掉。大小贵贱要看拿什么去比。放下那把自认为可靠的尺子，人就不必整天为高低胜负绷着。</p>
+<p>常有人把这读成什么都无所谓、什么都一样。书里的态度要细一些。海神紧接着说，懂道的人明白事理和权变，不让外物伤害自己，对安危祸福看得很清楚，进退很谨慎。看破高低，是为了看得更清楚。不分是非的和稀泥，书里并没有提倡。</p>
+<h3 class="marker">第二道关是有用</h3>
+<p>世人以为有本事总是好事。《人间世》给出一串反例，有果子的树被扯断枝条，成材的树没长大就挨斧头，漆树因为能取漆而受刀割。“山木自寇也”，招祸的往往正是长处。大栎树和支离疏靠着没用活到了头。</p>
+<p>可《山木》马上补了一刀，不会叫的鹅先下了锅。惠子嫌大葫芦没用，庄子却替它想出浮游江湖的用法。可见书中要破的，是只按别人的需要给自己定价。有用还是无用，要看对谁有用、拿来做什么。把全部心思押在躲避上，仍然是被外物牵着走。</p>
+<h3 class="marker">第三道关是生死</h3>
+<p>是非和得失还可以躲，死躲不开。书里谈死的地方很多，而且谈得越来越从容。秦失认为老聃来去都是顺时，子来说阴阳之于人不亚于父母，他没法违抗。庄子敲盆时并不否认起初难过，他靠想明白气的聚散，让悲伤过去。</p>
+<p>这条线在《养生主》里起头，一句“安时而处顺，哀乐不能入也”，到《大宗师》里子舆病得身体蜷曲，又照样说了一遍。说话的人从旁观的吊客变成了病人自己。道理要落到自己身上还说得出口，分量才显出来。</p>
+<p>《大宗师》的说法最完整，大地给我形体，让我活着劳碌，老来安逸，死后休息，所以认为生是好事的，也就该认为死是好事。丽姬出嫁前哭湿衣襟，进了王宫又后悔当初哭，长梧子借她发问，怎么知道死者不后悔当初贪生呢。怕死也可能只是另一种成见。</p>
+<h3 class="marker">出路是忘</h3>
+<p>对付这三道关，书里给的办法常常是一个“忘”字。南郭子綦忘掉我，颜回忘掉仁义礼乐直到坐忘，梓庆忘掉赏罚和身体，工匠的手指同所做的东西融在一起。《达生》说脚忘了鞋，是鞋合适；腰忘了带子，是带子合适。心忘了是非，是过得舒服。</p>
+<p>这样的忘并不等于昏沉。心斋讲的是虚，虚了才能接住东西；至人的心像镜子，来者照见，去者不留。庖丁遇到筋骨交错处照样提起十二分小心。放下的是计较和成见，注意力反倒集中了。庄子把这种状态叫作游，人在世上做事，心里不被事情拴住。</p>
+<p>忘到深处，是书里说的“真”。《秋水》分开天然和人为，牛马四足属天，穿鼻络头属人。《渔父》说“真者，精诚之至也”，勉强哭的人再悲伤也打动不了别人。礼节是世俗造出来的，真性从天那里得来。守住它，一个人不靠别人的称赞也站得稳。</p>
+<p>这也是惠子同庄子争论“无情”的要害。惠子问，人没有情还算人吗。庄子的意思是别让好恶钻进身体里伤自己。他自己在妻子死时难过过，惠子死后也寂寞。书要人放开的是那种抓住不放、越抓越伤的情绪。</p>
+<h3 class="marker">往天下推是少折腾</h3>
+<p>同样的道理推到政治上，就是“无为”。人心不能去搅，马不能按伯乐的法子改，浑沌不能凿窍。作者对打着仁义旗号的治理格外警惕，因为仁义可以被盗国者整套拿走。徐无鬼干脆对魏武侯说，爱民是害民的开始，为了道义停战又埋下战争的根。</p>
+<p>这里的声音并不统一。内篇多劝人抽身和自保，《胠箧》激烈到要毁掉斗斛秤锤，《天道》《天地》却在设计君无为、臣有为的秩序。译注者认为外杂篇有后学发挥，把全书当一个学派的思想汇集来读，比较合适。</p>
+<p>到全书最后，《天下》把天下的学问看作一件被打碎的整器。各家抓住一片就以为是全部，这和《齐物论》的成心是同一个毛病。这位作者批评墨家自苦、惠施好辩，也肯承认他们各有可取。看见自己只见到一角，是书里一直在教的事。</p>
+<h3 class="marker">话说不尽，所以讲故事</h3>
+<p>书还有一层自觉，它怀疑自己用的工具。轮扁说手上的分寸传不给儿子，《知北游》说道一说出来就错了，《外物》说得意可以忘言。可是话又非说不可，于是有寓言。作者不摆出结论逼人接受，而是造一只大鹏、一个骷髅、一位跛脚的哲人，让读者换个位置自己看。</p>
+<p>这也解释了这本书为什么常常刚立起一个说法又把它拆掉。处在材与不材之间，听着很圆滑，庄子立刻说似是而非。说万物与我为一，紧接着又问，既然为一，还能说话吗。它不愿让任何一句话变成新的成见。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">一个厨子宰牛，两位朋友桥上斗嘴，一个老人在故友坟前讲笑话似的故事。道理都藏在动作和对话里。</p>
+<h3 class="marker">庖丁的刀停下来的地方</h3>
+<p>庖丁为文惠君解牛，手、肩、脚、膝一起动作，皮骨分离的声响合着古代乐舞的节拍。国君赞他技术到了顶。庖丁放下刀说，自己追求的是道，比技术进了一层。起初看见的是一整头牛，三年后眼里不再有整牛，到如今凭心神去会，感官停下来，心神在走。</p>
+<p>这段开场先让人听和看。宰牛本是血腥的粗活，庄子却把它写得像一场舞，连国君都忍不住叫好。读者还没听到一句道理，先认下了这个人的本事。接下来厨子开口，话才有分量。他讲的三个阶段，也是一个人同难事相处的三种样子，先被庞然大物挡住，再看出部分，最后顺着它走。</p>
+<p>“彼节者有间，而刀刃者无厚，以无厚入有间，恢恢乎其于游刃必有馀地矣。是以十九年而刀刃若新发于硎。虽然，每至于族，吾见其难为，怵然为戒，视为止，行为迟，动刀甚微。”</p>
+<p>骨节之间有缝，刀锋薄得像没有厚度，<span class="anchor">以无厚入有间</span>，地方自然宽绰。好厨子一年换一把刀，因为他割肉；一般厨子一个月换一把，因为他砍骨头。庖丁的刀用了十九年还像刚磨过。换刀的快慢，就是同硬东西相撞的多少。</p>
+<p>庄子选刀来说事很巧。刀是消耗品，磨损看得见，数得出。人的精神耗了多少，自己往往不知道。一把用了十九年的新刀摆在面前，等于问读者，你这些年是在割，在砍，还是在走空隙。</p>
+<p>最见功力的是后半段。手艺到了这一步，遇到筋骨盘结处，他仍然警惕起来，目光停住，动作放慢，下刀极轻。做完才提着刀四面看看，心满意足，擦干净收好。游刃有余的人并没有把世界当成平地，他认得出哪里难，也肯在那里慢下来。</p>
+<p>文惠君最后说，从这番话里懂得了养生。牛体好比人世，满是关节和硬骨，刀好比人的精神。硬闯的人耗得快，一味不动手的刀也谈不上好刀。庄子给的路在两者之间，看清纹理，走空隙。开头那句拿有限追无限的担忧，在这里得到一个看得见摸得着的回答。</p>
+<p>这里也能看出书里的养生同保养身体不是一回事。《刻意》看不上熊一样攀援、鸟一样伸展的练气长寿术，《养生主》讲的是怎样在做事时不受损耗。庖丁照样天天宰牛，他没有躲进山里。所谓保全自己，是在最容易卷刃的活计里找到不卷刃的做法。</p>
+<h3 class="marker">桥上那场没分胜负的辩论</h3>
+<p>庄子和惠子在濠水的桥上闲走。全文很短。</p>
+<p>“儵鱼出游从容，是鱼之乐也。”惠子说：“子非鱼，安知鱼之乐？”庄子说：“子非我，安知我不知鱼之乐？”惠子说自己不是庄子，固然不知道庄子；庄子也不是鱼，不知道鱼的快乐，这就说全了。</p>
+<p>庄子答：“请循其本。”你问我怎么知道鱼快乐，问的时候已经认定我知道，才来问我从哪里知道。我是在濠水之上知道的。从逻辑上看，惠子的推论很紧，庄子最后一招是在“安知”两个字上做文章，把怎么会知道换成了从哪里知道。</p>
+<p>可这一换也点出了惠子漏掉的东西。庄子站在桥上，看着鱼来来去去，心里闲适，这份知觉先于任何证明。惠子要的是凭什么，庄子给的是当下在场。《齐物论》早说过辩论难定是非，这里两个最会说话的人果然没有说服对方，鱼照样在水里游。</p>
+<p>桥下的鱼在这里也重要。倘若两人坐在屋里空谈能不能知道别人的感受，这不过是一道论辩题。有了桥、水和游来游去的鱼，问题就带上了温度。庄子那句话起初只是看着高兴，随口一叹，惠子抓住了它，才有后面的往复。</p>
+<p>这一段的好处还在语气。两人你一句我一句，句式几乎一样，像拆招，也像老友逗趣。惠子不是书里的丑角，他每一步都逼得庄子换一个角度。没有这样一个较真的对手，庄子的话也显不出锋芒。</p>
+<p>篇章的安排也有意思。《秋水》前面大段讲认识有限，井里的蛙不知道海，人所知道的远不如不知道的多。写到最后，忽然来一句我知道鱼快乐。读者可以觉得庄子自相矛盾，也可以看出他的分别，推论得来的定论靠不大住，身在其中的感受却不必等推论批准。书没有替读者选。</p>
+<p>它同全书的大问题也接得上。人同万物隔着一层，这一层能不能跨过去。惠子守着界线，一步不让，清楚而可靠。庄子愿意相信闲适的心能同另一个生命相通。《马蹄》里伯乐按自己的尺寸改造马，濠上的庄子只是看着鱼，由它从容。</p>
+<h3 class="marker">坟前的石匠和斧头</h3>
+<p>《徐无鬼》里，庄子送葬经过惠子的墓，回头给跟随的人讲了个故事。郢地有个人鼻尖沾了一点白灰，薄得像苍蝇翅膀，叫石匠替他削掉。石匠抡起斧子，<span class="anchor">匠石运斤成风</span>，灰削得干干净净，鼻子丝毫无伤，那人站着面不改色。</p>
+<p>宋国国君听说后，叫石匠给自己也来一次。石匠说我从前确实能，可是能让我下斧子的那个人早就死了。故事到这里，庄子只接了一句：“自夫子之死也，吾无以为质矣，吾无与言之矣。”</p>
+<p>故事很短。斧头挥起来带着风，是全段最响亮的地方，接着声音一下子没了，只剩石匠说对手已经死去。庄子不写自己怎样悲伤，让石匠替他说出没处施展的滋味。从夸张到沉静，转得极快。读者刚要发笑，想起说话的人正站在坟前。</p>
+<p>妙处在重心的转移。人人以为故事夸的是石匠，石匠自己却说，绝技要靠那个敢站着不动的人。斧头再准，对面的人一缩脖子就完了。庄子把惠子放在郢人的位置上，意思是自己那些挥得虎虎生风的话，要有一个接得住、顶得住的人才成立。</p>
+<p>全书里惠子总在挨驳，葫芦的事被笑不会用大，濠水上被绕了回去。到了墓前才看出，这些争论对庄子有多重要。主张忘情、鼓盆而歌的书，在这里留下一句毫无遮掩的寂寞。庄子没有哭诉，只讲了一个带点滑稽的故事，收在两个“无以”“无与”上，分量全在克制里。</p>
+<p>同书里写死的几段放在一起，这一段最像平常人。庄子敲盆唱歌，讲的是气的聚散；子来临终，讲的是造化如铁匠。到惠子墓前，他没有搬出任何道理。生死可以看作四季，可少了一个人，有些话就再也没处说了。两面都留在书里，读起来才可信。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这本书最会松开人身上的结，给办法时却常常只给到一半。</p>
+<h3 class="marker">说服我的地方</h3>
+<p>最有力的是它对尺子的怀疑。大小、贵贱、成败从哪个角度量出来，这一问放到今天仍然管用。一个人被排名、头衔和别人的眼光逼得喘不过气时，《秋水》里那条发大水的河很值得重读一遍。自以为到顶的河神，走几步就见到了海。</p>
+<p>另一处是它看出好名目会被人拿走使用。仁义可以成为盗国者的门面，爱一只鸟可以把鸟养死。善意要先问对方受不受得了，这个提醒比许多道德教训实在。还有它谈死的态度，没有许诺来世，只请人把死放回四季一样的变化里看。能不能做到另说，听过之后恐惧会松一点。</p>
+<p>写法本身也说服人。同样讲看开，换成条目式的训诫，读两行就烦了。这本书让骷髅嫌人间太累，让蜗牛角上的两个国家打得尸横遍野，让河神脸上先得意后尴尬。读者笑的时候没有防备，道理就进去了。蜗角那一则尤其好，梁王听完只是怅然若失，没有人逼他认错。</p>
+<h3 class="marker">要打问号的地方</h3>
+<p>第一个问号在“安之若命”。叶公那一节说君臣之义无处可逃，做不了主就安之若命。这能帮人熬过无法改变的事，也容易让人把本可改变的事当成天意。书里有批评暴君的锋芒，却很少告诉人怎样一起把坏的局面改过来，给的多是个人怎样脱身。</p>
+<p>第二个问号在复古。《马蹄》《胠箧》向往人同禽兽杂居、老死不相往来的时代，抱瓮老人因为怕生机心，连省力的桔槔也不用。对机巧的警觉可以留下，退回蒙昧却算不上出路。译注者在前言里也说，这种理想天真而不切实际。</p>
+<p>第三是齐是非的限度。主张不定是非的书，骂起儒者和圣人来一点也不含糊。这说明作者心里仍有判断，本性受不受伤就是他的尺子。照这样读反而通顺，他要放下的是固执的成心。只拿几句无是非的话当处世口诀，很容易滑成什么都不管。</p>
+<p>还有一处要留神，全书文章的成色并不一样。内篇的故事层层相生，外杂篇有些段落把同一个意思换例子反复说，《天道》里尊卑先后的议论读起来更像另一家。《让王》称赞宁死不受辱的人，《骈拇》又把伯夷和盗跖放在一起批评。遇到这样的出入，不必强行圆成一套。</p>
+<h3 class="marker">怎么读</h3>
+<p>内篇七篇最整齐，值得一篇篇慢读，《齐物论》难，可以先读寓言，回头再啃议论。外杂篇里《秋水》《达生》《山木》最好看，《寓言》《天下》是理解全书的钥匙。《刻意》《缮性》较平，《盗跖》《说剑》《渔父》像另一路文章，苏轼以来不少学者怀疑是伪作。</p>
+<p>这个版本原文、注释、译文齐全，初读可以先看原文和译文，卡住再翻注。各篇题解带着译注者那个年代的评判用语，可以当一家之言。读的时候不必急着认同哪一句，书自己就常常回头拆掉刚说过的话。若只想带走一个场面，记住那把十九年的刀，遇到难处时它是放慢的。</p>
+<p class="closing-quote">两千多年过去，厨子的刀还在提醒人，硬处不必硬砍。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本解读依据中华书局《中华经典名著全本全注全译丛书》中方勇译注的《庄子》，2015年第2版。引文照录该书原文，人物与情节按原文转述。</p><p>2. 读过前言的主要部分、三十三篇题解和全部原文。注释未逐条阅读，译文只作个别查核。</p><p>3. 所用电子文本有生僻字脱落，例如汤问棘一节、庖丁解牛一节各缺个别字，引文避开了缺字处。作者归属与篇目真伪，依据该书前言的介绍。</p><p>4. 两千多年是依战国中期推算的书外常识。第四部分的评价是解读者的看法。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《庄子》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%BA%84%E5%AD%90#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>楚辞 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%A5%9A%E8%BE%9E#catalogue" title="把《楚辞》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">楚辞</div><p class="cover-sub">一个被赶走的人，怎样也走不开</p></div>
+<div class="cover-meta"><p><strong>著者</strong>屈原 宋玉等</p><p><strong>译本</strong>林家骊 译注，中华书局，中华经典名著全本全注全译丛书</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">《楚辞》是一部诗歌合集。打头的是战国楚人屈原的作品，后面跟着宋玉和一串汉代人的仿作。读完全书，会看见同一件委屈被人唱了好几百年。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　屈原忠心为国，遭谗言中伤，被楚王疏远流放。他写自己想远走高飞，又总在回头望故乡的那一刻走不动。后来的文人借他的口吻诉自己的不得志，一篇接一篇。</p></div>
+<div class="primer"><p><strong>读法</strong>　前半本是好诗，值得对着原文慢慢念；后半本的汉代拟作翻一翻就行。遇到满篇香草名不必逐个认，知道它们代表干净的品行就够了。</p></div>
+<table class="cast"><tr><th>作品</th><th>署名</th><th>大意</th></tr><tr><td>离骚、天问、九章</td><td>屈原</td><td>自述身世与委屈，追问天地古史，记流放路上的心情</td></tr><tr><td>九歌</td><td>屈原</td><td>祭神的歌，多写等人而等不到</td></tr><tr><td>远游、卜居、渔父</td><td>屈原（有争议）</td><td>神游天外，问卜，江边对话</td></tr><tr><td>招魂、大招</td><td>有争议或未定</td><td>喊一个走失的魂回家</td></tr><tr><td>九辩</td><td>宋玉</td><td>借秋天叹穷困失意</td></tr><tr><td>惜誓、招隐士、七谏、哀时命</td><td>汉人（惜誓作者存疑）</td><td>仿屈原，或叹世道，或召人归来</td></tr><tr><td>九怀、九叹、九思</td><td>王褒、刘向、王逸（九思有争议）</td><td>成组的代言之作</td></tr></table>
+<h3 class="marker">这本合集是怎么回事</h3>
+<p>“楚辞”两个字起初泛指有楚地味道的作品。据书前的前言，西汉刘向把屈原、宋玉等人的东西编在一起，题名《楚辞》，共十六卷，东汉王逸作《楚辞章句》时又添上自己的《九思》。我们今天读到的就是这样层层叠起来的一本书。</p>
+<p>屈原是楚国贵族，做过怀王的左徒。前言讲，秦国要拆散齐楚同盟，怀王被张仪用六百里土地哄着同齐国绝交，到头来只肯给六里。后来屈原被放逐，怀王死在秦国，新王继续听信谗言。秦将白起攻破郢都，屈原自沉汨罗江。诗里的委屈，都要放在这条线上读。</p>
+<p>这些诗大多一句里带一个“兮”字，读起来像叹气。句子长短不齐，念出声比默看顺得多。</p>
+<p>书里每一篇都是同一个排法，先有题解说明来历和大意，再是原文、注释、白话译文。前面还有一篇长前言，讲“楚辞”的名称、屈原和其他作者的生平。不熟悉古文的人，可以先看题解知道在说什么，再回头念原文。</p>
+<p>排在最前的是屈原名下的作品，随后才是宋玉和汉代诸家。这个顺序很要紧，后面的人几乎都在回应前面的一篇《离骚》，先认识它，往下读就不会迷路。</p>
+<h3 class="marker">离骚先从出身讲起</h3>
+<p>《离骚》是全书分量最重的一篇。开头像自我介绍，说自己是古帝高阳的后代，生在寅年寅月寅日，父亲给了好名字。天生底子好，还要自己修养，于是披江离、佩秋兰。紧接着就是焦虑，怕时间不等人，怕君王老去。</p>
+<p>他举尧舜和桀纣做对照，指责结党的小人带坏了路，君王却反信谗言对他发火。他辛苦培植的人才也变了质，诗里说是种下大片兰蕙，最后“哀众芳之芜秽”。别人忙着争抢，他早上喝木兰上的露水，晚上吃菊花的落瓣。</p>
+<p>委屈到最深处是这几句，<span class="anchor">亦余心之所善兮，虽九死其犹未悔</span>。心里认定是好的东西，死多少次也不改。他也动过退回去的念头，想脱下官场这身，用荷叶做衣、荷花做裳，别人不知道就算了。</p>
+<p>接着有个叫女媭的女子责备他，说鲧就是太直才丢了命，满屋子都是杂草，你偏不肯佩。他没有辩解给她听，转身渡过沅湘去找古帝舜陈述道理，历数夏商周的兴亡，认定只有德行好的人才配坐天下。</p>
+<p>中间有一段常被引用，“长太息以掩涕兮，哀民生之多艰”。叹气擦泪，为的是百姓日子难。往下又说许多女子嫉妒他长得好，造谣说他放荡。他把政敌的中伤写成后宫争宠，君臣关系在诗里一直带着情人之间的怨气。</p>
+<p>讲历史那一段也值得看。启和后羿放纵享乐，夏桀违背常理，商汤、大禹和周王敬慎用人，“举贤而授能兮，循绳墨而不颇”。他的政治主张并不玄，就是选有本事的人，照规矩办事。</p>
+<h3 class="marker">上天和求女都碰了壁</h3>
+<p>陈述完毕，诗忽然飞起来。他驾着龙和凤车，早上从苍梧出发，傍晚到昆仑的悬圃，让太阳神的车夫慢点走，<span class="anchor">路曼曼其修远兮，吾将上下而求索</span>。好不容易到了天门，守门人只是靠着门看他，不开。</p>
+<p>天上进不去，他转而去求女。先找洛水的宓妃，发现她貌美却傲慢无礼；又看上有娀氏的美女，请鸩鸟做媒，鸩鸟反说她不好；再想趁少康还没成家，追有虞氏的两位姑娘，又嫌媒人嘴笨。几场追求全落了空。通常的读法把这些美女看作能理解他的君主或知音。</p>
+<p>他去问占卜的灵氛，灵氛劝他走，“何所独无芳草兮，尔何怀乎故宇”。他犹豫，又请神巫巫咸降临，巫咸劝他趁年纪还轻去寻志同道合的人。眼看身边的兰和椒都不再芳香，他终于决定远行。</p>
+<p>车队过流沙、绕不周山、直指西海，乐声里正往高处走，忽然低头看见了故乡。车夫伤心，马也蜷着身子回头，走不动了。诗到这里收住，末尾几句说国里没人懂我，还恋故都做什么，我要去彭咸那里。彭咸据王逸的说法是投水而死的殷代贤人。</p>
+<p>远行前的那段描写值得细看。他折玉树的枝叶作干粮，让蛟龙架桥，叫西方的天帝渡他过河，千辆车子并排走，云旗在风里舒卷。排场越铺越大，他说姑且借这光景快乐一下。这个“姑且”已经露了底，快活是借来的，一低头看见故乡就还回去了。</p>
+<h3 class="marker">九歌是唱给神听的</h3>
+<p>《九歌》其实有十一篇。王逸说屈原流放到沅湘一带，见民间祭神的歌词粗鄙，便重新写过；书里也记下今人多认为它作于放逐之前。开篇《东皇太一》是迎最尊贵的天神，瑶席玉镇、桂酒椒浆，满堂香气和乐声。接下来有云神和太阳神，日神举箭射天狼星，一手拿北斗舀桂酒。</p>
+<p>最动人的是几首恋歌。湘水的男神和女神约了相见，两边都在等，两边都没等到。山中女神披薜荔、带女萝，乘赤豹赴约，在山顶一直站到天黑雨落。司命分两位，大司命管寿命长短，少司命管子嗣，后者那句“悲莫悲兮生别离，乐莫乐兮新相知”常被人单独拿出来念。</p>
+<p>黄河之神那一首写同游九河、南浦送别。末了两篇笔调一变，《国殇》写战死的兵士，战车相撞、短兵相接，身首分离仍不屈服；《礼魂》是很短的送神曲，愿春兰秋菊岁岁不断。</p>
+<p>祭歌的写法很热闹，巫者盛装起舞，钟鼓齐响，神降下来又飘走。云神那首让人看着天上叹气，大司命乘龙远去，留下的人结着桂枝发呆，说人的命数本有定分，聚散哪里由得自己。神来得快走得也快，祭神的人总在后面追望。</p>
+<p>山中女神那首尤其细。她等的人没有来，一会儿替对方找理由，说大概是想我而不得空；一会儿又疑心起来。天色暗了，猿猴夜啼，风吹树叶，只剩她一个人白白地忧伤。</p>
+<p>《九歌》里祭的有天神、有地上的山川之神，也有战死的人。神同人一样会爱、会失约，这是屈原别的作品里少见的松弛。</p>
+<h3 class="marker">天问一口气问到底</h3>
+<p>《天问》全篇几乎只有问句。按题解的统计是三百七十四句、一百七十二问。先问天地没分开时的事是谁传下来的，天有九重是谁量的，月亮为什么死了又生，里面是不是蹲着兔子。再问大地和洪水，鲧治水凭什么受罚，禹又怎样做成。</p>
+<p>问完自然问人事，夏启、后羿、商的祖先、纣王、周穆王和幽王，一路追到春秋。“天命反侧，何罚何佑”，老天到底按什么赏罚，忠直的比干被压下去，顺从的人反倒受封。王逸说这是屈原看着庙里的壁画写在墙上的，读起来确实像指着一幅幅画发问，问完并不作答。</p>
+<p>问题里掺着很锋利的话。齐桓公曾经九合诸侯，最后却死得凄惨；武王伐纣，为什么那样急。接近末尾问到楚国自己，忽然提起吴国同楚国争战。前面问得像在翻一部神话辞典，到这里才看出问的人心里压着眼前的事。</p>
+<h3 class="marker">九章记着流放的路</h3>
+<p>《九章》是九篇单独流传、后人编到一起的作品。译注者认为《惜诵》最早，开头请苍天和众神作证，问忠心为何反受罚；梦里请厉神占卜，得到的回答是君王可以思念、不可依靠。《抽思》里他在汉水以北，夜里做梦魂一晚上回郢都好几次。《思美人》里想找媒人传话，又不肯低头改节。</p>
+<p>《涉江》《哀郢》写南行和东迁，地名一个接一个，溆浦山深林暗、雨雪连天。《怀沙》写得决绝，村里狗成群乱叫，叫的是它们觉得奇怪的人；他说知道死躲不开，也就不吝惜了。《惜往日》回忆当初受信任起草法令，末了指着君王受蒙蔽说话。《悲回风》是秋风里漫长的内心独白。</p>
+<p>《涉江》开头很神气，从小爱穿奇装，老了兴致不减，带长剑、戴高帽、佩明月珠，要同舜一起游玉树园。接着换成实打实的行程，从鄂渚上马，乘小船逆沅水而上，过枉陼、宿辰阳。他还搬出接舆、桑扈、伍子胥、比干，说忠臣贤人自古就不一定被用，自己也不必单怨今人。</p>
+<p>九篇里有一篇格外清朗，《橘颂》。橘树生在南方就不肯挪地方，叶绿花白，果实外表鲜亮、里面洁净。夸橘树就是夸自己想做的那种人，通常认为是早年之作。</p>
+<p>《惜诵》里有两个比方很接地气。被热汤烫过的人，见了凉菜也要吹一吹，劝他别再那么直；多次折断手臂的人自己成了医生，他说到这时才信了这句话。他的委屈常常从这种家常道理里冒出来。</p>
+<p>《抽思》还有君王同他约好黄昏相见、半路改了主意的话，口气像失约的恋人。九篇的写作先后，书里几家说法不一，读的时候不必按它排出一张精确的年表。</p>
+<h3 class="marker">远游、卜居、渔父和九辩</h3>
+<p>《远游》接着《离骚》的飞天往下写，跟着仙人赤松、王子乔学吐纳养气，王子乔传他一句道可受不可传。游遍四方后照样忽然看见旧乡，随后继续向上，直到与天地初始为邻。《卜居》里屈原放逐三年，去找太卜郑詹尹问路，一连串问下来，詹尹放下蓍草说占不了。《渔父》是江边一段对话，文字很短。</p>
+<p>《九辩》署名宋玉。第一句“悲哉秋之为气也”把秋天和失意绑在了一起，后世写悲秋多从这里取意。它写贫士丢了官职，孤身在外，夜里听蟋蟀睡不着；想见君王，可是“君之门以九重”，猛犬当门狂叫。结尾也是乘云远去，心里还惦记君王平安。</p>
+<p>《卜居》那一串问话很好看，是做千里马昂着头，还是像水里的野鸭随波起伏保全身子；同天鹅比翼，还是跟鸡鸭争食。接着是有名的两句，黄钟被毁掉，瓦锅响得像打雷。詹尹的回答很实在，尺有短处，寸有长处，照你自己的心去做吧。</p>
+<p>《九辩》里还有一句志气话，“食不媮而为饱兮，衣不苟而为温”，宁可挨饿受冻也不苟且。它的委屈比屈原更贴近普通读书人，缺钱、没朋友、年纪过半一事无成。</p>
+<h3 class="marker">把走散的魂叫回来</h3>
+<p>《招魂》由天帝派巫阳下来喊魂起头，作者和招的是谁历来争论，译注者取屈原招怀王一说。先吓唬，东方有专抓魂魄的长人，南方有毒蛇，西方流沙千里、蚂蚁大得像象，北方冰雪，天上虎豹守门，地下有长角的土伯。</p>
+<p>再引诱，家里房子冬暖夏凉，有吴地口味的羹汤、甲鱼羊羔、冰镇的酒，还有郑国的舞、下棋掷彩，日夜不停。末尾忽然换了调子，写南行途中的江水枫树，“目极千里兮伤春心。魂兮归来哀江南”。热闹过后只剩这一句冷的。</p>
+<p>《大招》路数相近，也是四方险恶、家中美好，作者未定。它多了一大段政治蓝图，赏罚得当、禁止苛暴、任用贤能、照顾孤寡，叫魂回来的理由从享乐一直说到好政治。</p>
+<p>两篇招魂读起来像两张清单。菜名、舞名、器物名一串接一串，楚地贵族的吃穿玩乐在里面留得很全。可是铺陈得越满，越让人想到那个被叫的人听不听得见。</p>
+<h3 class="marker">汉代人接着哭</h3>
+<p>《惜誓》写登天遨游，想长生做神仙，又觉得不如回故乡，感叹神龙离水会被蝼蚁欺负。《招隐士》是淮南小山的短篇，桂树、猿啼、虎豹，催山里的王孙快回来。东方朔的《七谏》分七篇替屈原诉苦。严忌的《哀时命》叹生不逢时，译注者认为他其实在说自己。</p>
+<p>《七谏》里有一句“冰炭不可以相并兮”，把自己同小人的关系说到了底。又有铅刀被当利器、宝剑被远远丢开，周鼎沉进水底、瓦盆摆上厅堂。末了照例叹一声，自古就是这样，何必单怨现在的人。</p>
+<p>王褒《九怀》、刘向《九叹》、王逸《九思》都是九篇一组。路数大致是先骂世道颠倒，再飞上天散心，最后回望故国落泪。刘向有一篇直接写自己读完《离骚》心里郁结。王逸那组收尾写天庭清明、贤臣在位，算是在纸上给屈原补了一个好结局。</p>
+<p>这些汉代作品的眼光各有偏重。《惜誓》主张远离浊世把自己藏好，《七谏》里橘柚被砍、苦桃成行，《哀时命》说把千里马赶到院子里跑、把猿猴关进笼子，还怪它们没本事。比方大多从屈原那里来，偶尔换个新样子，仍然看得出作者自己的处境。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书反复摆在读者面前的，是一个很具体的难处。做对了事却被赶出来，接下去该改、该走，还是该死。</p>
+<h3 class="marker">改掉自己行不行</h3>
+<p>最省事的出路是随大流。诗里替屈原想过这条路的人不少。女媭劝他别那么扎眼，渔父劝他跟着世道起伏，《卜居》干脆把两种活法成对摆开，一边是老实忠厚、直言冒险，一边是逢迎取富贵、像油脂一样圆滑。</p>
+<p>他每次都拒绝，理由很朴素，刚洗过头的人要弹一弹帽子，刚洗过澡的人要抖一抖衣服。《思美人》里他承认想过变节从俗，可是改掉当初的志向让他羞愧。《涉江》说得更直，心不能变，那就只好愁苦到老。</p>
+<p>所以书里那么多香草，作用很实在。佩兰、披芷、种蕙，是每天给自己打的记号。一旦连兰草都不香了，椒也学会了谄媚，他的恐慌才真正到来。那是眼看一起守着的人一个个改了样子。</p>
+<p>拒绝也有代价，他自己清楚。《离骚》里说方的榫头和圆的榫眼合不到一起，猛禽天生不同群，宁可暴死流亡也做不出那副媚态。《怀沙》叹自己怀里揣着美玉，走投无路，不知该拿给谁看。守住品行和被人看见，在他这里是两回事。</p>
+<p>《卜居》的妙处是连占卜也帮不上忙。问的人早有答案，詹尹也看出来了。他要的大概是有人听他把这世道的颠倒说一遍。那些“宁可”和“还是”摆在一起，好的一边和坏的一边一眼可辨，难的是选了好的以后日子怎么过。</p>
+<p>九辩的作者走得稍微软一些。他也说圆孔安方榫插不进去，可是又承认愿意闭口不言，只是想起君王从前的厚待，忘不掉。想沉默而不能，和屈原想走而不能，是同一种绊脚的东西。</p>
+<p>被改变的不止他一人，这也解释了他为什么把“不变”看得那么重。他早年培养人才，指望到时候收割，结果兰和芷一个个没了香气。别人转向以后日子都过得去，只有他还守着原样，于是他显得古怪、碍眼、自找麻烦。女媭那番责备听上去很冲，里面也有替他担心的意思。</p>
+<h3 class="marker">离开行不行</h3>
+<p>第二条路是走。战国的士人在列国间换个主人很常见，灵氛的话就是这个意思，天下哪里没有芳草。诗里也确实让他走了好几回，上昆仑、到西海、游四方。</p>
+<p>可是每回走到最高最远处，他都低头看见了旧乡。《离骚》是马不肯走，《远游》是忽然回望。《哀郢》里没有神马仙车，人坐在船上往东漂，桨划着，船像是舍不得动，<span class="anchor">鸟飞反故乡兮，狐死必首丘</span>。鸟总要飞回老地方，狐狸死时头朝着出生的土丘。</p>
+<p>《橘颂》早早给过一个解释，橘树“受命不迁，生南国兮”。我的理解是，这份恋旧同时系着两样东西，一样是生他的地方和宗族，一样是他想在那里办成的好政治。《离骚》末尾把话挑明了，没人可以一起办美政，活着留在哪里也就没有了着落。这是一种读法，诗里没有这样直接推论。</p>
+<p>招魂的两篇从对面看这件事。走出去的是魂，喊它回来的是别人，理由是四面八方都要命，只有家里安稳。《招隐士》也一样，山里虎豹熊罴，王孙快回来吧。屈原在诗里一次次往天外走，喊魂的人说外面没有可去的地方。</p>
+<p>“走”在诗里还常常表现为上天。地上没有容身处，就驾龙乘凤到天上去，可天门口一样有不肯开门的人，昆仑上也照样要赶在日落之前。换个地方，困住他的事情跟着走。远游的场面越华丽，越像一个睡不着的人在脑子里编出来的出路。</p>
+<p>汉人的《惜誓》也写到了仙境，旁边有赤松、王乔弹瑟，快活得很，末了还是说长生成仙不如回故乡。纸上给出最好的去处，人照样留不下。</p>
+<p>拴住他的还有一样，就是盼君王回心转意。《离骚》求女失败之后忽然冒出一句“闺中既以邃远兮，哲王又不寤”，美人的门深得进不去，君王也还没醒。求女和求君在这里叠到了一处。</p>
+<p>《抽思》《思美人》里他一直在找媒人递话，路堵着，话送不到，他还是一遍遍打腹稿。人若是真的死了心，就不会这样在意对方有没有听见。《惜诵》早就说出君王可以思念、不可依靠，他道理上明白，往后照样思念。</p>
+<h3 class="marker">最后只剩下死吗</h3>
+<p>两条路都堵上，诗里一再出现水边的先贤，彭咸、伍子胥、申徒狄。《怀沙》写知死不可让，《惜往日》写话没说完就要投水。《悲回风》却又问抱着石头沉下去有什么益处。死在他那里也并不轻松。</p>
+<p>我读下来，《楚辞》里屈原这些篇目的力量正在于没有选好。他说要走，写了几百字的车马旌旗；说不恋故都，偏偏是在看见故都之后说的。嘴上的决定和身体的反应一直对不上。假如他痛快地走了，或者干脆认了命，这些诗大概就不必这么长。</p>
+<p>被这种拉扯抓住的读者，多半也有过类似的处境，待在一个不认自己的地方，理智知道该走，脚却迈不开。诗没有替人拿主意，它把迈不开的那一刻写得很细。</p>
+<p>这也让书里的爱国有了具体的样子。它很少喊口号，多数时候是哪条路回得去、城门还看不看得见、那片梓树怎么样了。楚王让他失望透顶，楚地的山水和草木他一样样叫得出名字，忘不掉的首先是这些。</p>
+<p>我也想过另一种读法，把这一切看成执拗，一个臣子离了君王就不知道怎么过。这个批评有道理，诗里他确实把自己的价值交给了楚王来认定。可是他宁可不被认定，也不改自己那一套，这又说明他心里另有一把尺子。两股力气相反，人就卡在中间。</p>
+<h3 class="marker">后来的人听见了什么</h3>
+<p>汉代作者把同一个难处接过去，声音慢慢变了。贾谊一类的失意文人在屈原身上看见自己，前言说他们写出来的多是无可奈何的叹息，屈原那种质问天地的劲头少了。《招隐士》干脆换了方向，直接喊山里的人回来。</p>
+<p>屈原的犹豫是事到临头的，后面还有生死。到了拟作里，结局早已知道，代言的人照着流程伤心一遍，先浊世、再远游、再回望。回望这个动作还在，牵扯人的那股力气却淡了。</p>
+<p>不过它们保住了一个念头，一个人按自己认定的好去做，输了，仍然值得被记住。《九叹》让屈原一再申辩，《九思》让天上终于清明，都是后人放不下这笔旧账。</p>
+<p>汉代人身处统一的王朝，没有别国可投，“走”这条路在他们那里常常变成隐居或求仙。难处的形状变了，委屈还是那个委屈。这也解释了这类作品为什么一写再写，手里能换的出口本来就少。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">下面三处，一首等人的歌，一段离城的路，一场江边的对话。</p>
+<h3 class="marker">秋风里等一个不来的人</h3>
+<p>《湘夫人》按这个本子的题解，写湘水女神等湘君；另一种常见的读法是湘君在等夫人。无论谁等谁，开头四句都够好，“帝子降兮北渚，目眇眇兮愁予。嫋嫋兮秋风，洞庭波兮木叶下”。</p>
+<p>先是有人降到水边的小洲上，张望得眼睛发酸。诗没有接着写心情，转去写风，风很轻，湖面起了一层波，树叶落下来。三样东西都在动，唯独要等的人没有动静。愁绪就这样挂在了景物上。</p>
+<p>往下全是错位。鸟聚在水草里，渔网挂在树梢，东西都到了不该到的地方，约会大概也要落空。心里有话又不敢说，“沅有茝兮醴有兰，思公子兮未敢言”。茝和兰是随手指得到的岸边植物，话却指不出来。</p>
+<p>等到极处，人开始幻想。要在水中央盖一间屋子，荷叶作顶，芳椒涂壁，桂木做梁，满院都堆香草，连九嶷山的神也成群赶来。盖得越细，越显出屋里本来一个人也没有。梦一收，把衣袖扔进江里，回头又去采杜若，打算留给远方那人。</p>
+<p>扔掉是赌气，采花是舍不得，两个动作挨在一起。屈原对楚王也是这样，一面怨，一面留着礼物。《九歌》本是祭神的歌，神在里面会迟到、会猜疑、会空等，所以读着像人。</p>
+<p>这几首祭歌的好处，是把大的感情放在小物件上。玉佩、衣袖、杜若，都是拿在手里的东西。读者不必知道神话的来历，也认得出一个等人等到黄昏的人会做什么，先往远处看，再盘算见面以后的日子，最后生起气来。</p>
+<p>它同全书的主题也接得上。屈原在别的篇里向君王讲道理，讲得又急又长；在这里不讲道理，只有一片落叶和一间没人住的荷叶屋子。被辜负的滋味，这样写反而更清楚。</p>
+<p>结尾几句是“时不可兮骤得，聊逍遥兮容与”。好时光不会常有，那就先慢慢走一走。气消了一些，事情并没有解决。很多真实的等待就是这样收场的，人没来，天还在，自己找个办法把这一天过完。</p>
+<p>开头那四句后来常被单独念，脱开全篇也成立。没有一个字说思念，读的人却先觉得凉。我猜原因在于视线，先往远处望，望不到，眼睛落到眼前的水面和落叶上，这正是人等久了的样子。</p>
+<h3 class="marker">离开郢都的那天早晨</h3>
+<p>《哀郢》起头怨天命无常，百姓离散，在二月里向东逃难。译注者采戴震的说法，认为写的是顷襄王元年秦兵出武关之后的乱局，也交代了另有学者认为它同白起破郢有关。诗里自己给的时间是甲日早晨上路。</p>
+<p>最要紧的几句是“楫齐扬以容与兮，哀见君而不再得。望长楸而太息兮，涕淫淫其若霰”。桨一齐举起来，船却打着转不肯走。他知道见不到君王了，眼睛能抓住的只有城里那些高大的梓树，眼泪像雪珠一样往下掉。</p>
+<p>再往下，回头找城门已经看不见，船顺着风浪漂，脚不知落在哪里。他登上水中高地远望，看到两岸土地富饶安乐，心里反而更难过，好地方还在，自己却在离开它。这一笔很细，逃难的人看见沿途人家过日子，大概就是这个滋味。</p>
+<p>中间还有一句“心婵媛而伤怀兮，眇不知其所蹠”，心里牵着扯着，前头茫茫不知道落脚处。这两头正好是全书的处境，后面拽着走不脱，前面又没有地方可去。诗用一条漂着的船，把这件抽象的事变成了能看见的画面。</p>
+<p>快到结尾才说到已经九年没回去。把九年前的那个早晨写得像昨天，桨、树、城门一样不缺，可见这一路在他心里走了多少遍。《离骚》里回望旧乡只用几行，这里把同一个回望拉成了整篇，没有龙车，只有一条船。</p>
+<p>它和《涉江》可以对照着看。《涉江》写的是上船以后的硬气，高冠长剑，要同古帝舜一起游昆仑，口气很壮；走到溆浦，深林、猴子、连绵的雨雪一来，气势就低下去，只说心不能变，只好愁苦到头。《哀郢》连开头那点硬气也没有。</p>
+<p>篇末的乱辞说冤枉，自己确实没有罪却被抛弃放逐，日日夜夜忘不掉。这句话很直白，前面一路的景物其实已经替他说过了。看城门、看梓树、看两岸，每看一次，都是在问凭什么走的是我。</p>
+<p>整篇几乎没有神话，也没有大段道理。对照别的篇目里满天的龙凤，这里的东西普通得很，船、桨、城门、树、沙洲。一个习惯把自己写成骑龙上天的人，到了真正被押着离开的时刻，写得这样老实，反倒最叫人难受。</p>
+<h3 class="marker">江边两个人谈不拢</h3>
+<p>屈原被放逐后在江边走着吟叹，脸色憔悴，人也瘦得脱了形。打鱼的老人认出他是三闾大夫，问怎么到了这步田地。他答<span class="anchor">举世皆浊我独清，众人皆醉我独醒</span>，所以被放逐。</p>
+<p>开场很省。屈原在水边边走边吟，渔父只问两句，你不是三闾大夫吗，怎么弄成这样。一个打鱼人认得朝廷官员，也看得出他的憔悴。问话里没有讥讽，倒像熟人撞见，替他可惜。</p>
+<p>渔父说“圣人不凝滞于物，而能与世推移”。世人都浑，何不把泥搅一搅跟着扬波；众人都醉，何不跟着喝两口。这话并不下作，意思是别让自己同时代硬碰，留着性命和余地。</p>
+<p>屈原宁可跳进湘水葬在鱼肚里，也不让干净身子沾上尘土。老人听完没有再劝，笑了笑，敲着船舷走了，边走边唱，水清就洗帽带，水浊就洗脚。</p>
+<p>妙处在结尾不判胜负。渔父不生气也不叹惜，照旧过他的日子；屈原的话说得越硬，那条小船走得越轻松。前面全书都是屈原一个人在说，这里终于有个局外人听完就走。我读到这里，才觉出他的坚持有多孤单。这一篇是不是屈原亲笔，后人有怀疑，译注者从旧说。</p>
+<p>两个人对“清”的看法其实差得很远。屈原担心的是外面的脏东西落到身上，所以刚洗过澡就要抖衣服。渔父的歌里水清有水清的用处，水浊也有水浊的用处，人不必非等一条清河才肯下脚。</p>
+<p>我不觉得谁能说服谁。照渔父那样活，大概活得长，也可能慢慢分不清清浊；照屈原那样活，品行守住了，命没守住。书把这段对话留在屈原名下，等于让他亲手写下一个很有力的反对意见，这一点很见胸襟。</p>
+<p>从写法看，这一篇也很节省。问一次，答一次，再问一次，再答一次，最后是一个笑容和一首歌。屈原的长篇里话总是说不完，反复申辩；这里他只说了两回，就被对方的沉默接住了。那首沧浪歌没有一个字在评价他，他要怎么听，全由他自己。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">屈原那一半值得反复读，后面一半读出耐心来不容易。</p>
+<h3 class="marker">好在哪里</h3>
+<p>我最服气的是它把品行写成了身上的东西。忠诚、清白这些词很容易空，屈原写成佩什么、喝什么、种什么，闻得见摸得着。他也不装作豁达，怕老、怕被忘、嫉恨小人，都写出来。一个人这样不体面地反复诉说，反而可信。</p>
+<p>《九歌》和《天问》又是另外两副面孔，一个柔软，一个好奇。只读过《离骚》名句的人，可能想不到他能把女神的等待写得那么轻，也想不到他会追问月亮里的兔子。</p>
+<p>还有声音上的好。长短错落的句子配着“兮”字，适合慢慢拖着念。《国殇》节奏忽然变紧，车撞车、箭如雨，鼓还在敲，人一个个倒下，最后说魂魄也做鬼中的英雄。同一本书里能有这么硬的东西，读时很提神。</p>
+<h3 class="marker">叫人犹豫的地方</h3>
+<p>屈原的眼里世界只分两种人，自己是兰蕙，对面是杂草和恶鸟。党人究竟怎么想、君王为什么不信他，诗里听不到另一边的话。读者同情他，也不必照单全收，忠直和自负有时长得很像。</p>
+<p>更明显的毛病在后半本。汉代拟作反复用凤凰对鸡鸭、骏马对劣马、宝器对瓦锅，读到第三组已经能猜下一句。刘向让屈原说起汉初韩信的事，时代都串了。前言提到朱熹删去《七谏》《九怀》《九叹》《九思》，嫌它们无病呻吟，话虽重，我大体能懂。</p>
+<p>取舍上还有一点，署名和背景常常拿不稳。《远游》《卜居》《渔父》是否屈原所作有人怀疑，《招魂》连招谁的魂都有几种说法。读的时候不妨把“屈原”当作诗里那个说话的人，不急着把每一句都对到他生平的某年某月。</p>
+<p>我的总评是，屈原名下的几篇是真正的好作品，宋玉开了一个很好听的秋天，汉代部分主要是资料。把它们放在一本里自有价值，能看见一种声调怎样从一个人的切身之痛，变成后人通用的腔调。</p>
+<h3 class="marker">这个本子怎么样</h3>
+<p>林家骊的注本每篇有题解、原文、注释和译文，生僻字多的诗有它扶着，普通读者读得下去。题解肯摆出不同说法，像《招魂》归谁、《九思》是不是王逸写的，译注者也说了自己倾向哪边。</p>
+<p>译文句句对应，查意思很好用，诗味就淡了，好些句子只是把“兮”换成“啊”。建议看懂之后回到原文出声念。我读到的文本里个别生僻字缺失，《湘夫人》里就有一处。</p>
+<p>前言的评价有些地方偏高，把屈原讲成毫无瑕疵的爱国者和改革者，其中政治主张的细节，在诗里能落实的并没有那么多。读前言当背景就好，结论还是从诗里自己得。</p>
+<h3 class="marker">怎么读</h3>
+<p>第一次读，可以先挑《湘夫人》《山鬼》《国殇》和《渔父》，都短。接着读《涉江》《哀郢》《橘颂》，熟悉了他的处境和口气，再啃《离骚》。《天问》当作一张古人好奇心的清单翻看。宋玉读《九辩》开头，汉代部分读《招隐士》，其余随意。</p>
+<p>适合在一件事上受过委屈、又没法一走了之的人，也适合想知道中国诗里那些兰草、美人、悲秋从哪里来的人。急着找答案的读者会不耐烦，这本书大部分篇幅都在原地打转，而打转本身就是它要给人看的东西。</p>
+<p class="closing-quote">马回过头不肯走的那一瞬间，比后面所有的辩白都更说明问题。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据林家骊译注《楚辞》（中华书局，中华经典名著全本全注全译丛书，2015年1月北京第2版，2017年11月第17次印刷），诗句引文取其原文。</p><p>2. 前言与各篇题解、原文、注释、译文均已分段读过，书末的丛书书目除外。</p><p>3. 电子文本个别生僻字缺失，如《湘夫人》“鸟萃”一句，缺字处只作转述。屈原生平、各篇作者和写作背景多有争议，文中所述以译注本的说法为主。</p><p>4. 书外常识有几处，《湘夫人》中湘君等夫人的另一种读法，《离骚》求女象征寻求知音或明君的通行理解（前言亦有类似说法），以及战国士人常往别国求用、汉代天下一统的背景。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《楚辞》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%A5%9A%E8%BE%9E#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>

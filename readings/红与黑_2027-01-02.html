@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>红与黑 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E7%BA%A2%E4%B8%8E%E9%BB%91#catalogue" title="把《红与黑》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">红与黑</div><p class="cover-sub">一个木匠的儿子怎样往上爬，又怎样在牢房里停下来</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[法]司汤达</p><p><strong>译本</strong>罗新璋 译，天津人民出版社2016年11月第1版（果麦文化），ISBN 978-7-201-10818-6</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">小城木匠的儿子于连·索雷尔崇拜拿破仑，却只能披着教士的黑袍找出路。他靠着记性、胆量和两段爱情一路升到贵族门口，一封信送到，他回到小城教堂开了枪。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　十八九岁的于连进市长家当家庭教师，同女主人相爱，被迫进神学院，后到巴黎做侯爵秘书，让侯爵的女儿怀了孕，刚当上中尉，旧情人一封揭发信毁了一切。他开枪伤了她，入狱，认出自己真正爱的是谁，上了断头台。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合对出身、上进心和爱情里的自尊心好奇的读者。怕慢热，可以从上卷第四章于连出场读起；最抓人的是上卷第六到第十五章，和下卷第三十五章以后。</p></div>
+<table class="cast"><tr><th>人物</th><th>身份与关系</th><th>在书里做了什么</th></tr><tr><td>于连·索雷尔</td><td>锯木匠的小儿子，读过拉丁文</td><td>家庭教师、修士、秘书、军官，最后成了死囚</td></tr><tr><td>瑞那先生</td><td>维璃叶市长，开钉厂的贵族</td><td>雇于连来压过对手</td></tr><tr><td>瑞那夫人</td><td>市长的妻子，比于连大十岁</td><td>于连的第一个爱人，也是他开枪打伤的人</td></tr><tr><td>瓦勒诺</td><td>贫民收容所所长，市长的对手</td><td>向上钻营，最后在陪审团里宣布有罪</td></tr><tr><td>彼拉神甫</td><td>贝藏松神学院院长，詹森派</td><td>把于连送到巴黎，始终护着他</td></tr><tr><td>拉穆尔侯爵</td><td>巴黎的大贵族，政界要人</td><td>重用于连，一度打算成全女儿的婚事</td></tr><tr><td>玛娣儿特</td><td>侯爵的女儿</td><td>爱上于连，怀了他的孩子，为营救他奔走</td></tr><tr><td>傅凯</td><td>做木材生意的朋友</td><td>想拉于连合伙，最后愿意卖掉家产救他</td></tr></table>
+<h3 class="marker">山城里的木匠儿子</h3>
+<p>故事发生在法国东部山区一座叫维璃叶的小城。市长瑞那先生靠钉厂发了财，花园一层层筑起高墙。小城办事只认一条，书里叫“提供收益”，树要修剪，地要换价，连邻居之间的交情也按赚赔来算。</p>
+<p>锯木匠索雷尔的小儿子于连十八九岁，瘦弱清秀，干不了力气活，在父亲和两个哥哥眼里是个废物。父亲发现他骑在房梁上看书，一巴掌把书打进河里。那本《圣赫勒拿岛回忆录》记的是拿破仑流放时的话，是他最心爱的书。</p>
+<p>一位老军医教过他拉丁文和历史，死时把勋章和几十本书留给他。于连的全部经典是三部书，卢梭的《忏悔录》、拿破仑大军的战报汇编和那本回忆录。他从小想当兵，可拿破仑倒了，王政复辟，教会得势。他看清楚四十岁的司铎能拿多少年俸，决定去当教士。</p>
+<p>瑞那先生想请个家庭教师，好在体面上压过对手瓦勒诺。老索雷尔借机抬价。于连先问自己同谁一桌吃饭，他的底线是“当佣人，我可不干。”他靠背得出拉丁文《圣经》，一进门就震住了全家和全城。</p>
+<p>去市长家的路上，他先进教堂装样子，在凳子上捡到一张纸片，印着一个叫路易·尚雷尔的人在贝藏松伏法的消息。走出教堂，他又把圣水看成了血。他为自己的胆怯害臊，硬挺着朝那扇铁门走去。</p>
+<p>开门的是瑞那夫人。她以为门口这个脸色苍白的少年是个姑娘假扮的，或者是来求情的孩子，柔声问他来干什么。她原本怕来一个粗鲁的教士打骂她的三个孩子，一见是这样一个人，先就放了心。于连没想到有钱人家的太太会这样和气。</p>
+<h3 class="marker">苇儿溪的夏天</h3>
+<p>瑞那夫人从小在修道院长大，嫁得早，心思全在孩子身上，从没尝过爱情。她发现于连衬衫很少，想悄悄送钱给他添置，于连当场发作，说“我固然微不足道，夫人，但我并不低三下四”。他对阔人处处提防，她的好意常被当成施舍。</p>
+<p>夏天全家搬到乡下苇儿溪。菩提树下乘凉时，于连的手碰到她的手，她缩了回去。于连认定自己“有责任叫这只手不缩回去”，第二天晚上当作一场战斗打赢了。他牵到手以后的快活，主要来自难关过去了。</p>
+<p>有一回市长要翻换床垫，于连藏在里面的一张拿破仑小像眼看要暴露，只好求女主人去取。她拿到盒子，以为里面是他情人的画像，头一次尝到嫉妒的滋味。于连受了市长的气，上山看鹰盘旋，想到拿破仑，也想到自己。</p>
+<p>傅凯这时邀他合伙做木材生意，一年能挣四千法郎。于连琢磨了一夜，还是拒绝了，他怕安稳日子把雄心磨掉。回来以后他照着自己定的计划进攻，半夜两点摸进瑞那夫人房间。事后他的第一个念头是“天哪！所谓幸福、爱情，就是这么一回事吗？”</p>
+<p>起初他像完成任务的士兵一样清点自己的表现，爱情对他仍是一种占有的胜利。时间一长，她的天真和全心全意打动了他。她明知两人之间隔着年龄和身份，也怕地狱，却说“要我再次失身的话，我还会如法炮制的”。</p>
+<h3 class="marker">匿名信和一顿晚饭</h3>
+<p>小儿子突然发高烧，瑞那夫人认定这是上天在罚她通奸，几乎要向丈夫招认。于连看到她痛苦到这个地步，爱得比从前深。孩子好了，麻烦从别处来。女仆艾莉莎原想嫁给于连，被拒后把两人的事告诉了瓦勒诺，匿名信送到了市长手里。</p>
+<p>瑞那夫人在危急中显出过人的机变。她让于连用书上剪下的字拼一封匿名信，装作是写给自己的，矛头指向瓦勒诺；又砸开抽屉，取出瓦勒诺当年追求她的情书。市长怕丢脸，也舍不得她将来从姑母那里继承的财产，宁愿相信妻子清白。</p>
+<p>这段日子于连看见了小城的另一面。他到瓦勒诺家赴宴，隔壁收容所里一个关禁闭的穷人在唱小调，主人下令不许唱。于连端着绿色的酒杯遮脸，眼泪还是淌了下来，要他开口夸酒，他实在办不到。他在心里骂这是用肮脏手段捞的钱办的酒席，又想起拿破仑的时代可以靠打仗出人头地。</p>
+<p>流言压不住了，谢朗神甫要他离开，去贝藏松的神学院。走前市长要给他六百法郎，他当场回绝。三天后他冒险回来告别，瑞那夫人像个活死人，他以为她冷淡了，心里很难受。</p>
+<h3 class="marker">神学院里的异类</h3>
+<p>神学院里有三百多个学生，多半是农家子弟，进来图的是一口饱饭和一个铁饭碗。院长彼拉神甫目光严厉，于连第一次见他就吓得晕倒在地。于连功课好，举止和别人不一样，很快招来敌意，同学给他起绰号叫马丁·路德。</p>
+<p>他拼命装虔诚，装得并不像。圣体瞻礼那天他在大教堂帮忙，听着钟声出了神。书里说他当不成好教士，也当不了好管事，“至多能造就成一个艺术家”。告解亭边晕倒的一位妇人，正是瑞那夫人。</p>
+<p>在同学看来，用自己的头脑思考、不盲从权威，本身就是一桩恶癖。他越想装得同大家一样，越显得扎眼，连老师们也不喜欢他那份过分用力的谦恭。</p>
+<p>彼拉是詹森派，也就是天主教里教规极严的一支，在当权的代理主教弗利赖手下处处受气。弗利赖为了打击他，把考试本该领先的于连压到第一百九十八名。彼拉辞职去了巴黎，替拉穆尔侯爵打官司的交情这时起了作用，他把于连荐给侯爵当秘书。</p>
+<p>动身去巴黎前，分别十四个月的于连扛着梯子，夜里爬进瑞那夫人的卧室。她起先拒绝，听说他要去巴黎，又扑进他怀里。两人藏了一天，瑞那先生起了疑心捉贼，于连在枪声中跳窗逃走。上卷到这里结束。</p>
+<h3 class="marker">侯爵府上的秘书</h3>
+<p>巴黎的拉穆尔府气派很大，客厅却闷得人发慌。侯爵府有一套不成文的规矩，天主、国王、现行秩序都不能嘲笑，尤其不能议论政治。于连把拼写写错，穿错靴子，骑马摔进泥里。可他肯在饭桌上坦白自己的糗事，反倒逗笑了人。</p>
+<p>侯爵很快发现他能干，账目、田产、官司都交给他，还送他一身藏青色礼服。穿黑衣时他是秘书，穿上这身，侯爵就把他当老朋友公爵的小儿子看待。外面传说他是某位乡绅的私生子，侯爵有意不去纠正。后来他去伦敦办事，回来得了十字勋章。</p>
+<p>私生子的传说起于一场决斗。于连在咖啡馆受了一个粗汉的气，按对方扔下的名片找上门，才知道那是车夫盗用了主人的名片。他仍同主人博华西骑士打了一场，胳膊中弹。对方嫌跟一个秘书决斗丢脸，便到处说他是侯爵知交的私生子。出身就这样被人编了出来。</p>
+<p>得了勋章，他也很快干起自己瞧不起的事。瓦勒诺进京谢恩，当上男爵，快要做市长。于连顺势替父亲讨收容所所长的职位，又在一封为钻营者肖任谋彩票局长的公函上签字取乐。事后才知道，本地原想把位子给学者葛罗。他吃了一惊，随即想通，往上走要干的不公道事还多着呢。</p>
+<h3 class="marker">蓝沙发上的侯爵小姐</h3>
+<p>玛娣儿特十九岁，漂亮，聪明，对身边门第相当的追求者厌倦透了。她有家世、财富、青春，心里叹道“一切都有了，只差幸福了”。她的祖先博尼法斯1574年被斩首，相传玛葛丽特皇后捧走了头颅亲手埋葬。每年四月三十日她穿丧服纪念。</p>
+<p>在她眼里，这个时代的公子哥儿谁也干不出掉脑袋的事，而“只有死刑才能抬高一个人的身价”。于连出身低，傲气重，随时可能翻脸，正合她的想象。她想，将来革命再起，这个人会是一个丹东。丹东是大革命时期的风云人物。</p>
+<p>于连起初看不上她，觉得她眼睛冷，说话刻薄。听说她在意自己，他想的是胜过那些有爵位的追求者，给自己定下计划，“我一定要把她弄到手，然后一走了事”。两个人都在爱一个想象出来的角色。</p>
+<p>她主动递情书，约他半夜一点用梯子爬进她窗户。于连疑心是她同哥哥设的圈套，带着手枪去赴约。两人这一夜都像在演戏，他提防着，她勉强着，心里都没有多少爱意。</p>
+<p>事后她恨自己给自己找了个主子，当面羞辱他。于连在藏书室拔下墙上的古剑，想起侯爵的恩情，又插了回去；她看得兴奋，觉得自己差点被情人杀掉。两人和好，翻脸，再和好。她打碎一只日本瓷瓶，宣布感情像这瓶子一样永远破了，于连陷入绝望。</p>
+<h3 class="marker">密使和五十三封情书</h3>
+<p>侯爵让于连参加一场秘密会议。一群贵族和高级教士商量请外国军队进来，保住自己的地位。于连把记录背熟，冒充游山玩水的年轻人，赶去向远方的一位大人物口述。半路驿站里有人给他的酒下药、搜他的行李，他早有防备，混了过去。</p>
+<p>在斯特拉斯堡，他碰到在伦敦认识的俄国亲王柯拉索夫。这位情场老手教他追求另一个女人，让玛娣儿特着急，还送他一套编了号的情书，一共五十三封，照抄就行。于连选中了道貌岸然的菲华格元帅夫人。</p>
+<p>他每晚坐在元帅夫人身边高谈阔论，眼睛偷看玛娣儿特，回房把信一封封抄出去，有一次连地名都忘了改。元帅夫人动了心，甚至盘算给他谋主教的职位。玛娣儿特撞见她的来信，拉开抽屉看到一叠没拆的信，终于扑倒在于连脚边。</p>
+<p>于连心里快活得要命，脸上一点不敢露，因为一露就可能前功尽弃。他的办法是“教她有所畏惧！”他靠着这样的自我管束撑了下来，直到玛娣儿特发现自己怀孕。</p>
+<h3 class="marker">一封信和两声枪响</h3>
+<p>玛娣儿特写长信向父亲坦白。侯爵暴跳如雷，他盼了十年的是女儿当公爵夫人。他拖了一个多月，拿不定主意，最后让步，赠给两人田产，给于连弄到轻骑兵中尉的委任状和一个贵族姓氏。于连想，自己的传奇到头了，功劳全是自己的。</p>
+<p>他在团里才几天，就盘算最晚三十岁要统率千军。这时玛娣儿特送来急信，说全完了。侯爵向维璃叶打听于连的底细，收到瑞那夫人的回信，信里说他专门引诱软弱的女子，借此往上爬。这封信是她的忏悔师逼她抄写的。侯爵当即翻脸。</p>
+<p>于连看完信，只说侯爵做得正派。他直奔维璃叶，买了两把手枪，走进正在做弥撒的教堂，向低头祈祷的瑞那夫人开枪。第一枪没打中，第二枪她倒下了。</p>
+<p>他站在她身后几步远，看见这个曾经深爱他的女人在祈祷，手臂抖得几乎举不起来。摇铃举扬圣体的时候，她低下头，脸埋进披肩里，他认不大出了，这才扣下扳机。</p>
+<h3 class="marker">塔楼、法庭和断头台</h3>
+<p>瑞那夫人只是肩膀受伤。于连听说她没死，跪地痛哭，悔意这时才上来。他不想辩护，只求快点结案。傅凯要变卖全部家产买通看守。玛娣儿特扮成村妇赶来，撒钱，托关系，同想当主教的弗利赖做交易。弗利赖自信能操纵陪审团。</p>
+<p>开庭时女听众挤满楼座和旁听席，舆论本来偏向他。他原打算一言不发，临了却站起来讲了二十分钟，说在座审判他的全是看不惯出身低的人往上走的有产者。瓦勒诺宣布陪审团的裁决，预谋杀人，死刑。</p>
+<p>瑞那夫人赶来探监，两人把误会说开。于连为了能再见她两个月，同意上诉。他说从来没有这样幸福过。玛娣儿特仍在奔走，也知道他的心已经不在自己这里。他拒绝靠当众改换教派求赦免。</p>
+<p>行刑那天阳光很好，他走得很镇定。玛娣儿特照着祖先的故事，捧着他的头颅坐车上山，亲手葬在他选定的山洞里。瑞那夫人答应过他不自杀，在他死后三天，搂着孩子离开了人世。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书一直在追问一件事。一个出身低、读过书、心气高的年轻人，在只认钱和门第的时代要往上走，得把自己变成什么样；变成那样以后，他还剩下什么。</p>
+<h3 class="marker">一条路堵上了</h3>
+<p>于连的问题首先是时代给的。他反复想，早生二十年，像他这样的人可以穿上军装，战死或者在三十六岁当上将军。如今军功这条路没有了，复辟的王朝把好位置留给门第、金钱和教会。他对自己说“我知道在这个世纪该选什么制服。”</p>
+<p>书名里的红和黑，常被解释为军装和教袍，也有别的说法，小说本身没有交代。可以确定的是，于连心里装着拿破仑，身上穿着黑衣，两者一直拧着。他一次夸了拿破仑，事后把自己的手臂绑了两个月当惩罚。</p>
+<p>在这个社会里，说真话要付代价。维璃叶的市长怕自由党，瓦勒诺靠讨好教会往上爬；巴黎客厅里什么都能谈，就是不能认真谈。书里一章的题词写着“语言是给人用来掩盖思想的。”于连最早学会的本事，就是背一部自己并不信的书。</p>
+<h3 class="marker">每上一级都要演一场</h3>
+<p>顺着于连的脚步看，每次上升都伴着一场表演。在苇儿溪，他把握住一只手当作必须完成的职责。在瓦勒诺的饭桌上，他得把眼泪藏到酒杯后面。在神学院，他研究怎样让眼神显得虔诚。他把虚伪当成一种要苦练的手艺。</p>
+<p>到了巴黎，手艺渐渐纯熟。他对葛罗的遭遇只难过了一下，就替自己找好了理由。追玛娣儿特时，他把爱情当军事行动来指挥，越爱越要装冷。俄国亲王的情书抄本把这种做法推到了极端，五十三封现成的话，换个地名就能寄出去，收信人还大为感动。</p>
+<p>这套本事确实管用。秘书、勋章、贵族姓氏、中尉军衔，一样一样到手。作者并没有让诚实得到奖赏、虚伪当场出丑。他让读者看到，在那样的社会里，演得好的人赢得很实在。瓦勒诺演得比于连更没有顾忌，一路当上男爵、市长，最后还捞到省长任命。</p>
+<h3 class="marker">他偏偏演不彻底</h3>
+<p>于连同瓦勒诺的差别，在那些演不下去的时刻。他不肯拿没有交代清楚的钱，不肯同佣人一桌吃饭，听见穷人被禁唱会掉泪，拔出剑想起别人的恩情又放回去。彼拉神甫看重他，侯爵赏识他，多半也是因为这些地方。</p>
+<p>他的傲气同样让他走不远。他受不了一点轻蔑，咖啡馆里被人盯一眼就要决斗。侯爵后来反复掂量这个年轻人，看准的正是这一点，缺钱能忍，别人的轻蔑咽不下。一封揭发信把他说成靠女人发迹的骗子，戳中的就是他最怕的那个形象。</p>
+<p>所以开枪这一下，要紧处在于它毫无算计。一个事事算账的人，在前程刚到手时亲手把它毁掉。书里对他一路上的心思几乎没有交代，只写他买枪、进教堂、手抖、开枪。之前他每走一步都要在心里开会，这一次没有。</p>
+<h3 class="marker">在牢房里停下来</h3>
+<p>雄心一断，于连第一次有了空闲看自己。他发现从前在苇儿溪的琐事比巴黎的得意清新得多，可惜当时不知道身在福中。他对瑞那夫人说，那时本可以很幸福，野心却把他的心引到了虚无缥缈的地方。</p>
+<p>这是作者真正的转弯。前面大半本书问一个穷孩子怎样赢，最后几章问赢来的东西值什么。于连的回答写在一个念头里，“直至死到临头，我才知道该怎样享受人生。”这里的享受很简单，一个人待着，想起一个人，不用再盘算。</p>
+<p>他拒绝改换教派换赦免，理由是连自己都看不起自己，就什么也不剩了。早年他为了往上走什么都能装，到这时宁可死也不再装一次。这是一种读法，我觉得全书的落脚点在这里，在一个人终于分得清哪部分是扮演、哪部分是自己。</p>
+<h3 class="marker">两种爱</h3>
+<p>两段爱情摆在一起，问题看得更清楚。同瑞那夫人在一起，开头也是战役，可她不懂算计，他的戒备渐渐用不上。菩提树、乡间、孩子，那里的快乐不需要观众。他当时忙着证明自己，快乐到了手边也没认出来。</p>
+<p>同玛娣儿特在一起，两个人都离不开观众。她要一个配得上祖先传奇的情人，要巴黎为之震惊；他要赢过那些有爵位的青年。谁先露出真情，谁就被对方看轻，所以只能轮流装冷。爱情在这里成了另一张考场。</p>
+<p>到了牢里，差别就分出来了。玛娣儿特撒钱、奔走、准备壮烈的举动，样样是真的，他却只觉得疲倦。瑞那夫人拿不出那些壮举，只是来了，他就愿意上诉。一个让他继续当主角，一个让他可以不当主角。</p>
+<p>匡泽诺这个人也值得看一眼。他门第、财产、脾气样样合适，玛娣儿特嫌他乏味。后来为了替她的名声出头，他决斗送了命。于连承认他一向通情达理。书里最没有戏剧性的一个人，做了一件实打实的事。</p>
+<h3 class="marker">阶级那笔账</h3>
+<p>另一条线同样清楚。于连在法庭上说，陪审团里没有一个发家致富的乡民，他们要借他惩戒所有出身低微又受过教育的年轻人。这话有根据。瓦勒诺对他有旧怨，弗利赖拿他当换主教位子的筹码，审判早就掺进了各人的盘算。</p>
+<p>瑞那夫人在苇儿溪皱一下眉，他就想到她是“在敌对营垒里长大的”。玛娣儿特爱他，也爱他身上可能掀起革命的危险。侯爵对他再好，也要先给他造一个贵族身世。阶级的墙在书里随处可见，连爱情都绕不开。</p>
+<p>可书写的贵族也在害怕。秘密会议上那些大人物谈论外国军队，是因为不相信自己守得住。侯爵府的客厅不许议政，也是怕。他们防着于连这样的人，防的是他的本事和傲气；他们用他，图的也正是这两样。</p>
+<p>只读成阶级控诉，会漏掉一半。于连确实开了枪，他自己认这个罪。他瞧不起贵族，又处处学贵族的派头；恨父亲只认钱，自己也把升迁算得很细。书里还有阔客厅里谈自由的流亡者阿尔泰米拉，有肯倾家荡产的商人傅凯，人的好坏并不按阶级划线。</p>
+<h3 class="marker">作者举着的那面镜子</h3>
+<p>作者几次跳出故事说话。最有名的一处，把小说比作沿着大路走的一面镜子，照得见蓝天，也照得见路上的污泥，你不能怪背镜子的人不道德。这可以看作他的自辩，书里那些算计和丑事，他认为是时代本来的样子。</p>
+<p>可这面镜子并不冷。作者常常笑话于连，说他把别人想得太聪明，笑话他自以为老练其实幼稚，转头又明白表示欣赏他的克制和傲气。读者因此既看得清他每个念头多么可笑，又很难对他无动于衷。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">下面三处，一处在花园，一处在法庭，一处在地牢。合起来看，正好是于连从给自己下命令，到当众说出怨恨，再到一个人对自己说实话。</p>
+<h3 class="marker">十点钟必须握住那只手</h3>
+<p>前一天晚上瑞那夫人缩回了手，于连整整一天像备战一样。他缩短孩子的功课，重读拿破仑的书鼓劲，看瑞那夫人的眼神像在打量一个要决斗的对手。天黑下来，乌云密布，两位太太挽着臂散步到很晚，他找不出话说。</p>
+<p>坐下以后，他给自己下了死命令，“十点整，我就把白天所想、今夜该做的事做出来，不然，就上楼毙了自己！”钟一下一下敲响，他伸手去抓，她缩回去，他再抓。握住的那只手“其凉如冰”。她挣了一下，终于留下了。</p>
+<p>字面上这是一段调情，写法却是一场战役。时辰、决心、敌情、胜负样样俱全。作者把力气花在于连的害怕上，瑞那夫人的动心只从发颤的声音和不肯进屋里透出来。他赢了以后的幸福，作者特意点明，来自可怕的折磨总算过去。</p>
+<p>看钟声那几句。九点三刻敲过，他还不敢动；十点一到，“像催命符似的钟声，每一下都敲在他心头，震得他浑身战栗。”周围是热风、乱云、快下雨的天，本是情诗里的布景，人物心里却在读秒。景越柔，他越紧张，滑稽和认真搅在一起。</p>
+<p>更妙的是收尾。瑞那夫人一夜睡不着，浸在爱的幸福里；于连睡得极沉，第二天清早醒来几乎把她忘了，锁上门读战报。同一个夜晚，两个人经历的完全是两件事。他此刻要征服的是自己的怯懦，那只手只是考场。</p>
+<p>牵手以后他话突然多起来，嗓音洪亮，夫人的声音却发着颤。他怕她回客厅，怕自己白天的惶惶再回来，心里还在计算这手握得够不够久。后来她起身扶花盆抽回了手，坐下又自然地递过来。他打这一仗时完全没料到，对方早已不是敌人。</p>
+<p>这一处接着全书的问题。于连身上最可敬的东西和最可怕的东西是同一样，他能逼自己做到任何事。后来抄五十三封信靠的是它，法庭上不求饶靠的也是它。可被他当作关卡的，是一个真心待他的人。</p>
+<h3 class="marker">法庭上的二十分钟</h3>
+<p>开庭前于连打定主意一句话不说，律师辩得很好，妇女们哭成一片，眼看局面有利。可庭长问他还有什么补充时，他一下子站了起来。开头一句就说明了动机，“我之所以讲话，是怕受人轻蔑”。</p>
+<p>接着他说自己不求恩典，承认想杀害一位最值得敬重的女子，死刑公道。然后话头一转，即使罪轻一些，这些人也会从重，因为要借他打击一类年轻人，“他们出身低微，厄于穷困，但有幸受到良好的教育”。审判他的，全是非他族类的人。</p>
+<p>他对自己的身份说得很直，“在你们看来，我不过是一个为自己出身卑微而敢于抗争的乡民。”他没有说自己冤枉，也没有说自己高尚，只说对方看他是什么。他还称瑞那夫人从前待他像慈母一样，当众把最私密的悔意也说了出来。</p>
+<p>这番话先认罪，后控诉，两头都是真的。他没有拿控诉来开脱自己。正因为认得干脆，后面的指责才显得有分量。可就官司来说，这是最蠢的做法，他当面羞辱了决定他生死的人。弗利赖事后说他对付这类事还嫩着点。</p>
+<p>于连学了那么久的虚伪，在最需要虚伪的一刻把它扔了。扔掉它的动力仍是老毛病，受不了轻蔑。所以这段演说并不是一个人脱胎换骨的宣言，里面有清醒，也有赌气。检察官急得几次跳起来，在场的妇女个个擦眼泪。</p>
+<p>这段话的力量还来自它出现的地方。满场的人本来在同情一个漂亮的年轻人，为他哭，盼他活。他偏要他们看见另一个于连，一个出身低、心里有火、知道自己在同谁说话的人。他宁可被判死，也不肯只当一个让人怜惜的孩子。</p>
+<p>书里交代他一直讲了二十分钟，直接写出来的只有前面一小段，后面几句带过。留下的这几段没有华丽辞藻，一句接一句往前推，读着像在心里憋了很久，从前没有地方说。</p>
+<p>第二天玛娣儿特来了，他头一件事是问自己昨天讲话神气不神气，说事先都没准备，生平第一回。作者紧接着让我们看到他还在意效果。这样写，这个人就没有被抬成雕像。</p>
+<h3 class="marker">地牢里跟自己说话</h3>
+<p>判决以后，父亲来讨抚养费，苦役犯来喝酒讲故事，门口有个满身泥的教士高声祈祷要拯救他。一连串闹剧过后，于连在潮湿的地牢里自言自语。他想真理在哪里，宗教里有没有，连拿破仑退位时不也在说假话。</p>
+<p>想着想着，他抓住了自己的毛病。独自一个人，离死只有几步，说话还像旁边有人听着。他苦笑着叹道“哦，可悲的十九世纪！”我认为这是全书对他最深的一次揭底。虚伪练得太久，连没有观众的时候也卸不下来。</p>
+<p>然后是两个小比方。猎人一靴子踢翻蚂蚁窝，最有哲学头脑的蚂蚁也想不通那黑家伙是什么。早上生傍晚死的蜉蝣，没法懂得“黑夜”是什么意思。他接着想到自己二十三岁就要死了，只求同瑞那夫人再过五年。</p>
+<p>蚂蚁那一段值得慢读。对蚂蚁来说，飞来的靴子没有道理可讲，“先听得轰然一声巨响，接着便火光冲天”。人问生死和永恒，也许处境差不多。于连没有装作想通了，他承认自己看不到黑夜以后的事，就像蜉蝣。</p>
+<p>他随后又像魔鬼一样大笑，嘲笑自己在讨论大问题。前一刻还向往一位慈爱的天主，下一刻就看出，自己愿意跪下去求的只有一件事，把心爱的人还回来。信仰、哲学都在，可排在她后面。</p>
+<p>在这之前，他刚替自己辩护过一轮。他说人活着总要给自己定个本分，像暴风雨里扶住一棵树，自己摇晃过，但没有被卷走。这个本分从前多半就是出人头地，现在换成了什么，他没有说。紧接着冒出来的，是瑞那夫人不在身边。</p>
+<p>这段写法很特别。他从天主、永生这样的大题目一路想下去，忽然笑自己发神经，承认孤独只是因为想见的人不在身边。大道理绕了一圈，落在一个很小的愿望上。语气忽庄忽谐，省略号接着省略号，像真的在听一个人想事情。</p>
+<p>把这一夜同花园那一夜放在一起看。那时他命令自己，敲十点就动手；这时他不再下命令，让念头自己走，走到哪里认到哪里。作者在章末只写了一句，他像一个看清了自己的人，感到坚强而果敢。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这部小说最厉害的是写一个人怎样监视自己。情节有传奇气，心理却细得经得起一页页对照。</p>
+<h3 class="marker">我被说服的地方</h3>
+<p>我最信服的是作者对自尊心的观察。于连很多大事都不是为利益做的，是怕被人看低。牵手如此，爬梯子如此，法庭上开口也如此。一个处处低人一等又读了书的人，把每句话都听成轻蔑，这种敏感写得非常准，今天读来一点不旧。</p>
+<p>瑞那夫人写得也好。她开头几乎什么都不懂，危急时能布下让丈夫深信的局，临了自己赶到监狱。她的变化有来由，一步一步看得见。傅凯戏份很少，一句肯卖掉全部家产，就给全书的算计留了一块实在的地方。</p>
+<h3 class="marker">我存疑的地方</h3>
+<p>开枪是全书的枢纽，写得却太快。从看信到倒下只有短短几段，于连怎么想的几乎没有写。后来他解释为复仇，在死牢里又承认杀她是为了前程，或者为了对玛娣儿特的爱。读者可以说这正是冲动，我仍觉得这里跳得急了。</p>
+<p>瑞那夫人后来的原谅也来得容易。被人在教堂里开了两枪，见面时她几乎没有怨。作者给了理由，信不是她的本意，她的爱超过一切。我能理解，可她的惊恐和身体上的痛，书里给得少。</p>
+<p>玛娣儿特这条线妙处很多，两人忽冷忽热的拉锯却偏长。追求元帅夫人那几章尤其闷，连作者也说这是旅途中的荒漠。秘密会议的三章里人物多而面目模糊，不熟悉当时政局的人很难跟上。</p>
+<h3 class="marker">今天还能回答什么</h3>
+<p>它能回答的是，一个靠才能往上走的人，遇到一套只认出身和关系的秩序时，心里会发生什么。装样子能换来位置，装久了会分不清哪句是自己的。考试、面试、应酬里的很多滋味，于连都尝过。</p>
+<p>它回答不了的是出路在哪里。于连只在牢房里得到安宁，那是因为前程已经断绝，活着的人照搬不了。傅凯那条踏实做生意的路，书里给过一眼就放下了。作者对那个时代看得很透，并没有指出另一种过法。</p>
+<h3 class="marker">怎么读，谁适合读</h3>
+<p>时间够就按顺序读。最值得细读的是上卷第六到第十五章，下卷第八到第二十章，以及第三十五章到结尾。下卷第二十一到二十三章可以快读，只要知道于连当过一回密使；第二十四到二十八章看清那五十三封信怎么用就够了。</p>
+<p>这个罗新璋译本文字讲究，爱用成语和文言句式，读熟了很有味道，开头几章可能稍觉紧。注释里有不少译者自己的按语，可以帮着看出原书哪里前后不合。作者1830年离法赴任，最后四章原本就没有标题和题词，不是缺页。</p>
+<p>想看爱情故事的人不会失望，想看一个人怎样同时可敬又可厌的人收获更大。如果期待主角讨喜、节奏利落，可能会读得不耐烦。合上书时我记得最清楚的，还是那个夜里给自己限时的年轻人，和地牢里笑自己说话虚伪的同一个人。</p>
+<p class="closing-quote">于连用大半本书学着不让别人看见自己，最后几天才看见自己。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据司汤达《红与黑》罗新璋译本（天津人民出版社2016年11月第1版，果麦文化），正文上下两卷通读，并看了书后附识与注释；译本据1830年初版文字。</p><p>2. 情节、引文和数字出自这个译本。于连的年龄书里说法不尽一致，文中照各处原文写。</p><p>3. 书名红与黑象征军装与教袍是流传很广的解释，小说正文没有说明。作者1830年赴意大利任领事、最后四章缺题，据本译本注释。</p><p>4. 第二部分对全书落脚点的理解和第四部分的评价是解读者的看法。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《红与黑》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E7%BA%A2%E4%B8%8E%E9%BB%91#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
