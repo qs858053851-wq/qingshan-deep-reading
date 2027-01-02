@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>梦的解析 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%A2%A6%E7%9A%84%E8%A7%A3%E6%9E%90#catalogue" title="把《梦的解析》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">梦的解析</div><p class="cover-sub">一个医生拿自己和病人的梦做材料，追问梦有没有意思、这意思为什么要藏起来。</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[奥]西格蒙德·弗洛伊德</p><p><strong>译本</strong>殷世钞 译，江西人民出版社2014年</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 七章怎样一步步推进</span><span class="toc-desc">七章依次讲前人的说法、一个样本梦、欲望、伪装、材料、运作和心理装置</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 梦为什么要绕路</span><span class="toc-desc">梦为什么是欲望的满足，又为什么要绕路才说得出</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 三个值得停下来的地方</span><span class="toc-desc">叔叔的黄胡子、父亲的帽子、烧着的孩子</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 哪些站得住，哪些要存疑</span><span class="toc-desc">细处的观察很扎实，总公式撑得吃力</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>七章怎样一步步推进</h1>
+<p class="lead">全书从一个问题出发，看似杂乱的梦能不能像一句话那样读懂。弗洛伊德先给出读法，再给结论，然后一层层对付这个结论惹出的麻烦。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　弗洛伊德认为梦有含义，是一个愿望以满足了的样子呈现出来。成人的愿望常受压制，所以要改头换面。读懂它得靠做梦者自己的联想，一段一段拆开追。</p></div>
+<div class="primer"><p><strong>读法</strong>　主线只有一句话和它引出的追问。第二、三、四章最好读，第六章最长，第七章最难。书里性的内容不少，下文照学术讨论如实转述。</p></div>
+<table class="cast"><tr><th>名词</th><th>大白话</th></tr><tr><td>显意</td><td>醒来还记得、能讲出来的梦</td></tr><tr><td>隐意</td><td>分析之后找出的那些念头</td></tr><tr><td>梦的运作</td><td>把隐意改造成显意的那套加工</td></tr><tr><td>审查</td><td>拦住不受欢迎的念头、逼它改装的力量</td></tr></table>
+<h3 class="marker">开场之前，作者交代了材料的难处</h3>
+<p>第一版前言说，梦同癔症性恐惧、强迫臆想、妄想属于一类东西，解不开梦，也就难以理解那些病症。材料却很难找。别人记下的梦缺少背景，病人的梦掺着神经症的特点，他只好大量用自己的梦，私生活因此摊在读者面前。</p>
+<p>后面几版前言记下了这本书的处境，头九年少有人理会。第二版前言还说，他事后才认出这本书是自己“对我父亲之死”的反应。书里那么多梦绕着父亲打转，读时可以记着这一点。</p>
+<h3 class="marker">第一章　前人说过什么</h3>
+<p>这一章清点旧说。古人把梦当作神的启示。近代的医学主流多半把它看成睡眠中局部清醒造成的杂音，书里引了一个比喻，像是<span class="anchor">“不懂音乐的人的十指在乐器按键上乱弹”</span>。</p>
+<p>梦的记性却常常好得出奇。德尔贝夫梦见雪中的蜥蜴和一种蕨类，连拉丁学名Asplenium都叫得出，醒来全无印象，十六年后翻到一本自己标注过的标本集，才知道早就见过。</p>
+<p>外来刺激确实能进梦。莫里睡着时被掉下的床板打中后颈，醒来带着一个被送上断头台的长梦。有人做过三个闹钟梦，铃声分别变成教堂钟声、雪橇铃和盘子摔碎。可是同一种声响为什么变出不同的故事，刺激理论答不上来。</p>
+<p>刺激的来源他分作几类，有外面传来的声响光线，有感官自己发出的闪光杂音，有内脏和病痛，还有纯粹心理的念头。醒后为什么忘得快，前人归于印象太弱、只出现一次、彼此没有联系。梦里常用画面代替思想，让人信以为身在其中，这一点也早有人指出。</p>
+<p>这一章末尾比较梦和精神病。康德有话，“疯子是醒着的做梦者。”两者都脱离外界，都把念头当作实事。弗洛伊德认为共同处在于愿望的满足，这条线索埋到后面才展开。</p>
+<p>弗洛伊德对各家的态度是挑着收。清醒生活在梦里延续，梦爱用图像，梦里道德管束松弛，这些观察他都留下。他要推翻的是梦没有意义这个前提。</p>
+<h3 class="marker">第二章　拿一个梦做样本</h3>
+<p>从前解梦有两条路。一条把整个梦当成象征，另一条像查密码本，信代表痛苦，葬礼代表订婚。弗洛伊德借了第二条的办法，把梦分段处理，但每一段的意思要靠做梦者自己去联想。他让病人闭上眼，想到什么说什么，先别批评。</p>
+<p>做法的底子来自治病。他和布洛伊尔研究癔症时发现，一个症状的来龙去脉理清了，症状就会消失。病人讲病情时常讲起梦，于是梦可以照症状那样处理。难处是人总要挑拣念头，所以得先放下批评。他引席勒的信，说要“把理智从大门的警卫哨撤回来”。</p>
+<p>样本是1895年夏天他自己的梦。病人伊玛没有完全治好，同事奥托带来的消息是她好了一些但没全好。当晚他写病历，夜里梦见一场招待会，他责备伊玛<span class="anchor">“如果你仍感到痛苦，那都怪你自己！”</span>，接着检查她的喉咙，几位医生围上来，最后查出奥托给她打过一针不干净的针剂。</p>
+<p>他逐句追联想，追到妻子的生日、别的病人、自己早年的用药失误和去世的朋友。拼起来的意思很清楚，伊玛的病痛不怪他，要怪奥托。几条辩解彼此打架，像那个被指控弄坏邻居沙发的人，先说还的时候是好的，又说借来就坏了，最后说从来没借过。</p>
+<p>追联想的过程很细。梦里的大厅来自他们夏天住的房子。伊玛喉咙里的白斑让他想起大女儿生过的重病，又想起自己曾推荐古柯碱而受指责。奥托送来的劣质酒带着一股气味，梦里就换成了丙基针剂。替换都有来历。</p>
+<p>结论落在一句话上，“通过完成的释梦工作，我们可以认识到，梦是欲望的满足。”</p>
+<h3 class="marker">第三章　最直白的梦</h3>
+<p>这个结论在简单的梦里一眼可见。他吃了咸东西，夜里就梦见大口喝水，然后渴醒。贪睡的医科学生裴皮梦见自己已经躺在医院的病床上，于是不必起床赶去医院。</p>
+<p>孩子的梦最干脆。十九个月的小女儿白天饿了肚子，夜里喊出<span class="anchor">“安娜·弗（洛）伊德，草莓，野草莓，鸡蛋，面糊。”</span>白天没到手的东西，梦里直接到手。</p>
+<p>他还收集朋友和自家孩子的梦。白天远足没走到山顶小屋，孩子夜里就到了。没坐够船，梦里接着坐。成人身上的类似例子多同身体需要有关。谚语说鹅梦见玉米，他认为民间早就把这层意思说出来了。</p>
+<p>这一章的作用是打地基。简单梦证明了愿望满足这种机制确实存在，复杂梦是否也如此，要靠下一章回答。</p>
+<h3 class="marker">第四章　痛苦的梦怎么算</h3>
+<p>反对意见马上就来，许多梦让人难受甚至惊恐。弗洛伊德的回答是，该看梦背后的念头，表面的情节不能算数。</p>
+<p>他用自己被提名教授时的梦说明伪装。同事迟迟得不到任命，宗教身份是一道坎。他梦见朋友R是自己的叔叔，还对这张脸生出温情。分析出来的念头是说朋友不聪明，温情用来遮掩这句话。细节留到第三部分。</p>
+<p>一位屠夫的妻子反驳他，说梦见想请客，家里只剩熏鲑鱼，店又关了，愿望明明落空。追下去，她嫉妒一位清瘦的女友，丈夫常夸这位女友，而丈夫喜欢丰满的身材，女友偏偏盼着到她家吃饭。请不成客，正合她意。</p>
+<p>她还说想天天吃鱼子酱，却请丈夫别买。他认为她在生活里也要给自己留一个没实现的愿望，把自己放到女友的位置上。这种自我等同在癔症里常见，人借别人的症状表达自己的嫉妒和担心。</p>
+<p>一位失去过一个小外甥的少女梦见另一个外甥也死了。她并不盼孩子死。前一次葬礼上，她见到了久未露面的意中人，梦安排第二场葬礼，是为了再见他一面。</p>
+<p>于是有了修正过的公式，“梦是一种对（受抑制和排斥的）愿望的（经过伪装的）满足。”做伪装的力量，他比作书报检查。写文章的人怕被查禁，就削弱语气、绕弯暗示，梦也一样。</p>
+<h3 class="marker">第五章　梦从哪里取材</h3>
+<p>第一个来源是做梦前一天。梦偏爱抓一些无关紧要的小印象，拿它们顶替要紧的事。他梦见自己写过一本植物学专著，书里夹着干标本。起因只是白天在橱窗瞥见一本讲樱草的书，联想却通向古柯碱论文、父亲的眼科手术和同事的谈话。</p>
+<p>新近的小事为什么总能进梦，他后面有解释。这些印象还没有同别的念头缠在一起，也引不起审查的注意，正好给受压的愿望当掩护。看似天真的几个小梦，比如赶到市场时肉铺已关门，分析下去都另有所指。</p>
+<p>第二个来源是童年。他多次梦见去罗马却到不了，追下去是中学时对汉尼拔的崇拜，再往前是父亲讲过的一件受辱的事。还有一个都恩伯爵的梦，最后牵出七八岁时闯了祸，被父亲断言将来没出息。</p>
+<p>童年材料有的可以核对。他梦见家乡一位医生，脸却像中学的某个教员。问过母亲才知道，那位医生只有一只眼，教员也是。另一个梦里的厨房和命运女神，让他联到小时候母亲搓着手掌，向他证明人是泥土做的。这些碎片清醒时想不起来，梦里却很鲜明。</p>
+<p>第三个来源是身体。他阴囊长了疖子，行动都难，夜里却梦见骑马。骑马等于宣布自己没病，可以接着睡。他由此说<span class="anchor">“梦是睡眠的维护者，而非扰乱者。”</span>口渴梦、闹钟梦都照这个道理办事。</p>
+<p>第四节讲许多人都做过的典型梦。衣衫不整而旁人毫不在意，他联到孩童时期喜欢裸露的快乐。梦见亲人死去而悲痛，他认为源于童年有过的敌意，孩子抢食、争宠，盼对手消失，而他理解的死只是离开不回来。</p>
+<p>俄狄浦斯的说法就在这里提出。他认为儿童最早的性冲动指向母亲，敌意指向父亲（女孩则反过来），古希腊悲剧打动后人，是因为观众心里也有这个旧愿望。他还由此读《哈姆雷特》，王子迟迟下不了手，因为仇人做成了他自己童年想做的事。</p>
+<p>他的原话很直接，“我们所有人第一个性冲动的对象都是自己的母亲，而第一个仇恨、想要施加暴力的对象是自己的父亲，我们的梦也使我们相信这种说法。”多数人长大后把它压了下去，神经症患者身上看得更清楚。</p>
+<p>考试梦多半找上早已通过考试的人，意思是宽慰，当年那么担心，结果没事。裸体、丧亲、考试这几类，他都说不能只看情节，要看伴随的感情和那一天的处境。</p>
+<h3 class="marker">第六章　加工的几道工序</h3>
+<p>显意和隐意像译本和原文。显意是一幅画谜，屋顶上放着木舟，无头人在奔跑。按图画评判当然荒唐，把每个图形换成音节和词，意思才出来。</p>
+<p>第一道工序是压缩。写下来半页纸的梦，背后的念头往往要多出好几倍。一个梦中人物可以由几个人合成，一个生造的词可以叠着几个名字。植物学那个梦里，每个词都是许多条线的交汇点。</p>
+<p>他造出的梦中词语很能说明问题。Autodidasker里叠着自学者、作家拉斯克和拉萨尔，背后是他对儿子们前途的担心。伊玛这个形象也替好几位女病人说话。这种拼合像把几张面孔的照片叠印在一起，共同的特征变清楚，不同的地方变模糊。</p>
+<p>第二道是移置。念头里最要紧的东西，在梦里可能退到角落，边角料反倒占了中央。他说这正是审查下手的地方，压缩和移置是造梦的两个主要功臣。</p>
+<p>第三道涉及表达手段。梦说不出因为、虽然、或者。因果常排成前后两段梦，二选一被摆成并列。父亲葬礼当晚，他梦见一张告示，可以读作请闭上双眼，也可以读作请闭上一只眼，梦把两个版本都留着。</p>
+<p>相似处最容易被利用，两个人只要有一点相同，梦里就合成一个。做梦者自己几乎总在场，有时借陌生人出现。动弹不得的感觉表示两个意愿在打架。整件事颠倒过来，往往是在说但愿刚好相反。</p>
+<p>抽象的念头还得变成看得见的东西。西尔伯乐在半睡时想着修改论文里不平整的段落，眼前就出现自己在刨一块木板。</p>
+<p>第五节讲象征。皇帝皇后常指父母，长形物多指男性器官，盒子、房间指女性，上下楼梯指性交。他说这些对应在神话、民谣和笑话里早就有，同时提醒读者，象征翻译只是辅助，做梦者的讲述和联想更重要。</p>
+<p>书里收的例子中，一位年轻妇人梦见戴一顶中间拱起的草帽走过军官身边，一个少女梦见在桌子中间插花，俾斯麦在信里记下马鞭越伸越长、石壁随之打开的梦。三例都被读出性的含义，少女的那一个主要靠她自己的联想补全。</p>
+<p>梦里的计算和对话也不是现场做出来的。一位女士梦见女儿从她钱包里拿钱，数目正好对应治疗和学业剩下的天数。梦中的话语则是从真实听过的话里剪下来重拼的。</p>
+<p>荒谬同样有用意。梦思想里带着嘲讽或反驳时，显意就做得可笑。感情的处理又是另一样，内容改得面目全非，感情往往原样保留，只是换了依附的对象，或者被压得很淡。</p>
+<p>一个儿子梦见去世的父亲出了车祸，左眉有伤痕。追下去，他请人给父亲雕胸像，担心额头雕得太窄，出事的其实是那尊像。梦中的惊讶和判断也多半是现成材料，梦本身不做计算，也不做推理。</p>
+<p>最后一道叫第二次加工。快醒时的理智嫌梦太乱，动手补缝，让它像个故事。他借诗人挖苦哲学家的话打趣，“它用碎布填补着梦的架构上的漏洞。”</p>
+<h3 class="marker">第七章　给梦配一套心理装置</h3>
+<p>开头是一个丧子父亲的梦，后面细讲。接着先回应怀疑，梦记不全、记不准，分析还有什么用。他的办法是把每个含糊处都当真。病人说记不清、不敢肯定，正是抵抗在起作用，他说<span class="anchor">“梦的分析过程受到干扰之时，则必有抗拒的存在。”</span></p>
+<p>他画出一套像望远镜镜片那样排列的装置，一头接收知觉，一头发动行动。清醒时兴奋往行动端走，睡着后这条路关了，兴奋倒退回知觉端，念头就变成了画面。他把这叫回归，认为它同时是向童年回归。</p>
+<p>造梦的动力只能来自潜意识里的幼年愿望。白天的心事像企业家，有想法没本钱，潜意识的愿望才是出钱的资本家。最早的心灵饿了就用幻觉重现吃饱的感受，后来发现不顶用，才学会绕远路思考。</p>
+<p>白天没解决的事、被驳回的事、没在意的印象，都会留到夜里。它们自己撑不起一个梦，必须接上一个老愿望。他梦见同事面带病容，担心是真的，梦却借这份担心把自己比作一位教授，让旧野心顺路上场。</p>
+<p>痛苦的梦在这里又分出惩罚梦。做梦者心里有受罚的愿望，梦照样算一种满足。焦虑梦则是被压下去的愿望闹得太强，前意识招架不住，人就醒了。</p>
+<p>末两节分出两种心理过程。一种任兴奋自由流动，会压缩、拼接、容忍矛盾；另一种拦住它，耐心绕路。潜意识之外还有随时可能进入意识的前意识。全书收在一个判断上，“梦的解析是通向理解心灵中潜意识活动的大道。”</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>梦为什么要绕路</h1>
+<p class="lead">作者要说服读者的，是梦里的古怪出自一套有动机的加工。欲望、伪装、睡眠三件事，在这套说法里扣在一起。</p>
+<h3 class="marker">先从不设防的梦立住脚</h3>
+<p>口渴梦和草莓梦里，愿望和画面之间几乎没有距离。弗洛伊德从这里起步，是要读者先承认，心灵在睡着时会把想要的东西当作正在发生。梦不用将来时，也没有也许，想要喝水就已经在喝。</p>
+<p>成人的梦难懂，在他看来差别出在愿望本身。孩子还没有学会为自己的愿望脸红。大人想贬低同事、想赢过朋友、盼某个累人的病人早点了结，这些念头自己都不肯认，于是只能化装出场。</p>
+<p>这里有一个关键的转换。查表式的解法问梦里这件东西代表什么，他问做梦的人由它想到什么。意思不在画面上，在画面同昨天、同童年的连线里。伊玛梦若只按情节读，是一个医生在担心病人。把联想接上，才看见这个医生在替自己开脱。</p>
+<p>所以伪装的程度反过来说明压制的强度。叔叔梦里那股过分的温情就是线索，感情越不像自己平日的样子，越值得追问它在遮什么。</p>
+<p>顺着这条线还能看出方法上的规矩。越是觉得某个细节无聊，越不能放过；越是想说这梦没意思，越要问这句话从哪里来。做梦者的迟疑、改口、遗忘都被算作材料。解释的可信处和危险处都在这里，因为不情愿本身也成了证据。</p>
+<h3 class="marker">公式为什么经得起一次次反例</h3>
+<p>痛苦梦是第一个反例，他靠区分显意和隐意应付过去。愿望落空的梦是第二个，他的回答是落空本身可能正是所求。一位女病人梦见同婆婆去度假，这是她最不愿意的事，他却说她愿望的对象是证明医生错了。</p>
+<p>审查这个设定在这时变得必不可少。心里分出两股力量，一股提出愿望，一股把关。同一个梦对前者是满足，对后者是冒犯，把关的一方逼它改装，改装不够就生出不快。没有这一层，痛苦梦就解释不了。</p>
+<p>儿子在前线没有消息时的一个梦，最能说明两股力量怎样拉扯。开头是好消息，军团寄钱来，他急着告诉妻子。遮掩做得很薄，储藏室、绷带、花白的头发一样样露出担心的事。好消息做到一半撑不住，人在心跳中醒来。他还从中分析出年长者对年轻人的嫉妒，写得毫不回护自己。</p>
+<p>第三个反例更硬，有些梦痛苦而且反复。一位当过裁缝的作家，成名多年还总梦见回到师傅手下干活。弗洛伊德自己也老梦见早年在实验室里笨手笨脚。他的解释是惩罚愿望，心里有一部分要给得意的自己泼冷水。</p>
+<p>到第七章，焦虑梦也归了队。潜意识的愿望得到满足，前意识却受不了，满足的一方和痛苦的一方本来就是两个系统。一个系统的快乐，可以正是另一个系统的惊恐。</p>
+<p>读者可以看出，每过一关，欲望这个词就装进更多东西。开头它指想喝水，后来可以指想受罚、想证明对方错、想接着睡。这是一种读法，书里并没有把它当作让步。</p>
+<h3 class="marker">睡眠把整套机器接通</h3>
+<p>单有愿望造不出梦。白天被压住的念头得到夜里才有机会，因为睡眠让审查放松，又关上了通向行动的门。潜意识怎么闹，身体也不会照着去做，所以守门人敢于马虎。</p>
+<p>第七章用经济上的比喻把来源分开。白天的心事提供题目，潜意识提供力气。这样既能解释为什么梦里总有昨天的东西，也能解释为什么那些小事后面拖着几十年前的影子。无关紧要的印象像一件现成的外衣，旧愿望披上它才过得了关。</p>
+<p>他对童年的重视也在这里落实。成人白天没满足的愿望，他怀疑单凭自己够不够造梦，随着受教育，人早学会放下许多想要的东西。能一直不肯罢休的，是小时候被排斥下去的那些。潜意识里的愿望没有过去时，三十年前受的侮辱，一碰就像刚发生。</p>
+<p>梦于是有了用处。它让蠢动的愿望在画面里发泄掉一点，前意识花很小的力气把它拢住，人可以继续睡。他称这像一道安全阀。梦失手的时候，人被吓醒，那就是焦虑梦。</p>
+<p>这样一来，梦同病症成了近亲。癔症症状也是潜意识的愿望经过同样的压缩和妥协找到出口，只是它在白天出现，还能支配身体。他反复说梦本身不是病，健康人每夜都在运行这套机制。书的真正目标由此露出来，梦是研究神经症的入口。</p>
+<p>他举过一个呕吐的女病人。她从青春期起幻想不断怀孕生子，又强烈地抵制这个念头。呕吐使她失去好身材，既应和了怀孕的幻想，又惩罚了这个幻想。一个症状装着两边的意思，同梦的妥协是一个路子。</p>
+<p>梦和症状之间仍有一处分别。症状要两个系统里各有一个愿望碰到一起才成形，梦里常常只看得到潜意识这一边，前意识退回到想睡觉上。睡着的人让了步，戏可以演完，因为观众只有自己。</p>
+<h3 class="marker">常见的误会</h3>
+<p>很多人以为这本书教人查表，梦见什么就代表什么。书里的做法相反，同一个细节换一个人、换一天，意思就可能不同，象征只在联想走不通时帮忙。</p>
+<p>另一个误会是他把一切梦都归到性上。他写过成人大多数的梦都同性有关，可他也说饥渴梦、舒适梦满足的并非性欲。对每个梦都须作性解释的论断，他明说<span class="anchor">“但是我在这本《梦的解析》中从来没提出这样的论断。”</span>两句话放在一起看，他主张的是性在成人梦里分量很重，还没有说无一例外。</p>
+<p>追到底，作者关心的是人对自己知道多少。复杂的推理可以不经意识就完成，记忆大多沉在下面，醒着的判断只看见结果。梦恰好在看守松懈时漏出一点，让这部分可以被研究。</p>
+<p>这也解释了全书的顺序。他先让读者在自己熟悉的梦上认账，再引出审查，再给出工序，最后才画装置。每一步用上一步的结论，读者若在俄狄浦斯处不同意，前面关于压缩和移置的观察仍然可以保留。各层主张的证据强弱并不一样，分开掂量更公平。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>三个值得停下来的地方</h1>
+<p class="lead">下面三处分别照见伪装、童年和睡眠。</p>
+<h3 class="marker">叔叔脸上的黄胡子</h3>
+<p>弗洛伊德刚听说自己被提名为教授，又见到同样候选多年的朋友带回坏消息。第二天早上的梦很短，朋友R变成了叔叔约瑟夫，脸拉长了，胡子发黄。他第一反应是胡说八道。</p>
+<p>他抓住的正是这个反应。病人这样打发一个梦，他一定会追问，轮到自己也没有理由放过。于是往下想，叔叔在家里的定评是不太聪明，另一位同事N又有过一桩官司。把两人同叔叔并排，R成了傻瓜，N成了罪人，他们落选就同宗教身份无关，他自己便还有希望。</p>
+<p>联想的起点是那张脸。长脸和黄胡子确实是叔叔的样子，朋友原先一头黑发黑须，近来转灰，先变红棕，再变棕黄。梦把两张脸叠在一起，让共有的胡子颜色站出来，同时把叔叔不太聪明这个评语悄悄递给了朋友。</p>
+<p>这个念头很不体面，他写道“这让我感到不安”。真正精彩的是他对温情的处理。梦里对R的亲热，醒时绝不会那样表达。他判断这份感情不属于隐意，是专门做出来反着说话的。</p>
+<p>社会生活里有同样的事。一个人不得不顾忌对方的权力，就会加倍客气。梦里的审查也这样，心里越看不起，脸上越热络。读到这里，伪装就有了一个人人都认得的样子。</p>
+<p>他还设想一个嫉贤的统治者，民众要求撤掉某个官员，他偏要给这个官员加上荣誉，表示自己不受胁迫。把关的力量也是这样，潜意识里把R贬得越低，梦里给R的温情就越足。礼貌和伪装用的是同一种手艺。</p>
+<p>这个例子也示范了他的手法。显意几乎没有情节，意思全靠追联想挖出来。挖出来的东西对解梦人不利，他照样写下，这让解释多了几分可信。它能不能证明结论唯一正确，是另一个问题。</p>
+<h3 class="marker">掉在污泥里的皮帽子</h3>
+<p>罗马梦追到深处，弗洛伊德想起十岁或十二岁那年陪父亲散步。父亲想说明如今世道好了，讲起年轻时一个周六，穿戴整齐在街上走，一个基督徒打落他的新帽子，骂他让开。孩子问后来怎样，父亲的回答是<span class="anchor">“我走到机动车道上，然后把帽子捡起来了。”</span></p>
+<p>父亲本意是报喜，儿子听到的是屈服。他说这个身强力壮的男人在自己眼里毫无英雄气概，脑子里立刻换上另一幅画面，汉尼拔的父亲领着儿子到祭坛前发誓向罗马人复仇。从此这位迦太基将军在他心里占了位置。</p>
+<p>他接着追得更早。识字后最初读的书里有拿破仑时代的战史，他在木头兵背上贴元帅的名字，最喜欢马塞纳。再往前，三岁时有个大他一岁的男孩，时而要好时而开战，弱的一方由此养出了好斗心。汉尼拔只是这股劲头后来找到的新主人。</p>
+<p>后来中学里反犹的风气起来，汉尼拔对他的意义更重。汉尼拔一生没能进入罗马，他的梦里也总是到不了。对一座城的向往底下，压着一个犹太孩子要争回脸面的决心。</p>
+<p>教授提名那个梦也同这条线相接。出生时一位老农妇、后来公园里一位即兴诗人都预言过他会出人头地，他怀疑自己盼头衔的劲头就从这些话里来。宗教身份挡住晋升，梦让两位落选者另有缘由，他便仍可做当部长的少年梦。</p>
+<p>这一段说明他讲的幼年愿望指什么。它同性无关，是一次没有还手的羞辱，隔了几十年仍在供应力气。书里后来讲梦的动力来自童年，读者可以拿这顶帽子当最具体的例子。</p>
+<p>它也让父亲的形象变得复杂。前面说俄狄浦斯时的敌意听来像定理，在这里是一种很具体的失望。儿子既瞧不上父亲的忍让，又要替父亲讨回来。书里没有把这两面并起来讲，读者可以自己放在一起看。</p>
+<h3 class="marker">孩子说自己被火烧着</h3>
+<p>第七章开头的梦是一位女病人转述的，确切来源弗洛伊德并不知道。父亲守了病儿许多昼夜，孩子死后他到隔壁躺下，门开着，请一位老人看护遗体。睡着后他梦见孩子站在床边拉他的手臂，低声抱怨<span class="anchor">“爸爸，难道你看不到我在被火烧着吗？”</span>他惊醒过去，蜡烛倒了，看守睡着了，孩子的一只手臂已经烧着。</p>
+<p>解释并不难。火光穿过门照到眼睛上，睡着的人作出了醒时也会作的推断。孩子的话大概生前说过，烧字可能连着临终的高烧。</p>
+<p>值得注意的是睡着的心灵并不糊涂。它认出了光，推出了起火，甚至担心过看护的老人靠不住。这些判断同清醒时没有两样，差别只在结论没有用来叫醒人，先被排进了一个场景，让孩子亲口说出来。</p>
+<p>他补了几句很谨慎的话。梦里每样东西大概都有多个来历，爸爸难道你看不到这半句，也许牵着某件外人不知道的伤心事。这位父亲无法被追问，分析到这里只能停下，他没有把猜测当作结论。</p>
+<p>弗洛伊德追问的是另一件事，情况这样紧急，他为什么先做梦而没有马上起身。答案是梦里孩子还活着。“正是因为要满足这个愿望，父亲多睡了一会儿。”醒来就要再一次面对失去他，梦替父亲多留住了片刻。</p>
+<p>后面他又回到这个梦，指出第二个愿望是接着睡。让梦做下去，就不必醒。孩子的生命延长了一刻，父亲的睡眠也延长了一刻。睡眠的愿望在所有梦里都搭着手，闹钟被编成钟声和铃声，走的是同一条路。</p>
+<p>这个梦让前面的理论遇到难处。它几乎没有伪装，内容是担忧和痛苦，愿望只在很窄的缝里。他由此承认单靠解释含义已经不够，还得回答心灵为什么会这样运转，第七章的装置图就从这里开始。</p>
+<p>弗洛伊德借它问了一串以前可以绕开的问题。念头为什么能变成看得见的场面，为什么偏用现在时，醒着的那套思考在梦里还剩多少。回归、潜意识、两个系统，都是为回答这些问题请进来的。一个几句话讲完的梦，撑起了全书最抽象的部分。</p>
+<p>它同伊玛梦也不一样。伊玛梦把但愿改成了当然，一眼能看出谁得了好处。这里孩子在责备父亲，火在烧，满足藏在孩子还能走过来、还能开口这件事上。情节是坏消息，情节的形式却是一个愿望。</p>
+<p>我觉得这是全书分量最重的一页。别的例子里愿望常要费很多口舌才找得到，这一处不用多说，做过父母或失去过亲人的人都能明白那一会儿值得多睡。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>哪些站得住，哪些要存疑</h1>
+<p class="lead">这本书的观察比它的总公式结实。</p>
+<h3 class="marker">让我信服的部分</h3>
+<p>白天的零碎会进梦，童年旧事会在梦里冒出来，几个人几件事会并成一个形象，词语会按读音玩花样，身体的刺激会被编进情节。这些他都给了能跟着走一遍的例子，读者拿自己的梦也对得上几条。</p>
+<p>另一处长处是他把自己摆上台面。伊玛梦里的推卸责任，叔叔梦里的贬低同事，父亲帽子那段难堪，都不是好看的事。前人多在梦的外面议论，他给出了一套可以动手的拆法。</p>
+<p>审查这个想法也很有力。人对自己不愿承认的念头会绕开、改口、记不起来，这在清醒时也常见。把它同书报检查并提，一下就懂。</p>
+<p>第七章把遗忘也接了进来。病人遇到抵抗时整个梦想不起来，疏通之后又记起，这类经验他讲得具体。至于装置图，他自己说是搭脚手架的假设，提醒不要当成真房子，这个分寸应当记给他。</p>
+<h3 class="marker">让我怀疑的部分</h3>
+<p>最大的疑问是什么样的梦能让这个公式认输。愿望实现了算数，落空了可以是想让它落空，痛苦可以是想受罚，连反驳他的梦也能读成想证明他错。那位律师梦见官司全输，他自己写明没有分析，只凭猜测就归了队。解释得了一切的说法，很难被检验。</p>
+<p>联想法也有同样的麻烦。绕得够远，总能连到某件心事。他把反对者的话完整写了出来，回答说追出的线索彼此呼应，症状也会随解释消失。可是追一条随意的思路为什么正好到达梦的原因，他承认“我们虽然无法回答这个问题”。</p>
+<p>分析中的对话值得留神。一位妇人梦见帽子一边垂得低，听完他的解释后收回了这个细节，他坚持她说过，最后她接受了。这个场面在他看来是抵抗被攻破，换个角度看，医生的期待也可能在塑造答案。</p>
+<p>材料来源偏窄。做梦的人多是他本人和神经症患者，身处同一时代的同一座城市。从这里推到全人类的幼年愿望，步子很大。俄狄浦斯和象征对应两部分尤其如此，飞翔梦、牙齿梦的解法他自己也说材料不足或没有完全证明。</p>
+<h3 class="marker">今天还能带走什么</h3>
+<p>可以不接受每个梦都是愿望满足，仍然从书里拿走一个习惯。对一个让自己不舒服的梦或口误，先别急着说没意思，问问它连着昨天的什么事，又绕开了什么。</p>
+<p>不要照着象征一节给别人解梦。书里自己反对这样做，没有做梦者的联想，翻译出来的多半是解梦人的念头。反复的噩梦和严重的睡眠困扰，也该找专业的人，这本书代替不了。</p>
+<h3 class="marker">怎么读</h3>
+<p>先读第二、三、四章，再读第五章里童年材料和典型梦两节。第六章挑压缩、移置、表现手段读，象征一节的长串例子可以快翻。第七章先读开头的梦、欲望的满足和焦虑梦，装置部分放到第二遍。第一章留到最后，当资料查。</p>
+<p>许多文字游戏靠德语读音成立，中文译本只能加按语，看不明白时不必硬啃。适合想知道精神分析从哪里起步的读者，也适合写小说、做文学批评的人。只想弄清昨晚的梦预示什么，会失望，他说得明白，梦给人的主要是关于过去的认识。</p>
+<p class="closing-quote">弗洛伊德给出的未必是梦的最后答案，他让人认真听一听自己睡着时说了什么。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本文依据殷世钞译本（江西人民出版社2014年7月第1版）写成，引号内文字照录该书；个别人名译法和排印有出入处，未据德文原书校勘。</p><p>2. 第四部分是解读者的评价，只以本书内容为据；现代睡眠研究与精神分析的后续发展未作核实，文中不引。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《梦的解析》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%A2%A6%E7%9A%84%E8%A7%A3%E6%9E%90#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>

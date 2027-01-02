@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>自私的基因 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E8%87%AA%E7%A7%81%E7%9A%84%E5%9F%BA%E5%9B%A0#catalogue" title="把《自私的基因》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">自私的基因</div><p class="cover-sub">换到基因的位置看生命，再问人能不能反抗它</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[英]理查德·道金斯</p><p><strong>译本</strong>卢允中 张岱云 陈复加 罗小舟 叶盛 译，中信出版集团</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从复制因子讲到基因的远程影响，按十五章顺序走一遍</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">自私说的是什么单位，合作从哪里来，人还有多少余地</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">原始汤的结局、战壕里的道歉、扑火的飞蛾</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">视角很有力，书名和几处推广需要留神</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">这本书要解释一件怪事。如果进化奖励的是活下来和多繁殖，动物为什么常常替别的个体冒险。道金斯的办法是换一个计算单位，从基因算起。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　身体寿命短，基因靠复制传很多代，所以自然选择最好从基因算账。基因层面的自利，常常做出个体层面的合作与牺牲。人有能力违抗它。</p></div>
+<div class="primer"><p><strong>读法</strong>　把“自私”当成对结果的描述，每读到动物想要什么，都换成另一个问题，让它这样做的基因传得多不多。</p></div>
+<table class="cast"><tr><th>概念</th><th>书里的意思</th><th>一个例子</th></tr><tr><td>基因</td><td>能传很多代、可作为选择单位的一段染色体物质</td><td>让腿长得稍长的那个版本</td></tr><tr><td>复制因子与载体</td><td>前者被一代代复制，后者装着前者去生活</td><td>基因与身体</td></tr><tr><td>进化稳定策略</td><td>多数成员采用后，别的策略占不到便宜的做法</td><td>留在原地的打到底，闯入的退走</td></tr><tr><td>亲缘指数</td><td>两个亲属共有某个稀有基因的机会</td><td>亲兄弟是二分之一</td></tr><tr><td>觅母</td><td>靠模仿在人脑之间传播的文化单位</td><td>一段曲调、一句妙语</td></tr><tr><td>延伸的表型</td><td>基因的效果可以伸到身体之外</td><td>河狸坝造出的湖</td></tr></table>
+<h3 class="marker">第1章　问题和词义</h3>
+<p>道金斯从人的来历问起，认为达尔文以后才有了像样的答案。接着他给两个词划界。利他和自私只看行为的结果，即是否让别人或自己的生存机会增加，动机一概不问。黑头鸥吞掉邻居的雏鸟算自私，工蜂蜇人后死去算利他。</p>
+<p>流行的一种解释叫类群选择，认为动物会为群体或物种的利益克制自己。书里指出它的漏洞，只要群体里出现一个不肯牺牲的个体，它占了便宜，后代就会越来越多。道金斯主张，选择的基本单位要落到基因上。</p>
+<p>他同时声明自己不拿进化论当道德。书中说“让我们懂得我们自私的基因居心何在”，这样人至少有机会打乱它们的安排。</p>
+<p>词义划清以后，很多温情故事要重新看。母鸟装作翅膀折断，把捕食者从巢边引开，自己担了风险。书里把它同雄螳螂交尾时被吃掉、帝企鹅站在水边谁也不肯先下、有时还把同伴往水里推放在一起，让读者先按后果归类，再去问原因。</p>
+<h3 class="marker">第2章　复制因子</h3>
+<p>故事从地球早期的有机物“原始汤”讲起。某一刻偶然出现了一种能复制自己的分子。复制会出错，错出来的版本寿命、繁殖速度、准确程度各不相同。材料有限，占优的版本就越来越多。没有谁在筹划，竞争自己发生。</p>
+<p>有些复制因子得到了蛋白质外衣，外衣越做越复杂，成了书里说的生存机器。动物、植物和人都算在内。</p>
+<p>道金斯提醒读者，达尔文讲的适者生存，可以放进一个更大的说法里，稳定的东西留得下来。原子结成分子，分子里站得住的那些越积越多。复制出现以后，稳定又多了一层意思，一个样式的个体会消失，样式本身靠不断出新拷贝留存。</p>
+<h3 class="marker">第3章　基因是什么</h3>
+<p>第三章换到现代生物学。DNA用四种字母写成，书里把它比作一套46卷的建筑蓝图，每个细胞里都有一份。有性生殖时染色体会交叉互换，整套蓝图每一代都被拆开重组。</p>
+<p>道金斯借用威廉斯的定义，把基因看作一段能连续许多代充当选择单位的染色体。片段越短，越不容易被切断，活得越久。个体和染色体组合像一手牌，打完就散，单张牌还在。</p>
+<p>基因并不单干。造一条腿需要许多基因合作，还要靠食物。说“长腿基因”，意思只是别的条件相同时，带这个版本的腿长一些。章里还提出衰老的一种解释，晚年才发作的有害基因多半在发作前已经传了下去。</p>
+<p>性本身也是难题。有性繁殖的母亲只把一半基因交给每个孩子，照个体的账很不划算。道金斯认为，从基因看，促成有性生殖的基因只要能因此多传，就会留下。多出来、看似没用的DNA，也可以理解成搭便车的复制者。</p>
+<h3 class="marker">第4章　基因怎样指挥身体</h3>
+<p>基因造出的身体要靠肌肉和神经行动，可蛋白质的合成太慢，来不及随时下指令。书里借<span class="anchor">《仙女座的A》</span>打比方，两百光年外的文明没法实时操纵地球，只能事先把程序送来。</p>
+<p>基因也一样，只能预先写好大方向。环境难料时，让身体自己学习更划算，比如让甜味带来好感。脑还能在内部模拟未来，道金斯推测意识可能同这种能力有关。他的概括是基因定策略，大脑去执行。</p>
+<p>书里还把赌博引进来。动物去水塘喝水，可能渴死，也可能撞上埋伏的狮子，每一步都在押注。基因没法替它看现场，只能按祖先环境里的胜算配好倾向。条件一变，原来合算的倾向就可能出错。</p>
+<p>单个基因能影响复杂行为。<span class="anchor">卫生蜂</span>清理病死幼虫要先揭开蜡盖，再把幼虫扔掉，实验显示两步分别受一处基因差异控制。章末讨论动物之间的信号，其中包括说谎，雌性萤火虫能模仿另一种萤火虫的闪光，把对方的雄虫引来吃掉。</p>
+<h3 class="marker">第5章　打不打到底</h3>
+<p>动物相遇为什么常常点到为止。道金斯引入梅纳德·史密斯的进化稳定策略，书里的定义是“凡是种群的大部分成员采用某种策略，而这种策略的好处是其他策略所不及的，这种策略就是进化稳定策略或称ESS。”</p>
+<p>最简单的模型里，鹰一上来就死斗，鸽子只摆架势。全是鸽子时，一只鹰会大占便宜。全是鹰时，人人负伤，鸽子反倒划算。按书中设定的分数，两者最后停在鹰与鸽七比五的比例上。这个结果对整个群体并非最好，可它稳得住。</p>
+<p>书里的计分是赢得50分，输得0分，重伤扣100分，耗时间扣10分。全体当鸽子，每场平均能得15分；全体当鹰，平均是负25分。大家约好都当鸽子最好，可这个约定守不住，谁先变鹰谁就占便宜。</p>
+<p>后面还有消耗战、按强弱或占地先后分胜负等情形。自然界常见的先占者获胜，就可以这样解释。道金斯在尾注里承认，正文说还击者策略在进化上稳定是错的。</p>
+<h3 class="marker">第6章　替亲戚冒险</h3>
+<p>一个基因有许多份拷贝，分散在不同身体里。能让身体去帮助另一份拷贝的基因，也就帮了自己。问题在于怎样认出对方，现实中最可靠的线索是亲缘。</p>
+<p>汉密尔顿的算法是，亲兄弟之间的亲缘指数为二分之一，堂表兄弟为八分之一。一个基因让主人牺牲自己，救5个堂表兄弟不合算，救5个亲兄弟或10个堂表兄弟才合算。动物不必会算术，就像人接球时不必解方程。</p>
+<p>实际的亲缘常常看不准，所以动物依靠粗略的规则，规则也会出错，例如认错蛋、收养别人的幼崽。母亲比父亲更能确定孩子是自己的，书里用这一点解释许多照料行为的不对称。</p>
+<p>书里有个蘑菇的算例。一只动物发现8只蘑菇，独吞3只能得18分。喊一声让亲兄弟、堂兄弟和一个外人一起分，自己只得12分，加上亲属按指数折算的收益是19.5分。喊比不喊略好，差一点条件，结论就会反过来。</p>
+<h3 class="marker">第7章　生多少</h3>
+<p>温-爱德华兹认为动物为了群体利益主动少生。拉克认为每个亲代都在设法让存活的后代最多，雨燕多下一枚蛋，喂不过来，活下来的反而少。道金斯站在拉克一边。</p>
+<p>野外没有社会救济，超生的后果由自己承担。书里说“大自然里没有福利国家”。占不到领地就不繁殖、鸟群聚集时调整产卵数，这些现象都能用个体利益解释。本章的结论是“亲代个体实行计划生育，为的是使它们的出生率保持在最适度的数值上。”</p>
+<p>拉克的看法也碰到过难题。第15章提到，塘鹅通常只下一枚蛋，实验者给它添上一枚，它们仍有相当的能力把两只都养大。拉克的解释是环境变了，而适应还没有跟上。</p>
+<h3 class="marker">第8章　父母与子女</h3>
+<p>特里弗斯把亲代投资定义为对一个后代的任何投入，代价是少了投给别的后代的那一份。母亲同每个孩子的亲缘相同，照理不该偏心，可是健康差、年龄小的孩子换来的回报不同。</p>
+<p>最弱的幼雏可能被放弃。书里甚至替母亲拟了一句话，“喂，如果你个子比你的骨肉兄弟瘦小得多的话，那你不必死捱活撑，干脆死了吧！”女性绝经也可能有类似的账，年纪大了，照顾孙辈比自己再生划算。</p>
+<p>孩子一方的利益并不相同。它同自己的亲缘是一，同弟妹只有一半，所以会想多要一些，断奶的争吵由此而来。有人主张父母总会赢，道金斯认为这个推理倒过来用一样成立，胜负没有定数。杜鹃雏鸟把巢主的蛋拱出去，是更极端的争夺。</p>
+<p>孩子有自己的手段。雏鸟可以叫得比实际更饿，扎哈维甚至设想它大声尖叫招来捕食者，逼父母赶快喂食。道金斯认为这种讹诈多半得不偿失。母亲当然看得穿一部分夸大，于是双方在索取和识破之间不断加码。</p>
+<h3 class="marker">第9章　雄性与雌性</h3>
+<p>书里把两性的根本差别放在配子大小上，精子小而多，卵子大而少。雌性起步投入多，被抛弃时损失更大，于是有两类对策，一类要求雄性先付出求偶代价，一类挑基因最好的雄性。</p>
+<p>道金斯用四种策略做推演，雌性分羞怯和放荡，雄性分忠诚和薄情。孩子养大给双方各记正15分，抚养总成本20分，漫长求偶另扣3分。数字是假设的，目的是看比例怎样变。他后来在尾注里承认，原先说比例会停稳是错的，它会来回循环。</p>
+<p>本章还讨论性别比为何常是一比一，鸟的长尾为何夸张。对扎哈维的不利条件原理，即越累赘的装饰越能证明实力，正文表示怀疑。三十周年版简介和尾注里，他改为接受，理由是格拉芬给出了数学模型。</p>
+<p>海象的交配机会高度集中，一项研究里4%的雄海象完成了88%的交配。照种群的账，养这么多多余的雄性很浪费。费希尔的解释是，哪一性少了，生那一性的回报就高，比例于是被推回一比一附近。</p>
+<p>谈到人类，他没有照搬动物结论。书中说“这种令人惊讶的多样性说明人的生活方式在很大程度上取决于文化而不是基因。”</p>
+<h3 class="marker">第10章　群体里的互利</h3>
+<p>抱团不一定出于无私。汉密尔顿设想，每只动物都想挤到别人中间，让危险落在外圈，于是形成“自私兽群”。鸟发警报、瞪羚高高跳起，也各有对自己有利的解释。</p>
+<p>蚂蚁和蜜蜂比较特殊。雄性由未受精卵发育，雌性工虫之间的亲缘指数达到四分之三，比同自己的子女还近。帮母亲生妹妹，对工虫的基因更划算。特里弗斯和黑尔称量蚂蚁，支持了工虫偏向雌性后代的预测。</p>
+<p>这里有一场看不见的冲突。蚁后同儿子、女儿的亲缘一样近，愿意两边平均投入。工蚁对妹妹远比对兄弟亲近，希望投资偏向雌性，理论比例是三比一。实际称重的结果偏向工蚁，书里据此认为，掌握喂养的工蚁占了上风。</p>
+<p>没有亲缘也能互惠。书里设想一种鸟靠同伴清除头顶的蜱虫，鸟群里有三种做法。傻瓜谁都帮，骗子只受不给，斤斤计较者不再帮坑过自己的对象。计算机推演中，斤斤计较者能够胜出。</p>
+<h3 class="marker">第11章　觅母</h3>
+<p>人的特殊之处在文化，语言几百年就变得难以相通，速度远超基因。道金斯提出文化里也有复制因子，造了<span class="anchor">“mimeme”</span>这个词，再缩成meme，中文译觅母。书中列举“曲调、概念、妙句、时装、制锅或建造拱廊的方式等都是觅母。”</p>
+<p>觅母靠模仿传播，争夺人的记忆和注意。传得广的未必对人有益，他用宗教中的地狱恐惧和盲目信仰举例。章末话题一转，人有远见，可以违抗基因，也可以违抗觅母。</p>
+<p>他设想大脑是觅母的宿主。一个念头抢到注意力，就挤掉别的念头，能相互配合的念头还会结成团伙。地狱之火让人害怕追问，盲目信仰让人不要证据，两者互相扶持。作者对宗教的措辞很尖锐，尾注里还加重了批评。</p>
+<h3 class="marker">第12章　好人能否有好报</h3>
+<p>这一章借博弈论里的囚徒困境。两人各选合作或背叛，只玩一次，背叛总是合算。如果要反复打交道，情况就变了。阿克塞尔罗德邀请专家提交程序比赛，胜者是最简单的“针锋相对”。</p>
+<p>它第一回合合作，以后照抄对方上一步。赢的原因在于三条，自己不先背叛，对方背叛就回敬，对方回头就原谅。它每一局几乎都不追求压过对手，总分却最高。</p>
+<p>第一次比赛连同一个随机程序共15个参赛者，每两个对打200回合。前八名恰好是八个从不率先背叛的程序。第二次比赛来了更多高手，针锋相对仍然第一。第三轮让得分决定下一代的数量，一些靠欺负弱者起家的程序在猎物消失后也衰落了。</p>
+<p>道金斯也写明限度。它并非严格的进化稳定策略，全员背叛同样能站稳，合作者要靠亲属聚在一起才容易起步。随后的例子有无花果与榕小蜂、轮换性别角色的鲈鱼，还有互相喂血的吸血蝠。</p>
+<p>互相喂血的记录很能说明问题。吸血蝠未必每晚都能吸到血，吃饱的会反刍喂给空腹的同伴。威尔金森观察到110次喂血，其中77次是母亲喂孩子，其余大多发生在近亲之间。另一项实验里，饿着回巢的蝙蝠几乎只得到老相识的喂食。</p>
+<h3 class="marker">第13章　基因伸到身体之外</h3>
+<p>同一身体里的基因通常合作，因为它们要从同一条路进入下一代。有的基因会作弊，比如让自己进入大多数精子。反过来，只要寄生者与宿主共用出口，也可能变成伙伴。</p>
+<p>老鼠的t基因是作弊的例子。带一个t基因的雄鼠身体正常，精子里却有近95%携带它；带两个的小鼠会夭折。它靠挤进下一代扩散，对身体没有好处。书中说有证据表明，这种扩散曾让野鼠种群灭绝。</p>
+<p>基因的效果不止在皮肤以内。<span class="anchor">石蚕蛾</span>幼虫的石头房子、吸虫让蜗牛壳变厚、河狸造出的湖、杜鹃雏鸟张开的大嘴对养父母的控制，都可以看作基因的表型。书里的中心定理是“动物行为倾向于最大化指导此行为的基因的生存，无论这些基因是否在做出此行为的动物体内。”</p>
+<p>蟹奴更骇人。它寄生在螃蟹身上，先毁掉宿主的生殖腺，省下的养分供自己享用。螃蟹还活着，却不再为自己的后代忙碌。道金斯由此问，宿主行为的改变算谁的表型。按他的说法，可以算到寄生者的基因头上。</p>
+<p>最后问为什么要有个体。作者比较两种假想海藻，<span class="anchor">瓶藻</span>每代从单个细胞重新长起，散藻靠整块分裂。经过单细胞瓶颈，身体可以重新设计，发育有了时间表，体内细胞的基因也更一致。</p>
+<h3 class="marker">第14章　基因决定论的误会</h3>
+<p>后两章取自作者的《延伸的表型》，文风更像论战。第14章回应批评者。说某性状有基因影响，只是一种统计上的因果，并不等于无法改变。道金斯说，找不出一般性的理由去认定“基因的影响会比环境的影响更难以逆转”。</p>
+<p>他还指出，只要用达尔文理论解释一种行为的功能，就已经假定有相应的基因差异，把话说明白反而不容易犯错。</p>
+<p>他记得1978年一次学术会议的提问环节，一位年轻女士问演讲者，两性心理差异有没有基因证据，神情几乎要哭出来。这类恐惧是本章要拆的东西。作者又设想一个有助于阅读的基因，它可能只是让某个无关的能力稍有不同。说有阅读基因，并不等于阅读靠它单独造成。</p>
+<h3 class="marker">第15章　为什么动物并不完美</h3>
+<p>最后一章列出六类限制。环境变了而适应没跟上。进化只能在旧结构上改，长颈鹿的<span class="anchor">喉返神经</span>要绕远路。需要的突变未必出现。任何优点都有成本。对基因有利的结果，个体身上可能是缺陷。环境还无法预测，有时别的生物专门设局。</p>
+<p>一种掘土蜂打架争洞时，坚持多久看自己投进多少猎物，洞里总共有多少反而不管用。乍看是舍不得沉没成本，若它根本数不清洞中存货，这样做就说得通。</p>
+<p>这个例子也示范了研究方法。发现行为不合理，先别急着认定它没有适应价值，也别随手编故事。提出一个具体的限制，这里是数不清存货，再推出它会怎样行动，拿去同观察对照。作者说，缺乏突变这样的解释应该放到最后考虑。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">书名容易让人记住一个结论，全书的论证要细得多。</p>
+<h3 class="marker">先换记账单位</h3>
+<p>道金斯要做的第一件事，是分清谁在被复制。身体只活一次，孩子也只拿走父母一半的基因，身体本身传不下去。基因可以原样出现在许多代里。三十周年版简介说得很清楚，“基因是复制因子的单位，而生物体是载体的单位。”</p>
+<p>身体仍然重要，生死和繁殖都发生在身体上。作者要改的是提问方式。看见一种行为，先问让它出现的基因版本，在基因库里会变多还是变少。第3章的牌局、第6章的亲缘、第13章的河狸湖，都在问这同一个问题。</p>
+<p>一个基因的处境，也取决于它身边有谁。书里把基因库当作基因长期生活的环境，一个版本好不好，要看它同其他常见版本配合得怎样。第3章的赛艇教练反复随机组队，总在赢船里出现的桨手就是好桨手，可好桨手也得和同船的人合得来。</p>
+<p>这样换过来，一个老问题就有了出口。如果基因是盲目的，个体行为怎么会显得精明。第5章的回答是，不需要谁看到全局，只要某种做法在大家都这么做时仍然占不到漏洞，它就会留下。鹰与鸽的比例没有设计者，也没有人同意过。</p>
+<h3 class="marker">自私的基因做出无私的事</h3>
+<p>最常见的误读是书在说人人自私。按书里的定义，自私的主语首先是基因，而且只看后果。基因要传下去，可以让身体吃掉邻居，也可以让身体为兄弟冒险。第6章靠亲缘，第10章靠互惠，第12章靠反复相遇，合作的理由一层比一层不依赖血缘。</p>
+<p>顺着这个思路，第1章批评类群选择就有了分量。一个群体人人克制固然更好，可只要一个成员不克制而多留后代，好局面就保不住。作者由此要求每个关于合作的解释，都回答同一问题，背叛者进来以后会怎样。</p>
+<p>第8章和第9章把同样的问法带进家庭。母亲和孩子、父亲和母亲，并没有完全一致的利益，因为他们共有的基因只是一部分。照料和恩爱依然真实存在，可它们背后有讨价还价。作者在尾注里承认，两性那一章早先写得偏冷，配偶之间合作的收益本该多说。</p>
+<p>基因彼此之间也要合作。作者在三十周年版简介里说，“合作的基因”也是合适的书名。他还后悔没有用出版人提过的“不朽的基因”。第1章有一句话说人生来自私，他后来请读者把这类句子从脑中删掉，理由是把基因和身体混在了一起。</p>
+<p>这并没有把自私洗成美德。合作出现在它划算的条件下，条件撤掉，合作也可能瓦解。阿克塞尔罗德的比赛里，回报取决于双方是否还会再见。想让人合作，光劝人善良不够，安排好长期往来和后果也有用。</p>
+<p>这也是第12章的重量所在。书前半部分让人觉得世界寒冷，博弈论给出另一面。在反复相遇、能认出对方、回报足够高的地方，不率先背叛、受欺负就回应、对方改了就原谅，长期得分并不吃亏。善意要靠能自保才站得住。</p>
+<p>同一章也显示，结果对规则很敏感。只碰一次面，或者知道哪一次是最后一次，背叛又变得划算。群体里全是背叛者时，单独一个善意者也会吃亏，要有一小群彼此照应的人才能起步。好人终有好报是一个有条件的句子，条件和结论要一起记。</p>
+<h3 class="marker">解释不等于辩护</h3>
+<p>第二个误读是既然由基因造成，就只好如此。道金斯从第1章起就说自己不提倡进化论道德，第3章提醒基因的作用离不开环境，第14章再把话讲透。基因的影响是概率上的倾向，教育、制度和工具都能改变结果。</p>
+<p>作者对基因决定论的反驳还有一层。把基因两个字加到决定两个字前面，并没有让事情更难改。童年环境造成的影响可以很顽固，基因造成的影响也可能很容易补救。打个我的比方，有些先天的近视，配副眼镜就行。要判断能否改变，得具体研究那一个性状。</p>
+<p>他为拟人说法做的辩护也在这里起作用。说基因自私，是一种缩写，展开来是带这种效果的版本在基因库里增多。只要随时能把缩写展开，比喻就无害。展开不了的地方，读者有理由起疑。</p>
+<p>第4章其实已经埋下理由。基因来不及实时下令，只好造出会学习、会预判的脑。脑一旦能自己权衡，就有可能做出对基因不利的选择。尾注里他举了一个平常例子，人每次避孕，都是一次小小的违抗。</p>
+<h3 class="marker">第二种复制因子</h3>
+<p>第11章把论证再推一步。复制、变异和竞争凑齐，演化就会发生，材料未必是DNA。觅母是他给出的例子。这一步让人看到，反抗基因的力量本身也可能被别的复制因子占据，一个禁欲的观念能传开，带着它的人却未必留下后代。</p>
+<p>作者对觅母的抱负其实有限。尾注里说，他写这一章主要是想让复制因子的概念更一般，提醒读者基因只是这类东西中的一种。第13章末尾把这个意思推到整个宇宙，认为生命的出现只需要复制因子。地球之外是否如此，还没有实例可比。</p>
+<p>这里要分清两件事。说觅母存在，是说文化里有可复制、会竞争的单位；说传得广的就是好的，书里从未这样主张。一条谣言、一首歌和一个科学理论，都可能靠各自的办法传开。理论是否正确，尾注里明说要靠证据和逻辑来检验。</p>
+<p>所以结尾的呼吁有两层。书中说“我们是作为基因机器而被建造的，是作为觅母机器而被培养的，但我们具备足够的力量去反对我们的缔造者。”作者明说的是人能反抗。我的读法是，反抗要从认出推动自己的东西开始，认出以后还得自己选目标。</p>
+<h3 class="marker">作者自己怎样看这本书</h3>
+<p>第二版前言说，基因视角是一种看法，事实还是那些事实，就像同一个立方体线框图，眼睛可以换一种方式去看。这样理解，书的价值在于让一些原本别扭的现象变得顺理成章，例如工虫不育、幼雏与父母争食。</p>
+<p>所以读完不必接受一套世界观。可以带走的是一个检查习惯。听到为了群体好、天性如此这类说法，就追问一句，受益的到底是谁，代价落在谁身上，背叛的人能占多少便宜。这是一种读法，作者在书里做过许多次示范。</p>
+<p>回头看全书，论证每走一步都少用一个假设。先不假设动物为群体着想，再不假设它们懂得计算，也不假设合作需要善良的动机。剩下的条件很少，一些能复制的东西，一些差异，一些有限的资源，加上足够长的时间。我认为这是本书最扎实的主线。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处都把一个抽象的道理落到了看得见的东西上。</p>
+<h3 class="marker">原始汤的结局</h3>
+<p>第2章前面一直在谈无名的分子，语气平实。复制、出错、争材料、长出外衣，读者很容易当成一段远古化学史。到了结尾，作者问这些分子后来怎样了，然后突然把镜头转到读者身上。</p>
+<p>书中写道，“它们存在于你和我的躯体内，它们创造了我们，创造了我们的肉体和心灵，而保存它们正是我们存在的终极理由。这些复制因子源远流长。今天，我们称它们为基因，而我们就是它们的生存机器。”</p>
+<p>这段的力量来自主语的调换。平时我们说自己有基因，这里基因成了主语，人成了它们的器具。前面几页的逻辑一步步铺好，到这里读者很难当场退出。</p>
+<p>再看用词。机器、寄居、遥控，都是冷的工业词汇，接在原始汤这样古老的画面后面，反差很强。结尾又把极长的时间接到今天，远古分子的后代就在读者的细胞里。道金斯没有请读者相信新事实，他请读者换一个主角重看旧事实。</p>
+<p>句子的顺序也有讲究。先说分子没有消失，再说它们换了住处，接着说住处就是你我，最后才给出基因这个名字。如果一开头就说基因造了人，读者多半当作口号。名字压在最后，前面讲过的复制、竞争、外衣就一起涌进这两个字里。</p>
+<p>它也带来麻烦。“终极理由”听上去像在规定人生意义，“创造”也容易被读成“控制”。作者在尾注里专门澄清，他写的是创造，两者相差很远。读这段应当记住，它回答的是身体从哪里来，人拿这一生做什么，要另外回答。</p>
+<p>第二版以后加入的内容也能帮着校准这段话。第13章区分了复制因子和载体，身体是载体，它有自己的完整性和目标感。三十周年版简介说两种单位同等重要。把结尾单独摘出来，读者容易只记住被操纵；连着后文读，就知道作者说的是谁被复制。</p>
+<h3 class="marker">战壕里的道歉</h3>
+<p>第12章讲到第一次世界大战的堑壕。两边长期对峙，同一批人天天面对面，于是出现了默契，你不认真打，我也不认真打。一次本方炮兵突然开火打破了默契。书里引了一位英国军官的记述。</p>
+<p>军官写道，炮声响起后双方卧倒，英军开始咒骂，这时一个德国人站起来大喊：“我们很抱歉，我们希望没有人受伤。我们不是故意的，都是那个该死的普鲁士大炮！”</p>
+<p>敌人向敌人道歉，乍听荒唐，放进博弈里却很准确。合作靠对方相信这一下并非背叛。不解释，挨打的一方就会还击，还击又招来还击。喊话的人冒着危险把误会和恶意分开，回敬的链条在起头处断了。</p>
+<p>阿克塞尔罗德称赞这个德国人，理由是他把责任推给了机械，挡住了报复，也表达了歉意和对伤员的关切。书里还写到，默契中的两边会朝无人处精准开火，让对方看到自己打得准，只是没有打他。这是亮出报复能力，又不真的伤人。</p>
+<p>更值得想的是谁造成了炮击。开炮的人远在后方，同对面没有天天见面的关系，也就不受这套默契约束。合作的条件是结构性的，让前线两群普通人变得克制的，是他们知道明天还在这里。</p>
+<p>书里也写明，将军们并不愿意看到这种合作，它对赢得战争没有帮助。普通士兵的账不同，战争胜负对个人的好处很远，对面那个人会不会朝自己开枪却很近。同一场战斗里，不同位置的人面对的是不同的博弈。</p>
+<p>这个例子也提醒人，合作未必对所有人都是好事。战壕里的默契护住了两边士兵的命，同时妨碍了军队的目标。说一种合作好不好，得问谁在里面，谁在外面。</p>
+<p>读这一节可以对照日常经验。长期同事之间发错了一封邮件，先解释一句，常常就能止住误会；一次性的陌生争执里，解释的人和听的人都没有将来可押。书没有讲这些，这是我顺着它的逻辑做的类推。</p>
+<p>另一个细节是书中对策略的交代。阿克塞尔罗德的程序没有意识，善意和记仇只由行为定义，战壕里的士兵却清楚自己在做什么。作者把两者放在一起，意思是合作的结构不依赖意识，有意识的人不过是能看懂它，也能有意去经营它。</p>
+<h3 class="marker">扑向烛火的飞蛾</h3>
+<p>第15章的飞蛾是很好的思考练习。飞蛾扑火对它毫无好处，按适应的说法该怎样解释。道金斯借亚历山大的类比指出，夜里原本的小亮点多是天体，光线几乎平行，同它保持固定角度就能直飞。蜡烛太近，照旧办事就绕成了螺旋。</p>
+<p>书中说，“昆虫在烛火上的自我牺牲行为本身就没有了生存价值，因为根据上述理论，这不过是一个副产品，源自通过‘假定’无穷远的光源来保持航向的有用习性。”</p>
+<p>接着他指出难题出在问法。“我们问的是‘为什么蛾子飞向了烛火？’于是被难住了。”改问它为什么要同光线保持固定角度，答案就清楚了。挑错了要解释的东西，再好的理论也会卡住。</p>
+<p>这一节的好处是看得见推理在怎样转弯。先有一个让人尴尬的反例，再交代过去的环境是什么样，然后指出同一套规则在新环境里画出什么轨迹。蛾子没有变蠢，光源变近了。作者在括号里还补了一句，即使选择仍在起作用，分辨烛火的代价也可能高过收益。</p>
+<p>这个办法能用到人身上。作者认为收养、避孕这类行为，产生在一个同基因被选择时很不相同的环境里，不能要求它们件件都有生存好处。它同时约束了进化论的爱好者，随手给每种现代行为编一个远古理由，并不算解释。</p>
+<p>飞蛾这个例子还教人对“错误”保持分寸。今天看来是自毁的行为，可能出自一条过去很管用的规则。判断它蠢不蠢，要先说清是在哪个环境里判断。</p>
+<p>尤其值得注意的是他对男同性恋的讨论。他列出别人提过的几种假说，又故意抛出一种自己并不当真的解释，显示编故事多么容易。然后指出，今天同这种倾向有关的基因，在更新世的环境里可能有完全不同的效果。先问清要解释的性状在当时是否存在，再谈它的用处。</p>
+<p>喉返神经和掘土蜂在同一章里扮演相似角色，都是看起来说不通的现象。区别在于，神经绕路要到历史里找原因，蜂的行为要到感官能力里找原因，飞蛾要到环境变化里找原因。读者碰到一个怪现象时，可以依次问这几项，再决定它是否真的没道理。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">我认为这本书最可靠的部分是提问的方法，最需要打折的是那些听起来很大的话。</p>
+<h3 class="marker">说服我的地方</h3>
+<p>换到基因视角以后，亲缘利他、工虫不育、亲子争执、寄生者操纵宿主，可以用同一把尺子去量。作者还肯把模型的数字和条件摆出来，读者能跟着算，也能发现哪里依赖假设。</p>
+<p>尾注值得称道。还击者策略说错了，两性策略比例的稳定性说错了，对扎哈维的怀疑后来改了，他都写明并保留原文。第一版里带政治味的几句话，他也表示不妥。这样的改错比正文的自信更让我信任。</p>
+<h3 class="marker">我有保留的地方</h3>
+<p>首先是修辞。书里一路说基因“想要”、“策略”、“背叛”，作者提醒过这只是简便说法，可比喻读多了，很难一直在心里翻译回去。书名尤其如此，他自己也认为“不朽的基因”或“合作的基因”更稳妥。</p>
+<p>其次是推到人身上的部分偏薄。觅母能启发思考，但它的边界在哪里、怎样算一份复制、在脑中以什么形式存在，书里没有解决。尾注承认对脑内结构很模糊，也说无意建立一套宏大的文化理论。把它当类比用合适，当成已经证实的科学就过了。</p>
+<p>再次是结尾的反抗。人能违抗基因，这个判断我同意，可全书花大量篇幅讲基因的影响，讲脑怎样取得独立的部分很少。避孕能说明人可以做到，却没有说明人凭什么决定该反抗哪些、保留哪些。这要靠伦理学和社会经验。</p>
+<p>至于基因是否是唯一合适的选择层次，学界争论书里有回应，主要呈现的是作者一方。尾注里他也认为可能存在更高层次的可进化性选择。想判断争论胜负，需要读批评者的原著。</p>
+<h3 class="marker">今天还能用在哪里</h3>
+<p>它能帮我们问清合作的条件，例如双方会不会再见，背叛能否被认出，误会有没有办法解释。团队、邻里和网上交往都可以这样检查。它不能告诉我们谁该帮谁，也无法从亲缘指数预测某个具体的人会怎么做。</p>
+<p>它对生活还有一个提醒。某种冲动合乎远古的生存账，未必合乎今天的处境。爱吃甜食是个直观例子，书里讲过甜味原本是行动的指引，糖精这样的东西就能骗过它。</p>
+<p>同时要防止另一种滑坡。把现代人的烦恼一律归给石器时代的基因，听着顺耳，却很难检验。作者自己在第15章要求提出具体的限制再去测试，读者可以拿这条标准去衡量那些打着本书旗号的说法。</p>
+<h3 class="marker">怎么读</h3>
+<p>先读第1至3章，打好概念底子，再读第6、12、13章，这三章最能看出视角的力量。第5章和第9章要慢读，务必连尾注一起看。第4章和第7章读起来轻。第14、15章原是另一本书的内容，术语多，时间不够可以放到最后。</p>
+<p>中文版由多人翻译，各章语感不一，个别地方前后对不齐，比如简介里转引的第1章那句话，就和正文的措辞不同。遇到拗口处，抓住谁对谁有什么代价和收益，通常能读通。</p>
+<p class="closing-quote">知道自己从哪里被造出来，是为了多一点选择的余地。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据中信出版集团2018年11月第1版中文40周年增订版，全书正文分段读完，尾注略读并重点看了作者的修订处，参考书目与评论摘录未细读。引号内原书文字照录中文版。</p><p>2. 第14、15章按40周年版说明取自《延伸的表型》。所用文本部分分数缺失，本文只写能从上下文确认的数值。</p><p>3. 书中的学术结论和数字反映作者写作与加注时的认识，本文没有用后来的研究逐项核对。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《自私的基因》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E8%87%AA%E7%A7%81%E7%9A%84%E5%9F%BA%E5%9B%A0#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
