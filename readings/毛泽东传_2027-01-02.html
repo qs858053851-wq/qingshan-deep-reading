@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>毛泽东传 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   毛泽东传";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%AF%9B%E6%B3%BD%E4%B8%9C%E4%BC%A0#catalogue" title="把《毛泽东传》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div><div class="cover-title">毛泽东传</div><p class="cover-sub">一个韶山农家子弟怎样赢得中国，又怎样在晚年与自己的革命搏斗</p></div>
+<div class="cover-meta"><p><strong>著者</strong>特里尔</p><p><strong>版本</strong>何宇光、刘加英　中国人民大学出版社　2010年8月第1版</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 毛的一生：革命、权力与自我对抗</span><span class="toc-desc">从韶山农家子弟到共和国缔造者，再以至高权力反复冲击自身建立的体制。</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">个人性格与革命理想怎样塑造权力，又怎样在掌权后走向自我冲突</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">细读父子冲突、双百转折与结尾的时代错位，看性格、制度和人心的相互纠缠。</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 追问这本书</span><span class="toc-desc">从毛为何不脱党、延安参与为何未能延续，追到心理写法的限度、史料疑点和今天可用的组织尺度。</span></a></div></div>
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>毛的一生：革命、权力与自我对抗</h1>
+<div class="primer"><p>三十秒版本：韶山农家子弟毛泽东靠读书和十二块钱离开父亲，在求学、报刊和五四运动中转向马克思主义。城市革命失败后，他把枪杆子、农民与党组织带上井冈山，经长征、抗战和内战登上权力顶峰。建国后他改造土地、婚姻和工业，又怀疑官僚体制与苏联模式，以大跃进和文化大革命推动更新，晚年转向对美的战略和解，终于在继承僵局与病痛中去世。</p><p>读法：适合想弄清中国革命怎样发生、又为何在胜利后反复转折的读者；不适合只想要简明年表或标准结论的人。第一次读可先读第一至六章，抓住他的道路怎样形成，再回头补延安与建国各章。第十二、十五章的外交细节和第十一章部分运动过程可快读。第七、八章年代相同，第十七至二十章党内斗争、外交和衰老交叉叙述，读时最好对照时间。这个译本经文献部门审定并核校引文，要注意作者常在事实后紧接心理解释，父子关系、庐山动机和林彪之死等处，推测不能当成定论。</p></div>
+<div class="lead">全书跟着一个人走，主线是他先反抗父亲和旧中国，再把个人意志变成政党组织与国家权力，最后又拿这套权力去对抗自己建成的体制。特里尔在中文版序里提醒，理解他不能只看制度、经济或文件，因为“个人性格在中国政治中分量极重”。作者用<span class="anchor">半虎气</span>和“半猴气”概括他，一个懂得怎样从A点走到B点，一个怀疑到达B点的价值。引子则连问该把他当农民造反者、军事将领、诗人、救国志士还是皇帝，答案要留到八十三年的一生里去找。</div>
+<h3 class="marker">十二块钱离开韶山，反抗父亲和私塾</h3><p>1893年生于湘潭韶山冲，父亲毛先生由贫而富却吝啬严厉。少年泽东喜读《水浒传》《三国演义》，十岁抗议老师后出走，获父亲让步，从此懂得反抗有效；家内他自成“反对党”，拒绝与十四岁时包办的新娘共同生活，后来说“我学会了恨他”。这一阶段要回答的是，他怎样摆脱父亲和私塾安排的轨道。</p><h3 class="marker">长沙求学，在第一师范磨炼身心</h3><p>1910年他携“这里是十二块钱，我明天早上就去东山”的信封离家，入东山高小；次年赴长沙读报、剪辫、参军约半年，退伍后自修并进入第一师范。受杨昌济伦理课和《新青年》影响，他批注《伦理学原理》、冷水浴、游学、写《体育之研究》，办夜校、创新民学会。1918年母故，他说“这样，我更不想回家了”。</p><p>1918年赴京任北大图书馆助理员，月薪8元，遭教授冷遇而未赴法。回长沙办《湘江评论》，为赵女士自杀连续抨击婚姻“囚笼槛车”；驱张失败后到京读《共产党宣言》，与杨开慧结合，1920年自认马克思主义者。1921年他参加中共一大。大会只有13名中国代表，平均年龄26岁，没有工人或农民，毛27岁，在会上完全不是重要人物。信仰提供了组织框架，但革命依靠谁，仍要在中国实践中寻找。</p><p>此后他办自修大学、组织安源和长沙工人，安源罢工由刘少奇等直接操办，并非他一人之功。1923年国共合作，他身兼两党职务。中国产业工人基础有限，合作中的排挤又接踵而来，1925年被挤出中央后，他回韶山建农会、办夜校，继而主持农民运动讲习所，调查后主张没收土地。城市受挫与农村调查相接，使他把农民变成革命的主力；1927年国共分裂、陈独秀路线破产，他领导秋收起义。</p>
+<p>建党前后，长沙已经有一张维系组织的网络。第一师范的薪水供给领导人食宿，校友会设施用于开会，文化书社则请到军阀出面题写匾额、主持开业，颠覆势力与守旧势力在典礼上握手言欢。这种在旧势力缝隙中办学、办报和结社的办法，后来被他用于工人夜校、自修大学和农会；建党只是新的起点，他的力量仍要从地方组织工作中一点点积累。</p>
+<p>农民运动讲习所由彭湃创办，他才是广东的草根先锋，毛只是最早受邀讲课的同事之一；直到1926年第六期，毛才任主任，亲授中国农民问题等课程，并挑已出狱的周恩来讲军事。32天五县调查中，他把农民粗分为贫农70%、中农20%、富农10%，并借叶公好龙讥讽口喊唤起民众、民众起来又害怕得要死的叶公式革命者。1927年在武汉，他在土地委员会上主张没收土地，却正撞上北伐军官多半拥有土地这一国民党根基；中共五大上他的观点遭猛攻，表决权被剥夺，农民部长职位也随即失去。这解释了他秋收起义前为何激进而又孤立。</p>
+<h3 class="marker">上山、长征与延安，枪杆子怎样变成“圣人”权威</h3><p>秋收起义发动前后，他被押赴处决，途中逃入深草，黄昏脱险。起义失败后，他拒绝再攻长沙而受处分，仍带约千名幸存者到湘赣边界上山。三湾改编确立党的领导。井冈山把枪杆子、农民与革命战略结合，班设党小组、连设党支部，军官不许打士兵，并争取地方武装、照顾中农。1928年朱德会师，“朱毛”成名。</p><p>此后中央命令屡屡使他损兵，他亦屡与上级冲突；杨开慧1930年遇害，作者对未转移的私人动机猜测无实证。1929年古田会议强调军队服从政治任务。江西苏区时期，他写《反对本本主义》，以“没有调查，就没有发言权”反对照抄书本和上级指示。1932年宁都会议后他被剥夺军事指挥权，第五次反“围剿”失败后随军长征。</p><p>湘江战败后他主张转向贵州，1935年遵义会议进入最高领导层。机动转战、北上与南下争论中，他与张国焘分裂，到陕北时队伍仅约离江西时的十分之一。长征使撤退转为北上抗日，也削弱了他对共产国际的依赖。西安事变后他放弃苏联来电主张，选择和平解决；抗战中改编八路军、建立边区，1938年写《论持久战》，分战争为防御、相持、反攻。到1940年八路军约40万人、党员约20万；政权以低地租和“三三制”争取各阶层，共产党职位不超过三分之一。</p><p>同一时期延安个人崇拜增长，整风规定文艺服从党，王实味因《野百合花》被整肃、1947年处死；1945年七大把“毛泽东思想”写入党章。作者认为导师与统治者在此合一，思想统一与权力统一相连。私人方面，他与贺子珍分离，1938年前后与江青结合，以她不任公众职务换得党内默许。</p>
+<p>遵义会议的位置变化比进入最高领导层更具体：中央红军总兵力在湘江一战由八万六千人锐减到三万余人，毛批评博古、李德的直线行军、不用佯攻和骡马驮运家具印刷机等过重负担，甚至指出部队最初几个月根本没有准确地图。会上周恩来转而支持他，说“一直以来，他都是对的，我们应该听他的”，并提议辞去军事委员会职务、让毛领导。毛由此成为五个最高领导人之一，却不是总书记；也是在这一时期，长征由摆脱围剿的撤退被重新说成北上抗日的政治行动，与共产国际通信几乎中断的背景使这一领导更替更不依赖外来认可。</p>
+<p>西安事变的经过可补足和平解决一栏的代价：1936年12月，张学良率东北军包围临时公馆扣押蒋介石，部分中共领导人想长期关押或公开审判，毛选择宽宏，以换取作为爱国者的道德胜利。莫斯科来电却指事件是日本阴谋、要求立即无条件释放，毛据说撕碎电报、跺脚诅咒；作者指出这是斯大林最后一次在根本问题上给中共直接下命令。经三方十余次会谈，蒋介石获释并放弃自命全国唯一政府权威的地位，张学良陪他回南京后反成实际囚徒；中共则因释放行动在全国声望提高，第二次合作随即形成。</p>
+<h3 class="marker">夺取全国政权，在建国初期重建秩序</h3><p>抗战胜利后，他因美方与赫尔利合作而判断美国支持国民党。重庆谈判签双十协定，既示和平，也展示第二个政权。内战中他奉行“存人失地，人地皆存。存地失人，人地皆失”，1947年放弃延安，1948年起决战，1949年渡江、建国。胜利既靠农民支持与干部作风，也靠国民党经济崩溃和失人心；作者修正了早年把胜利归于他个人的看法。</p><p>建国初以“新民主主义”容纳私营经济，同时声明只是过渡。他叹“我们熟习的东西有些快要闲起来了”，随即面对预算、地区和官僚体系。1949年底访苏谈下条约和贷款，也作港口、铁路等让步。1950年美军逼近鸭绿江，他在苏联不出地面部队的条件下出兵朝鲜，解除边境风险，却付出长子阵亡、台湾问题冻结和中美关系长期对立的代价。</p><p>土改把约40%耕地分给60%农村人口，镇压地主并展开镇反、思想改造、三反五反，以此重建农村秩序并巩固新政权。外部战争与新政权内部的运动并行，使他对干部队伍能否执行统一意志格外在意。</p><h3 class="marker">建设与反右，开放之后重新收束</h3><p>他痛骂梁漱溟却留作“活教材”，胡风被定为反革命，显示他常把异见解释为旧阶级复辟。《毛选》经润色删改，不能代替早期原文。一五计划工业年增长11%，1954年设人大、撤大区并借高岗事件削弱“独立王国”。生活简朴与专列车驾、警卫密报并存，被作者称为“帝王生活的农民”。</p><p>1956年《论十大关系》强调平衡，苏共二十大使他既喜又忧，仍公开维护斯大林。八大删去“毛泽东思想”表述。双百本为在党监护下鸣放、帮助整党，批评越出这一框架后，反右随之收束；作者把这种在开放与收缩之间摆动概括为“之字形”。反右之后，他对批评的容忍更取决于它是否威胁党的领导。</p><h3 class="marker">大跃进与中苏分歧，政策纠错变成忠诚审判</h3><p>对苏联模式的怀疑加深后，他更相信群众意志能够追赶物质条件。1958年大跃进以群众动员追求高指标，约5亿农民被纳入2.4万个人民公社，全民炼钢又抽调农业劳力。高指标与浮夸统计掩盖生产实情，减产最终酿成饥荒；饥荒迫使政策后退，公社也退到较小核算单位。</p><p>1959年庐山会议原可纠正公社和高指标的偏差，彭德怀的批评却被他读成对路线与个人权威的挑战，撤彭而由林彪接任国防部长，反右倾随之展开。政策纠错自此更易变成忠诚审判。中苏分歧也在联合舰队、长波电台、台湾和战略主张上积累，1960年苏联撤专家，1962年他指苏联被修正主义篡夺；中国独立推进核计划，1964年首颗原子弹爆炸。到这时，他对苏联和党内同事的判断已汇成同一种不信任。</p>
+<p>首访苏联的有限成果值得量化：两个月谈判换来3亿美元贷款，五年期、年息百分之一，须以中国产品和原材料偿还，数额约只抵苏联军队从东北搬走设备价值的三分之一；毛刚回北京，卢布贬值20%，这笔贷款又损失约6000万美元。对应让步包括苏联保留大连、旅顺和东北铁路至1952年（实际到1955年）、新疆矿产合资公司，以及承认外蒙古为主权国家。他原本要的是“既好看又好吃”的条约，结果贷款只及所望的十分之一，国内还出现“不要国际援助，也可以胜利”的传单。早期结盟里的这种委屈，构成他后来在中苏关系中坚持平等地位的伏笔。</p>
+<h3 class="marker">文革发动，借群众冲击党再靠军队收场</h3><p>大饥荒后，刘少奇等负责党政工作的同事调整公社与经济，他退居二线却不肯公开认错，感到“把我当作亡人”。1962年重提阶级斗争，又与刘少奇在社教对象上分裂，《二十三条》把矛头指向党内走资派后，他决定搞掉刘。1965年批判《海瑞罢官》成为引爆点；1966年《炮打司令部》和红卫兵动员把江青、激进文人与军队推上前台，刘少奇、邓小平被整。</p><p>八次接见1100万红卫兵，借军装、《毛主席语录》和在场制造宗教式动员。上海公社仅存19天即因权力旁落风险遭否；武斗、冲击外交机构后，他转而依靠解放军建立“三结合”革命委员会，1968年自称“压制红卫兵的黑手”并把红卫兵送往乡村。作者判断，他砸烂的是班子和人，没有新制度，却留下不受制约的个人权力与军队政治作用。</p><p>1969年九大确立林彪为法定接班人，两年后两人关系破裂。他怀疑林借“天才”把自己架上神坛，1970年庐山摊牌后逐步削林。1971年林彪一家外逃，坠机于温都尔汗；坠机原因、林是否参与全部密谋均无定论，但事件终结其政治生命并重创毛的威信。接班安排随之落空，外部安全压力也更突出。</p><p>珍宝岛冲突和苏联威胁促使他转向势力均衡。1971年中国恢复联合国席位，1972年与尼克松发表《上海公报》，把分歧公开写出。对美转向的核心是联合抗苏、平衡苏联压力，并非接受美国制度。</p><h3 class="marker">晚年接班僵局，在派系之间反复改换信号</h3><p>外交突破没有解开国内接班僵局。他在主持日常工作的周恩来、复出的邓小平和江青等极左力量间摇摆，用批孔纵容江青攻击周，又不许她代表自己；既让邓恢复秩序与经济，又在其整顿时转向批评。</p><p>1976年周逝世，他选华国锋为代理总理并批邓；天安门悼念引发动乱后，邓再被撤，华升为第一副主席。他写“你办事，我放心”，作者追问办什么事，指出此话可指任何事。唐山地震、朱德去世与病重相继而至，9月病逝；遗体违背他1956年火化意愿被永久保留。结尾的历史错位是，革命造出了将超越他的一代，他仍像对离席听众继续演讲，时代随即进入邓小平时代。</p>
+<p>对美转向的两个现场细节能说明其决策方式。1971年4月6日午夜，已服大剂量安眠药的毛推翻自己白天赞同的不邀请美国乒乓球队决定，让护士电话通知外交部改变意见，象征性大门由此打开。尼克松抵达前，毛患充血性心力衰竭和水肿，急诊设备从房间搬到走廊，氧气瓶藏进大漆皮箱，其他设备放在盆栽植物背后；见面时他说“我喜欢右派”，谈政策则推给总理，称自己只讨论哲学。毛坚持公报写明双方分歧，理由只有一句：“这样更诚实。”</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">这本书反复追问的是，一个以反抗权威起家的人，怎样把个人意志变成政党组织和国家权力，掌权后又为何不断用这套权力反对自己的制度与同事；它更深的一层追问是，政治究竟能不能改造人。</div>
+<p>特里尔在中文版序里把理由说得很明白：“个人性格在中国政治中分量极重”。所以他不肯只从制度、经济条件和文件来解人，坚持“一部传记必须超越文献而刻画出人物的性格”。他给出的总钥匙是<span class="anchor">半虎气</span>与“半猴气”。虎气负责从A点走到B点，猴气怀疑到达B点的价值；再加“半知识分子”，思想和行动始终争着做主人。</p>
+<p>韶山岁月正是这套性格的起点。少年泽东借儒家格言对付父亲，以罢课争到宽容，最后又筹出<span class="anchor">十二块钱</span>，补上另雇长工的费用才离开家。他的反抗很有力量，也从来讲究手段和妥协。作者却往下再追一层，指出他恨父亲时也在证明父亲错了，并且“他内在的性格，使他不得不变成一个像他父亲一样的专断者，而且是在更为巨大的规模上”。这句心理判断属于作者的解释，读完全书却处处能感到它的分量。</p>
+<p>到井冈山，反抗父亲的少年已经找到组织群众的方法。作者认为他的创新是把<span class="anchor">枪杆子、农民力量、马克思主义</span>结成一个战略，三项各自都不是他先想到。关键更在枪杆子怎样使用。军官不许打士兵，账目公开，战斗后开会批评；他又说军队是“鱼”，人民是“水”。这时的权力靠道德信誉和群众支持维持，革命者也确实愿意听下面的话。</p>
+<p>同一时期，“没有调查，就没有发言权”既是对28个布尔什维克的回击，也是他一生的自我理解。后者主要指20世纪30年代初从苏联学习归来、掌握中央领导权的一批年轻干部，他们更重城市工人路线和书本指示。山沟里的实践比莫斯科的本本可靠，中国革命必须长在中国的土地上。由此也能明白1949年前的胜利为何不能写成单人神话。特里尔公开修正了旧版看法，承认许多决定临时作出，许多决定未获同事支持；安源、井冈山、长征和内战里，朱德、周恩来、地方干部与普通战士的作用始终在场。</p>
+<p>延安让个人权威与集体事业达到最融洽的状态。抗日根据地的低地租和“三三制”使农民敢说“我们的政府”，而整风、文艺座谈会和党史重述又把思想与组织收拢起来。作者用“不允许把看法变成结论”点出文艺政策的边界。观点可以讨论，结论早已给定。延安的黄金时代因此带着双重性，导师和统治者合一产生了巨大动员力，也把思想是否正确与领导是否正确绑在了一起。</p>
+<p>1949年的那句话预告了后来所有困难：“我们熟习的东西有些快要闲起来了”。打仗、分田地和建农会的经验，不能直接变成预算、工业和日常行政。城市、委员会和层层上报的官僚体系隔开了领袖与基层，他就派警卫战士回乡探听消息，绕过正规渠道。早年用于接近农民的调查习惯没有消失，后来却越来越像圣人和他的直接感应。</p>
+<p>1956年把这种矛盾推到明处。他既反对赫鲁晓夫秘密报告的冲击，又害怕个人崇拜的棍子落到自己头上；八大党章删去“毛泽东思想”的表述，也使集体领导的分歧更深。双百与反右被作者称作“之字形”的第一例，要害在<span class="anchor">以民主的方式处理冲突，但是仍然在中共监护的框架之内</span>。讨论可以开放，监护权和目标不开放，这道难题此后一直未能解开。</p>
+<p>大跃进则显示虎气如何摆脱约束。不平衡、变化和斗争被他宣布为规律，讲马克思主义也只剩“两只眼睛两只手”。这句话针对的是把经典、专家和既有技术条件当成不可质疑的权威，并非宣布放弃这一主义；反教条在他那里进一步变成相信群众热情可以补足物质不足。高指标于是成了意志的证明。到庐山，彭德怀原本批评公社和高指标，他却听成军队忠诚与个人权威的挑战。政策争论一旦改写成忠诚审判，纠错就不再只是修正一项办法，而成了否定他自己。</p>
+<p>文化大革命把这种逻辑推向极端。他绕开党的组织，借<span class="anchor">造反有理</span>动员青年，猴气从怀疑目标变成拆毁既有秩序本身；天安门八次接见中，他常常只挥手、不演讲，靠在场、语录和仪式产生力量。可红卫兵真正夺权、另立“上海公社”时，他又只让它存在19天。他要用造反更新党，并不愿把政权交给造反者；最后收拾局面的，仍是军队和干部系统。</p>
+<p>因此，把大跃进和文革只解释为个人权欲，会漏掉作者很重视的另一半动机。他真心担心官僚主义、苏联式修正主义和下一代的软弱，也真心相信斗争能净化人心。只是这些信念与清洗、暴力和权力集中同时发生，彼此不能抵消。</p><p>他打倒了刘刘少奇等党的高级领导人；他与他们的分歧涉及社教对象、党该怎样领导以及对文革的判断。被打倒的是原班子，后来党委和行政系统仍要恢复，许多干部也回到岗位。所谓原有的党政运行方式大多又回来了，指的就是这些组织重新管事。它们恢复运转，却仍绕不开他的个人权威，所以行政秩序恢复与权力更少受约束可以同时发生；留下的主要成果正是后者，以及军队更强的政治地位。</p>
+<p>晚年的两条线恰好反向。外交上，他承认苏联比美国更直接危险，愿意同<span class="anchor">“右派”</span>握手，中美公报甚至公开保留分歧；这证明他并非失去现实判断力。国内接班上，林彪由党章规定的继承人变成背叛者，使他连亲手安排的继承也不再信任。此后他在务实派与极左派之间发出不同信号，最后给华国锋留下“你办事，我放心”，作者追问的“办什么事”正说明权力交接已无法落实为清楚制度。</p>
+<p>读到这里再回看书名人物，就会明白特里尔为何不用“成功者”或“失败者”收束。他明说的是一句判断：“我们能看到政治如何改变世界，但没有看到政治改变了人心。”土地、婚姻、教育、健康和妇女地位确实变了，作者从未否认；他说的是那种靠权威制造思想一致、再靠思想一致维持权威的信念，最终没有把自己的社会带进大同，只把无数人卷进反复更新又反复复原的运动。</p>
+<p>这是一种读法。韶山的父子关系像一条暗线，解释了毛的自尊、专断与反专断为何难分；但它不能单独解释大跃进、反右或文革，国际格局、苏联模式、战争遗产、组织利益和同事选择都在书里起着实实在在的作用。把一切都归为童年创伤，或把一切都说成历史必然，同样会读丢这本书。</p>
+<p>所以全书结尾不从悼词收尾，而从代际错位收尾。革命造出了新的社会条件和一代人，创造者却仍拿昨天的口号对他们讲话：“毛泽东就像一个演讲人对着一群听众在说话，而他们已经离开去进行下一步的活动了。”这句话把一生最辉煌的组织力与晚年最孤独的权力摆在了同一幅画面里。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">有三处文字最能看出特里尔怎样把政治史写成人的传记。一处回到韶山的池塘边，一处停在1957年开放的门槛上，一处落在毛去世前后的历史错位里。</div>
+<h3 class="marker">池塘边的半个头</h3>
+<p>韶山毛家的池塘边聚着一群穿戴整齐的客人，气氛很僵。父亲当众骂儿子懒惰无用，儿子骂回去，跑出房，又回身说父亲再靠近一步，他就跳下去。父亲只好停下来理论，要他认错，磕头保证听话。</p>
+<p>最后的和解很有分寸。儿子认了错，却<span class="anchor">只磕了半个头</span>，单膝跪下，父亲答应不再打他。一个十四五岁的农家孩子，已经懂得让步不能白让，面子要留，气势也不能输。</p>
+<p>离家前还有一幕。父亲把另雇长工的一年费用定为十二元，想用钱拦住他去东山上学。泽东从亲戚那里又借了一笔，把信封放到父亲手里：“这里是十二块钱，我明天早上就去东山。”他没有摔门出走，也没有绝交，他用父亲认得的金钱规则，买下了自己的自由。</p>
+<p>到第一章结尾，特里尔把这两幕收进一段心理解释：</p>
+<p>“在离开韶山的时候，泽东内心带有一种强迫感，觉得一定要在父亲的眼里证明自己是正确的，并在服务于更有价值的目的方面，成长为比他父亲更全面、更完美的人。”</p>
+<p>“在泽东表示出来的对他父亲的仇恨背后，还有一种没有公开承认的关联性。他内在的性格，使他不得不变成一个像他父亲一样的专断者，而且是在更为巨大的规模上。”</p>
+<p>字面上，前一段写儿子想赢过父亲，后一段却说他可能长成父亲。特里尔的厉害处在于不急着把两段话调和。泽东反抗父亲的方式，本身已经带着父亲的影子，争强、计算、不肯服输，连证明父母错了这件事，也成了他一生的竞赛。</p>
+<p>这里也必须留出界限。父亲专横、母亲温和、弟弟们与父亲冲突较少，这些都是书里的材料；至于毛后来专断是否主要由童年造成，则是作者的心理推断。半个头比那句诊断更可信，它直接让我们看见一个人怎样反抗权威，又怎样保留权威的语法。</p>
+<p>这正好触及全书的疑问。毛后来能动员亿万农民，也曾真心反对家长式压迫，可他经常要求别人用他的目标来证明自愿。改变世界时，这套意志极其有效；想改变人心时，反抗者与父亲之间那条隐蔽的连线，就开始显出代价。</p>
+<h3 class="marker">花开到既定方向</h3>
+<p>1956年的北京忽然有了新的气味。知识分子被邀请开口，报刊可以刊登尖锐意见，毛甚至谈到可以抄美国之音和蒋介石的讲话。花真的开了，而且开得比园丁预想的更盛。</p>
+<p>有社会学教授把毛的号召比作早春天气，提醒人们“乍暖还寒”，开放的鲜花可能遭霜。也有人直接说，中国属于六亿人民，不只是属于共产党。批评从工作方法走向一党领导的边界，武汉又出现大规模学生抗议。</p>
+<p>毛的反应先收后紧。前面用早春天气作比的社会学教授，提醒的正是开放可能转冷；当批评进一步触及一党领导的边界，又被武汉的大规模学生抗议衬出局势失控的危险，1957年初还区分人民内部矛盾与敌我矛盾的他，随后便让反右展开。几个月前还应邀直言的人，开始打扫办公室隔壁的厕所，作家丁玲也在作家协会大厦里擦地板。提议讨论自由和听完批评之后如何处理批评，变成了两回事。</p>
+<p>特里尔用“之字形”概括这个转折，先引一段：</p>
+<p>“在毛泽东当权的历史中，‘双百’运动这件事是一系列之字形发展中的第一例，都是为了寻求一种政治制度而要做不可能的事。以民主的方式处理冲突，但是仍然在中共监护的框架之内；在公民中唤起辩论，然而目标是事先已确定的。”</p>
+<p>这段话的力量来自一个几何比喻。之字形不是直线，每一次折返都要重新调整方向。开放为了获得活力，收缩为了守住领导，两种动作在同一位园丁手里完成，所以参与者很难从上一季的命令推断下一季的天气。</p>
+<p>作者还紧接引了毛自己的话：“我告诉右派，要他们批评是帮助整党，”“绝不是要他们反党或向党夺权。”两句之间没有矛盾，恰恰合成一套完整规则。批评的对象是党的毛病，批评的终点必须由党来认定。花园里可以争论怎样修枝，土地归谁、花往哪里开，不能争论。</p>
+<p>接回全书的核心问题，就更能明白政治为何没能按毛的愿望改造人心。真心思想一致，需要给人判断错误的权利；如果结论先已给定，人最多学会揣测结论，并提前审查自己要说的话。后来毛抱怨掌声还在、真话变少，这双百的折返已埋下原因。</p>
+<h3 class="marker">已经离席的听众</h3>
+<p>1976年的中国很不安宁。周恩来在年初去世，追悼会上没出现毛的身影，十里长街却有近百万人送灵。清明时节，花圈和诗词涌到天安门，悼念迅速夹杂对极左派的愤怒，也有一句直接提醒现实的话：“中国已不是过去的中国，人民也不是愚不可及。”</p>
+<p>4月，花圈被移走，纪念活动变成卷入至少十万人的动乱。政治局解除邓的一切职务，把华提为第一副主席和总理。此后毛接见外宾越发艰难，写下<span class="anchor">你办事，我放心</span>，作者立刻追问，办什么事。下周的养猪会议，还是中国的未来，纸条都没有回答。</p>
+<p>全书就在这种含混里收束。特里尔没有写一段盖棺颂词，也没有把责任全部推给衰老，他把视线移到了毛所造就的后来者身上：</p>
+<p>“毛泽东的革命胜利本身，就造就了将超越他而继续前进的一代人。当昨天的愿景挣扎着完善自己的时候，历史不会停滞不前。毛泽东就像一个演讲人对着一群听众在说话，而他们已经离开去进行下一步的活动了。”</p>
+<p>这幅比喻先把毛从神坛上挪回讲台。他仍有声音，也有曾经无比辉煌的讲稿，只是听众已经起身。那些听众恰由他的革命养大，他们不必另找一位敌人，革命造成的教育、社会流动和新的生活要求，就使旧口号失去原吸力。</p>
+<p>遗体处理又给这个比喻添了一笔冷色。毛1956年指示火化，还说过死后把骨灰撒进江河喂鱼，政治局却决定永久保存遗体，注入22升甲醛，并准备一次次补充。人可以离开讲台，肉身却必须继续端坐供人瞻仰。仪式想留住不变，历史偏要往前走。</p>
+<p>特里尔写下“超越他而继续前进”，也把毛一生的功绩算在听众离开的原因里。没有革命改变土地、教育与国家地位，后来者未必有离场的能力。创造者被自己创造的明天抛下，这比简单判定他一生成功或失败更刺目。</p>
+<p>三处文字因此连成一条线。半个头里的少年还会与对手讨价还价，之字形里的领袖开始规定讨论终点，讲台上的老人则连听众何时离场都未必知道。政治可以改变世界的轮廓，人心却会在每次被安排的方向之外，长出自己的下一步。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>追问这本书</h1>
+<div class="lead">最后一轮问题不再替毛找一句总评，而是检验他的选择、特里尔的写法和这本书留到今天的用处。</div>
+<h3 class="marker">毛多次违抗中央、被撤销职务，为什么长期没有另立一个党？</h3>
+<p>不另建党，首先因为他要的是全国政权，而只有中共能给他全国组织、国际联系和合法性。他1924年在国共合作中受压，1927年秋收起义前后和1928年井冈山斗争中又多次受挫，仍留在党内；1928至1929年还多次与中央命令发生冲突，后来面对1930年前后立三路线所代表的城市进攻方针时，同样阳奉阴违，不肯拿部队去硬拼。党组织也提供了保护壳，信件几个月才到，处分常常迟到，地方实践因此赢得时间。这个判断有边界，他的隐忍不能全读成组织忠诚，里面有保存实力和等待时机的计算。等他认定个人权威高于党的权威，文革中绕开组织也就不难了。</p>
+<h3 class="marker">延安的“三三制”和减租让农民说出“我们的政府”，为什么这套参与办法没有变成建国后的权力约束？</h3>
+<p>因为延安参与靠的是战争目标、根据地规模和毛个人的居中协调，三样东西1949年后都变了。第八章写明共产党员在政府职位中不超过三分之一，农民可选官员，却不能另选一套领导集团。建国初24名部长仍有11名非共产党人，新民主主义也容纳私企，但第十章同时写明它只是过渡阶段。这不会抹掉农民真实的政治感受，参政权并不全假。它的限度在于，从未包含改变最终目标和监护者的权利。</p>
+<h3 class="marker">毛在莫斯科受过冷落，也拒绝过联合舰队，为什么1957年还坚持苏联是社会主义阵营的“头”？</h3>
+<p>因为他把国家自主和阵营领导权分开算账，苏联可以当“头”，却不能把手伸进中国的指挥链。第十章记他首访只拿到3亿美元、五年期、年息百分之一的贷款，还付出港口、铁路和矿藏方面的让步；第十五章写他拒绝联合舰队和长波电台。到1957年，他仍说“我们社会主义阵营要有个头，这个头就是苏联”，背景是中国需要核援助，又要防美苏私下和解。界限是，他在朝鲜战争等问题上也曾严重误判外部代价，主权考量不能解释他的全部选择。</p>
+<h3 class="marker">林彪被党章指定为接班人，为什么不到两年就走到外逃坠机，毛和林争的真是那个职位吗？</h3>
+<p>接班位置只是引爆点，更深的分歧是文革后该由军队巩固秩序，还是继续靠斗争改造人。第十八章写林彪推“天才”论和设置国家主席，毛六次宣布不想当国家主席，还反驳“一句顶一万句”。毛也怀疑林的奉承在把他架成高处的神。将结局全归为毛猜忌又讲不通，林一方确有自己的权力算计。至于1971年9月13日坠机，原书把燃油耗尽、机械故障、尸体辨认和林本人知情程度都列为未定，能确定的主要是林的政治生命已被毛终结。</p>
+<h3 class="marker">特里尔常用失眠、生病和父子关系解释政治决定，这种心理解释到哪里就该停住？</h3>
+<p>解释性格倾向时可用，解释某项政策为何发生时就该减速。后文多次回溯1923年、1924年、1925年、1929年和1934年的病与受挫，把它们并列，提出焦虑致病；这些早年材料由后文跨章召回，并非都写在同一时段里。第十四章又细写庐山会议前的三片安眠药、江青赶来和会见子珍。这些材料能呈现精神压力，却不能证明少了这些压力就没有大跃进或反右倾。作者当然是在纠正只看文件的习惯，这个理由成立。可他写开慧未转移和林彪之死时也标明猜测，读者该把他的语气当强度提示，不能当证据等级。</p>
+<h3 class="marker">这本书把大量笔墨给了领袖谈话和权术，普通人的代价写得零碎，会不会削弱“没有看到政治改变了人心”的结论？</h3>
+<p>会削弱一半，因为作者最有力的反证恰恰散在他写下的社会变化里。第十一章说土改把40％的可耕地分给60％的农村人口，第十一、十二章还写识字、健康和妇女地位的变化，说明政治确实改变了无数人的生活条件。可作者的镜头常转到怀仁堂争吵、专列警卫和接见仪式，饥荒与被迫害者多作为判断毛的证据出现，缺少地区差异和日常过程。传记不必写成社会史，但它既然拿“人心”当总账，就该给普通人的新习惯和被毁掉的信任更多位置。</p>
+<h3 class="marker">今天再读这本传记，除了记住“半虎气”“半猴气”，还能带走什么耐用的判断？</h3>
+<p>最耐用的是一条检验组织的标准，坏消息能不能不经过奉承者送到最高处。书里毛自己也不信任层层汇报，派8341部队战士回乡暗访，绕开正规渠道；晚年他躺在床上收文件，各派又把他的话解释成不同命令。性格标签能帮助理解他为何反复折返，却解释不了同一代干部为什么集体失语。放到今天，看一个组织是否健康，先看说错话、报坏消息和反对既定结论会不会受罚，再看交接班有没有清楚规则。传记给不了完整方案，这个检验尺度仍比猜领袖心思可靠。</p>
+<div class="closing-quote"><p>毛能动员亿万人的行动，却没能规定人心的方向。</p></div>
+<div class="facts-boundary"><p>事实与引语据特里尔《毛泽东传》中国人民大学出版社2010年中译本正文，性格动机分析含作者解释与本篇判断。林彪坠机、开慧未转移原因及571计划参与程度，原书列有多种可能，这里不作定论。人物原话以所给底本为准，未另核官方选集或其他译本。</p></div>
+</div>
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《毛泽东传》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%AF%9B%E6%B3%BD%E4%B8%9C%E4%BC%A0#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>
