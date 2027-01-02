@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>季风帝国 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   季风帝国";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%AD%A3%E9%A3%8E%E5%B8%9D%E5%9B%BD#catalogue" title="把《季风帝国》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div><div class="cover-title">季风帝国</div><p class="cover-sub">季风、炮舰与通行证如何重塑印度洋</p></div>
+<div class="cover-meta"><p><strong>著者</strong>理查德·霍尔</p><p><strong>版本</strong>译者陈乔一　2018年　ISBN 978-7-201-14341-5</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从季风贸易世界到欧洲殖民与去殖民，讲清印度洋海权的三次易手。</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">从海上自由、炮舰垄断到去殖民，追问印度洋的连接为何总与支配相伴，又为何无法被西方永久主宰。</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">从商人的自由、果阿的报捷信到桑给巴尔最后通牒，看海洋秩序怎样被炮舰改写</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 追问这本书</span><span class="toc-desc">从郑和退场到达伽马获释，再追问废奴、瓜分东非与“亚洲时代”的限度。</span></a></div></div>
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<div class="primer"><p><strong>三十秒版本：</strong>印度洋先是由季风、商人和港口连成的多中心世界。1498年葡萄牙人到来后，炮舰、通行证和殖民地相继改造海路；英国在19世纪取得海上优势，又参与瓜分东非。去殖民之后，这片海洋重新转向亚洲连接。</p><p><strong>读法：</strong>适合想从长时段理解印度洋、东非与欧洲扩张的读者；不适合只想看航海英雄故事或东非内陆政治细史的人。第一次读可先读前言、第1、9、18、24、25、32、39、49、52至55章和后记，再按顺序补读；第5至8章的旅行见闻、第14至17章的地理与传说、第26至30章的远征细节可以快读。书前的拼写说明值得先看。译本保留卡利卡特、锡兰等旧地名，分别对应今科泽科德、斯里兰卡；人名和教派较密，读时先抓住贸易路线与政权更替。</p></div>
+<table class="cast"><thead><tr><th>人物</th><th>身份与作用</th></tr></thead><tbody><tr><td>布祖格·伊本·沙赫里亚尔</td><td>波斯船长，《印度的奇观》作者</td></tr><tr><td>郑和</td><td>明朝下西洋总兵正使</td></tr><tr><td>瓦斯科·达·伽马</td><td>葡萄牙船长，1498年抵达卡利卡特</td></tr><tr><td>阿尔布开克</td><td>葡属印度总督，果阿和马六甲征服者</td></tr><tr><td>赛义德·赛义德</td><td>阿曼苏丹，后来把统治重心移向桑给巴尔</td></tr><tr><td>巴尔加什</td><td>桑给巴尔苏丹，1873年签署禁奴声明</td></tr><tr><td>约翰·柯克</td><td>英国驻桑给巴尔领事</td></tr><tr><td>卢格德</td><td>英国军官，不列颠东非公司代理人</td></tr></tbody></table>
+<div class="lead">印度洋先由季风、商路和伊斯兰网络连成多中心贸易世界；葡萄牙人绕过好望角后，以炮舰和通行证改造海路，荷兰与英国继而争霸，英国又在19世纪建立海上优势并参与瓜分东非。全书一路追到去殖民时代，说明欧洲如何改变沿岸生活，又为何不能长久压制东方。</div>
+<h3 class="marker">季风把印度洋连成一个世界</h3>
+<p>把世界地图倒置，印度洋像一只由非洲、亚洲、印度尼西亚和西澳大利亚海岸围成的碗。季风一词来自阿拉伯语mawsim，意为季节。它半年朝一个方向吹，另半年反向，既决定帆船何时启航，也决定印度农民何时得到雨水，所以作者把普通人的生活放在君主和战争之前来讲。</p>
+<p>约公元950年，波斯船长布祖格·伊本·沙赫里亚尔写成《印度的奇观》。他的故乡尸罗夫有30万居民，港内停泊着来自中国和印度洋各地的船只。书中既有海难、商人和帝王的故事，也记下<span class="anchor">印度洋贸易的不成文法</span>：“无论是何种种族与信仰，商人在海上享有自由，在途经的每一个港口都应享有公平公正的对待。”</p>
+<p>这套秩序并不排斥暴力。东非输出黄金、象牙和奴隶，奴隶价格与港口距离相关，阿拉伯人、波斯人和印度洋各地商人都参与买卖。869年爆发的辛吉奴隶大起义，曾攻到巴士拉并一度威胁麦加，直到883年才被粉碎。奴隶的反抗说明，商人自由往来的海路同时也靠强迫劳动运转。</p>
+<p>印度尼西亚航海者从家乡航行3500英里，发现并定居马达加斯加，又把水稻、香蕉、甘薯等作物带入非洲，作物沿“香蕉走廊”向内陆传播。到摩洛哥旅行家伊本·白图泰穿行东非时，沿海城邦已把非洲居民、阿拉伯和波斯移民、印度商人及伊斯兰教连接起来。原书把这一时期称为<span class="anchor">隔离的世界</span>，所谓隔离主要指它与中世纪欧洲缺乏接触，港与港之间从未停止来往。</p>
+<h3 class="marker">中国舰队退场，非洲内陆仍未向欧洲打开</h3>
+<p>这个海洋世界也见过国家舰队。郑和在1405至1433年间七次下西洋，多次统率多达3万人和300艘各式船只。船队到达锡兰、卡利卡特、阿拉伯半岛和东非，携回使臣、货物与动物。1414年9月20日出现在北京的长颈鹿，是孟加拉苏丹转送的礼物，最初来自马林迪；朝臣把它当作麒麟，皇帝却先说“恭维话就省省吧”。</p>
+<p>随船通事马欢写下《瀛涯胜览》，记下卡利卡特的手工业、贸易和礼俗。郑和船队索取贡物，有时也动武，却从不建立永久驻防要塞，远航结束便回中国。1433年郑和在卡利卡特去世，舰队此后不再进行跨越印度洋的大航行，相关远航记录后来又被毁弃，各地商船仍按季风往来。</p>
+<p>在南部非洲，大津巴布韦曾控制高原黄金与索法拉之间的贸易。石城人口最高达2万人，延续数百年，却在15世纪后被放弃。原书对原因只列继承冲突、干旱、土壤耗竭和采采蝇等可能。继起的莫诺莫塔帕国家仍与海岸交换黄金、象牙和布匹，但欧洲人既不了解这些内陆路线，也没有进入大津巴布韦世界的现成海图。</p>
+<h3 class="marker">葡萄牙人带着十字架和大炮到来</h3>
+<p>葡萄牙从另一端正视这片海洋。1415年占领休达后，黄金、胡椒与对伊斯兰作战相互推动。王子亨利的舰队在1441年把首批非洲黑人带回葡萄牙，奴隶贸易很快与传教并行；轻快帆船、天文导航和舰载火炮也逐步成熟。祭司约翰的传说又使王室相信，东方存在能够共同打击伊斯兰教的基督徒君主。</p>
+<p>葡萄牙航海家迪亚士在1488年绕过好望角。几乎同时，两名假扮商人的葡萄牙间谍分路查访东方商路与基督教王国。其中一人在卡利卡特、霍尔木兹和索法拉之间旅行，最后被困在埃塞俄比亚。正是这个人送回的情报证明，从非洲南端到印度“全程都是海”。这些准备解释了一个只有约100万人口的国家，为什么能够筹划跨洋远航。</p>
+<p>1497年，葡萄牙船长瓦斯科·达·伽马率船队出发。他们从佛得角进入南大西洋，连续90天不见陆地，再绕过好望角。到马林迪后，他获得一名熟悉航路的领航员，于1498年5月抵达卡利卡特。原书把随后篇幅称为<span class="anchor">基督教世界的大炮</span>，因为远航同时带着宗教战争和商业垄断的目标。</p>
+<p>他把印度教寺庙误作教堂，也希望当地统治者扎莫林是基督徒。会见时，扎莫林躺在丝绸华盖下，佩着钻石和珍珠；葡萄牙人送上的洗手盆、帽子和蜂蜜却遭到嘲笑。阿拉伯商人知道新来者将争夺贸易，随后的拘押与冲突使双方关系迅速恶化。达伽马最终载货离开，返航因不懂季风而耗时三个月，人员大量死亡，全程约2.4万英里。</p>
+<h3 class="marker">第乌海战之后，海路变成特许生意</h3>
+<p>1500年出发的第二支舰队在卡利卡特设站失败后炮击城市，并联合与卡利卡特竞争的科钦。1502年达伽马重返印度洋，拦截载有朝圣者的“麦瑞姆”号，焚船并杀害乘客，随后炮轰卡利卡特。1503年，他在科钦留下5艘船和守备人员，欧洲人由此在印度洋取得常设据点。</p>
+<p>1505年到任的首任总督弗朗西斯科·德·阿尔梅达进一步推行通行证制度，要求远海船只持有葡萄牙颁发的证件，否则可被抓捕、劫掠和沉没。基尔瓦被迫纳贡，蒙巴萨遭劫掠焚毁。过去由港口习惯和商人默契维持的航行自由，开始受一支外来舰队的许可约束。埃及马穆鲁克、奥斯曼土耳其、卡利卡特与古吉拉特因此试图联合反击。后任总督将继承这套制度，并为其补上 decisive 的海战胜利。</p>
+<p>1509年2月2日，总督阿尔梅达在第乌击败联合舰队。葡萄牙舰船的舷侧火炮远胜对方，第乌总督又采取观望态度。战后葡萄牙掌握印度洋西部制海权，沿海国家难以再用传统船队挑战它，通行证制度也由此获得长期武力支撑。</p>
+<p>继任者阿尔布开克把游动舰队变成据点帝国。他先攻占果阿，继而在1511年攻占马六甲，1515年在霍尔木兹取得胜利。果阿兼作首府、修船和行政中心，他还鼓励葡萄牙男子与印度女子婚配，以补足基督徒人口。通行证、要塞和香料垄断由此连成一套制度，但它主要作用于海路和港口。</p>
+<h3 class="marker">据点守不住内陆，垄断也守不住</h3>
+<p>这套制度始终受人力与疾病限制。索法拉和莫桑比克要塞死亡率很高，沿赞比西河进入莫诺莫塔帕内陆的商站和远征，既未能稳定取得黄金，也没有建立有效统治。一支以传教和复仇为号召、规模增至上千人的远征，退到塞纳时只剩180人。内陆战争和疫病消耗了葡萄牙的力量，也暴露其与罗马相隔数月、彼此通信缓慢的问题。</p>
+<p>对埃塞俄比亚的使团和耶稣会同样如此。葡萄牙军援曾帮助埃塞俄比亚抵抗格兰入侵，后来强制改宗罗马却引发内战，1632年欧洲人遭驱逐。奥斯曼势力也在红海和东非持续活动，1589年的蒙巴萨之战更有津巴人参与。葡萄牙在蒙巴萨建起耶稣堡，却仍无法消除当地反抗。</p>
+<p>1631年，蒙巴萨苏丹起事并一度夺堡，葡萄牙几次围攻都未能收复。1696年阿曼军队再来，围攻持续约33个月，1698年12月堡垒陷落，葡萄牙势力基本退出红海与赞比西河河口之间的东非海岸。与此同时，荷兰和英国凭公司资本、航海情报和舰队闯入，1622年葡萄牙失去霍尔木兹，1658年荷兰夺取锡兰。</p>
+<p>果阿、澳门和莫桑比克等地仍存，但葡萄牙已不能维持从东非到马六甲的垄断。莫卧儿皇帝对葡萄牙人的轻视，也说明印度内陆政权并未被葡萄牙吓倒。这一段历史划清一条边界，控制海岸要塞从未等于统治印度或非洲内陆，王室宗教热情也不能替代人口、财政和商业组织。</p>
+<h3 class="marker">英国成为海上主人，却从蒙巴萨退走</h3>
+<p>葡萄牙的垄断随后受到荷兰与英国的共同打击。荷兰人凭借联合东印度公司的组织、海上战争和基地经营夺取据点，1658年又从葡萄牙手中夺得锡兰。此后荷英之间的商业竞争继续升级，英国依靠海军战果和长期控制的港口逐步取代荷兰，成为印度洋上的主导力量。</p>
+<p>荷兰人1652年在好望角建立定居点，后来英国经拿破仑战争取得开普敦、锡兰和毛里求斯，又控制孟买、加尔各答、马六甲和新加坡等要地，印度洋因而可被称作<span class="anchor">英国内湖</span>。法国岛于1810年被英国占领后，法国私掠船失去重要基地。英国商船和皇家海军获益，其他国家的船只仍在海上活动，阿曼则是余下的重要力量。</p>
+<p>阿曼苏丹赛义德·赛义德把桑给巴尔发展为丁香、象牙和奴隶贸易中心，非洲海岸收入支撑着他的舰队。英国议会在1807年通过废除奴隶贸易法案后，既要保住这个盟友，又要限制他的收入来源，废奴外交因此与波斯湾、印度航线的战略考虑纠缠在一起。葡萄牙和英国派往内陆的探险又接连失败，海上优势并没有带来对非洲地理的了解。</p>
+<p>1824年，英国海军上校欧文应马兹鲁伊家族请求，在蒙巴萨宣布保护国，希望借此禁止奴隶贸易并取得海岸据点。英国政府担心损害与阿曼的关系，也不愿承担殖民费用，拒绝承认，1826年撤旗。美国、法国随后前来签约设领事，英国也在1840年派哈默顿到桑给巴尔，以领事、海军和条约施压。</p>
+<h3 class="marker">蒸汽、探险与废奴，把桑给巴尔推向强制监管</h3>
+<p>19世纪中期以后，交通改变了距离。1829年蒸汽船在苏伊士与孟买之间试航，1839年英国占领亚丁作为加煤站，1869年苏伊士运河通航，1875年英国购入运河公司股份。伦敦到印度的旅程缩到数周，季风不再决定全部航行节奏，桑给巴尔与欧洲市场的联系也更紧密，美国商船在这一变化中逐渐失去原有的距离优势。</p>
+<p>同时，传教士、军人和记者沿阿拉伯商路进入大湖区。廉价火枪、象牙贸易和内陆战争重组地方社会，非洲战争领袖与斯瓦希里阿拉伯商人蒂普·蒂普各自组织武装和商队。欧洲探险者进入的并非无人区，商队走了几十年的道路、酋长征收通行税的权力，都先于他们存在。</p>
+<p>1870年巴尔加什继位后，英国领事约翰·柯克把废奴推成公开对抗。1873年，皇家海军以封锁相威胁，他在6月5日签署声明，禁止海上奴隶贸易并关闭奴隶市场，但内陆商队仍在活动。苏格兰船商随后试图取得大陆特许权，修通商道路并替代苏丹管理，因伦敦不肯承担风险而在1878年失败。</p>
+<h3 class="marker">地图上的瓜分与季风的退居背景</h3>
+<p>1884至1885年柏林会议后，德国民族主义者彼得斯用与地方首领签订的条约取得依据，德国在1885年宣布保护国，并派舰队逼迫桑给巴尔接受。英国正需要德国在欧洲事务上的合作，没有为苏丹出手。随后由英、德、法三国组成的委员会划定桑给巴尔苏丹的领土范围，只给苏丹留下岛屿和沿海狭长地带。1890年，不愿为东非属地与德国冲突的英国又同德国交易，借黑尔戈兰划定东非边界。</p>
+<p>接管伴随战争。德国镇压阿布什里领导的海岸抵抗，英国军官卢格德则携马克沁机枪进入布干达，迫使卡巴卡签约，并在1892年宗教内战中支持新教一方。英国继而修建蒙巴萨至维多利亚湖的铁路，把军队、移民和货物送入高地；德国、英国的统治由此从旗号和条约变成税收、劳工与土地制度。</p>
+<p>1896年8月27日，英国因继位争议向哈立德发出最后通牒，次日上午舰队开始轰炸。宫殿在约40分钟后成为废墟，哈立德逃入德国领事馆，英国另立苏丹。到20世纪初，肯尼亚高地已划给白人定居者，桑给巴尔只保留受保护的君主外壳，原书所说的<span class="anchor">强制监管</span>至此深入土地、劳力与王室继承。</p>
+<p>后记把结果拉到20世纪。两次世界大战削弱殖民统治，1956年苏伊士危机中美国迫使英国等撤军，1960年后东非陆续独立，葡萄牙属地又晚了约15年。1996年环印度洋地区合作联盟成立。结尾说<span class="anchor">季风不再起到决定性的作用</span>，但其规律仍影响从东非到马来西亚的2亿人，印度洋也重新被理解为冲突、接触和文化交汇的空间。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">这本书追问的是，一片由季风和商路连接的海洋，怎样被外来强权重新规定航行的资格；欧洲既然能够改变它，又为何不能永远占有它。</div>
+<h3 class="marker">先有一种海上秩序，才有后来对它的破坏</h3>
+<p>全书的问题从空间开始。作者拆开旅游手册里的岛屿风光，把印度洋写成“人类发展的中心，是数千年来许多种族融合、交战、贸易的巨大竞技场”。前半部大量篇幅留给欧洲人到来以前，就是要说明，1498年只是印度洋历史中的一个节点，一个既有世界从这时起遭到强力改造。</p>
+<p>波斯船长布祖格记下的<span class="anchor">印度洋贸易的不成文法</span>，为这个世界立下一条准则：“无论是何种种族与信仰，商人在海上享有自由，在途经的每一个港口都应享有公平公正的对待。”港口若随意扣押货物、勒索商人，商船便会避开它。海洋上的秩序因此依靠各港对共同利益的认识，并不依赖一个统治整片海域的帝国。</p>
+<p>作者没有把这套秩序美化成和平盛世。辛吉奴隶的遭遇、持续多年的大起义、海盗勒索和城邦战争，都说明开放海路也能承载掠夺。郑和舰队虽能大规模进入印度洋，却没有留下永久要塞；国家力量退场后，商人仍按季风往来。把这套旧秩序同后来的通行证制度对照，可以读出一个比较基准，即多中心往来能够长期存在，海上霸权并非贸易的天然前提。</p>
+<h3 class="marker">葡萄牙人把航行变成了需要许可的事</h3>
+<p>达伽马接通两洋航路以后，关键变化落在谁有资格使用海洋。葡萄牙舰队要求远海船只持有通行证，否则便可抓捕、劫掠和沉没。第乌海战使这种要求有了武力支撑，果阿、马六甲和霍尔木兹等据点又给它补上港岸设施。原来由各港共同维系的惯例，开始受一支外来舰队裁决。</p>
+<p>原书以<span class="anchor">基督教世界的大炮</span>命名这段历史，准确点出宗教战争与商业垄断怎样彼此支撑。寻找祭司约翰、攻打麦加的设想，与夺取胡椒、香料和关税收入并行。阿尔布克尔克在信里亲述果阿屠杀，作者无需另加控诉，征服者自己的话已经揭示帝国奠基的代价。前言所谓“欧洲干预和亚洲回击的历史由暴力、腐化和勇气构成”，正是全书的判断。</p>
+<p>葡萄牙的成功也同时划出了它的边界。要塞能封锁港口，却不能使人口有限的葡萄牙统治印度和非洲内陆；赞比西河远征、埃塞俄比亚传教与耶稣堡长期围攻，不断消耗这种霸权。控制海路因此从未等于征服整个印度洋世界，亚洲和非洲社会也没有因几场海战而失去行动能力。</p>
+<h3 class="marker">霸权更替以后，监管比占领更持久</h3>
+<p>荷兰与英国打破葡萄牙垄断，却没有恢复过去的海上自由。公司资本、航海情报、海军和基地组成更有效率的体系。英国取得开普敦、锡兰、毛里求斯以及印度和马来半岛的要港后，<span class="anchor">英国内湖</span>这个说法才出现。海洋依旧有其他国家的商船，战略航道和战争能力却已高度集中。</p>
+<p>欧文在蒙巴萨建立保护国的失败，提醒读者不要把这段历史读成领土不断增加的直线。伦敦一度更在意阿曼这个盟友，也不愿负担据点费用，宁可使用领事、条约和海军巡弋。英国后来对桑给巴尔的压力，正沿着这种间接方式加强。它所能支配的，常常主要是港口统治者作选择时剩下的余地，大片土地反而有限。</p>
+<p>蒸汽船、亚丁加煤站和苏伊士运河又改变了时间。帆船时代，季风决定商船何时启程；新航线按航程和班次组织人员、邮件与军队，伦敦对印度和东非的干预随之加快。自然节律并未消失，只是帝国获得了绕开它的手段。海上霸权由控制航路，进一步变成压缩距离和组织交通的能力。</p>
+<h3 class="marker">废奴的道德语言，也进入了帝国政治</h3>
+<p>把英国废奴写成纯粹的道德行动，会漏掉原书最复杂的一层。1807年的法案、废奴主义者的呼吁和海军截奴确有真实理想；马斯喀特与印度航线的安全、苏丹的关税、印度商人的利益也同样在场。英国既反对奴隶贸易，又长期谨慎维护赛义德苏丹，因为这位奴隶贸易的收益者同时是有用的战略伙伴。</p>
+<p>1873年的声明禁止海上奴隶贸易并关闭奴隶市场，却没有立即终止内陆商队和奴隶占有。柯克以封锁迫使巴尔加什签字，道德目标借最后通牒实现。此后，传教、探险、特许公司和保护国继续向内陆推进。第三部题名<span class="anchor">强制监管</span>，正说明欧洲权力已从规制海路，进入税收、劳工、土地和继承安排。</p>
+<p>这也不等于非洲人只能接受安排。米兰博组织武装和商路，蒂普·蒂普经营跨越内陆的贸易势力，沿海与内陆首领不断谈判、结盟或抵抗。阿布什里起义遭到英德封锁和德国军队镇压，卢加德则凭马克沁机枪逼迫姆旺加接受公司保护。1890年的黑尔戈兰交易和1896年轰炸桑给巴尔宫殿，进一步表明当地主权可以被欧洲列强彼此让渡。</p>
+<h3 class="marker">结尾没有宣布西方胜利，也没有许诺回到过去</h3>
+<p>作者明说，东方庞大的人口使西方无法长久压制东方。这是一种读法可以继续推进的地方，人口条件之外，耶稣堡的坚守、沿海起义、非洲国家的外交和亚洲经济的复苏，都使单方面主宰难以永久维持。1956年苏伊士危机中，美国以金融压力迫使英国等撤军，也显示印度洋事务已不再由旧殖民强国单独决定。</p>
+<p>去殖民并未复原1498年以前的世界。殖民地边界、铁路、蒸汽航运和现代国家都已留下，1996年成立的环印度洋地区合作联盟只能在新的条件下重提历史联系。作者因此说<span class="anchor">季风不再起到决定性的作用</span>，同时把印度洋的未来写成“冲突与接触地区”和“文化十字路口”，其中仍有竞争，合作也仍需争取。</p>
+<p>全书最深处的张力由此显出来。海洋把不同社会连在一起，连接本身却不保证平等；旧贸易自由容纳过奴隶制，欧洲反奴隶制又曾伴随炮舰和瓜分。作者回望千年联系，并非替某一位海洋主人辩护。他留下的是一个尚未完成的追问，当季风、蒸汽和殖民旗帜都不再规定交往的节奏，环印度洋各国能否建立一种不靠支配维持的共同秩序。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">这本书的力量，常在具体场面里显出来。一个商人、一封报捷信、一次宫殿会谈，分别写出海上自由的旧规矩、帝国暴力的自我表白，以及主权怎样被炮舰压缩。三处文字连起来，正是全书核心问题的三个时刻。</div>
+<h3 class="marker">一只花瓶，装着海洋世界的规矩</h3>
+<p>波斯船长布祖格·伊本·沙赫里亚尔写《印度的奇观》时，先讲犹太商人伊萨克·本·亚胡达。他带着200金第纳尔离开索哈尔，30年后从中国满载而归，又以一只镶金花瓶与当地统治者结成默契。</p>
+<p>索哈尔的统治者哈里发听信告密，派人逮捕这位富商，索哈尔的商人随即罢市、请愿，准备集体离港。他们警告，若小人物的财产可以被随意侵夺，大人物只会更危险，船只也将改往别处。他虽获释，后来却因拒绝支付巨额通行费，在苏门答腊被杀。</p>
+<p>作者讲完故事后，点明自己从其中读出的秩序：</p>
+<p>“布祖格不做任何评判，他允许读者们自行演绎，但是因为他的书里出现了真实的历史人物，所以他清晰地表明他的作品不是小说。最重要的是，他在作品中详细说明了<span class="anchor">印度洋贸易的不成文法</span>，无论是何种种族与信仰，商人在海上享有自由，在途经的每一个港口都应享有公平公正的对待。”</p>
+<p>字面上，这条规矩要求港口尊重商人。底下的约束却落在统治者身上，港口若不能保障财产，商人便能用脚投票，带走货物、关税和生计。索哈尔的统治者帮助伊萨克，也有自己的利益计算，他既要分得财富，又不能失去整座港口的生意。</p>
+<p>作者的高明处，是先让读者看尽勒索、密谋和死亡，再给出原则。伊萨克的结局说明这套秩序随时可能被破坏，它依靠各港对共同利益的维护，从未得到一位海洋霸主保障。后来葡萄牙的通行证制度之所以刺眼，正因为它把港口之间脆弱的默契，换成了舰队的强制许可。</p>
+<h3 class="marker">一封报捷信，写下帝国的代价</h3>
+<p>葡属印度总督阿尔布开克攻占果阿后，于圣诞节前三天写信向葡萄牙国王曼努埃尔报捷。若只看收信人和写信目的，这封信该讲战功、城池和国王的荣耀，实际内容却直接得多。</p>
+<p>“之后，我烧毁了这座城市，杀死了城里的每一个人，您的人持续屠杀了整整4天。无论我们在哪里找到他们，我们都不会放过任何一个穆斯林。<span class="anchor">我们把他们的尸首堆满清真寺，然后放了把火</span>……”</p>
+<p>“我们找到6000个穆斯林，男人和女人都有，还有许多步兵和弓箭手也被杀死了。陛下，这的确是一场伟大的胜利，仗打得漂亮，而且取得了彻底的胜利。”</p>
+<p>字面没有隐瞒，屠杀被当作可以报功的政绩。第一人称把责任留在写信者身上，“陛下”和“伟大的胜利”则说明他期待王室赞许。作者不另加控诉，让报捷的口吻与信中的事实彼此撞击，读者自己便能听见十字军语言和商业帝国怎样合在一起。</p>
+<p>原书随即提醒，阿尔布开克可能为了显示热情而夸大战果，死亡数字不宜当作精确统计。这个保留很要紧，它并不影响信件暴露的制度逻辑，因为征服者认为屠戮值得向国王报告，本身已经说明暴力在帝国事业中的位置。</p>
+<p>他后来规划只有基督徒和印度人居住的新果阿，又鼓励葡萄牙男人与印度女人婚配。炮舰控制的已不只是船能否出海，还包括谁能在港口生活、以何种身份繁衍。海洋旧秩序由此被推向另一层，征服者开始安排殖民地社会。</p>
+<h3 class="marker">最后通牒只有两句话</h3>
+<p>1873年，英国驻桑给巴尔领事柯克正同桑给巴尔苏丹苏丹巴尔加什谈判条约，英国要求禁止海上奴隶贸易并关闭奴隶市场。苏丹一面抵抗，一面向德国和法国寻求支持；维多利亚女王生辰时，他仍下令鸣放21响礼炮，还赴领事馆参加招待会。英国的战舰到来以前，礼节尚未消失。</p>
+<p>“他不知道柯克正在选择出击的时机，10天前柯克从英国内阁接到了新的命令。苏丹将被告知，皇家海军的战舰正在来桑给巴尔的路上：如果他不签署条约，桑给巴尔岛将遭到封锁。一周之后，柯克带着最后通牒来到宫殿，‘我不是来讨论问题的，’他说，‘我是来下达指令的。’”</p>
+<p>作者先写柯克早已接到命令，再写苏丹毫不知情，双方掌握的信息和力量因此同时显出不平等。生日礼炮、烤羊和宴会仍在外交表面维持，两句话便把商谈的余地收回。苏丹可以选择的，只剩签署或面对封锁。</p>
+<p>6月5日签署的声明确实关闭了奴隶市场，却没有立即终止内陆商队和奴隶占有。作者没有让纸面成果超出事实。废奴的道德目标、英国的商业利益和海军强权，在同一事件里叠合，所谓保护也由此能够限定一位君主怎样统治。</p>
+<p>从葡萄牙决定谁可以出海，到英国决定苏丹必须签下什么，海洋秩序的改变已经伸进宫殿。原书把这段历史称为<span class="anchor">强制监管</span>，柯克的两句话给了它最简洁的形状，而声明与现实的距离，也预示这种支配始终不能彻底。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>追问这本书</h1>
+<div class="lead">从郑和舰队的退场，到桑给巴尔与东非大陆的易主，真正需要追问的是海战胜利怎样变成制度，旧社会又付出了什么代价。作者的判断也在这些问题中接受检验。</div>
+<h3 class="marker">郑和七下西洋规模远胜达伽马，为什么最后改变印度洋通行规则的却是葡萄牙？</h3>
+<p>决定两者历史后果的，是国家能否把一次远航变成常年制度，航海规模反在其次。郑和七下西洋没有建立永久要塞，1433年后记录又遭毁弃，国家舰队退出，商船仍按旧路贸易。葡萄牙在1503年于科钦留下舰船和守军，继而以果阿、马六甲、霍尔木兹支撑年度舰队与通行证。若只比较舰队吨位、人员或单次远航，明朝无疑更强；若比较谁愿意长期负担据点、修船和巡航成本，葡萄牙的制度优势才成立。</p>
+<h3 class="marker">卡利卡特的扎莫林放走达伽马，究竟是被旧贸易规矩束缚，还是已经无计可施？</h3>
+<p>放走达伽马在当时是审慎选择，后来的灾难不能反推扎莫林愚蠢。阿拉伯商人确曾建议除掉这些闯入者，但三艘葡萄牙船的加农炮指向海岸，人质交换又牵制双方；更重要的是，杀害来访商人违背卡利卡特赖以繁荣的自由贸易准则。反对者可以说，整支船队若被消灭，侵略至少会推迟，原书也承认这一点。可是航路和王室所需的情报已经存在，达伽马返国只是加速年度舰队到来。把随后垄断归咎于这次释放，会高估一位港口统治者改变结局的能力。</p>
+<h3 class="marker">前言把非洲写成“缄默的旁观者”，作者是否被自己对大津巴布韦和尼亚姆韦奇商路的叙述反驳了？</h3>
+<p>这句话确实被作者自己的材料推翻，也是他视角中较明显的裂缝。佤克佤克人把水稻、香蕉等作物带入非洲，大津巴布韦控制高原黄金与索法拉之间的贸易达数百年，尼亚姆韦奇人的商队又在欧洲人深入内陆前连接湖区与海岸。内陆农业、国家和战争早就被远洋交换改变，不能到19世纪才算进入历史。若把“缄默的旁观者”限缩为许多内陆社会缺少同外部直接、持续的接触，它尚可说明与印度的差别；但前言说得过满，后文反而提供了更准确的修正。</p>
+<h3 class="marker">毛里求斯在1833年废奴后大量引入印度合同工，这算废奴的成功还是换了一种劳工控制？</h3>
+<p>它证明废奴改变了人的法律身份，却不会自动改变种植园经济。1833年毛里求斯约7万名奴隶获释，英国付出200万英镑赔偿，获释者仍须当3年学徒；随后印度合同工到来，1837年已有2万人，1860年超过6万人，蔗糖产量在1843年后的20年间增至三倍多。有人因此指责新制度与奴隶制相差无几，这个警告不能忽视。但合同工后来形成“海外小印度”，其后代地位也不能等同于奴隶。把废奴说成毫无成果不准确，把它当成劳工平等的终点更不准确。</p>
+<h3 class="marker">德国1885年先宣布保护国、英国随后用条约取得布干达，东非为何会在实际征服之前就被瓜分？</h3>
+<p>东非先在地图上易主，随后才由战争决定统治是否真实，这一顺序最能解释瓜分的速度。彼得斯用少数条约给德国提供借口，德国舰队随即逼迫巴尔加什接受；1886年三国委员会只留下岛屿和沿海狭长地带。可是阿布什里仍作战多年，卢格德也要借法国传教士劝说、马克沁机枪和1892年宗教内战控制布干达。米兰博请求领事、姆旺加在各派间周旋，说明非洲人确能影响过程，却无法平等决定结果。若只看柏林和伦敦的文件，会漏掉这些抵抗。</p>
+<h3 class="marker">作者以东方人口众多和1996年环印度洋地区合作联盟预示“亚洲时代”，这个结论今天还站得住吗？</h3>
+<p>人口众多能解释永久殖民为何难以维持，却不足以证明亚洲会自然取得平等地位。1956年迫使英国撤军的直接力量包含美国的金融压力，并非人口本身；1996年联盟成立也只是制度起点。原书后记同时承认，非洲长期以原料交换工业品，缺少资本积累，这个障碍不会因欧洲旗帜降下就消失。若制造、金融和航运继续由少数中心控制，庞大人口仍可能只提供劳动力和市场。亚洲经济上升使作者的方向有根据，但“亚洲时代”应被读成需要争取的可能，而不是历史给出的保证。</p>
+<div class="closing-quote"><p>季风不曾规定谁是海洋的主人，通行证与炮舰却曾试图规定。</p></div>
+<div class="facts-boundary"><p>《季风帝国》全文为唯一底本，章节、人物、年份与引语均据此核对。</p><p>原书对传说、夸张数字和存疑事件的限定予以保留，未把推测写成事实。</p><p>奴隶贸易人数、劳工人数和产量属于原书所引统计或估计，用于说明趋势。</p><p>对明朝退场、非洲能动性、废奴后果及亚洲时代的评价为解读者判断，与原书明说区分。</p></div>
+</div>
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《季风帝国》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%AD%A3%E9%A3%8E%E5%B8%9D%E5%9B%BD#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>

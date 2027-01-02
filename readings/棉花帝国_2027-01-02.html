@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>棉花帝国 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   棉花帝国";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%A3%89%E8%8A%B1%E5%B8%9D%E5%9B%BD#catalogue" title="把《棉花帝国》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div><div class="cover-title">棉花帝国</div><p class="cover-sub">一颗棉铃怎样牵动奴隶制、工厂、帝国与现代资本主义</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[美]斯文·贝克特</p><p><strong>版本</strong>徐轶杰，杨燕译　后浪出版咨询（北京）有限责任公司　2019年　ISBN 978-7-5139-2392-7</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">沿着棉花链条，看欧洲主导的帝国如何兴起、危机、重建并迁回亚洲。</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">从欧洲崛起、奴隶劳动到全球重组，追踪资本主义何以形成并不断变形</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">从童工证词、萨姆特堡炮声和资本与国家的相互依赖三处原文，看作者怎样把抽象体系写回具体的人。</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 追问这本书</span><span class="toc-desc">追问奴隶制的必要性、印度扩种、商人衰落、多哥实验与当代帝国残余</span></a></div></div>
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<div class="primer"><p><strong>三十秒版本</strong>：棉花曾在亚洲、美洲和非洲的家庭中广泛种植纺织。欧洲人凭武力、殖民和奴隶制取得全球网络控制权，又借机器工厂把它变成工业革命跳板。美国内战打断奴隶棉供应，资本与国家改用佃农、债务和殖民统治重建原料体系；随后工人抗争与亚洲民族工业兴起，欧洲优势衰落，棉花帝国却以新的权力组合延续至今。</p><p><strong>读法</strong>：适合想弄清工业革命、奴隶制与全球化怎样连在一起的读者；若只想读英国发明家故事或轻松商业史，可能会觉得材料繁重。初读可从绪论、第3、5、9章入手，抓住主线后，第1、6、7章的有关制度细节和第11、12章的地区个案可快读。全书人物与地名极多，读到某国数据时先问土地归谁、劳动怎样被动员。中译本由多人合译，人名与概念译法前后偶有差异，如作者姓氏与名字在不同序文中写法不完全一致，宜以章节语境辨认。</p></div>
+<table class="cast"><tr><th>概念</th><th>白话解释</th></tr><tr><td><span class="anchor">战争资本主义</span></td><td>机器大工厂普及以前，靠殖民征服、奴隶制、土地掠夺和武装贸易组织起来的积累体系。</td></tr><tr><td>工业资本主义</td><td>由强有力的国家支持，以工厂、机器、受薪劳动、产权和合同为核心的生产制度。</td></tr><tr><td><span class="anchor">信贷帝国</span></td><td>以未来收成乃至奴隶作担保，把远方种植园、港口和工厂连接起来的资本与商业网络。</td></tr></table>
+<div class="lead">全书沿着棉花从田地、商港到工厂和消费市场的路线推进，写多中心的旧棉花世界怎样被欧洲改造成奴隶种植园与受薪工厂相互支撑的帝国。奴隶解放与工人、农民的抗争又迫使它一再改组，中心不断迁移。</div>
+<h3 class="marker">一、欧洲破门而入：多中心世界变成帝国网络</h3>
+<p>第1章先拆掉欧洲天生适合棉业的预设。棉花驯化、纺纱和织造在南亚、中美洲和东非各自发展起来，印度棉布精美到被称为“风织之网”，中国到明代末年也形成庞大生产和跨区贸易。多数农民把棉花与粮食套种，以家庭劳动兼顾自给、市场与贡赋。12世纪后意大利北部和德意志南部虽兴起棉业，却依赖东地中海供应原棉，无法控制种植者；奥斯曼帝国限制出口、地中海贸易转移后，两地产业先后衰落。</p>
+<p>第2章解释欧洲怎样改写局面。1492年美洲登陆与1497年绕好望角到印度的航线，把土地掠夺同印度纺织品贸易接起来。欧洲商人用印度棉布在非洲换取奴隶，再把奴隶运到美洲种植园；背后有特许公司、海军、保险和提单制度。到1765年，英国东印度公司从商人变成孟加拉的统治者，绕过印度中间商直接监督织工，织工所得占棉价的比例由17世纪末最高约三分之一降到18世纪末约6%。同时，英国用1701、1721和1774年的法令排斥印度棉布，又靠工业间谍学习印度技术。作者把这套内外两套规则命名为战争资本主义。</p>
+<h3 class="marker">二、机器为什么在英国转起来：工厂背后的制度</h3>
+<p>第3章从1784年格雷格在曼彻斯特附近创办阔里班克纺纱厂写起。水力驱动新式纺纱机，童工和成年工人集中劳动，原料来自加勒比奴隶种植园，资本与家庭关系又连着奴隶贸易和海外种植园。飞梭、珍妮纺纱机、水力纺纱机和骡机接连突破纺纱瓶颈。按书中比较，18世纪印度手工纺100磅原棉约需5万小时，到1825年后英国自动骡机只需135小时，约30年间生产力提高370倍。</p>
+<p>机器带来的增长确实惊人，1780至1800年英国棉纺织业产出每年增长10.8%，出口每年增长14%，印度棉布和达卡织工受到猛烈冲击。但作者强调，决定意义的是制度环境。他写道：“真正的伟大的发明是这些机器所嵌入的经济、社会和政治机构。”海军保护航线，关税挡住竞争者，法律保护产权和合同，帝国又替国内工厂分担土地、原料和奴隶劳动力成本。因而工厂兴起并没有让奴隶制退场，1770至1860年间，工业资本主义反而给战争资本主义注入了新的需求。</p>
+<h3 class="marker">三、机器吞棉与奴隶扩张：美国南方的崛起</h3>
+<p>第4章指出，机械化首先制造的是原棉危机。奥斯曼农村受劳动力短缺和地方权力制约，难以迅速扩产；印度东印度公司顾及本地织布和粮食安全，也不愿大量外运原棉。加勒比和巴西种植园用奴隶劳动填补缺口，不断开辟作者所说的“商品边疆”。但土地肥力耗竭、甘蔗争夺劳工，加上1791年圣多明各奴隶起义切断重要货源，欧洲仍需要更可靠的供应地。</p>
+<p>第5章讲美国怎样接住这个机会。1785年利物浦海关还扣留美国棉花，认定美国不产棉。1793年伊莱·惠特尼的新轧棉机把陆地棉轧花效率提高50倍，解除了内陆短绒棉的加工瓶颈。随后扩张靠的不只是土壤气候，联邦政府购地、作战并驱逐原住民，作者称之为<span class="anchor">军事－棉花综合体</span>；国内奴隶贸易把约100万人强制迁往深南部。奴隶主凭借政治权力取得铁路和法律保护，又以奴隶抵押获得欧洲信贷，到19世纪50年代末已供应英国棉花消费的77%。</p>
+<p>这种成功也让欧洲工厂主不安，担心美国工厂争棉、奴隶起义或政治废奴。他们转向印度和埃及寻找替代。第5章末详写印度实验农场怎样因土地权利、农民生计选择、交通和本地商人网络而受挫，埃及则靠国家徭役和价格垄断组织生产。农民仍把口粮放在出口之前，欧洲商人难以进入内地，美国在战前棉花市场由此更加不可替代。</p>
+<h3 class="marker">四、工厂、工人和商人怎样缝成一个体系</h3>
+<p>第6至8章把视线转向制造制度与市场网络。机械化纺纱很快传到欧洲大陆、美国、俄国和墨西哥，拿破仑的大陆封锁与各国关税为弱小的工厂挡住英国货。墨西哥凭独立后的保护主义扩大生产；埃及和巴西虽有棉田、资本或技术，前者受制于强制劳动和1838年低关税条约，后者受种植园主反对高关税与劳动力配置牵制，都未能及时起飞。可见关键在能不能由强大国家建立市场、基础设施和劳动制度。</p>
+<p>工厂还要把人变成工人。第7章的英国童工埃伦·胡顿约八岁进厂，在证词里说出每天从早上五点半干到晚上八点、断线接头稍慢便遭殴打，迟到时还被挂上铁圈在车间走动。童工和女工之所以普遍，是因为工资低，也依赖家庭父权和农村生计被破坏。国家用流浪法、劳动合同法、监禁和军队压制反抗；工人则以逃跑、捣毁机器、罢工和工会回击，逐步争取缩短工时与解除违约刑罚。</p>
+<p>第8章把利物浦写成这个体系的中枢。经纪人取代亲自看货的经销商，改用样品、质量等级和仲裁规则交易，远在港外的棉花乃至未来收成都进入合同。巴林家族、布朗家族与各地承购商提供预付信贷，种植者拿土地和奴隶抵押，工厂主靠信贷买棉。信贷把奴隶种植园和受薪工厂绑在一起，却也使1825、1837和1857年的金融恐慌沿网络扩散。</p>
+<h3 class="marker">五、美国内战：一次棉荒检验整个帝国</h3>
+<p>第8章末已指出美国的特殊矛盾，战争资本主义与工业资本主义并存于同一国家，奴隶主与北方工业家对关税、领土和联邦权力的要求越来越冲突。第9章开头写“棉花为王”的信念，1861年4月12日萨姆特堡炮响后，邦联禁运与联邦封锁使美国南方对欧棉花出口由1860年的380万包降到1862年几乎没有。战前美国棉花占英国消费量77%、法国90%，地方战争立刻成了全球原料危机。</p>
+<p>到1863年初，兰开夏郡超过50万人失业并领取公共或私人援助，法国、萨克森和莫斯科也有大量工厂停工。危机迫使国家与资本联合寻找替代来源。印度在英国原棉进口中的份额由1860年的16%升到1862年的75%，埃及棉花产量从1860年的5010万磅增至1865年的2.507亿磅。殖民政府修路、减税、订立新合同法和惩治棉花掺假，连自由贸易派也承认需要国家干预。</p>
+<p>更重要的变化来自种植园里，约400万美国奴隶逃离劳动、投奔联邦军并拿起武器，使分裂战争变成废奴战争，奴隶制再也无法原样恢复。欧洲人战时买到的印度高价棉，只部分填补了缺口。战后摆在资本家面前的难题变成怎样让人身占有结束以后，农民继续为遥远市场种棉？</p>
+<h3 class="marker">六、没有奴隶的重建与全球农村的代价</h3>
+<p>第10章先写美国南方的博弈。地主用流浪法和年度合同想把自由民留在种植园，自由民则争取土地与家庭自主权，借投票权和政治行动迫使地主让步，分成制由此扩散。家庭可以避开日常监工，是真实成果；但地主和商人用高息借贷、作物留置权、刑诉和政治暴力重新锁住农民，使他们<span class="anchor">不受奴役，但也不完全自由</span>。美国棉花总产量到1870年已超过1860年纪录，1891年达1861年的两倍。</p>
+<p>类似改造也在海外展开。1870年铁路通到印度贝拉尔的卡姆加奥恩，电报、苏伊士运河航线、私人土地产权和现金赋税把当地卷入出口棉生产；埃及土地集中到少数大业主手中，国家借债修灌溉与铁路，债务最终在1882年引来英国接管。第11章接着写市场结构改变。福尔卡特兄弟公司这类纵向一体化商人在产区设轧花厂和压平厂，印度棉花商占孟买出口的份额由1861年的67%跌到1875年的28%；期货交易所、标准等级和国家统计又削弱了旧中介。</p>
+<p>农村为单一出口作物付出沉重代价。英国机制布与殖民关税、铁路一起摧毁手纺手织，许多织工被赶进棉田。粮食种植面积和集体保障减少，遇上1873年后棉价下跌、债务与干旱，印度、巴西等地出现大饥荒，有的地区仍在出口粮食，穷人却买不起口粮。农民也以抗税、暴动、合作社和后来的棉花民族主义反抗，说明他们并非被动承受者。</p>
+<h3 class="marker">七、帝国争原料，棉业回亚洲</h3>
+<p>第12章写19世纪末的“第二次棉荒”焦虑与<span class="anchor">新棉花帝国主义</span>。1898至1913年棉价上涨121%，日、俄、英、法、德等国都想在控制的土地上取得原料。俄国把中亚改造成棉花殖民地，日本在朝鲜推广美种和贷款，美国则向得克萨斯与西部扩张，继续驱离原住民。土地易占，劳动难动员，中亚农民转向租佃与债务，殖民地则日益依赖强制。</p>
+<p>多哥把这场实验照得最清楚。1900年，四名来自塔斯基吉学院的美国奴隶后裔赴德属多哥指导植棉，试种农场、种子、价格保证与铁路一度使出口在1900至1913年间增加35倍。但埃维农民坚持棉粮混作，本地织工出价又高于殖民收购价，1909年后出口停滞。德国官员于是转向限价、指定收购站、义务种植与体罚，与主张照顾农民生计的塔斯基吉专家发生冲突。</p>
+<p>第13章解释制造中心为何迁走。北方工会、选举权和社会立法提高工资、缩短工时，资本转向低工资地区。美国南方纱锭到1925年超过北方；日本纱锭由1880年的8000支增至1930年的700万支，靠国家支持、海外市场和低工资女工；印度、巴西也凭民族资本和保护关税扩张。殖民地工业家则面对替宗主国服务的政府，埃及与印度的保护关税迟来得多。中国棉纺厂在1913至1931年纱锭增长297%，同时伴随外国投资、超长工时与严厉镇压。</p>
+<p>为争取属于自己的国家，印度资本家投入斯瓦德什运动，也就是抵制英国货、提倡本国产品，与圣雄甘地和民族主义者呼应，却又担心工人罢工与农民动员过强。反殖民革命借助工农力量取胜后，这些殖民地资本家的抗争转入独立国家建设。国家计划、保护主义和国有化反而加强了工业建设，中国、印度和埃及都在独立后扩大棉纺生产，只是工人与资本家的力量对比已不同于十九世纪的英国。</p>
+<h3 class="marker">八、家具拍卖之后：旧帝国终结，网络仍在</h3>
+<p>第14章以1963年12月利物浦棉花协会拍卖办公家具作象征。英国机械纱锭占全球比重已由1860年的61%降到1930年的34%，到20世纪60年代末英国只占全球棉布出口2.8%。但世界棉花生产与消费没有随之萎缩，据作者引用的当时统计，中国工厂消耗世界原棉产量的43%，亚洲合计占82.2%。战后国家规划先强化了工业建设，20世纪70年代后沃尔玛、盖璞等零售商和品牌商又取得商品链主导权，从全球采购并把订单压向最低成本地区。</p>
+<p>作者结尾提醒，跨境零售商仍未离开国家。2001年美国政府给棉农的40亿美元补贴超过当年棉花市场价值的30%，压低国际价格；乌兹别克斯坦到当代仍用国家力量动员采收，包括大量儿童。旧中心曼彻斯特和利物浦衰落了，奴隶制也在法律上终结了，但种植者、劳工、资本与国家围绕土地、劳动和市场的重组从未停止。这正是全书从一颗棉铃里看到的现代资本主义史。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">全书真正追问的，是一个不产棉花的欧洲凭什么支配了棉花，以及这种支配又怎样变成了现代世界的规则。答案不在棉花本身，而在国家、资本与劳动制度一次又一次的结合和改组。</div>
+<p>作者在绪论中直接设问：“为什么是欧洲这个和棉花没有什么关系的地区缔造并支配了棉花帝国？”这之所以构成问题，是因为1700年的印度和中国远领先于欧洲，意大利和德意志的早期棉业又都败于无法控制原料。棉花也不是天生就会创造工业革命的神奇商品，糖、烟草和水稻都没有同时引出巨大的工厂无产阶级和跨洲原料网络。作者明说的方法论是：“本书将在全球框架下理解资本主义，这也是唯一能恰当地理解资本主义的方式。”欧洲的优势因而要到它连接和改造远方社会的能力里找。</p>
+<h3 class="marker">工厂出现以前，资本主义已经全球化了</h3>
+<p>第一个关键时刻是1492年和1497年开启的海外扩张。欧洲人较早取得的优势，是把美洲土地、非洲奴隶、印度棉布和欧洲市场编进同一张网络的能力，而不在更好的棉布或更巧的机器。作者用<span class="anchor">战争资本主义</span>命名这套秩序，特意把奴隶制、土地掠夺和武装贸易放在工业革命的原因里，而不是放在它的外部代价里。它还划出内外两套规则，欧洲本土讲法律和产权，海外属地则允许私人暴力先行。</p>
+<p>由此便能理解1784年的阔里班克纺纱厂。机器当然带来了真实而惊人的生产率跃升，作者从未否认这一点；他改变的是因果的次序。英国工资高昂、国内原料匮乏，机器要变成工业体系，必须依靠海军、关税、专利与合同法、海外市场和奴隶种植园。1770年兰开夏郡工资约为印度的六倍，正说明单靠聪明发明赢不了竞争。国家替资本挡住印度棉布、保护航线、执行合同，并把土地和劳动成本转移到殖民地。作者因此把英国写成重税、高军费、强干预和保护主义的帝国，而非小政府的自由市场样板。</p>
+<p>这里还要避开一个时间错觉。<span class="anchor">工业资本主义</span>并没有在工厂诞生时整齐接替奴隶制。1770至1860年间，兰开夏的受薪工人与美国南方的奴隶通过利物浦价格、航运和抵押信贷互相支撑，作者甚至说工业资本主义重振了战争资本主义。第8章所说的<span class="anchor">信贷帝国</span>，指的正是这种结合。奴隶既是生产者，也是抵押贷款担保品，路易斯安那州88%的按揭抵押贷款使用奴隶作为部分抵押。市场越显得抽象，背后的人身占有反而可能越深。</p>
+<p>1861年的炮声使全书的追问加深了一层。战前欧洲依赖美国供应，南方又相信“棉花为王”；可真正击垮奴隶制的，除了联邦军事胜利，还有约400万奴隶逃离种植园、提供情报并拿起武器。作者因此把废奴写成被奴役者自己参与造成的世界史转折，指的就是这些逃跑者与士兵。棉荒期间印度和埃及的扩种又证明，资本和殖民政府会迅速寻找替代产地，只是高价和临时改种并未立即解决劳动控制问题。</p>
+<p>1861年的炮声使全书的追问加深了一层。战前欧洲依赖美国供应，南方又相信“棉花为王”；可真正击垮奴隶制的，除了联邦军事胜利，还有约400万奴隶逃离种植园、提供情报并拿起武器。作者因此把废奴写成种植者自己参与造成的世界史转折。棉荒期间印度和埃及的扩种又证明，资本和殖民政府会迅速寻找替代产地，只是高价和临时改种并未立即解决劳动控制问题。</p>
+<p>战后重建给出了全书最重要的劳动判断。自由民凭投票、罢工和集体谈判争取到分成制，摆脱了日常监工，这是真实的自由成果；地主、放债人和州政府随后用债务、留置权、刑法和暴力缩小这种自由。作者用“不受奴役，但也不完全自由”概括新佃农的处境。强制因此没有简单消失，而是从奴隶主对人的直接占有，转向合同、产权、现金赋税、信贷和国家法律。第12章的<span class="anchor">新棉花帝国主义</span>继承的正是这套能力，只是把它推进殖民地和更多内陆农村。</p>
+<h3 class="marker">国家既托举资本，也给劳动者留下支点</h3>
+<p>多哥的实验让这个判断变得更细。殖民政府能够修路、定价、发种子，却不能让埃维农民放弃混作口粮，也不能阻止本地织工出更高价格买棉。土地和行政命令都不足以自动生产棉花，于是市场激励失效后便转向义务种植、限价收购和体罚。可见国家能力既决定哪些社会能改造农村，也受农民选择和地方社会结构的限制。</p>
+<p>制造中心的迁移又展示了同一机制的反面。资本在国内依赖国家保护市场、修建基础设施和镇压罢工；工人则利用选举权、工会和立法争取更高工资与更短工时。资本家的力量来源，反过来成了他们的弱点。作者明确总结：“工人在改善条件方面的成功几乎总是导致资本的重新分配。”资本转向美国南方、日本、印度和中国，寻找更低工资和更少约束，国家之间的竞争也随之成为资本家压低成本的工具。</p>
+<p>顺着这条线还能读出一种读法，它比说资本主义总能适应更贴近全书的锋芒。适应性从来不是中立优点，它既能扩大生产和创造新自由，也能把强制改写成合同、债务和供应链规则。作者明说的结尾因此同时保留两种历史，暴力和胁迫是资本主义核心，劳动者争取解放的斗争同样塑造世界。1963年利物浦拍卖的是旧中心的家具，后来棉业重心回到亚洲、零售商取代制造商，改变的仍是权力组合。那个支配过世界的帝国衰落了，帝国式的不平等关系却一再找到新的组织形式。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">这三处精彩都不只靠材料惊人，而靠作者安排材料和句子的次序。读它们，也能看清全书怎样把<span class="anchor">多样性中的统一性</span>从一个概念变成可感的现实。</div>
+<h3 class="marker">铁圈与鸿沟：工厂怎样造出工人</h3>
+<p>1833年，十岁的棉纺厂童工埃伦·胡顿被带到国王工厂调查委员会面前作证。她已经在工厂干了两年，在场的大人想把她证明成不可信的孩子，她关于工厂生活的证词就在这样的怀疑中接受盘问。</p>
+<p>她的工作是修补骡机上不断断开的纱线，作者写道，她说自己是一个“在喉咙打结的人”。这句话把机器的速度写进了人的身体。线每分钟断几次，她便只有几秒钟接头，慢了就会挨打。她还说，监工一周两次打她，直到“头和双手酸痛”。</p>
+<p>最骇人的细节是铁圈。埃伦一次迟到，监工在她脖子上挂了一个铁圈，具体重量是16磅还是20磅，证词没有一致，让她在车间里上下走动。作者没有替她添一句控诉，只补了一句，其他孩子戏弄她，她与人打架，摔倒多次。惩罚因此同时落在身体和羞耻上。</p>
+<p>这个个案随后被作者推成全书的方法论命题，他写道：“将工人迁入工厂的能力成为棉花帝国胜利的关键。结果，一道鸿沟横跨在世界上那些能够动员劳动力的政治家和资本家与那些做不到的人之间。”</p>
+<p>字面在比较各国劳动力供给，底下却在改写“供给”二字。人不是自然等着工厂来雇用，家庭贫困、农村生计瓦解、家长权力和国家法律共同把他们推向车间。铁圈与鸿沟放在同一章里，抽象的<span class="anchor">工业资本主义</span>便有了重量。</p>
+<h3 class="marker">小小的裂缝：一场地方炮击怎样震动世界</h3>
+<p>美国内战在通史里常从美国政治和奴隶制讲起。作者却先把镜头拉得很远，提醒读者，1861年的欧洲工厂、埃及棉田和印度村庄都挂在同一条原料链上，然后才把镜头猛地推回南卡罗来纳州的一处要塞。</p>
+<p>他写道：“清算日于1861年4月12日到来。在那个春日，南方邦联军队向南卡罗来纳州萨姆特堡的联邦驻军开火。这是一个典型的地方性事件，是世界核心生产和贸易体系的一个小小的裂缝，但是由此产生的危机，恰恰彰显了全球棉花产业和资本主义的基础。”</p>
+<p>这段话的力量来自尺度突然换动。“春日”是天气，“小小的裂缝”小到近乎地理学意义上的缝隙，后面紧跟的却是整个生产和贸易体系。作者还让日期“清算日”提前宣判，炮声只是引爆已经堆好的依赖。</p>
+<p>紧接着，他借政治学家弗朗西斯·利伯的话写下预言：“在这场战争之后，棉花和奴隶制都不会保持其原来的形态。”这句当时听来像大胆判断的话，后文被印度、埃及和美国的重建逐项检验。局部事件由此获得全球史地位，不靠作者宣布它重要，而靠它引起的连锁反应证明。萨姆特堡的一枪之所以能震动世界，正因为欧洲工厂的支配早已建立在美洲奴隶棉和跨洲信贷之上，奴隶制一裂，整个网络都要重新回答原料和劳动从哪里来。</p>
+<h3 class="marker">力量的来源，也是弱点的位置</h3>
+<p>全书结尾从巴林家族一路写到当代零售商，人物和品牌已经换了几轮。作者没有另造一个结论，而是把前面反复出现的国家问题收束成一段关于依赖关系的判断。</p>
+<p>他写道：“从18世纪的巴林家族到当今全球零售商的巨头，资本家建立了许多联系，创造了我们今天所认识的世界。然而，对这一历史的探索表明，资本家和国家是齐头并进的，各自促进了对方的崛起。”</p>
+<p>“齐头并进”写得平实，却把市场和权力之间常见的先后次序打乱了。国家并不站在资本积累完成之后才来收税、执法，它从土地、战争、关税、合同和铁路那里就参与了资本的诞生。前面那些棉花港口的繁荣，也因此不能读成企业独自创造的传奇。</p>
+<p>下一句翻转更狠，作者说资本家最大的力量来源是他们依赖强大的国家，而在资本主义历史的大部分时间里，最大的弱点也是对国家的依赖。工人正是顺着这个弱点进入政治，借选票、工会和立法改善处境。</p>
+<p>所以他接着说：“工人在改善条件方面的成功几乎总是导致资本的重新分配。”这句话是在解释迁移的政治原因，并没有为资本迁移开脱。棉业不断换地方，劳动控制也不断换形式，佃农、债务农民和殖民地种植者便可能在法律解放后仍落入<span class="anchor">不受奴役，但也不完全自由</span>的处境。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>追问这本书</h1>
+<div class="lead">还有几处因果值得再拧紧，为什么替代制度明明可行，资本与国家仍反复诉诸强制，而这些选择又怎样留在了今天。</div>
+<h3 class="marker">既然战后自由劳动也能让美国棉花增产，为什么工业革命偏偏离不开奴隶制？</h3>
+<p>奴隶制对工业化并非永久必需，却曾是当时最便宜、最可扩产的原料方案，战后的成功不能倒推战前替代同样容易。第4章指出，1857年运抵英国的棉花有68%来自美国，这种支配地位形成得很晚。第5章则说明，美国国内奴隶贸易把约100万人强制迁往深南部，种植者又以奴隶作抵押取得信贷。第10章战后增产则依靠国家法律、地主信贷和数十年农村改造，自由民为此承受了沉重代价。边界在于，若肯承担高价格和长期投入，非奴隶供给也会增长，内战时的印度和埃及已经证明。本书证明的是奴隶制在特定条件下的供给优势，不能读成自由劳动效率天然较低。</p>
+<h3 class="marker">印度战前几十年都扩不起来，为什么内战以后农民突然肯种棉了？</h3>
+<p>变化的关键在殖民国家重排了种棉的风险、交通和市场，不在农民性情忽然转变。第5章提到，直到1854年印度只有34英里铁路，许多农村难以按欧洲工厂的节奏供货。1870年铁路通到贝拉尔的卡姆加奥恩，电报、苏伊士航线、土地产权、现金赋税和合同法随后把预付款与收成绑在一起。战时棉价翻两番提供了初始刺激，战后出口仍从1858年的2.6亿磅升到1914年的近12亿磅，说明制度和价格激励已留下积累。到1910年，印度棉花出口只有6%去英国，日本却消费38%，也不是单靠英国市场吸收。边界在于，出口增长与粮食不安全不能简单画等号，作者还提醒，历史学家对世界棉价下跌影响有多大存在不同意见。</p>
+<h3 class="marker">利物浦商人既然“构成了市场”，后来为什么又会被交易所和一体化商行挤掉？</h3>
+<p>他们成功把交易变得标准、快速、可执行，反而拆掉了自己赖以收费的部分中介环节。第8章写经纪人用样品、等级和仲裁取代逐包验货，买卖双方越来越不必靠熟人看货。第11章接着写，期货合同把交易对象压成<span class="anchor">中级陆地棉</span>这样的类别，纽约棉花交易所的远期交易量从1871至1872年的500万包增至十年后的3200万包。1914年美国官方标准和1923年立法又使国家接管分级，交易所、电报和统计削弱旧商人。福尔卡特兄弟公司则把采购、轧花、压平和运输并入公司内部，绕开外部中间商。边界在于，非个人市场也没有消灭信任，它只是把信任从家族和同乡关系转移到合同、标准、信贷与国家执行之上。</p>
+<h3 class="marker">塔斯基吉专家既让多哥棉花出口增长35倍，为什么这个实验仍算失败？</h3>
+<p>它增长了出口，却没有建成能自我维持的棉花经济，所以35倍恰恰不能单独证明殖民政策有效。第12章写，多哥出口在1900至1913年间增加35倍，但增长在1909年后停滞，1913年还略低于1909年。本地织工愿为一磅干净棉花付50芬尼，高于殖民者提供的25到30芬尼，埃维农民也坚持棉粮混作。德国随后设收购站、限价格、施体罚，塔斯基吉专家种粮并重的建议反被冷落。多哥真正的大幅起飞发生在独立以后，今天的出口量已是德国统治时期的75倍。边界在于，若只考核短期出口数字，实验很成功；若目标是农民持续自愿扩大生产，它失败了，而后来的增长还说明组织方式比种子和示范农场更要紧。</p>
+<h3 class="marker">棉业已经回到亚洲，品牌零售商也不依附某一个国家，为什么作者还说帝国没有消失？</h3>
+<p>帝国留下的支配方式换了位置，生产中心亚洲化与收益分配不平等可以同时加深，所以回归不能等同于翻身。第14章写，中国消耗世界原棉产量的43%，亚洲合计占82.2%，说明制造中心已经东移；但在美国销售的服装大多在国外生产，沃尔玛等零售商把订单“拉”过海洋，让制造商、承包商和工人相互压价，收益仍向组织商品链的一端集中。国家也仍在倾斜竞争条件，2001年美国给棉农的40亿美元补贴超过棉花市场价值30%，而贝宁种植者每天只能挣到很少的收入。边界在于，若把帝国只理解为欧洲直接统治殖民地，它确已终结；本书衡量的是谁组织商品链、承担风险并取得收益。</p>
+<div class="closing-quote"><p>棉花总会找到新中心，强制也总会找到新合同。</p></div>
+<div class="facts-boundary"><p>事实与引语均据底本《棉花帝国》正文，版本与译者以版权页为准。纱锭、产量和从业人数在作者注释中有来源分散、口径不一或属推断的说明，宜作规模与趋势估计。</p><p>关于必要条件和实验成败的比较，是解读者依据各章材料作出的判断。当代数字为原书写作时期口径，不表示今天仍然相同。</p></div>
+</div>
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《棉花帝国》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%A3%89%E8%8A%B1%E5%B8%9D%E5%9B%BD#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>
