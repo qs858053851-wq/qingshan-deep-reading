@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>沉思录 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%B2%89%E6%80%9D%E5%BD%95#catalogue" title="把《沉思录》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">沉思录</div><p class="cover-sub">一个身居高位的人，每天怎样劝自己做个好人</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[古罗马]马可·奥勒留</p><p><strong>译本</strong>衷雅琴 编（上海译文出版社电子书，未另署译者）</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">十二卷写给自己的短札，从师长的好处一直写到从容离场</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">事情伤不伤人要看怎样判断，人又生来要同别人合作</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">起床的理由、看穿华服的眼光、改过的祷词</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">可以当作一套自省功夫来读，它对世间不公说得太少</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">这本书是一个人反复写给自己的提醒，谈怎样管住判断、善待旁人、接受死亡。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　十二卷短札，没有情节。奥勒留先记下自己从亲人师长那里学到了什么，随后一遍遍告诫自己，人生很短，名声会散，别人冒犯你多半出于无知，能由你做主的只有自己的判断和行为。写到最后一节，他劝自己像演员一样安静退场。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合正被人和事消磨、想稳住心神的人。第一次读可以从第二、四、五卷起步，再回头看第一卷。</p></div>
+<table class="cast"><tr><th>书里的词</th><th>白话意思</th></tr><tr><td>起支配作用的心灵</td><td>人身上负责判断和拿主意的那部分，书里有时也叫心中的神性</td></tr><tr><td>本性</td><td>一样东西生来该怎样活动。人的本性是讲理，并且同别人合群</td></tr><tr><td>整体</td><td>整个宇宙，每个人只是其中一小部分</td></tr><tr><td>判断</td><td>我们给事情贴上的看法，比如认定某件事害了自己</td></tr><tr><td>城邦</td><td>共同生活的团体，往大处说就是全世界</td></tr></table>
+<h3 class="marker">先记下别人给过他什么</h3>
+<p>奥勒留是古罗马皇帝，书中多处流露出宫廷和统治者的处境。全书分十二卷，每卷又分成长短不一的小节，短的只有一句话。它们彼此并不承接，同一个念头会隔几卷再出现一次。主线可以概括成一句话，一个人在不断提醒自己别忘了怎样做人。</p>
+<p>第一卷像一份清单。他从祖父那里学到待人和气，从母亲那里学到虔诚俭朴，从一位导师那里学到别去给战车比赛的蓝队绿队助威。老师卢斯提库斯让他明白性格需要矫正，还从自家藏书里拿出爱比克泰德的《谈话录》推荐给他。爱比克泰德是斯多葛派哲学家，对他影响很深。</p>
+<p>这些功课大多很具体。一位文法老师教他，别人说错了话不要当场打断挑刺，可以在回答时顺手把正确说法带出来。另一位老师叫他尽量别对人说“我太忙”，也别拿周围压力大当借口，逃开该尽的义务。</p>
+<p>别的人各给了一样东西。阿波洛尼奥斯让他看到，丧子、久病这样的打击来了，人仍可以不失常态。塞克斯都待人和气，对无理的人也能宽容。塞维鲁则让他想到一种政体，讲平等和言论自由，君主把臣民的自由看得高于一切。他还特意记下，卢斯提库斯写信朴素自然，自己该学。</p>
+<p>写得最长的是养父安东尼·庇护。这位皇帝做决定前考虑周全，定了就不动摇；不许人对他欢呼奉承；头痛发作过后，很快又精神饱满地处理事务。奥勒留连他穿什么衣服都记下了。从养父身上他还看到，住在宫里也可以不带卫兵、不穿盛装，照样不失威严。</p>
+<p>卷末他感谢众神给了他好的祖父母、父母、妹妹、老师和亲友，也庆幸自己在修辞和诗歌上没做出什么成绩，免得陷在里面出不来。至于还没能完全照本性生活，他说“过错全在自己”。</p>
+<h3 class="marker">在军营里提醒自己时间不多</h3>
+<p>第二卷和第三卷前分别标着写作地点，一处在格兰河畔的夸迪人中间，另一处叫卡农图姆。注释说夸迪人是当时正同他交战的日耳曼部落。可正文几乎不谈打仗，他操心的是眼前的人和自己剩下的日子。</p>
+<p>第二卷开头，他要自己清晨先想好，今天会碰上多管闲事、忘恩负义、背信弃义的人。这些人分不清善恶，却同他分有一样的理性，他不能为此记恨。人生来要合作，就像手脚、眼睑和上下两排牙齿。</p>
+<p>接着是催促。他说自己已经上了年纪，耽搁了太久，要把每件事当作人生最后一件事来做。就算能活三千年，一个人失去的也只是正在过的这一刻，因为过去和将来本来就不在手里。在流水一样的人生里能护送人前行的，他认为只有哲学。</p>
+<p>第三卷担心的是另一件事。人也许还活着，理解事物的能力却先衰退了，所以更要抓紧。他要求自己的念头干净到这种程度，别人突然问你在想什么，你能立刻照实说出来。</p>
+<p>他还拿医生打比方，医生手边总备着器械好做急救，人的原则也该随时够得着。遇到任何事，先给它下个清楚的定义，看它由什么组成，能持续多久，要用哪种品德去应对。做这件事的人是自己的同类，只是不知道怎样才合乎本性，所以要公正地、带着善意地待他。</p>
+<p>这一卷里也有很细的观察。面包烤出的裂缝、熟得开裂的无花果、快要烂掉的橄榄，在懂得自然的人眼里都好看。他还列出一串死者，治病的希波克拉底病死了，屡破城池的亚历山大和凯撒也死了。</p>
+<h3 class="marker">退到自己心里去</h3>
+<p>第四卷分量很重。人们总想躲到乡下、海边或山里，他说自己也很想，可这不合哲理，因为随时可以退回自己内心。那里只需放着几条简单的原则，想一遍就能平静下来，再回去做该做的事。</p>
+<p>其中一条是事物碰不到心灵，烦恼来自里面的判断。另一条是一切都在变。他把话压得极短，“宇宙即变化，人生即观感。”由此推出一个办法，拿掉“我受了伤害”这个念头，伤害也就跟着没有了。</p>
+<p>他接着从理性推到天下一家。人人都有理性，理性告诉人该做什么、不该做什么，这就等于有了共同的法律，于是宇宙像一座大城，人人都是公民。退回内心的人，仍然是这座城里的一员。</p>
+<p>做事上他主张少而精。德谟克利特说想快乐就少做事，他改成只做必要的事，每一件都问一句有没有必要。多余的念头也要一起删掉，心里的烦扰自然减少。</p>
+<p>名声在这一卷里被反复拆解。记得你的人很快会死，记得他们的人也会死。况且祖母绿没人称赞，质地也不会变差。他回想韦斯巴芗和图拉真的时代，那时的人照样结婚、生病、经商、争权，后来都不见了。</p>
+<p>面对打击，他给自己立了一个形象，要像<span class="anchor">稳若磐石的海岬</span>，任浪头撞上来。遇到倒霉事，也可以换个说法，能经受住它本身就是幸运。</p>
+<h3 class="marker">起床、本分和宫廷生活</h3>
+<p>第五卷从赖床说起。天亮了不想起，他逼问自己生来是不是为了裹在毯子里取暖。花草鸟虫都在忙自己的事，铁匠和舞者为手艺可以忘了吃饭，你对做人的本分怎么反倒不上心。</p>
+<p>做了好事该怎样，他也有要求。有人做完就记账，有人嘴上不说心里记着，最好的一种像葡萄藤结葡萄，结完就算了。碰到病痛和丧亲这类事，他把它们看作整体的本性开给病人的药方，味道苦，也要接下。</p>
+<p>他也不总是有信心。有一节里他看着身边的人和事，说在一片昏黑污秽中找不出什么值得追求的。拉住他的是两个想法，发生在身上的事不会违背整体的本性，而违背良心的事，谁也逼不了他去做。</p>
+<p>别人碍着他做事时，他的办法是把阻碍也用起来，他说心灵能让“障碍会将道路变成进境”。遇到有口臭和体味的人，他要自己别发火，对方肯听就告诉他。实在待不下去，就像屋里起烟便走出去，不必当成什么不幸。</p>
+<p>第六卷里有一个有名的比方。一个人<span class="anchor">既有继母也有生母</span>，会照应继母，可靠得住的还是生母。宫廷好比继母，哲学好比生母。常回到哲学那里，宫廷生活才忍受得下去。他警告自己“当心，不要变成凯撒”，随后又画了一遍养父的样子，要自己时时学他。</p>
+<p>同一卷还把自己的两个身份排在一起。作为安东尼家的人，他的城邦是罗马；作为一个人，他的城邦是世界。凡是对这两座城邦有利的，才算对他有利。做事时遇到别人发火，他打的比方是有人问“安东尼”怎么拼写，你一个字母一个字母念出来就是了，用不着跟着生气。</p>
+<p>这一卷还有不少处世的细处。竞技场上被对手指甲划破、脑袋撞到，没有人记仇，只是下回躲开些，生活里的对手也可以这样对待。说话的人要认真听，尽量听到他心里去。想让自己高兴，就想想身边同伴各有什么长处。</p>
+<h3 class="marker">怎样对待犯错的人</h3>
+<p>第七卷说世上没有新鲜事，历史里和今天的城里、家里，上演的都差不多。游行、戏剧、抢骨头的小狗、受惊乱窜的老鼠，他要自己置身其中耐心忍受，不要嗤之以鼻。</p>
+<p>怎样忍受呢？别人做了错事，先想他抱着什么样的善恶观才会这样做，想明白了多半会生出怜悯。他进一步说，连犯错的人也该去喜爱，因为大家是兄弟，错出于无知，而且很快都要死。这一卷中段还抄录了一批诗句和柏拉图笔下苏格拉底的话，像随手记的摘抄本。</p>
+<p>第八卷开头相当沮丧。他承认自己已经失去了做哲学家的机会，很多人清楚，他自己也清楚。既然如此，就放下这个名声，照人的本性做事。他还下了一道很现实的禁令，<span class="anchor">别再让人听到你抱怨宫廷生活</span>，自己也别听。</p>
+<p>接下来是许多应付当下的办法。他说接受别人纠正并不损害自由，改过来以后，行动仍出于自己的判断。压垮人的总是现在，把现在单独拿出来看，往往没有那么难。对消息只认最初看到的那一层，例如<span class="anchor">我看到我的小儿子生病了</span>，看到的是生病，并没有看到危险，就不要自己往下添。黄瓜苦就扔掉，路上有荆棘就绕开，不必追问世上为何有这些东西。</p>
+<p>人若脱离了群体，就像一只被砍下的手。手接不回去，人却可以回来，这是神对人的特别眷顾。所以他给自己的结论是，人为彼此而生，要么教导别人，要么容忍别人。</p>
+<p>他还要自己做一眼泉水。有人往清泉里扔泥土脏物，泉水很快冲走，照样清甜。做泉和做水池的分别，在于水一直往外涌，人只要保持自由、善良、纯朴，就不会被别人的诅咒染了颜色。</p>
+<h3 class="marker">有没有神意，都要照常做人</h3>
+<p>第九卷开头把话说得很重，不公就是罪过，说谎也是，追求享乐、逃避痛苦同样是。死亡则要平静地等，像等妻子分娩。他也流露出厌倦，说同想法不合的人一起生活太累，盼死亡早点来。</p>
+<p>对政治，他的期望很低。他劝自己别指望柏拉图的理想国，能有一点点进步就该满足。对祈祷，他提出改法，少求事情如愿，多求自己不被欲望和恐惧支配。别人忘恩负义时，他要自己先反省，行善本身就是报偿，何必另开价钱。</p>
+<p>他的理由很朴素，眼睛看东西、腿脚走路，从来不另外要报酬，人生来要帮人，帮了就已经尽了本分。遇到无耻的人也一样，世上难免有这种人，既然早知道会有，就不必吃惊。</p>
+<p>有一个问题他始终没下定论，宇宙究竟由神意安排，还是一堆原子偶然聚散。他的办法是两头都备好答案。若有神，尽可安心；若只是原子，你自己也不该活得毫无目的。第四卷到第十二卷，这道选择题出现了好几次。</p>
+<p>第十卷开头他直接对灵魂说话，问它什么时候才能善良、纯朴、知足。他想争取善良、谦和、真诚几个称号，丢了就找回来。谈了许多好人该怎样之后，他忽然打断自己，“别再转弯抹角地探讨好人是怎样的。去做一个好人吧！”</p>
+<p>他要自己像健康的眼睛和胃，什么光景都能看，什么食物都能消化，心里若只容得下儿女一定活着、自己人人称赞，就同只肯看浅色的病眼一样。他还设想自己临终时，床边总有人暗自松一口气，想到这里，离开也就不那么难舍。</p>
+<p>这一卷也有扎人的话。蜘蛛捉到苍蝇很得意，人捉到野兔、野猪和战俘也很得意，他问从动机看，这同强盗有什么不同。对想躲开眼前处境的念头，他则回答别处的草不会更绿，山顶和海边也是一样。</p>
+<h3 class="marker">最后的两卷</h3>
+<p>第十一卷先讲理性灵魂的长处，它能察看自己、塑造自己，事情随时中断，它已经做到的仍是完整的。中间有一节专门对付怒气，一共列了九条，想到自己也有毛病，想到人生短暂，想到善意只要出自真心就难以抵挡。他说这些是文艺女神的礼物，末了又添上第十件，指望恶人不做错事本身就是发疯。</p>
+<p>这一卷里他还提到基督徒。灵魂准备离开身体时应当从容庄重，出于深思，他认为基督徒那种单纯的抗拒算不上这样。</p>
+<p>卷末又成了摘抄。苏格拉底、爱比克泰德的片段排在一起，有荒诞的小故事，也有一问一答。</p>
+<p>第十二卷像一次收拢。想要的那种生活，现在就能开始，条件是把过去放下，把未来交给天意。他劝自己做两条最朴素的事，“若非对的，便不要做；若非真的，便不要说。”他也觉得奇怪，人人爱自己胜过爱别人，却把别人的看法看得比自己的重。</p>
+<p>他让自己学拳手。剑客要拿起剑、放下剑，拳手的武器一直长在身上，握紧就能用，原则也该这样。心里起了风浪，把判断撤掉，就像水手绕过海岬，眼前忽然是平静的水面。</p>
+<p>最后一节把人生比作一出戏。官员请来的喜剧演员被叫下台，抗议说五幕才演了三幕。回答是三幕也可以算整出戏，长短由当初让你上场的人决定。他要自己安详地离开。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">他追问的是，一个身不由己的人，怎样保住做好人的主动权。</p>
+<h3 class="marker">能由自己做主的那一小块</h3>
+<p>奥勒留面对的事情，多半由不得他挑。他要打仗，要在元老院说话，要应付奉承和抱怨，还会生病、丧亲、变老。全书反复问的是，在这样的处境里，有没有一样东西是别人拿不走的。</p>
+<p>他的回答是判断。事情发生在外面，认定自己被害，这一步发生在里面。第七卷说，身体受了影响，尽可以喊疼，只要心灵不认定这是祸害，自己就没有受伤。第八卷把这样的心灵比作堡垒。到了第十二卷，说法成了水手绕过海岬，迎面是一片平静的海湾。</p>
+<p>判断为什么能改，因为事物本身不会动手。第五卷说外物进不了心灵，是心灵给它们添上评价。第八卷举的例子很直白，让你苦恼的若是自己的某个看法，没有人拦着你纠正它；若是一件该做而没做的事，那就去做，何必只是发愁。</p>
+<p>第九卷有一句记录像当天写下的，他说今天避开了所有烦扰，随即改口，是抛开了它们，因为烦扰不在外面。改的这一下很说明问题。躲是换个地方，抛开是换个看法，后一种在哪里都能做。</p>
+<p>这很容易被读成麻木。第七卷分得很细，有知觉的那部分感到恐惧或痛苦，尽可以表达出来，负责评判的部分则不要匆忙下结论。第四卷讲到海岬时，他列出要守住的东西，公正、克己、诚实这些品性还得照常发挥。判断管得住，接下来怎样待人才不会跟着走样。</p>
+<h3 class="marker">退回内心之后还要走出来</h3>
+<p>只讲判断，人很容易缩进自己的壳里。书里有另一股同样强的力量把他往外推。理性的东西天生要合群，所以光守住心里平静还不够，还得做对大家有益的事。</p>
+<p>第五卷里，起床的理由是去做人的工作。第七卷里，他嫌“整体的一部分”这个说法不够亲，要自己想成身体上的一个肢体，帮别人就是帮自己。第八卷用断手，第十一卷换成断枝，都在说同一件事，跟一个邻人闹翻，就是从全体人那里把自己砍了下来。</p>
+<p>这种读法还能解开一处误会。有人以为这类书教人认命，可他在第六卷里交代，尽量说服别人，说不服也照样按公义行动；有人强行阻挡，就另找办法，并借这阻碍练出另一种品德。接受的是已经发生的事，手上该做的事并没有放下。</p>
+<p>障碍也可以吃进去。第四卷用火作比，小火会被扔进来的东西压灭，旺火却把堆上来的一切变成燃料。第八卷又说，整体能把作对的东西收归己用，人也能把阻碍当素材。做不成原来那件好事，还可以在受阻时练耐心和公正，这就是新的事情可做。</p>
+<h3 class="marker">死亡用来催人，也用来消气</h3>
+<p>死在书里出现得太密，初读会觉得阴沉。细看它有几种用处。第二卷拿它催促自己，时间有限，别再拖。第四卷拿它拆掉名声，记得你的人也要死。第十一卷拿它压怒气，气头上想想大家很快都要入土。</p>
+<p>他对死后并无把握，可能是消散成原子，可能是转到别处。两种情形他都能接受，因为变化本来就是自然做事的方式，木柴不变就烧不热洗澡水，食物不变就不能滋养人。熟透的橄榄落地，还要感谢养它的土地和树。</p>
+<p>从这里也能明白他为什么总提古人。医生、占星家、哲学家、英雄、暴君，一个个送走别人，然后轮到自己。这样排下来，皇帝的位置并不特别。第六卷说得干脆，亚历山大和给他赶骡子的人，死后没有高低之分。</p>
+<p>可死亡并没有让他得出什么都无所谓的结论。第四卷那句催促和想到死连在一起，时间不等人，趁还活着、还有能力，做个好人。第十二卷又问，灯在熄灭前一直亮着，心里的真理、正义和自制，难道要在人死之前先暗下去吗。</p>
+<h3 class="marker">接受遭遇靠什么撑着</h3>
+<p>忍住怒气、看淡名声，背后要有一个理由，否则就成了硬扛。他的理由是整体有本性，每个人分到的东西同全局连在一起。第五卷用看病来比，医生开骑马、冷水浴的方子，病人照做；丧亲、患病也像宇宙开出的方子，苦，却有它的用处。</p>
+<p>这个理由并不是人人信服，他自己也知道另有一种可能，世界只是原子的聚散。第十二卷设想得最彻底，就算一切是混沌，急流可以卷走肉体和呼吸，卷不走里面那个拿主意的心灵。神意是他愿意相信的，可做人的要求没有押在这上面。</p>
+<p>由此可以看出他最看重的次序。宇宙怎样安排，人未必弄得清；今天怎样对待身边的人，却马上要决定。第六卷说得直接，只要在尽正当的职责，冷也好热也好，困也好，被夸被骂也好，都不用管。</p>
+<h3 class="marker">为什么同样的话要说许多遍</h3>
+<p>十二卷里重复很多，起床劝了两回，退回内心、看淡名声的话更是一遍接一遍。读的人容易嫌啰唆。可这些话本来是提醒，提醒的意思就是知道了还会忘。第五卷劝自己，做得不合标准别灰心，回到哲学那里，像害眼病的人回到药膏旁边。</p>
+<p>所以书里的奥勒留远没有修成。他会厌倦宫廷，厌倦身边的人，觉得自己当不成哲学家，需要下令禁止自己抱怨。第十卷问灵魂何时才能知足，这个问法本身就说明还没做到。把这些短札连起来看，能看到一个人一次次走偏，又一次次把自己拉回来。</p>
+<p>这也是一种读法，他并没有替自己的写作下过说明。依据在文字里，全书大量用“你”称呼自己，命令句和责问句极多，第三卷还提到自己的备忘短笺恐怕读不到了。看得出他写这些首先是为了用。</p>
+<h3 class="marker">手上有权的人写给自己的约束</h3>
+<p>第一卷记下的榜样，有一大半好处同权力有关。能听逆耳的话，不偏袒朋友，不迷恋欢呼，花公家的钱肯接受批评。一个皇帝把这些列在开头，等于先给自己摆出一把尺子。</p>
+<p>后面那些看似人人适用的劝告，放回这个位置会更重。普通人动怒，伤的范围有限。皇帝动怒，后果大得多。第十一卷说越能控制感情就越有力量，第九卷说只求一点点进步，都像是一个知道权力能做什么、也知道它改变不了人心的人写下的。这一点同样出于推断，书里也看不到他拿身份自夸。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处细读，看他怎样同自己争辩，怎样换一副眼光，怎样改写愿望。</p>
+<h3 class="marker">被窝里的争辩</h3>
+<p>第五卷开头是早晨。人不想起床，奥勒留让心里的两个声音对话。他先摆理由，随后另一个声音插进来。</p>
+<p>“我要起来完成一个人的工作。既然这是我生来便要完成的事，是我来到人世的目的，那我现在去做，有什么好不满的呢？难道我生来就是为了裹在毯子里取暖的吗？”“可这样更舒适。”</p>
+<p>他马上追问，难道生来是为了舒服，只感受不行动。想赖床的声音并不认输，接着说人也需要休息。奥勒留同意，然后指出休息像饮食一样有限度，你已经超了。他没有把软弱的一面骂走，让它把话说完，能认的先认下，再一步步逼过去。</p>
+<p>举的例子也有层次。先是花草和虫子，它们不用劝就各干各的；再是铁匠、舞者，他们靠热情顾不上吃饭洗澡；最后轮到自己，手里的事关系众人，反倒提不起劲。比较一层比一层贴身，到第三层已经很难再找借口。</p>
+<p>用的写法是自己跟自己对话。这样一来，懒惰不再是一个缺点的名称，它有了声音，也有几分道理，舒服本来就是舒服。读的人在它身上认出自己，才肯跟着听后面的反驳。书里常有这样一问一答，这一段来回最多，像真的吵了一架。</p>
+<p>动人处在于理由的大小。搬出来的是宇宙秩序，要解决的是掀不掀被子。他看见蚂蚁、蜘蛛、蜜蜂都在干活，又想到守财奴爱钱、好出风头的人爱露脸，个个比他起劲。末了落在一句“关键是你不自爱”上，催人起床的话忽然变成了关心。</p>
+<p>第八卷又写了一遍起床，理由更短，做有益于大家的事是人的性情，睡觉则连愚蠢的动物也会。隔了几卷还要再劝一次，说明这场争辩大概天天都在重开。那个要守住判断、要为众人做事的大道理，每天得先过这一关。</p>
+<h3 class="marker">把紫袍看成羊毛</h3>
+<p>第六卷有一节专讲怎样剥掉东西的外衣。面对一盘烤肉，要记得这是鱼、鸟或猪的尸体。接着轮到酒和衣服，“法勒恩酒不过是葡萄的汁液，你身上的紫袍不过是在贝类的血液里浸泡过的羊毛！”</p>
+<p>法勒恩酒是古罗马的名酒，紫袍则穿在他自己身上。他挑的全是宴席和宫廷里最体面的东西，一件件还原成原料。句式也是一样的“不过是”，念起来像在清点仓库。这段话没有半句斥责享乐，只报原料。他随后说明用意，事物摆出一副体面样子时，要剥掉虚饰看它赤裸的一面；人深信手头的事举足轻重时，正是虚荣得手的时候。</p>
+<p>他要剥的还有自己的工作。皇帝经手的事当然重要，可一觉得它重要得不得了，人就容易把自己也看得重要。第六卷后面那句别变成凯撒，防的是同一种东西。</p>
+<p>同一个人在第三卷里像是做了相反的事。他写烤面包，“面包会四处绽出裂缝，这些裂缝在某种程度上可说是面包师的失职，却不知何故，相当引人注目，叫人胃口大开。”快烂的橄榄、野猪嘴边的白沫，他也看出了好看。两处放在一起，会发现他要的是照原样看东西。别人抬得高的，他往下看一看；别人嫌弃的，他肯停下来多看一眼。</p>
+<p>这段话的好处在于具体。裂缝本是毛病，他没有说它其实完美，先承认面包师失了手，再说偏偏叫人有胃口。这样的人看老人，能看出成熟和清新；看野兽张嘴，乐趣不比看名家的画少。他说这种眼力要同自然真正亲近才会有。</p>
+<p>这套眼光服务于同一个目的。华服、美酒和名声一旦显出原料，就不容易牵着判断走。裂开的无花果能让人欢喜，也说明幸福用不着靠那些稀罕物。心里松开了，才有余地去管该做的事。</p>
+<p>第九卷又用过一次同样的办法，大理石是泥土的沉淀，金银是沉积物，紫衣是鱼血染成。相隔几卷又提起紫色，也许正因为这件东西天天在眼前。剥掉外衣要一遍遍地做，衣服第二天照样光鲜。</p>
+<h3 class="marker">改过的祷词</h3>
+<p>第九卷末尾有一段谈祈祷。有人说神若无力，求也没用。奥勒留说神若有力，为什么不求自己免于恐惧、欲望和悔恨。然后他举了几组对照，一边是常人的求法，一边是他建议的求法。先是这样一组。</p>
+<p>一个人祷告说：“我怎样才能与那个女人同床共枕？”你就祷告说：“我如何才能不再有与她同床共枕的欲望？”</p>
+<p>接下去一组是想摆脱某个人，建议改成求自己不再想摆脱他。最后一组最重。</p>
+<p>另一个人：“我怎样才能救回我的孩子？”你：“我怎样才能不害怕失去他？”</p>
+<p>前面两组说的是想得到一个女人、想摆脱一个人，换个求法还容易点头。到了孩子这里，读者多半会愣一下。他没有解释，也没有安慰，只说照这样祈祷，看看结果如何。</p>
+<p>这组对照妙在句子几乎不动。开头都是“我怎样才能”，只把愿望的对象从外面挪到里面。原来要神改变一个女人、一个对头、一场病，现在要神改变祷告的人。读起来像老师改作业，改动很小，意思整个掉了头。</p>
+<p>有人会说众神已经把这些事交给人自己办了，他反问，谁告诉你神不会在人力所及的事上帮忙。所以这番祈祷并非走过场，他是真的在求，只是换了要求的东西。</p>
+<p>这份冷静有来处。第八卷他要自己看到小儿子生病就只认生病，第十一卷抄下爱比克泰德的话，亲吻儿女时要想到明天也许就不在了。有人嫌这话不吉利，回答是自然的进程没什么不吉利。第一卷里他又真切地感谢过子女贤良、身体没有畸形。</p>
+<p>把这几处摆在一起，我读到的是舍不得。正因为舍不得，才要反复练习。改过的祷词没有叫人别爱孩子，它对准的是恐惧，一个被恐惧占满的父亲，照顾不好眼前的病人，也做不好别的事。至于人能不能真做到，书里只给了练法，没有报告结果。</p>
+<p>这几句祷词也显出他对神的态度。他没有要求神改变世界，连孩子的生死都不开口讨，只讨自己这一边的力量。这正是全书那条分界线，外面发生什么交给因由，里面怎样承受归自己。把它写成祈祷，等于承认单靠自己未必做得到。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这套自省功夫很结实，可它安放苦难的办法让我不能全信。</p>
+<h3 class="marker">让人信服的地方</h3>
+<p>最可取的是它把力气用在能用力的地方。别人怎样评价、明天出什么事，多想无益；这件事要不要做、这句话是否属实，现在就能决定。第九条对付怒气的办法也很老到，劝人要私下劝，语气和气，不带讥讽，不做给旁人看。</p>
+<p>他对合群的坚持也让我信服。许多讲内心平静的道理走到最后是独善其身，他却一再把自己推回人群里，忘恩的人、好斗的人照样算作同类。平静在这里是做事的条件，做事才是目的。他要的那种人，心里安稳以后还得回到元老院，回到惹他生气的人中间。</p>
+<p>另一样可贵的是诚实。他不摆出已经开悟的样子，厌烦、疲惫、自责都留在纸上。别的修身书常把作者放在高处，这本书的作者和读者站在同一个位置，都是明知道理、第二天还得重新劝自己的人。</p>
+<h3 class="marker">我存疑的地方</h3>
+<p>第一处是他对整体的信任。发生的一切对整体有益，这个想法能帮人扛过病痛和丧失。可如果照单全收，人祸也会变成药方。他一面说不公是罪过，一面又说伤害只在你的判断里。作恶的人败坏了自己，那受害的人究竟失去了什么，书里答得很薄。</p>
+<p>第二处是目光只朝里。书中提到奴隶、娼妓、俘虏，多是拿来打比方，很少追问他们的处境该不该改变。他手里有改变一些事的权力，写下来的几乎全是怎样调整自己。这本来是私人札记，要求它讲政策有些过分，但读者不宜把它当成处世的全部。</p>
+<p>第三处是消怒的办法里有一股俯视。别人犯错是出于无知，批评你的人可怜得很。这样想确实不生气了，也容易从此听不进那些批评。好在他另有一句可以制衡，若有人证明他错了，他欣然改正。</p>
+<p>还有一点要分清。他劝自己看轻的名声、享受和寿命，是出自一个什么都有过的人。一个缺衣少食的人，未必能把紫袍只当羊毛，他缺的可能正是一件衣服。书里的办法治得了贪恋和怨气，治不了匮乏，照搬时要先看自己缺的是哪一样。</p>
+<p>书外的两件事可以参照。后世公认他的儿子康茂德继位后名声很坏，他在位期间基督徒也受过迫害。正文提到基督徒只有一次，口气是看不上的。知道这些，不必因此丢开书，却能提醒人，善于自省同把天下治好是两回事。</p>
+<h3 class="marker">怎么读</h3>
+<p>不必从头顺着啃。第二、四、五卷最集中，第六卷和第八卷办法最多，第一卷等认识他以后再读会有味道。第七卷中段和第十一卷末尾的摘抄可以快翻。每次读几节就停，一口气读完，重复处会让人发腻。</p>
+<p>这个版本没有另署译者，有些句子绕，遇到不通的地方先看前后两节。适合工作里常被人惹恼、睡前还在翻旧账的人。想找完整论证的人会失望，它给结论多，给理由少。正在经历重大丧失的人，别急着拿书里的话要求自己。</p>
+<p>可以拿来试一次。下回想发火，先照第十一卷问一句，让我难受的是那件事，还是我给它下的判断；再想想自己犯过什么类似的错。问完仍然该说的话，就和气地、单独地说给对方。</p>
+<p class="closing-quote">一个拥有很多的人，夜里给自己定的功课却是起床、少抱怨、别记恨、把手头的事做公正。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本解读依据衷雅琴编《沉思录》电子书（上海译文出版社 Digital Lab）写成，十二卷正文及注释已读完。引号内文字照录该本，引文中的注码已略去。</p><p>2. 皇帝身份、交战对象等在书中或编注中有迹可循；康茂德的名声、在位期间基督徒受迫害属书外常识，书中没有记述，本文也未讨论他本人应负多少责任。</p><p>3. 该本各卷卷首题引多摘自本卷正文。第十一卷关于佩尔狄卡斯的注释称其为亚历山大部将，苏格拉底去世早于亚历山大时代，年代对不上，此为书外史实判断。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《沉思录》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%B2%89%E6%80%9D%E5%BD%95#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>

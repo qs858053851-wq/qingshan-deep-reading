@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>君主论 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%90%9B%E4%B8%BB%E8%AE%BA#catalogue" title="把《君主论》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">君主论</div><p class="cover-sub">一个丢了官职的人，把十几年的见闻写成小册子，告诉掌权者国家怎样到手、怎样保住</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[意]尼科洛·马基雅维里</p><p><strong>译本</strong>潘汉典 译，商务印书馆（汉译世界学术名著丛书），1985年第1版，2011年北京第14次印刷</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">这本书讲了什么</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">作者想告诉我们什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">最精彩的几处</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">我的看法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">全书二十六章，追问一个很实际的问题，一个人怎样拿到一个国家，又怎样不把它丢掉。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　马基雅维里先分清国家有几种、怎样到手，再讲征服来的地方怎样守，军队该靠谁，君主该怎样待人，最后回到破碎的意大利，呼吁梅迪奇家族组建自己的军队，把它从外国人手里解救出来。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合想弄清权力实际怎样运作的读者。第一次读可以从第十五章到第十九章进入，再回头读第六、第七章，最后读第二十五、二十六章。</p></div>
+<table class="cast"><tr><th>词语和人物</th><th>白话解释</th></tr><tr><td>君主国</td><td>由一个人掌权的国家，与共和国相对</td></tr><tr><td>能力与幸运</td><td>一个指人自己的本领和胆识，一个指时运和自己管不了的变化</td></tr><tr><td>切萨雷·博尔贾</td><td>教皇亚历山大六世的儿子，通称瓦伦蒂诺公爵，书里的新君主样板</td></tr><tr><td>路易十二</td><td>进入意大利又丢掉米兰的法国国王</td></tr><tr><td>教皇朱利奥二世</td><td>亚历山大之后强硬好战的教皇</td></tr></table>
+<h3 class="marker">一份献给掌权者的礼物</h3>
+<p>开头是一封献书信，收信人是洛伦佐·梅迪奇。别人向君主献骏马、武器和宝玉，作者说自己最贵重的东西是对伟大人物事迹的知识，来自长期经历现代大事和不断钻研古代历史。他不用华丽辞藻，只想靠内容新、题目重要让人看下去。</p>
+<p>身居卑位的人指点君主，看上去僭越。他打了个比方，画风景的人要看清高山得站在平原，要看清平原得登上山顶，所以“深深地认识人民的性质的人应该是君主，而深深地认识君主的性质的人应属于人民。”信的末尾，他还请收信人看看自己正在无辜地受着命运的折磨。</p>
+<p>译者序交代了这份委屈的来历。马基雅维里在佛罗伦萨共和国做了十四年外交和军政事务，1512年梅迪奇家族回来掌权，他被罢官，次年又被捕受刑。书是出狱后在乡下写的。</p>
+<p>正文第一章只用一小段就搭好了架子。国家分共和国和君主国；君主国有世袭的，有新的；新的又分全新的和并入旧国的；到手靠别人的武力或自己的武力，靠幸运或能力。共和国他说在别处谈过，这里只谈君主国。</p>
+<p>第二章讲世袭国，话很短。百姓早已习惯这一家人，君主只要不触犯祖宗的制度，遇事随机应变，通常就守得住。难题几乎都在新的地方。</p>
+<h3 class="marker">打下来的地方怎么守</h3>
+<p>新占的地方难治，起因在人心。人们盼着日子变好，愿意换主人，于是拿起武器反对旧君；换了之后发现更糟，因为新君主带着军队进来，免不了得罪人。法国国王路易十二很快拿下米兰，又很快丢掉，原先给他开城门的人转过头来反对他。</p>
+<p>如果征服来的地方和本国语言习惯相同，灭掉旧君的血统，不改法律和赋税就够了。语言制度都不同，麻烦就大。作者给的办法是君主亲自去住，像土耳其人在希腊那样；或者派少量殖民，这比驻军省钱，得罪的人也少。</p>
+<p>在外交上，要做弱小邻邦的保护者，压住强者，别让另一个强国插进来。罗马人就这样经营希腊，麻烦还没长大就动手。作者借医生的话打比方，<span class="anchor">消耗热病</span>初起时好治难认，拖到人人都看得出来，就好认难治了。</p>
+<p>路易十二正好处处反着做。他灭掉弱小的国家，壮大教廷，把西班牙引进意大利，既不驻节也不殖民，后来还削弱了威尼斯。马基雅维里记下自己同法国一位枢机主教的对话，对方说意大利人不懂战争，他回敬说法国人不懂政治。</p>
+<p>有人替他辩解，说他把土地让给教皇和西班牙是为了避免战争。作者回答，战争躲不过去，只会拖到对自己不利的时候。他由此总结出一条很少出错的规律，“谁是促使他人强大的原因，谁就自取灭亡。”帮别人变强用的是心计或武力，而变强的那一方对这两样都会猜疑。</p>
+<p>第四章回答一个历史问题，亚历山大大帝死得早，他征服的波斯帝国为什么没有叛离继业者。答案在被征服国的结构。像土耳其那样由一人统治、其余都是臣仆的国家，难打易守；像法国那样贵族各有根基的国家，容易找到内应打进去，进去之后却很难坐稳。</p>
+<p>第五章处理最棘手的一类，原本自由自治的城市。办法有三种，毁掉它，亲自去住，或者让它照旧法生活、纳贡，扶一个友好的少数人政府。作者偏向前两种，因为自由的名义过多少年都不会被忘掉，皮萨受佛罗伦萨管了上百年，一有机会还是想起它。</p>
+<h3 class="marker">靠自己起家和靠别人起家</h3>
+<p>第六章讲靠自己的能力当上君主的人。聪明人应当追随伟大人物走过的路，像射手那样把目标定高一点，即使够不着，也能沾几分气派。他举摩西、居鲁士、罗慕洛、提修斯为例，时势给了他们机会，他们有本事认出机会，两样缺一不可。</p>
+<p>难处在开头。建立新制度最危险，旧制度的受益者全成了敌人，可能受益的人却半信半疑。能不能成，要看创业者靠恳求还是有力量强制。作者的结论很干脆，<span class="anchor">“所有武装的先知都获得胜利，而非武装的先知都失败了。”</span>佛罗伦萨的修道士萨沃纳罗拉就是眼前的例子，群众不再相信他时，他和他的新制度一起毁灭。</p>
+<p>第七章换到相反的一头。靠金钱、恩赐或运气上台的人，上去时像在飞，落地后困难全来了，就像长得太快的草木，根扎不深。这一章的主角切萨雷·博尔贾靠父亲的权势起家，却拼命想把借来的东西变成自己的。</p>
+<p>他先靠法国军队和雇佣军打下罗马尼亚，随后发现两边都靠不住。他用官职和赏赐拉走对手家族的党羽，又以礼物和好话稳住雇佣军首领奥尔西尼，把他们诱到西尼加利亚一网打尽。他还整顿了盗贼横行的罗马尼亚，让百姓尝到安稳的甜头。</p>
+<p>让他看清处境的是两件事。进攻波洛尼亚时，奥尔西尼家的军队态度冷淡；拿下乌尔比诺后转攻托斯卡纳，又被法国国王叫停。他由此明白，手里的兵和背后的靠山都可能反过来对付自己，从此决心不再依靠别人的武力和运气。</p>
+<p>父亲在世时，他已在为父亲死后打算，消灭旧统治者家族，拉拢罗马贵族，控制枢机主教团，扩大地盘。偏偏父亲去世时他自己也病得快死。他对作者说，什么都想到了，就是没料到这一点。作者认为他无可责难，唯一的大错是同意朱利奥二世当选教皇，忘了新的恩惠抹不掉旧怨。</p>
+<h3 class="marker">另外两条上台的路</h3>
+<p>第八章谈靠邪恶手段夺权。陶工之子阿加托克雷一路升到锡拉库萨的地方执政官，召集元老院和人民议事，信号一响就屠杀元老和富人。现代的例子是奥利韦罗托，他在宴会后杀掉抚养他长大的舅父，一年后他自己中了博尔贾的圈套被绞死。</p>
+<p>马基雅维里承认阿加托克雷胆识过人，却划了一条线，“屠杀市民，出卖朋友，缺乏信用，毫无恻隐之心，没有宗教信仰，是不能够称作有能力的。”这样能赢得统治权，赢不到光荣。至于有的暴君为什么坐得稳，他归因于残暴用得“妥善”还是“恶劣”，为自保一次做完、以后停手的算前者，越来越多的算后者。</p>
+<p>第九章讲由同胞扶上台的市民君主。城里总有两股力量，贵族想压迫人，人民只求不受压迫，所以人民的目的更正当。靠贵族上台的，周围都是自认和他平起平坐的人；靠人民上台的则超然独立。即使靠贵族起家，也应当马上去争取人民。</p>
+<p>市民君主最危险的时刻，是想从平民政制转向专制的时候。如果靠官员发号施令，危难一来官员可能反对他或拒不服从，百姓也听惯了官员的话。太平时节人人说愿为他去死，等国家真要用人时却找不到几个，所以君主要让百姓任何时候都离不开他和国家。</p>
+<p>第十章问怎样衡量一国的实力。能拉出军队野战的可以自立，不能的就修好城墙、储足粮食，同时别让百姓恨自己。德国的城市备足一年的粮食和燃料，连皇帝也不怕。</p>
+<p>有人会担心，城外的田产被烧，百姓熬不住围城。作者的看法相反。军队很难无所事事地围上一整年，敌人刚到时士气正旺，房屋被烧反而让百姓觉得君主欠了自己，彼此绑得更紧，因为施恩和受恩一样使人产生义务感。</p>
+<p>第十一章轮到教会国家。它靠古老的宗教制度支撑，君主怎样行事都能掌权，“他们拥有臣民而不加以治理”。作者说议论上帝维护的国家是冒失，随即还是讲清了它的世俗权力怎样靠亚历山大的金钱武力和朱利奥的进取壮大起来。</p>
+<h3 class="marker">军队必须是自己的</h3>
+<p>第十二到十四章是全书很重的一块。作者认为国家的基础是良好的法律和良好的军队，而他只打算谈后者。雇佣军不团结、有野心、无纪律，除了一点军饷，没有理由为雇主送命。能干的将领要夺你的权，无能的将领让你打败仗。</p>
+<p>他说意大利的崩溃就出在这里。法国国王查理八世南下，<span class="anchor">拿着粉笔</span>就占了意大利，据译者注，这是说法军只消画个标记就能扎营，用不着打仗。雇佣军首领重骑兵轻步兵，两万人里步兵不到两千，打仗时彼此不下杀手，俘虏不要赎金就放。</p>
+<p>历史上的教训一个接一个。迦太基差点被自己的雇佣军压倒；底比斯请马其顿的菲利普带兵，胜利后丢了自由；米兰人雇斯福尔扎打威尼斯，他打赢后转身同威尼斯联手对付雇主。威尼斯人自己作战时稳当光荣，改用雇佣将领后，一天就丢光了八百年辛苦挣来的东西。</p>
+<p>外国援军更危险。它团结、听命于别人，打败了你完蛋，打赢了你成了它的俘虏。博尔贾先用法军，再用雇佣军，最后用自己的兵，名声一步步变大。书里还借用圣经故事，大卫不穿扫罗王的铠甲上阵，因为别人的铠甲不是掉下来，就是把人压住、捆紧。</p>
+<p>法国提供了半途而废的例子。查理七世赶走英国人后建起自己的步兵和骑兵，他的儿子路易十一却废掉步兵，去招瑞士人。法国兵从此觉得离开瑞士兵就打不赢。作者认为这种混合军比纯粹的雇佣军或援军好，比起全由本国人组成的军队仍差得远。</p>
+<p>所以君主的本业是军事。和平时期更要练兵、打猎、熟悉山川地形，读历史上名将怎样胜败。阿凯亚人的首领菲利波门同朋友走在乡间，也不停地问，敌人若在那座山上，我们该怎么进退。</p>
+<h3 class="marker">君主该做什么样的人</h3>
+<p>第十五章是一处转弯。以往许多人描画从未存在过的理想国，他要写“事物在实际上的真实情况”。人实际怎样生活和应当怎样生活相距太远，一个处处要行善的人，处在许多不善良的人中间定会毁灭。君主因此必须学会怎样做不好的事，并看情况决定用不用。</p>
+<p>慷慨和吝啬是第一对。要保住慷慨的名声就得不断挥霍，钱花光了只好加税，受惠的是少数，记恨的是多数。节省的君主能打仗而不加重负担，日久反倒显得大方。花别人的钱则尽可阔绰，比如带兵在外靠掳掠的时候。</p>
+<p>有人拿恺撒反驳，说他正是靠慷慨登上大位。作者的回答是分清两种处境，正在争夺权位时，慷慨的名声很必要；已经在位，它就有害。恺撒如果掌权后仍不节省开支，帝国也会毁在他手里。</p>
+<p>残酷和仁慈是第二对。博尔贾被认为残酷，却给罗马尼亚带来秩序；佛罗伦萨怕担恶名，听任皮斯托亚在党争中毁掉。爱戴和畏惧最好兼得，做不到时，被畏惧安全得多，因为爱靠恩义维系，利益一来就断。但绝不能招恨，尤其别碰百姓的财产和妻女。</p>
+<p>在军队里情形更分明。迦太基统帅汉尼拔带着许多民族混编的大军在异国作战，从未内讧，靠的是残酷无情加上过人的能力。罗马名将西奇比奥过于仁慈，军队在西班牙背叛了他。君主爱不爱得到手，取决于别人；让人畏惧，取决于自己。</p>
+<p>第十八章谈守信。当守信对自己不利、当初许诺的理由已经消失时，君主不应守信。他要学狐狸认陷阱，学狮子吓豺狼，还要善于伪装，显得仁慈、守信、人道、正直、虔敬，需要时又能立刻反过来做。</p>
+<h3 class="marker">别让人恨你，也别让人看不起你</h3>
+<p>第十九章最长。夺人财产妻女招恨，反复无常、轻浮软弱招轻视。只要百姓不恨君主，阴谋就很难得手，因为谋反者指望弑君能讨好人民。波洛尼亚的本蒂沃利家族首领被杀后，人民起来杀光了凶手一族。</p>
+<p>法国设有“议会”这个裁判机关，替国王约束贵族、维护平民，国王不必亲自得罪人。作者由此得出一条经验，要担责招怨的事交给别人办，施恩的事自己掌管。</p>
+<p>随后是一长串罗马皇帝。他们比今天的君主多一重难处，军队要残暴和钱财，人民要安宁。温和正直的佩尔蒂纳切和亚历山大死于军人之手，可见善行也能招恨。塞韦罗手段狠却坐得稳，他欺骗并除掉对手，<span class="anchor">既是一头最凶猛的狮子又是一只极狡猾的狐狸</span>。</p>
+<p>另一些皇帝又死在相反的方向上。卡拉卡拉勇武能吃苦，却杀人无数，还天天威胁一个被他害死了兄弟的禁卫队长，终于死在这人手里。科姆莫多纵容士兵鱼肉百姓，自己下竞技场同人格斗，让军人也瞧不起。作者的归纳是，他们亡于仇恨或轻蔑。</p>
+<p>第二十章讨论几种流行手段。新君主应当武装自己的属民，让他们成为自己人；挑动城市内斗，在战时会让城市立刻丢掉；堡垒有时有用有时有害，“最好不过的堡垒就是不要被人民憎恨”。</p>
+<p>第二十一章讲怎样赢得声望。西班牙国王费尔迪南多一件大事接着一件大事，让臣民始终惊叹，其中也有借宗教名义驱逐和掠夺马拉尼人这样悲惨的事。两个邻国开战时，不要骑墙，公开站到一边。平时还要奖励有才能的人，让百姓敢置产业、开行业。</p>
+<p>他反对中立，理由很具体。两强相争，你若旁观，赢家会把你当战利品，输家也不肯收留一个当初不肯帮忙的人。站了队，赢了对方欠你情分，输了还有一个日后可能东山再起的同伴。不过，不到万不得已，别同比自己强的国家联手去打别人。</p>
+<p>第二十二、二十三章看君主身边的人。看一个君主是否明智，先看他的大臣。大臣若想自己多于想君主，就不能信。为了躲开谄媚者，君主应挑几位有见识的人，只许他们在被问到时直言，问要问得勤，决定自己拿。君主本人不明智，再多忠告也没用。</p>
+<h3 class="marker">意大利和命运</h3>
+<p>第二十四章回到眼前。那不勒斯国王、米兰公爵这些人丢掉国家，军队都有毛病，有的还被人民敌视或防不住贵族。他们天气好时不想暴风雨，出了事只想逃，指望百姓日后请他们回来。作者说，他们该骂自己无能，别怪命运。</p>
+<p>第二十五章正面谈命运。很多人认为世事由命运和上帝支配，人做什么都没用。他承认自己有时也倾向于此，但仍认为命运只主宰一半左右，另一半归人。成败还取决于做法合不合时代，谨慎的人和猛进的人都可能赢，也都可能输。</p>
+<p>最后一章语气忽然高起来。意大利比受奴役的以色列人还惨，没有首领，没有秩序，遭到劫掠和分裂，正是出一位新君主的时候。他请梅迪奇家族举起旗帜，第一件事是组建自己的军队，再用新的编制和战术对付瑞士与西班牙的步兵。全书以诗人佩脱拉克的几行诗收束。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">一本讲手段的小书，底下压着一个更难的问题，在人实际是这个样子的世界里，靠什么能把一个国家立住。</p>
+<h3 class="marker">从实际的人出发</h3>
+<p>马基雅维里在第十五章亮明立场。写理想君主的书已经很多，他要写用得上的东西，所以从人实际怎样做事讲起。这个起点决定了后面所有的结论。一条建议好不好，要看君主照着做之后，国家是保住了还是丢掉了。</p>
+<p>他对人性的估计很低，说人们忘恩负义、容易变心、逃避危难、追逐利益。危险还远时，人人愿意献出财产和性命，危险到了跟前就背弃你。守信那一章也从这里推出，人们对你并不守信，你也无需对他们守信。</p>
+<p>于是品德被放到后果里去称量。慷慨听着好，做下去要加税；仁慈听着好，放任混乱会让整个城市遭殃，而处决几个人只伤到个别人。作者的意思是，名声好的做法和结果好的做法常常分开，君主得有胆量选后者。</p>
+<p>第十五章列出一长串成对的品质，慷慨与吝啬，仁慈与残忍，守信与食言，虔诚与无信仰。人人都同意，好的那一半值得褒扬。马基雅维里只问哪些恶行会让君主亡国，必须避开；哪些不会，能改就改，改不了也由它去。标准换了，清单的意思跟着全变了。</p>
+<p>这里要分清他说了什么。他没有说善良不好。他认为那些品质若能具备当然值得赞扬，只是人的处境不允许全部做到。可能的话，君主还是不要背离善良之道，迫不得已时才走另一条。难处在于，什么叫迫不得已，由君主自己判断。</p>
+<p>第十五章那句话常被读成对道德的嘲弄。回到原文，他反对的是一种特定的糊涂，拿应当怎样当作实际怎样，然后照着它去治国。那样的君主保不住自己，他治下的人也跟着遭殃。博尔贾与佛罗伦萨的对照就是这个意思，爱惜名声的一方反而让一座城毁掉了。</p>
+<h3 class="marker">只有自己的东西靠得住</h3>
+<p>同一个念头在书里反复出现，借来的力量会在最要紧的时候离开你。第六章说最少依靠幸运的人地位最稳。第七章的博尔贾靠父亲和法国起家，此后做的每件事都在摆脱父亲和法国。</p>
+<p>到了军队几章，这个念头变成最硬的规定。雇佣军为钱打仗，援军听别人的命令，只有由臣民和市民组成的军队算是自己的。作者甚至说，英明的君主宁可用自己的军队打败，也不愿靠别人的武力取胜，因为那样的胜利算不得胜利。</p>
+<p>人心也是一种自己的力量。靠人民上台比靠贵族稳，城墙后面的百姓若不恨君主，敌人就难下口，堡垒抵不过民怨。读下来会发现，书里那些狠辣的建议旁边，总跟着一条限制，别去碰多数人的财产和体面。</p>
+<p>第三章的殖民办法、第九章的市民君主、第二十章的武装属民，说的是同一件事。让足够多的人觉得自己的安稳和这位君主绑在一起，国家就有了根。反过来，官员、贵族、雇佣兵都有自己的盘算，君主只靠他们，等于把根长在别人地里。</p>
+<p>判断力同样借不来。大臣可以出主意，可君主自己不明白，就分不清谁说得对。身边只有一个高人替他拿主意，那人迟早夺走他的国家；顾问一多，各怀私利，他又统一不起来。忠告再好，也要靠听的人明智。</p>
+<p>预见也是自己的本事。第三章用医生看热病打比方，第十四章要君主和平时想着打仗，第二十四章责备那些晴天不想风雨的人。三处隔得很远，讲的都是一件事，等祸患人人看得见才动手，选择已经不多了。</p>
+<h3 class="marker">能力与命运的拉锯</h3>
+<p>这条线从第一章就埋下了，到第二十五章才正面摊开。开头只说取得国家靠幸运或能力。第六章加深一层，摩西他们也需要机会，没有机会本事会浪费，没有本事机会会白过。</p>
+<p>第七章把它推到极端。博尔贾几乎做对了一切，还是被父亲的死和自己的病撞倒。作者先替他辩护，说过错在运气极端恶劣，章末又指出他在选教皇时自己看错了人。命运打击他是真的，他留下了可被打击的缺口也是真的。</p>
+<p>第八章从另一面划界。阿加托克雷几乎不靠运气，一级一级爬上去，本事和胆量都大得惊人，可作者不肯把屠杀和背信叫作能力。书里的能力因此还连着光荣。同一章又承认这个人靠残暴坐稳了位子，可见赢得权力和赢得值得称道的名声，在他那里是两件事。</p>
+<p>第二十四章对意大利的君主们则毫不留情，丢了国家别怪命运。第二十五章随后把两头放在一起。命运像洪水，挡不住它来，却可以在天晴时修堤。意大利被冲得七零八落，是因为它像一片没有渠也没有堤的平原。</p>
+<p>可他接着又往下挖了一层。一个人凭谨慎走通了路，时代一变需要猛进，他做不到，因为天性难改，过去的成功也让他舍不得换路。朱利奥二世以迅猛成事，作者认为只是他死得早，没碰上该小心的年月。人能修堤，却很难改掉自己，这是书里比较沉的一处。</p>
+<h3 class="marker">最后一章改变了前面的分量</h3>
+<p>如果只读到第二十五章，这像一本教人保位子的手册。第二十六章给出了另一个目的，把意大利从外国人的劫掠和勒索中解救出来。新军队、新法律、新制度，都落在这件事上。前面讲过的摩西、居鲁士、提修斯又被请回来，意大利的绝境就是新的机会。</p>
+<p>这是一种读法。一个相信自己被命运亏待、又盼着重新做事的人，写献给当权者的书，其中有求用的心思，译者序引的那几封信说得更直白。可末章的恳切超出了求职的需要。他写人们会怎样含着热泪迎接救星，问什么门会对他关闭，口气和前面冷静的分析很不一样。</p>
+<p>这样看，全书对雇佣军的怒气也有了来处。他举的失败大多发生在意大利，离他很近。军队靠不住，君主庸碌，外国人长驱直入，这三件事在书里是一件事。讨论怎样保住一个君主国，背后是在问这片土地怎样才能不再任人进出。</p>
+<p>常见的误解是把全书压成一句为达目的不择手段。书里最接近的话在第十八章，说君主若能征服并保住国家，手段总会被人认为光荣，紧接着解释原因是群氓只看外表和结果。那是在描述人们怎样评判，并且前提是君主要保住国家。</p>
+<p>书中对手段也有分别。为抢权屠杀市民，不算能力；残暴一再升级，人保不住自己；无端夺人财产妻女，会招来致命的憎恨。他容许的恶有一个指向，就是让国家站得住。这个界限划得够不够，是另一回事，读者尽可以追问。</p>
+<p>第二十六章引了一句话，译者注指出它出自古罗马史家李维，大意是对必须作战的人，战争就是正义的。到这里，正义、上帝、祖国这些字眼一起出现，和前面谈背信时的冷静放在一起读，能看出作者心里有一把尺子，只是这把尺子量的是一个国家的存亡，很少量个人的清白。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处最见笔力的地方，一处是广场上的尸体，一处是两种野兽，一处是一条发洪水的河。</p>
+<h3 class="marker">广场上的雷米罗</h3>
+<p>博尔贾占领罗马尼亚后，见当地盗贼和纷争横行，派冷酷能干的雷米罗·德·奥尔科全权整治，很快见效。随后公爵担心严刑招恨，先设了人民法庭，再腾出手来对付这位功臣。</p>
+<p>书里这样写结局，“在一个早晨使雷米罗被斫为两段，曝尸在切塞纳的广场上，在他身旁放着一块木头和一把血淋淋的刀子。这种凶残的景象使得人民既感到痛快淋漓，同时又惊讶恐惧。”</p>
+<p>几句话里没有审判经过，没有辩白，只有时间、地点、两件东西和围观者的心情。早晨的广场是给全城人看的。百姓恨过雷米罗，所以痛快；下令的人能这样处置自己的亲信，所以害怕。一具尸体同时办成了两件事。</p>
+<p>句子的安排也冷静。先交代怎样死、死在哪里，接着是木块和刀子，像在清点现场，最后才写人心。痛快和恐惧本是两种相反的感受，被“同时”系在一处。公爵要的恰好是这个组合，百姓既觉得冤气出了，又不敢忘记是谁有能力这样做。</p>
+<p>更要紧的是账记在谁头上。作者直说公爵想表明，过去的残忍并非由他发动，而是大臣天性刻薄。命令和权力都是公爵给的，恨意却随着雷米罗一起被砍掉了。第十九章那条经验，招怨的事交给别人，在这里已经先演了一遍，而且多了血腥的一步。</p>
+<p>手法上还有一点值得看。作者把这件事安排在公爵赢得百姓好感之后讲，先铺地方怎样混乱，再写治安怎样恢复，最后才是广场。读者走到那里时，已经认同这位公爵给百姓带来了好日子，抵触自然少了一截。叙述的次序本身就在替结论说话。</p>
+<p>马基雅维里没有一个字的谴责，还说这件事值得效法。读者的不适正来自这种平静。它把全书的问题摆到最尖处，秩序是真的，百姓的安稳是真的，被当作工具用完就杀的那个人也是真的。</p>
+<p>对照第八章，事情没有那么干脆。作者不肯把阿加托克雷的屠杀称作能力，说这种手段赢不到光荣，可在同一章里又拿这个人当残暴用得妥善的例子，因为他下手之后坐稳了。道德上的评价和成败上的评价在这里分开走。雷米罗之死只得到后一种评价，这正是全书最值得争论的地方。</p>
+<h3 class="marker">半人半马的老师</h3>
+<p>第十八章开头先承认守信多么值得赞美，马上接一句当代经验，建大功业的君主恰恰不重守信。然后他请出古代传说，阿基里斯等人被交给半人半马的基罗尼抚养。这个故事在他手里读出了新意思，君主的老师一半是野兽，所以两种本性都得会用。</p>
+<p>“君主既然必须懂得善于运用野兽的方法，他就应当同时效法狐狸与狮子。由于狮子不能够防止自己落入陷阱，而狐狸则不能够抵御豺狼。因此，君主必须是一头狐狸以便认识陷阱，同时又必须是一头狮子，以便使豺狼惊骇。”</p>
+<p>这几句的推进很快。先给结论，要学两种野兽；再给理由，各有一样做不到的事；最后合成一个人，必须既是狐狸又是狮子。第十九章里的塞韦罗就是照这个样子写的，对手一个被他强攻，一个被他用书信和尊号哄住，之后再除掉。</p>
+<p>妙处在于分工讲得像常识。狮子有力却会踩坑，狐狸识坑却打不过狼，缺哪一个都活不成。读者跟着点头时，已经接受了君主身上可以有兽性。他接着才说，这种兽性要会掩饰，要做伟大的伪装者。</p>
+<p>注意他举的不是光彩的英雄气概。狮子在这里的任务只是吓走豺狼，狐狸的任务只是认出陷阱，两者先是防身的本领。把诡诈说成自卫，接受起来就容易得多。下文再往前一步，人们是恶劣的，对你并不守信，你也无需对他们守信，自卫便成了先下手的理由。</p>
+<p>随后的理由落在观看上。“每一个人都看到你的外表是怎样的，但很少人摸透你是怎样一个人”，少数看透的人又不敢对抗多数。所以具备美德未必有利，显得具备却有利。亚历山大六世一辈子发誓、一辈子食言，照样总有人上当。</p>
+<p>这一段写的是名声怎样制造出来。它把政治里最不好说的一层说破了。说破本身带来一个有趣的后果，读过这一章的人，对任何满口和平与信义的君主都会多看一眼。作者就在章末提到当代一位不便点名的君主，正是如此。</p>
+<p>他还提醒君主，嘴上绝不能漏出半句不合五种美德的话，尤其要显得虔敬。人们靠眼睛判断的时候多，靠手触摸的时候少，看得见的人成千上万，摸得着的没有几个。政治被写成一种隔着距离的观看，距离正是伪装得以成立的条件。</p>
+<h3 class="marker">会发洪水的河</h3>
+<p>全书谈命运时，忽然有了画面。“我把命运比作我们那些毁灭性的河流之一，当它怒吼的时候，淹没原野，拔树毁屋，把土地搬家”。洪水面前人人奔逃，毫无办法。读到这里，像是在替宿命论说话。</p>
+<p>下一句就转了过来。天气好的时候，人们可以<span class="anchor">修筑堤坝与水渠</span>，让将来的水顺河道宣泄。他没有许诺人能让河不涨，只说能决定水往哪里去。人的力量被放在灾难之前，靠的是提早动手。这和第三章那位医生是同一种眼光。</p>
+<p>河的比喻好在两头都照顾到了。它承认有些力量大得挡不住，宿命论者看到的洪水是真的；它又指出灾难的大小取决于事前做过什么。作者没有用道理去驳那些灰心的人，只是把时间往前挪到晴天，让读者看见还有一段可以干活的日子。</p>
+<p>比喻随即落到地图上，意大利是一片没有渠也没有堤的平原，德国、西班牙、法国则有所防护。抽象的命运变成了国防问题。外国军队一次次涌进来，在他看来是没人筑堤的结果。</p>
+<p>这一章的写法也跟着主题起伏。开头是泛泛的议论，接着用河水把抽象的话变得看得见，再用谨慎与急躁两种人细细分辨，最后冲出一个激烈的比喻。作者一面承认人有限度，一面不肯让读者就此坐下。越往后语速越快，已经像在为末章的呼吁起势。</p>
+<p>章末换了一个粗暴得多的比喻，把命运说成女子，要打她、冲击她，她偏爱大胆的年轻人。今天读来刺眼，照字面就是在赞美对女子施暴。它在论证上要说的是，时局动荡时宁可冒进。前一个比喻教人准备，后一个催人出手，两个合起来，正好通向末章的号召。</p>
+<p>这中间还夹着朱利奥二世的例子。他不等各方谈妥就亲自出征波洛尼亚，把西班牙和威尼斯弄得举棋不定，把法国国王拖到自己这边。换一个稳妥的教皇，等一切安排好再离开罗马，就永远办不成。作者紧接着补一句，时势若要求小心，这套脾气会毁了他。冒进的赞歌里留着保留。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">我认为它最有价值的是逼人看清后果，最该警惕的是把成败当成了几乎唯一的尺子。</p>
+<h3 class="marker">说服我的地方</h3>
+<p>军队几章的道理站得稳。为钱打仗的人不肯为你死，借来的强兵可能反客为主，这些判断有一连串事例撑着，也能看出作者办过军务、见过雇佣军怎样误事。推到今天，凡是把命脉交给别人的安排，都值得照这两问过一遍。</p>
+<p>关于人民的几处也有力量。他没有替百姓抒情，只是冷静地算出，多数人不恨你，国家才稳。这个算法得出的结论，反倒比许多道德说教更能约束掌权者。</p>
+<p>他对拖延的警告同样清醒。祸患早看出来好办，人人看得见时已经晚了；为躲一场战争而放任乱局，只是让对手占便宜。</p>
+<p>还有一点常被忽略，他劝君主听真话。只许人在被问到时开口，这个限制今天看很窄，可他同时要求君主问得勤、听得耐心，发现有人不说实话要发怒。一个掌权者身边若只剩顺耳的话，这几页是很直接的提醒。</p>
+<h3 class="marker">让我存疑的地方</h3>
+<p>博尔贾的例子撑不起那么高的评价。作者说他无可非难，可一个需要父亲健在、自己无病、教皇选对人才能成功的事业，根基恐怕没有书里说的那么牢。译者注还提到，一些现代意大利史学者认为，他的失败大半出于他的行为引起的仇恨和恐惧。</p>
+<p>残暴一下干完的主张，把事情想得太整齐。作恶的人怎么保证只此一次？受害者的亲属会不会忘？作者自己在别处说过，新的恩惠抹不掉旧日的损害。这两处放在一起，很难让人放心。</p>
+<p>书中几乎看不到被统治者除了恨与不恨之外的声音。自由城市的居民念念不忘旧秩序，他看得清清楚楚，给出的办法之首却是毁灭。他在别的著作里推崇共和制，这是译者序提供的背景，单读这一本不容易感觉到。</p>
+<p>成败在书里分量也太重。君主征服并守住国家，手段就会被认为光荣，这话描述世态很准，拿来当标准就危险了，因为失败者的善意和胜利者的暴行会被同一把尺子重新打分。作者在阿加托克雷那里划过界线，可这条线画得细，照做的人很容易迈过去。</p>
+<p>论证也有粗的地方。有好军队就一定有好法律，说得太满。堡垒一章两边都称赞，实际答案仍是看情况。用历史事例时，他常挑合用的讲，胜败的其他原因往往一笔带过。</p>
+<h3 class="marker">怎么读</h3>
+<p>最值得细读的是第三、六、七、十五至十九、二十五、二十六章。第四、五章短而清楚，第十、十一章可以快读，第十九章的罗马皇帝名单若记不住，抓住军队和人民两头难讨好这一点就行。不熟意大利史的读者，遇到一串人名不必逐个查。</p>
+<p>读这个潘汉典译本，要留意“能力”和“幸运”两个词。译者注说明，能力通常指身心两方面的力量和才智，很少专指美德，幸运也可译作命运。把能力读成品德，会误解许多章节。脚注由译者汇集各国资料写成，帮助很大。</p>
+<p>它适合管过人、办过事、对漂亮话有疑心的人，也适合想知道现代政治思考从哪里起步的读者。想找一套做人准则的人会失望，想找阴谋大全的人也会失望，书里大部分篇幅在讲军队、地形、制度和对时势的判断。</p>
+<p>这本书今天仍能回答，一个好听的政策会让谁付账，一份借来的力量什么时候会反噬。它回答不了的是，保住国家之后，这个国家该为什么而存在。末章给了一个解放意大利的答案，至于解放之后怎样限制那位君主，书里没有往下说。</p>
+<p class="closing-quote">天晴时修堤这件事，比书里任何一条权术都耐用。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本解读依据潘汉典译《君主论》（商务印书馆汉译世界学术名著丛书）电子文本，献书信、二十六章正文、译者序、脚注和译后记均已读过，书目部分只作浏览。引号内文字照录该译本。</p><p>2. 马基雅维里的生平经历和共和主张取自译者潘汉典的序文，个别史实说明取自译者脚注。对今天的引申和评价是解读者的看法。</p><p>3. 电子文本夹有网站广告文字，少数脚注的年份和人名疑有录入错误，本文未采用。第二十六章谈新编制处正文作“新型的骑兵”，从上下文看似应指步兵，本文只说新的编制。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《君主论》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%90%9B%E4%B8%BB%E8%AE%BA#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>

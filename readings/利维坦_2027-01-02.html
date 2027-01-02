@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>利维坦 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%88%A9%E7%BB%B4%E5%9D%A6#catalogue" title="把《利维坦》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">利维坦</div><p class="cover-sub">一群互相提防的人，怎样才能活在一起</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[英]托马斯·霍布斯</p><p><strong>译本</strong>商务印书馆汉译世界学术名著丛书本，所用电子文本未注明全书译者（引言末署“付邦译”）</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">人性、国家、教会和黑暗王国，按原书四部分讲下来</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">为什么一个国家里不能有两个说了算的人</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">上锁的箱子、嘴唇上的锁链、一个在异教庙里弯腰的人</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">哪些地方推得稳，哪些地方让人不敢点头</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">霍布斯问的是一件很实在的事，人和人互相害怕，各有各的是非，怎样才能不打起来。他的回答是大家一起造出一个拥有最高权力的“人”，把刀剑和最后的决定权都交给它。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　人天生差得不多，想要的东西又常常撞在一起。没有一个让大家都怕的权力，每个人就得靠自己防着所有人。出路是人人互相约定，把权力交给一个人或一个会议。它保护大家，大家服从它。教会也得归它管。</p></div>
+<div class="primer"><p><strong>读法</strong>　前两部分讲人和国家，推得紧，值得慢读，后两部分大量解经和批罗马教会，盯住谁有权说上帝要人做什么这个问题就不会迷路。</p></div>
+<table class="cast"><tr><th>概念</th><th>书里的意思</th></tr><tr><td>战争状态</td><td>没有共同权力时，人人随时准备动手，不一定天天在打</td></tr><tr><td>自然权利</td><td>为了保住性命，觉得该做什么就做什么的自由</td></tr><tr><td>自然律</td><td>理性想出来的保命规矩，头一条是有希望就求和平</td></tr><tr><td>信约</td><td>一方或双方答应以后才兑现的约定</td></tr><tr><td>代表</td><td>一个人或一个会议替众人出面，众人认它做的事算自己的</td></tr><tr><td>主权者</td><td>承担这个代表身份、握有最高权力的人或会议</td></tr></table>
+<h3 class="marker">先把人拆开看</h3>
+<p>霍布斯一开篇就打了个比方。钟表靠发条和游丝自己走，人能造出这样的东西，也就能造出一个更大的人，这就是国家。主权是它<span class="anchor">人造的灵魂</span>，官员是关节，赏罚是神经，和睦是健康，内战是死亡。造它的材料是人，造它的工匠也是人。</p>
+<p>所以他先讲人。他请读者认识你自己，看看自己在盘算、盼望、害怕的时候是怎么回事，就能推知别人。一切念头都从感觉来，外面的东西推动感官，留下的余波就是想象和记忆。梦见死人，醒来以为见了鬼，也是这个道理。</p>
+<p>人比野兽多出来的本事主要靠语言。他说得很重：“没有语言，人类之中就不会有国家、社会、契约或和平存在”。语言用坏了也害人。把词义弄清楚，再一步步加减推理，才有学问。照着没有意义的词往下推，就像小鸟踩上粘鸟胶，越挣扎粘得越牢。</p>
+<p>他举的荒唐话例子是“圆四角形”。词和词硬凑在一起，听的人以为有意思，其实什么也没说。他列出造成荒唐话的七种毛病，矛头多半对着经院学者。语词先要用定义弄清楚，然后才谈得上“推理就是步伐，学识的增长就是道路，而人类的利益则是目标”。</p>
+<p>他还注意到，同一件事常被叫成两个名字。有人管它叫智慧，有人管它叫惧怕，叫法跟着各人的好恶走。后面讲是非善恶的争执，根子就在这里。</p>
+<p>笑也被他拆开看过。笑是突然给自己喝彩，起因可能是自己做了件得意的事，也可能是看见了别人的缺陷。爱笑别人缺陷的人，他认为是心里发虚。这类观察散在前十几章里，人怎样争面子，怎样怕别人看低自己，都为后面那场战争备好了材料。</p>
+<h3 class="marker">欲望不停，宗教有根</h3>
+<p>人想要什么，就把什么叫作善，讨厌什么就叫作恶。离开国家，找不到大家公认的善恶尺子。意志在他这里也很朴素，就是一个人翻来覆去考虑时，最后占上风的那个欲望。</p>
+<p>旧哲学家讲人生有个终极目的，到了那里心就安了。霍布斯说没有这回事，幸福是欲望从一个目标走向下一个目标。人都有一种到死才停的权势欲。原因倒未必是贪，手里这点东西，不再多抓一些就可能保不住。</p>
+<p>宗教也从人心里长出来。他列了几颗种子，相信有鬼，不知道事情的远近原因，敬拜自己害怕的东西，把偶然的事当预兆。异教世界连葱和韭菜都拜过。他把基督教另分开讲，可是话说得很尖，宗教衰败常常要怪教士自己不像话。</p>
+<p>好奇心也起作用。人爱追问原因，一环一环往上追，最后会想到有一个永恒的原因，把它叫作上帝。可上帝是什么样子，人想不出来，就像天生的盲人烤着火，知道有个东西叫火，却不知道它长什么样。敬畏可以很自然，具体拜什么、怎么拜，就容易被人拿来利用。</p>
+<h3 class="marker">没有公共权力的日子</h3>
+<p>自然让人大体平等。最弱的人靠密谋或联手，也能杀掉最强的人。两个人想要同一样东西又不能一起享用，就成了敌人。争斗的原因有三个，竞争为了得利，猜疑为了安全，荣誉为了一句话、一个笑脸那样的小事。</p>
+<p>于是有了那句最出名的判断。没有共同权力让大家怕，人就处在<span class="anchor">每一个人对每个人的战争</span>里。他拿天气打比方，坏天气指的是一连许多天都像要下雨，不必时时在下。战争也一样，只要谁都知道对方随时可能动手，就算战争。</p>
+<p>这种日子里种地、航海、盖房子、做学问都谈不上，因为成果保不住。人的生活<span class="anchor">孤独、贫困、卑污、残忍而短寿</span>。那里也说不上公道不公道，因为没有法律，没有你的我的之分。</p>
+<p>他还说，人人都觉得自己够聪明。自己的智慧是凑近了看的，别人的是远远看的，所以没几个人承认别人跟自己一样明白。这倒说明聪明分得很匀，因为人人对自己那一份都满意。正因为谁也不服谁，光靠讲道理很难让大家停手。</p>
+<p>有没有过这种时候？他说全世界普遍如此大概没有过，可是内战中的人会堕落成什么样，大家看得见。各国君主之间也一直握着剑互相盯着。让人想走出来的，是怕死、想过舒服日子，还有靠自己勤劳挣到它的盼头。</p>
+<h3 class="marker">放下权利，造出主权者</h3>
+<p>理性给出的办法是一串自然律。头一条，有希望就求和平，求不到才用战争的手段。第二条，别人肯放，自己也放下对一切东西的权利。他引了那句老话：“己所不欲，勿施于人”。</p>
+<p>他还分清了两样东西。自然权利是做或不做的自由，律是约束人只能走一边的规矩。放下权利，就是答应以后不去挡别人的路。人放弃权利总是图点好处，所以那种等于叫自己送命的让步，说出口也不能当真。</p>
+<p>订约本身也有讲究。在没有公共权力的地方，两边都说好以后再兑现，只要一方有正当理由起疑，约就作废。可是因为害怕而订的约照样算数，拿赎金换性命，就得付。只有一种约永远无效，就是答应别人来杀自己时不抵抗。</p>
+<p>第三条是订了约就得守。有个愚人会问，只要对我有利，失约为什么不合理？霍布斯答，靠骗同伙过日子的人，没有哪个求自保的团体肯收他，收了他只能是看走了眼，而别人的糊涂是指望不得的。往下他还列了感恩、随和、宽恕、不侮辱人、承认彼此平等许多条。</p>
+<p>麻烦在于，这些道理自己没有牙齿。<span class="anchor">没有武力，信约便只是一纸空文</span>。他问，蜜蜂和蚂蚁不用刀剑也相安，人为什么不行？因为人爱争名位，爱比较，爱议论公事，还会用话把坏的说成好的。</p>
+<p>剩下的路只有一条。每个人都对别人说，我把管自己的权利交给这个人或这个集体，条件是你也交。众人从此合成一个人格。他说“这就是活的上帝的诞生”，和平与安全要靠它。这样自愿订约建成的叫按约建立的国家，靠征服让人服从的叫以力取得的国家。</p>
+<p>这里有个关键的词叫代表。他说“人”这个字原指舞台上的面具，代表别人说话做事，就像演员扮角色。一大群人本来是许多个人，只有当一个代表替他们出面，他们才成为一个整体。让他们合一的是代表者只有一个，他们自己的意见照旧可以各不相同。</p>
+<h3 class="marker">主权者能做什么，臣民还剩什么</h3>
+<p>立约的是臣民彼此之间，主权者没有同他们订约，所以谈不上违约。他做的事都算臣民授权做的，臣民告他，等于告自己。审查学说、立法、断案、宣战、任官、赏罚，这些权力都归他，而且拆不得。霍布斯认为，英国内战就起于许多人相信这些权力可以由国王、上院、下院分着拿。</p>
+<p>政府形式只有三种，一人掌权的君主制、全体与会的民主制、少数人掌权的贵族制。暴君、寡头之类，是不喜欢的人另起的名字。他偏爱君主制，理由是君主的私利和公共利益绑得最紧，人民弱了，国王也强不起来。他也承认君主会宠信小人，继承人可能是个孩子。</p>
+<p>君主制的好处他还数了几条。君主可以随时向任何懂行的人请教，可以保密，主意不会因为今天谁缺席而翻过来。议会里长篇大论容易点起情绪，自己内部还能斗成内战。继承问题要由现任主权者定好，否则人一死，大家又回到战争里。</p>
+<p>父母和战胜者对人的权力，他也一并放进这套框架。父母对子女的权力来自子女的顺服，在纯自然状态下归母亲，因为父亲是谁只有母亲说得清。战胜者对俘虏的权力同样靠俘虏答应服从，光打赢还不算。两条路建起来的主权，权力一样大，区别只在当初怕的是谁。</p>
+<p>第二十章末尾有人问，历史上哪里见过臣民承认这么大的权力？霍布斯反问，又有哪个王国长期没有过骚乱和内战？从前做错了，不能证明往后就该照错的做。造国家和保全国家有法则可循，像算术和几何，和打网球那种靠手熟的本事两样。</p>
+<p>臣民并没有变成什么都得忍。保命的权利交不出去。主权者命令一个人自杀、自残、不许抵抗要杀他的人，这人可以不从。问他犯过什么罪，没有赦免保证，他可以不招。法律没管到的地方，买卖、住处、行业、怎样教养孩子，由自己做主。</p>
+<p>这里还有一句分量很重的话，臣民的义务只在主权者还保护得了他们的时候存在。服从是为了换保护，保护没了，账就要重算。</p>
+<h3 class="marker">国家怎么治，怎么垮</h3>
+<p>接着是一套治国的零件。行会、商团是国家里的小团体，垄断和太大的团体会像身上的瘤子。货币好比血液，流到哪里养到哪里。出主意和下命令要分开。法律是主权者的命令，必须让人知道。主权者自己不受它约束，理由是<span class="anchor">系铃者也可以解铃</span>。</p>
+<p>他对刑罚有讲究。罚是为了以后有人守法，惩罚无辜的臣民违反自然法。可是对公开否认主权的反叛者，他说这已经是打仗，连第三代、第四代受报复也算合法。</p>
+<p>国家会得病。主权者权力不够，人人自认有权判断善恶，把良心和神感摆在法律上面，认为主权者也要守法，认为财产权绝对，主权可以分割，都是病因。读希腊罗马书的人学会把国王叫暴君，他比作疯狗咬过后的怕水症。</p>
+<p>最要命的一种病是一国之内立起两个王国，一个管俗事，一个管灵魂。百姓同时看见两个主人，手脚不知道听谁的。他把混合政府比作身上旁生出另一个人的怪相。病重到无法收拾，国家就解体，每个人回到自己保护自己的处境。</p>
+<p>主权者也有本分，就是为人民求安全。这个安全还包括靠合法劳动过上像样的日子。要教育百姓，裁判要公平，税按消费收。没法劳动的人由国家法律供养，不能只靠私人施舍。好法律像篱笆，为的是让行人走在路上，不是把路堵死。</p>
+<p>他还管到穷人和移民。身强力壮的人要让他们有活干，鼓励航海、农业和渔业。人太多就往人少的地方移殖，但不许消灭当地原有的人。主权者的理由从哪里来，他认为应当反复讲给百姓听，光靠刑罚压不住叛乱。</p>
+<h3 class="marker">圣经和教会归谁解释</h3>
+<p>第三部分换了材料，问题没换。有人说上帝在梦里对他说话，霍布斯说，这等于他梦见上帝对他说话。别人凭什么信？圣经哪些篇章算正典、算法律，要看权威，而他认定这个权威在世俗主权者手里。</p>
+<p>他逐个考订词义。上帝的国是一个实实在在的王国，古时由以色列人立约建立，他们要求另立扫罗为王时中断了，要等基督再来才恢复。奇迹可能是戏法。永生是复活后在地上的事，灵魂并非天生不死。</p>
+<p>正典问题上他下手很直接。摩西五经里写到摩西的坟墓，写到“那时迦南人住在那地”，可见有些话是后人写的。圣经各篇是谁动笔的可以考证，让它成为规矩的是权威。先知也不能自称了就算，历史上假先知远比真先知多，每个人都得查验。</p>
+<p>基督的国既然还没到，传道的人就只能教导和劝说，没有强制人的权力。开除教籍如果没有世俗权力撑腰，不过是大家不同这人来往。得救必需的信条，他压到一条，就是耶稣是基督。再加上服从神律的诚意就够了，所以基督徒臣民服从主权者，并不妨碍得救。</p>
+<p>中间很长一段是同罗马的贝拉民主教逐条辩论，主题是教皇能不能管别国的君主。霍布斯的回答是不能。</p>
+<p>他这样读经，立了一条规矩。解释一部书要看全书的意旨，揪住几句孤立的话，就像把碎屑撒进人眼里。他自己承认有些地方很难讲通，例如炼狱所依据的某几处经文，他给出猜测，请更懂的人去考查。</p>
+<h3 class="marker">黑暗的王国</h3>
+<p>第四部分清算他认为遮住人眼睛的东西。最大的错误是把现在的教会当成上帝的国，教士于是有了发号施令的名分。其次是把圣餐的祝圣变成咒语，还有炼狱、鬼魂、偶像敬拜。他认为不少仪式是异教留下的旧瓶子。</p>
+<p>大学里讲的亚里士多德哲学也被他痛批。什么脱离物体的本质，在他看来是空词，拿来吓人不服从法律，就像用空衣服、帽子和弯棍子扎成的东西吓鸟。他主张世界上存在的都是物体，精灵即使有，也是稀薄的物体。</p>
+<p>他对学问另有一个交代。哲学是从原因推结果、从结果推原因的知识，凭权威背书本得来的不算。他说闲暇是哲学的母亲，国家又是和平与闲暇的母亲，所以古老的学问出在古老的王国。天天互相盯着的小城邦，顾不上想别的。</p>
+<p>最后他问，这些黑暗对谁有好处，答案指向罗马教士，也指向长老会的教士。他把教皇之位叫作死去的罗马帝国的鬼魂，戴着皇冠坐在帝国的坟上。全书末尾的综述补了一条自然法，和平时受谁保护，战时就该尽力保卫谁。原主再也保护不了的人，可以归顺征服者。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书常被记成一幅人吃人的图画。图画只占很小一块，霍布斯花力气最多的地方，是防止一个国家里出现两个说了算的人。</p>
+<h3 class="marker">难处在各有各的尺子</h3>
+<p>先看战争是怎么来的。霍布斯没有说人天生喜欢害人，他明说人的欲望和激情本身没有罪。难处在于，一个人就算只想安稳过日子，也得防着别人；别人里有贪的，有多疑的，有爱面子的，他分不清，只好先下手。好人在这里同样跑不掉。</p>
+<p>更深一层的难处在判断。怎样算威胁，怎样算自卫，什么是我的，什么是公道，每个人按自己的欲望量一遍，量出来各不一样。两把尺子打架时，旁边没有第三把。于是争的虽是一块地、一句话，最后只能比力气。</p>
+<p>他举过一个几何的例子来说明利害怎样扭曲认识。假如三角形内角之和等于两个直角这件事碍了掌权者的利益，几何书大概会被烧光。线和形的道理没人争，是非的道理天天争，因为后者碰着每个人的野心和钱袋。所以指望大家靠辩论辩出一致，他不抱希望。</p>
+<p>他要的主权者，首先就是那把大家都认的尺子。法律定下你的和我的，法官了结争执。这个尺子未必量得最准，它的好处是只有一把。</p>
+<p>荣誉心让事情更糟。想多要一块地的人，给够了可能就停；想让别人看得起自己的人，没有够的时候，因为他要的是别人承认低他一等。一句轻慢的话、一个不屑的表情，都能引出刀子。所以霍布斯给国家的任务里有一项很细，规定品级和荣衔，免得众人自己去争。</p>
+<h3 class="marker">约定为什么非要一把剑</h3>
+<p>有人会说，大家讲好不动手就行了。霍布斯的回答是，先守约的人要冒被出卖的险。只要怕对方反悔的理由还在，先交货就是把自己送出去。所以得先有一个权力，让失约的代价大过好处，信约才算数，正义这个词才有了着落。</p>
+<p>这个推法里有个巧处。主权者不靠同臣民订约得到权力，因此臣民没法拿他先违约当理由不认他。要是允许这样做，谁来裁定他违没违约？裁不了，又得动武，等于回到出发的地方。</p>
+<p>愚人那一问也在这里。没有公共权力时，先履约确实可能吃亏；有了权力，或者对方已经履约，再赖账就划不来了。霍布斯没有请上帝来压人，他只算一笔账，靠别人犯糊涂活着，是靠不住的活法。道德规矩在他这里首先是活命的规矩。</p>
+<p>分权在他看来是同一个毛病。征税的归一处，带兵的归另一处，一旦意见不合，还是没有裁判。他引的话是国分则国将不国。</p>
+<p>学说也是一样。人按自己的看法行动，谁能决定百姓听什么、读什么，谁就能决定百姓做什么。所以审查学说的权力归主权者。他说与和平冲突的学说就不能算真理，这句话今天读来很刺耳。在他的逻辑里，它同征税、统兵是一回事，少了哪一样，国家都会裂开。</p>
+<p>第二十九章列国家的病，很多条其实是同一条。个人自封为善恶的裁判，把良心抬到法律之上，声称受了上帝的灵感，认为主权者也归法律管，个个都在国家里另开一个最后说话的地方。他把法律叫作公众的良知，意思是在公共事务上，私人的良知要让一步。</p>
+<h3 class="marker">最难防的第二个主人</h3>
+<p>刀剑管得住怕死的人，管不住怕地狱的人。一个人如果相信服从国王会永远受苦，绞架就吓不住他。霍布斯看得很清楚，人服从还是反抗，取决于他认为哪样结果更糟。能规定来世赏罚的人，手里就握着比主权者更大的权力。</p>
+<p>所以他在第四十三章开头说，基督教国家里引发叛乱和内战最常见的借口，是上帝的命令和人的命令冲突时不知听谁的。后半部书那些琐细的考订，都在拆这个冲突。上帝现在没有直接在地上掌权的代治者，教士只能劝人，圣经由主权者定为法律。</p>
+<p>他说得更直白，世俗政府和性灵政府这两个名词，搞出来是为了让人看花眼，认不清合法主权者是谁。一国只能有一个牧者之长。照这个看法，教皇同国王争权，长老会开除君主的教籍，犯的是同一个错。</p>
+<p>他对教皇的批评也落在这里。贝拉民主教说教皇在别国没有直接的世俗权力，只是为了灵魂得救可以间接废立国王。霍布斯不认这个区分，他认为不管叫直接还是间接，能废掉国王的权力就是最高权力。名目分成两种，臣民照样被撕成两半。</p>
+<p>他这样写，也是在削教士的饭碗。得救的信条压到一条，普通人就不必为一堆教义去拼命，也不必听谁宣布自己因为想错了某一点而下地狱。</p>
+<h3 class="marker">交出去的是手脚，不是念头</h3>
+<p>权力这样大，会不会连人心里想什么都管？霍布斯划了一条线。内心的信仰看不见，法律够不着，也不属于义务。人可以在心里不信某件号称奇迹的事，只是公开的言行要听公众的裁决。他还说，强迫一个没有犯法的人招出自己的见解，违反自然法。</p>
+<p>这条线很窄。心里自由，嘴上和手上服从，能不能发表、能不能传布，仍由主权者定。他要保住的是和平，不是言论。可他也没有要求人把心交出去，这一点常被读漏。</p>
+<p>这样划线还有一个后果，主权者不必是圣人，也不必通神。他管外面的行为，管公开的教导，救不救得了谁的灵魂归上帝。信基督的主权者就算搞错了一些教义，照他看仍可得救，奉命传布的人和听从的人就更不用担心。于是臣民没有理由为了得救去推翻他。</p>
+<p>这里常有一个误会，以为霍布斯要国家替人选真理。他在第四十六章批评过宗教当局惩罚主张地球在运动的人，理由是见解如果正确，就谈不上违反真宗教。要禁，也只能由世俗权力以公共安宁的名义去禁。他争的是谁有权下禁令，并没有说下禁令的人因此就对。</p>
+<h3 class="marker">这套权力凭什么成立</h3>
+<p>把几处合起来看，主权者的全部理由只有一个，就是保护。臣民授权，是为了活命和过日子。命令人去死，人可以不从。保护不了，义务就松了。书的末尾他自己点明，写这部书是为了让人看清<span class="anchor">保护与服从之间的相互关系</span>。</p>
+<p>这是一种读法，霍布斯把国家从神圣的高处搬下来，放在一笔交换上。国王的权力大得吓人，来路却很平常，是怕死的人一个一个点头给出的。他也因此两头不讨好。信君权神授的人嫌来路太低，主张限制王权的人嫌给得太多。</p>
+<p>他所处的年代，英国正经历内战。书里反复出现的恐惧有很具体的对象，邻居各信各的，各地各听各的号令，谁都觉得自己占着理。他宁可要一个可能很糟的裁判，也不要没有裁判。他明说过，任何政府的毛病，同内战的惨状比起来都是小巫见大巫。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<h3 class="marker">上锁的箱子</h3>
+<p>第十三章讲完战争状态，霍布斯料到读者会摇头，人哪有这么坏？他不去争辩人性，请读者回想自己的一天。出远门要带武器、找人结伴。睡觉要闩门。在自己家里，箱子还要上锁。而这个人明明知道，国家有法律，有带武器的官员。</p>
+<p>接着他反问：“试问他带上武器骑行时对自己的国人是什么看法？”闩门是怎么看同胞的，锁箱子又是怎么看子女和仆人的？这些动作对人类的指控，同他笔下那些话一样重。</p>
+<p>这一段厉害在于，证据是读者自己交出来的。嘴上相信邻居善良的人，手上照样锁门。这里还用不着野蛮人和史书，指一指读者自家的门闩就够了。</p>
+<p>这个问法还悄悄换了举证的一方。说人可以不靠权力和睦相处的人，现在得解释自己的箱子为什么上锁。他并不需要证明每个邻居都会行窃，只需要读者承认自己拿不准。开篇那句认识你自己，在这里真的用上了。</p>
+<p>而且他马上补一句，这样做不算攻击人性。锁箱子的人并没有认定女仆一定偷东西，他只是担不起万一。战争状态要的也就是这么多。用不着人人是恶人，只要分不清谁是，又没处讨公道。</p>
+<p>这也说明主权的用处在哪里。有了法律和官员，人照样锁门，可是不必带兵守夜，不必先去抄邻居的家。恐惧没有消失，它缩小到一把锁能应付的程度。回头看全书，他许诺的和平大约就是这个样子，说不上人人相爱，只是可以睡觉。</p>
+<p>这一段还藏着一个常被漏掉的转折。他紧接着说，人在不知道有法律禁止以前，从欲望里生出的行为没有罪过可言。法律要有人制定，制定的人要大家先推出来。所以锁门的人防着别人，别人也防着他，谁都不必先认定自己是好人。要改变的是处境。</p>
+<h3 class="marker">一头系在嘴唇上的锁链</h3>
+<p>第二十一章谈自由，霍布斯先把词掰干净。自由就是外面没有东西拦着。水被堤挡住，人被墙关住，才叫没有自由。怕船沉把货扔下海的人，怕坐牢而还债的人，做的仍是自由的事，因为他本可以不做。</p>
+<p>然后来了一个奇特的画面。人们造出国家这个假人，也造出叫作国法的假锁链。锁链一端系在主权者的嘴唇上，另一端系在臣民自己的耳朵上。他说这链子本身并不结实，它能维持，是因为挣断以后有危险。</p>
+<p>想一想这条链子，它从一张嘴通到许多耳朵，靠的是众人还肯听。扯断它不费力气，难的是承担扯断以后的事。这样写国家，一点也不庄严，甚至很脆。前面那个活的上帝，到这里露出了它靠什么活着。</p>
+<p>链子没拴住的地方很多。法律管不到的事，人可以照自己的理性办。他也嘲笑当时喊自由喊得起劲的人，身上并没有镣铐，还要自由，很荒谬；要是想免除一切法律，那么别人也能随意拿他的命。法律要靠有人握着武力去执行，否则保护不了任何人。</p>
+<p>把这一段和第十七章合起来读，会明白他为什么从不指望链子替刀剑干活。信约靠嘴说出来，靠耳朵听进去，真正让人不敢先松手的是旁边的力量。链子这个比喻讲的是授权的来路，剑讲的是授权怎样兑现。两样缺一样，国家都站不住。</p>
+<p>紧接着是一个扎眼的例子。大卫王害死无辜的乌利亚，霍布斯说这违反自然法，得罪了上帝，可是对乌利亚不算侵害，因为乌利亚早已授权给君王。推理一步不断，读的人心里却过不去。他宁可让结论难听，也不肯给臣民留一个自己当裁判的口子。</p>
+<p>可是同一章又给臣民留了几扇小门。胆小的人临阵逃跑，丢脸归丢脸，他认为算不上不义；能找人顶替的，可以不去当兵。只有领了军饷的人，或者国家危急到人人都得拿起武器时，才不能拿胆怯当理由。严到这个地步的一套理论，对怕死居然很体谅，因为它本来就是从怕死推出来的。</p>
+<p>他又说，意大利路加城的塔楼上大书“自由”二字，那里的人并不比君士坦丁堡的人少服徭役。城邦自由，指它可以对外自己做主，同一个市民能不能不听政府是两回事。很多人读古书读混了这两样，他认为西方为此流了太多血。</p>
+<h3 class="marker">在异教庙里弯腰的人</h3>
+<p>第四十二章有个难题，国王要是命令基督徒亲口说不信，怎么办？霍布斯搬出圣经里的乃缦。这位叙利亚人心里已经归向以色列的上帝，可是主人进异教的临门庙礼拜时要扶着他的手，主人下拜，他也得跟着弯腰。他求上帝饶恕这件事，先知叫他平平安安回去。</p>
+<p>霍布斯由此推出，臣民被迫做的外表动作，是为国法做的，算主权者的行为，不算臣民自己背主。信与不信本来就命令不了，禁令也够不到心里。</p>
+<p>乃缦的故事挑得很巧。弯腰的动作同拜偶像的人一模一样，旁人看不出区别，先知却放他走了。霍布斯另外加了一层分寸，普通人在死刑威胁下拜偶像，内心憎恶，不能算坏。担着传道使命的人这样做就是失职，因为别人会跟着学。</p>
+<p>他接着将读者一军。假如基督教国家里有个臣民心里信伊斯兰教，君主命令他进教堂，否则处死，他该不该宁死不从？说该，就等于许可每个人为自己的宗教反抗君主。说不该，那对别人这样要求，对自己也得这样要求。</p>
+<p>这个反问很公道，它逼人承认，自己想要的特权别人也会要。可是代价也摆在那里，照这个办法，殉道几乎被取消了。多数信徒能做的，是忍着、口头服从、等基督再来。</p>
+<p>还要看到他挑的这个例子多有胆量。要基督徒读者先站到一个穆斯林臣民的位置上想一遍，再回来说自己该不该反抗。各派都认定只有自己的良心算数，他偏要大家用同一把尺子。他引的正是那句己所不欲，勿施于人。</p>
+<p>同一章接着解释殉道。真正的殉道者是基督复活的见证人，得亲眼见过耶稣。后来的人为了别人传下来的说法去死，只能算见证人的见证人。为教士争权夺利的条文送命，更没有必要。在他看来，配得上为之而死的只有耶稣是基督这一条。没有奉命去传道的人，连为这一条去死的义务也没有。</p>
+<p>这一段把他的整个办法照得很亮。国家拿走膝盖和舌头，把心留给人和上帝。对怕内战的人，这是一条活路。对认为信仰必须说出口、做出来的人，留下的那点自由等于没有。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">我认为这本书最站得住的是提问的方式，最站不住的是它对主权者的放心。</p>
+<h3 class="marker">推得稳的地方</h3>
+<p>他从很少的几样东西出发，人差得不多，都怕横死，判断各不相同。不需要假定谁特别坏，冲突就推出来了。锁门那一问到今天还答得上来。只有承诺没有执行，先守约的人吃亏，这个道理放在邻里借钱和国家之间的条约上都看得懂。</p>
+<p>他对“两个主人”的警惕也有分量。凡是有一群人只认自己那套最高命令，法律和法院就会失灵。他说得对的是，争执总得有个最后说话的地方。</p>
+<p>他对空话的嗅觉也很灵。遇到一个说法，先问词指的是什么东西，再问相信它对谁有好处。用这两问去看今天许多吓人的大道理，仍然管用。只是第二问他主要用来审教士，很少拿来审他自己看重的君主。</p>
+<h3 class="marker">不敢点头的地方</h3>
+<p>有个最后的裁判，和这个裁判不受任何约束，中间隔着很远。他论证了前者，就当后者也成立了。主权者按定义不会侵害臣民，于是杀错了人只算得罪上帝。被杀的人能做的，只有拼命抵抗。</p>
+<p>书里自己也露出缝。人人保有自卫权，一群犯了死罪的叛乱者还可以联合自保。那么当许多人都觉得主权者要害自己时，谁来判断？他最想堵住的口子，从保命这一条又开了。</p>
+<p>他对这个难处不是毫无察觉。第十八章有人抱怨臣民的处境太惨，他的回答是两害相比，内战更惨。这个回答在战火里很有力。可是一旦主权者本身成了屠杀的来源，两害的轻重就要倒过来，而他的理论没有给谁留下宣布这一点的资格。</p>
+<p>他指望主权者的利益和人民一致，所以会善待人民。这只是一个指望。短视的、疯狂的统治者未必算得清这笔账。惩罚反叛者的子孙，也很难同他自己讲的惩罚为了将来相容。偏爱君主制的那几条理由，比建立主权的论证弱得多。</p>
+<p>他自己也写过，世界上根本没有什么国家的开业创基在良心上是说得过去的，所以不能要求臣民赞同征服者过去的一切。这份清醒值得记住。照他的办法，眼前谁保护你就服从谁，打赢的一方很占便宜。</p>
+<p>他对好政府其实提过不少要求，法律要清楚简短，税要公平，穷而无力劳动的人要由国家养。这些话很实在。遗憾的是，主权者做不到时只向上帝负责，臣民拿着这些条目也没处去讨。要求和约束在书里是分开放的。</p>
+<p>这本书还能回答秩序为什么要紧，承诺为什么要有后盾。它回答不了有了秩序以后怎样防掌权者作恶，这个问题得去别处找。</p>
+<h3 class="marker">怎么读</h3>
+<p>时间不多，先读引言，再读第十三到十八章、第二十一章、第二十九和三十章。想懂后半部，挑第三十二章、第四十二章开头和乃缦一节、第四十六和四十七章。逐条驳贝拉民和大段名词考订可以略读。</p>
+<p>译文偏旧，长句多，个别字句像是录错了。书前的出版说明用阶级分析评价霍布斯，还称他是彻底的无神论者。正文里他始终在谈上帝、引圣经，读者最好自己读完再下判断。</p>
+<p class="closing-quote">他造出一个很大的人来看门，门里的人睡得着了，看门的人由谁来看，书里没有给出让人安心的回答。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据版本为商务印书馆汉译世界学术名著丛书本的电子文本，书前有该馆出版说明和1985年3月的编者说明；全书未列译者，只在引言末署“付邦译”。</p><p>2. 通读了出版说明、引言、四部分四十七章和综述与结论。引文核对用的是删去注码的副本，正文文字未改。</p><p>3. 文本存疑处，综述与结论有一处原注说明列举中缺“第三”；个别字句疑为录排错误，如“确买可靠”。</p><p>4. 书外常识，霍布斯写作前后英国处于内战时期。文中关于读法、强弱得失的判断是解读者的看法。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《利维坦》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%88%A9%E7%BB%B4%E5%9D%A6#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>

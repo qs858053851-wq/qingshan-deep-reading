@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>鼠疫 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E9%BC%A0%E7%96%AB#catalogue" title="把《鼠疫》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">鼠疫</div><p class="cover-sub">灾难落到一座平常的城市头上，一个医生记下了人们做了什么</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[法]阿尔贝·加缪</p><p><strong>译本</strong>刘方 译　上海译文出版社 2013年版</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">瘟疫从第一只死老鼠到城门重开的全过程</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">一个人怎样在灾难里不麻木、不做同谋</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">一个孩子的病床、一场中断的歌剧、一句写不完的话</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">它让人信服之处和它没照到的地方</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">一座北非海港城市闹了鼠疫，城门关闭将近一年。全书跟着几个人，看他们怎样过这段日子。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　阿尔及利亚的阿赫兰城先是遍地死老鼠，接着死人，城门随后关闭。医生里厄和几个朋友组织志愿防疫队，有人想逃，有人发财，有人讲道，有人反复改一个句子。第二年二月城门重开，里厄承认这部记录是自己写的。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合愿意慢慢读的人。全书分五部，第一次读按顺序走；第三部很短，是对全城的概述，第四部里孩子之死和塔鲁的长谈分量最重。</p></div>
+<table class="cast"><tr><th>人物</th><th>身份</th><th>在书里做了什么</th></tr><tr><td>里厄</td><td>医生，三十五岁上下</td><td>全程治病，最后表明自己是叙述者</td></tr><tr><td>塔鲁</td><td>来历不明的外地住客</td><td>发起志愿防疫队，笔记是另一份记录</td></tr><tr><td>朗贝尔</td><td>巴黎来的记者</td><td>千方百计想出城去见爱人</td></tr><tr><td>格朗</td><td>市政府的临时职员</td><td>做防疫统计，业余写一本书</td></tr><tr><td>帕纳鲁</td><td>耶稣会神甫</td><td>两次布道，后来加入防疫队</td></tr><tr><td>柯塔尔</td><td>做酒类生意的独居者</td><td>自杀未遂，鼠疫期间反而活得舒坦</td></tr></table>
+<h3 class="marker">先是老鼠</h3>
+<p>故事发生在194-年的阿赫兰，法属阿尔及利亚的一个省会。叙述者说这座城丑陋、平庸，没有鸽子，没有树，背对着大海。市民忙着赚钱，把享乐留到周末。要了解这样一座城，叙述者提出的办法是看人们怎样工作、怎样恋爱、怎样死亡。</p>
+<p>4月16日清晨，里厄大夫走出诊所，在楼梯平台上被一只死老鼠绊了一下。门房米歇尔一口咬定楼里没有老鼠，准是有人恶作剧。这时里厄心里挂着另一件事，病了一年的妻子第二天要去山里的疗养院。他在车站对她说，等她回来两人要从头开始。</p>
+<p>老鼠很快成堆地爬到街上死掉。广播说仅25日一天就收集焚烧了六千二百三十一只。到28日约八千只，全城焦虑到顶点，第二天鼠害忽然停了，人们松了一口气。</p>
+<p>街上的景象越来越难看。老鼠从地下室、地窖和阴沟里摇摇晃晃爬出来，在亮处打转，嘴角带血，死在行人脚边。报纸起初天天追问市政府有什么措施，等到死的换成人，反倒没了声音，因为老鼠死在大街上，人死在自己房间里。</p>
+<p>可就在鼠害停下的当天，门房的脖子、腋下和腹股沟长出硬块。4月30日，他高烧、呕吐、说胡话，在去医院的救护车里死了。叙述者说，从这一刻起人们开始害怕，也开始思考。</p>
+<p>同一时期，一个老病人打电话叫里厄快去。他是市政府的小职员格朗，他的邻居柯塔尔在屋里上吊，门上用红粉笔写着字，格朗及时把人解了下来。柯塔尔醒后最怕的是警察上门。</p>
+<p>全书常插进另一份记录，来自塔鲁的笔记本。这个住在旅馆里的外地人专记没人在意的事，电车售票员的闲聊，对面阳台上撕纸片引猫的小老头，旅馆经理怕丢体面的牢骚。他还给里厄画了像，说这位大夫皮肤晒黑，深色衣服很合身，像西西里农夫。</p>
+<h3 class="marker">谁来说出那个词</h3>
+<p>病例在几天里增加到二十来个，几乎个个致命。医师联合会的书记里沙尔认为自己没资格下令隔离。最先点破的是老大夫卡斯特尔，他早年在中国见过这种病。里厄望着窗外的海，承认这很像鼠疫，随即又竭力说服自己，几个病例算不上瘟疫。</p>
+<p>叙述者在这里停下来解释，天灾本是常事，落到自己头上时谁都难以相信。市民“不相信天灾”，照旧做买卖，计划旅行。</p>
+<p>省里开卫生委员会，省长怕声张，里沙尔不肯认定。里厄说照目前的速度，两个月内可能死掉全城一半人，叫什么名字无关紧要。最后通过一个折中说法，把它当成鼠疫来处理。贴出来的布告语气温和，还放在最不显眼的地方。</p>
+<p>血清不够，病房很快住满。柯塔尔忽然变得和气，给小费很大方，问里厄住院的人会不会被抓。日死亡数回落几天又直线上升，最后省长收到上级急电，宣布进入鼠疫状态，关闭城市。</p>
+<p>关城以前，里厄的日子已经变了样。过去病人把他当救星，现在他上门意味着带走亲人。有人对他隐瞒病情，有人怕进了医院就成了试验品。认出鼠疫那天，他想起书上记过的历次大瘟疫，想起雅典人在海边为焚尸的柴堆大打出手，然后逼自己回到眼前，认定可靠的东西在日常劳动里。</p>
+<h3 class="marker">城门关上以后</h3>
+<p>全城人一下子分成了城内和城外。车站上以为几天就见面的母子、夫妻、情人，从此隔绝。信件不许寄出，长途电话几乎打不通，只剩电报，多年的感情缩成几个套话。叙述者把这种感觉叫作流放，说多数人是在自己家里流放。</p>
+<p>公布的死亡数字，第三周是三百零二，第五周三百二十一，第六周三百四十五。城里有二十万人，大家不知道平时一周死多少，仍旧坐咖啡馆、看电影。汽油限量，商店缺货，酒馆贴出广告说纯葡萄酒能杀菌。</p>
+<p>记者朗贝尔来求里厄开一张健康证明。他是外地人，爱人在巴黎，他认为自己没理由困在这里。里厄拒绝了，因为证明保证不了什么，同样处境的人还有几千。朗贝尔气得说里厄活在抽象观念里，不懂两个相爱的人分离意味着什么。他没想到里厄自己也同妻子隔着城墙。</p>
+<p>拒绝之后的那些夜晚，里厄一家一家地出诊。他掀开被子查看红斑和肿块，母亲看见了就大叫，拉住他的胳膊哀求。最初几周，家属干脆关上大门，宁可守着病人一起冒险，要靠警察和军队才能把人带走。他发现自己心里生出了一种冷漠。</p>
+<p>格朗在这时向里厄讲了心事。他年轻时娶了邻家的姑娘让娜，日子穷，工作累，两个人渐渐无话可说，她后来走了。格朗总想写信解释，却找不到合适的话。他每晚伏案写的那本书，难处也在这里。</p>
+<h3 class="marker">一场布道和一支志愿队</h3>
+<p>第一个月月底，教会办祈祷周，帕纳鲁神甫在暴雨中的大教堂开讲。他第一句就说大家身处灾难之中，是罪有应得。他援引《出埃及记》，描绘瘟神手执红色长矛站在屋顶上敲门，听众一个个跪了下去。末尾他话锋一转，说灾祸也在给人指出得救的路。</p>
+<p>六月末天气酷热，每周死亡约七百人。城门口有人冲卡，狗和猫被枪杀。那个天天在阳台上撕纸片引猫、再朝猫吐口水的小老头，从此没有了对象，关上了窗户。</p>
+<p>塔鲁在笔记里描出这个夏天疫城的一天。清晨报童手里的报纸印着大大的“鼠疫”，中午餐馆挤满人，抢着花钱点好酒，傍晚全城涌上街头。人们越怕，越急着享乐，有个老人天天在人群里劝人皈依上帝，没有人理他。</p>
+<p>一天晚上，塔鲁来找里厄，说官方的防疫组织缺人手，他要拉一支志愿队。这时疫情里又添了能口对口传染的肺鼠疫。两人谈到上帝。里厄说自己不信，如果世上有万能的上帝，他就该把病人交给上帝去治。他说自己只是一直不习惯看着人死去。</p>
+<p>塔鲁提醒他，这样得来的胜利永远是暂时的。里厄回答这“不是停止斗争的理由”。问他这些是谁教的，他答是贫困。</p>
+<p>志愿队很快建起来，消毒、出诊、运病人和尸体。格朗年纪大，身体差，每天下班后来做统计。叙述者说，如果这个故事非要有一个英雄，他推这位只有一颗善良的心和一个看似滑稽的理想的小职员。</p>
+<p>格朗的理想就是那部稿子。稿子的第一句写一位女骑士在五月的早晨骑马穿过巴黎的布龙涅林苑，他盼望出版商读完会对同事说<span class="anchor">脱帽致敬</span>。里厄和塔鲁常陪他推敲，这成了两人难得的放松。</p>
+<h3 class="marker">想走的人</h3>
+<p>朗贝尔跑遍了衙门，碰到的全是客气的推脱。他转向柯塔尔。柯塔尔正靠走私香烟和劣酒发财，认得能偷送人出城的人。一环套一环，先见中间人，再见管事的，再见一个爱踢足球的冈萨雷斯，最后是两个年轻哨兵。约会一次次落空，一切又从头开始。</p>
+<p>朗贝尔自己也被这样的重复磨着。他常到火车站看旧时刻表，想念巴黎的石头房子、流水和鸽子。有一次苦等到晚上九点多，接头的人没有来，他忽然发觉这些天忙着找出城的缺口，倒把要见的人抛在了脑后。念头一起，痛得他拔腿跑回旅馆。</p>
+<p>塔鲁劝柯塔尔参加防疫队，柯塔尔不干，说鼠疫里他过得很好。塔鲁这才点破，要是没有鼠疫，他早被捕了。他身上压着一桩旧案。</p>
+<p>朗贝尔对里厄和塔鲁说，他打过西班牙战争，见够了为理念去死的人，如今只关心为所爱的人活着和死去。里厄说人不是理念，又说这里面谈不上英雄主义，这只是<span class="anchor">诚实问题</span>，就他而言便是做好本职工作。出门前塔鲁告诉朗贝尔，里厄的妻子在几百公里外养病。第二天朗贝尔打来电话，要求在出城之前同他们一起干。</p>
+<p>等到哨兵的班次终于排好、当夜就能走的那天，朗贝尔却到医院告诉里厄，他不走了。他说只顾自己的幸福会感到羞愧，看过这里的一切，他已经是这里的人。</p>
+<h3 class="marker">八月</h3>
+<p>到八月中旬，叙述者放下个人，用很短的一部概述全城。大风把灰尘和病菌卷进市中心，有人放火烧自家房子，有人趁乱抢劫，两个偷盗者被枪毙，夜里宵禁。监狱里看守和犯人一起染病，当局给死去的看守发什么勋章，还为此扯皮。</p>
+<p>葬礼越来越快，家属签了字，看一眼棺材落坑就回家。棺材不够，便倒出尸体重复使用。墓地装不下，改为火化，原先跑海边的有轨电车拉着尸体开往焚尸炉，居民躲在岩石间往车厢里扔花。</p>
+<p>叙述者认为灾祸一点也不壮观，它漫长而单调。离别的人起初还能清楚回忆亲人的面容，后来连记忆里的脸也失去了血肉。他们没有记忆，没有希望，只活在眼前。里厄认为习惯于绝望比绝望本身更糟。</p>
+<p>这一部里几乎没有人名。叙述者说个人的命运已经不存在，只剩全城共同的遭遇。人们分不出彼此，喝啤酒的喝啤酒，理卡片的理卡片，对买来的衣服和食品也不再挑拣。傍晚大街上满是无休无止的脚步声。</p>
+<h3 class="marker">一个孩子和一位神甫</h3>
+<p>九月十月疫情停在高处。里厄每天忙二十小时，只能靠硬起心肠撑下去。妻子的病情在加重。只有柯塔尔越来越精神，因为现在人人都同他一样提心吊胆。</p>
+<p>十月下旬，卡斯特尔用本地菌种制出血清，试用在预审法官奥东的小儿子身上。里厄、塔鲁、帕纳鲁、朗贝尔、格朗陆续守在病床边，眼看孩子挣扎到死。血清没能救他。里厄冲出病房，对帕纳鲁吼道那孩子至少是无辜的。</p>
+<p>帕纳鲁说也许应当去爱我们理解不了的东西。里厄回答，他至死也不会爱一个让孩子受这种折磨的创造物。两人随后和解，里厄说他们在一起工作，现在连上帝都分不开他们了。</p>
+<p>不久帕纳鲁第二次布道。他改口说“我们”，语气迟疑，承认孩子的痛苦无法解释，然后提出人要么全信，要么全不信，而他要人们全信。几天后他病倒，坚持不请医生，直到撑不住才让人送医院。他握着十字架死去，症状同鼠疫对不上，病历卡上写着“病情可疑”。</p>
+<h3 class="marker">秋天和冬天</h3>
+<p>体育场改成了隔离营，帐篷里的人闲坐着，话越来越少。奥东法官守规矩守了一辈子，如今妻子女儿同他分开，儿子已死。他解除隔离后又自己要求回营里做志愿者，说在那里感觉离孩子近一些。</p>
+<p>隔离营外，日子靠各种办法硬撑。迷信和预言书很畅销，商人推销上过胶的雨衣，据说能防传染。粮价飞涨，穷人家数着米下锅，墙上出现了“没有面包，就给新鲜空气！”的标语。十一月初的亡人节几乎无人上坟，因为天天都在想死人。</p>
+<p>十一月末的一个晚上，塔鲁在一处屋顶平台上对里厄讲身世。他父亲是检察官，他十七岁旁听父亲要求判一个人死刑，不到一年就离家，投身政治斗争，后来发现自己所在的一方同样在杀人。他现在只想知道，不信上帝的人能不能成为圣人。里厄说他没那么大志向，他关心的是怎样做人。</p>
+<p>接着两人凭通行证来到防波堤，下海并肩游了很久。这是全书少有的一段没有鼠疫的时间。</p>
+<p>圣诞节那天，格朗在橱窗前流泪，随后染病倒下。他请里厄念那五十来页稿子，里面翻来覆去全是那一个句子。他下令烧掉，里厄照办。第二天清晨他竟退烧了。接着又有几个病人意外好转，老鼠也重新出现了。</p>
+<h3 class="marker">退潮与开城</h3>
+<p>一月里鼠疫像来时那样退去。1月25日省政府宣布疫情得到控制，两周后开城门，全城欢腾。法官奥东没能等到这一天，他在疫情消退时染病死了。柯塔尔惊慌起来，他怕生活恢复正常，两个公务员模样的人找上门时，他逃进了黑暗。</p>
+<p>城里并没有一下子变过来。有人按疫期的规矩过活，不敢相信希望；另一些离散太久的人反而在胜利前夕冒险冲关，生怕自己死在团圆之前。物价无缘无故地降了下来，修道士和军人搬回集体住处。猫重新在街角晒太阳，那个吐口水的小老头却再没开过窗。</p>
+<p>塔鲁在这时染病。里厄和母亲决定不送他走，留在家里守着。塔鲁说自己并不想死，还要斗争，最后还是没有挺过去。第二天清早，里厄接到电报，妻子一星期前已经去世。</p>
+<p>二月城门打开，火车进站，朗贝尔抱住赶来的爱人，泪流不止。当晚柯塔尔发了疯，从窗口朝人群开枪，被警察拖出来。格朗告诉里厄，他已给让娜写了信，也重新动笔，把句子里的形容词全删了。</p>
+<p>里厄到这时才说明自己就是作者，他要为受害者作证。城里放起礼花，他站在老病人家的平台上，想起医书上说<span class="anchor">鼠疫杆菌永远不会死绝</span>。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">加缪问的是一件很朴素的事。当灾难没有道理可讲，也不会被一劳永逸地打败时，人该怎么办。</p>
+<h3 class="marker">先得承认眼前的事</h3>
+<p>书的开头费了很大力气写一座平常的城市和一群过惯日子的人。鼠疫来时，他们的第一反应是拒绝相信。官员怕担责任，报纸只报老鼠不报死人，老百姓觉得这是一场很快会过去的噩梦。叙述者没有嘲笑他们，他说里厄也一样措手不及。</p>
+<p>他指出的过失很具体。人们以为自己的计划、出行和议论是有保证的，忘了自己随时可能被打断。卫生委员会上那场关于名称的争论，就是这种心理的公开版本。只要不叫它鼠疫，就不必采取让人难受的措施。里厄争的是时间，他要的是行动。</p>
+<p>书里有个细节很能说明问题。里厄想到历史上大瘟疫死过上亿人，可这个数字在他脑子里只是一缕烟。他试着用五家电影院的观众来想象一万个死者，想着想着就走了神。人对远处的死亡没有感觉，这是麻木的起点，也是加缪整本书要对付的东西。</p>
+<h3 class="marker">抽象会杀人，对付它也要一点抽象</h3>
+<p>朗贝尔指责里厄活在抽象观念里。里厄回家后认真想了这句话。每天晚上他宣布隔离，母亲们哭喊，他照样叫救护车，渐渐变得冷漠。他承认灾难里确实有抽象的一面，“但当这抽象开始屠杀人们时”，就必须对付它。</p>
+<p>加缪没有让任何一方轻易取胜。朗贝尔要的个人幸福是正当的，里厄明确说他没有错。里厄的坚持也有代价，他硬起心肠才能每天干下去，连母亲的关心都接不住。到第三部，整座城都陷进了抽象，人们丢掉记忆和希望，爱情变成一种空洞的等待。鼠疫最深的破坏在这里，它让活着的人也不像活人。</p>
+<p>格朗和朗贝尔的故事从两头说明爱情在这里的分量。格朗是在平常日子里把爱情弄丢的，工作太忙，话越来越少。朗贝尔是被城墙硬生生分开的。鼠疫把后一种分离推到全城面前，人们这才认真打量自己的感情，发现平时一直心安理得地让它将就着。</p>
+<p>所以朗贝尔留下来的那一刻很要紧。他没有放弃爱情，只是发现别人的分离同自己的分离是一回事。书里的出路就是从只疼自己的痛，走到承认大家同在一处。</p>
+<h3 class="marker">做分内的事</h3>
+<p>面对这样的灾难，书里给出的回答出奇地低调。里厄说是做好本职工作。叙述者说，小学教员教二加二等于四，没有人为此祝贺他；参加防疫队的人做的是同样明白的事。他还特意提醒，把好事夸得太过，等于暗示冷漠才是人的常态。</p>
+<p>这就解释了为什么格朗被推为英雄。他没有口才，没有地位，连一封申请信都写不好，可是说到参加防疫，他觉得发生了鼠疫就得自卫，明摆着的事。他白天办公，傍晚做统计，深夜改句子。加缪让最不像英雄的人担这个名号，是要把勇敢从高处拿下来，放回每个人够得着的地方。</p>
+<p>里厄把这件事叫作诚实。诚实在书里很具体，疫情没有停就不说停了，血清没见效就不说见效了，给不了的证明不给。塔鲁病倒以后要里厄把实情都告诉他，问清早退烧有没有意义，里厄照实说没有。两个朋友之间最深的信任，就是不互相安慰着撒谎。</p>
+<p>叙述者还说，人世间的恶大多来自愚昧，好心如果不明事理，造成的损害不比恶意小。书里最受推崇的品质因此是看清楚，然后动手。</p>
+<h3 class="marker">孩子的死</h3>
+<p>帕纳鲁第一次布道时很有把握，灾难是惩罚，惩罚让人醒悟。奥东的儿子死后，这套说法撑不住了，因为这个孩子没有什么可惩罚的。第二次布道，神甫不再说“你们”，他把自己也放进受难者里面。</p>
+<p>老哮喘病人一听就附和神甫，说那是罪有应得。里厄的反对理由很实际，神甫是做学问的人，见死人少，乡村教士守过临终的人，会先照料病痛再谈它的好处。塔鲁问他是否也认为鼠疫有好的一面，能让人思考，里厄答道，看见它带来的痛苦，只有疯子、瞎子和懦夫才会放弃斗争。</p>
+<p>这里常被读成医生驳倒了神甫。书里的处理要厚道得多。帕纳鲁听了里厄的吼声，没有退回套话，他一直站在防疫第一线。里厄虽然不接受他的信仰，却认定两人是同道。作者让帕纳鲁走到他的立场能走到的最远处，要么全信，要么全不信。他的结局可疑，他的诚实并不可疑。</p>
+<p>里厄自己也没有答案。他只知道要治病，并说人不能一边治病一边知道一切。</p>
+<h3 class="marker">鼠疫也长在人身上</h3>
+<p>塔鲁的长谈把这个词的意思扩大了。他说<span class="anchor">人人身上都潜伏着鼠疫</span>。他指的是认可杀人的那种东西，父亲穿着红袍要一颗头颅是它，他自己为了正当目标默许处决也是它。人稍一走神，就会把它传给别人。</p>
+<p>所以防疫成了一种做人的纪律。塔鲁说当鼠疫患者很累人，要想不当更累人。他的目标高得近乎宗教，要在没有上帝的世界里做到干净。里厄的目标低一些，只想做一个人。小说让塔鲁死在胜利前夕，里厄活下来，他对塔鲁的敬重并没有因此减少。</p>
+<p>柯塔尔是这个意思的反面。鼠疫让他舒坦，因为全城人都和他一样担惊受怕，警察也顾不上旧案。他说要让人凑在一起，唯一的办法是给他们送去鼠疫。他的问题在于需要别人受苦，自己才不孤单。塔鲁没有告发他，只请他别故意传播细菌。</p>
+<p>这本书1947年出版，离德国占领法国结束不久，常见的读法是把鼠疫看作占领和极权。卷首引笛福的话，说用一种监禁表现另一种监禁是合理的，给这种读法留了门。文本本身走得更宽，它同时是一场真实的瘟疫、人对死亡的处境，和每个人心里那点对别人死活的默认。</p>
+<p>叙述方式也在表达同一个意思。里厄直到快结束才亮出身份，此前一直称自己为笔者，只写亲见的事和落到手里的材料。他说痛苦没有一样只属于他自己，所以应当为所有的人说话。用冷静的口吻写灾难，是不肯让自己的感受盖过别人的。</p>
+<h3 class="marker">记住它</h3>
+<p>结尾没有庆功。里厄看着礼花，知道欢乐的人群很快会忘记。他写下这本书，是为了给受害者留一份证词，让后人记得他们受过的不公，也老实说出在灾难里学到的事，人身上值得赞赏的东西总归多于应当唾弃的。</p>
+<p>可他同时说，这算不上最后胜利的记录，杆菌还在箱子和废纸里等着。塔鲁死后他想过，人在这场赌博里能赢到的只是认识和记忆。这个分量很轻，书还是认为值得赢。下一次灾祸来时，那些当不了圣人、也不肯向它低头的人，至少知道该做什么。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处都不靠大场面。一处盯着一张病床，一处发生在剧院，一处只是一个句子。</p>
+<h3 class="marker">黎明的病床</h3>
+<p>病房原是一间教室，黑板上还留着方程式。血清前一晚打下去，清晨几个大人围过来看结果。加缪把时间放得极慢，天一点点亮，每个人进门时做什么都写到了。朗贝尔抽出一盒烟，看一眼孩子，又放回口袋。</p>
+<p>写高烧发作时，加缪用的是天气的词。“他就这样蜷缩了好几秒钟，一阵阵痉挛和寒战使他全身抖个不停，仿佛他那脆弱的骨架正在鼠疫掀起的狂飙中折腰，正在高烧的阵阵风暴中断裂开来。”热退下去，孩子像被抛在潮湿的沙滩上，歇一口气，下一个浪又到了。</p>
+<p>高烧一轮接一轮。里厄时不时去摸脉，其实没有必要，只是受不了自己什么也做不了，一闭眼觉得孩子的心跳同自己的混在一起，很快又脱开了。接着孩子睁开眼，发出一声长长的呼喊。</p>
+<p>病房里别的病人起初很安静，似乎认了命，只有这个孩子还在拼命抵抗。里厄盼着用自己还算结实的身体去撑住那个小身体。血清没能救他，只让他撑得比寻常病人久。帕纳鲁低声指出，如果终归要死，受苦的时间就更长了，里厄险些当场发作。</p>
+<p>“这声抗议是那样缺少人的个性，听起来就像同时出自所有的人之口。”呼喊一起，帕纳鲁跪下去说“上帝，救救这孩子”，其他病人也跟着哭叫起来，盖过了祷告声。忽然病人们又都住了口，孩子的叫声已经弱下去，终于停了。</p>
+<p>这一段好在克制。叙述者此前说过，他们见过不少孩子死去，以前的愤慨是抽象的，这一次是一分一秒看着。全书一直在讲抽象怎样让人麻木，这里把抽象拿掉，只剩一个小小的身体。作者不替任何人发议论，议论是几分钟后里厄在走廊里吼出来的，吼得又累又失礼。</p>
+<p>那声呼喊像出自所有人之口，也让一个孩子的死同全城的死连在一起。数字到了几百几千就没有感觉，读者要靠这一张床才重新有感觉。</p>
+<p>事后的争吵只有几句话。神甫说自己同样受不了那个场面，里厄道歉，说疲劳能使人发疯。两人谁也没有说服谁。神甫说里厄也在拯救人类，里厄嫌这话太大，他关心的是人的健康。写一场信仰之争，加缪让两个满身是汗的人坐在长凳上，说到一半就再也说不动了。</p>
+<h3 class="marker">台上倒下的俄耳甫斯</h3>
+<p>春天来演出的一个歌剧团被封在城里，只好每个星期五重演《俄耳甫斯》，票房一直很好。故事讲一位歌手下到阴间去接回亡妻。对一城离散的人来说，这出戏再合适不过。塔鲁和柯塔尔坐在最贵的座位上，看着衣冠楚楚的观众靠寒暄找回白天丢掉的自信。叙述者说服饰正在赶走鼠疫。</p>
+<p>戏的进程被一点点改了样。第二幕里歌手的唱腔多出颤音，向冥王求情时悲得过头，行家还以为是独到的处理。到第三幕二重唱，正是欧律狄克要再次离开爱人的时刻，他滑稽地走向台前，“四仰八叉地倒在地上”。幕后还飘着牧歌声，乐队停了。</p>
+<p>观众先是慢慢起身。“起初，他们默不作声，好像刚做完弥撒从教堂走出来，或刚参加了葬礼从灵堂出来，妇女们整整衣裙，垂着头走路”，男人挽着女伴，提醒她们别碰了折叠椅。脚步越来越快，悄悄话变成喧嚷，最后人群挤在出口尖叫起来。</p>
+<p>写法的妙处在于错认。死亡在台上发生时，大家先当作表演。等认出来，体面只维持了几分钟。最后剩下的画面是台上一个倒着的蹩脚演员，台下是被丢掉的折扇和红椅子上凌乱的花边。</p>
+<p>叙述者把结果说得很直白，舞台上是“以四仰八叉的蹩脚演员面目出现的鼠疫”，大厅里剩下变成废物的奢侈品。他没有写歌手的病情，也没有写死活。镜头停在人走光的剧场，只剩塔鲁和柯塔尔站着。一个见惯了这类事，一个早就活在恐惧里。</p>
+<p>这一景是塔鲁记下的，而他记它是为了说明柯塔尔。柯塔尔喜欢混在人群里，因为他怕的事别人现在也在怕。剧院里那群人正是靠挤在一起来忘记害怕，恐惧一露面，他们立刻各顾各地逃。共同受难本身并不自动让人团结，这是书里很冷的一笔。</p>
+<h3 class="marker">一个写不完的句子</h3>
+<p>格朗第一次念他的开头是这样的，“在五月的一个晴朗的早晨，一位风姿绰约的女骑士跨一匹漂亮的阿尔赞牝马，驰过布龙涅林苑繁花似锦的条条小径。”他要这句话的节奏和马的步子合拍。</p>
+<p>念完以后房间里一片寂静，窗外传来的是疫城模糊的乱声。里厄客气地说开头让人想看下文。格朗不接受这种客气，说句子还只是个大概，要等它跟上骑马散步的节奏，其余部分才好写。这时楼下有人奔跑着冲向城门，里厄已经下楼了。一间小屋里在改形容词，窗下在闯关。</p>
+<p>此后它一改再改。“风姿绰约”换成“苗条”。他想给马添上黑色，里厄指出阿尔赞本来就是一种毛色，他大受震动。塔鲁建议用“豪华”。“繁花似锦”换成“长满鲜花”以后，三个“的”字接连出现，他念得结巴。他还为“而且”该不该用苦恼过许多个晚上。</p>
+<p>他的上司责备他心不在焉，说要对社会有用就先做好本职工作。格朗承认说得对，可他还是不知道怎样了结那个句子的末尾。他同时照旧每晚整理卡片、画曲线，累得比里厄还厉害，统计一天也没耽误。那时他就把女骑士放到一边，专心做需要做的事。</p>
+<p>这当然好笑。可格朗的一生正是吃了说不出话的亏。他写不成申请信，所以一直是临时工；找不到话留住让娜，所以失去了她。他改句子，是在练习把心里的东西说准。塔鲁在屋顶上说，人们的不幸源于说话不清晰，格朗用最笨的办法在做同一件事。</p>
+<p>圣诞节那天他在高烧中让人烧掉稿子，五十来页化成一阵短暂的热气，最后一页末尾有刚写下的给让娜的话。病好以后他真的写了信，又告诉里厄形容词全删掉了。晴朗、苗条、华贵这些词都不见了，一个人终于能对另一个人开口。</p>
+<p>在病倒之前，他在摆满玩具的橱窗前哭，因为想起当年让娜就是在这样的橱窗前靠向他，说太美了。里厄说不出话，只能点头，他自己也同妻子隔着城墙。那一刻里厄想的是，总有一天人们会厌倦监狱、工作和勇气，去找回可爱的面庞和柔情。</p>
+<p>这条细线同鼠疫一样讲重复。老病人把鹰嘴豆从一只锅倒进另一只，说<span class="anchor">每装十五锅，我就该吃饭了</span>，他用重复打发时间，什么也不想改变。格朗的重复里每次都有一点挪动。里厄在病房里日复一日切开脓肿，也属于后一种。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这本书最可信的地方是不肯把好人写大。它的短处也要看清。</p>
+<h3 class="marker">让我信服的</h3>
+<p>我最信服它对勇气的处理。灾难故事容易把人分成英雄和懦夫，这里的人都在两者之间移动。想逃的朗贝尔理由充分，留下也没有人给他授勋。法官奥东起初冷得让人生厌，失去儿子以后自己走回隔离营。连柯塔尔也写出了可怜处，塔鲁说他赞成过害死人的东西，这一点只能说不得不原谅他。</p>
+<p>另一处是节奏。鼠疫没有高潮，它反复、拖长，让人疲劳。书也写得这样，读到中段会闷，那种闷正是它要人体会的东西。突然的好转、胜利前夕的死亡，也没有被安排成奖惩。</p>
+<p>还有它对旁观者的诚实。书里写了外界的广播，远方的人热情地呼唤阿赫兰，里厄听着只觉得那种语言够不着格朗每天做的那点事。今天隔着屏幕同情别处灾难的人，读到这里大概会停一下。关心是真的，分担是另一回事。</p>
+<p>它今天仍能回答一个问题，大家都怕、消息含混、官员犹豫时，一个普通人能做什么。先叫出事情的名字，再做手边该做的那一件。</p>
+<h3 class="marker">让我存疑的</h3>
+<p>第一，这座城在阿尔及利亚，阿拉伯人却几乎没有露面。朗贝尔本是来调查他们的卫生状况的，这个题目后来再没有下文。疫情里最受苦的会是谁，书提到穷街区和贫困家庭，却没让他们中的多少人开口。</p>
+<p>第二，女人大多在城外或在一旁。里厄的妻子、朗贝尔的爱人、让娜都是被想念的人，里厄的母亲很动人，也主要靠沉默。</p>
+<p>第三，用鼠疫比喻人间的恶有一个缺口。细菌没有主意，不会下命令，抵抗它时人人可以站在同一边。人祸里有加害者，有人要决定用什么手段反抗。塔鲁的长谈碰到了这个难处，他的选择是站在受害者一边、尽量不成为祸患。这能守住自己，要挡住一支军队大概不够。</p>
+<p>另外，叙述者时常直接发议论，二加二等于四、恶来自愚昧这几段说得太满，反不如一个母亲的沉默或一只重新出现的猫有力。人物有时也像在代表一种态度，朗贝尔代表幸福，帕纳鲁代表信仰。好在作者每次都让他们遇到一件事，逼得态度松动。</p>
+<h3 class="marker">怎么读</h3>
+<p>建议从头读。第一部看人怎样不肯相信，第二部看各人的选择，第四部最重。第三部只有几页概述，别跳。赶时间的人可以先读两次布道、孩子之死和屋顶长谈，再回头补全。最值得重读的是第四部，前面各人的选择都在那里见了分量。格朗的段落看似插科打诨，也不要跳过。</p>
+<p>读这个译本要留意两处。帕纳鲁的布道和叙述者的议论句子很长，宜放慢。文中称市民为人文主义者，译者加注说指以人为本、认为人是世界中心的那种态度，别理解成赞词。</p>
+<p>想看快节奏灾难情节的人可能会失望。经历过一段封闭日子、想弄明白自己当时怎么了的人，会在里面认出很多东西。</p>
+<p class="closing-quote">里厄最后知道的并不多，够用的是那几样，看清楚，别走开，记住。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 依据刘方译《鼠疫》（上海译文出版社，2013年版）电子文本写成，五部正文与随文注释均已通读。引号内文字照录该译本。</p><p>2. 成书于1947年、常被读作对德国占领时期的寓言，这两点是书外常识，原书正文没有说。</p><p>3. 书中每周死亡人数前后口径不尽一致（关城数周时有三百余与平均五百两种说法），本文只引分周列出的数字和六月末的约七百。</p><p>4. 第四部分的评价是解读者个人看法。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《鼠疫》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E9%BC%A0%E7%96%AB#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
