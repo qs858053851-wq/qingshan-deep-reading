@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>叫魂 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%8F%AB%E9%AD%82#catalogue" title="把《叫魂》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">叫魂</div><p class="cover-sub">1768年的一场剪辫谣言，怎样把乞丐、官僚和皇帝卷到了一起</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[美]孔飞力</p><p><strong>译本</strong>陈兼、刘昶 译，上海三联书店</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 一个找不到首犯的大案</span><span class="toc-desc">德清的流言、各省的清剿、军机大臣翻案和皇帝收场</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 谁能从恐惧里取到力量</span><span class="toc-desc">从百姓怕失魂到皇帝怕谋反，一件不存在的事怎样推动了整个帝国</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 三处值得停下来看的地方</span><span class="toc-desc">一颗梨、几行朱批和两种叫魂</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 案卷里的权力，读到什么程度</span><span class="toc-desc">案卷读得极细，推论处要分清轻重</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>一个找不到首犯的大案</h1>
+<p class="lead">1768年，也就是清朝乾隆三十三年，江南传出术士剪人发辫、偷人灵魂的谣言。几个月里它从乡间传进紫禁城，皇帝下令全国追捕，最后发现要抓的妖党首领并不存在。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　浙江乡民传说有人能用姓名和发辫偷走灵魂。恐慌引来殴打和诬告，乾隆皇帝疑心背后有人谋反，逼各省清剿。酷刑造出一批批口供，军机大臣复审时口供崩塌，清剿草草收场，官员挨罚。</p></div>
+<div class="primer"><p><strong>读法</strong>　适合对权力怎样运转感兴趣的人。先读第一章的几起民间事件，再读第六到第八章看清剿和翻案，想看作者的思想接着读第九、十章。</p></div>
+<table class="cast"><tr><th>人物</th><th>身份</th><th>在书里做了什么</th></tr><tr><td>弘历</td><td>即乾隆皇帝，本书用他的本名</td><td>发动清剿，在奏折上用朱笔训斥官员</td></tr><tr><td>富尼汉</td><td>山东巡抚</td><td>送上第一批妖党口供</td></tr><tr><td>高晋、彰宝</td><td>两江总督、江苏巡抚</td><td>起初没有上报，后来被逼追捕</td></tr><tr><td>傅恒、刘统勋</td><td>大学士、军机大臣</td><td>复审人犯，看出案子有假</td></tr><tr><td>吴东明</td><td>石匠</td><td>德清修水门，两次被卷进案子</td></tr><tr><th>概念</th><th>白话解释</th></tr><tr><td>叫魂</td><td>用姓名、头发或衣物作法，把活人的魂招走</td></tr><tr><td>朱批奏折</td><td>官员直接呈给皇帝的机密报告，皇帝用红笔批回</td></tr><tr><td>政治罪</td><td>谋反、异端、诽谤朝廷一类危及王朝根基的罪</td></tr></table>
+<h3 class="marker">德清的石匠</h3>
+<p>孔飞力是美国的中国史学者，1984年到北京的第一历史档案馆，本来要研究清政府内部的通讯体系，结果被叫魂案的档案抓住。全书从浙江丝绸产区的德清县讲起。那一年县城东面的水门和城桥塌了，知县雇石匠吴东明来重修，工匠们要把木桩一根根打进河里。</p>
+<p>当地有个说法，石匠把活人的名字写在纸上贴于桩顶，大锤就能得到额外的力气，被写名字的人会生病或死去。农夫沈士良长年受两个侄子欺负，打他母亲，骗他钱财。他不识字，照着账册描下侄子的名字，拿去问吴石匠灵不灵。吴石匠怕惹祸，叫来保正把他扭送县衙，沈挨了二十五大板。</p>
+<p>麻烦没有完。德清人计兆美挨了叔叔的打，跑到杭州讨饭，半夜因口音被人围住，指他是来叫魂的。他被打得受不住，胡编说身上原有五十张纸符，还咒死了两个孩子。官府追问谁给的符，他想起传闻里那个石匠，随口报了一个相近的名字。吴石匠被押上堂，计兆美却认不出人，谎话当场穿帮。</p>
+<h3 class="marker">和尚、乞丐和路人</h3>
+<p>4月，德清一带的恐慌传到杭州对岸的萧山。和尚巨成和净心在村里化缘，听见一个男孩念出钵上的字，巨成笑着夸他识字，顺口问他名字。孩子的父母追上来，认定他们要叫魂。村民搜身、殴打，有人喊着要把他们烧死、淹死。</p>
+<p>捕役蔡瑞又从庙里抓来两个同伙和尚。他在行李中翻出剪刀和绳子，向他们要钱，要不到就拿自己家里的旧头发编成假辫子塞进去。知县用夹棍逼供，巨成腿骨断了，认了罪。案子解到省里，按察使让蔡瑞跪了整整一天，他才招认是自己栽赃。</p>
+<p>类似的事在江苏也发生了。苏州的几个乞丐因为一个十岁男孩说辫子被人拉过而下狱，其中一人病死在牢里。胥口镇一群过路和尚险些被打死。浙江还有两个陌生人被村民活活打死。省里的官员多半不信妖术，查无实据就放人，打几下原告了事，也没有惊动北京。</p>
+<h3 class="marker">盛世里的陌生人</h3>
+<p>这时的清朝正处在所谓盛世。国内长期太平，美洲作物让山地也能养人，白银源源流入，人口在一个世纪里大约翻了一番。孔飞力提醒读者，宏观的繁荣落到普通人身上，可能只是更挤的土地和更激烈的竞争。萧山出身的官员汪辉祖就记下了米价一路上涨。</p>
+<p>挤不进正业的人走上了路。游方僧道和乞丐越来越多，登记和发放度牒的制度早已残破。他们没有家族可靠，也没有社区认识他们。出了怪事，人们首先扑向的就是这些口音不同、来历不明的人。至于经济压力是否直接造成了对妖术的恐惧，作者认为这种说法很诱人，却证明不了。</p>
+<h3 class="marker">魂、头发和外来人</h3>
+<p>这类传言有一套民间信仰做底子。活人身上有魂，可以暂时离开身体，睡着、受惊时都会走，走久了就生病甚至死去。术士据说能用符咒、贴身衣物或一缕头发把它勾走，附到纸人纸马上，差它们去偷钱财。石匠、木匠这类工匠也一向被怀疑会下咒。</p>
+<p>和尚道士同鬼神打交道，自然被认为懂门道。许多和尚只剃了头，没有正式僧职，也没有大寺庙收留，靠化缘在路上过日子。乞丐又让人怕脏、怕晦气，闯进婚礼丧事能把仪式搅坏。外来、无根、通法术，这几样凑在一个人身上，嫌疑就很难洗清。</p>
+<p>官方的法律对此态度含混。《大清律例》里处置邪术的条文散在祭祀、贼盗等各处，并没有叫魂这一条，办案只能比照别的罪名。条文一面严禁，一面总把危害说成煽惑人心。</p>
+<h3 class="marker">皇帝为什么紧张</h3>
+<p>乾隆皇帝弘历心里压着两件事。一件是谋反，一件是满人汉化。清军入关后强令汉族男子剃去前额头发、脑后留辫，不从就杀。一百多年过去，辫子早成了日常，可割掉一条辫子，仍然可以读成对满清统治的挑战。</p>
+<p>另一件事同江南有关。江南最富、最有文化，在弘历眼里也最能腐蚀人。满人学了汉人的风雅，丢了骑射和满语。官员在那里待久了，学会了敷衍、包庇、大事化小。叫魂恐惧恰恰起于江南。</p>
+<h3 class="marker">山东送来的口供</h3>
+<p>7月25日，弘历发出第一道密谕。他说流言“甚为荒诞”，可又担心有人借此煽动百姓，要各地不动声色地查办。几乎同时，山东巡抚富尼汉送来奏折和口供。乞丐们供称，南方有几个大术师，派人带着迷药和剪刀四处割辫，有个叫明远的和尚还打算收一万人的魂去造桥。</p>
+<p>口供里有姓名、地点和做法的细节，看上去像一张严密的网。弘历下令各省追拿大术师。按《大清律例》，妖术是重罪，死刑案最后要由皇帝过目。他起初在密信里绝口不提剃发，只谈妖术，怕的是一提就引起恐慌。</p>
+<p>富尼汉案卷里还有个穷雇工李绍舜，供称回家路上被一个秃头术士用药末迷住，逼他发誓为徒，替人割辫，不从就勾他的魂。秃头术士在被村民押往县城的路上热死了。另一个乞丐靳贯子供出算命先生张四儒，还承认鸡奸了同行的少年，这一条后来复审证明是逼出来的。这些供词当时成了几省追查的依据。</p>
+<h3 class="marker">全国清剿</h3>
+<p>压力立刻落到各省。两江总督高晋和江苏巡抚彰宝只含糊地说春天听到过谣言，苏州织造却奏出苏州和胥口镇早就抓过人。弘历抓住了官员隐瞒的证据，痛斥他们“化大为小，化有为无”。浙江巡抚回奏说严查了却找不到人，得到的朱批是嫌他无用。</p>
+<p>弘历靠两套文书管这些大员。日常公事走题本，格式死板，层层经手。紧急机密走奏折，由官员派人直送御前，皇帝亲手批红再发回。叫魂案的较量几乎都在后一条线上。官员怎样措辞、瞒了什么，皇帝拿另一个人的密报一对就知道。</p>
+<p>恐慌也在向北走。直隶农夫孟士会一觉醒来少了几寸辫子，他妻子听说剃净残辫能避祸，就叫人给他剃了。北京接连有人报告被剪，住户在门上贴符。河南抓到一个游方和尚海印，扁担上挂着头发编的绳子，他至死不认剪辫，巡抚怕他病死在牢里无法交代，抢先把他斩首示众。</p>
+<p>9月7日，弘历终于把两件事连到了一起。他在密谕里指出，抓到的都是受雇的小人物，背后恐怕有人故意让百姓为避祸而自剪辫子，以此对抗本朝定制。清剿的对象从妖术变成了谋反。</p>
+<p>各省只好大抓。山东运河边，一个七十二岁的讨饭老妇被指剪了船上侍女的衣角，受刑后供出一串同伙，差役去查全无其人，她随后病死在牢里。浙江抓到一个和尚，化缘帖上写着山东字样，官员疑是密语，他解释那是把三冬错写成了山东，本意是说天冷求人施舍。</p>
+<p>也有案子一查就散。陕西一个十二岁学童说辫子被剪，其实是看戏法误了课，怕先生责罚。湖南和尚觉性身上搜出女人的头发，湖广总督亲自去长沙会审，结果是他同客店主人的年轻妻子相好，头发是对方剪下送他的信物。</p>
+<h3 class="marker">口供一层层塌下来</h3>
+<p>大批人犯被押到承德和北京，由军机大臣亲审。卖唱乞丐张四带着十一岁的儿子，被说成口供里的术士张四儒。复审发现，是一个庄头同他争吵后打人，怕被告发，让雇工拿假辫子做了证据。指认张四儒的那个山东乞丐则承认，这个名字是他受刑时编出来的。张四双腿溃烂，死在北京狱中。</p>
+<p>和尚通杲的供词更离奇。他被知县吊打、跪炭渣、上夹棍，就把念过的佛经当咒语，把路上见过的人当受害者。衙役奉命五天内找到几百里外的受害人，找不到便谎称找到了，假供于是成了铁案。山东那些活灵活现的细节，一件件都退了回去。</p>
+<h3 class="marker">皇帝收场</h3>
+<p>大学士傅恒先起了疑心。刘统勋从北京赶到承德后，军机大臣们不再回避冤案。11月1日弘历回到北京，两天后下旨停止清剿。无辜的和尚、乞丐和石匠陆续获释，栽赃的蔡瑞判了绞监候。最后查出的一条线索是，德清一座香火冷清的寺庙为了抢香客，雇人散布过石匠害人的谣言。</p>
+<p>皇帝没有承认妖党不存在。他坚称首犯逃脱是因为江浙官员早先隐瞒，处分了高晋、彰宝等一批督抚和地方官。送来假口供的富尼汉被降为山西布政使，罪名落在他声称没有用刑、欺瞒了皇帝。案子就这样结束，那个要抓的人始终没有出现。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>谁能从恐惧里取到力量</h1>
+<p class="lead">孔飞力追问的是，一件并不存在的事为什么能让整个国家动起来。他的回答要分三层看，最后落在权力上。</p>
+<h3 class="marker">同一个谣言，三种害怕</h3>
+<p>叫魂案里的人怕的东西不同。百姓怕的是自己和孩子丢了魂。中国人相信魂可以离开身体，睡觉、受惊时都会走，术士拿到一缕头发就能把它勾去。陌生人不知道你的生辰八字，剪一段辫梢就够了，这让每个过路人都显得危险。</p>
+<p>皇帝怕的是有人动摇天命。朝廷自认只有它能同天地神灵打交道，私下通神的人本来就是对手。《大清律例》处置妖术的条文反复强调惑众，官方嘴上不承认妖术灵验，心里并不踏实。到了这一年，辫子又给这种不安添上了种族的一层。</p>
+<p>官员怕的则很实在。暴民会闹事，皇帝会翻脸。承认辖区里出了妖党，就要破案，破不了要受处分。他们最自然的办法是把原告打一顿、把嫌犯放掉、对上面少说几句。作者让这几种版本并排放着，读者能看到人们用着同一套词语，心里想的是不同的事。</p>
+<p>第十章拿欧洲的猎巫作比。欧洲村民多半只相信邻居用巫术害人，魔鬼契约那一套是审判官和学者加上去的。中国这边，村民想的是陌生人偷魂，皇帝添上的是妖党谋反。两边用着相近的词，意思已经换了。上面的人手握刑具和驿递，他的那个版本也就盖过了别人。</p>
+<h3 class="marker">清剿把恐惧变成了武器</h3>
+<p>案子一旦由皇帝亲自督办，指控别人叫魂就有了分量。怨恨叔父霸占家产的生员，捏造反书进京告状。欠债的张二捡邻家儿媳梳落的头发编成辫尖，塞进债主的包袱。还有人花光了钱、逃了学，剪下自己的辫子说是遇害。</p>
+<p>孔飞力对此有一个很重的判断。他说清剿是“扔在大街上的上了膛的武器”，好人坏人都能拿起来用。平日里得不到公道的人，忽然有了一种伤人或自保的力量。术士偷魂是想象出来的权力，告人偷魂却是真的权力。这两样东西都说明普通人手里几乎没有别的办法。</p>
+<p>和尚和乞丐在这套逻辑里最吃亏。皇帝认定背后是妖僧和失意文人，村民本来就怕外来的出家人，两边各有理由，却指向同一批人。作者称之为朝廷和民间的某种共谋。</p>
+<h3 class="marker">皇帝要对付的另一个对手</h3>
+<p>书的下半部把目光转向皇帝和官僚。官僚机器靠规章运转，规章既约束官员，也保护官员。年度考语尽是“办事干练”一类套话，督抚护着自己举荐的人，密奏也常常事先通气。弘历早就看在眼里，屡次发火，却很难靠常规手段改变。</p>
+<p>谋反这类政治罪打破了常规。面对危及王朝的大案，官员不能再拿辖区界限和办事程序当挡箭牌，皇帝可以绕过部院章程，直接追问某个人是否忠心。弘历训斥江苏官员，用的词是辜负恩典、沾染恶习。这些话平时就憋在他心里，叫魂案给了出口。</p>
+<p>这里容易读成皇帝故意拿假案整顿官场。作者没有走到这一步，他认为这样说超出了证据的许可。弘历当时相信危险是真的，也确实借这件事敲打了官员，两者可以同时成立。说皇帝利用了政治罪，并不比说政治罪利用了皇帝更接近真实。</p>
+<p>弘历对异端的两次最严厉清剿，都发生在清军打仗受挫的时候，1768年缅甸之役正陷在丛林里。作者认为这股怒气可能给清剿添了火。后来1810年和1876年又出过剪辫恐慌，朝廷有别的顾虑，都没有发动全国追捕。谣言相似，上面怎样接手，结果就大不相同。</p>
+<p>他还提出一个更远的设想。弘历的父亲花大力气整顿财政和弹劾制度，想靠制度管住官员。到弘历手里，官僚的关系网已经盘根错节，常规控制越来越吃力，围绕政治罪做动员就成了顺手的替代办法，后来的文字狱也可放在这里看。作者说皇帝未必蓄意如此，是性格和处境把他推了过去。</p>
+<p>所以第六章以后的清剿同时是两场追捕。明处追的是妖党，暗处皇帝在追究谁瞒过他、谁在敷衍。弘历手里还有织造这类眼线，督抚们猜不到他已经知道多少。江苏高官正是因为织造的密奏，才被发现春天的案子没有上报。一句话说漏，往后每一份奏折都要在怀疑中被读。</p>
+<p>官员的应对又反过来加深皇帝的怀疑。他们越是说本省平静，弘历越觉得这是老习气。阿思哈起初报称河南的剪辫案已经绝迹，挨批以后很快报出十六起。皇帝自批果然不出所料。下面交上来的数目跟着上面的态度走，这样的数目又成了继续追捕的理由。</p>
+<h3 class="marker">官僚怎样往后拖</h3>
+<p>官员无法公开抗旨，却有别的办法。江西巡抚吴绍诗奏报布下了严密的查访网，结果一个人也没抓。有的官员建议整顿保甲、重新登记僧道，把急案改成慢慢办的公事。湖广总督亲赴长沙会审，多拉几个高官一起担责任。</p>
+<p>这些做法里有懒惰，有自保，有对妖术的不以为然，很难说是出于正义。可它们合在一起，确实拖住了狂热。最后让案子翻过来的，是傅恒、刘统勋这样的少数重臣，他们敢于告诉皇帝供词是假的。</p>
+<h3 class="marker">作者的落点</h3>
+<p>全书结尾给了官僚一种很克制的喝彩。这套官僚体制谈不上可爱，它自己就在压碎无辜者的踝骨。但它的迟缓、隐瞒和按部就班，也能挡住一阵风暴。清代没有法律能约束皇帝，能起一点作用的是几个敢讲话的大臣，而他们的底气来自一套自认承担着文化传统的精英教养。</p>
+<p>中译本序里有一句话，“每个社会都以自己的方式对政治权力的限度作出界定。”全书最后谈到，帝制垮台以后，支撑那种胆识的制度和文化也垮了。如果统治者直接操纵民众的恐惧，异见者和被贴上标签的人就会成为目标。他的结语是“没有什么能够伫立其间，以阻挡这种疯狂。”读到这里可以明白，一个研究1768年的人心里装着二十世纪。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>三处值得停下来看的地方</h1>
+<p class="lead">这本书好看，常在它让案卷里的人自己说话。下面三处分别看审讯、朱批和一个词。</p>
+<h3 class="marker">十一岁孩子面前的一颗梨</h3>
+<p>张四父子到北京后，军机大臣问跪在堂下的秋儿，父亲如果不是张四儒，你当初为什么承认。孩子回答说，知府问父亲叫什么，他说叫张四，知府说明明是张四儒，接着拿夹棍吓他。供认了就有东西吃，还叫人递给他一个梨。</p>
+<p>他的原话是<span class="anchor">“我看了夹棍害怕，又不知道张四儒是什么样人，所以随口承认的。实在我父亲并不叫张四儒。”</span>一个字的差别，在官员笔下就是妖党要犯和讨饭父亲的差别。</p>
+<p>这段话动人，在于孩子没有控诉谁。他只是按顺序说出听见什么、看见什么、得到什么。夹棍和梨放在一起，一个假供的制造过程全在里面了。审他的官员未必存心害人，他们需要那个“儒”字，因为上面正在等这个人。</p>
+<p>案子的结局让这段话更沉。张四被押到北京时两腿化脓，全身黄肿，还得着痢疾。军机大臣一面审一面请医生，他还是在10月25日死于狱中。大臣们随后认定他并非要抓的人，由官府出钱买棺，秋儿交原来押解的差役带回。</p>
+<p>前面各省奏来的口供，姓名、地址、数目俱全，读起来很像真的。到这里再回头看，就明白细节可以由受刑的人和审讯的人一起凑出来。全书问权力怎样运作，这颗梨给了最小也最清楚的一个样本。作者把大段问答原样抄出，自己几乎不插话，分寸很好。</p>
+<h3 class="marker">巡抚和朱批对话</h3>
+<p>河南巡抚阿思哈抓不到人，便奏称妖人行踪诡秘，必定有隐身邪术。弘历在旁边用红笔反问有没有这种道理。阿思哈赶紧改口，朱批骂他<span class="anchor">“无用废物！”</span>他自称<span class="anchor">“臣至愚。”</span>皇帝接着批道<span class="anchor">“竟是至愚。”</span></p>
+<p>单看很像一段滑稽戏。奏折发回来时，红字就写在臣子自己的句子中间，他每一处退让都有一句回击等着。按惯例，他下一次回奏还要把这些骂自己的话恭恭敬敬抄一遍。</p>
+<p>孔飞力把这种场面同另一种文字放在一起看。督抚上任要写谢恩表，说自己凡庸愚陋，蒙皇上格外施恩。平日的自贬和此刻的挨骂用着同一套关系语言。臣子是皇帝的自己人，所以可以像训儿子一样训。规章保护得了一个官员的俸禄和品级，保护不了他在皇帝心里的位置。</p>
+<p>更可笑也更紧张的是阿思哈接着解释自己的勤勉。他说省里正开科举考试，考官照例用蓝笔，他却随身带着墨笔，好随时写奏折报告妖术案。皇帝批了四个字，意思是这同案子有什么关系。一个巡抚被逼到要拿带了哪支笔来表忠心，手里确实已经没有别的东西可交。</p>
+<p>隐身术那句话本来荒唐，可它也是被逼出来的。皇帝要结果，现实里没有结果，官员只好向妖术借一个解释。皇帝嘲笑他信邪，自己发动清剿的前提却正是确有妖党。这个缺口，君臣两边当时都绕不过去。</p>
+<p>这个缺口的代价落在别人身上。阿思哈此前把病重的和尚海印拉到街市斩首，为的就是让上下看见自己动了真格。朱批说这样更不成事，人头已经收不回来了。皇帝和巡抚之间的每一轮责骂，往往都会变成下面嫌犯身上更重的压力。</p>
+<h3 class="marker">招魂和偷魂用同一套话</h3>
+<p>第五章写民间信仰，有一处让人后背发凉。孩子受了惊、生了病，父母认为魂走丢了，就喊着名字叫他回家。安徽的一场招魂里，一个人喊乃喜你在哪里玩，快回家吧，另一个人在后面替孩子答应回来啦。</p>
+<p>术士偷魂做的事形式上几乎一样，也是念名字，也可以借贴身衣物，方向相反。作者写道<span class="anchor">“术士以谋命为目的的作法程序竟然同挚爱孩子的父母所从事的礼仪活动有着相同的语言表述方式”</span>。最温柔的仪式被倒过来用，就成了最可怕的罪行。</p>
+<p>有了这一层，才懂得萧山那对父母为什么听见和尚问名字就追出来。在旁人看来是一句客套，在他们耳中是有人拿走了开启孩子性命的钥匙。愤怒的背后是一个父母很熟悉的担忧，婴儿和幼童本来就容易夭折，病因又说不清。</p>
+<p>作者在这里没有把村民写成愚昧的一群。他让读者先看见他们怎样爱孩子，再看见这份爱怎样变成向陌生人挥去的拳头。全书对恐惧的分析，在这一节最贴近人。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>案卷里的权力，读到什么程度</h1>
+<p class="lead">这是一本很扎实也很耐读的史学著作。它最有力的部分是案卷细读，推得远的部分需要读者自己掂量。</p>
+<h3 class="marker">最让人信服的地方</h3>
+<p>我最信服它对口供怎样产生的呈现。地方官先认定妖党来自南方，用刑时顺着这个想法追问，囚犯照着问话编，编出的姓名再发往邻省抓人，抓到的人又受刑。每个环节的人都在应付自己眼前的压力，合起来却造出一个全国性阴谋。</p>
+<p>第二个长处是把官僚写活了。谁早知道却没报，谁把急事办成公事，谁拉同僚一起担责，书里都有奏折和日期。做管理的人读了会认出一个熟悉的难题，上级催得越急、追责越重，下面送上来的东西就越可能是按要求做出来的。信息和考核绑在一起时尤其要留神。</p>
+<p>第三个长处是耐心区分层次。村民、皇帝、官员各有各的盘算，作者没有用一个愚昧或者一个专制把它们全盖过去。他肯说哪些是推测，哪些证明不了，读者因此知道脚下哪一块是实地。</p>
+<h3 class="marker">要打折扣的地方</h3>
+<p>官僚拖延起了缓冲作用，这个结论要分开看。吴绍诗是否存心敷衍，主要靠推断；苏州抓教徒是不是为了交差，作者自己说无法证实。把各种迟缓归为对专制权力的抵制，说得通，证据的强度并不整齐。</p>
+<p>普通百姓那一层也偏弱。我们听到的村民和囚犯，几乎都经过官府的记录，很多还出在刑讯之下。关于他们为什么害怕，作者大量借助后来的民俗资料和别处的人类学研究。经济压力同恐慌的关系，他也老实地说证明不了。这部分宜当作有根据的解释来读。</p>
+<p>结尾的受困扰社会和零和竞争之说，把1768年一下接到了现代，很有启发，跨度也大。它更像作者带着二十世纪的记忆发出的追问，不能当成由这批档案直接推出的结论。</p>
+<p>书里也有缺席的人。作者自己交代，叫魂档案里看不到没有官职的读书人在做什么，地方士绅在整个危机里躲得很远。他们是否劝过乡民、护过僧人，这本书回答不了。把官僚当作唯一的缓冲层时，要记得这个空白。</p>
+<h3 class="marker">怎样读</h3>
+<p>时间紧的话，读第一章、第六章到第八章，故事已经完整。想看作者的思想，再读第九章和第十章。第九章开头同韦伯和普鲁士研究对话，读起来费劲，可以先跳到考语和朱批那些实例。第三章讲剃发与汉化，不要略过，否则看不懂皇帝为何反应那么大。第四、五章讲律例和信仰，适合有兴趣时细读。</p>
+<p>它适合想弄懂组织和权力怎样失灵的人，也适合爱看案件的读者。只想要紧凑情节的人会嫌官员名字太多，记住弘历、富尼汉、高晋、傅恒、刘统勋就够用了。中译本文字顺畅，书里称皇帝为弘历，初读时记得他就是乾隆。</p>
+<p>这本书今天仍能回答一个问题，当上面要结果、下面怕追责、旁人又能借机报私怨时，假的东西怎样一步步变成定案。它回答不了的是，光靠几个敢说话的人够不够。1768年恰好有傅恒和刘统勋，下一次未必有。</p>
+<p class="closing-quote">审案的人越急着找到那个人，就越要问一句，手里的证词是怎么来的。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本解读依据孔飞力《叫魂》中译本（陈兼、刘昶译，上海三联书店）电子文本通读写成，第四部分的评价为解读者个人判断。</p><p>2. 所据电子版为网络制作本，无版权页年份与ISBN，文末自述缺两张图和部分参考书目；个别文字有扫描错误，萧山、肖山混用，本文用萧山。</p><p>3. 书中日期多由阴历换算为阳历，本文照录；口供内容除注明经复审否定者外，也多出自刑讯环境，不能当作实情。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《叫魂》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%8F%AB%E9%AD%82#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
