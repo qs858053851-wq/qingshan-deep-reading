@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>星星、雪、火 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   不敢懈怠：曼德拉的总统岁月";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head><body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%98%9F%E6%98%9F%E9%9B%AA%E4%B8%8E%E7%81%AB#catalogue" title="把《星星雪与火》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE</div><div class="cover-title">星星、雪、火</div><p class="cover-sub">一个诗人回想自己在阿拉斯加设陷阱过活的二十五年</p></div>
+<div class="cover-meta"><p><strong>著者</strong>[美]约翰·海恩斯（John Haines）</p><p><strong>译本</strong>尤可欣 译，马可孛罗文化，2023年2月初版</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">学认雪地，开路建屋，一月里查陷阱的三天，旅店里的故事，老邻居与蝙蝠</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">靠杀生换来的知识是什么，它怎样改变一个人，离开以后还剩下什么</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">两个不说话的猎人，冰层下的树叶，雪夜里敲门的人</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 我的看法</span><span class="toc-desc">写得最硬的是手上的事，留白最多的是人生，附读法</span></a></div></div>
+<div class="section" id="layer01"><div class="layer-tag">第一部分</div><h1>这本书讲了什么</h1>
+<p class="lead">一个年轻的退伍海军到阿拉斯加内陆定居，跟老邻居学设陷阱，几进几出，前后约二十五年。多年以后他在别处写下这些篇章，回想那片雪地教给他什么。</p>
+<div class="primer"><p><strong>三十秒版本</strong>　1947年，海恩斯来到塔那那河边的理查森。他向老人学下套子，开出约三十哩山径，靠猎物和毛皮过日子。书里有查陷阱的行程、旅店厨房的故事、灰熊、死亡和冰，最后写到老邻居一个个离世，蝙蝠来了又走。</p></div>
+<div class="primer"><p><strong>读法</strong>　这是一本散文集，篇章不按年月排列。适合喜欢自然写作、愿意慢读的人。第一次读可以从《圈套和陷阱》《三日》《走出影子》读起。</p></div>
+<table class="cast"><tr><th>人物</th><th>身份</th><th>在书里做了什么</th></tr><tr><td>海恩斯</td><td>作者，诗人，曾在太平洋当过三年海军</td><td>讲述者，学打猎、设陷阱、盖屋</td></tr><tr><td>埃里森</td><td>早年移民，经营公路旅店和酒吧</td><td>教作者下套子、剥皮前怎么杀狐狸，爱讲故事</td></tr><tr><td>马文</td><td>理查森最老的居民</td><td>沉静地讲灰熊和旧事</td></tr><tr><td>佛莱德·坎贝尔</td><td>本地资历最深的猎人之一</td><td>教作者烤豪猪，留下许多山径和见闻</td></tr><tr><td>汉斯·塞帕拉</td><td>河对岸的老猎人，芬兰人</td><td>讲出一袋人骨的故事</td></tr><tr><td>乔</td><td>作者山居时的同伴</td><td>在家做饭、煮狗食，也同去小屋</td></tr></table>
+<h3 class="marker">雪地上的第一课</h3>
+<p>全书从雪写起。对住在雪里的人，雪天天有新内容。地鼠的细痕钻进一个洞，雪貂的脚印跟了进去。一月底的一个早晨，作者走路回家，在河流交界处看到三匹狼围斗一只公麋鹿的全部痕迹。他猜是母狼在教两只幼狼打猎，而那天麋鹿似乎占了上风，跳进赤杨林走了。</p>
+<p>这样的眼力是学来的。刚到理查森的第一个冬天，他二十几岁，对北地一无所知。快七十岁的邻居<span class="anchor">埃里森</span>腿脚不便，仍带他到旅店下方的林子里，用细铜线结活圈，架在野兔走的路上，收工时说“等着瞧吧！男孩”。第二天，两只野兔冻死在圈套里。</p>
+<p>几个星期后，他用兔肉作饵捕到一只狐狸。不能开枪，弹孔会让皮子掉价。他照埃里森教的办法，用树枝敲晕它，跪在雪里扭断它的脖子。事后他站着看那具瘫软的身体，感到害怕，认出这件事剥掉浪漫以后就是“一种骗局、为饥渴设下的圈套”。他克服了恐惧，觉得自己得到了一些东西。</p>
+<p>那年冬天他只偶尔下套，多数时间修屋、补衣服、读带来的书，去听老居民讲过日子和干活的事。开春以后他穿着雪靴往远处漫游，开始写身边山林的故事。</p>
+<h3 class="marker">自己开出来的领地</h3>
+<p>第二年秋天他离开了。几年后的五月，三十岁的他带着年轻妻子回来。那时野兔满地，山猫多得像家猫，资历最深的猎人坎贝尔一冬捕了五十只山猫，预言一年之内它们就会消失。两年后果然几乎见不到山猫和野兔，他偏在这个荒年重新设陷阱。婚姻这时也走到决裂，只剩他、四只狗、雪橇和一些书。</p>
+<p>收获太少，他只能往远处走。他花了三年开出约三十哩路径，又修好两间旧木屋，还和第二任妻子辛苦三个月，在班纳溪支流旁盖了一间新的。他说自己在这片领地里“既是唯一的统治者也是唯一的劳动者”。山径走熟了，哪根枯枝能引火，哪处坡地出过什么事，都像自家院子。</p>
+<p>一年有固定的次序。夏天种菜、采莓果、打鱼、伐木，八月底天黑回来，忙着收马铃薯、收网、拖船上岸。雪落以后下陷阱，冬至后日日早出晚归，猎貂季过了接着捕河狸，到春末收线圈、数毛皮。工具也就地取材，捕山猫的套子是用淘金溪流里废弃的绞盘缆线拆成的。</p>
+<p>这门营生挣钱很少。有个丰收的冬天，他捕到二十只貂、一对山猫和一两只狼，卖了不到三百元，已占全年收入近三分之二。他也有自己的分寸，不肯把一地的动物捕光再换地方。邻居的狗被他的郊狼套勒死，他从此不在家附近的河边下套。夜里他还会梦见自己被套住冻僵，一双黄色的大眼盯着他。</p>
+<p>捕河獭最能看出辛苦。要在零下的天气里凿穿塘冰，把山杨木诱饵和兽夹沉到水底。他第一次得手是在晚春，一只约四十磅的黑河獭，他站在冰上，胜利和后悔混在一起。另一年塔那那河泛滥结成层层厚冰，他凿开只见一间空冰室，只好放弃。</p>
+<h3 class="marker">厨房里的故事和路上的灰熊</h3>
+<p>冬夜，埃里森、马文和年轻的作者围坐在旅店厨房喝掺酒的咖啡。埃里森讲两个猎人见了面一句话不说。马文讲一队人被一头灰熊堵在窄谷里，跟在它后面慢吞吞走了三天。还有奇瑟姆的事，他的木屋半夜起火，他穿着拖鞋在零下三十度里走了两哩，两个陌生男人用温热的灯油给他揉脚，救回了他的腿。</p>
+<p>作者自己也遇过熊。一个夏日他带着小狗<span class="anchor">娃娃</span>去卡宾溪小屋，在溪中看见一头巨大的灰熊。他挥臂跳脚想吓走它，熊反而直冲过来。他开了一枪，熊在几呎外站起来，他本可再开一枪，却停住了，熊转身逃走。他过溪找血迹，一滴也没有。第二天回程，开枪的地点留着一团新鲜熊粪，弹壳就在旁边。</p>
+<p>多年后写这件事时，他还给自己编过另一个结局，熊扑倒他，他朝熊喉咙开了最后一枪，带着满脸伤疤活下来。他坦白那里面装着童年对荒野和勇气的全部幻想。另一篇写坎贝尔教他烤豪猪喂狗，先用火燎掉针刺，再用棍子敲净，剁块煮成玉米肉粥。做法粗野，他回想起来却觉得像献给森林神灵的祭仪。</p>
+<h3 class="marker">一月里的三天</h3>
+<p>全书最完整的一段行程发生在一月。清晨六点，零下三十一度，作者辨认猎户座和北斗，生火，穿上三双羊毛袜和自己缝的麋鹿皮鞋，七点半前出门，步行去班纳穹丘下的小屋。一路上他敲掉陷阱上的霜，重设诱饵，穿过八年前因铺设输水管而砍光的山脊，收起冻死的貂，打死还活着的貂和一只意外被夹住的山猫。</p>
+<p>第二天他在小屋凿冰取水，炖麋鹿肉，读一本英译的《埃涅阿斯记》，读几行就睡着。剥山猫皮剥到一半，跳蚤爬出来，他赶紧把整只拖回门外冻着。第三天他从另一条山径回家，途中一只红狐狸只夹住了脚趾。他本想打昏它放走，最后还是扭断了它的脖子。到家后行李卸下，乔在做饭，他心里很快活。</p>
+<p>这几天几乎没有事件，写的是次序。怎样把炉灰里的炭拨到前面引火，怎样挑桦木、立起离地的木桩陷阱，怎样砍云杉枝围住诱饵防鸟。走在结冰的溢流上要用木杖探路，饿了啃冻饼干，攥一把雪化成冰来吮。读者等于跟他走了一趟。</p>
+<h3 class="marker">春天、狼和失踪的人</h3>
+<p>接下来的几篇节奏放慢。四月，他坐在锯木架上晒太阳，看木匠蚁爬行，盘算种菜、造船。十一月，三十三岁的他独自做套子，从杂志上看到远方的名字，觉得都不真实。至于狼，现实里从没有故事书里追着雪橇的狼群，他见到的多是足迹和月下的影子。一个春夜他听见河对岸狼群合唱，只有短短几分钟。</p>
+<p>北地常有人消失。有邮差在零下六十度赶路，冻死在一堆漂流木旁。汉斯讲得更离奇，他在塔那那河的沙洲上发现一个用缆线捆扎的帆布包，里面是人骨。他认定那是多年前的捕兽人马丁，马丁曾闯进别人的猎区，和坎贝尔及其合伙人大吵过。等汉斯再去，包裹已被河水带走。作者推想过一场谋杀，也写明没有人能确定。</p>
+<h3 class="marker">杀鸡、黄昏和第一次看见死亡</h3>
+<p>有几篇写得很小。1947年九月，他帮埃里森给旧马厩抹泥缝，埃里森问他打过仗没有，他答当过三年海军，不愿多谈。后来两人在马厩里杀鸡，这是他第一次屠宰家禽，又怕又看得入神。《暮色》写飞鼠、狐狸、土拨鼠、山猫，还有一只被他学叫声引出来的豪猪，它用后腿站起来打量他，发现上当后默默走了。</p>
+<p>马厩外那块云杉木墩上，他按住鸡，埃里森挥斧，没了头的鸡还站起来奔跑。天黑前两人提着三只鸡回旅店厨房。他独自往家走，辨认路边的树影，站在河岸高处看黄色的暮光，觉得自己有好一阵子也属于那片风景。</p>
+<p>《死亡》一篇回到童年。十三岁左右，他在野地里独自碰见一只被撕开的兔子，第一次懂得死亡是最寂寞的孤独。成年以后他面对死亡反而平静。十月的一天，一只公麋鹿自己走进他的院子，他追上山开枪，独自开膛，把肉拖下山。紧接着的《冰》写河水怎样一层层冻住，冰怎样嘶嘶作响、呻吟和轰鸣。</p>
+<h3 class="marker">老人们一个个走远</h3>
+<p>《一把斧头和螺旋钻》转向人。一个老人坐在屋里向来客重讲淘金年代，一个瑞典口音的老人独自揉面、等麋鹿。七十出头的汤姆要在单帆布帐篷里过冬，作者冒失地问他行不行，伤了对方。一位瑞士来的老朋友离开住了四十年的湖畔，住到西海岸弟弟家，喝着威士忌努力认出来客。作者把这些老居民称为自己的族人。</p>
+<p>他记得汤姆那顶帐篷里样样整齐，衣服洗过，床铺好，全部家当用一辆大手推车就能拉走。瑞士朋友从前总从地窖里拿冰啤酒招待人，如今房间铺着地毯，没有木箱和火炉。告别时老人在草坪上紧紧握住他的手臂，他知道对方认出自己了。</p>
+<h3 class="marker">蝙蝠和一个梦</h3>
+<p>《影子》写到一个十月傍晚，院子里出现了蝙蝠。这么北的地方本不该有它们，书上写的栖息地在南边几百哩外。它们此后四年在夏末秋天来访，后来再没回来。作者由此谈到人类对蝙蝠和野兽的种种传说与恐惧。末篇《理查森，一场梦》里，一个看不清脸的人在雪夜敲旅店的门，屋里早已没人，他转身走进风里，雪填平了脚印。</p>
+</div>
+<div class="section" id="layer02"><div class="layer-tag">第二部分</div><h1>作者想告诉我们什么</h1>
+<p class="lead">这本书反复追问的是，一个人把自己交给雪地的规矩以后会学到什么、变成什么，这些东西又能保存多久。</p>
+<p>海恩斯要的知识得从手上来。他承认陷阱残忍，也知道有人会把它看成纯粹的屠杀，接着说这一切换来的是“一种必要的知识”。只有剥过皮、摸过筋腱和关节，人才知道一只动物是怎么长成的。可他立刻补上一句限制，动物的生命异于人类，再熟悉也总有看不透的地方。熟练和敬畏在他这里同时增长。</p>
+<p>第一只狐狸让他看清这种知识的代价。后来在雪地里认脚印、认尾巴和翅膀的印痕，他觉得自己像类人猿在发展一种新语言，进入一个原本熟悉又忘掉的世界。这层意思在序里说得更明白，狩猎、屠宰、跋涉属于人类最底层的经验。他认为经验缩不成公式，因为它闻过血和肉的气味。</p>
+<p>到了三日之行，知识变成一种生活方式。他在小屋前看星空，想到住在这样偏远处的人每天读的是天气，而<span class="anchor">星星、雪和火，是他阅读最多的一种书籍</span>。书名就从这里来。砍柴、提雪、倒水都要走到露天，人类写的书和做梦的脑袋暂时搁下。回到家后他写自己头脑不再制造没完没了的想法，内在的自我重新活了过来。</p>
+<p>这种生活也在改变他。书里最直白的话是“当我进山林的古老生活方式一段时间之后，我自己也成了一头野兽。”另一处说他把人性抛在身后，变成雪地里的一个生物。读者容易把这理解成回归自然的浪漫宣言。文本的实际立场要复杂得多，说这话的人照样扣扳机、卖毛皮、算收入，照样半夜睡不着。</p>
+<p>最紧的一处在三日之行末尾。他看着自己的双手，想起它们在动物温热的身体里摘取过心肺肝肠，接着问自己，做到这一步，会不会有一天也杀人。他不知道，猜想在愤怒或自卫时也许会。他又想起战争，见过漂在太平洋岛屿外海的死者，承认自己无法假装置身事外。林中杀生于是同人类的罪责接上了。</p>
+<p>他对此没有给出开脱。他说在这片地方生命是平等的，他捕兽同山猫捕兔一样，可作为人，心里始终困惑。那只麋鹿倒下时，他感到敬畏、后悔、欣喜和解脱混在一起。一只完好无伤的朱顶雀冻死在雪堆上，他握在手里想，鸟和人同样易碎，这一点人很快就忘，也许非忘不可。</p>
+<p>《死亡》把这条线往回追到童年。那只撕开的兔子吓得他绕路走了很久，后来同样的事见得多了，他却常常异常平静。平静是荒野生活练出来的，可写到杀生时，他常停下来细看那只动物的眼睛、毛色和体温。手越来越快，眼睛一直没有移开。</p>
+<p>序里还有一层意思。他说有些事像发生在古老部落所说的“梦幻时刻”，在荒野里的跋涉、狩猎和宰杀属于很久很久以前。所以书里的篇章不按年份走，1947年的马厩排在晚得多的行程后面。对他来说，第一次下套和多年后的重访可以并排放着，两者碰的是同一件古老的事。</p>
+<p>所以这本书的另一半是关于时间。序里说得清楚，“最主要的还是关于时间”。坎贝尔在五十年代末去世，探矿坑塌陷，理查森的墓园滑进了河里。1947年抹泥缝的那个下午，他已隐约知道这个偏远世界正在消失，而自己也是改变它的一份子。汤姆、瑞士老友、看不清脸的敲门人，排在全书后半，把个人的手艺放进一代人的退场里。</p>
+<p>那么什么能留下。他给出的答案很朴素。老居民用磨损的工具和安定的日子让后来人知道自己曾是什么样的人，一个人活得够久够好，也会变成土地上的一个记号，可以在黑树皮的琥珀色刻痕里找到。《影子》又推远一步，蝙蝠不再回来，缺掉的是一种生存的可能。这里的关切已从他个人的记忆扩到大地本身。</p>
+<p>《冰》和《影子》还提醒人，大地自有记性和遗忘。头骨慢慢沉进苔原，雪上的故事过一场风就没了。能读出它们的，是在那里住得够久、看得够细的人。这样的人走了，书页还在，读书的眼睛却少了。所以他要趁自己记得，把知道的一样样写下来，怕它们“永远消失”。</p>
+<p>这是一种读法。海恩斯没有喊保护自然的口号，也没有劝人进山。他写过不过度猎捕、给一地留种子的主张，理由很实际，自己将来可能还要住回来。他更在意的，是让那段经历在复述中再亮一次。序里说，没有这些过往经验，人就无法同世界建立真实的关系。</p>
+</div>
+<div class="section" id="layer03"><div class="layer-tag">第三部分</div><h1>最精彩的几处</h1>
+<p class="lead">三处都很安静，一处没有话，一处没有动静，一处没有回应。</p>
+<h3 class="marker">两个不说话的猎人</h3>
+<p>这是埃里森在厨房里讲的故事。一个独居的猎人熬了太久，想去见见另一个人，套上狗走了一天。傍晚到了，对方开门看他一眼，没挥手也没开口，回屋时把门半开着。两人在灯下各坐一头，吃饭、喝茶、铺床。书里这样写，“两个男人坐下，从冒着热气的锅子里舀出炖煮的食物到自己的盘子里，然后沉默地吃着。”</p>
+<p>第二天清晨，两人照长久的习惯各做各的活，看天色，看温度计，抱柴，提雪。客人穿好衣服要走，“他停了一下，看似终于要开口说话，半身转向安坐在桌边的男人，然后开了门走向院子。”主人走到门边，看他对狗低声说了句什么，雪橇就往家去了。</p>
+<p>字面上什么都没发生。可那扇半开的门已经是邀请，倒扣的小木桶已经是座位。海恩斯只写动作，一件接一件，写得很慢，读者等着那句话，等到客人转身时心里一紧。中间还插进其中一人夜里的回想，他为什么来这里，放弃了谁，这些念头他也找不到字眼说出口。沉默里装着两个人选择孤独的全部价钱。</p>
+<p>还要看他怎样安排时间。头一晚是吃、喝、添柴、铺床、熄灯，第二天早上是生火、做饭、抱柴、提雪，两人不用商量就知道该做什么，可见他们的日子有多相似。主人不必问客人要什么，因为他自己过的是同一种日子。客人醒来一时想不起身在何处，看见另一个人影，才知道自己不在家里。</p>
+<p>讲完以后，马文笑得别扭，作者分不清他信不信。故事本身因此带着酒桌传说的味道。作者当时年轻，只有听的份，却发现自己也融进了那群从各地漂来、多数时候各自散开的单身男人。全书追问一个人在这种生活里会变成什么，这里给了一个样子，他仍需要另一个人，只是已经不太会用话去要。</p>
+<h3 class="marker">冰层下的树叶</h3>
+<p>《冰》的结尾，作者走到河边一处结冰的浅池。风把薄雪吹走了，冰面磨得光亮，能站人。他弯腰往下看，像隔着深色厚玻璃。赤杨叶还带半边绿色，桦叶、白杨叶、柳叶有的成堆，有的散开，有些仍是亮黄和橘红，更老的叶子在淤泥里发黑。“里面是一个静止、冰冷的世界，有点像黑夜，伴随着一群恒久不变的星星。”</p>
+<p>这一段妙在前面铺了很长的声音。冰糊嘶嘶地挤，浮冰摩擦撞击，他还预想仲冬的开裂声和开春打雷一样的崩塌。到了这个小池，声音全停了，笔只跟着眼睛走，一种叶子一种颜色地数过去。他没有说自己感到什么。结晶的气泡被他看成星星，书名里的星空像是挪到了脚下的冰里。</p>
+<p>它也接着全书的问题。落叶保住了颜色，代价是再也不动。这本书做的事与此相近，把几十年前的气味、声音和手势封进文字里给人看。海恩斯在序里说经验一旦离弃就很难复原，这池冰让人看见复原能走到哪一步，可以看得很清楚，手伸不进去。</p>
+<h3 class="marker">雪夜里敲门的人</h3>
+<p>末篇只有几百字。仲冬下雪的夜里，一个裹着宽大雪衣的人沿公路走向理查森。作者试着认他，先说可能是汉斯，又改成马文，又改成赫许伯格，最后承认认不出来，也许是个陌生人。那人走上旅店阳台，跺掉鞋上的雪，敲门，听，再到大窗前敲玻璃。没有狗叫，没有灯。</p>
+<p>写房子的空，他挑的都是具体的东西。烟囱不冒烟，排烟管的盖子结了硬壳，屋檐下也没有冰柱，因为很久没生火了。读过前面的人会记起另一个雪夜，奇瑟姆拖着冻僵的脚走到湖南端一家旅店门前，屋里两个男人开门把他扶到炉边。埃里森在理查森旅店的厨房里敲着酒瓶学过那脚步声。这回敲门，没有人来开。</p>
+<p>末了一句是“当他走过之后，雪填满了他的足迹。”他本人刚走进黑暗，痕迹就没了。全书从读雪上的足迹开始，到足迹被雪盖住结束。狼和麋鹿的故事当初还能从雪面读出来，这个人的故事已经读不到了。海恩斯把题目叫作一场梦，梦里没有一张认得出的脸，那个敲门人可以是任何一位老邻居，也可以是回头寻访的作者自己。</p>
+<p>这篇放在最后，也换了一种写法。前面的篇章大多用我来讲，带着年月、地名和人名，到这里只剩一个第三人称的男人。我退场了，记忆交给一个谁都认不准的影子，读者只能像当年读雪一样，从几个动作里猜他是谁、为什么来。</p>
+</div>
+<div class="section" id="layer04"><div class="layer-tag">第四部分</div><h1>我的看法</h1>
+<p class="lead">这本书最让人信服的是手上的事，最让人想追问的是手以外的事。</p>
+<p>我信服它的诚实。写捕猎很容易滑向两头，一头是硬汉传奇，一头是事后忏悔。海恩斯两样都写进来，又都不让它独占。灰熊那篇尤其好，他先承认自己舞手大叫很可笑，再承认不肯逃是某种骄傲，最后亲手写出幻想中的壮烈结局让人对照。一个肯这样拆自己的人，写下的铜线粗细和貂的重量也更可信。</p>
+<p>我存疑的是他独占山野的满足。他坦白说“希望这整片区域都属于我一个人”，可书里处处显示他的生活靠着别人，埃里森教手艺，坎贝尔教烤肉，城里皮货商收皮子，公路和旅店就在山下。原住民在书里几乎只是一笔带过，早年用筋做圈套的印第安人，某位老人擅缝毛皮的妻子。这片土地更早的主人，他没有展开。</p>
+<p>省略最多的是他自己。两段婚姻各只有几句话，几次离开的原因大多不交代。离开荒野的那些年他怎样成了写作者，书里也看不到。想读传记的人会失望。另外篇章轻重不一，《影子》第三节罗列各地蝙蝠传说和偏方，读起来像摘抄，比前面的亲眼所见弱得多，可以快读。</p>
+<p>读这个译本有几处要留神。温度和长度沿用度、哩、呎，温度是哪种标度书里没注明。同一个人有佛莱德和佛瑞德两种写法。蝙蝠化石的年代前后说法对不上，别当科普记。卷首推荐序把两个猎人的故事说得像作者笔下的实事，正文里它是埃里森讲的一个故事，这一层转述不该丢。</p>
+<p>今天读它，它仍能回答一个问题，吃的肉和穿的皮从哪里来，亲手去做的人心里会发生什么。它回答不了人人该怎样生活，这种日子靠一片人少兽多的土地，他自己也记下了输水管、公路和荒年。最值得读的是《圈套和陷阱》《走出影子》《三日》《死亡》《冰》。想要情节紧凑和明确结论的读者，不太适合它。</p>
+<p class="closing-quote">合上书，可以留意一下自己有哪件事是用手学会的，离开它多久还记得。</p><div class="facts-boundary"><h3>事实边界</h3><p>1. 本解读依据《星星、雪、火》尤可欣译本（马可孛罗文化，2023年2月初版）全书写成，原书为繁体版，引文据此书的简体转换文本。</p><p>2. 人物、地名、数字和事件均照译本。书中温度未注明标度，原书是否用华氏未核实。蝙蝠化石年代一处作九千五百万年前，另一处作五千万年，本文不采。</p><p>3. 末篇《理查森，一场梦》与厨房奇瑟姆故事的对照、冰池与写作的联系、足迹首尾呼应，是解读者的读法，作者未明说。</p><p>4. 未查阅书外传记与评论资料。推荐序中关于作者生平的说法只见于序文，未另行核对。</p></div>
+</div>
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《星星雪与火》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%98%9F%E6%98%9F%E9%9B%AA%E4%B8%8E%E7%81%AB#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body></html>
