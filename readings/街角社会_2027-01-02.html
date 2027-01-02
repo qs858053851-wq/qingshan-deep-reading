@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>街角社会 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   街角社会";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E8%A1%97%E8%A7%92%E7%A4%BE%E4%BC%9A#catalogue" title="把《街角社会》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div><div class="cover-title">街角社会</div><p class="cover-sub">一个贫民区如何在严密的人际关系中维持秩序，又为何难以走进周围社会</p></div>
+<div class="cover-meta"><p><strong>著者</strong>〔美〕威廉·富特·怀特</p><p><strong>版本</strong>黄育馥　商务印书馆　2005　ISBN 978-7-100-04394-6</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从街角帮的闲荡与保龄球出发，追踪非法团伙、政治机器和社会流动的组织逻辑</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">从街角游戏到政治与宗教，追问科纳维尔怎样组织自身，又为何难以接通外部社会。</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">细读引言的舞台比喻、保龄球场的“安分”和附录里的自我检讨，看怀特怎样把人、地位和研究者自己写进同一套关系秩序</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 追问这本书</span><span class="toc-desc">围绕领袖威望、个人流动、警方角色、方法失误、伦理争议与当代借鉴，检验全书判断的边界。</span></a></div></div>
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<div class="primer"><p>三十秒版本：社会学家怀特以街角青年多克为向导，住进意大利移民社区科纳维尔。他从保龄球、闲荡和政治选举中看出街角帮的等级与义务，又追入大学俱乐部、非法赌博、警方和竞选组织，最终说明科纳维尔的问题不在没有组织，而在内部组织接不上外部社会。</p><p>读法：适合关心城市、移民、非正式组织和实地研究方法的人，不适合只想读黑帮传奇或善恶寓言的读者。初读可先读引言、前两章和结论，第五章的章程与委员名单、第六章的部分人名和竞选细节可以快读。本书据1993年第四版译出，人名多为化名，“种族”常指族裔；科纳维尔也是化名，作者到第三版才公开地点为波士顿北区。</p></div>
+<table class="cast"><tr><th>人物</th><th>身份与在书里的作用</th></tr><tr><td>多克</td><td>诺顿帮领袖，怀特进入社区的向导和合作者</td></tr><tr><td>奇克</td><td>大学生，意大利人社区俱乐部主任，走个人向上流动之路</td></tr><tr><td>丹尼、迈克</td><td>多克最亲密的朋友，诺顿帮核心层成员，经营过赌博</td></tr><tr><td>丘西</td><td>诺顿帮解体后形成的新群体领袖</td></tr><tr><td>大学生托尼</td><td>奇克俱乐部里的成员，与下文非法团伙成员托尼无关</td></tr><tr><td>卡洛</td><td>街角青年，科纳维尔社交和体育俱乐部后来的领袖</td></tr><tr><td>团伙托尼</td><td>经营彩票等非法生意的二老板，卡洛在俱乐部中的竞争者</td></tr><tr><td>T. S.</td><td>科纳维尔最有势力的非法团伙头目</td></tr><tr><td>萨姆</td><td>米勒帮领袖，后来成为怀特的研究助手</td></tr></table>
+<div class="lead">怀特要解释的是，一个被外界视为混乱危险的贫民区，怎样靠人的关系组织自身，又怎样决定谁有地位、谁欠谁人情、谁能向上流动。全书先下街角，再上移至非法团伙和政治组织，最后回到研究者本人，交代这些结论怎样被观察和修正出来。</div>
+<h3 class="marker">从街角地图到保龄球等级</h3>
+<p>报纸报道谋杀和受贿，统计记录浴缸、救济和犯罪率，这种描绘的错误是“<span class="anchor">其中没有人</span>”。怀特把居民放回家庭、同乡和街角关系后看到，中产者眼中“一团糟”的社区，被知情者看作“<span class="anchor">高度有组织的、完整的社会制度</span>”。第一代移民靠家族、同乡会和主保圣人节维系义务，第二代则多数成为街角青年，少数成为男大学生。</p>
+<p>多克生于1908年，3岁患小儿麻痹，左臂萎缩，却凭右手拳击、勇气和辩才建立威望。大萧条中他工作的彩色玻璃公司倒闭，他长期失业，朋友却日益增多。1937年初春，他重返街角，与丹尼、迈克和随从者形成诺顿帮。三位核心人物见多识广、善于调停，随从者则依靠相互帮忙和报答留在帮内。</p>
+<p>保龄球把这种结构变得可以观察。1938年4月个人有奖赛，奖金10美元，结果怀特第一、丹尼第二、多克第三；除怀特和没有稳定群体地位的马克外，名次几乎符合领袖预测。有人一度领先，随后去喝酒、失误并跌到最后。多克说，随从者若赢就会争吵得意，他们便安排重赛，<span class="anchor">我们必须让他们安分一点</span>。选人、起哄和赞许共同维护着球场外已经形成的位置。</p>
+<p>诺顿帮与阿芙罗狄蒂俱乐部的姑娘们交往，也曾牵动这种秩序。多克把两群人带到一起，汽车、花钱和情场挑战随即在成员间造成亲疏变化。丹尼和迈克担心被晾在一边，拉他回到老伙伴中间。多克每次都在关键选择中优先照顾他们，群体很快恢复平衡，这说明领袖既要联合多数人，也要稳住能够与他共同支撑群体的副手。</p>
+<h3 class="marker">多克退选之后，帮派怎样散开</h3>
+<p>多克三十岁仍无稳定职业，朋友怂恿他竞选州议会众议员，迈克自任竞选干事，四处召集支持。1938年7月底，多克未经商量退选，先拿32名候选人来解释，后来承认真正原因是：“问题在于对我来说，那些社会要求太多了”。宴会、票券、名片和徽章都要钱，他没有钱建立竞选所需的外部联系，还说口袋里没有200美元就不再参选。</p>
+<p>退选立刻削弱了他的号召力。迈克开始谈他的缺点，原先支持他的街角转投别的候选人，多克则长时间独自坐在理发店后排。保龄球聚会推迟、缩短，到场者从约十人减到六七人；钱和闲暇减少后，连闲荡也难以维持原有形式。领袖的地位由此显出一种条件性：名字和旧声望仍在，持续发起行动、招待朋友和联络群体的能力却已经中断。</p>
+<p>1939年1月，多克接手一个娱乐中心，让各小群体头儿参与管理，又请朋友帮衬。失窃物品很快归还，三个中心里只有他的中心被公认真正成功。经费六个月后用完，他再度失业。与此同时，丘西在诺顿街周围聚集起新的伙伴，他们等他、找他商量并照他的提议行动。多克后来能在戏剧俱乐部推翻丘西的提案，却救不回日常追随关系；丘西退出俱乐部后失去街角控制，多克帮的最后残余也随之消失。</p>
+<h3 class="marker">奇克的道路与两种组织原则</h3>
+<p>奇克8岁从意大利来美，父亲去世后卖报、拾柴，又在叔叔的私酒铺帮工。他曾大方款待朋友，却在一个自己需要一角钱买舞票的晚上遭到拒绝，从此学会保留和储蓄。他读礼仪书、模仿律师和教授的谈吐，在大学组织意大利学会并争取开设意大利语课。进入法学院时，他与母亲约定，由母亲付学费，其余费用自理。</p>
+<p>1937年1月初，奇克当选意大利人社区俱乐部主任。俱乐部有章程、干事和会议记录，目标是提高成员地位并改善科纳维尔，后来这两个目标越来越难同时实现。排演《恐怖之夜》、邀请意大利女青年会的姑娘和对外社交，使大学生与本地街角成员不断争论。奇克作风强硬，甚至引发弹劾动议；多克不愿让他受辱，没有动员支持者把他赶下台。</p>
+<p>1938年副主任选举，两名候选人各得8票，奇克以能力和贡献为由投给大学生托尼。多克一方认为他背弃了事前的口头约定，奇克则强调自己压下了对托尼的厌恶。此后乔接任主任，安抚多克一方，却挡不住奇克不断提出新方案。奇克靠一次抽彩销售重掌事务，俱乐部到最后只剩少数积极分子。两组人马也各自分流，有人留在大学圈，有人回到街角。</p>
+<p>奇克随后把精力放到俱乐部外，参与共和党政治、成立以自己的名字命名的组织，又募捐设立奖学金。宴会请动州长，第二次募捐宣布筹到一千多美元，他也获得司法部长部门的一份卑微职务。怀特借这条路线比较两种组织。街角会议主要认可非正式谈妥的事，大学生俱乐部把分歧交给程序和表决；非正式一致不足时，表决反而把裂痕公开出来。</p>
+<p>街坊文教馆加深了这种分流。职员多是非意大利裔的中产阶级，直到1940年才雇用精通意大利语的人。它奖励适应中产标准者，帮少数青年上学和上升，也鼓励受赏识者疏远街角朋友。怀特写道：“奇克为提高自己的地位而需要攒钱。多克如果想保持他在科纳维尔的地位就需要花钱。”多克若先存下竞选费，就可能先失去支持他的关系。作者因此拒绝把两人简单归为自私与无私，说他们受一贯行动模式的约束，单凭意志不足以改变。</p>
+<h3 class="marker">非法生意怎样像企业一样运转</h3>
+<p>第二编把观察抬向大人物。禁酒时期，私酒商靠竞争和暴力兼并形成垄断，1933年禁酒令废除后，经营者转向适合穷人的数字彩票。科纳维尔的彩票业主要受T. S. 控制。他早年也经历枪击和帮斗，后来更擅长建立组织、减少暴力，与只靠个人勇狠的强盗型人物形成对照。生意的红火并没有洗去强制，垄断、保护费和债务控制仍在其中。</p>
+<p>彩票从最低层代理人收注，经二老板或收款员交公司，派彩再沿原路退回。三位数赔率由730比1降到600比1。辛迪加由十来个公司头头组成，划分地盘、统一赔率、限制外来经营，并靠彼此协商分摊过重赌注。代理人若亏损，常向雇主借钱，生意风险便加深了财政依附。公司也重视兑付，即使代理人卷款逃走，T. S. 也曾自己拿钱付给中奖者，以维护行业信用。</p>
+<p>警方与非法团伙之间并非一张预先设计的勾结总图，而是许多私人关系逐渐变成惯例。二老板给巡警、便衣等交“联合工资”，公司处理更高层的关系；警方也用调动、额外勤务和晋升机会约束下属。查抄有日常形式，小代理人常被选作牺牲品，出名的大人物更易被放过。出现枪击或重大丑闻时，朋友会提前通知赌场关门，整个区域可能平静地停上几个星期。</p>
+<p>怀特因此把警察部门的重要功能概括为“对非法活动加以管理”。街面上同时存在两套标准，外界要求严格执行法律，本地关系又要求维持平安和通融。清廉强硬的警官与“新手”在危机时被派来，事后又常调走，使警方保留政策弹性。居民则依天主教对法律禁止和道德罪恶的区分，把赌博与抢劫、谋杀分开评价；非法团伙成员又靠慷慨、就业、赊借和资本投资取得地位。他们确实提供了合法机构难以提供的机会，也在制造依附。</p>
+<h3 class="marker">卡洛与团伙托尼的俱乐部之争</h3>
+<p>第五章把两种权力放进同一个小俱乐部。科纳维尔社交和体育俱乐部从理发店一群青年的聚会发展而来。迈克起初设想十名缴费老会员掌握全部权力，卡洛因坚持会员平等而拒绝加入。第一间会所很快垮掉，后来团伙托尼支付房租和电费，在后屋经营纸牌与赛狗赌博，俱乐部变成他时常停留的场所。卡洛抱怨，青年们拿他的钱赌博，他却用其中一点钱买啤酒，被叫作好人。</p>
+<p>卡洛重新组织俱乐部后，靠处理具体冲突提高声望。家具争端中，迈克声称带走家具，他原先的支持者也说法不一。卡洛让家具主人当着证人说明要求，再提出付款安排，最后方案全体通过。他既让迈克的强硬表态失去作用，又替迈克争到一部分钱，结果把迈克在理发店一帮中的领导权接了过来。</p>
+<p>1939年秋的政治争端把分歧推到顶点。迈克未经正式表决便支持一位意裔候选人，还贴标语、开支持会。团伙托尼主张对各候选人“敞开门户”，认为支持不宜预先押死，并趁机引入自己的候选人。怀特应邀发言，表示听一听其他政治家没有坏处，“敞开门户”动议以11比7通过。卡洛随后去对方候选人的群众集会，当晚俱乐部又接待另一位候选人。选举后，社区里纷纷说俱乐部是一帮容易收买的小人。</p>
+<p>卡洛当众指责三个责任人，第三个就是怀特。他后来说，自己观察别人发言，什么也不会漏掉。怀特当时没有辩解，后来在附录里承认想重新接近团伙托尼，又幻想既不得罪卡洛也让托尼感激，这次发言可能影响了势均力敌的表决。卡洛没有退出，而主张成立五人委员会，处理争议并唤回退会者。之后他推动博西球、郊游和许可证事务，逐步协调原先对立的小集团，1941年2月当选主任。</p>
+<p>卡洛在俱乐部内胜过托尼，托尼在俱乐部外仍是大人物。托尼惯于花钱、请吃和安排工作，使人欠下人情；卡洛则每天与青年在一起，靠提出办法、协调副手和办成活动取得响应。卡洛可以替俱乐部帮托尼办事，却无法像托尼那样在更大范围发动资源。卡洛本人也警惕这种恩惠，说向托尼借两块钱，对方期待的会是两百块的支持。</p>
+<h3 class="marker">竞选机器、恩惠与公共事务</h3>
+<p>第六章扩大到整个第四选区。克利夫兰俱乐部原是位于南区的爱尔兰民主党政治组织，靠选区负责人、选票、工作和捐助建立长期互惠，曾经能相当准确地预测选举结果。它的衰落来自几项变化叠在一起：居民外迁使选区网络松散，新政把救济管理部分上移，意大利选民要求本族代表，非法赌博经营者带着金钱进入政治。俱乐部自身也因房地产财源枯竭和用人失算而削弱。</p>
+<p>政治生涯有两条路。共和党人较多依靠州内上层赏识，在职位上升中离开社区；民主党人更依赖本地选票和关系，但仍须不断结交更高层的大人物。家族、同乡会、圣名会和街角帮都不能被当作整批调用的选票，政治俱乐部里的小集团也保持独立。竞选中所谓“傀儡”候选人被用来分走选票，拉票承诺也常因游说者与选民缺乏直接关系而失效。</p>
+<p>群众集会主要面向已经支持候选人的人，帮助他们维持热情并向外传播说法。演说常同时诉诸族裔、阶级、私人帮助、任职资历和获胜实力。选举日则有“床垫选民”等虚报居住安排和重复投票，选票组织层级与街角组织相互嵌合。作者没有把这种政治只归为现金交易。他指出，拿钱的选民容易觉得两不相欠，免费帮忙反而留下持续义务：“帮忙应该是互相的，是出于个人之间的忠诚，就像街角帮内的情况一样。”</p>
+<p>个人恩惠与社区改善也需要不同渠道。替一个人开脱，地方政治家找管区队长或下级法官就可能办到；给整个公园建围栏，却须同时组织底层和接通高层。萨姆组织起16个垒球球队，街角青年先找管理员、银行和地方政治家都受阻，后来经社会工作者联络两名政治人物，把压力送到市长那里。市长与工程师看过场地后，不到一周围栏建成。选民只看见候选人没兑现许诺，却未必看见中间缺少哪一层关系。</p>
+<h3 class="marker">结论把秩序与出路连在一起</h3>
+<p>结论把分散故事归纳成结构。领袖地位可以从谁发起行动、谁响应行动来识别；两个人之间的请托是对偶事件，一个人为另外两人以上发起活动是集合事件，后一类场合更容易显出等级。领袖也依靠副手，帮的分裂常起于最上层两人关系破裂，而不是普通成员突然造反。群体依习惯相互作用维持均势，剧烈变化会同时改组众人的位置。</p>
+<p>这种改组会进入人的身体和心理。一位原在诺顿帮中有特殊位置的青年，在旧帮解体后失去保护，反受新群体讥讽，睡觉时总梦见自己死去；多克把他带回核心圈子、恢复密切交往后，症状消失，球赛表现也回升。多克自己的头晕在贫穷限制交往、使他无法按习惯行动时发作，主持娱乐中心期间消失，再度失业后又发作。怀特据此强调，观察行动比单纯询问态度更能解释一个人的处境。</p>
+<p>主保圣人节展示的是同一套关系图景。信徒请圣人在上帝面前代说，正如小人物借中间人接近大人物，因此怀特说<span class="anchor">社会是由大人物和小人物组成的</span>。被访者同时否认钱能购买上帝恩惠，说明这里的关键是求情、效劳和义务。街角领袖、团伙二老板和政治家都可以在不同范围充当大人物，也都可能在面对更高权力时成为中间人。</p>
+<p>全书的题眼是：“<span class="anchor">科纳维尔的问题不在于它没有组织</span>，而在于它本身的社会组织未能与它周围社会的结构融为一体。”上升渠道被压成相距很远的两条路：商业和共和党政治可带来社会承认，却常使人在本地被视为异己；民主党政治和非法活动较能借本地关系发展，又难获外部尊重。对内最有效的忠诚，可能正是向上流动要付出的代价。</p>
+<p>怀特开出的方向是用行动增加渠道，而非劝人马上变成另一种人。娱乐中心计划证明，承认街角青年已经形成的领袖并交给他们真实责任，能够办成事；但本地领袖若只被安排做额外项目，项目结束仍被解职，问题就没有解决。多克追问学校、警局和文教馆的高层为什么总由外人占据，并说：“他们应该撤掉那张网，让我们飞。”</p>
+<h3 class="marker">研究者怎样进入、越界并重访</h3>
+<p>附录一把镜头转向怀特自己。他出身中上层家庭，学过经济学和写作，起初设计庞大的十人社区研究计划，被导师劝止。住房调查、旅馆搭讪等进入办法接连失败，最后由社会工作者介绍，于1937年2月4日见到多克。多克担保“我的朋友”能够通行，也提醒他不要靠请客花钱开路。怀特住进餐馆家庭，逐渐学会不戴帽子的规矩、少问“谁、什么、为什么”，并把笔记按群体归档。</p>
+<p>他曾为研究政治竞选而替参议员跑腿，1937年选举日正常投票后又冒名投了三次，后来承认这次经历弊大于利。真正改变研究方向的是1938年保龄球赛，他在比赛中亲身体会到同伴信任怎样推高了表现，随后说：“我拍摄的是一部活动的电影，而不是一张静止的照片”。他由此把重点从某一刻的社区截面转向群体随时间发生的变化，又开始补做其他街角帮和非法团伙的研究。</p>
+<p>研究助手萨姆帮他观察其他帮，两人对多数帮的高层判断一致，分歧还曾预示一场真实的领袖冲突。研究俱乐部时，怀特记录106种人物共同出现的组合；在462个名字里给75个画上红线，约占16%，以此检验两派划分。他又专门列表比较发起行动的事件，发现对偶事件常给出混乱印象，集合事件却更清楚地显出层级。他还与领袖组织向市政厅示威，公共浴室一周内有了热水，但跨街角委员会后来难以持续。</p>
+<p>第四版又回应了三十年后的伦理争论。重访材料披露研究地是波士顿北区，并使用若干人物真名。多克原型后来在电子工厂做到生产计划管理职务，1967年去世，生前请求怀特不要再公开谁是多克；奇克说书中事情属实，却嫌自己被写得像痞子、太势利。作者承认回馈和报酬问题复杂，也说明手稿曾交多克逐页讨论，版税很晚才出现，不能把这些经历写成简单的单向剥削。</p>
+<p>怀特也无法证明本书改变了当地制度或被居民普遍阅读。重访中，一位本地英雄组建的42支球队篮球协会曾使文教馆极活跃，拨款用完后他照样被解雇，原因是专业职位越来越看重社会工作硕士学位。附录二由萨姆本人接着写，他后来把观察和访谈方法用于军队及公共工程管理，称这套收获为“<span class="anchor">社会学保险契约</span>”。附录三的书目则把这些成果接向怀特后来的组织研究、工业关系研究和参与行动研究。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">作者反复追问的是，一个被外界看作混乱、危险的社区，究竟怎样维持秩序，这套秩序又怎样塑造人的地位、忠诚和出路。答案要从日常关系里找，也要看它同外部社会的接合处。</div>
+<p>怀特先纠正的是一种观看方式。报纸把非法团伙成员写进谋杀和受贿的新闻，统计把居民折算成浴缸、救济和犯罪率，于是贫民区成了社会问题本身。他说这种描绘的错误在于<span class="anchor">其中没有人</span>。把人放回其群体以后，中产者眼中的“一团糟”才显出另一副样子，即<span class="anchor">高度有组织的、完整的社会制度</span>。这是作者明说的立场。组织不能拿正式章程的有无来判定，首先要看人们是否持续地共同行动，并彼此承担义务。</p>
+<h3 class="marker">地位在日常行动里长出来</h3>
+<p>保龄球是全书第一次把这种组织量给人看的地方。名次几乎照着领袖们的预测排出，因为同伴的起哄、队员的挑选和输赢后的评论，早已规定谁该赢、谁不能得意。领袖说<span class="anchor">我们必须让他们安分一点</span>，话里没有任何比赛规则，却道出了位置的真实维护者。个人的球技并没有消失，它只是在一个由关系组成的场合里发挥。怀特后来把这次体验概括为群体结构对个人表现的作用；这同时意味着，帮内等级也会进入一个人的自信和状态。</p>
+<p>这种等级靠什么维持？怀特给的答案并不在财富或任命，而在发起行动和履行义务的能力。多克聚得起人，因为他能召集、调停、带头并让别人愿意跟随；他退选、失业以后，名字还在，号召力却迅速收缩。结论里那位年轻人被伙伴丢在电影院外便坐立不安，也来自同一原理。人依赖的是惯常的相互接触。所谓友谊帮，平常是隐形的，争吵时才显出来。多克希望朋友帮忙出于情意，正因为他不愿把关系说成一本逐笔结清的账。</p>
+<p>金钱在这条逻辑里分量很重，却不能只按经济意义理解。怀特明言，不能用利己与利他的道德对立来解释奇克和多克，因为“单凭意志的作用不足以改变一贯的行动模式”。奇克储蓄是为了投资和上升，多克散财是为了维持同伙之间的往来；前者攒钱扩大自己的前途，后者花钱扩大自己的支持。于是，多克若先把竞选费用存进银行，便可能先失去让他参选的人。忠诚在这里既是德性，也是某种位置要求的生存方式。</p>
+<h3 class="marker">大人物也没有逃出这套逻辑</h3>
+<p>第二编把镜头抬到非法团伙、警方和政治组织，许多人在这里容易把书读成黑帮内部规则的展示。怀特的推进其实相反。街角那一套由大人物、中间人和小人物构成的关系，在更高层级照样运转，只是财政规模、组织范围和暴力后果都变大了。彩票公司靠赔率、风险和欠款的分配控制下层，辛迪加靠划分地盘减少厮杀，T. S. 取代单靠个人勇狠的强盗型人物，靠的正是把暴力压低、把企业运转稳定下来。</p>
+<p>作者还不断提醒，不能把这套秩序浪漫化。企业式经营并没有取消垄断、保护费和对代理人的财政束缚；慷慨的资助会带来义务，帮助过你的人也更容易让你依赖他。警方与非法团伙之间同样不是一张预先画好的勾结总图。关系从一个个人之间长成习惯，贿赂、私人情谊、地方标准和外界要求混在一起。怀特把警察部门的功能概括为<span class="anchor">对非法活动加以管理</span>，用意是解释官员怎样在两种规范之间充当缓冲，不是替腐败作辩护。</p>
+<p>科纳维尔人把赌博与抢劫、谋杀分开评价，背后有天主教区分法律禁止与道德罪恶的观念，也有穷人的经验。富人赌赛马被视为体面，穷人押一角钱便被说成堕落。这个背景能解释当地道德，不能推出作者认为赌博正当。政治里的现金也有类似分寸。选民事先拿钱，往往就觉得两不相欠；免费帮忙反而能留下长期关系。怀特引用当地居民的标准说，“帮忙应该是互相的，是出于个人之间的忠诚，就像街角帮内的情况一样。”街角的义务原则，到政治场里依然有效，只是承受着更大的金钱诱惑。</p>
+<h3 class="marker">内部的秩序为什么接不上外部</h3>
+<p>主保圣人节把这套关系说得最明白。信徒向圣人祈祷，是请他在上帝面前替人求情；小人物接近大人物，也要先找能传话、肯担责的中间人。怀特据此概括，<span class="anchor">社会是由大人物和小人物组成的</span>。被访者同时否认钱能买到上帝的恩惠，说明这种类比讲的是求情和义务，不是说神圣关系也能按价钱买卖。宗教仪式、同乡网络和街头政治，在这里共享一幅社会图景。</p>
+<p>问题在于，这套内部有效的结构到了外部机构面前常常失灵。街角青年习惯靠熟人、领袖和中间人办事，学校、警局、文教馆和企业的高位却多由外人占据，那里的渠道要求学历、资格和另一套行为方式。向上流动的人又常被要求削弱原来的关系。留在本地，他可能得到承认却缺少机会；进入外部世界获得成功，他又容易被本区人看成异己。社区内部越能给人归属，离开它的成本有时也越高。</p>
+<p>所以怀特把全书的诊断落在一句题眼上：“<span class="anchor">科纳维尔的问题不在于它没有组织</span>，而在于它本身的社会组织未能与它周围社会的结构融为一体。”他关心的重点随之从居民属于哪个民族，转向他们能通过什么渠道获得发展和承认。歧视和职业排斥封住了一些渠道，本地忠诚又约束另一些人离开；两者共同作用，才使非正式组织在内部维持秩序、在外部难以转化为公共力量。</p>
+<p>作者开出的方向也很具体。承认街角青年已有的领袖，把真实责任交给他们，同时增加经济机会和本地人在正式机构中的职位。娱乐中心的短期成功支持前半句，多克对教师、警察队长和文教馆负责人的追问则提醒，只请本地人办几个项目远远不够。多克那句话保留着作者的紧迫与限度：“他们应该撤掉那张网，让我们飞。”可网撤掉以后能不能飞，还取决于外面有没有路、职位和机会。</p>
+<h3 class="marker">把误读放下，才能看见这本书的分寸</h3>
+<p>一种常见误读是把科纳维尔的结构归因于意大利人的民族性，仿佛血缘本身生产了帮派、赌博和政治互惠。怀特解释的核心却是近邻居住、长期交往、相互报答和外部排斥，他也写明其他族裔街区可以出现相似结构。另一种误读是把他对非法团伙企业家精神的分析当成赞美，或对政治的同情当成认可舞弊。组织怎样运转与它在道德上是否正当，在书里始终是两笔账。</p>
+<p>还可以把附录读成这个核心问题的一次自我延伸。怀特曾为接近托尼而影响俱乐部表决，也曾投票四次，晚年承认自己越过了参与观察的界限。这些事说明，被研究的社会并不是一只任人观察、永不受触碰的标本；研究者一旦长期在场，也会成为一个能改变关系的节点。但这并不让作者的论证失效，因为他把失误、影响和怀疑都交了出来。读完《街角社会》，我们得到的是一套会生长、会改组，也会把人推入或拦在机会之外的关系秩序，而非一幅静止的贫民区剖面。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">最好的文字往往同时把场面、道理和写法交代清楚。下面三处分别关于怎样看人、地位怎样被维护、观察者怎样越界，逐字引文之后，值得停一停。</div>
+<h3 class="marker">建筑物向后隐退，人走到台前</h3>
+<p>引言里，怀特先把外界眼中的科纳维尔摆出来。难得有浴缸，犯罪率高，靠救济和公共事业振兴署过活的人不少。这套描绘里的居民，是救济对象、被告或统计表上的一格。就在读者快要接受这幅画面时，他写了那个短句，随后给出他认定的唯一办法和另一幅景象。</p>
+<p>他写道，“这样的描绘中有一个错误：其中没有人。”接着是一段连续的话：“要达到这样的了解，唯一的办法是到科纳维尔去生活，并参加那里的人们的活动。如果你这样做，就会发现你面前的这个地区完全是另一种景象。以前看上去圮废失修、拥挤不堪的建筑物和大街小巷向后隐退，为科纳维尔舞台上的演员们组成了一幅人们所熟悉的背景。”</p>
+<p>字面上，这段话说的是改变住处和参加活动。妙处在它的次序。房子、街道并没有被粉刷一新，只是“向后隐退”，退成背景。贫困的物质条件仍在书里，后文处处都有失业、救济和拥挤的房间；可是它们不再抢在人的前面作结论。谁先谁后，就是解释权的归属。</p>
+<p>“舞台”这个比喻还决定了全书的写法。既然先看见演员，后文便只能用姓名、绰号、一次赌局、一场争执和一顿饭来推进，而不能停留在阶层标签上。报纸把人和他的群体拆开，只看危机；怀特把人放回日常交往，连“大人物”也要放回他的追随者中间。他要追问的秩序问题，因此一开始就被改写为谁在场上，谁和谁在一起，场下的人怎样彼此亏欠。</p>
+<h3 class="marker">一句“安分一点”，比赛便有了第二种规则</h3>
+<p>1938年4月下旬的个人有奖赛，奖金10美元，由球场主拿出。比赛前，三位地位最高的人各自写下预测名单；比赛时，原本领先的人去喝酒，回来站都站不稳，名次一路滑下去。结果怀特第一，另一名不属本帮的人打得极糟，成了少数几个例外之一。赛后几天，怀特问假如低地位的伙伴赢了，会怎样？多克的回答，把赛前的预测名单背后的规矩全说了出来。</p>
+<p>多克说：“他们不懂得怎么对待胜利。正是为了这个，我们才努力要打败他们。假如他们赢了，人们就会嚷嚷吵吵，争论不休。我们会说这是碰运气——诸如此类的话。我们会想办法让他们再参加一次比赛，然后打败他们。我们必须让他们安分一点。”</p>
+<p>字面听来，这是两个球手在谈怎么对付不体面的赢家。可怀特紧接的问题假设了一种球技上的可能性，多克却完全绕开球技，直接谈赢完之后别人怎样说话。所谓“碰运气”，就是现成可用的解释工具。它把超常发挥改成偶然，把偶然改成一场可以重赛的悬念，再用重赛把名次还原。</p>
+<p>这段话动人之处在它的坦白，毫不装成公平竞赛的声明。多克没有否认自己在使坏，紧接着还讲了纠正怀特冠军称号的办法，让他和地位较高的伙伴再赛一场，赢了才有资格向上挑战。等级并不拒绝比赛，它安排比赛的路径。<span class="anchor">我们必须让他们安分一点</span>这句口语，比任何结构图都更早说明，地位既表现在得分里，也表现在谁有资格得意里。核心问题在这里露出最具体的一面。街角的秩序不靠章程维持，靠一群人当场把秩序执行出来。</p>
+<h3 class="marker">“我为什么要介入得这么多呢？”</h3>
+<p>附录一的后段，怀特重写俱乐部政治危机。正文里，他只是被托尼请起来发言，表示听一听别的候选人没有坏处；卡洛却在事后把他列为三个人里的第三个责任者。卡洛对他说：“比尔，你知道，当有人站起来说话时，我竖着耳朵听他说些什么。我观察，我听，什么也不会漏掉。”到附录里，怀特把这场指责换成对自己的审问。</p>
+<p>他写：“在这件事情上，我违背了参与观察的一条基本原则。我想积极影响事态的发展。而在这样一场势均力敌和非常混乱的竞争中，我表态赞成托尼的立场很可能成为一个决定性的因素。我为什么要介入得这么多呢？”后面他解释动机，承认自己当时仍想重新接近托尼，想既不惹恼卡洛一边，又能让托尼感激；这番打算失败了，卡洛原谅他的理由只是他看不清形势。</p>
+<p>字面上，他在交代一次研究操作上的错误，评价措辞极重，直接用了“职业道德”。底下发生的是两种身份的冲突。他需要把群体当作对象来理解，又渴望在群体里被某一方喜欢、接纳。发言时他以为自己只是提供一种中立的看法，效果却落在一个11比7的表决上。</p>
+<p>这段写法的力量，来自他保留了自己的小算盘和难听的后话。他写自己说那些话是为了让托尼感谢他，也写托尼从此更没必要和他亲近。观察者一旦介入，就会改变被观察者的行动；而他在事后还把自己能想到的理由一条条拆开。接回全书的问题，被研究的人并非只靠正式规则互动，研究者也一样。关系网会吸纳新来的节点，连那个自认在记录它的人，也会被它重新安排位置。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>追问这本书</h1>
+<div class="lead">真正值得争的，是那些不能被一句“高度有组织”带过的反常、代价和方法疑问。</div>
+<h3 class="marker">多克还能在会议上推翻丘西的提议，为什么却救不回诺顿帮？</h3>
+<p>多克剩下的是否决别人的威望，已经失去把众人编成日常组织的资格。戏剧俱乐部里，他一领头反对，丘西的追随者便倒向多克；可街角那群人平时仍在丘西周围聚集，丘西不到就等，提议先找他商量。怀特后来在结论里把领袖地位放到相互作用中解释。谁常出现、谁为众人发起行动、谁与副手保持联系，比历史名声更要紧。多克自己在娱乐中心工作恢复后也曾重新发起事务，恰从反面证明了这一点。反对读法会说这仍证明他有魔力；但那一票能推翻方案，不能让追随者第二天自动回来。</p>
+<h3 class="marker">奇克后来当选波士顿市议会议长，是否说明街角关系并不妨碍上升？</h3>
+<p>奇克的成功说明一个人可以更换关系网，而不能说明关系网不重要。他靠着教育、奖学金募捐和共和党政治向上走，晚年却说自己在北区得到的选票并不多，支持主要来自后来居住的街区。这恰好改写了他早年离开街角俱乐部的代价。上升曾要求他减少旧群体中的日常投入，成功后他又能在新地方重建支持。把结果全归功于个人才干，会忽略母亲付学费、律师推荐和政党赏识；把它全归因于关系，同样解释不了他为何敢从共和党道路转向民主党竞争。结构限制的是可选道路及其成本，并不替每个人预定终点。</p>
+<h3 class="marker">怀特说清廉警察能帮助维持非法生意的稳定，这是否在替腐败找借口？</h3>
+<p>这个功能性解释有冷峻的真实感，也确实最容易被读成替腐败开脱。奥利里队长在科纳维尔时，非法团伙成员六个月赚不到钱；丑闻与暴力引起外界压力后，这类“无可非议者”又会被派来处理危机，事过境迁再受调动。警方因此获得政策上的弹性，团伙则避免因长期纵容而引来彻底清剿。可是怀特紧接写明的界限同样重要。这些关系从个人习惯长成，没有人统一设计，收钱放行本身就是严重问题。若只记住清廉警察也有维持非法生意稳定的作用，便漏掉了保护费、敲诈和小代理人被迫顶罪。解释系统怎样运转，与判定其中谁该受罚，必须分开。</p>
+<h3 class="marker">主保圣人节的求情结构能概括宗教与政治，是否也把科纳维尔说得过于整齐？</h3>
+<p>作为对公开行动领域的概括，大人物、中间人和小人物很有力量；作为整个社区文化的画像，它压平了许多东西。信徒向圣人求情与居民找中间人办事，确实共享一幅求告者的图景，被访者又明确否认钱能购买上帝恩惠，使类比不至于沦为庸俗的金钱对应。问题在于，家庭、妇女和教会内部生活恰是怀特承认研究不足的地方，而第二代与移民父母、街角青年与大学生之间的冲突又持续存在。反方若据此否认框架，反而低估了它处理保龄球、赌博和政治时的精确性。稳妥的读法是把它限定为男性公共关系的模型，不拿它包办整个科纳维尔。</p>
+<h3 class="marker">怀特干预俱乐部表决又重复投票四次，他的观察还值得相信吗？</h3>
+<p>这些失误使他失去了自称纯粹旁观者的资格，却没有让非正式等级的判断一并倒下。尤其在政治危机后，他重审笔记，承认初稿所谓早已系统掌握俱乐部结构是记错了，危机当时只有印象式了解。这直接削弱了第五章一部分细节的无偏向性。可后来的组合记录、对发起行动的列表、对多克和丘西各自群体的长期观察，并不全靠那次表态支撑。反对者最有力的质问是，研究者的立场已被关系利益改变；怀特的答辩也只有一条能成立，就是把错误、笔记过程和检验方法交出来，让后来者重查。相关结论可以被局部推翻，不能只因作者犯规就被整页作废。</p>
+<h3 class="marker">多克和奇克都对书中形象不满，这本书还能算作他们的自我表达吗？</h3>
+<p>它不能算作被研究者的共同自述，只能算一部经他们部分参与、最终仍由怀特取舍的作者文本。多克离开前读过部分手稿并参加讨论，却仍在晚年阻止同伴去图书馆读它，最后请求作者不要再公开谁是“多克”；奇克则说描写属实，却嫌自己被写得粗野、像痞子，又强调那只是年轻时的阶段。有人认为这不公平，因为被写的人要承担日常后果，作者却获得学术声誉；多克的儿子们主张分享版税，正触到这一点。反过来，手稿反馈、长期互惠和奇克后来基本接受评价，也说明关系并非单纯掠夺。伦理上难办之处恰在于，这些说法可以同时成立。</p>
+<h3 class="marker">今天照搬把责任交给本地领袖的做法，为什么可能仍然救不了一个项目？</h3>
+<p>只交出项目、不交出职业前途和制度位置，多半会重演娱乐中心的短命成功。多克的中心在三个中心里唯一真正成功，六个月经费断绝后他仍再度失业；街坊文教馆后来的夏令营领队仍清一色雇外地大学生。附录一还写到，一位北区本地英雄组建了有42支球队的篮球协会，把文教馆带得极活跃，拨款用完后照样被解雇，因为专业社工学校与评估标准看重硕士学位。这个反例提醒人，地方承认与专业资格并非简单的道德对立。若把怀特的话缩减成少用外来专家，便会错过他真正的追问。本地人承担过责任之后，能否凭实绩留任、晋升和参与最高层决策。</p>
+<div class="closing-quote"><p>在科纳维尔，关系把人托起来，也把门关上。</p></div>
+<div class="facts-boundary"><p>事实、数字和引文均核对所给原书全文；版本为商务印书馆2005年出版、据1993年第四版译出的文本。</p><p>科纳维尔及多数人物姓名是作者使用的化名；作者从第三版起说明研究地点为波士顿北区，并在重访部分披露若干人物真实姓名。</p><p>问答中关于奇克动机、怀特框架效力和当代项目结果的判断属于解读者推断，已在文中限定适用条件。</p><p>书中未证明《街角社会》曾改变北区主要制度或被居民普遍阅读，相关当代借鉴不构成效果证据。</p></div>
+</div>
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《街角社会》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E8%A1%97%E8%A7%92%E7%A4%BE%E4%BC%9A#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>
