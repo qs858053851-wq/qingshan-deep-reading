@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>血色大地 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   血色大地";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E8%A1%80%E8%89%B2%E5%A4%A7%E5%9C%B0#catalogue" title="把《血色大地》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div><div class="cover-title">血色大地</div><p class="cover-sub">把苏联与纳粹的杀戮放回同一片土地，重新看见一千四百万名具体的人</p></div>
+<div class="cover-meta"><p><strong>著者</strong>提摩希．史奈德</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 血色大地：两种政权与同一片受难之地</span><span class="toc-desc">沿一千四百万名非战斗人员的死亡链条，说明饥荒、清洗、占领、灭绝与战后迁徙如何彼此衔接。</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">从饥荒、共同占领、灭绝政策与战后记忆追踪德苏暴行怎样彼此塑造，并理解作者为何坚持把数字还原为具体的人。</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">从一本女孩日记、一道毒气室工序和结语的两句话，细读提摩希·史奈德怎样让政策、死法与姓名彼此照亮。</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 追问这本书</span><span class="toc-desc">从饥荒意图、灭绝决策与证据限度，追问本书的比较方法和现实启示。</span></a></div></div>
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>血色大地：两种政权与同一片受难之地</h1>
+<div class="primer"><p><strong>三十秒版本</strong>：一九三三至四五年间，波兰中部以东到俄国西部、南至乌克兰、北抵白俄罗斯与波罗的海三国的地区，有一千四百万名非战斗人员被政府蓄意杀死。提摩希·史奈德按政策次序追踪这些死亡，说明史达林与希特勒怎样争夺土地、粮食和人口，又怎样在战争、结盟与互斗中让暴行彼此塑造。</p><p><strong>读法</strong>：适合想弄清犹太大屠杀、苏联大饥荒与东欧战争关系的读者，不适合只想读军队会战或寻找两位独裁者简单排名的读者。初读可先读前言、第一章、第四章和第六章，抓住地理、饥荒与政策转折；序章的波俄战争背景和第十、十一章的部分外交细节可快读，结语留到最后。这个译本由台湾繁体底本机器转成简体，人名地名沿用原译本，阅读时要留意同一地方先后隶属波兰、苏联和德国占领区。</p></div>
+<div class="lead">全书从第一次世界大战后的帝国崩溃讲起，经波兰复国、波俄战争与两位领导人的集权，说明乌克兰的粮食和东方土地怎样同时进入苏联与纳粹的扩张蓝图。随后把苏联大饥荒、大清洗、德苏共同占领波兰、德国入侵苏联、犹太人大屠杀、占领地报复和战后驱逐连成一条因果链。作者先按时间与受害者重建政策，最后才比较两种政权；他要解释一千四百万人怎样死在同一片土地上，也要说明两国为何会在彼此交战中继续杀伤第三者。</div>
+<h3 class="marker">一、研究镜头与死亡口径</h3>
+<p>冷战及档案遮蔽使两种政权长期被分开研究；作者把镜头移到柏林与莫斯科之间，让框架跟随受害者而非国界。「血色大地」的一千四百万死者不含服役阵亡士兵，多为妇女儿童老人，死于征粮饥饿、围城、战俘营、近距枪决和毒气，其中约三分之一死于史达林政权。它既不等于六百万犹太受害者，也不是二战全部死亡。古拉格犯人约九成最终活着出来，奥斯威辛兼有劳动与灭绝功能；更多死者没进过营地，死亡工厂和田野乱葬坑比西方盟军解放的劳动营更接近地理中心。</p>
+<h3 class="marker">二、乌克兰粮食被征走以后</h3>
+<p>斯大林自一九二八年后以集体化取得工业资本，土地牲畜收成归国家控制，「三人小组」可不经普通法庭上诉决定流放或处决。乌克兰农民把失地看为重新沦为农奴，杀牲畜、藏粮或逃往波兰，反加深中央对波兰介入的恐惧。短暂收缩后，逐户征税、没收种子和流放继续推进；到一九三一年，乌克兰上缴超过一半收获，种子亦被征用。三二年地方已报整村挨饿，中央仍要出口和上缴指标；十一月年度上缴只完成约三分之一后，政策转为惩罚疑似抗拒者：重缴已交粮、征收牲畜抵「肉税」、列入黑名单。</p>
+<p>黑名单村须缴月度上缴额十五倍的谷物，并遭交易和物资输入封锁，实为搜空全村；替农民求情者可能被打成民族主义破坏分子或波兰间谍。十二月卡冈诺维奇赴哈尔科夫督征「百分之百」，随后禁售长途车票、封锁城乡与共和国边界，三三年初连春耕种子仍被征收。政府未停出口、动用备用粮或接受外援；作者认为即使稍晚采取，也能避免多数死亡。封锁中的乡村孤立饿死，家庭照料瓦解而未爆发起义。阿马蒂亚·沈恩的要点是取得食物的权利掌握在谁手里，不只在粮食总量。</p>
+<p>作者合理推估乌克兰至少三百三十万居民死于饥荒及相关疾病，其中至少三百万是乌克兰人，也有俄罗斯人、波兰裔、德裔和犹太裔。三七年人口普查比预期短少约八百万人，结果被压下、承办者被处分。到当地采访的记者葛瑞斯·琼斯冒险报道乡间实情，却遭撰稿人华德·杜兰提公开贬低；法国前总理艾希欧访问时，基辅空了一年的橱窗摆满展示品，居民儿童均经安排。纳粹决策者研究过这一例子，饥荒作为摧毁农民和控制占领地的工具由此进入德国战争设想。</p>
+<h3 class="marker">三、配额恐怖、德苏结盟与波兰被切割</h3>
+<p>大清洗不只是整肃党内对手。集体化造就警方可界定的「富农」敌人类别，三七年以后中央按配额布置逮捕处决，刑讯供出名字，再据以申请扩大指标；劳改营饱和时处决比例上升。官方记录三七年共六十八万一千六百九十二人处决，富农和少数民族两项行动占六十二万五千四百八十三人。波兰裔行动把境内波兰人同外国情报和想象中的阴谋相连，保守估计约八万五千人遭处决。苏联以外国间谍网络解释少数民族和反对派，纳粹以犹太布尔什维主义和包围德国解释暴力；双方敌人类别不同，却都把国家暴力说成预防进攻。当时苏联仍是大规模处决和平民饥饿的主要来源。</p>
+<p>一九三九年八月二十三日德苏签互不侵犯条约，秘密议定划分东欧；莫洛托夫等随后商定波兰和波罗的海安排。九月德军西来、苏军东进，波兰被两套配合又戒备的机器拆开。同盟期间约二十万波兰公民被杀、约百万人遭驱逐流放，不含后来德国全面灭绝。</p>
+<p>卡廷等行动是苏联对波兰战俘和精英的集体处决。三个主要战俘营群体逾百分之九十七被判死刑，连同其他拘押者共约二万一千八百九十二名波兰公民被杀，沿用大清洗的名单、行刑和流放机制。德国也清除波兰上层，以殖民和种族等级治理，并把欧洲最大犹太聚居区之一纳入控制。两边同时打击波兰社会的领导层。苏联四〇年吞并波罗的海三国和罗马尼亚东北部，同样登记清洗精英；同一人可先后是波兰、苏联公民而死于德国占领，故须按当时领土与身份追踪。</p>
+<h3 class="marker">四、粮食赌局失败后，饥饿转向战俘与围城</h3>
+<p>希特勒背弃盟约，是因纳粹认为本土土地不足、惧怕英国封锁，欲夺乌克兰及苏联西部农业工业资源，供养军队并建设大陆帝国，把东方殖民、摧毁苏联和减人政策结合。四一年五月二十三日定案的饥饿计划优先供粮德军和德国本土，预期占领城市缺粮死亡，文件估计冬季约三千万人饿死。作者以「无用的食物消耗者」概括其逻辑：能否留下取决于占领者认定你有没有劳动价值。</p>
+<p>巴巴罗萨起初推进很快，苏联却未在数周内崩溃；战线拉长、抵抗增强，从容殖民方案破产，饥饿先落到最易隔离的苏军战俘和被围居民身上。整场战争德军关押的苏军战俘死亡率约百分之五十七点五，西方盟军战俘不到百分之五；约三百万苏军战俘死亡，其中约五十万被枪杀，其余约二百六十万主要死于饥饿或忽视，另有数十万围城居民死去，多发生在露天营地而非毒气室。饥饿同时成为招募压力：德国要人修路、种地、警戒或任辅警，有人为活命接受职位，有人被强征；「通敌」不足以解释所有动机。</p>
+<h3 class="marker">五、枪杀、铁路与死亡工厂</h3>
+<p>「最终解决方案」分阶段形成：早期隔离、迁徙和驱逐方案依赖德国取得领土或获胜，攻苏原被寄望一次解决军事、殖民与犹太问题。闪电战受挫后，枪杀扩大，但承担者并不属于同一条简单命令链。特别行动队负责机动枪杀，秩序警察承担占领治安，武装亲卫队也投入屠杀；当地辅助者则在招募、胁迫与自利等不同条件下加入。四一年下半年妇孺亦被大规模卷入。娘子谷杀戮持续三十六小时，三万三千七百六十一名犹太人遇害，尸体后来又被挖出焚烧碎骨以掩盖数量。</p>
+<p>四一年十二月是核心圈理解全面灭绝的明确节点：红军反攻、珍珠港事件、美德互相宣战使德国面对英美苏同时作战，希特勒把战争解释为犹太人的全球阴谋并要求消灭犹太人；对希姆莱和亲卫队而言，灭绝也是殖民与军事胜利未成时的「成果」。作者承认最终下决心时间仍有学术争论。东部继续枪杀，西部以铁路送往死亡工厂；主要手段是一氧化碳废气、齐克隆B、铁路、封闭空间和强迫脱衣流程。六座灭绝设施承接不同地区人口，强壮者先留下做工，儿童老人更早被送走。</p>
+<p>特雷布林卡约七十八万零八百六十三人遇害，莱茵哈德行动约一百三十万犹太裔波兰人被杀；奥斯威辛的犹太死者很多来自后来才被德国直接控制之地。四四年匈牙利与德国合作，至少三十二万七千名匈牙利犹太人被送入毒气室。奥斯威辛既重要又不能代表全部：奴工幸存者留下较多证词，直接进毒气室者很少能叙述。罗马尼亚政府杀约三十万犹太人，却在四二年底后与德国全面灭犹路线分道、拒绝继续移交，说明灭绝扩大还依赖占领军力、交通行政和各政府不同程度的配合。</p>
+<h3 class="marker">六、抵抗、报复与华沙毁灭</h3>
+<p>白俄罗斯居民在苏军进入、德国占领、游击动员和反复易手中，身份不断转换。德国把反苏意愿与犹太身份、游击和政治危险混在一起；合作者中有狂热者，也有强征、自保或报仇者。反游击行动在白俄罗斯估计杀死约三十五万人，至少九成手无寸铁；游击队也征粮并处决疑似助德者。纳里波基一百二十七名波兰村民被苏联游击队枪杀，说明加害与受害身份不能按民族永久固定。但责任不能全推给抵抗：缴获武器与被杀人数的巨大差距，揭示报告中许多「匪徒」是普通居民。</p>
+<p>华沙犹太特区居民在经历此前的大遣送、知道留下难活之后，于一九四三年起义，把它作为毁灭前的选择；德军焚街区、逐栋清除，反抗延长部分人的生命，却救不了整座特区。四四年波兰救国军起义，红军到维斯瓦河东岸却未有效配合；作者不断言军事暂停是斯大林为消灭救国军下的精确命令，但指出拒绝援助符合其削弱独立波兰力量的利益，而拒绝美军使用苏联机场救援是清楚的。德军八月五至六日仅在沃拉区屠杀约四万人，普通波兰民众死亡估计约十五万；战前一百三十万人口的华沙约一半在大战中死去。红军进城后带来苏联安排的秩序，可谓「既交战又共谋」。</p>
+<h3 class="marker">七、战后换地、记忆压制与名字</h3>
+<p>德国战败终止了殖民灭绝，却未终止强制迁徙。波兰疆界西移，战前约百分之四十七领土并入苏联；新波兰的高民族同质性本身包含大屠杀、战后死亡和驱逐的后果。到四七年底约七百六十万德裔离开波兰，约半数为躲避红军的难民、半数为后遭强制迁离者；四十万只是迁徙安置死亡不可当定数的最大估计。其他族群也遭迁徙流放。</p>
+<p>苏联胜利使红军成为解放者，格罗斯曼记录的共同受难不能自由进入公共历史：纪念碑可讲人民反法西斯，却不容突出六芒星和犹太身份，《苏联犹太人黑皮书》受阻。四八年犹太反法西斯委员会领袖米霍埃尔斯被谋杀，反「世界主义」运动扩大；五二年布拉格审判十四名被告中十一名是犹太人，十一人被判死刑处决，晚年医生阴谋又添国家安全语言。六八年波兰以反「犹太复国主义」为名反犹，书中记约二千五百九十一人被捕、约一万七千名公民持单程文件被迫移居国外。</p>
+<p>结语估计在血色大地范围内，纳粹蓄意杀害约一千万人，史达林政权约四百多万人；这只是特定口径的比较，不是罪行竞赛。苏联政策多以保卫国家、改造社会、清除归类敌人为名，纳粹则要替换、奴役或消灭被征服人口，其对整个犹太民族的全面灭绝在目标与实施方式上有独特位置；但两政权也相互提供经验、借口与形势。全书最终落点是「每个人活著时都有名字」：名字不能替代死亡规模，数字也不能替代个人。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">这本书追问的，是为什么苏联和纳粹德国会在同一时期、同一片土地上蓄意杀死数以百万计的平民与战俘，而这些杀戮又怎样改变彼此的规模和方向。提摩希·斯奈德关心的不只是谁杀了更多人，还包括政策怎样被选择、怎样在失败中改道，以及战后为何连这些死亡也无法被放在同一个故事里。</div>
+<h3 class="marker">从一次可以避免的饥荒开始追问选择</h3>
+<p>大饥荒最能说明作者的方法。集体化、歉收、干部瞒报与过高征收指标，确实共同造成了最初的农业危机；到一九三二年夏天，克里姆林宫也已经收到大量饿死人的报告。真正改变死亡规模的，是随后一连串可以继续做、也可以不做的决定，包括拒绝外援、继续出口、收缴口粮和种子，以及封锁农民逃往城市的道路。</p>
+<p>所以作者借阿马蒂亚·沈恩的话点破关键，饥荒来自「取得食物的权利掌握在他人手上，而不是食物是否短缺」这一权力关系；引文在原书中作「取得食物的权利掌握在他人手上，跟食物是否短缺无关」。这句话把问题从自然条件移回政治支配。斯大林还可以把没收食物说成没收国家财产，把挨饿者说成蓄意破坏幸福的人，于是受害者先要被证明有罪，饥饿政策才显得像防御。</p>
+<p>到一九三七至三八年，这套把政策失败转成敌人存在的逻辑，又获得了更精细的行政形式。〇〇四四七号命令最初分配的枪决指标是七万九千九百五十人，后来依这道命令遭处决者达三十八万六千七百九十八人。中央提高数字，地方主动申请追加，刑讯再生产供词，劳改营住满后，枪决就比流放更省事。人一旦进入这套机器，仍有选择，只是顶撞命令要付出仕途、自由乃至生命的代价。</p>
+<p>波兰裔行动又向前推进一步。在「波兰军事组织」的虚构网络里，罪责不再主要取决于做过什么，也可以取决于血统、姓氏、语言和信仰。有人因为波兰语书籍被捕，有人因为替波兰外交官洗衣而连累女儿。作者由此让我们看到，苏联大清洗与纳粹种族迫害之间存在真实的政策相似性；把对象换成犹太人、波兰人或富农，国家都先把一个群体写成国家安全本身无法共存的东西。</p>
+<h3 class="marker">互动怎样把局部政策推成共同灾难</h3>
+<p>一九三九年是第二个加深问题的时刻。德苏秘密议定把波兰和其他东欧国家划作势力范围，两国随后从东西两侧入侵。卡廷枪决沿用了大清洗的名单、档案和行刑办法，德国「特殊靖绥行动」也在相近时间清除波兰知识阶层。作者明说这是<span class="anchor">互动不是比较</span>：他先追踪双方怎样共同改变波兰人的处境，而不是先拿两套制度排座次。</p>
+<p>这也是纠正「把希特勒与斯大林完全等同」这一读法的地方。两边都摧毁波兰上层，背后的愿景却有差别。苏联要把新领土纳入社会主义秩序，受害者常被划为可以消灭或改造的阶级敌人；纳粹则准备在东欧建立种族帝国，把当地居民看成应该消失、被替代或只留下少量奴工的人口。手段可以互借，未来蓝图不能混成一幅。</p>
+<p>一九四一年把互动推得更深。德国「大饥荒计划」本想保留集体农场来征粮，让约三千万苏联居民在冬天饿死，以供应德军和本土。闪电战失败后，政策没有因残暴而自动停止，反而换成「就地取材」：军队向驻地乡村取食，战俘营则得到可以按俘虏占用粮食来解释的饥饿命令。纳粹所称的<span class="anchor">无用的食物消耗者</span>，把能不能活换算成占用多少卡路里和能提供多少劳动。</p>
+<p>德军在多地监狱发现苏联秘密警察撤走前留下的尸体，这些真实的苏联罪行随即被拿来做反犹动员。当地受害者家属的愤怒、伪装的民族解放、通敌者洗清旧账的需要，被编成同一句话：苏联就是犹太人，犹太人该为监狱里的死者偿命。作者在这里强调的是，反犹暴力的升级并非苏、德某一方单独完成。真实的苏联暴行提供了素材，纳粹宣传指定了凶手，一些地方居民则用行动确认这个新凶手。</p>
+<p>全面灭犹的明确化同样发生在战争失控之后。红军反攻、珍珠港事件和美德互相宣战，使德国面对英美苏；希特勒把战略困境解释为犹太人操纵的全球阴谋。新目标给各亲卫队机构一个可以完成、还能借此争夺地位的任务。罗马尼亚没有跟随这条道路，仍在持续屠杀的同时保留本国剩余犹太人作外交筹码。两种选择的对照说明，军事挫败会改变灭绝政策，却不能替灭绝政策卸掉人的决定。</p>
+<h3 class="marker">暴力越出命令链之后</h3>
+<p>白俄罗斯把问题从高层决策推向社会后果。游击队袭击铁路和占领人员，德军便以反游击之名围村，抓到的人报成功绩，缴获枪支却少得不成比例。苏联游击队知道报复会落到村民头上，仍继续征粮和鼓动抵抗。受害、协助、抵抗与加害因而很难按民族分成整齐阵营。作者读出的关键联系是：德苏<strong> </strong>在战场上打得越狠，在清除波兰人和当地社会精英时反而可能越有默契。</p>
+<p>华沙把这一点表现得最清楚。波兰救国军希望借起义在红军进城前恢复主权，斯大林则拒绝机场加油和有效援助。作者保留了他的证据边界：没有充分证据把红军停留写成一道蓄意毁城的密令，但苏联拒绝帮助是清楚的。德国杀戮波兰起义者与苏联冷待波兰，合成了史家弗朗索瓦·傅勒所说的<span class="anchor">既交战又共谋</span>。在作者眼里，这比简单互咬的解释更能说明帝国之间为何可以互为死敌，又让他人的死亡替自己开路。</p>
+<p>战后则出现一个更深的问题：死亡已经发生，谁有权解释它。一九四三年苏英美莫斯科宣言列举德国暴行时，不谈被单独灭绝的犹太人；雅各布·伯尔曼后来主张把波兰人与犹太人的死亡数字调成都约三百万。原书把这些做法与封锁《苏联犹太人黑皮书》、清除纪念碑上的六芒星连起来看，指出苏联胜利叙事需要俄罗斯和斯拉夫人共同受难的形状，容不下犹太人那一种特殊的死法。</p>
+<p>这不意味着非犹太人的苦难因此变轻。作者反复承认战俘、白俄罗斯村庄和华沙平民的巨大死亡，反对的是用一方真苦难去盖住另一方。斯大林晚年的「世界主义」与「犹太复国主义」罪名、波兰一九六八年的反犹运动，又显示身份标签怎样随时服务于权力：受害者可以被写成外国阴谋的代理人，纪念也可以被改成拒绝检视自身过去的工具。</p>
+<p>因此全书的伦理结论才落在姓名、精确数字与选择三者之上。尾数后面的「一」，可能是一位留下孩子的母亲；名单上的整数，却不能替家属证明一个人怎样活过。作者批评「记忆法律」时说得直接：<span class="anchor">我们不需要“记忆法律”。我们需要历史</span>。他真正给出的替代方案，是让档案经得起不同立场的核查，同时承认当年活着的人曾经比较过两种统治，也不得不在两者之间选择。</p>
+<p>《血色大地》最终要防的，是两种很省力的心态。一种相信灾难只因制度现代、官僚庞大，人人只能随机器运转；另一种相信自己永远站在受害者一边，天然理解谁该被憎恨。原书用饥荒、战俘营、游击报复和战后驱离不断拆去这两种安心感。政策是具体的人作出的，也能被具体的人改变；理解加害者怎样想，不是替他们开脱，而是弄明白下一次由谁阻止。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">《血色大地》最动人的地方，常在政策论证忽然停住、让一件小东西开口的时刻：一本记满时间的日记，一道照常运转的杀人工序，以及作者对读者自身位置的提醒。</div>
+<h3 class="marker">一本只写日期的日记</h3>
+<p>十一岁的塔妮雅．沙维契娃住在被德军围困的列宁格勒。城里缺粮、缺燃料，她的日记不再记录游戏、功课或愿望，只记录亲人死去的时间。作者先把它放在围城死亡的整体叙述中，随后让这页纸单独留下来。</p>
+<p>日记这样写：“奶奶死于一九四二年一月二十五日下午三点／莱卡死于一九四二年三月五号早上五点／瓦西亚叔叔死于一九四二年四月十三日凌晨两点／莱夏叔叔死于一九四二年五月十日下午四点／妈妈死于一九四二年五月十三日早上七点半。”后面紧接三行：“我家的人都死了”“大家都死了”“只剩塔妮雅”。</p>
+<p>字面上，这是一份极简的家庭清单。亲属称谓代替了完整姓名，日期与时刻却精确得近乎执拗。五条记录从一月排到五月，间隔逐渐缩短，最后两条只隔三天，读者自己就能看出死亡怎样加快。到“妈妈”那一行，称谓所指向的人已经不能再照顾她，记录也随之停止。</p>
+<p>底下发生的变化，是一个孩子用来理解世界的分类方式被逐层拆掉。起初还有人物，有亲属关系，有可核对的时间；随后人物只剩笼统集合，“我家”再扩成“大家”。最后突然落回唯一的名字，前文那些时间才有了承受者。如果只用一句话概括围城中的大量死亡，读者很容易读过去；有了这些具体日期，<span class="anchor">我家的人都死了</span>先意味着五次有日期的失去，再扩成全家与所有人的死亡。</p>
+<p>作者的写法也很克制。他不形容女孩悲伤，不写她哭，也不替她说出未来。正文只补一句，塔妮雅死于一九四四年。日记保存了她的记录，作者则保存了她没能再写下去的那部分人生。由此回到全书的问题：饥饿政策制造的是成批死亡，而落在每个家庭中，死亡总有先后，也总有人被迫看着它发生。</p>
+<h3 class="marker">“冲水”：骗的是下一批人</h3>
+<p>特雷布林卡的画面此前已经让许多读者熟悉，可怕之处却在一套具体秩序里。火车进站后，管乐响起，体弱者被带进画着红十字的“诊所”，其余人脱衣、交物、剃发，再跑过一条被德国人称作“天堂路”的通道。通道尽头有六芒星，帘幕上写着“这是通往上帝之路。唯有义者能通过。”</p>
+<p>接下去是一段极短的工序说明：“接著其中一人会将门关上锁好，大叫一声“冲水！”这是他们一系列谎言的最后一道程序。要骗的不是锁在毒气室里的那些人，因为他们已经插翅难飞。要骗的是在后头等待的其他人。那两个警卫以外的另一位特拉夫尼基人员负责启动一具火车头引擎，把一氧化碳打进毒气室里。”</p>
+<p>“冲水”原本属于浴室和清洁，在这里却成为死亡的口令。前一句仍用“他们”统称执行者，下一句立刻拆出分工，有人锁门，有人启动引擎。作者让日常用语和机械动作紧挨着出现，不给屠杀披上神秘或高超技术的外衣。动力来自一具火车头引擎，毒物是一氧化碳，操作只需要按步骤完成。</p>
+<p>“谎言的最后一道程序”尤其冷。门已经锁上，里面的人再怎样明白也逃不出去，所以这一声并不是要让他们安心。真正需要维持平静的是还排在通道里的人。只要下一批没有立刻惊乱，后面的人就能继续被赶进来。作者还写到约二十分钟后开门，由犹太工人清理毒气室，让下一批人看不到里面的惨状。</p>
+<p>连死者也被编进了工序。尸体要被分开、排列、拔牙、拖走，衣物和贵重物品另有去处。被认定<span class="anchor">无用的食物消耗者</span>的人，在死后仍要由别的受害者处理，才能维持场地整洁，让杀戮继续显得像例行工作。</p>
+<p>这一处把全书的核心问题推进了一层。大屠杀不仅由遥远的命令产生，也靠许多具体动作维持：撒谎、关门、叫人、清场。它们让每一批人都只看见被安排给自己看的那一小段，直到躲无可躲。所谓政策，正是在这些动作里变成了别人的死。</p>
+<h3 class="marker">去了解他们的人生</h3>
+<p>全书最后谈的不是又一项政策，而是读者应该怎样看待死者。作者已经展示过加害者怎样把自己说成受害者。斯大林和希特勒都声称自己在自卫，部下也常用保卫人民、保卫国家来理解暴力。因此结语从对死者的同情转向一个更难的要求。</p>
+<p>作者写道：“受害者是人，所以对他们真正的同情理解应该是去了解他们的人生，而非只是去审视他们的死亡。根据定义，受害者都已死去，就算有人滥用他们的死亡，他们也无法为自己申辩。”</p>
+<p>前一句把同情从终点移到起点。只凝视死亡，死者最容易被整理成干净的类别，波兰人、乌克兰人、犹太人、苏联公民，各自可以装回一个民族的受难故事。去了解人生，则要问他们在哪里住过，爱过什么人，说过哪种语言，临死前还想保住什么。前文日记里精确到分钟的日期、毒气室里分开摆放的衣服，都是这个要求的具体做法。</p>
+<p>后一句点明滥用为何总能发生。死者不能再纠正活人，也不能拒绝别人替自己命名。于是国家可以把他们写进胜利的根基，政治人物可以把他们写进纯洁的证明，旁观者也能借一句“勿忘”免除继续追问的麻烦。数字越庄严，姓名和生平反而越容易消失。</p>
+<p>这也解释了全书为什么一面写加害政策，一面坚持理解加害者。作者要求辨认的是人类能作出的选择，包括用虚假理由说服自己的选择。理解并非宽恕；把行刑者说成完全无法理解的人，反而让今天的读者更容易相信自己绝不会走到那一步。</p>
+<p>结语的伦理落点因此回到名字。“<span class="anchor">每个人活著时都有名字</span>”与“每个人死后都沦为数字”前后相接，前者提醒读者活人原本怎样存在，后者提醒制度怎样把他们抹平。理解这两句话，也就抓住了作者追问政策杀人的用意：记住人怎样活过，才可能追问为何有人决定不让他们继续活。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>追问这本书</h1>
+<div class="lead">这本书最难承受的四类追问，分别指向杀人的意图、历史的证据、比较的边界和今天还能从中取用什么。</div>
+<h3 class="marker">既然乌克兰饥荒始于集体化造成的农业危机，凭什么说后来是蓄意谋杀？</h3>
+<p>把一九三二年底后的政策称为蓄意杀人站得住，因为它证明的是领导层持续选择让特定居民挨饿，不要求每一具尸体都对应一道直接杀人命令。第一章列出两条时间线。上半年已有歉收、种子被缴和农民求援，乌克兰干部也报告整村死人，这部分包含非预期灾难。到了秋季，上缴额只完成约三分之一，斯大林仍拒绝外援，把饥荒称作“童话故事”，随后才接连实施收回已发谷物、“肉税”、“黑名单”、封锁逃亡和征收春耕种子。作者尤其指出，当时另有约三百万公吨备用存粮，缓征数月或暂停出口都能大幅减少死亡。反对者若坚持饥荒起初并非预谋，这个反对成立；但它只能解释起点，解释不了明知封锁会饿死人之后仍把边境和城市关起来。作者把蓄意的重心放在后一阶段，比争论是否每个农民都因一道直接杀人命令而死更贴近证据。</p>
+<h3 class="marker">作者不肯断言斯大林下令让红军停在华沙城外，却又说斯大林从中获益，这算不算偷偷把结论塞回来？</h3>
+<p>这样处理大体克制，因为军事事实和政治获益本来就该分开举证。第九章写红军已到维斯瓦河东岸，起义者却没有得到足以改变战局的援助，苏联又拒绝让美军使用其机场参与救援。作者明言，他没有充分理由相信斯大林为消灭波兰救国军而精确安排军事暂停。这个限制很重要，否则苏联从结局获益就会被误当成命令存在的证据。作者真正给的是政治判断，斯大林不必多下几道命令，德国镇压已经替他削弱了一个战后难以控制的独立波兰力量。最强反对读法仍是把这一切归为补给、战线与军事计划因素。本书无法排除这些因素，所以“受益”只能加强怀疑，不能坐实意图；但拒绝援助这一项已有独立事实依据，不必靠那道未经证实的密令支撑。</p>
+<h3 class="marker">东部早就开始连妇女儿童一起枪杀，为什么作者偏要把一九四一年十二月当成大屠杀目标明确化的节点？</h3>
+<p>十二月适合用来标示政策目标和执行机构形成共同认识，却不适合被当成第一声枪响，也不是全书精确测出的希特勒心理日期。第六章把“最终解决方案”拆成几个版本，提醒读者驱逐、殖民和战后处理等设想曾与枪杀并存。到一九四一年夏秋，针对犹太妇孺的大规模枪杀已经发生，因此大屠杀作为现场行动早已开始。作者强调的是另一件事，德国闪电战受挫、红军反攻、日本袭击珍珠港以及美德互相宣战后，希特勒把扩大了的战争解释成犹太人的全球阴谋，灭绝全欧犹太人随之成为战时可以直接完成的目标。随后出现的死亡工厂建设和大规模铁路运输，为这个目标提供了不同于临时枪杀的持续能力。反对者若说希特勒早就想消灭犹太人，指的是更早的思想意图，两者并不冲突。作者也承认下决心时间仍有学术争论，所以十二月是理解政策明确化的节点，不是替所有争论画上句点。</p>
+<h3 class="marker">作者一面谈一千四百万人的被蓄意杀害，一面又不肯统称“种族灭绝”，会不会反而替各政权减轻了罪名？</h3>
+<p>慎用“种族灭绝”削弱了法律标签的整齐，却没有削弱本书对杀人意图的追究。附录一交代，这个词语由拉斐尔·莱姆金在二十世纪中叶创制，后来的国际公约又围绕特定民族、人种、种族或宗教群体给出定义。本书的许多死亡不符合这个单一分类方式。富农配额里有被归为阶级敌人的农民，波兰军官因军事和国家身份被杀，苏军战俘死于占领者的粮食分配，乌克兰饥荒也同时夺去俄罗斯人、波兰裔、德裔和犹太裔居民的生命。把它们全部塞进同一个法律格，读者容易只问受害者是否属于公约保护群体，反而少问政策怎样制造饥饿、名单和围村。作者仍直接称乌克兰大饥荒为预谋的大规模谋杀，也说明他回避的是用语引起的动员与定义之争，并非淡化罪责。边界在于，读者仍可依法理讨论某些事件是否构成种族灭绝，本书只是选择不用一个词包办所有判断。</p>
+<h3 class="marker">新版作者序花了那么大篇幅反驳“不能比较”，会不会让这本原本写政策互动的书变成了比较之争的辩护词？</h3>
+<p>原书正文没有变成辩护词，但新版作者序确实把读者的注意力过多拉向了学术与记忆禁忌之争。正文的方法是按政策累积生命损失，到结语才集中比较两种政权，所以作者在序里用婚姻、谋杀说明<span class="anchor">互动不是比较</span>，自有文本依据。问题出在那段长辩护还接上了西德一九八〇年代的“历史学家论战”。诺特曾把德国罪行说成对苏联罪行的回应，作者借东欧史料反驳他，也反对把诺特的粗糙历史观直接等同于本书。这样的澄清有用，却容易让读者以为，本书的主要成就是在比较许可权上战胜对手。更有分量的成果仍在别处，例如把卡廷与大清洗的行刑手续接上，把乌克兰饥荒经验与德国饥饿计划接上。若只记住作者序里的“记忆法律”争论，就会漏掉全书真正不能由口号替代的政策重建。</p>
+<h3 class="marker">这本书从斯大林和希特勒讲到“记忆法律”，它对今天判断一场正在发生的战争究竟能帮上什么忙？</h3>
+<p>UNUSED</p>
+<div class="closing-quote"><p>扩张被说成自卫时，名字替一千四百万死者反驳。</p></div>
+<div class="facts-boundary"><p>事实、数字与引文依据本稿所用《血色大地》中译本；底本为台湾繁体译本，经机器转为简体，人名地名沿用该译本译法。</p><p>一千四百万及分项死亡人数包含档案统计与人口学推估，口径说明见原书前言和附录一，精确到个位的数字不等于完整的逐人户籍记录。</p><p>希特勒最终下定决心的时间、华沙红军暂停是否出于斯大林预设命令，原书均保留学术或证据上的不确定，本部分未将推断写成已证实事实。</p><p>关于“记忆法律”、美国政治和二〇一四年俄国入侵乌克兰的讨论来自新版作者序，其观察时间与二〇一〇年原书正文写作时间不同。</p></div>
+</div>
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《血色大地》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E8%A1%80%E8%89%B2%E5%A4%A7%E5%9C%B0#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>奇石 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   奇石";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%A5%87%E7%9F%B3#catalogue" title="把《奇石》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div><div class="cover-title">奇石</div><p class="cover-sub">在石头、道路、革命与文字之间，辨认具体的人</p></div>
+<div class="cover-meta"><p><strong>著者</strong>［美］彼得·海斯勒</p><p><strong>版本</strong>李雪顺译　上海译文出版社　2014年　ISBN 978-7-5327-6495-2</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 理解方法的形成与受检</span><span class="toc-desc">海斯勒从地方经验进入宏大工程、政治承诺与革命现场，在肯定普通人应变能力的同时，辨认它的代价与限度。</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">普通人的应变怎样支撑生活，又在哪里遇上个人努力和外来者理解都无法跨过的边界。</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">从江水、焰火和汉字三处细节，看应变怎样安顿人，又怎样给理解和写作留下疑问。</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 追问这本书</span><span class="toc-desc">从人物选择、证据判断和写作限度追问应变能力的价值与边界，并回到今天仍可使用的方法。</span></a></div></div>
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>理解方法的形成与受检</h1>
+<div class="primer"><p><strong>三十秒版本</strong>　2000年至2012年，彼得·海斯勒在中国、美国、日本和埃及等地采访迁徙者、工匠、说客与革命者。他让地方经验撞上大工程的口号、国家的象征和政治的承诺，写出普通人怎样临时应变，也写出应变在拆毁、孤独和失序面前的限度。</p><p><strong>读法</strong>　适合愿意跟随场景和人物慢慢进入复杂问题的读者；若想读一部按时间推进的中国史或埃及革命史，会嫌它跳跃。第一次读可先抓《前言》《新城姑娘》《四重奏》和《中国巴比松》，再回头补《甲骨文》的字母改革史、《全力冲刺》的申奥背景。这个译本里人名译法前后偶有差异，辨认身份比死记译名重要。《阿拉伯之夏》未在目录单列，接在《全力冲刺》之后，读到开罗人民议会大厦便知道进入了末篇。</p></div>
+<div class="lead">全书的主线是一种理解方法的形成和受检。作者带着记者的耐心进入他人的生活，先相信具体经验能校正宏大名称，随后不断追问这种应变能力能保护谁，又会把人带到哪里。</div>
+<h3 class="marker">带着“创造性口吃”去和人打交道</h3>
+<p>《前言》交代了方法的来源，父亲是医学社会学家，带他参加访谈；父亲的朋友牛康民以装成人生地不熟的外国人应付麻烦，称为“创造性口吃”。作者本想写小说，非虚构老师那句“吐掉嘴里的石子儿，把这事说清楚”让他转向精确写作。漂泊中他确认写作是锚，把新闻根本概括为“好奇、耐心、与不同的人交往的意愿”，反对把海外人物分成“我们害怕的人和我们同情的人”。《野味》里，鼠肉饮食、村庄经济与副经理对政府登记和人权报道的戒心，正挤在同一顿饭上。</p>
+<h3 class="marker">拆毁、象征与局部知识</h3>
+<p>《胡同情缘》中，烟摊经营者王肇新在公共厕所前办“WC俱乐部”，大家叫他王老善。相亲笑闹和日常共用秩序旁边，“拆”字渐多；2005年他家被列入拆迁，俱乐部解散。作者承认居民能把新设施纳入生活，却总结“胡同人家最有吸引力的一面为它自己铺就了毁灭之路”。旧胡同后来获保护，南锣鼓巷却转向旅游消费。</p>
+<p>《徒步长城》里，独立研究者石彬伦以工程、垛口和施工痕迹说明长城是分年代修筑的网络，“边墙”后来才成为连续万里的象征。他放弃麦肯锡工作，长期不急着写书；作者徒步摔伤膝盖后不能再走，他告别时仍说北京考察只剩“八十六天”，砖石的精确与个人生活的悬置并列。</p>
+<p>《肮脏的游戏》把局部知识带入政治。纳吉夫曾在尼泊尔纳木杰村组织村民修建泵站，依靠只上过九年学的卡纳·马嘉解决技术问题，亲历水泵在凌晨三点终于来水。后来他为和平队建立三万三千人邮件名单，在国会“贴身游说”，推动经费创纪录增长，也因过度施压与全国和平队协会决裂。他反省学校楼房、自来水和水泥建设如何推高地价、吸引外部投资者，最终三封请政府支持大学的信一封未交。《海滩峰会》则写北戴河权力交接前的便衣跟踪与居民日常，石油工人姚拥军对作者只说“我知道”，劝他“别管它”。</p>
+<h3 class="marker">迁徙与工程落到个人身上</h3>
+<p>《新城姑娘》里，作者涪陵的学生艾米莉不愿回乡教书，1997年到深圳，起薪八百七十元，住工厂密集的关外。她反抗老板骚扰、夜班和宿管，遭威胁后给老板画骷髅写信，后来辞职做幼儿教师；老板说她变了，她答：“我没变”，“我只是把你看得更透了。”自由并非直线成功，她仍受求职标准限制，也害怕一切只能靠自己；作者看见传统群体正在解散成互不相干的人，却没有给出国家未来的答案。</p>
+<p>《永沉江底》压缩在2003年三峡蓄水三天。周家人抢搬家具，九岁的黄珀收起62分数学试卷，说要还给小女孩；造船者黄宗明坚持新船浮起才搬，直到6月9日轮船尾浪使船脱架。村民对大坝态度不一，而政策与工程只鼓励眼前打算：“政策缺乏稳定性教会了人们尽量避免长远规划”。《铀寡妇》在科罗拉多检验铀矿的两面。老居民帕特·曼和患病矿工强调尊严、收入并反感外部替他们决定受害，铀旯湾却被彻底拆毁清理二十年；作者也核查夸大说法与低剂量风险争议。</p>
+<h3 class="marker">局外人入戏，急就章与模仿</h3>
+<p>《奇石》中作者与和平队同伴麦克·高提格因玉帆船碎裂而怀疑圈套，只付五十元脱身；高提格从排《白雪公主》、新疆历险到回美后自学法律，显示外来者既学习也误判。《恕我直言》里的日本有组织犯罪记者阿德尔斯坦靠线人互惠游离于警方与黑帮之间，披露头目后藤忠政赴美肝移植与签证交易，自己则付出酗酒、婚姻破裂和日益帮派化的代价。三个卖黄碟的辍学男孩最后收束这一主题。被问长大做什么，最小的说“我想回家”。</p>
+<p>《四重奏》以四起车祸和丽水驾校反复练三个停车动作，写出社会的临时应对，概括为“一切都在飞速中解决，每个人都是急就章的好手”。姚明、奥运、奇瑞和画工的故事进一步检验这种速度。姚明以索赔一元钱诉讼说明个人权利，又说“我打篮球的原因之一是为了自己”；三岔村民拿每月五百元路障补贴却失去生意，而一名河北农民父亲整场躲开儿子视线，儿子获胜后才对电话喊“他刚刚又赢了！”</p>
+<p>《汽车城》中，美国汽车商人布里克林试图把奇瑞销往美国。奇瑞负责人尹同耀所在企业先造车后申请许可，买旧设备和图纸，QQ因外形相近遭通用大宇起诉；测试证明中国工程人员能抓问题，但2006年底合作破裂。奇瑞成了大出口商，截至2012年仍未为美国生产一辆车。《中国巴比松》里，古堰画乡的陈美子靠退货判断临摹对错，只把教堂记成一座很大的尖塔。画中“Miners Hospital”被写成“Miers Hospital”，作品抵达美国小镇后用途也无人说得清，先抵达的是工作、碎片和改写的字形。</p>
+<h3 class="marker">回到故乡，隔着边界看灾难</h3>
+<p>《去西部》让作者随妻子和一百四十三个箱子迁往科罗拉多瑞奇威。账单错位使他被当成另一个中文姓氏的人，他在玩笑中自称来自中国、支持取缔枪支；拉斯维加斯马拉松志愿者指错路，让他跑出十四年来最慢的半程冠军成绩之一。《多恩医生》写纽克拉乡村药剂师多恩·科尔柯德，他无医学学位却为居民问药、赊账、聊家事，累计勾掉约三十万美元坏账，多次拿积蓄补贴小店。他曾因不能接受哥哥的同性亲密关系而迟迟未去探望，终生后悔；小镇以保龄球协会、学校和非正式接养彼此支撑，不靠宏大计划维系。</p>
+<p>《突袭美国》写温州影碟店把新闻与《大白鲨》《珍珠港》混剪，凤凰卫视那句“我们深感震惊，但与此同时我们又毫不震惊”写出灾难的电影化；贸易连接世界，却不自动带来同情。《桥上风景》里，作者追贼扭断手指后，担心自己打的是饥饿的朝鲜难民。丹东断桥是景点和婚船背景，图们江岸乞讨的朝鲜孩子却让他递出钱，双方谁也没有说话。</p>
+<h3 class="marker">文字和革命都能连接世界，也能脱离现实</h3>
+<p>《广场上的清真寺》写2011年麦克莱姆清真寺一度成为诊所、宿舍和临时司法处，停火后年轻安保却查证件、捆人、打人，为一个行李里的剪刀把同伴拖去殴打。志愿者瓦利德被指控拿走手机和三百美元，本人否认，作者同时保留支持指控的人证。革命的热血散场后，选举照样举行，许多人第一次认真为投票费心。</p>
+<p>《甲骨文》追索陈梦的一生。他从新月派诗人转为甲骨文研究者，海外铜器手稿因战争和遗失未完整出版，1957年被打成右派，后来那本集录只能不署名。他反对字母化和简化字，五星期后“百花齐放”转向，三十多万知识分子被打成右派。1966年批斗后他家去世，亲友对细节说法不一；弟媳抄歌把“万”写成“无”，成了“无岁”，随即被捕多年。汉字构成“文字的世界”，让共同历史和及时连接成为可能，也造出比现实更整齐的世界；结尾，他文革后恢复的妻子译出《草叶集》，靠背诗撑过二十多年牢狱的旧友再见她时，两人甚至没提他的名字。</p>
+<p>《全力冲刺》倒回2001年申奥。出租车司机带作者三小时找不到场馆，只找到粉旗和空地；“新北京、新奥运”英文写成“New Beijing，Great Olympics”，官员解释两个New会让奥委会以为中国想改造奥运会。考察车队一路绿灯，委员停留不过几分钟，热情真实，展示的却是为观看者布置的现实。</p>
+<p>末篇《阿拉伯之夏》追问革命能否转成治理。穆兄会的自由与正义党赢得全国总席位百分之四十七，靠专业人员和基层组织取胜，也保留等级与秘而不宣。立法委员苏比·萨利赫保证“永远不会”提名总统候选人，口号“参与，而不独占”，承诺在会见后不到两周被打破。新候选人穆尔西被称为“备用轮胎”，第一轮得票百分之二十五居首。文章停在决胜投票前，穆兄会把选战改写为革命与旧政权的对决，发言人借宗教语录解释誓言可以因更好的东西改变。人会应变，组织也会，但方向不能由承诺预先保证。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">全书反复追问的是，在变动迅速、信息残缺、彼此隔阂的环境里，人凭什么作出判断并安顿自己，一个外来者又怎样靠近他们而不把他们的处境讲成一句现成的道理。</div>
+<h3 class="marker">理解的第一步，是承认自己也没有完整答案</h3>
+<p>作者明说的方法，是把好奇、耐心同交往的意愿放在一起，并尽可能融合本地人与外来者的视角。<span class="anchor">创造性口吃</span>原本是一种化解现场阻力的办法，装出人生地不熟，让别人有机会松下来；用到写作上，它还意味着记者肯暂时放下内行姿态。他在三个国家安了十二个家，却确认<span class="anchor">写作是一只锚</span>，稳定的住址不如与人长期相处的方式重要。这也是为什么他拒绝只写“我们害怕的人和我们同情的人”。</p>
+<p>这种姿态到《四重奏》里变成了更难受的认识。作者刚来中国时知道自己一无所知，学会一些之后，才发现周围人也在临时摸索。“一切都在飞速中解决，每个人都是急就章的好手。”外来者与当地人由此共享一种处境，差别只剩各自熟悉哪一块碎片。作者想传达的是谁都不能垄断解释，外行人并不天然比当地人更懂，接触具体的人，本身就是纠正成见的途径。</p>
+<h3 class="marker">应变给人活路，也可能替破坏让路</h3>
+<p>沿着这条线索，作者先看见应变的光泽，再看见它的价格。胡同居民能把麦当劳、奥林匹克卫生间和厕所前的家具都编进日常生活，作者因而提出<span class="anchor">胡同的要义在于精神而非结构</span>。可拆迁不靠居民能否适应来决定，灵活的人照样得搬。他的结论很沉，“胡同人家最有吸引力的一面为它自己铺就了毁灭之路”。能融入变化，和能决定变化，是两件不同的事。</p>
+<p>《永沉江底》把这种适应性解释得更深。村民不等长远的保证，水漫到哪里就搬到高处，船什么时候浮起来就什么时候迁走。一位研究者给出的背景是，“政策缺乏稳定性教会了人们尽量避免长远规划”。这是一句理解人的话，也是在撤回一种轻易的文化判断。只顾眼前未必出于天性，它可能是被反复变动的政策训练出来的理性。</p>
+<p>《新城姑娘》和《中国巴比松》则把问题推到选择本身。离开熟悉的群体，人能换工作、换恋人、换行当，甚至凭记下的几个染色术语和退货经验认识海外世界。可是自由增加以后，孤独也跟着具体起来。丽水工人对合成革风险的传闻后来被作者查到二甲基甲酰胺的科学依据，这恰好划出边界。局部知识可以极好地指引行动，却不能因为常常有效，就免除核实。</p>
+<h3 class="marker">个人会换法子，公共秩序却不会自动长出来</h3>
+<p>到埃及两章，全书对这条原则作了最严峻的检验。麦克莱姆清真寺最初收留伤员、过夜者和外来者，处理第一个小偷时也只留下念珠，其余物品归还。那些志愿者有急救、募捐、做饭和看护的本事，短时秩序确实靠他们维持。停火之后，目标散了，阿訇、政党和军方都不愿承担具体责任，剪刀案里的殴打便发生在继续祷告的人身旁。</p>
+<p>所以关键是谁也无法靠天生宽容或天生暴烈解释一切，临时善意还要靠别的东西延续。《阿拉伯之夏》里，穆兄会有严密组织和选举动员能力，却长期在受压环境中形成等级、保密和策略模糊的习惯。发言人先保证“参与，而不独占”，候选人承诺不到两周便翻转。清真寺里的急就章修不好司法，竞选里的急转弯也不能只靠解释原话被接受。个人能靠局部知识谋生，公共生活还需要约束权力和让承诺失效后有后果的制度。</p>
+<h3 class="marker">连理解世界的那支笔，也要被追问</h3>
+<p>《甲骨文》把这场追问转到写作本身。匈牙利学者说“文字的世界是一种及时的连接”，汉字使纷乱的族群、记忆和想象进入共同的“中国历史”。这个连接有巨大的凝聚力，也会把冲突和异己压进整齐的叙述。<span class="anchor">文字的世界</span>因此既照亮历史，也提醒人怀疑一切太完整的故事，包括作者自己写下的故事。</p>
+<p>按这种读法，作者把外来者位置保留到结尾，也是在承认理解永远带着写作者的角度。他能给出的，是一种较难的习惯，先听人怎样生活，再看他们怎样选择，同时盯住这份应变何时已经足够，何时又在替更大的失责和破坏付账，并未替世界下一个总答案。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">好几处最动人的段落，作者都忍住没有下结论。他只把时钟、车灯、石头或一句话摆到一起，让读者自己看见其中的距离。</div>
+<h3 class="marker">江水按厘米涨，人只说明天</h3>
+<p>《永沉江底》的第三天，黄家的东西还没搬完，江水已经涨到渔船木支架的一个角。有人划船经过，扯着嗓子问船卖不卖，陈嗣荒回他，这么忙，哪里像卖船。作者把这一天写成一串精确时刻，九点三十分、九点四十六分、十点四十七分，时间细密得近乎固执。</p>
+<p>就在这样的现场里，他插进一段解释。<span class="anchor">政策缺乏稳定性教会了人们尽量避免长远规划</span>。地理学家江红接着说明，自1949年以来政策经常在变，人根本无法预知接下来会怎样。1980年代末期，人们把改革看作一次可能稍纵即逝的机遇，都想趁它还在时赶紧抓住。</p>
+<p>字面上，这句话替只顾眼前找了个历史原因。底下却翻转了观察者的位置。先前容易觉得村民保守、短视、不会计算，现在轮到作者承认，他们的时间观有现实根据。明天既短得可怜，也长得足够安排一次搬家。</p>
+<p>写法上，厘米和分钟制造紧迫，政策解释突然把镜头拉远，紧接着又回到物件。当天下午一点三十四分，一艘轮船的尾浪晃过来，新船才脱离支架。作者不用船浮起证明工程正确，也不拿工程压住这家人，核心问题便留在动作里。应变让人渡过今天，可谁来给明天一个稳定的刻度？</p>
+<h3 class="marker">一座小镇焰火，照出两种距离</h3>
+<p>《多恩医生》的最后一晚是水节，也是多恩的生日。庆祝正由一个很小的机构撑着，狮子俱乐部只剩六名成员，已经决定明年解散；焰火经费一千七百美元，作者特地注明，这个数目很少。多恩有烟花表演执照，于是他挨个点燃。</p>
+<p>“焰火结束，我看着成对的车头灯有序地返回主大街，接着纷纷散开，转入各自的回家路。我们抬头仰望——爆开的焰火和车头灯已经散去，成串的星星显得更加璀璨，仿佛某座城市遥远的街灯。”</p>
+<p>“多恩取出几瓶啤酒。‘我不在乎这里是不是小城镇，焰火很好看，’多恩说道。他呷了一口啤酒，仰头凝视着银河。‘从这里看，星星们好像离得很近，’他说道。‘很难相信，它们彼此相距数百万公里。’”</p>
+<p>字面只有车灯、星星和啤酒，底下却是这个小镇的位置。车灯把散开的人重新连成秩序，星星又一下子把这种秩序放到极远的地方。多恩那句不在乎很要紧，他没有拿边远给自己解围，也没有借银河贬低小镇，近和远同时成立。</p>
+<p>作者前文写过，这个社区的合作理想早已失败，留下的水渠却仍在灌溉；多恩有亏欠哥哥的旧事，也接住了许多不相干的人。结尾因此不替社区颁发奖章，只让具体的维系发光。它回应了全书的问题。人安顿自己的办法可以很小，小并不妨碍它真实。</p>
+<h3 class="marker">文字连接历史，也会遮住现场</h3>
+<p>《甲骨文》追索陈梦家，线索常断裂，自杀次数和私生活传闻都有不同版本。写到后段，作者请来三十五岁的匈牙利学者高奕睿，把问题从一个人的命运推到汉字本身。此人研究汉字演变，也曾在大英图书馆做研究。</p>
+<p>“确实有些王朝——如拜占庭和中国——它们在文献记录中创造的世界比现实的世界更重要，”他告诉我。“我觉得，文字的世界是一种及时的连接，它使我们称之为‘中国历史’的那种东西成为可能。这不是人多人少的问题，而是他们创造的文字世界规模宏大。这个世界如此之大，以至他们自己和周围的所有人都被包含其中。”</p>
+<p>字面是在赞美连接的能力。不同口语、族群和时代，可以被同一套书写拉进连续的叙事。底下的另一层意思却带着凉意。被包含其中的东西，有些也被整理得过于整齐。夏商周秦的差异进入共同历史，未必因为它们本来没有冲突。</p>
+<p>作者没有停在这番高深议论上。他紧接着写后海喝酒，让这位学者提醒他，记者写下的细节会在读者脑中变成中国，而那个中国可能离现实很远。访谈者、被访者和读者一下站进同一个难题。</p>
+<p>这样结尾，《甲骨文》便倒过来审问本书的写作。文字是一只锚，也是一座“文字的世界”；它能让人抵达别人，也能替别人造出过分完整的样子。理解因此要像作者在书里最耐心的时刻那样，保留相互不一致的人证、一个搬家的动作、一场很小的焰火，不必找到一个更大的故事。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>追问这本书</h1>
+<div class="lead">再读这本书，最值得争的是作者何时把人物的能耐看得太重，又何时把自己的怀疑写得还不够，他喜不喜欢中国或埃及倒在其次。</div>
+<h3 class="marker">艾米莉给老板写死亡威胁信，作者最后却说她“做得很好”，这是不是把反抗浪漫化了？</h3>
+<p>这个结尾确实夸大了个人行动的分量，但艾米莉并没有被写成一个潇洒出走、从此成功的姑娘。她那封署着“一个不高兴的工人”的信之所以奏效，靠的是老板心虚和私下恐惧，不是制度开始保护工人。作者也紧接着写下她受身高和容貌标准挑剔、害怕凡事只能靠自己，以及群体最终会解散成一个个互不相干的人的忧虑。所以“她做得很好”评的是她二十四岁已经敢于选择，并非给威胁信和深圳秩序颁奖。若把它读成励志故事，反对意见就成立；放回宿舍火灾、关厂打人和丈夫加班受伤的处境里，它的分寸仍在。</p>
+<h3 class="marker">《铀寡妇》里作者核查了那么多环保说法，最后是不是反而替新提炼厂说了好话？</h3>
+<p>作者的核查削弱了环保阵营的笼统恐慌，却没有替新建提炼厂开出健康保证。他查到矿工肺癌上升，镇里总体死亡率又低于全国平均水平，也区分了吸烟、通风、低剂量和线性无阈值监管；这些材料确实使铀矿必然害死全镇的说法站不稳。可他同时保留铀砂进入废渣、房屋和儿童垃圾场的历史，也写明核废料储存仍是许多癌症专家最担心的问题。反对读法会说，作者受当地人的自尊和知识感染，低估了资本推动新项目的利益；这一点值得保留。不过他连黄饼能否邮寄都去问邮政部门，恰好说明他愿意让同一套核查约束两边。</p>
+<h3 class="marker">《恕我直言》里的阿德尔斯坦既像英雄又像自我吹嘘的演员，作者为什么不拆穿他，反而让他占了这么长篇幅？</h3>
+<p>作者真正怀疑的是阿德尔斯坦讲述自己的方式，而不只是他报道过的黑帮事实。这个判断有明确边界。书中同后藤忠政肝移植有关的揭露，得到退休调查官员对交易的证实，不能因为他爱表演就一笔抹掉。可他身边同时有同事称他骗子、妻子说他说话已带</br>“帮派习气”，他自己又承认用睡眠换取文件、从帮派处交换信息。作者把他的张狂、毒品式的刺激和道德信念放在一起，才显出这条报道规则的危险。交换消息使人接近事实，也会让人越来越离不开自己所扮演的角色。把他当圣人或骗子，都会漏掉这本书更在意的东西。</p>
+<h3 class="marker">《甲骨文》连陈梦家自杀几次、家具是捐是卖都查不清楚，这样一篇追索是不是承认非虚构写不下去了？</h3>
+<p>这篇最可信的地方，恰是它拒绝把查不清的材料补齐成一个死因故事。作者摆出几种自杀讲法，连妻弟赵景心关于妻子前两次曾救过他的回忆，也不拿来压过老杨和胞弟的说法；家具问题上，既录下弟弟对收钱的怒斥，又亮出陈梦家1966年提出捐献的书信。它因此把史学的野心降回到可核验的物证和明确归属的证词。它的局限也真实存在。人物无法为自己辩护，文革中的具体加害链条很难靠采访闭合，读者只能知道暴力发生，未必知道全部责任如何分配。可若删掉材料间的冲突，文章反倒会更整齐、更不可信。</p>
+<h3 class="marker">今天重读《奇石》，靠耐心接近个人的办法，面对急速动员和彼此敌视的人群还管不管用？</h3>
+<p>这套办法仍然能纠正成见，却已经不够用来维持公共生活。它在书里最强的证据，是作者愿意为一个鼠肉餐馆坐两顿饭、为一块牌匾跟石彬伦走几十次山，也愿意在瑞奇威先听人讲完再判断；所谓<span class="anchor">创造性口吃</span>，实际是把自以为已经懂了，推迟到真正听人讲完之后再判断。它的边界在埃及尤其清楚。志愿者有急救和劳动技能，清真寺却照样要应付止暴、司法和权责，个人理解替代不了对权力的约束。今天若只取它的慢与亲切，而省去事实核查、利益分析与制度条件，便只剩一种温情的姿态。</p>
+<div class="closing-quote"><p>船能浮起来，水位仍不由人定。</p></div>
+<div class="facts-boundary"><p>本篇问答所引人物言行、数字和事件均出自所用原书全文；《甲骨文》相关争议只按书中并置的证词和书信表述，不裁定原书未决的细节。</p><p>书的基本信息以版权页为准，即彼得·海斯勒著，李雪顺译，上海译文出版社2014年版；正文沿用各篇人物译名占位。前三部分所引原话及细节同属上述底本，未另引外部研究或事后史实。</p></div>
+</div>
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《奇石》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%A5%87%E7%9F%B3#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>

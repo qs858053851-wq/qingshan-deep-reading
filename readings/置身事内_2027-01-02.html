@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>置身事内 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   置身事内";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E7%BD%AE%E8%BA%AB%E4%BA%8B%E5%86%85#catalogue" title="把《置身事内》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div><div class="cover-title">置身事内</div><p class="cover-sub">从地方政府的账本出发，看懂土地、债务、房价与中国工业化的来龙去脉</p></div>
+<div class="cover-meta"><p><strong>著者</strong>兰小欢著</p><p><strong>版本</strong>中文原著，无译者　上海人民出版社　2021年　ISBN 978-7-208-17133-6</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 政府、土地与发展</span><span class="toc-desc">全书从地方政府的财政激励出发，解释土地融资、产业投资与债务，再追溯到房价、消费、贸易和增长模式的转型。</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">政府为何深度参与经济发展，这套模式怎样同时创造增长与失衡，又为何必须随发展阶段改变自身角色。</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">细读土地资本化、人的城市化与结束语三处原文，看经济机制怎样被写成有分量的文字。</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 追问这本书</span><span class="toc-desc">从官员激励、产业豪赌、个人信念、财政转型和时效性五个角度追问全书的解释力与边界。</span></a></div></div>
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>政府、土地与发展</h1>
+<div class="primer"><p><strong>三十秒版本：</strong>地方政府要发展经济，却长期事多钱少。分税制改革后，它靠卖地筹资，再借城投公司和银行贷款，把土地与未来收益变成投资，推动城市化和工业化。这套办法建成基础设施和制造业，也积累高房价、债务、消费不足和贸易失衡。作者最终主张政府由直接组织生产投资，转向提供教育、医疗和社会保障。</p><p><strong>读法：</strong>适合大学生、经济实务工作者，以及想从新闻和政府文件中看出门道的读者；想找个股建议或现成改革方案的人，会嫌它绕行。第一次读可按顺序抓住前言、第二和第三章这条主线，第八章集中收束。第一章的地理、方言材料和第六章的欧美金融史细节可以快读，京东方与光伏案例值得细看。这是中文原著，没有译本差异；书中数据和改革进度多截至2018至2020年，不宜直接当成今天的现状。</p></div>
+<div class="lead">全书沿一条主线展开。地方政府要办事、要发展经济，钱和动力从哪里来，资源又被投到哪里去。作者先讲权力、财税和土地，再讲产业投资，随后把这些微观选择接到房价、债务、消费与贸易冲突上，最后讨论政府角色怎样随发展阶段调整。</div>
+<h3 class="marker">先把政府放回经济里</h3>
+<p>作者把政府与政策而非价格周期推到台前。中国实行中央、省、市、县区、乡镇五级管理，地方部门同时受上级业务部门与本地党委政府领导，前者叫“条条”，后者叫“块块”，人事通常由块块决定。划分权责有三把钥匙。跨地区影响需要上级协调的外部性，掌握现场信息形成下级的实际权威，以及让做事者愿意做的激励相容。2014年中央GDP增长目标为7.5%，各省平均9.7%，目标与政绩压力层层加码。</p>
+<p>地方政府低价转让工业用地、搞“七通一平”，协助贷款、牌照并给补贴和税收优惠，招商引资因而深度参与生产分配。土地国有、国有银行主导以及户籍和公共服务配置权，强化了这一地位。作者结论：<span class="anchor">不能脱离政府来谈经济，是理解中国经济的基本出发点。</span>财税怎样切分，则决定这套行为如何获得资金。</p>
+<h3 class="marker">分税制把地方推向土地</h3>
+<p>1985至1993年的财政包干使地方多收多留、乡镇企业兴起，却导致中央财政收入占比和全国财政收入占GDP比重“两个比重”下降。地方担心“鞭打快牛”，倾向减免税、藏匿预算外收入。1994年分税制分设中央税、地方税和共享税及国税地税，增值税改为中央75%、地方25%，以税收返还保住存量；以1993年为返还基年的谈判引发地方突击收税。改革使中央占全国预算收入比重从22%升至55%，国家预算收入占GDP比重最终升到20%以上。</p>
+<p>收入上收而支出下沉，地方后来承担全国预算支出约85%，本级收入仅50%至55%，缺口靠转移支付，发展开销仍要自筹。1998年停止福利分房、修订《土地管理法》，2002年四类经营用地招拍挂，卖地收入膨胀。地方低价供工业用地、限制商住用地。2000至2018年工业用地均价仅从444元升至820元每平方米，同期商业、住宅用地价格分别增长4.6倍和7.4倍，故<span class="anchor">“土地财政”的实质是“房地产财政”。</span>2018年土地出让金62 910亿元、相关支出68 167亿元，真正值钱的是开发带来的企业和税源。</p>
+<p>基层还面对财权上收、事权下压。沿海可一手预算、一手土地，中西部一些县乡连工资都紧张，乱收费和欠账随之滋生。2006年废止农业税，随后靠中央投入及“乡财县管”“财政省直管县”补基层；省级转移支付能缩小人均差距，县级差距仍大。</p>
+<h3 class="marker">卖地收入怎样变成投资与债务</h3>
+<p>放大建设速度的是土地抵押融资：<span class="anchor">土地资本化的魔力，在于可以挣脱物理属性，在抽象的意义上交易承诺和希望</span>。2015年以前地方原则上不能直接贷款发债，便设立融资平台，即政府出资、替建设融资的城投公司。成都文旅开发宽窄巷子依赖土地、补贴和授信，首期从2003年拖到2019年，盈利靠补贴却可带动周边；判断项目“大账”不能只看公司净利。1998年国开行在芜湖把8个项目捆绑进芜湖建投借款10.8亿元，并把土地出让、增值收益接入还款，成为全国模板。</p>
+<p>2008至2009年“4万亿”放宽平台和信贷，全国平台从3 000余家增至8 000余家；市场相信政府不会任其破产，隐性担保压低借款成本。2015至2017年估计地方债务约四五十万亿元，其中三四成算隐性负债，但作者强调无人确知。2017年除六省市外，平台平均收入扣除补贴已不够付息。2010年后改革以债务置换、平台转型、约束银行融资和问责推进。官员平均任期仅三四年，也使其偏爱短期可见项目；作者把债务根源概括为“不在收入不够，而在支出太多”。</p>
+<h3 class="marker">政府投产业，成功与失败一起算</h3>
+<p>大陆彩电本土化曾较成功，却因错过液晶技术重新依赖进口面板，又遭境外六厂价格合谋。京东方从北京5代线起步，2005、2006年亏损33亿元，此后偏向先筹资本金、再配贷款。成都4.5代线靠城投定增，也就是定向增发股票融资，再配银团贷款成功。</p>
+<p>合肥6代线投资175亿元，地方承诺出资60亿元并最高兜底90亿元。因此前深圳、上海两次合作被夏普搅局，合肥在合作前要求领导明确立场，承诺不妥协。2009年定增120亿元，其中国资30亿元带动社会资金90亿元，另有75亿元贷款；高世代线落地后上下游集聚。作者据此说<span class="anchor">创新是买不来的，只能靠自己做。</span>扶持可助后来者跨过产线和在位者打压门槛，却不保证成功。</p>
+<p>光伏呈现两面。尚德2001年受无锡支持、赛维2005年受新余扶持，海外补贴造出需求。欧美削减补贴先压缩需求，又发起“双反”，即反倾销、反补贴调查，2012年前后行业入冬、两家企业陷入困境。国内补贴随后接续打开市场，2018年国内企业含海外工厂产能占全球八成，2010至2019年组件降价85%。赛维2016年资产137亿元、负债516亿元仍由地方主导重整，说明退出不畅。结论是要保持竞争，让补贴和低效企业都能退出，不能一概禁掉重复建设。</p>
+<p>政府产业引导基金在2014年前后兴起，把补贴改为股权。政府作有限合伙人LP出钱，交专业GP投资，一份财政资金带动社会资本，并配套国有股份划转豁免、亏损容忍和绩效提成。但怕问责、返投本地要求、“名股实债”、强监管下社会资本收缩及薪酬难留人才，都妨碍运作，最终成败尚待判断。</p>
+<h3 class="marker">地价房价与债务连成系统</h3>
+<p>2019年城镇常住人口超六成、户籍人口仅44%，逾2亿人常住城镇而无当地户口。人口向大城市集中而用地指标不能跨省交易、又向中西部倾斜，推高东部房价。<span class="anchor">土地的资本化，实质是个人收入的资本化。</span></p>
+<p>几组债务数字口径不同。2018年末居民债务占全国GDP约54%，城镇居民平均债务收入比1.6则用家庭债务除家庭收入；负债76%是房贷回答借的钱投向哪里，房产占家庭资产近七成回答家庭财富押在哪里。首付较高、按揭证券化低和资本账户管制，使作者认为中国不易重演美国式连锁危机，更可能长期压制消费。重庆“地票”让宅基地复耕指标跨区交易、给农民进城资金；2019年修法允许集体经营性建设用地直接入市，户籍改革则要求公共服务按常住人口配置。</p>
+<p>2018年末总债务为GDP的258%，居民、政府、非金融企业分别约54%、51%、154%，企业最高。外债仅占GDP的14%，风险主要是内部的。收入可跌而利息刚性，抛售资产、抵押物缩水与银行收贷会互相强化。企业依赖银行贷款，平台和房企共用土地房产链条，银行借短投长、影子银行绕监管，故称“银根连着地根”。2018年“资管新规”降低累积风险，也使缺抵押、无背书的民企先感融资难。化解旧债不能靠所有人同时缩支或抛售，货币宽松只能争取时间，作者对债务货币化尤其谨慎；关键在投资回报、生产率能否追上债务扩张，以及财政和资源分配机制。</p>
+<h3 class="marker">从消费不足走到中美冲突</h3>
+<p>2018年中国居民最终消费仅占GDP的44%，美国接近70%。养老、教育医疗预期和高房价推高储蓄。投资又偏重企业、资本和产能扩张，增长成果更多先进入企业部门，居民可支配收入占GDP比重曾因此从约70%降至60%，消费不足的产能只能出口。2008年后“4万亿”把投资占GDP比重推至47%，结构调整再被推迟。对外贸易失衡是内部结构失衡的延续，美国高消费、美元储备地位和资本流入也维持其逆差。</p>
+<p>中美冲突中，作者区分就业与技术问题。制造业就业下降和自动化的关系大于中国货，但受冲击者的损失不能抹去；更长期的是技术追赶。2018年中国制造业增加值为美国1.76倍，2019年PCT专利申请量超过美国，但美国积累仍厚。“国内大循环”因此要靠提高居民收入消费、城市化和服务业就业、划转部分国企股权充实社保及打通要素流动来实现，并非关闭出口；扩大进口和足够大的国内市场也能支撑购买力与研发。</p>
+<h3 class="marker">政府怎样从生产转向服务</h3>
+<p>第八章用“地方分权竞争+中央协调”和“官场+市场”收束增长经验，同时指出政府不会像企业破产、升迁近似零和、任期短三项非市场特征。市场、法治和征税能力本身也需政府建设；随着组织学习逼近技术前沿，资源配置须从“组织学习模式”转向“探索创新模式”，因为<span class="anchor">发展过程与发展目标不同</span>。这要求既不照搬发达国家今天的制度，也不永久化昨天的经验。</p>
+<p>转型落点是民生财政。2019年教育、医疗、社保支出中地方占96%，这类支出中国约占GDP的13%，OECD政府平均约24%。土地财政难持续后，需要更稳定的地方税源，房产税是讨论方向而非定案，改革还受顺序、节奏和既有利益约束。作者最后坦承本书只是有限认识、乐观也含非学术信念，收束尺度是：“生活过得好一点，比大多数宏伟更宏伟。”</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">本书最关心的问题，用白话说就是，中国政府为什么如此深地卷进赚钱和花钱的过程，这套深度参与的办法怎样做成了增长，又怎样长出自己的代价。理解这一点，才能判断今天谈改革时究竟要改什么。</div>
+<p>这个问题之所以非问不可，是因为中国的政府不只分蛋糕。前言说它“参与‘蛋糕’的生产”，手里有城市土地、国有金融、户籍、公共服务，还能用补贴、牌照和融资条件影响企业落在哪里、项目建多大。若只拿政府提供公共服务、市场负责生产的简单分工来套，就会漏掉决定这套经济怎样运转的主体。作者先要求读者做“同情的理解”，弄清行动者面对什么约束，再谈得失。</p>
+<p>他给出的起点是发展初期缺少现成的制度条件，不能归结为政府天生喜欢干预。地方要办的事多，财政资源和金融市场却薄弱，权力与信息又分散在不同层级。第一章讲外部性、信息和激励，正是在说明为什么许多事只能交给贴近现场的地方去做。到第一章末，作者把话说得很直：<span class="anchor">不能脱离政府来谈经济，是理解中国经济的基本出发点。</span>这句话是在拒绝先验框架，还没有替政府的具体做法下好评语。</p>
+<h3 class="marker">同一台机器，条件变了，评价就要变</h3>
+<p>问题在1994年以后加深。分税制增强了中央财政能力，地方发展经济的任务和主要支出责任却留了下来。土地于是从开发对象变成财政与信用的支点。低价供工业用地换企业、税收和就业，限制商住用地供给抬高出让收益，再通过城投公司把未来收益抵押给银行和债券市场。作者用一句短话写出放大机制，<span class="anchor">“土地财政”一旦嫁接了资本市场，加上了杠杆，就成了“土地金融”</span>。增长不再只靠当年收多少钱，而靠预支未来能值多少钱。</p>
+<p>这也解释了为什么同一套做法先是利器，后来会变成负担。早期农地转工商业用地，生产效率提升空间大，基础设施又普遍短缺，把未来收入挪到今天修路、建园区、办工厂，确实能加速积累。可土地价格一旦成了债务链条的枢纽，扩张就需要不断上涨的收益来维持。作者因此没有停在财政缺钱上，第三章追出地方主官短任期、偏好可见工程、晋升竞争与腐败。债的根源被他概括成支出太多，背后其实是政府扮演的角色太多。</p>
+<p>第四章把这个问题推到更难裁决的产业领域。京东方和光伏既不能被写成政府资本必胜，也不能被当成补贴必然失败。面板有巨额进入门槛、规模经济和外部厂商的价格与技术打压，国内大市场让本土量产有机会摊低成本；光伏早期成本远高于传统能源，连需求都靠各国电价补贴创造。作者真正看重的尺度是能力是否形成、竞争是否继续。他提出<span class="anchor">要害都不是“重复建设”，而是“保持竞争”</span>，随即用赛维重整说明地方保护会让劣汰失灵，补贴和企业都必须能退出。</p>
+<h3 class="marker">账本的最后一页写着居民收入</h3>
+<p>下篇翻转了评价位置。上篇看的是城市怎样长高、产业怎样落地，下篇追问建设成本最终落在谁身上。土地金融并没有凭空创造财富，它封存的承诺要靠日后的地价、企业利润和人的收入兑现。作者在第五章把这个链条压缩成一句：<span class="anchor">土地的资本化，实质是个人收入的资本化。</span>于是房价不再只是地方政府的进账，债务也不只是平台的报表，月供、储蓄、户籍和公共服务不足被接进同一笔账。</p>
+<p>沿着这笔账再往外推，国内的低消费与产能过剩成了国际失衡。地方偏爱生产、企业和大项目，居民收入份额偏低，教育医疗养老等预期又推高储蓄，消化不了的产出只能出口。作者说<span class="anchor">对外贸易失衡也是内部结构失衡的延续</span>，同时承认美国高消费、美元储备货币地位和资本流动也在维持逆差。这里的重要变化是，国内改革不再只是中国自己的家务事，它会改变全球贸易和政治冲突的条件。</p>
+<p>第八章由此把结论从抽象争论政府规模多大，改写为具体追问政府能做什么、角色何时该变。“官场+市场”能解释增长，却有政府不破产、晋升近乎零和、任期短三项缺陷；产权保护、法治、征税和公共服务也不是市场自动带来的前提，而需要政府投入资源、逐步建设。所谓生产型政府向服务型政府转型，因此要让政府少替市场和企业作具体投资决定，多投资人。教育、医疗和社会保障支出，既降低家庭储蓄，也为技术追赶积累人力资本。</p>
+<p>作者还坚持“发展过程与发展目标不同”。这是一种读法，可以贯穿他对旧模式既肯定又批评的姿态。他判断政策的标准随阶段、约束和退出条件移动，因而不存在一套从1980年代一直适用的操作说明。今天扩大民生支出，也重新遇到地方收入问题。民生事务大头在地方，土地财政难以持续后，稳定的地方税源便成为绕不开的改革，房产税在书中只是讨论方向。</p>
+<p>结束语把论证的确定性又收回一层。作者承认本书像盲人摸象，也直说自己的乐观并不全靠理论逻辑支撑，而包含对个人经历、文化记忆和中国人勤奋实干的信念。这与卷首引用经济学家格申克龙的提醒相互照应，他警惕的是理论模型和科学工具不能替代对现实处境的判断。作者最终交给读者的，是一种判断问题的方法。具体来说，先弄清约束和机制，承认初始条件与利益妥协，再问改革先后、节奏和缓冲。至于全书的尺度，他落在一句话上，“生活过得好一点，比大多数宏伟更宏伟。”</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">这本书的精彩，既在把财政、土地和债务讲通，也在几处忽然收紧的句子。下面三段分别写土地怎样变成资本，资本最终向谁索偿，以及作者为什么仍对未来抱有信念。</div>
+<h3 class="marker">一小片土地，怎样封存承诺</h3>
+<p>第三章先从广州石牌村的一家鸭仔饭店写起。饭一份12元，主持人以为老板说的是10套房，他纠正说，是10栋房，并非10套房，每栋7层，都用来收租。笑声落下后，作者才把话题从拆迁和房本引向土地为什么值钱。</p>
+<p>他写道：“再穷的国家也有大片土地，土地本身并不值钱，值钱的是土地之上的经济活动。若土地只能用来种小麦，价值便有限，可若能吸引来工商企业和人才，价值想象的空间就会被打开，笨重的土地就会展现出无与伦比的优势：它不会移动也不会消失，天然适合做抵押，做各种资本交易的压舱标的，身价自然飙升。<span class="anchor">土地资本化的魔力，在于可以挣脱物理属性，在抽象的意义上交易承诺和希望</span>，将过去的储蓄、现在的收入、未来的前途，统统汇聚和封存在一小片土地上，使其价值暴增。”</p>
+<p>字面上，他在纠正一个直觉，地少所以地贵。底下真正的机制是信用。工商活动带来未来收入，土地把这笔收入变成银行敢认的抵押物，未来的钱于是能被挪到今天使用。这个转换解释了土地金融为何有力量，也预先说出了它的软肋，承诺终究要靠日后的收入兑现。</p>
+<p>“笨重”与“挣脱”是两个很有身体感的词。土地先有重量，随后被压舱、汇聚、封存，抽象的金融动作全落到了手上能摸到的物件上。“过去、现在、未来”三个时间又同时挤进一小片土地，价值暴增便显得既神奇又可疑。全书争论政府投资是否值得，关键也正在这里。被提前调动的未来，究竟变成了生产率和收入，还是只留下债务。</p>
+<h3 class="marker">按揭链条的最后一环</h3>
+<p>第五章把镜头转回年轻人的处境，作者先叹了一句“梦想买不起，故乡回不去”。随后他不谈宏观总量，直接沿一笔房款往下追问谁买、谁借、谁还。</p>
+<p>原文很短：“这种以土地为中心的城市化忽视了城市化的真正核心：人。地价要靠房价拉动，但房价要由老百姓买单，按揭要靠买房者的收入来还。所以<span class="anchor">土地的资本化，实质是个人收入的资本化。</span>支撑房价和地价的，是人的收入。忽略了人，忽略了城市化本该服务于人，本该为人创造更好的环境和更高的收入，城市化就入了歧途。”</p>
+<p>地价要靠房价拉动、房价要由买房者收入支撑、按揭最终靠收入偿还，这条链条一层层落下去，上一段还显得抽象的信用，到这里成了每月要还的月供。写法上几乎是在做除法，把城市化的庞大名义一层层除掉，最后只剩付款人的收入。连用两个“忽略了”，语气才从算账转为责备，但责备的尺度很具体，就是城市化有没有让人的环境和收入变好。</p>
+<p>这也接回了全书的转型问题。政府参与建设曾经突破了资本不足的约束，可当偿付能力越来越依赖居民收入，继续围着土地和项目组织投资就会挤压消费与公共服务。由生产型政府转向服务型政府，在这段文字里有了最朴素的理由。账的最后付款人是人，发展也该回到人身上。</p>
+<h3 class="marker">把乐观交还给个人经验</h3>
+<p>结束语里，作者先承认写书需要幻觉，又自比盲人摸象，还借凯恩斯的话坦白，论述看起来斩钉截铁时，心中也可能始终有疑虑。道理讲到此处已经不少，他最后交代的是自己站在哪里。</p>
+<p>他写道：“过去40年，我国的名义GDP增长了242倍，大家从每个月挣二三十元变成了挣四五千元，动作稍微慢一点，就被时代甩在了后面。身在其中的风风火火、慌慌张张、大起大落、大喜大悲，其他国家的人无论有多少知识和理论，都没有切身感受。我出生于1980年，长在内蒙古的边陲小镇，在北京、大连、上海、深圳、武汉都长期待过，除了在美国读书和生活的六七年，没离开过这片滚滚红尘。虽然见过的问题和麻烦可以再写几本书，但经历和见闻让我对中国悲观不起来。”</p>
+<p>242倍先给出宏观尺度，二三十元到四五千元随即把增长换算成一代人的工资记忆。“风风火火、慌慌张张”等叠词摹写节奏，城市名单则把研究者放回亲自生活过的地方。他随后把信念来源指向杜甫、苏轼和“一条大河波浪宽”，等于公开承认这份乐观含有学术证明之外的东西，不拿它冒充对未来的预测。</p>
+<p>这与全书的审慎方法相互成全。机制可以帮助人理解处境，却不能替人决定什么最值得。作者最后说，<span class="anchor">生活过得好一点，比大多数宏伟更宏伟。</span>政府深度参与经济的成就与代价，到这里也有了最终的检验尺度。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>追问这本书</h1>
+<div class="lead">这套解释最有说服力的地方，也最可能藏着它自己的漏洞。下面把几个容易争起来的问题再问一遍。</div>
+<h3 class="marker">如果绝大多数公务员根本升不上去，官员晋升真能解释地方投资冲动吗？</h3>
+<p>晋升激励能解释主官为何偏爱大项目，却不足以解释整个政府机器为何持续投资。第三章交代了一个常被忽略的比例，县处级及以上干部大约只占政府工作人员总数的1%，县里正科实职干部每年升副县级的概率也只有约1%。作者因此补上了另一条链，普通干部更在意工资、奖金、食堂和办公条件，这些都与本地财政紧密相关。由此看，财政利益比晋升锦标赛覆盖的人更多，也更能解释基层为何关心企业、税源和土地收入。反对意见是，晋升与收入可能叠加作用，地方主官仍能把投资偏好传导下去。这个反驳成立，所以本书的解释在重大项目上较强，用来推断每一名普通干部的行为时就要收窄。</p>
+<h3 class="marker">合肥把家底押给京东方成功了，换个财力相仿的城市照着做还能成吗？</h3>
+<p>合肥经验可以被借用的主要是融资结构和政企承诺，不能照搬的是它恰好赶上的窗口。第四章里，合肥2008年归属地方的财政预算收入只有161亿元，却承诺为175亿元的6代线出资60亿元，并在增发不顺时兜底最高90亿元。真正降低赌注失败率的条件有三项。国内电视和手机市场足够大，量产可以摊薄成本；京东方已有北京和成都产线的学习积累；夏普搅局失败后，合肥领导仍保持立场。</p>
+<p>换成产业方向不清、供应链薄弱或地方后续财力接不住的城市，同样的高额承诺只会把项目风险转成地方信用风险。作者用京东方说明政府扶持能改变企业命运，也用赛维137亿元资产对516亿元负债提醒读者，城市之间本来就没有相同的下注胜率。</p>
+<h3 class="marker">作者在结束语里承认乐观不靠逻辑支撑，这会不会让前面的冷静分析打折？</h3>
+<p>这份乐观不能当作中国经济必然向好的证据，但它也没有偷偷改写前面的因果分析。作者把界限说得很明白，1980年出生、在内蒙古边陲小镇成长的经历，以及对中国人勤奋实干的钦佩，构成了他的信念来源。他还借凯恩斯承认自己写作时需要斩钉截铁，心中却可能始终有疑虑。这样的交代反而让读者能分开两种东西，分税制、土地抵押、财政支出和居民收入之间的机制可以由事实检验，未来五六十年会不会更好则超出书的证明能力。</p>
+<p>最有力的质疑是，信念会影响他挑选材料、判断哪些代价值得容忍。这个风险确实存在，书里的案例取舍也无法完全排除它，所以结束语适合用来理解作者，不适合用来替读者降低风险警觉。</p>
+<h3 class="marker">作者要求政府转向服务，可教育医疗社保的钱大头在地方，这条转型路是不是卡在最关键的一环？</h3>
+<p>服务型政府的难点主要在地方可持续收入，而不在转变目标的表述，本书把房产税方向说清之后，财政安排仍留了一个大口子。第八章指出，教育、医疗、社会保障支出中地方承担96%，中央只占4%，而土地财政和土地金融又难以继续充当扩张底盘。作者提到开征房产税是热点方向，同时承认试点多年仍未实质推进。更深一层的约束来自税种结构，2019年增值税占全国税收的40%，个人所得税不到7%，前者容易依托发票和交易稽核，后者要求长期追踪个人收入。</p>
+<p>若只让地方扩民生、不重新分配稳定财权，基层很可能再次转向借钱、卖资产或压缩其他服务。反对意见是中央转移支付仍能补缺口，第二章也显示它确实拉平了省级人均财政支出。但县级差距依然很大，所以本书的方向判断强于它的财源方案。</p>
+<h3 class="marker">书里很多数据停在2018至2020年，今天再读《置身事内》，还能读出什么可靠的东西？</h3>
+<p>今天仍可靠的是它教人核对激励、现金流和风险归属的方法，具体比率和改革进度则必须另查。作者自己反复给出可操作的检查点，比如看土地财政时把出让金与征地开发支出放在一起，看平台时追问扣除补贴后能否付息，看企业投资时问谁拍板、谁承担风险。这些检查点直接指向偿付来源，也能解释融资政策为何常在扩张与收紧之间纠结。同理，<span class="anchor">发展过程与发展目标不同</span>也提醒读者，旧办法曾在特定条件有效，不代表换个阶段仍有效。</p>
+<p>它的局限同样清楚，书不可能预先回答今天的地方债务处置、房地产调整或中美技术限制走到了哪一步。拿它当更新的数据年报会失望，拿它当阅读新文件的校验表，作用仍然直接。</p>
+<div class="closing-quote"><p>读懂中国投资，先看谁拍板、谁出钱、谁偿还。</p></div>
+<div class="facts-boundary"><p>本部分的事实、数字和引文均出自所给原书；判断与读法属于解读者分析。</p><p>书中数据主要截至2018至2020年，本部分未将其视为当前现状。</p><p>地方隐性债务缺乏统一确数，融资平台债务也不能全部直接等同于法定政府债务。</p><p>版本信息依原书版权页，作者为兰小欢，2021年上海人民出版社出版。</p></div>
+</div>
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《置身事内》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E7%BD%AE%E8%BA%AB%E4%BA%8B%E5%86%85#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>

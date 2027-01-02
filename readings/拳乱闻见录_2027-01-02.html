@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拳乱闻见录 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   拳乱闻见录";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E6%8B%B3%E4%B9%B1%E9%97%BB%E8%A7%81%E5%BD%95#catalogue" title="把《拳乱闻见录》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div><div class="cover-title">拳乱闻见录</div><p class="cover-sub">一个天津客居者眼中的拳祸、逃亡与国事颠倒</p></div>
+<div class="cover-meta"><p><strong>著者</strong>未署名</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 天津客居者的庚子亲历</span><span class="toc-desc">一位天津客居者从预断拳祸到举家逃亡，亲见神术、官府与民心如何把国家推向大乱。</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">追问拳祸由谁酿成，以及民力怎样被误导成祸、又怎样才能成为正术</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">细读三场翻底之笔，看谣言怎样取信、神话怎样破灭，以及作者怎样追问祸责。</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 追问这本书</span><span class="toc-desc">追问神术话术、个人妥协、传闻证据与地方自卫的限度，检验作者留下的治国判断。</span></a></div></div>
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>天津客居者的庚子亲历</h1>
+<div class="primer"><p><strong>三十秒版本</strong>　光绪庚子年，作者客居天津，眼见义和拳由起初尚可弹压的乱民，变成官府听命、百姓逢迎的力量，又把朝廷拖入对各国开战。他携妻儿历尽盘查逃往青县，再辗转沧州、山东，亲见拳民死于炮火，也见平民、教民和官员同样惨死。全书最后追问，谁信用了拳民，谁又该为这场大祸负责。</p><p><strong>读法</strong>　适合想从个人见闻理解庚子事变、又愿意分辨亲见与传闻的读者；若只想要一部考订严密的战争史，这本书不够。原书没有章节，第一次读可从开头顺读至逃出天津，再重点读青县议论和结尾，途中若干神异轶事可快读。底本原为繁体，整理为简体，文言反讽常要读到最后一句才翻底，书中自称“传闻”“或谓”的话不宜当成作者核实过的事实。</p></div>
+<p class="lead">这本书的主线，是一位天津客居者从预断祸事到举家逃亡的亲历。他想弄明白，拳术为何能惑众，官府为何信用它，民众的热情又为何把无数原本可以活命的人推向死地。</p>
+<h3 class="marker">大祸未起：信用之者害之</h3>
+<p>庚子四月，作者与友人论拳祸，认为国家孱弱而不能自立，只怨外人，故神术易使举国信从。直隶拳民尚未成势，本可防范，他把责任归于“实信用之者害之矣”。拳党起初多良民，误以为官府要用自己，反被驱赴死地；教民倚势凌人固有其事，但平日若地方官与教士协调，祸本可弭。</p>
+<p>涞水知县祝芾请兵弹压，制军派兵，杨姓营官只带数骑入匪招抚，遇害，校尉数人同死，祝芾被困，拳党益肆。清苑知县劳玉初刊《义和拳教源流考》论剿匪与邪术之害，上者罔闻。天津又流传作揖逼洋兵、河船满装洋尸；朋友顺着“我亲见”说席包卸岸，最后抖出“席包内皆落花生耳”。作者夜以远镜寻红灯罩亦无所见，此时尚能视荒唐为笑谈。</p>
+<h3 class="marker">神意替杀人说话</h3>
+<p>五月半后拳众渐多，焚教堂时声称火到刀划之界即停，不殃无辜；天津初焚即延四邻，便推说邻家妇人“污秽败法”，拿污秽亵渎神意替火势越界开脱。既然邻火都能推给妇人，妇人与路人的生死也随大师兄一句话而定。居民被勒令持香跪街，教民称“直眼”，学堂学生和洋行办事人称“二毛子”，被指“直眼”的妇人立遭杀害。洋货店被抄，东洋车改“太平车”，地方官“惟大师兄之命是听”。</p>
+<p>禁令不许百姓用洋物，拳民红巾红带却多洋布。素日械斗的地痞大批入党，城破后又脱红巾为洋仆，借兵势掳掠。作者所谓“民心”，本混有怯懦、投机与趁乱求财。</p>
+<h3 class="marker">两炮与开战：神话裂开</h3>
+<p>五月中旬一夜，作者在《日本维新史》书声中登屋，见陈家沟红灯与拆铁路声向车站移动，继而火光炮响；第二炮后灯火人声俱散。他记洋兵“只发两砲”，全程“自始至终不过两刻”，谓赴死者“可恨，亦属可悯”。他认为不只输在点灯引炮，即便攻下车站，隔岸枪炮齐发也守不住，刀矛对枪炮，孙吴复生亦难措手。</p>
+<p>统兵将领聂功亭主张剿匪，先遭唾骂，后于南门外西开与洋兵作战阵亡。胡千里奉命拟署天津知府，要求借兵权围津歼匪才肯暂理府事，天津主帅裕禄不许，他遂借母命辞官南归。作者认为朝廷枢臣已有开战意。不久水师、练军营炮击车站，洋兵快炮还击，作者居于两方与车站之间，才知事端已由剿匪推成官军对各国作战。他自承“此次与洋人开战，不知何事，且不分何国”，又想到甲午尚不能胜一国，今乃抗五洲。他同时庆幸有东南互保之约，认为若非此约约束，战祸还会蔓延。</p>
+<h3 class="marker">红灯之下，携家逃亡</h3>
+<p>开战后居民奉命送得胜饼、供杨老师、向东叩头、悬红灯；洋人炮火稍歇便传为大师兄禁炮。拳党又以妇女出门犯污秽为由禁其出行，违则杀，作者因此不能携眷逃走。他因曾读育才馆、家有英文书及约三千卷石印铅印书，深恐被指通洋，只能与内人私笑“匪术真穷”。</p>
+<p>一家迁到河东戚家暂避后，妇女出门禁令稍弛，内人劝勿以妇孺拖累，作者以四千钱雇车，妻儿同坐，仅带首饰、十余件夏衣、十五枚银元和一包米，以红被覆车，自步行后，衣物书籍尽弃，最惜三千五百余卷图画。路上一声“跪”，男女老幼皆跪，他仍被拳击。有人问车中是否“直眼”，他答是保甲局周大老爷家小姐。周是他的岳父，曾任保甲局差事，素以刑狱闻名，津人知其名，这一名字使全家得免。过东浮桥，拳众持刀掀帘查看。</p>
+<p>离开河东戚家、过东浮桥后，他带家眷暂入天津城内躲避，此后又从天津雇船南行。他因窄衣南鞋像洋行办事人，脱去外衣，鞋涂泥。入城后闻独流张姓首领带两万人查假团，土棍冒充者因怕神术而收敛；同时县囚释放，武库枪械任人取走，神术与快枪又共同壮大了抢掠。</p>
+<h3 class="marker">团帖、青县与民心之辨</h3>
+<p>作者终携妻儿挤货船小舱南下，至杨青镇方闻无枪声，十日来第一次吃饱。每过一镇须上岸烧香，向大师兄声明船皆难民，讨黄纸团帖，帖仅写某处义和神团，有钱货者下镇仍被留难。匪徒又称教民额有十字纹，惟上法者可见，指认便无可辩驳。作者由红黄巾色与张姓头领想到张角，又愤问平日守正攻异教者为何不出，反借势用匪：“吾华并无守旧党耳。”到青县，他先躲入同学密室，才尽吐月余愤懑。</p>
+<p>青县议论是全书枢纽，政府久不与民共事，一旦一呼而起千百万人便称民心可恃，实则“民之智未开，不能强通”。他承认百姓欲御外侮而思想愚拙，又反驳四万万人足恃之说。十年硬拼若死四分之一或五分之一，人口难补，枪炮却毁一万可再十万。此数只是辩驳估算，非人口统计。</p>
+<p>青县二百余拳民多十多岁孩童，舞刀时二人头额流血，旁观者仍称功夫未到。知县沈顾庵初劝匪被诬通洋，作者劝其先保身。这位沈知县先捐金济匪，使通洋诬谣止息，七月又助数百千钱弥补费用，匪才定期罢散，青县方无匪。静海王令借匪取官，事败潜逃；道员谭某借匪图财，闻风先逃，后由黄星海驾舟追获，解保定正法。作者感叹借匪为官，罪加一等。</p>
+<h3 class="marker">沧州一剿与师友之死</h3>
+<p>沧州拳民拦河搜船、夺仓米，逼梅军捐银，得五千犹嫌少，围营断食。士兵愤恨而上级仍用匪，不敢动；直到乡民肩菜入营被匪杀，一巡兵偶发一枪打倒拳匪，众见匪并不难杀，不等将令群起出营。梅军门转而传令剿匪，闭商铺城门，马队堵外、步队搜内。匪徒弃红巾而额上汗渍难洗，书中记实毙约三千，上报千余，余者冠“假团”之名，因京师未失尚须顾朝廷示旨。沧州随清。</p>
+<p>两宫出逃后，黄观察花农、胡千里、梅军门把拳匪不法情形电告李鸿章，书中称李文忠公。这位重臣此前便能电令拿获谭姓道员、解保定讯明正法，故他的复电足以解除地方官军顾忌。他答“放胆办匪，吾能作主”，各地政策随即转为以剿为主。</p>
+<p>裕禄在天津失陷时不肯走，被郑灼三背出，辗转北仓草屋，左右防其殉死，他仍佩小枪，借口支开郑灼三察看敌情，自击而死。作者还并记管某的一桩死事作为军营背景。管某苦战三日后请求轮换，不准，出怨言即被马公拔刀杀死。这一笔与地方剿匪转向并无直接因果，只显出败军之中上下猜忌、性命难保的秩序。</p>
+<p>作者之师罗先生罗熙禄通英文、长于中外政治，庚子春赴河南办矿，闻讯回津欲携眷南返，船至新安县境被拳匪搜出西书，指为教民而杀；作者判断匪实图箱笼。三仆叩头求代死不准，其中二人因包袱有洋钱也被杀，仅一少年由船夫跪保得生。这些细节是那位幸存少年后来在沧州亲口告诉作者的。罗先生眷属与尸骨下落始终不知。</p>
+<h3 class="marker">权威倒转，秩序仍靠现实</h3>
+<p>天津城破后，曹姓大师兄被俘，张姓拳首逃而复归独流，向富户强索千石米并扣其子为质。庄富以一半家财酬杀匪者，乡里百余少年伏草间、佯迎抢人，张姓拳首与随从顷刻尽毙。杀他的是被索钱粮、劫子弟的乡人，并非联军官军，作者称之为“第一快事”。</p>
+<p>黄连圣母本为土娼，被供于彩船，至总督署由中门入、与制军抗礼；城破被联军俘审，后传载往欧美“以为玩物云”，“云”字表明传闻。贵公子李仲彭有袭侯身份，南逃时被逼拜圣母，名刺被投河，他赤足套靴，受喝即跪，瞠目不能答，跪一刻余方获释。</p>
+<p>红灯罩的内情，则来自作者寓居青县时听来的一段女孩口述。说话者是刘翁一位约十二岁的戚女。她说三四十个女孩拜老妇为师，做的是梳洗、做饭、缝纫等贱役，还日交粮米一升，父母后悔而畏“法术”不敢违。</p>
+<p>现实中也有自保之例。杨柳青首富石姓出资供联军食用、约其不扰民，联军守约保护，镇始终完善，作者谓其功德胜过造塔，只认此一庄之约。柘园有完整寨墙、严明董事、团练两千与充足枪炮，平时各守本业，局存快枪抬炮千余枝，镇内无教民亦无拳匪，京津难民多来投奔。</p>
+<p>把离津后的几次迁居合起来看，柘园也并非乐土。作者五月下旬离津，经青县、沧州再迁山东柘园，七月赴德州，传闻洋兵南下又回柘园。十月德法兵到数十里外的连镇，董事封门、团丁持枪上墙。</p>
+<p>胡千里本人此前已辞官南归，留在避难人群里的是他的眷属，作者迁移时须将他们一并照管。大雨中他反复求告，方得开围门一次，带两家上船。船至四女寺，夜冻河冰，只能租屋；连镇兵警过后回德州，前后迁移七八次。逃难女仆又偷银八两，作者仅逐之，不使追究。</p>
+<h3 class="marker">结尾：真假皆匪，治有正术</h3>
+<p>九月联军到青县，向沈顾庵索银五千两不得，拘他与一富绅拷索；第三日官民凑钱送去仍不满足，二人被带十余里后抛路旁，抬回即气绝。这是联军逼索钱银致死的一事。</p>
+<p>另有更间接的传闻。有人说某书办与沈家仆人为吞官款，故意不指出官款所在；候补县江某骗富绅之妻拿出二千金，拿作自己的赎金。后一说作者明言得自传闻，并提出“如果属实”，动机都不能当作已经核实。</p>
+<p>朱家河教堂三四千教民死于兵匪攻破后的屠杀。传教姑娘临刑前许下钱财与嫁妆作酬，向昔日受过她施医好处的人求救，围观者无人敢应。另有沧州刺史眷属因箱物富厚全家被杀，施暴者已难细分。作者的憎恨由此越过单一身份，落在借身份定罪、借神意与乱世求财杀人上。</p>
+<p>他最后拒绝以“假团”开脱。肇祸者到公论难容才下令剿假，实则“无论真团假团”皆是匪，靠空言摇惑，何分真假；即使真有邪术，列强兵临、枪炮如雷时也不能安身。收尾断言“夫治国自有远谟，富强本有正术”，否定借邪匪成事，自称只是以文字谋生的江湖之人，撮记见闻，望于人心风俗略有小补。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">作者真正放心不下的，是一群起初尚可弹压的乱民，怎样变成朝廷倚仗、官府听命的力量，又把千万人拖进死地。他追究的不只是拳术灵不灵，更是谁在信用它、百姓为何信从，以及灾难之后人还能相信什么。</div>
+<h3 class="marker">大祸未起时，责任已经在官府一边</h3>
+<p>光绪庚子年，这场议论最先指向的并非百姓。作者与友人预断拳祸时说，拳党蔓延自有感召之人，许多人原先是良民，以为官府要信用自己，才被驱往死地。他紧接一句“且数万乱民之命，<span class="anchor">实信用之者害之矣</span>”。作者明说的责任顺序很清楚，先问大臣和州县，再论乱民；他也承认教民有倚势凌人之事，并不把任何一方写成全然无辜。</p>
+<p>所以涞水请兵弹压、劳玉初著书辟拳而无人采信，在他的笔下都不只是普通前事，而是被放过的窗口。平日地方官若能明白治理、与教士协调，祸患本可弭于无形。到了“伊谁之咎耶”，他要追究的已不止谁该背罪这么简单，更在于国家为何在最能防止灾难的时候，没有选择治理。</p>
+<h3 class="marker">民力可不可恃，要问它怎样被引导</h3>
+<p>到青县以后，他把这个问题推深了一层。有人说四万万人的血肉之躯足以抗敌，他承认百姓并非不想捍患御侮，却指出其思想愚拙，容易召患取侮。关键句是“民之智未开，不能强通”，后面还跟着下一句，民智既开，也不能强塞。他连续追问通与塞，意在说明上下发生联系本身未必是善政，未经知识的煽动和长期蔽塞之后的骤然借用，同样能立受其祸。</p>
+<p>这种看法也纠正了对他的浅读。他骂民众愚拙，并未替朝廷开脱；百姓不知本国铁路为国家所有，他立刻说“上下蔽塞之过”。他又能说出“吾华并无守旧党耳”，讥笑平日自称守正辟异教的人反借势用匪。这句愤激反语指向一个具体矛盾，平日自居正学、攻辟异教者，遇到拳匪可用时反而借重他们。他所谓的开民智，由此先要求士人和执政者检验自己的见识与立场，再谈动员民众。</p>
+<p>作者把人数与枪炮放在同一笔账上算，也是在这一层上立论。血肉之躯死易生难，枪炮毁了还能再造，刀矛即使再勇，也跨不过火器的距离。老龙头的炮火和后来的剿匪战绩，在书中相继替代了口头辩难。这是一种读法，他反复拆神术，实际是在拆一种国家幻觉，仿佛人多、心齐、气盛，就可以免去兵备、组织与实学。</p>
+<h3 class="marker">比相信神术更深的，是使人不敢说真话</h3>
+<p>问题随后由民智进一步追问到人心为什么不能自正。天津初传作揖破敌时，友人还能用“席包内皆落花生耳”当场翻底，说谣者羞惭退席；到围城之中，作者明知粪桶插花荒诞，也只敢与内人私笑，连仆人都不能告诉。与作者相熟的刘翁，便在这种猜疑可能招杀的环境里指着黑云说里面有红灯罩。作者后来才悟出，他在作者面前装出真信的姿态，把怀疑藏起来保身。荒唐话没有因事实破产而失去威力，因为怀疑本身已可能招杀。</p>
+<p>这一转变解释了他的“据事直书，吾无怃焉”。他自称草野细民，仍说见欺君误国不能无言。书写在这里获得一层政治意味，把亲见、传闻、内人问得的话分别留下，不只是记奇，也是在恢复一种可以核实、可以讲出所见的是非秩序。神术之所以能役使人，靠的不全是无知，还有官府听命、邻里附和与人人自危织成的环境。</p>
+<h3 class="marker">匪可剿之后，才显出信用比匪力更危险</h3>
+<p>沧州局势翻转，给责任论添了一个冷峻证明。官兵先前不敢抗匪，一则上面尚在信用它，二则无人知道神术究竟如何；后来一发枪弹就把匪打倒，政令一转，地方便定以剿为主义。“<span class="anchor">放胆办匪，吾能作主</span>”这句复电之所以重要，在于它显示地方官军此前缺的不只是武力，还有上级给出的政治许可。所谓匪势不可当，有很大一部分是官府态度撑出来的。</p>
+<p>张姓拳首最后死于被索米、扣人质的乡邻，又把这个证明推进一步。百姓并非天生与他同心，先前的顺从里有畏惧、趋利和冒充，也有借拳敛财的土棍。可作者称此死为“第一快事”，态度毫不含糊。只是这份痛快换不回已经死去的良民、教民和自己的老师，也挡不住国家层面的误国决策；乡邻能除掉一个压迫者，却无力终止已经扩大的灾难。</p>
+<p>到结尾谈“假团”，他拒绝让肇祸者借这个名目脱身。既然内部互相指认，到了公论难容才勉强剿办假团，他断定“<span class="anchor">无论真团假团</span>”都应以一个匪字概括。这不是把不同阶段的受惑者一律判死，因为开篇早已说拳匪之死同可悯；它针对的是借真假之分推卸用匪责任，并继续保留邪术可用的念头。</p>
+<p>因此全书最后落在“<span class="anchor">夫治国自有远谟，富强本有正术</span>”。作者明说的方向是否定借邪匪成事，也坦承自己的书只希望对人心风俗略有补益；至于远谟和正术具体包含哪些制度，他没有在这里开列。顺着他全书的比较去读，那条正术至少已有轮廓，平时有明白治理，上下有正当沟通，民众有知识，地方有守序的组织与足以自卫的兵器，而执政者不靠神意替自己的错误壮胆。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">这本书最动人的地方，常在叙述突然翻底的一刻。下面三处分别写一场笑语、两声炮响和一段追问，作者没有空讲道理，而让读者亲眼看见自己的轻信怎样被拆开。</div>
+<h3 class="marker">一船洋兵尸身，为何能变成落花生</h3>
+<p>天津刚盛传拳民作揖便能逼近洋兵时，某甲又宣称，洋人正用船把尸身运往出口，外面密裹蒲席，怕人看出身份。这话已经有人、有船、有裹尸的蒲席，像一桩查得到的事。作者只是摇头，旁边一位平日爱开玩笑的朋友忽然正色接话。</p>
+<p>“傍一友，素滑稽，忽正色曰：「君不信耶？系中国河剥船，有数十只，上载皆席包，累然无数，我亲见之矣！」某甲闻言，向余冷笑，复转面谓友曰：「非君亲见，彼必不信。」”</p>
+<p>妙处先在“素滑稽”三个字。读者早知道这人爱闹，他却偏要收起笑脸，还把“数十只”“我亲见”说得分外确凿。某甲立刻冷笑，因为他以为对方找到了同道，可以用亲见压住作者。朋友随即又添一层细节，说自己不但见船卸岸，还亲眼看着拆包。他把谣言的讲法用得更足，场面便越来越像真的。</p>
+<p>“甲问：「包内尸身必已腐臭？」友曰：「否。」问：「胡不烂？」则徐曰：「<span class="anchor">席包内皆落花生耳</span>。乌能腐烂耶？」甲色沮不语。”</p>
+<p>“则徐曰”里的“徐”最耐读。前面越走越快，这里忽然慢下来，一字一字揭底。落花生本是席上常吃的东西，不会腐臭也天经地义；它同洋兵尸身之间的荒唐距离，全靠前文把细节堆得多像，此刻才显出来。作者再补一句，说尸身吸收日月精华，也许能变成落花生，把某甲最后的借口也堵死。</p>
+<p>这一笑接回了全书的追问。某甲并非完全凭一句话受骗，他先愿意信，再拿“亲见”替它作证，最后还要用冷笑羞辱怀疑者。后来烧杀时，街谈巷议仍能压过亲眼所见，正因为相信早已不只关乎无知，还关乎怕显得愚蠢、怕不合群。作者借一个雅谑写出的，正是大祸初起时的那种人心空气。</p>
+<h3 class="marker">两炮之后，屋顶上看去只剩黑暗</h3>
+<p>五月里一个深夜，作者本来拥被读《日本维新史》，听见陈家沟方向喊杀，披衣登屋。他家的位置同车站、陈家沟相距都不远，所以这场进攻对他而言，是站在屋顶、隔着夜色直接看见的景象，出自登屋亲见，并非报馆消息或事后转闻。</p>
+<p>“正审视间，东南火光倐发，炮声如急雷，直向红灯聚处。即见数百灯光荡摇不定。紧接第二砲发，灯光遂散乱退落，驿间人声尽息，点火皆无，胥败退矣。”</p>
+<p>他先写自己先前望见的红灯横过夜色，又写拆铁路的铮铮声，让进攻者像一支人数众多、声势浩荡的队伍。随后镜头里只剩三个变化，即火光大发，灯火摇荡，灯火退落。第二炮紧跟着第一炮，中间几乎不容读者喘气；“人声尽息，点火皆无”又从声音和光亮两头收束，方才那片拥挤的人海，转眼在叙述里消失。</p>
+<p>作者紧接一句“匪之可恨，亦属可悯”，把笔停住。可恨指向他们烧杀、逼官、掠人，可悯指向数百盏灯熄灭时那些具体性命。他没有替进攻辩护，也没有把败亡写成死有余辜。这也解释了为何他后面肯把刀矛与枪炮的差距算到底。就算偶然夺下阵地，隔岸齐射仍守不住。有人只顾惋惜没有偷偷摸近车站，他偏要把这种侥幸也剥掉。</p>
+<p>这一夜后来常被讲成某一方神术胜败的证据，作者记下的却是<span class="anchor">只发两砲</span>、自始至终不过两刻。简短数字与灯火全灭互相印证。全书问谁害了这些乱民，此处给出的答案比“术不灵”更重。把人送到这种阵地前的信用与命令，才是那两炮真正的来路。</p>
+<h3 class="marker">“通”与“塞”之间，不能只要民力</h3>
+<p>逃过船卡、躲到青县以后，作者终于能在同学陈君家的密室里把愤懑说完。刚脱险的人最容易把希望压在一句话上，说亿万百姓既然肯起，便总能守住国家。作者刚见过百姓跪街、怕出门被杀，也见过官府奉大师兄之命行事，所以他在这里追问的，是通与塞该怎样分别。</p>
+<p>“然不通而害尚缓，通则立受其祸，岂华民固宜塞之不通耶？抑通之不得其正也。<span class="anchor">民之智未开，不能强通</span>，否必生患。民之智既开，不能强塞，否亦生患。”</p>
+<p>这两句把话锋一转再转。长期不相往来，上下都隔膜，祸患积得慢，是第一种害；一旦临时号召，千万人立刻被动员起来，祸患便骤然爆发，是第二种害。可他若停在这里，就可能被听成索性让百姓永远闭塞。所以他马上设问，随即否掉这个出口，又用民智开与未开各配一句“不能”，把两端都封住。</p>
+<p>后面的句子还替百姓留了一层心意，说他们并非不知抵御祸患，只是思想愚拙，结果只能召患取侮。作者把人的愿望和实际做成的事分开。民心热烈，并不自动等于民力可用；人数众多，也不能替执政者回答这些人为何起、向何处去、由谁承担死亡。老龙头灯灭的场面，在这里得到了政治上的解释。</p>
+<p>这段议论因此比单骂愚民更冷，也更难推托。民智未开，朝中有人偏要强通以图成事；民智既开，又有人想强塞以遮耳目。两头犯病的，都是掌握动员与禁令之权的人。全书结尾不肯靠真假团之辨收场，正与这里相通。再换一批人、再发一道令，若不改变使人受惑、使人不敢言的处境，祸端仍会换一种名目重来。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>追问这本书</h1>
+<div class="lead">还有五处值得再追一层，看这套说法怎样逃脱事实检验，个人妥协为何失效，传闻入书要付什么代价，以及作者救国的正面主张究竟走到哪一步。</div>
+<h3 class="marker">青县两个童子练刀当场流血，旁观者仍说功夫到家便刀不能入，这种永远有下一句的解释为何比谣言更难拆？</h3>
+<p>这种解释最难拆，因为它替神术保留了无限改判权，失败永远落在受试者身上。青县二百余拳民演习，两个童子额角流血，旁观者却说“若功夫到家，刀不能入矣”。后文更把受伤归为“此被秽物所污也”“练习未成也”，京、津失守又推给“时候未至”。条件不断后移，神术本身永不需出场受验。不能因此说所有附和者都存心骗人，许多人确已畏惧到只能这样解释；问题在于这套解释从不给怀疑者留下纠错的位置，所以比一次容易被拆穿的谎话更能久存。</p>
+<h3 class="marker">作者劝沈顾庵明哲保身，沈两次出钱换来青县无匪，最后还是被联军拷索致死，妥协是否只买到了灾难延后？</h3>
+<p>沈顾庵的两次出金确实只买到了局部而暂时的平静，没能改变他在政权交替中任人处置的处境。他先捐金止住通洋谣言，再助数百千钱使拳众清厘积欠、限期罢散，书称“青邑乃从此无匪”。九月联军来县索银五千两，官民凑金送去仍不餍意，沈与富绅最后被弃路旁，旋即气绝。说他当初不该妥协并不公允，一县无兵，硬抗很可能先招匪祸；作者本人也劝他保身。真正露出的缺口是，付钱只能应付眼前这一支势力，无法保证下一批执兵者承认旧约，县官和百姓的安全始终悬在别人的意愿上。</p>
+<h3 class="marker">作者声称据事直书，却又照录圣母游历欧美、王令招出利剑等事，这些传闻会不会拖累整本书的可信度？</h3>
+<p>照录传闻未必损害可信度，作者把消息来源和存疑字样一并留下，反而给读者保留了分等采信的依据。写圣母游欧美用“云”，写王令见足画圈、手招利剑紧接“然亦傅闻也”，写江某骗财则说“如果属实”。这些写法提醒读者，他本人也没有把每则后闻当作亲验事实。边界仍要划严一些，标明传闻只证明来源如此，并不证明事情发生；作者对死难、财货和动机的判断也带着强烈情绪。他的核心论证可以依靠远镜伺察、屋顶观战等亲见及多方对得上的人事，离奇数字与神效则不宜替他背书。</p>
+<h3 class="marker">柘园有两千团练、千余枝枪炮仍要封寨自守，作者往返迁移七八次，这里证明民间组织有效还是终究救不了人？</h3>
+<p>柘园证明地方组织能维持一段时期的内部秩序，却证明不了它能独自挡住外军推进。镇内董事办事严明，团练有事到局才给工食，平时各守其业，所以七月别处惊扰时仍如承平。到了十月德法兵已到数十里外，董总关闭围门、令团丁持枪站墙，作者为两家眷属反复陈说才获准开门一次，后来又在四女寺遇河冰夜合。把柘园经验直接推广到各地，会忽略它寨墙完整、武备充足和镇内社会构成的特殊条件；它给出的有效经验在本地治理，不在以一座寨子替代国防。</p>
+<h3 class="marker">作者把富强寄托于“远谟”“正术”却不开制度清单，这个结尾是否比他对谣言的批判软弱，今天还能拿来判断什么？</h3>
+<p>这个结尾在拒绝借匪成事上很硬，在说明正术如何实施上确实偏软，但软处主要在“一转移间事耳”的轻捷口气，而非方向含糊。书中其实已散放着若干正例。前面辞官南归的胡千里即胡艮驹，署威县知县时亲往勒诫民众与教民两造，使两方皆服，两个月内无戕害教民、焚毁教堂之事；水师炮击多不能中，换武备学堂出身、测算极精的黄星海督率后，才打出书中所记的战绩。治理协调与专门测算，比空喊民气更接近作者所谓正术。今天读它，仍可追问一项动员由谁提议、谁验证、谁承担死亡；要求一部见闻录补齐财政军制方案并不公平，把它当成现成纲领又会高估它。</p>
+<div class="closing-quote"><p>老龙头两炮之后，再拿民心替决策者脱责，便是重蹈庚子覆辙。</p></div>
+<div class="facts-boundary"><p>事实与引语均据《拳乱闻见录》正文，底本由维基文库繁体整理为简体，正文未署作者姓名。</p><p>亲见、他人转述与传闻按作者自己的标识区分，书中数字只代表其记载，不视为档案核定结果。</p><p>沈顾庵死前官款被书办与仆隐瞒一节出自作者“闻”说，不能作为已核实案情。</p><p>原书未提供可据的版本、译者及出版信息，不另补作者本名或出版资料。</p></div>
+</div>
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《拳乱闻见录》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E6%8B%B3%E4%B9%B1%E9%97%BB%E8%A7%81%E5%BD%95#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>

@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>表象与本质 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   表象与本质";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E8%A1%A8%E8%B1%A1%E4%B8%8E%E6%9C%AC%E8%B4%A8#catalogue" title="把《表象与本质》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div><div class="cover-title">表象与本质</div><p class="cover-sub">从认出一只杯子到提出光量子，类比怎样构成人类思维的核心</p></div>
+<div class="cover-meta"><p><strong>著者</strong>侯世达、桑德尔著</p><p><strong>版本</strong>胡海、陈祺、刘健译　浙江人民出版社　2018</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 标题</span><span class="toc-desc">一句话</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">从认出一个杯子到提出光量子假说，作者论证范畴化与作类比共享同一认知机制，并追问本质如何由表象显露。</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">细读三处原文，看作者怎样把儿童的错词、认杯子和一场辩论写成同一个认知命题的证据。</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 追问这本书</span><span class="toc-desc">从机制统一、论证方法、科学史重构到机器翻译与已知牢笼，追问本书最硬和最受争议的论断。</span></a></div></div>
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>标题</h1>
+<div class="primer"><p><strong>三十秒版本</strong>：直觉把范畴当成边界清楚的盒子，把类比当成天才偶尔的灵感，本书要推翻这两个成见。作者认为，每个概念都源于一长串不知不觉的类比，认出杯子和提出广义相对论靠的是同一种机制。全书从词语、短语讲到无标签范畴与抽象滑动，再经日常误用、学校学习到科学发现，最终论证范畴化就是作类比。</p><p><strong>读法</strong>：适合对语言、思维、教育和创造过程感兴趣，愿意在大量例子里慢慢辨认论点的读者；不适合想找操作清单、记忆口诀或大脑神经定位的读者，作者明言本书只谈心理过程，不谈神经机制。</p><p>第一次读可先读引言和第1章前四节，再挑第7章乘除法与第8章光量子试读，尝到味道后从头补起。第2章简称清单、第4章名人“封圣”名单、第5章成串的口误例子，都可快读过去。读中译本要留意“移译”原则：作者要求译者用译入语文化的例子重写，所以中文轭式搭配、“一点儿”整节、茶与豆腐、《我们仨》翻译等并非英法原版的原句；遇到保留的英文、法文材料，仍要回到那门语言里理解。</p></div>
+<div class="lead">本书要回答的问题是人凭什么穿过千差万别的新情境认出熟悉的本质，这种能力又怎样同时造出语言、概念、创造力和科学发现。作者先拆掉“范畴是盒子”与类比只是少见灵感的两个直觉，再沿着语言标签、无标签范畴、抽象滑动、类比的双向操纵、课堂朴素类比一路推到科学史，最后在一场九回合的辩论里把范畴化与作类比合为一体。</div>
+<h3 class="marker">从词语与童年滚出概念世界</h3>
+<p>“包”的义项、小山包与蒙古包的相近，以及“把窗户和电扇都打开”这类轭式搭配说明范畴边界模糊，切法还随语言文化而变，如英文play兼管乐器、球类和棋牌，意大利文却分成gioca与suona。作者因此反对把类比只看成有唯一答案的比例题，或跨领域的天才顿悟，强调日常思考每秒都在发生微小类比。范畴是长期建立、包含有组织信息且能被提取的心理结构；范畴化则是有试探性和灰色地带的关联过程，总纲即<span class="anchor">通过类比进行范畴化</span>。</p>
+<p>“羊汤和饺子都很温暖”到“妈妈的关爱比饺子更温暖”的三级滑动，表明物体识别与抽象类比背后都是连接两个心理实体，这正是“类比乃思考之源、思维之火”的含义；范畴化还带来大量推断，即脑中激活新的心理成分，不限于形式逻辑证明。</p>
+<p>提姆起初只把自己的母亲叫“妈咪”，18个月大时因别的成年人像母亲照顾自己而扩展范畴，后来再与变宽的原型比较，爸爸、外婆先被误入又调整，养母、布娃娃妈妈乃至“需求乃是发明之母”继续外推，本义与比喻义无清晰一刀两断之界。“给香蕉脱衣服”多因儿童概念较宽或缺少“剥皮”一词。</p>
+<p>定义式范畴理论会被雏鸟、伤残鸟和“被拔了毛的鸡”难倒，原型与范例理论则更重典型中心、边缘和语境。蜘蛛在卧室里可被惊叫成“昆虫”，考试时就另当别论；椅子也能按换灯泡的目标变成垫脚物。人还常借具体先例归类，如把作者书房叫“办公室”。1610年伽利略把木星看成另一个地球、其卫星看成月亮，使原本只有一员的“月亮”由一变多；这与儿童扩展词语是否同质，成为全书伏笔。</p>
+<h3 class="marker">无标签范畴与抽象阶梯上的滑动</h3>
+<p>“东西”“马虎”、简称和“对牛弹琴”都被整体提取，并非字面相加；谚语则同时完成归类与类比。老李踢塌积木后说“一朝被蛇咬，十年怕井绳”，既归入受创后过度回避，又借旧故事照明此事；但若把“小时偷针，长大偷金”抽成泛泛的“一件事导致另一件事”，就抹掉了结构。“酸葡萄”通过扭曲原先渴望的目标减少认知失调，不同于“塞翁失马”只在逆境中找好处。作者据此把智能定义为迅速可靠地抓住重点、在记忆中找到有洞见的先例并建立有用类比；后人踩着<span class="anchor">概念岩钉</span>登高，方便却不等于比开路者聪明。</p>
+<p>第3章指出，范畴可以没有标签，既有为买书、救火临时造出的即时范畴，也有长期稳定却无名字的范畴，如碗里最后一块谁也不好意思夹的菜。汤姆吃喝与保罗不同、付账方式也不同，仍能用“我也是”回应，正显示对应关系可灵活换位。</p>
+<p>丹尼在大峡谷只看蚂蚁树叶，十五年后作者见迪克在卡尔纳克神庙无视石柱、捡瓶盖，立刻想起旧景。记忆编码的不只是图像，还有大小反差、行为对比与惊讶情感，于是形成<span class="anchor">片头广告比电影本身更好看</span>这一无名范畴。无论归入相似脸型滚成的范畴还是认出杯子，都是新旧心理结构之间架桥。</p>
+<p>“来杯咖啡”有宽有窄，同一词兼管两层，即“标记”。广义无标记，狭义有标记。汽车只给其他汽车让路而漏掉卡车、孩子把骆驼驼峰理解为撞上东西，都是只启用狭义范畴。新抽象层也会照亮旧概念。软“桌面”出现后，普通桌面才显出核心只是处理文件的工作空间；“影”“波”同样由具体向抽象扩展，专有名词也可被借去“封圣”。小学生忻忻写得出矩形定义却不把正方形算进去，行家则能区分并切换矩形1与矩形2。创造力常靠向上重分类。没有开瓶器就把取出瓶塞的目标滑向拿到酒，把瓶塞捅进去；蜡烛问题要把图钉盒从容器看成基座。</p>
+<h3 class="marker">被类比推着走，也反过来操纵类比</h3>
+<p>第5章看类比如何暗中操纵人。口误与行为错误显示范畴会在相近处滑位，而初始分类一旦站稳，反常线索也会被解释通。买家把短号cornet当成道奇皇冠轿车Coronet，双方又能把“三个阀”“兜一圈”等话曲解成汽车术语，误会因此长期不破。作者为妻子的病担忧时，好友卡莎十七年前的良性肿瘤带来希望，眼前的坏线索也被尽量纳入这条熟悉的解释。汉诺塔的额外规则、飞机撞楼引发的9·11联想，则分别显示执念与强类比的力量。已知如铁轨，既限定又支撑思想，所以“只有已知的事物，才能让我们从已知中解脱”。</p>
+<p>第6章转向主动造类比。把咖啡馆细木棍映射成湖上租船却发给标枪，要在相似、笨重与可信之间挑选；用超市樱桃被挑剩解释共享单车剩车多坏车，也是借熟悉结构照明因果。越战决策中，慕尼黑被借来说明让步会助长扩张，多米诺骨牌被借来说明一国倒下会连带邻国，历史类比由此参与干预判断，并与抽象推理混在一起。作者还批评用约二十分钟学习就断定人检索时只看表层特征的研究。新手并非明知深浅而选浅，只是抓经验中最显著者。因此点题句是：“通往事物深层、中心、本质的大路恰恰始于事物的表面。”</p>
+<p>“有样学样”先给示例，如abc变成abd，再要求把同一套改动施加到目标串。规则并不唯一。iijjkk多变成iijjll，因为成对字母被组成块；xyz变成wyz，则借首尾对称，把后继者滑成前续者。深层编码相似比字面一致更重要。“框架整合”说明映射后还会留下混合，如女孩既心疼博物馆紫羚口渴，又因它死了而困惑；其边界带审美主观性。机器翻译把“Four score and seven years ago”译成“四分七年前”，或在《我们仨》中把锺书拆成“书”，显示当时引擎替换符号而未理解意义。</p>
+<h3 class="marker">朴素类比怎样陪我们上学</h3>
+<p>孩子以为剃须膏溶胡子、有人见titmice便想象小老鼠、老教授让赴德同事寄来电邮地址，都是朴素类比。陌生概念挂上旧知识，自发、隐蔽且初看可信。住址与电邮地址共享结构和邮箱意象，却在搬家换址与地址不变处露馅。作者因此反对学校知识与日常知识分属两屋。ε和δ的形式公式不等于熟手脑中的函数图像；电脑界面借来桌面、文件夹、垃圾等旧词，磁盘拖进垃圾桶引起数据恐慌，正说明人难以自动向上抽象，而“多任务处理”“撤销”又倒灌进生活。</p>
+<p>把乘法只当反复相加，就无法处理小于1的乘数。汽油单价不变、用量0.26加仑时只有44%的英国中学生认出乘法，换成5加仑则100%做对；巴西男孩买3块单价50雷亚尔的商品75%答对，倒换成单价3雷亚尔买50块却无人能处理。除法被“均分”统治。约100名本科生只有约25人、250名七年级学生只有1人能编出答案大于起始数的除法题，“衡量”类除法不在第一直觉里。形式运算不同于“思维模拟”。31减27可倒数也可顺数，同样算式情境难度悬殊；结构上都是7减3的芭蕾舞题约半数人立刻看出，文具题却不到5%。最终根子是朴素类比<span class="anchor">范畴即盒子</span>。一旦把范畴化想成精确入箱，就会把它与自由搭桥的类比对立。</p>
+<h3 class="marker">从数学物理到九回合辩论的统一论证</h3>
+<p>卡尔达诺因不接受负数，用13章列三次方程解法；邦贝利等接受负数后收成一个通式，又按普通规则演算负数平方根，看怪项抵消、落回实数4。N维空间、群论与域也沿抽象扩展。群论把方程的解类比成置换和几何变换，连移项变号也是旧范畴在新情境中的唤起。庞加莱说：“这个向导主要是类比。”</p>
+<p>爱因斯坦1905年把黑体辐射与理想气体并排，比较维恩公式和气体速度分布，再借熵运算把二者化成几乎相同形式，只剩分子数N与E/hυ对位，由此猜辐射由能量hυ微粒组成。这违背光的波动说，也超出普朗克只把量子加在腔壁原子上的设想；此后近二十年光量子仍受群嘲，密立根证实光电效应预测仍斥其“轻率”，1921年诺贝尔奖只提光电效应规律，直到1923年康普顿散射实验才彻底翻盘。</p>
+<p>E=mc2的关键是“能量具有质量”。手电筒在运动的火车参照系中持续匀速运动，同时发光；因多普勒效应损失动能而速度不变，动能公式中只能缩小质量，损失量即E/c2。起初人们把固定质量与能量带来的微量质量分开，称为正常质量与反常质量；随后借能量相互转化、守恒和宇宙统一的直觉，跨过这道界线，于1907年承认普通物质也能转化释能，二十多年后由反粒子预言和湮灭实验印证。</p>
+<p>广义相对论则让旧“假想力”知识苏醒，把引力重看为加速参照系中的惯性力。加速实验室里物体落地，自由下落时一切飘浮，成为“生命中最幸福的念头”。再经旋转圆盘偏离π、非欧几何和四维时空，预言星光过太阳附近弯曲，1919年由爱丁顿团队日全食观测证实。</p>
+<p>结语中，凯蒂主张范畴化必需、常规、无意识、自动、重相似、处理实体、有抽象层级、客观而可靠；安娜用九回合逐条拆掉这些主张。分类可费力而有意识，类比也可自动不可压抑，可极相似或极不同，范畴同样靠内部关系定义，熟悉范畴也会像盐糖混放般分错，常见类比却几乎不出错。凯蒂让步后，二者回到第3章那座桥。新旧心理结构的连接叫范畴化或作类比皆可。末段兄妹在梦中被分成两个人并彼此争吵，互诉后又回到现实，回扣作者单日法文、双日英文写作，把两个人、两种语言与两个术语的合成收为一体。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">本书真正追问的是每一个新情境都与过去不同，人凭什么迅速认出其中的熟悉之处，这种能力又怎样同时产生语言、创造力和科学发现。作者的回答落在同一机制上，即<span class="anchor">通过类比进行范畴化</span>。这条回答要成立，必须同时解释最琐碎的分类与最惊人的创造。</div>
+<h3 class="marker">先破掉心中那只抽屉</h3>
+<p>我们习惯的分类观很朴素。世界里的东西各有归属，脑子里的范畴像边界分明的盒子，认出某物就是把它放进正确的盒子。作者指出，这种看法偷换了一个前提，把语言标签的方便当成了心理范畴的精确。“包”在字典里义项分明，小山包与蒙古包却相互靠近；“刷牙和脸”在中文里别扭，在意大利文里自然。若边界天然清楚，换一门语言就不该如此轻易地移动它。</p>
+<p>所以作者先把问题从怎样给事物找到唯一正确的盒子，改成新情境怎样与已有心理结构连起来。范畴化因此带有试探、层次和灰色地带。一次分类还会立刻带来推断，比如认出狗就想到它可能吠叫、咬人、有内脏，尽管这些特征此刻并未看见。分类的价值在于让我们能够行动，准确性则是随后要不断接受检验的问题。</p>
+<h3 class="marker">同一座桥，越走越宽</h3>
+<p>第一个关键时刻在“妈咪”的生长里。提姆先拿自己的母亲去比对公园里照顾孩子的成年人，后来比对对象渐渐变成一个抽象的原型。作者要提出一个机制模型，而不只是说明儿童词汇发展的特例。新情境先连上一个很具体的旧经验，几次连接之后，旧结构自身被改写，又能容纳更远的新成员。本义与比喻义没有一道突然跨过去的门槛。</p>
+<p>这个模型推到第3章，连语言标签也不再必需。认识施韦泽属于“吐格爱”，和在朋友橱柜里认出杯子，作者都描述为在两端的表征之间修桥。新与旧、熟与生的差别仍然存在，差别的位置却从两种心理过程移到了范畴本身的成熟程度。由此，作者明说的结论已经超出承认类比也很重要，而是说范畴化与作类比是同一机制的不同叫法。</p>
+<p>这也解释了作者为什么坚持<span class="anchor">类比乃思考之源、思维之火</span>。重点不在人偶尔能说出多漂亮的比喻，而在选词、辨认门把手、听懂一句“我也是”时，过去经验已经自动参与了现在。没有这团持续的连接活动，眼前每样东西都像第一次出现，语言和交流也失去支点。</p>
+<h3 class="marker">从表象通往本质，也可能走岔</h3>
+<p>论证走到第4章，问题加深了一层。既然要透过表象抓本质，那么抽象是不是把细节丢得越少越好？桌面与软桌面的对照给出的回答更讲究。新抽象层把硬桌面和屏幕里的软桌面放进同一上位范畴，重量、材质随之退居次要，核心才显出来，即处理文件的工作空间。抽象因此能反过来照亮旧概念，告诉我们原先哪些特征只是陪衬。</p>
+<p>但同一本讲灵活的书，紧跟着写类比怎样操纵人，这个次序很要紧。作者若只把类比说成创造之源，就会被日常反例击穿。人把白水和一块钱连起来，把玉米棒大小的肿瘤与十七年前好友的良性肿瘤连起来，都会得到很有说服力、甚至很贴身的理解。问题出在最初激活的范畴接管了后续解释，反常线索被不断折回旧框架里。</p>
+<p>因此，第5、6章实际替全书补上了质量判断。作者并没有说凡相似都能推出因果，也没有说凡是联想都有同等解释力。他用<span class="anchor">同一锅的茶叶蛋</span>来改写归纳问题。两个情境能否互相推广，取决于人判断它们是否共享一个可推广的本质。这一判断仍由类比作出，仍会出错。统一的是生成机制，不统一结论的可靠程度。把本书读成类比总能胜过逻辑，或读成所有类比都一样好，都偏离了文本的立场。</p>
+<p>作者对人类是否天生只看表面的争论也在这里转弯。实验室里受试者刚学二十分钟陌生题，当然容易抓最显眼的特征。回到长期经验，新手抓住的仍是他现有知识里最显著、对他最有用的线索，只是他还看不见行家看得见的那一层。由此作者写出全书点题的一句：“通往事物深层、中心、本质的大路恰恰始于事物的表面。”表面既可能是线索，也可能只是此刻最亮的线索，区别来自经验与范畴的积累。</p>
+<h3 class="marker">连反对统一的人也在作类比</h3>
+<p>第7章最锋利的一着，是把反对者的直觉也放进被告席。为什么范畴化与作类比的分界线这么难拆？作者回答，因为人们暗暗守着<span class="anchor">范畴即盒子</span>这一朴素类比。入盒像客观而精确的工作，搭桥像主观而冒险的猜测。这个解释不能证明反对者错，却能说明他们为何觉得界线如此显然。书中乘除法的研究同时提醒读者，朴素类比既帮人入门，也会以“均分”“反复相加”的形状长期留校。</p>
+<p>第8章则检验另一种常见误读，以为作者要废除形式、证明和严格性。卡尔达诺的13章解法与后来的统一公式、光量子类比与近二十年的抵制放在一起，说明形式成果与心理发现过程是两回事。作者批评的是把写在纸上的严格定义当作人脑中理解的发生方式。科学家同样先借旧范畴试探，再在新旧冲突里修正范畴，严格论证随后替结果提供公共的检验。</p>
+<p>爱因斯坦从“能量具有质量”走到两类质量可以相互转化，尤其能说明类比的创造性并不等于一次猜对。作者借正常质量与反常质量、简的冻结资产与流动资产来重构这段过程，这些词主要是作者的解释模型，不应全当成爱因斯坦本人用过的术语。真正要紧的是其中的张力。新类比对上了旧守恒与<span class="anchor">宇宙统一</span>的审美直觉，原先的分类屏障才开始松动。</p>
+<h3 class="marker">统一之后，书名才完全显影</h3>
+<p>结语的九场辩论是在收拢最后一圈防线。凯蒂不断提出新界线，安娜总能找到跨界的反例。但这条统一论并不意味着日常语言里两个词从此可以随便互换，也不意味着每次分类都与某个宏大科学类比同样费力。作者维护的是心理操作上的连续性。都在新旧心理实体之间架桥，桥两端范畴的熟悉程度、抽象层级与用途可以相差很远。</p>
+<p>凯蒂与安娜最后也保留了一个人的感受差异。有的过程自动而不请自来，有的过程经过犹豫和审查。作者把过程是否自动、能否自主控制，与它们是否属于同一心理机制分开，避免了用一个日常感觉推翻整个机制论证。连作者自己也承认会跌入“范畴即盒子”的幻觉，这让统一论少一些胜利宣言的气味，多了一点对直觉自欺的警惕。</p>
+<p>全书反复让“本质”改换位置，这是一种读法。起初它在盒子的标签里，后来藏进原型与中心成员，再后来显成范畴的核心结构。作者最终把它放回关系之中，本质在于表面特征与深层结构之间能被经验照亮的连接，并非把表面全部剥掉后剩下的孤物。若这一读法成立，《表象与本质》的书名便旨在纠正人看表面的方式，而不是要把人领向表面之外。</p>
+<p>“只有已知的事物，才能让我们从已知中解脱”是这条道路最凝练的回环。人摆脱不了旧经验，只能不断扩大、重组和重排它；新洞见从旧经验的重新连接里长出来，随后又要接受新情境的校正。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">这本书的说服力不只在结论，还在作者安排证据、承认怀疑和造句的方式。下面三处原文分别处在立论、转折和收束的位置，值得放慢读。</div>
+<h3 class="marker">作者先替读者说出那句“我不信”</h3>
+<p>第1章刚讲完提姆的“妈咪”怎样从一个成员长成一个范畴，作者没有顺着故事往下走，而是忽然停下，郑重其事地评价自己的论点。接着，他们把读者心里最自然的怀疑直接写成一问。</p>
+<p>原话是：“我们刚提出的这个论点是全书最重要的观点之一，虽然乍看上去，它似乎让人将信将疑。难道一个两岁的小孩看到牧羊犬就大叫“羊”和一个天才物理学家发现两个高度抽象物理现象之间的对应关系，竟然是由同一种认知机制来完成的？初看上去也许不太可能，但我们希望本书能够为这个观点提供有力的论证。”</p>
+<p>字面上，这是一个两相对照的问句。一边是孩子把牧羊犬叫成“羊”，分明归错了类；另一边是物理学家找出两种高度抽象现象的对应，堪称创造。作者偏把这两件事放进“同一种认知机制”里，而且主动加上“将信将疑”和“初看上去也许不太可能”，先把反对意见说到最足。</p>
+<p>底下发生的是一个论证次序的安排。作者要维护的是<span class="anchor">通过类比进行范畴化</span>，所以分类对不对暂时退到次要位置，新情境与旧结构是否相连才站到了前面。孩子把狗叫成羊，仍然启动了已有的某个范畴，只是这个范畴与成人的分法不同；物理学家也同样借旧经验去理解新对象，只是连接的两端更抽象、距离更远。</p>
+<p>这段之后紧接着的一组儿童话语，把抽象问题落回了具体措辞。有孩子问“公共汽车吃汽油吗？”，有八岁孩子问“这只豚鼠能用多久？”，还有人把香烟正在烧掉说成烟在“融化”。作者进一步追问错误究竟该如何判定，并提醒读者，从孩子自己的概念范围看，他们的话往往自洽。写法上妙在作者不急着替孩子辩护成天才，只请读者暂时换到孩子的概念库里听一遍，怀疑便松动了。</p>
+<p>这一问也为全书立下了一笔账。作者用的是“希望本书能够”这种带承诺口吻的话，而非宣布已经证明。从这一章到科学发现，后面大量例子都在偿还这笔账，核心问题也由此被拧紧。认出熟悉本质的机制，能否真的横跨错误分类与伟大洞见这两极。</p>
+<h3 class="marker">把“杯子”两个字暂时拿走</h3>
+<p>第3章结尾，作者刚用马克·吐温、挪威作曲家和爱因斯坦的相似脸型，滚出一个叫“吐格爱”的范畴，又把施韦泽的照片放了进去。随后话题忽然降到厨房，作者设想你在朋友家打开橱柜想倒茶，然后说“啊，这儿有个杯子”。他们预料读者会说这当然只是范畴化，于是写出最后这一推。</p>
+<p>原话是：“如果你还是认为识别一个杯子不是在作类比的话，那就试着想想下面两种情况到底有什么区别：一个是在刚刚看到的施韦泽照片和已有的吐格爱概念之间修建的桥梁，另一个则是在眼前的橱柜中的某个陶制品与已有的杯子这个概念之间修建桥梁。”</p>
+<p>字面上只有两种情形，一边是陌生的人脸归入陌生的脸型范畴，一边是橱柜里的物件归入熟悉的杯子范畴。最有心机的改动在“某个陶制品”这几个字。若直接写成眼前的杯子，答案已经被词语预先说完；写成陶制品，标签被拿走，读者只能重新描述那个动作，即给眼前的表征找一个能安放它的旧结构。</p>
+<p>作者紧接着承认两座桥确有差别，差别落在范畴自身，落在吐格爱较新、最早成员还清晰，杯子太旧、早已找不到源头。原书的说法是：“在里面已经找不到最早成员的影子了。”这句话很要紧，它把人的直观错觉解释通了。我们觉得认杯子不像作类比，部分原因只是这座桥走得太熟，熟到看不见当初的建造痕迹。</p>
+<p>句子的形式也在替论点干活。作者用“一个是……另一个是……”的长对称句，把两个外表极不相干的场面并排摆好，再让“修建的桥梁”在两边各出现一次。读者读完这一遍，自己刚刚完成的理解活动就成了证据，因为他已经把两种活动归入同一类了。作者点破这一点时说，那就是<span class="anchor">在修建类比的桥梁</span>。</p>
+<p>回到全书的核心问题，人之所以能认出眼前这只从没见过的杯子，靠的仍是和过去经验的连接。熟练让连接隐身，隐身又被误读成客观盒子自动归位。作者没有否认熟悉与不熟悉之差，只把这个差重新放到范畴的历史里解释。</p>
+<h3 class="marker">一段排比把认知论交还给日常经验</h3>
+<p>结语的辩论走到自动与能否自主控制这一条。凯蒂刚承认有些类比不请自来，随即又退了一步，说类比至少有时能控制，范畴化却永远不受控制。安娜先要拆掉这后半句，提到有罪与无罪、行星这类范畴都可以被有意审查；凯蒂在更早的婚礼例子里也已露出破绽，她看别人结婚，竟忍不住一路把自己想象成新娘。随后安娜给出这段收束式的话。</p>
+<p>原话是：“看来你已经清楚地理解了不可压抑的类比这个范畴。这个范畴中还有许多各种各样的例子，多得让人怀疑它们应该是规则而不是例外。再一次回到了这样一个事实：思维其实就是利用熟悉的概念在新的环境中调节自己。我们听到的任何故事都会激活记忆；每一次对话都是由类比构建的，而这些类比又紧随其他类比而来；每一个感知都包含类比，而所有这些类比都为我所用，无须有意地去构建。”</p>
+<p>字面上先翻转了规则与例外的位置。那些不请自来的类比本来像例外，安娜说它们多得让人怀疑才是规则。接着“调节自己”给思维下了一个很朴素的定义，人并没有离开熟悉的概念，只是带着它们不断适配新处境。</p>
+<p>后面三句的节奏一层比一层大。故事激活记忆，听者还知道自己想起了一段往事；对话由类比构成，已经轮到语言本身；感知也包含类比，连最像直接接收世界的看和听都被卷了进来。分号把三句顶在一起，读起来像浪潮接连上岸，命题的覆盖面便由经验现场自己显示出来。</p>
+<p>最耐嚼的是末尾“为我所用，无须有意地去构建”。安娜把使用和建造分开，人能直接取用一条已经架好的连接，不必每次知道它是怎样搭成的。这也解释了熟悉的东西为什么显得毫不费力，而费力感为什么常被误认为过程种类不同。<span class="anchor">每一次对话都是由类比构建的</span>，但说话的人照样可以只觉得自己在自然地聊天。</p>
+<p>这一段因此接回了在新情境中辨认本质的老问题。本质的辨认之所以快，是因为大量旧连接已经预先在工作；而人之所以还能应付没见过的场面，是因为这些连接随时被重新调出来，无须先经一次自觉的批准。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>追问这本书</h1>
+<div class="lead">这本书最大胆的论断，也最容易在反驳中露出缝隙。下面七问不再替它复述立场，而是追问它在哪些地方被说服、哪里需要补证，以及放到今天该怎样使用。</div>
+<h3 class="marker">既然认杯子和提出光量子假说用的是同一机制，为什么一个几乎天天做对，另一个却被同行抵制了近二十年？</h3>
+<p>光量子被抵制近二十年，最能说明作者统一的是假说的生成机制，结论的可靠程度另当别论。认杯子动用的是长期磨合、成员众多的旧范畴；光量子则把黑体辐射与理想气体并置，让分子数N与E/hυ在熵公式中对位，这个联想直接挑战了已经稳固百年的光的波动说。<span class="anchor">通过类比进行范畴化</span>解释了假说从何而来，并没有替它免去公共检验。</p>
+<p>密立根测出预测结果仍称其为“轻率”，1921年诺贝尔奖也只提光电效应规律，正好说明社群评价还受旧理论框架支配。最有力的反对意见是，既然过程相同，科学分类也不过是一种更精致的联想。作者仍站得住的地方在于，他同时给出了实验判决的分量。光量子最终靠1923年的散射实验翻盘，靠的并非类比听起来更顺耳。</p>
+<h3 class="marker">凯蒂在结语里把九条区别一条条撤回，真的能证明范畴化和作类比在心理上毫无分别吗？</h3>
+<p>安娜拆掉了九条必要条件，逻辑上却还不能单凭这一点证明两者完全同一。反驳范畴化独占自动性，只需找出不请自来的类比；反驳作类比独占自主控制，也能举出法庭上有罪与无罪的审查。这些反例只证明每条界线都有例外，并不排除尚未提出的区别。安娜多走的一步，是收回第3章的桥模型，无论对象是施韦泽还是杯子，都是在新心理表征与旧心理结构之间建立连接；她又指出“把新鲜事物当作熟悉的事物”与“把新事物看成熟悉的事物”几乎同义。可反例方法擅长破界而不善于穷举，结语因而更像一场精心安排的哲学论证，还不是排除其他机制的计算模型检验报告。</p>
+<h3 class="marker">第5章连篇的口误和第6章的字母游戏，究竟是在提供证据，还是用例子之多代替论证之严？</h3>
+<p>这些例子承担着观察材料的功能，作者也确实把一部分判断成本转交给了读者。序言里他明言要用非专业方式、靠大量实例逼近思想，这种写法与他的范畴观一致，本质要在许多变形的排列里才显出来。口误让平时隐身的范畴竞争露出一道缝，院长把两个习语混成pull no stops unturned，还可能有pull no punches参与；作者也坦白回顾分析只能给出有根据的猜测，连glimmer一词都能列出六七个候选来源。有样学样则是一个可控微领域，iijjkl与iijjll的差别可以逐层拆开。可例子多不等于样本有代表性，作者证明的是某些联想能够发生、某些滑动为何更优雅，并没有证明它们在人群中的频率。读第5、6章时，若把例子密度误当成统计显著性，就会高估这套论证。</p>
+<h3 class="marker">第8章把爱因斯坦的突破都归给类比，会不会是先把成功解释成类比，再拿这些成功证明类比无所不能？</h3>
+<p>第8章确有事迹筛选和事后重构，说它是彻底循环论证则忽略了书中的失败类比。光量子一例给出可核查的中间步骤。维恩公式与麦克斯韦和玻尔兹曼公式的相似只是入口，真正产生预测的是熵公式中N与E/hυ的对位。引力一例还保留试错记录。牛顿引力公式与库仑电力公式加一项新项后，因破坏引力与质量乘积成正比而被爱因斯坦放弃，随后才有假想力与引力的新联想。正常质量、反常质量和简的冻结资产，是作者解释两年心路所用的模型，不能全当作传主术语。最硬的质疑是幸存者偏差。作者没有统计物理学家用过多少失败类比。因此第8章适合作为发现机制的深描案例，不足以证明凡发现都离不开类比。</p>
+<h3 class="marker">第7章既然说形式规则常不进入真实思考，数学课是否就该少教证明、多教直觉？</h3>
+<p>第7章反对的是把公式当成理解本身，若据此压缩证明训练，反而违背了作者在第8章给出的范例。连续性的ε和δ在熟手脑中可以化成收窄方框的图像，公式仍承担压缩与校准的作用；牛顿第二定律写成F=ma还是F/m=a，心理因果方向不同，逻辑内容却一样。贝祖把除法主要定义为“发现第一个数包含第二个数多少次”，并指出“商”的词源与“多少次”相关，这提示教学该补的是衡量情境，不是让学生只凭感觉跳过符号。</p>
+<p>形式定义像前人留下的<span class="anchor">概念岩钉</span>，能借它攀爬，却不能代替攀爬者形成手感。最有力的反驳是，直觉在复杂数学里经常失效，公共证明也不可让位于私人联想。邦贝利演算负数平方根时，正是靠普通代数规则让怪项抵消、落回实数4，才使新对象获得立足之地。</p>
+<h3 class="marker">看到2017年和2018年谷歌翻译《我们仨》的两份结果，今天再读作者对机器翻译的批评，哪些话已经过时，哪些还没有？</h3>
+<p>作者对那两份谷歌译文的嘲笑，今天不能再被当成机器翻译能力的判词；他把翻译理解放在文字替换之前的原则仍然有效。原书里2018年版本较2017年已能译出“锺书”，却仍把他当成研究生，把“南书房行走”处理成“Southern study walk”，还漏掉了“不求有功，但求无过”。作者当时并未断言机器永远不可能进步，反而承认基于统计的方法和2017年的神经网络翻译可能带来进展，也说精通语法会帮助翻译引擎。真正过时的是用那一年的输出给机器学习能力封顶。</p>
+<p>今天即使某段译文已能与人工译文竞争，也只能说明系统在某些任务上表现改善，不能反过来证明它使用了人类式类比，或没有使用。输出效果与内部机制必须分开核查，作者对《我们仨》译文的细读，价值恰在示范这种分开追问的习惯。</p>
+<h3 class="marker">作者说“只有已知的事物，才能让我们从已知中解脱”，那旧范畴究竟能不能被真正甩掉？</h3>
+<p>人甩不掉全部旧范畴，却能改掉其中暂时掌权的那一个，这才是第4、5、8章连起来后的答案。第5章用铁轨反驳克里希那穆提式的“从已知中解脱”。铁轨限制方向，也使远行成为可能，没有概念的纯粹知觉更接近作者所说的严重失忆，而不是自由。可铁轨本身会被改造。软桌面出现后，硬桌面失去了对“桌面本质”的独占，重量和材质被重新归为次要属性；正常质量与反常质量的屏障被跨过去后，普通物质才显出新的能量含义。</p>
+<p>新经验并没有从外部空降，它先把旧范畴推到彼此冲突的位置，再迫使其中一个范畴让位。反方仍可说，彻底的创造性不受任何旧框架支配，但作者能举出的每个突破都保留了旧材料的痕迹。所谓跳出牢笼，更准确是扩建牢笼，使原先不能走的路变成可走的房间。</p>
+<div class="closing-quote"><p>只有已知的事物，才能让我们从已知中解脱</p></div>
+<div class="facts-boundary"><p>本部分事实、数字和引语均据所给2018年浙江人民出版社中文译本全文；中文例子含译者按移译原则重写的材料，不默认全部是英法原版原句。</p><p>关于爱因斯坦内心过程的正常质量、反常质量、简的资产等说法，原书明确属于作者借霍夫曼传记所作的重构模型；词语混合的组成分析也只是作者有根据的猜测。</p><p>机器翻译问答只核对原书所列2017年与2018年谷歌翻译结果及作者当时的保留意见，未核验今天各系统的表现，也不从译文效果反推内部认知机制。</p><p>对结语论证效力、第8章案例选择偏差和第5、6章例子代表性的判断，属于解读者对论证方式的评价，不是作者本人给出的自我限定。</p></div>
+</div>
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《表象与本质》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E8%A1%A8%E8%B1%A1%E4%B8%8E%E6%9C%AC%E8%B4%A8#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>
