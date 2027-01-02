@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>微积分的力量 · 深度解读</title>
+<style>
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong"), local("京華老宋體"), local("京华老宋体"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "KingHwaOldSong";
+    src: local("KingHwaOldSong Bold"), local("京華老宋體 Bold"),
+         url("../fonts/KingHwaOldSong.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Huiwen-mincho";
+    src: local("Huiwen-mincho"), local("汇文明朝体"),
+         url("../fonts/Huiwen-mincho.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "FZBoYaFangKanSongK";
+    src: local("FZBoYaFangKanSongK"), local("方正博雅方刊宋_GBK");
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 24mm 24mm 24mm;
+    background: #f5f4ed;
+
+    @top-right {
+      content: string(section-title);
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+      letter-spacing: 0.5pt;
+    }
+
+    @bottom-center {
+      content: counter(page) "   ·   微积分的力量";
+      font-family: "KingHwaOldSong", "Huiwen-mincho", "Songti SC", serif;
+      font-size: 8.5pt;
+      color: #6b6a64;
+    }
+  }
+
+  @page:first {
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --parchment:   #f5f4ed;
+    --ivory:       #faf9f5;
+    --near-black:  #141413;
+    --dark-warm:   #3d3d3a;
+    --olive:       #504e49;
+    --stone:       #6b6a64;
+    --brand:       #1B365D;
+    --brand-tint:  #EEF2F7;
+    --border:      #e8e6dc;
+    --border-soft: #e5e3d8;
+    --tag-bg:      #E4ECF5;
+    --title-font:  "KingHwaOldSong", "FZBoYaFangKanSongK", "Songti SC", serif;
+    --serif:       "Huiwen-mincho", "KingHwaOldSong", "Songti SC", "STSong", serif;
+    --sans:        var(--serif);
+    --rhythm-module:  14pt;
+    --rhythm-section: 20pt;
+  }
+
+  html, body {
+    background: var(--parchment);
+  }
+
+  @media screen {
+    body {
+      max-width: 880px;
+      margin: 36px auto;
+      padding: 42px 54px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  body {
+    color: var(--near-black);
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.85;
+    letter-spacing: 0.6pt;
+    widows: 3;
+    orphans: 3;
+  }
+
+  .cover {
+    min-height: 242mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 38mm 0 10mm 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .cover-eyebrow {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    font-weight: 700;
+    margin-bottom: 24pt;
+    display: flex;
+    align-items: center;
+    gap: 8pt;
+  }
+  .cover-eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 0.6pt;
+    background: var(--brand);
+    opacity: 0.3;
+  }
+  .cover-title {
+    font-family: var(--title-font);
+    font-size: 32pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.2;
+    letter-spacing: 1.5pt;
+    margin-bottom: 20pt;
+  }
+  .cover-sub {
+    font-family: var(--serif);
+    font-size: 12pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    max-width: 90%;
+    margin-bottom: 36pt;
+    padding-left: 14pt;
+    border-left: 2pt solid var(--brand);
+  }
+  .cover-meta {
+    font-family: var(--serif);
+    font-size: 9.5pt;
+    color: var(--stone);
+    line-height: 1.8;
+    border-top: 0.6pt solid var(--border);
+    padding-top: 18pt;
+  }
+  .cover-meta p {
+    margin-bottom: 4pt;
+  }
+  .cover-meta strong {
+    color: var(--dark-warm);
+    font-family: var(--title-font);
+    font-weight: 700;
+    margin-right: 4pt;
+  }
+
+  .toc {
+    break-after: page;
+    page-break-after: always;
+    padding-top: 15mm;
+  }
+  .toc h2 {
+    font-family: var(--title-font);
+    font-size: 20pt;
+    font-weight: 700;
+    margin-bottom: 22pt;
+    color: var(--near-black);
+    letter-spacing: 1pt;
+  }
+  .toc-list {
+    margin-top: 12pt;
+  }
+  .toc-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8pt 0;
+    border-bottom: 0.4pt dashed var(--border);
+    text-decoration: none;
+    color: var(--dark-warm);
+  }
+  .toc-item:hover {
+    color: var(--brand);
+  }
+  .toc-name {
+    font-family: var(--title-font);
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+  .toc-desc {
+    font-size: 8.5pt;
+    color: var(--stone);
+    margin-left: 12pt;
+    flex: 1;
+  }
+
+  .section {
+    padding-top: 12mm;
+    margin-bottom: 16mm;
+  }
+  .section:not(:last-child) {
+    border-bottom: 0.6pt solid var(--border);
+    padding-bottom: 14mm;
+  }
+
+  .layer-tag {
+    font-family: var(--title-font);
+    font-size: 11pt;
+    font-weight: 700;
+    color: var(--brand);
+    letter-spacing: 2pt;
+    text-transform: uppercase;
+    margin-bottom: 10pt;
+    display: inline-block;
+    background: var(--tag-bg);
+    padding: 3pt 10pt;
+    border-radius: 2pt;
+  }
+  h1 {
+    font-family: var(--title-font);
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.35;
+    letter-spacing: 1pt;
+    margin-bottom: 18pt;
+    string-set: section-title content();
+  }
+  h2 {
+    font-family: var(--title-font);
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.4;
+    margin-top: 32pt;
+    margin-bottom: 14pt;
+  }
+  h3 {
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+  }
+
+  p {
+    margin-bottom: 20pt;
+    text-align: justify;
+  }
+
+  h3.marker, .marker {
+    display: block;
+    font-family: var(--title-font);
+    font-size: 15pt;
+    font-weight: 700;
+    letter-spacing: 0.8pt;
+    color: var(--brand);
+    margin-top: 32pt;
+    margin-bottom: 12pt;
+    padding-left: 10pt;
+    border-left: 3pt solid var(--brand);
+    line-height: 1.4;
+  }
+
+  blockquote {
+    margin: 14pt 0;
+    padding: 12pt 16pt;
+    background: var(--ivory);
+    border-left: 3pt solid var(--brand);
+    font-size: 11pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+  }
+  blockquote p:last-child {
+    margin-bottom: 0;
+  }
+  .quote-src {
+    font-size: 9.5pt;
+    color: var(--stone);
+    margin-top: 8pt;
+  }
+
+  .napkin {
+    margin: 20pt 0;
+    padding: 18pt 22pt;
+    background: #ffffff;
+    border: 1.5pt solid var(--near-black);
+    border-radius: 2pt;
+  }
+  .napkin-formula {
+    text-align: center;
+    font-family: var(--title-font);
+    font-size: 12pt;
+    font-weight: 700;
+    color: var(--brand);
+    margin: 10pt 0;
+    letter-spacing: 1pt;
+    line-height: 1.6;
+  }
+  .napkin-core {
+    font-size: 10.5pt;
+    font-weight: 700;
+    text-align: center;
+    color: var(--near-black);
+    margin-bottom: 12pt;
+  }
+  .napkin-caption {
+    font-size: 10.5pt;
+    color: var(--dark-warm);
+    line-height: 1.7;
+    text-align: justify;
+  }
+
+  .ascii-box, pre {
+    margin: 14pt 0;
+    padding: 12pt;
+    background: var(--ivory);
+    border: 0.6pt solid var(--border-soft);
+    font-family: "Courier New", monospace;
+    font-size: 8.5pt;
+    line-height: 1.45;
+    color: var(--olive);
+    overflow: hidden;
+    white-space: pre;
+  }
+
+  .facts-boundary {
+    margin-top: 24pt;
+    padding: 14pt 18pt;
+    background: var(--ivory);
+    border-top: 1pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .facts-boundary h3 {
+    font-size: 10pt;
+    color: var(--dark-warm);
+    margin-top: 0;
+    margin-bottom: 6pt;
+  }
+  .facts-boundary p {
+    margin-bottom: 8pt;
+    font-size: 9pt;
+  }
+
+  .closing-quote {
+    margin: 32pt 0 18pt 0;
+    padding: 22pt 18pt;
+    border-top: 2pt solid var(--near-black);
+    border-bottom: 0.6pt solid var(--border);
+    text-align: center;
+  }
+  .closing-quote p {
+    font-family: var(--title-font);
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--near-black);
+    line-height: 1.6;
+    letter-spacing: 1pt;
+    margin-bottom: 8pt;
+  }
+  .closing-author {
+    font-size: 9pt;
+    color: var(--stone);
+  }
+
+  footer {
+    margin-top: 32pt;
+    padding-top: 16pt;
+    border-top: 0.6pt solid var(--border);
+    font-size: 9pt;
+    color: var(--stone);
+    text-align: center;
+  }
+
+  @media screen and (max-width: 640px) {
+    body {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  /* 新技能所需的附加件，不改动定版参数 */
+  .lead { font-size: 12pt; color: var(--dark-warm); border-left: 2pt solid var(--border); padding-left: 12pt; margin-bottom: 20pt; }
+  .primer { background: var(--ivory); border: 0.6pt solid var(--border-soft); border-left: 3pt solid var(--brand); padding: 12pt 18pt 2pt 18pt; margin: 6pt 0 20pt 0; }
+  .primer p { margin-bottom: 12pt; }
+  table.cast { width: 100%; border-collapse: collapse; margin: 10pt 0 22pt 0; font-size: 11pt; line-height: 1.7; }
+  table.cast th { text-align: left; font-family: var(--title-font); color: var(--brand); border-bottom: 1.2pt solid var(--brand); padding: 6pt 8pt; }
+  table.cast td { vertical-align: top; border-bottom: 0.4pt dashed var(--border); padding: 6pt 8pt; }
+  table.cast td:first-child { white-space: nowrap; font-weight: 700; font-family: var(--title-font); }
+  table.cast td.group { font-family: var(--title-font); color: var(--brand); background: var(--tag-bg); font-weight: 700; }
+  table.cast td.name { font-weight: 700; font-family: var(--title-font); }
+  table.cast caption { text-align: left; font-family: var(--title-font); color: var(--stone); padding-bottom: 4pt; }
+  .anchor { font-weight: 700; color: var(--brand); }
+  .napkin, table.cast tr, blockquote, .closing-quote { page-break-inside: avoid; break-inside: avoid; }
+  h3.marker, h1, h2 { page-break-after: avoid; break-after: avoid; }
+
+</style>
+
+<!-- qs-roomnav:style:start -->
+<style data-qs="roomnav">
+  .qs-roomnav { max-width: 880px; margin: 0 auto; display: flex; align-items: center;
+    justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    font: 400 13px/1.6 "KingHwaOldSong", "Songti SC", "STSong", serif; letter-spacing: 1px;
+    color: #6b6a64; }
+  .qs-roomnav a { color: #1B365D; text-decoration: none; border-bottom: 1px solid transparent;
+    transition: border-color .15s, color .15s; }
+  .qs-roomnav a:hover { border-bottom-color: #1B365D; }
+  .qs-roomnav-top { padding: 0 0 18px; margin-bottom: 26px; border-bottom: 1px solid #e8e6dc; }
+  .qs-roomnav-end { padding: 26px 0 0; margin-top: 40px; border-top: 1px solid #e8e6dc; }
+  .qs-roomnav-end .qs-done { color: #a63b2c; border: 1px solid #a63b2c; border-radius: 4px;
+    padding: 6px 16px; }
+  .qs-roomnav-end .qs-done:hover { background: #a63b2c; color: #f5f4ed; }
+  /* 卡片式模板（.container 带 60px 70px 内边距）：导航与卡片内正文对齐 */
+  .qs-roomnav.qs-card { max-width: 860px; padding-left: 71px; padding-right: 71px; }
+  .qs-roomnav-top.qs-card { border-bottom: 0; margin-bottom: 14px; }
+  .qs-roomnav-end.qs-card { border-top: 0; margin-top: 18px; }
+  @media screen and (max-width: 640px) {
+    .qs-roomnav.qs-card { padding-left: 20px; padding-right: 20px; }
+  }
+  @media print { .qs-roomnav { display: none !important; } }
+</style>
+<!-- qs-roomnav:style:end --></head>
+<body>
+<!-- qs-roomnav:top:start -->
+<nav class="qs-roomnav qs-roomnav-top" aria-label="书房导航">
+  <a href="../index.html#catalogue">← 青山的十分钟书房</a>
+  <a href="../index.html?mark_read=%E5%BE%AE%E7%A7%AF%E5%88%86%E7%9A%84%E5%8A%9B%E9%87%8F#catalogue" title="把《微积分的力量》记为已读并回到书房">记为已读</a>
+</nav>
+<!-- qs-roomnav:top:end -->
+<div class="cover"><div><div class="cover-eyebrow">QINGSHAN DEEP READING ARCHIVE · 典藏文献</div><div class="cover-title">微积分的力量</div><p class="cover-sub">把难题切成无穷多份再拼回去，人类由此读懂运动、变化和宇宙</p></div>
+<div class="cover-meta"><p><strong>著者</strong>［美］史蒂夫·斯托加茨 著</p><p><strong>版本</strong>任烨 译　中信出版集团　2021年1月第1版　ISBN 978-7-5217-2329-8</p><p><strong>解读</strong>青山 · 深度阅读 · 2027-01-02</p></div></div>
+<div class="toc"><h2>目 录</h2><div class="toc-list"><a class="toc-item" href="#layer01"><span class="toc-name">第一部分 · 这本书讲了什么</span><span class="toc-desc">从切比萨到引力波，看一个关于无穷的想法怎样一步步改变世界</span></a><a class="toc-item" href="#layer02"><span class="toc-name">第二部分 · 作者想告诉我们什么</span><span class="toc-desc">一个常靠假装成立的方法，为什么能说出宇宙的真话，人又能凭它理解到哪一步</span></a><a class="toc-item" href="#layer03"><span class="toc-name">第三部分 · 最精彩的几处</span><span class="toc-desc">一封穿越时间的信，一架望远镜，一声来自宇宙深处的耳语</span></a><a class="toc-item" href="#layer04"><span class="toc-name">第四部分 · 追问这本书</span><span class="toc-desc">从除以0的断言问到经济与社会，看这本书哪里站得稳，哪里要打折扣</span></a></div></div>
+<div class="section" id="layer01">
+<div class="layer-tag">第一部分</div>
+<h1>这本书讲了什么</h1>
+<div class="primer"><p><strong>三十秒版本</strong>：把连续的难题切成无穷多份，逐一解决，再拼回去。阿基米德用它对付曲线，牛顿和莱布尼茨把它变成通用算法，人类由此解释行星、对抗病毒、扫描大脑，最后也撞上了预测的边界。</p><p><strong>读法</strong>：适合好奇心强、没学过或早已忘掉高等数学的人；想练解题的人不适合拿它当教材。第一次读，先读引言和第1章，再看第6到8章这段主干；第5章复习函数与对数，熟悉的人可以快读，第2章的几何细节也可先抓思路。书中“目前”的纪录是写作时的情况，个别人名在译本里有不同写法，如斯涅耳与斯涅尔。</p></div>
+<table class="cast"><tr><th>人物</th><th>身份</th><th>在书里做了什么</th></tr><tr><td>阿基米德</td><td>古希腊数学家</td><td>用无穷切分求圆和抛物线，开了积分学的头</td></tr><tr><td>伽利略</td><td>意大利科学家</td><td>研究落体、抛体和钟摆</td></tr><tr><td>开普勒</td><td>德国天文学家</td><td>找出行星运动三定律</td></tr><tr><td>费马</td><td>法国律师、业余数学家</td><td>求最值和切线，走到微积分门口</td></tr><tr><td>牛顿</td><td>英国数学家、物理学家</td><td>发现基本定理，用微分方程解释天地</td></tr><tr><td>莱布尼茨</td><td>德国哲学家、外交官</td><td>独立创立微积分，留下沿用至今的符号</td></tr><tr><td>傅里叶</td><td>研究热的科学家</td><td>用正弦波分解复杂问题</td></tr></table>
+<div class="lead">应用数学家史蒂夫·斯托加茨要讲清一件事，自然律能用微积分的语言写出来，而这门语言的核心是无穷切分再重组。全书沿着曲线、运动、变化三个谜题往前走，最后追问人类究竟能预测和理解到哪一步。</div>
+<h3 class="marker">一个理念，切开再拼回</h3>
+<p>故事从一句话讲起。物理学家费曼问正在为二战小说做调研的作家赫尔曼·沃克懂不懂微积分，对方说不懂，费曼便说：“你最好学学微积分，它是上帝的语言。”作者举麦克斯韦为例说明其中的分量。麦克斯韦把电磁实验定律改写成方程，补上缺失的一项，推出一种以光速传播的波。无线通信后来由此展开。</p>
+<p>这门语言的核心，作者称为无穷原则。“为了探究任意一个连续的形状、物体、运动、过程或现象（不管它看起来有多么狂野和复杂），把它重新想象成由无穷多个简单部分组成的事物，分析这些部分，然后把结果加在一起，就能理解最初的那个整体。”切分的一半叫微分学，重组的一半叫积分学。现实中的汤和钢铁由原子组成，微积分仍假装它们连续，<span class="anchor">微积分偏好有用的虚构</span>。</p>
+<p>看一个例子就明白。把比萨切成小块，一正一反拼起来，切得越细，形状越像长方形，长是周长的一半，宽是半径，圆面积就算出来了。作者由此说，<span class="anchor">在无穷远处，一切都变得更简单了</span>。这里的“无穷远处”指极限，可以无限逼近的那个目标。</p>
+<p>无穷也会闯祸。若当真认为圆由无穷多条长度为零的边拼成，每条边长零，条数无穷，周长就成了零乘无穷；大小不同的圆都能这样写，同一个乘积便等于任何周长。作者把这种诱惑叫作<span class="anchor">微积分的原罪</span>，出路是把无穷当作不断逼近的过程，只说边可以一直切下去，不说已经切完。古希腊哲学家芝诺的悖论是，让乌龟先跑一段，阿喀琉斯追到乌龟先前的位置时，乌龟又往前挪了一点，这样看似乎永远追不上。其实每一段追赶的时间是上一段的十分之一，全部加起来只有九分之十秒。</p>
+<h3 class="marker">阿基米德向曲线进攻</h3>
+<p>直边图形好算，圆和曲面难算。公元前250年左右，阿基米德用多边形从里外两侧夹住圆，从6边一路加到96边，证明圆周率大于3又71分之10，小于3又70分之10。他又把抛物线截出的弓形填满越来越小的三角形，证明它的面积是其中最大三角形的三分之四。</p>
+<p>他还有一套私下发现答案的办法，在脑中把图形切成无数线条，搬到一架假想天平上称重。他知道这算不得严格证明，却仍写信告诉朋友，盼后人用它找出新定理。这封信的内容一度失传，后来在一本中世纪祈祷书被刮去的旧字下面重现。如今动画电影和面部手术模拟，用的仍是拿大量小块逼近曲面的思路。</p>
+<h3 class="marker">世界动起来了</h3>
+<p>阿基米德擅长静止的东西，运动是下一道关。伽利略让铜球滚下缓坡，用水钟计时，发现相等时间里走过的距离依次按1、3、5、7增长，总距离与时间的平方成正比。他有意撇开摩擦和空气阻力，又发现抛出的物体沿抛物线飞行。他对钟摆的研究让计时变准；航海要靠准钟定经度，今天的卫星导航也靠精确计时定位。</p>
+<p>开普勒盯着天上。他起初用五种正多面体搭出宇宙模型，与数据对不上；拿到天文学家第谷的精密观测后，反复试算，终于放弃圆轨道。行星沿椭圆绕太阳运行，相等时间扫过相等面积，公转周期的平方与平均距离的立方成正比。两人都找到了规律，却说不出原因，当时的数学也处理不了时刻在变的速度。</p>
+<h3 class="marker">代数遇上几何，费马走到门口</h3>
+<p>新工具来自别处。代数在亚洲和中东成长，传到欧洲后变成符号运算。1630年前后，费马和哲学家笛卡儿各自把它同几何结合，方程从此可以画成平面上的曲线。两人为此结怨，笛卡儿出难题考费马的切线方法，费马轻松解出。</p>
+<p>费马发现，一条水平线往曲线顶端移动，两个交点会逐渐并成一个，抓住这一刻就能求出最大值。他还假定光走最快的路线，由此算出折射定律，从一条自然律推出了另一条。他离微积分只差一步，却没有发现连接切线与面积的定理。</p>
+<p>此时舞台上已经聚齐曲线、运动和变化，工具箱里也有了幂函数、指数、对数和常数e。以e为底的指数函数有一个特别之处，它在每一点的增长率恰好等于它自身，很适合描述滚雪球式的增长和衰减。</p>
+<h3 class="marker">两条路通向基本定理</h3>
+<p>微分学先要回答某一瞬间变得多快。办法是把曲线不断放大，直到那一小段近似直线，它的斜率叫导数。短跑名将博尔特在北京奥运会百米决赛跑出9.69秒，用光滑曲线拟合他的分段成绩，可估出最高瞬时速度约每秒12.3米。</p>
+<p>反过来求面积难得多。作者先用匀速行车打比方，速度图下那条水平线以下的面积就是走的路程，因为路程等于速度乘时间。曲线下的面积没有这么整齐，他让这块面积像被油漆滚筒刷出来那样向右扩张，滚筒有多长，面积就涨得多快。这个涨的快慢恰好等于此处曲线的高度，就是微积分基本定理。以前要一块块累加才能求的面积，从此可以倒过来用求斜率的知识算出来，求斜率和求面积这对<span class="anchor">一出生就被分开的双胞胎</span>重新连在一起。</p>
+<p>牛顿1642年圣诞节出生，在瘟疫迫使剑桥关闭的年月里独自钻研。他把复杂曲线拆成x的各次方之和，使大批面积问题迎刃而解，却迟迟不肯公开。</p>
+<p>莱布尼茨走另一条路。他从一道无穷级数求和题里发现，若每一项都能写成相邻两数之差，中间就会成串抵消，只剩首尾。把这个技巧用到无数细长条面积上，他独立得到同一定理。他还用dx、dy表示无穷小的变化，称无穷小是<span class="anchor">思维的虚构产物</span>，虚构归虚构，算出的答案是对的。</p>
+<h3 class="marker">微分方程读懂天地，也读懂病毒</h3>
+<p>能规定某一瞬间怎样变化的方程，叫作微分方程。牛顿的运动定律写作F=ma，意思是力等于质量乘加速度，而加速度正是速度那一瞬间的变化率；配上引力定律，定律就规定了每一刻速度该怎样改。它们被当作公理，像几何证明那样往下推，推出了开普勒和伽利略发现的规律，天上地下从此服从同一套法则。这种从公理推出结论的写法影响了启蒙思想家，《独立宣言》也像几何证明那样，先立起不言而喻的前提，再推出结论。</p>
+<p>到了太空时代，数学家凯瑟琳·约翰逊仍靠牛顿力学为宇航员计算返航轨道。</p>
+<p>同样的思路进了医院。研究者何大一和艾伦·佩雷尔森给HIV感染者用药后追踪病毒数量，建立微分方程，发现看似平静的无症状期里，身体与病毒每天都在大战，后续估算每天产生和清除的病毒多达100亿个。病毒更替极快，又不断变异，单用一种药，它很快就能绕开；几种药同时压住不同环节，才难以逃脱。治疗因此转向尽早、三药联用。病毒未被根除，但对能得到治疗的人，它成了可控的慢性病。</p>
+<p>一碗汤冷却时，温度既随时间变，也随位置变，描述这类事情要用偏微分方程。机翼在气流里怎样弯曲颤动，也归它管。波音靠计算机模拟，设计767时要测试77种机翼，到787只需造7种来测。</p>
+<h3 class="marker">从热流到大脑图像</h3>
+<p>1807年，傅里叶研究铁棒怎样散热。他提出，再杂乱的温度分布也能拆成许多正弦波。正弦波是一起一伏、形状规则的波；每个波各自平稳衰减，算完再叠起来，就还原出温度分布。</p>
+<p>同一招可以解释琴弦振动，合成乐器音色。绷紧的弦一弹，波在两端来回反射，有些地方几乎不动，有些地方起伏最大，这样的波叫驻波。金属板振动时形成的花纹也是驻波，数学家索菲·热尔曼顶着女性不能上大学的限制自学成才，解开了这些花纹的难题。微波炉里加热食物的，也是一种驻波。</p>
+<p>CT要解决的是从外面推断脑内。X射线穿过一条路径，只能告诉人总共减弱了多少，于是要从许多方向照射，再合起来反推各处的吸收情况。物理学家科马克用傅里叶的方法建立理论，工程师豪斯费尔德与放射科医生合作造出扫描仪，两人1979年共获诺贝尔奖。</p>
+<h3 class="marker">走到预测的边界</h3>
+<p>作者认为微积分还在生长，DNA怎样盘绕进细胞核也能用它研究。可限制随之出现。数学家索菲·柯瓦列夫斯卡娅证明，有些陀螺的运动，没有任何公式能直接算出它将来的姿态；想要知道，只能让计算机一小步一小步地推。</p>
+<p>再往后是混沌。亨利·庞加莱研究三体问题时发现，规则完全确定，起点的微小误差却会急剧放大。变量一多，人脑又无法想象高维空间。下棋程序“阿尔法零”更让作者设想，将来机器也许能给出正确答案，人却看不懂。</p>
+<p>结语回到宇宙。量子电动力学是研究光与带电粒子的量子理论，它的预测与实验吻合到小数点后8位；物理学家保罗·狄拉克的方程预言了一种当时没人见过的粒子，后来它真的现身，这就是正电子，一种带正电的电子；2015年，人们探测到两个黑洞相撞传来的引力波。成功摆在眼前，原因仍然成谜。作者问道：“为什么宇宙是可理解的，以及为什么微积分会与其步调一致？”他坦言自己不知道答案。</p>
+</div>
+<div class="section" id="layer02">
+<div class="layer-tag">第二部分</div>
+<h1>作者想告诉我们什么</h1>
+<div class="lead">全书追问的是，把难题切碎再拼回去，这个起于研究曲线的想法，凭什么能读懂宇宙。史蒂夫·斯托加茨越往后讲，这个问题越难回答。</div>
+<p>一种算法好用，本来不稀奇。稀奇的是，人在纸上按规则推演符号，推出的结果竟会在外面的世界里应验。作者承认宇宙高度数学化，“但原因尚无人知晓”。他的中心论点是，自然律能用微积分的语言写出，人类学会这门语言后，“利用它的预测能力去重构世界”。他也把分寸说清了，实验和工程不可缺少，微积分常常只是配角。</p>
+<h3 class="marker">先假装，再求真</h3>
+<p>怪处从起点就有。圆没有一段是直的，早期几何学家却硬把它当成直边拼出来的。作者写道，<span class="anchor">尽管这不是事实，但我们可以假装它是真的</span>。代价是这些直边必须无穷小、无穷多。积分学就从这个假装里诞生。</p>
+<p>这个假装后来越铺越大。微积分要求空间和时间可以无限细分，所以需要小数点后有无穷位的实数。可就今天的物理学所知，空间和时间未必能这样分下去。作者直说，实数“一点儿也不真实”，只是现实的近似，“但却行之有效”。</p>
+<p>博尔特的跑步数据让人看见假装的边缘。2009年柏林赛场上，研究者用激光枪每秒测量他的位置100次，速度曲线上布满小波动，那是一步步蹬地和腾空造成的。要看清整场趋势，就得把它们滤掉。作者从中得出教训，观察得过细，<span class="anchor">就会看到光滑度的崩解</span>。</p>
+<p>所以建模的本事在于分清信号和噪声。作者借毕加索的话说，“艺术是让我们认识真理的谎言”。他同时提醒，这种取舍同痴心妄想或学术欺诈只隔一线。虚构能不能留下，要看它算出的东西是否经得起事实检验。这是一种读法，微积分的力量来自大胆想象和老实核对的配合。</p>
+<h3 class="marker">从描述世界到推出世界</h3>
+<p>假装如果只能帮人算面积，还算不上大事。转折出在运动上。伽利略和开普勒手里有漂亮的数字规律，却不知道它们从哪里来。旧的宇宙观又认定天上完美不变，地上易朽多变，两处本不该服从一套道理。</p>
+<p>牛顿先走的一步，是把变化写成方程。运动定律F=ma和引力定律只规定此刻速度怎样变，这是微分方程；把无数瞬间的变化累加起来，就接出一条完整的轨道。几条定律被当作公理，像做几何证明那样往下推，行星的轨道和地上的抛物线便从同一个源头流出。作者认为他最了不起的遗产是“证明了自然是合乎逻辑的”。微积分到这里显出双重身份，它是记录自然的语言，也是推理的机器，能“输入一个真理，然后输出另一个真理”。</p>
+<p>问题也跟着变深。能描述已经看到的东西，可以说是人把话编得贴切。能推出还没人见过的东西，就难这样解释了。麦克斯韦的电磁波、保罗·狄拉克的反电子，都是先在方程里露面，后在实验里现身。</p>
+<h3 class="marker">算得出，未必懂得了</h3>
+<p>读到这里，很容易以为只要方程写对，未来就尽在掌握。作者偏在胜利的高处掉头。索菲·柯瓦列夫斯卡娅的陀螺说明，有些系统即使每一步都被定律决定，也写不出一个能直接算到将来的公式。混沌又添一层限制，规则完全确定，起点的微小误差却会越滚越大，于是有了“决定论并不意味着可预测性”这句话。划出这些界线的，正是数学自己。</p>
+<p>计算机能继续往前算，却带来另一种缺口。四色定理说的是，任何平面地图用四种颜色就能让相邻区域不同色。它靠机器协助证了出来，许多数学家早已相信它是真的，“只想知道它为什么是真的”，证明过程偏偏帮不上忙。作者由此设想，将来超人的智能也许总能答对，人只能检验，无法理解，到那时<span class="anchor">始于牛顿的洞察力时代将会结束</span>。他明说这只是可能的情景。可见他看重的从来不只是答案，还有人自己弄懂了什么。</p>
+<h3 class="marker">一个留着的问题</h3>
+<p>“上帝的语言”这个说法，容易让人以为作者要借数学论证某种信仰。书里的落点朴素得多。他指的是一件反复得到检验、至今没有解释的事实。微积分并非只把人塞进去的已知东西原样交还，它能告诉人从没见过的事。</p>
+<p>从圆上假想的直边，到引力波传来之前就算好的声音，有效的证据越积越多，缘由仍旧空着。作者想让读者带走的，是对这套思想整体的理解，也是一份清醒的惊奇。人这样渺小，竟能听懂一部分宇宙，而能听懂多少、还能自己听懂多久，都没有保证。</p>
+</div>
+<div class="section" id="layer03">
+<div class="layer-tag">第三部分</div>
+<h1>最精彩的几处</h1>
+<div class="lead">一处写古人怎样把发现的诀窍托付给后人，一处写积分为什么难，一处写人类怎样听懂遥远的震颤。三处连起来，能看到切开再拼回这件事的来路、难处和分量。</div>
+<h3 class="marker">装在瓶子里的信</h3>
+<p>阿基米德有一套在脑中称量图形的办法，自己也承认它“并没有真正证明”结论。他还是把办法写给了亚历山大图书馆馆长埃拉托色尼。斯托加茨这样写这次寄信。</p>
+<p>“22个世纪之前，阿基米德给他的朋友、亚历山大图书馆馆长埃拉托色尼写信，其实是想传递一则<span class="anchor">装在瓶中的数学信息</span>，尽管当时几乎无人能理解这则信息，但阿基米德还是希望它能以某种方式安然地穿越时间之海。”</p>
+<p>字面上是朋友间的通信，作者却把收信人换成了后世。瓶中信的妙处在于，写信的人不知道谁会捞起它，也不知道会不会有人捞起。比喻一立，后面的“帝国衰落，图书馆付之一炬，手稿也化为灰烬。”就像一个个浪头打过来。三个短句不加感叹，失落感已经够重。随后作者另起一段，只用一句话让它重见天日。</p>
+<p>动人处还在于这封信寄的是什么。成品定理可以写得严丝合缝，阿基米德偏把还不够体面的思考过程交了出来。他把抛物线弓形切成一条条竖直的细条，一条条挂到天平的一端，另一端放上面积已知的图形，用平衡来推算弓形的面积，算出的结果是同底同高三角形面积的三分之四。他也因此动用了当时的大忌“无穷”，先把答案找了出来。切开再拼回的想法，起初就是这样一种先管用、后说清的直觉。</p>
+<h3 class="marker">显微镜换成望远镜</h3>
+<p>求导和求积分像一对正反运算，难度却相差极大。作者请出博尔特来解释。想知道他某一刻的速度，只要看那一刻前后极短的一段；反过来，手里只有速度记录，想知道他跑到了哪里，就得从起跑开始一小步一小步地累加。</p>
+<p>“而积分是一种整体操作。<span class="anchor">我们现在用的不是显微镜，而是望远镜</span>。我们试图眺望远方或者预测未来（尽管在这种情况下我们需要一个占卜用的水晶球），这自然要难得多。所有干预事件都很重要，而且不能被舍弃，或者至少看起来如此。”</p>
+<p>两件仪器一换，抽象的区别就看得见了。显微镜只管眼前一小块，视野外的东西尽可丢掉；望远镜望向远处，中间每一段路都算数。括号里的水晶球是句玩笑，也点出了利害，积分要回答的常常是将来会怎样。末尾的“或者至少看起来如此”留了一道门缝。</p>
+<p>门后就是基本定理。作者说，解决反向问题能提供“一条穿越时间的捷径或者一个虫洞”，在许多情况下不必一步步熬过去。捷径是这样走的：如果能找到另一个量，它的变化率恰好等于已知的速度，把两端一减，总路程就出来了，不必把每一小段累加。做不到时，仍要老老实实一段段加起来。由此看，切开只是本事的一半。能不能读懂宇宙，很大程度上要看碎片能否拼回，而拼回恰恰是难的那一半。</p>
+<h3 class="marker">最轻的一声耳语</h3>
+<p>斯托加茨说，结语是他在一个晴朗的冬夜写的。他走到门外仰望星空，想到2015年探测器记下的那次时空震颤，幅度只相当于质子直径的千分之一。全书就停在这段话上。</p>
+<p>“引力波是人类有史以来听过的<span class="anchor">最微弱的耳语</span>。在我们成为灵长类动物之前，在我们成为哺乳动物之前，甚至在我们还是微生物的时候，这种轻柔而微小的波就已经开始朝我们漾来。当它在2015年的那一天抵达地球的时候，因为我们正在倾听，也因为我们通晓微积分，所以我们才能听懂这轻柔的耳语意味着什么。”</p>
+<p>三个“在我们”把时间一层层往回推，波在路上走，接收它的生命还远没有长出耳朵。等它到达，微生物的后代已经造好仪器，也算出了它该是什么声音。这种层层回推的句式停在最轻的语气上，译文选的又是“轻柔”“微小”“漾来”这样的词。越轻，听懂它就越显得不容易。</p>
+<p>末句并排放了两个原因。倾听靠探测器，听懂靠数学，缺一样，这声耳语都会白白经过。研究者先用微积分写出的引力方程，由计算机解出两个黑洞相撞该发出的波形，再把探测器收到的震颤与它比对，对上了才敢认。开篇那句“上帝的语言”，到这里有了可以听的声音。这是一种读法，但落点很清楚。人能用自己发明的推理接住远方的消息，为什么接得住，作者仍把它留作问题。</p>
+</div>
+<div class="section" id="layer04">
+<div class="layer-tag">第四部分</div>
+<h1>追问这本书</h1>
+<div class="lead">书里有几处值得较真。从一句关于除以0的断言问起，一直问到这套办法今天能管多远。</div>
+<h3 class="marker">全书靠把无穷当作一个不断逼近的过程来驾驭它，为什么6除以0时作者又说答案是“无穷”？这句话站得住吗？</h3>
+<p>这句话说得太满了。他让6依次除以0.1、0.01和更小的数，商从60、600一路变大，接着写道，胆小的人会说“未定义”，“但事实上答案是‘无穷’”。这串算式能说明的，是除数从正数一侧靠近0时，商可以超过任何指定的大数。它没有说明除数等于0时会得到一个数。他在同一章提醒过，<span class="anchor">假装这个过程已经结束</span>会惹麻烦。</p>
+<p>况且除数若从负数一侧靠近0，商会朝负的方向越跑越远。为这句话辩护，可以说科普需要一个直观的说法，某些扩充过的数系也能给它严格含义。可书里没有交代这些前提，读者还是记“未定义”更稳妥。</p>
+<h3 class="marker">费马求行李箱尺寸时，先假定两个交点不同，后来又让它们重合，这个15英寸凭什么可信？</h3>
+<p>这道题问的是一个长、宽、高之和限定为45英寸的箱子，容积最大能有多大，答案落在三边各15英寸的立方体上。费马求最值靠切线。先取曲线上两个不同的点，用两点之差作除数；再把这两点挪到重合，看切线斜率为零的位置。前一步要求两点不相等，后一步又让它们相等，作者把他用来圆场的“准等式”称为模糊概念。</p>
+<p>答案能立住，是因为别处有照应。立方体的容积胜过试过的其他尺寸，曲线图也在15处见顶，后来的极限概念又把这一步讲清楚了。</p>
+<p>反对者会说，书里明言微积分常常是<span class="anchor">逻辑落后于直觉</span>，苛求费马等于苛求所有开路人。直觉确实有权先走。费马求切线的逻辑也曾遭笛卡儿质疑，他经过几次通信才阐明观点。开路的人可以欠一笔证明，这笔账总得有人还。</p>
+<h3 class="marker">从指纹压缩到CT扫描都算作微积分，斯托加茨的这顶帐篷是不是撑得太大了？</h3>
+<p>先说作者说的广义微积分是什么。他认为凡是用无穷原则的学问都可算进来，也承认这是少数派看法，甚至说<span class="anchor">只有我一个人持这种观点</span>，同事不肯把这些分支统统叫作微积分。指纹压缩就是一例，美国联邦调查局用子波分析把指纹档案压到二十分之一，省下大量存储。可这靠的是子波分析、计算机科学和信号处理多方合力，他把它同费马的优化思想连起来，中间隔着很长的路。这顶帐篷容易撑得偏大，让人高估微积分单独的分量。</p>
+<p>这顶帐篷仍有用处。课程一门门分开以后，学生很难看出热传导和脑成像用着相通的办法。把它当作理解思想亲缘的地图，我赞成；拿它当功劳簿，就得记住他在讲GPS时留下的话，“微积分并不能独立做到这一切”。</p>
+<h3 class="marker">结语拿正电子和引力波压轴，这些漂亮的预言能证明微积分与宇宙天生合拍吗？</h3>
+<p>它们证明某些方程惊人地有效，还证明不了凡是优美的数学都合自然的意。压轴的例子都是胜出者，书里别处也留着落选者，开普勒的正多面体宇宙对不上数据，笛卡儿用旋涡推动行星的宇宙体系是错的。这两例反驳的是优美合理的数学构想必然为真的想法，与微分方程先算出波形、再被观测证实的情形不同。讲狄拉克时，作者也强调“仅靠逻辑和美还不够”，方程还得与已知事实相符。</p>
+<p>最有力的回应是，事先算出没人见过的东西，很难归于挑选例子。我同意这一点无法抹掉。但物理学里大量理论最终被证伪，这也是结语自己承认的。合拍要一次一次经过检验，不能预先担保。</p>
+<h3 class="marker">一个指数衰减方程帮医生看清了HIV，照这个办法能读懂经济和社会吗？</h3>
+<p>眼下不能这样指望。何大一团队能成功，靠的是药物打破了病毒载量的稳定状态，血中病毒随即呈指数下降，大约每两天清掉一半。研究者抓住这条清楚的曲线，后来又缩短测量间隔，最密时每两小时一次，再回头修正模型。先有测得出的规律，方程才有东西可解释。</p>
+<p>书里对经济和社会要冷静得多，直说“生物学、心理学和经济学都不是牛顿式的”，许多领域连可供解释的模式都还没找到。乐观的读者可以指望更多数据和机器学习，作者也没有排除这条路。可今天遇到一个套着微分方程的社会预测，值得先问一句，它依据的规律测出来了吗。</p>
+<div class="closing-quote"><p>把圆假装成无数小直边，这一招长成的数学，后来帮人听懂了引力波。</p></div>
+<div class="facts-boundary"><p>书中事例与引语出自《微积分的力量》中信出版集团2021年1月第1版，史蒂夫·斯托加茨著，任烨译。</p><p>各问的结论是解读者的判断，其中对原书说法的质疑不代表作者本人的看法。</p><p>除数从负数一侧靠近0时商的走向，属于一般数学知识，原书该处没有讨论。</p></div>
+</div>
+
+
+<!-- qs-roomnav:end:start -->
+<nav class="qs-roomnav qs-roomnav-end" aria-label="读完以后">
+  <span>读完《微积分的力量》了？</span>
+  <span><a href="../index.html#catalogue">回书房</a>&emsp;<a class="qs-done" href="../index.html?mark_read=%E5%BE%AE%E7%A7%AF%E5%88%86%E7%9A%84%E5%8A%9B%E9%87%8F#catalogue">记为已读，回书房</a></span>
+</nav>
+<!-- qs-roomnav:end:end --></body>
+</html>
